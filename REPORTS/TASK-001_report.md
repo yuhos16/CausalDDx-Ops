@@ -242,3 +242,18 @@ Qwen3.5-9B SkinCon raw at 512 tokens · 0/31008 unparsed, 0 at cap.
 Qwen3.5-9B SkinCon structured at 512 tokens · 2302/31008 unparsed, 2302 at cap, 26418 format-valid.
 
 SkinCon uses the content-grouped evaluation split pending patient identifiers. The unit of analysis is a (study, finding) pair. Macro-F1 averages the 48 per-finding positive F1 scores. Negative specificity and positive F1 use pooled decisions. Missing decisions count as errors for their target polarity. All 62,016 expected predictions joined exactly once. VGMED localization is running. The training preprocessor also reproduced native Qwen3.5 input IDs, grid shapes and M-RoPE positions on 40 single-view and multi-view checks. The 9B frozen projector was loaded independently and produced a finite BF16 CPU result at the expected 64 × 4096 shape. These are readiness checks only.
+
+## 2026-12-14T21:31:06Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | VGMED localization_IoU50 | raw | 12574 | 20.57 | – | – | – | – | – | 39.40 | 22.72 |
+| Qwen3.5-9B | VGMED localization_IoU50 | structured | 12574 | 0.00 | – | – | – | – | – | 0.01 | 0.00 |
+
+Qwen3.5-9B VGMED raw at 512 tokens · 1845/12574 unparsed, 254 at cap.
+
+Qwen3.5-9B VGMED structured at 512 tokens · 12573/12574 unparsed, 39 at cap, 11625 format-valid.
+
+The 9B original structured VGMED condition yielded a parseable coordinate answer in only 1 of 12,574 predictions despite 11,625 valid traces. Its localization score is dominated by format failure. The original prompt and full denominator remain unchanged. A separate exploratory coordinate-specific sensitivity check will explicitly request a numeric array in the answer. This was designed after inspecting outputs. It does not replace the primary comparison. The published VGMED files lack binary answer keys. The Acc column for this task is best-box IoU ≥ 0.50, with missing and invalid predictions treated as zero.
+
+Code revision 901bae5 adds the frozen-vision feature and LoRA training pipeline, including a tested timeout path that returns exit 75 instead of launching the next job on an incomplete checkpoint. 43 tests passed. Native Qwen input IDs, image grids and M-RoPE indices matched on 40 corpus examples. The 9B training manifest has 16,186,514 tokens including 8,082,824 visual tokens. This is preflight only. No SFT or RL result is claimed yet.
