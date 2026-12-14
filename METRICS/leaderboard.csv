@@ -41,3 +41,5 @@ timestamp_utc,task_id,method,backbone,dataset,split,acc,bacc,macro_f1,mal_sens,n
 2026-12-14T22:02:20Z,TASK-001,Zero-shot-raw,Qwen3.5-9B,DDI,V-VI_2048,0.72946860,0.59846698,0.60246914,0.35416667,,,,"n=207, cap=2048, 71c42a4fd243"
 2026-12-14T22:02:20Z,TASK-001,Zero-shot-structured,Qwen3.5-9B,DDI,full_ood_656_2048,0.57317073,0.56936155,0.57766964,0.56140351,,,,"n=656, cap=2048, 71c42a4fd243, unparsed=85, length=85"
 2026-12-14T22:02:20Z,TASK-001,Zero-shot-structured,Qwen3.5-9B,DDI,V-VI_2048,0.55555556,0.51434748,0.53751014,0.43750000,,,,"n=207, cap=2048, 71c42a4fd243"
+2026-12-14T22:08:17Z,TASK-001,Zero-shot-raw,Qwen3.5-9B,VGMED,localization_IoU50_coords_sensitivity,0.23222523,,,,,,0.45784953,"n=12574, cap=512, be121cc0f099, unparsed=16, length=4, best-box IoU>=.50, mean IoU=0.259312, box-center pointing, no yes/no keys"
+2026-12-14T22:08:17Z,TASK-001,Zero-shot-structured,Qwen3.5-9B,VGMED,localization_IoU50_coords_sensitivity,0.18212184,,,,,,0.40424686,"n=12574, cap=512, be121cc0f099, unparsed=491, length=1, best-box IoU>=.50, mean IoU=0.218504, box-center pointing, no yes/no keys"

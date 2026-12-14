@@ -414,3 +414,16 @@ Qwen3.5-9B DDI raw at 2048 tokens · 0/656 unparsed, 0 at cap.
 Qwen3.5-9B DDI structured at 2048 tokens · 85/656 unparsed, 85 at cap, 487 format-valid.
 
 At the same temperature, model, inputs and template, changes in maximum length can alter batching. Different engine batch shapes can change the greedy result even if a case never hits the cap. These comparisons are descriptive.
+
+## 2026-12-14T22:08:17Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | VGMED localization_IoU50_coords_sensitivity | raw | 12574 | 23.22 | – | – | – | – | – | 45.78 | 25.93 |
+| Qwen3.5-9B | VGMED localization_IoU50_coords_sensitivity | structured | 12574 | 18.21 | – | – | – | – | – | 40.42 | 21.85 |
+
+Qwen3.5-9B VGMED raw at 512 tokens · 16/12574 unparsed, 4 at cap.
+
+Qwen3.5-9B VGMED structured at 512 tokens · 491/12574 unparsed, 1 at cap, 8682 format-valid.
+
+The explicit coordinate answer template is an exploratory output-format sensitivity comparison for the two Qwen models. It uses identical images, descriptions and boxes. These are localization endpoints. In a separate check of the structured DDI outputs, all 106 of 106 capped 9B responses at 512 tokens and all 85 of 85 capped responses at 2,048 tokens contained over ten opening observation tags without a differential or answer tag. The requested trace contained at most three observations. The 4B model had zero such DDI truncations. See code 2f5a9b2 for the exact detection rule. No main baseline scores were altered.
