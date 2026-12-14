@@ -83,9 +83,9 @@ Code 7ba8c5e. The vision-only loader originally cast the FP32 rotary frequency b
 <!-- q9_sft_open_v1 start -->
 ## SFT-only · q9_sft_open_v1
 
-Last verified at 2026-12-14T22:32:15Z. Step 800/2,235. Duration 0.303 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
+Last verified at 2026-12-14T22:35:38Z. Step 1,000/2,235. Duration 0.360 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
 
-Latest `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000800`. Best `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000600`. Latest adapter SHA-256 `d3fd01c99642ba9850d081e64a11bb6d7f71e83758bc4ba0eb669f1cceaca8da`.
+Latest `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0001000`. Best `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0001000`. Latest adapter SHA-256 `13e4a99c143e0afe006f8ed6b9fbf21936a49823e9e402dd50ff4bab2b778efc`.
 
 Compared 16 original and precomputed projected feature sequences across all eight cards. The largest relative L2 difference was 0.0362720. The smallest mean token cosine similarity was 0.9992190.
 
@@ -97,6 +97,7 @@ Compared 16 original and precomputed projected feature sequences across all eigh
 | 600 | 0.18134 | 0.07184 | 63.70 | 21764 | 30.91 |
 | 745 | 0.17717 | 0.07523 | 62.90 | 21755 | 30.91 |
 | 800 | 0.16153 | 0.07393 | 62.20 | 20971 | 30.91 |
+| 1000 | 0.16380 | 0.07123 | 65.34 | 22095 | 30.91 |
 
 The training loss and throughput are recent logging-window means. Validation loss is the token-weighted mean over all 515 validation examples. Peak memory is the maximum allocated tensor memory across ranks.
 
@@ -109,3 +110,5 @@ Resume test passed. A fresh eight-rank process restored step 5, including ZeRO-2
 Both Qwen projected feature sets cover all 2,181 nonquarantined SkinCon training rows and 323 validation rows. Independent diagnostics collapse the duplicate pixel pair into one record, then mask the conflicting Erosion annotation. This leaves 2,180 training images and 104,639 usable binary labels for a separate frozen probe. Neither this probe nor its label matrix enters policy optimization.
 
 Epoch 1 finished. The first 745 batches include 47,651 distinct training examples and 29 deterministic tail repeats. All eight ranks have used the corrected visual cache since the initial update. Observed compute utilization over the 10 minutes ending 22:30:43 UTC averaged 93.9–96.7% per GPU. The remaining two epochs use the same fixed learning rate. The independent probe and attention evaluation definitions are recorded in code revision 49df956 before any operator training.
+
+The step 800 PEFT files passed a CPU load through the installed vLLM Qwen3.5 mapping. All 128 target modules, both BF16 factors for each module, and the scale of 2 matched exactly. The environment logs the same optional Triton import message recorded during zero-shot worker startup. The actual adapter inference pass follows the final supervised checkpoint. Code de6f2f1 adds GRPO timing, memory and finite gradient statistics. The test suite passed 76 tests.
