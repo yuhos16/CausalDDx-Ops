@@ -143,3 +143,23 @@ Research workloads only through this snapshot. This includes discovery, model in
 <!-- live_GPU_end -->
 
 At the end of epoch 2 the latest and best model exports remain separate. The full CPU checkpoint checker in code 7500464 verifies the optimizer arrays, step counters, RNG archives and the correspondence between the model-state adapter and the standalone export. Ahead of the operator gate, a shape-only parameter count shows 218,182,657 operator parameters at D = 4,096 and 85,246,081 at D = 2,560, each in 33 tensors. The supplied architecture at native dimensions exceeds the approximate 18M in the early design. The implementation retains the provided architecture and uses the actual parameter counts for memory planning.
+
+## 2026-12-14 22:56 UTC · IN_PROGRESS · SFT 3/3 epochs complete, final 9B adapter under eight-rank evaluation
+
+### End of supervised training · q9_sft_open_v1
+
+The 3 epochs comprised 2,235 updates and 143,040 example presentations, including 87 deterministic tail repeats. The immutable 47,651-row cohort and 515-row development set kept the same digests in all 230 logged training windows.
+
+| Epoch | Step | Mean train loss | Validation SFT loss | Training examples/s |
+|---:|---:|---:|---:|---:|
+| 1 | 745 | 0.19817 | 0.07523 | 56.91 |
+| 2 | 1,490 | 0.16191 | 0.07229 | 64.07 |
+| 3 | 2,235 | 0.13375 | 0.07191 | 64.06 |
+
+Train loss is the step-weighted mean of logged batch losses. Training throughput excludes validation, saving and initial model setup. Recorded time including these phases was 42.70 minutes, giving 55.84 examples/s. The peak allocated tensor memory was 30.91 GiB. The lowest development loss was 0.070943 at step 1,800.
+
+All downstream comparisons start from the final step 2,235, including SFT-only testing and both independent GRPO branches. The best-development snapshot is also retained locally. No held-out test predictions were used to choose between these checkpoints.
+
+### Separating reversals and invalid answers
+
+In the 9B zero-shot control, the structured prompt reduced SkinCon negative specificity by 7.04 points compared with the raw prompt. There were 29,002 negative annotations. The raw-to-structured switch changed 1,355 correct exclusions to present and 965 present responses to correct exclusions, a net change of -390. Another 1,653 correct exclusions became unparsable and 0 changed in the opposite direction, a net change of -1,653. The conservative score therefore has a substantial formatting component. A drop alone cannot establish that the model more often asserted a finding. See code b94f7ec for the paired decomposition used below. All 85 tests passed before adapter evaluation.
