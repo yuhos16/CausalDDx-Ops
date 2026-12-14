@@ -388,3 +388,14 @@ Qwen3.5-4B VGMED raw at 512 tokens · 2/12574 unparsed, 0 at cap.
 Qwen3.5-4B VGMED structured at 512 tokens · 199/12574 unparsed, 20 at cap, 8721 format-valid.
 
 The exploratory prompt explicitly requested one numeric coordinate array in each style. The original 512-token conditions remain the primary results. Both prompts and both denominator counts are unchanged in the primary table.
+
+## 2026-12-14T22:01:24Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | IU-Xray test_explicit | raw | 607 | 95.88 | – | 56.90 | – | 97.66 | 75.73 | – | – |
+| Qwen3.5-9B | IU-Xray test_explicit | structured | 607 | 95.72 | – | 50.68 | – | 98.20 | 72.92 | – | – |
+
+Qwen3.5-9B IU-Xray raw at 512 tokens · 2/607 unparsed, 0 at cap.
+
+Qwen3.5-9B IU-Xray structured at 512 tokens · 0/607 unparsed, 0 at cap, 607 format-valid.
