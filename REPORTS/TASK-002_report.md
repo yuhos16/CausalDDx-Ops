@@ -652,3 +652,14 @@ On 29,002 negative annotations, the change in correct exclusions is +8,002 from 
 
 
 The 9B SFT policy improved both finding endpoints on the available SkinCon annotations. Its structured positive F1 remained 30.34 percentage points lower for held-out concepts than for seen concepts. The ten-concept holdout applies to project supervision. There is no claim about the pretraining corpus. The prompt-specific MedThinkVQA reversal and the poor DDI results preclude a general conclusion about diagnostic performance. The separate IU-Xray numbers use report-derived labels with 338 study groups. This comparison precedes both RL runs and cannot test the effect of an occlusion reward.
+
+## 2026-12-14T23:19:10Z · SFT-Only metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | VGMED localization_IoU50 | raw | 12574 | 6.64 | – | – | – | – | – | 25.99 | 13.24 |
+| Qwen3.5-9B | VGMED localization_IoU50 | structured | 12574 | 0.00 | – | – | – | – | – | 0.00 | 0.00 |
+
+Qwen3.5-9B VGMED raw at 512 tokens · 2120/12574 unparsed, 0 at cap.
+
+Qwen3.5-9B VGMED structured at 512 tokens · 12574/12574 unparsed, 0 at cap, 12574 format-valid.
