@@ -19,10 +19,10 @@
   "deferred_datasets": [
     "MIMIC-CXR"
   ],
-  "active_task": "TASK-001",
-  "active_status": "COMPLETED",
+  "active_task": "TASK-002",
+  "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-14T21:53:42Z",
+  "last_updated_utc": "2026-12-14T21:53:46Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -65,7 +65,7 @@
     {
       "id": "TASK-002",
       "file": "TASKS/002_sft_and_outcome_grpo_baselines.md",
-      "status": "PENDING"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "TASK-003",

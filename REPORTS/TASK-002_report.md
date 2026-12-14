@@ -1,0 +1,15 @@
+# TASK-002 · Supervised and reinforcement learning baselines
+
+**IN_PROGRESS on the provisional cohort.** The full requested data mix and patient-level independence cannot yet be certified. The same training JSONL is frozen for all three available-data controls. The research question is whether the two endpoints move in opposite directions. We report the observed effects regardless of sign.
+
+## Initial handoff
+
+- Source code 8740695. Roots `/225045038/CausalDDx` and `/225045038/models`. GPU 0–7 are finishing the length and coordinate controls and IU-Xray baselines for the matched comparisons. Frozen vision extraction and training follow on the same eight cards.
+- Training has 47,651 rows, including 45,000 Derm1M, 2,181 SkinCon and 470 IU-Xray. Validation has 515. The cohort has 130 unique lowercase observation strings across sources. See the [audited data inventory](../INVENTORY/DATASETS.md). Both backbone tokenization checks passed. No prior performance was used to choose a checkpoint.
+- Local training manifest SHA-256 `4919413e07ab930e66d5ba40eae90f3decfb8fe3e2fddb1aa0c058104252d4c7`. No input text or response contains the ten held-out terms or their filtered aliases. The official Derm7pt download returned `HTTP/1.1 401 Unauthorized`. This excludes its training, validation and evaluation endpoints. SkinCon grouping uses image content. Report-derived IU-Xray labels are weak. See [task 001](TASK-001_report.md) for unrestricted and restricted resource status.
+- Planned common 9B setup uses BF16 and rank-32 LoRA with alpha 64, a frozen visual encoder, three SFT epochs, global batch 64, and a constant learning rate of 0.0002. ZeRO-2 partitions optimizer state. The fixed-size final batch resamples 29 examples per epoch. All runs use the 70-hour guard. Checkpoints are local.
+- Each GRPO branch starts from the same final SFT adapter. Four vLLM replicas generate eight samples each for 32 prompts globally at temperature 0.8 with a 512-token cap. Four training ranks update the policy with learning rate 0.000005, KL coefficient 0.02 and 2,000 steps per branch. The rollout queue is one update deep. Clipped ratios use stored sampling log probabilities.
+- The outcome branch uses exact case-insensitive answer accuracy and 0.1 for parseable format. The occlusion branch adds a token-localized, group-normalized step signal with weight 0.5. Each log ratio sums evidence-token log probabilities under the fixed SFT reference on original versus normalized gray inputs. The two conditions share the same textual prefix and completion. No sign reversal is applied to absent findings.
+- Training curves include positive F1 and negative specificity on fixed, presampled SkinCon validation queries. Final metrics query all 48 findings separately on every test image. For MedThinkVQA majority voting, take prefixes of lengths 1, 2, 4, 8 and 16 from each 16-sample group. Invalid votes abstain and ties go to the earliest valid sample. A case with no valid vote is incorrect.
+
+No checkpoint or training outcome is claimed in this opening entry.
