@@ -55,3 +55,23 @@ torchrun: error: ambiguous option: --run could match --run-path, --run_path
 ## 2026-12-14 22:11 UTC · IN_PROGRESS · SFT ranks launched, 9B projected feature cache complete
 
 Code f9023b8 uses --experiment for SFT, eliminating the ambiguous abbreviation. All eight worker ranks launched. The 9B frozen projection pass completed all 47,651 training and 515 validation samples, with 8,082,824 and 102,476 projected tokens respectively. The local cache has 128 training and 8 validation chunks plus 222 distinct blank grids. Training starts with a checkpoint and reload test. Code 019cab9 independently recomputed 250,060 zero-shot and follow-up predictions from 144 shards. All 44 public metric rows agree, including the exploratory VGMED condition. There are 62 passing tests.
+
+## 2026-12-14 22:12 UTC · BLOCKED · ValueError: Native projector mismatch, relative error 0.07444644719362259, mean cosine 0.9980943202972412
+
+Qwen3.5-9B native BF16 visual audit before training, all ranks on RTX 4090 and Transformers 5.5.0.dev0. The visual cache differs from a native projector pass on at least one case. No optimizer step has been run. The acceptance test remains unchanged. Investigating the source of the difference.
+
+```text
+[rank4]: Traceback (most recent call last):
+[rank4]:   File "/225045038/CausalDDx/scripts/train_sft.py", line 302, in <module>
+[rank4]:     sys.exit(main())
+[rank4]:              ^^^^^^
+[rank4]:   File "/225045038/CausalDDx/scripts/train_sft.py", line 149, in main
+[rank4]:     check = verify_embedding(net, train, val, model["local_path"])
+[rank4]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+[rank4]:     return func(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/225045038/CausalDDx/scripts/train_sft.py", line 60, in verify_embedding
+[rank4]:     raise ValueError(
+[rank4]: ValueError: Native projector mismatch, relative error 0.07444644719362259, mean cosine 0.9980943202972412
+```
