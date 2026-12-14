@@ -257,3 +257,16 @@ Qwen3.5-9B VGMED structured at 512 tokens · 12573/12574 unparsed, 39 at cap, 11
 The 9B original structured VGMED condition yielded a parseable coordinate answer in only 1 of 12,574 predictions despite 11,625 valid traces. Its localization score is dominated by format failure. The original prompt and full denominator remain unchanged. A separate exploratory coordinate-specific sensitivity check will explicitly request a numeric array in the answer. This was designed after inspecting outputs. It does not replace the primary comparison. The published VGMED files lack binary answer keys. The Acc column for this task is best-box IoU ≥ 0.50, with missing and invalid predictions treated as zero.
 
 Code revision 901bae5 adds the frozen-vision feature and LoRA training pipeline, including a tested timeout path that returns exit 75 instead of launching the next job on an incomplete checkpoint. 43 tests passed. Native Qwen input IDs, image grids and M-RoPE indices matched on 40 corpus examples. The 9B training manifest has 16,186,514 tokens including 8,082,824 visual tokens. This is preflight only. No SFT or RL result is claimed yet.
+
+## 2026-12-14T21:33:52Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | MedThinkVQA test_2048 | raw | 720 | 41.25 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test_2048 | structured | 720 | 40.42 | – | – | – | – | – | – | – |
+
+Qwen3.5-9B MedThinkVQA raw at 2048 tokens · 3/720 unparsed, 12 at cap.
+
+Qwen3.5-9B MedThinkVQA structured at 2048 tokens · 21/720 unparsed, 21 at cap, 601 format-valid.
+
+The 2,048-token sensitivity check uses the same 720 cases, all original image views, order and prompts as the 512-token condition. It was run because many unconstrained answers hit the generation cap. Do not select the better condition per case.

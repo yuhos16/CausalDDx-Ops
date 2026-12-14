@@ -17,3 +17,5 @@ timestamp_utc,task_id,method,backbone,dataset,split,acc,bacc,macro_f1,mal_sens,n
 2026-12-14T21:24:10Z,TASK-001,Zero-shot-structured,Qwen3.5-9B,SkinCon,test_content_grouped,0.61622807,,0.13991090,,0.59692435,0.23186161,,"n=31008, cap=512, f21e66256f8e, unparsed=2302, length=2302, 646 images x 48 findings, patient grouping unavailable"
 2026-12-14T21:31:06Z,TASK-001,Zero-shot-raw,Qwen3.5-9B,VGMED,localization_IoU50,0.20566248,,,,,,0.39398759,"n=12574, cap=512, ad88bb3e36ce, unparsed=1845, length=254, best-box IoU>=.50, mean IoU=0.227170, box-center pointing, no yes/no keys"
 2026-12-14T21:31:06Z,TASK-001,Zero-shot-structured,Qwen3.5-9B,VGMED,localization_IoU50,0.00000000,,,,,,0.00007953,"n=12574, cap=512, ad88bb3e36ce, unparsed=12573, length=39, best-box IoU>=.50, mean IoU=0.000019, box-center pointing, no yes/no keys"
+2026-12-14T21:33:52Z,TASK-001,Zero-shot-raw,Qwen3.5-9B,MedThinkVQA,test_2048,0.41250000,,,,,,,"n=720, cap=2048, f640e5e9204c, unparsed=3, length=12"
+2026-12-14T21:33:52Z,TASK-001,Zero-shot-structured,Qwen3.5-9B,MedThinkVQA,test_2048,0.40416667,,,,,,,"n=720, cap=2048, f640e5e9204c, unparsed=21, length=21"
