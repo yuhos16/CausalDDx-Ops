@@ -288,3 +288,20 @@ The 4B eager read reduced model loading on rank 2 from 44.70 to 14.59 seconds. B
 ```text
 ERROR 12-14 21:34:27 [gpt_oss_triton_kernels_moe.py:61] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: module 'triton.language' has no attribute 'constexpr_function'
 ```
+
+## 2026-12-14T21:47:50Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-4B | SkinCon test_content_grouped | raw | 31008 | 38.05 | – | 12.52 | – | 33.88 | 17.06 | – | – |
+| Qwen3.5-4B | SkinCon test_content_grouped | structured | 31008 | 54.09 | – | 14.47 | – | 51.16 | 21.36 | – | – |
+
+Qwen3.5-4B SkinCon raw at 512 tokens · 23/31008 unparsed, 4 at cap.
+
+Qwen3.5-4B SkinCon structured at 512 tokens · 10/31008 unparsed, 10 at cap, 30964 format-valid.
+
+The [VGMED paper](https://arxiv.org/pdf/2603.14323) in §2 describes 13,962 image–region pairs and measures attention alignment. The pinned public release has only 12,574 nonempty boxes in the localization file. No negatives have been inferred from the difference. Box-center pointing is an output-based diagnostic separate from the planned attention-map measurements.
+
+The official [Derm7pt data portal](https://derm.cs.sfu.ca/Download.html) still requires a password request. The [authors' processing code](https://github.com/jeremykawahara/derm7pt) establishes official train, valid and test row indices. Code 5862fa8 includes a conditional importer, paired-image prompts and distinct five-way diagnosis and seven-criterion evaluations. The mappings and disjoint-split checks have fixture tests only. MedGemma and DermLIP remain gated. There is no new HF credential. No restricted benchmark or model results are imputed.
+
+The expanded suite has 56 passing tests. A separate CPU interoperability check loaded all 128 target module pairs from the exact PEFT 9B architecture through the vLLM weight mapper. On all 47,651 provisional training examples the tokenizer aligned 89,135 of 89,135 labeled observation spans to target-token boundaries. This tests the reference corpus only. Alignment on model-generated text will be recorded during GRPO.
