@@ -54,3 +54,11 @@ Public files and links are now under `/225045038/CausalDDx/data`. Only the data 
 - VGMED attributes and localization have question and organ label fields, but no explicit yes/no answer field. Verify the accuracy protocol in the code repository before scoring.
 - Derm7pt archive request failed with `HTTP/1.1 401 Unauthorized` at https://derm.cs.sfu.ca/restricted/release_v0.zip.
 - The initial MedThinkVQA download returned `curl: (28) Operation timed out after 90001 milliseconds with 20475556 out of 607574657 bytes received`. Resumable range requests recovered the full file and verified SHA-256.
+
+## 06:29 UTC · Verification and handoff
+
+- VGMED archive SHA-256 matched the dataset revision. Verified 25,619 referenced image and mask files, with no missing paths or shape conflicts. Attribute and localization files each contain 13,962 aligned records, including 1,388 without bounding boxes or masks. VGMED row allocations keep byte-identical images together.
+- MedThinkVQA quality checks initially failed exact free-text equality and unique choice matching. For 47 cases the free-text answer differs from the selected option text. In eight cases two options repeat the keyed choice text. All 720 official letter keys are valid. No replacement labels or exclusions were applied. Local index files preserve both findings for review.
+- DDI preflight uses only image references for input. Target values come from the original archive metadata. Each worker receives 82 rows. MedThinkVQA inputs exclude reference findings, captions, answer and discussion.
+- GitHub HTTPS and SSH were retried. Same errors as above, including for the dedicated server key. Remote Ops was still at d895d4e, TASK-001 PENDING, at last fetch. This report records local progress during the access failure.
+- Next steps after access is restored: reconcile remote state, read SERVER_RULES.md, publish the task claim, run official discovery and core tests, then prepare missing exact backbones, resolve split definitions and run guarded evaluation. No metrics, GPU runs, checkpoints or TASK-002 work are claimed.
