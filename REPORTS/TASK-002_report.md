@@ -534,3 +534,20 @@ Qwen3.5-9B MedThinkVQA structured at 512 tokens · 720/720 unparsed, 0 at cap, 7
 ### DDI output audit for SFT-only
 
 All 656 structured outputs met the syntax checks. Of these, 478 failed the required binary decision parser, with zero length-capped traces. The model often returned a diagnosis name instead of a binary label. Of the 178 recognized decisions, 159 were benign and 19 were malignant. The raw prompt yielded 578 malignant, 70 benign and 8 unparsed responses. Disease names were never converted into binary labels after observing the results. Counts describe model outputs only.
+
+## 2026-12-14T23:06:08Z · SFT-Only metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | Fitzpatrick17k ood_3k | raw | 3000 | 70.27 | 70.27 | 68.46 | 94.80 | – | – | – | – |
+| Qwen3.5-9B | Fitzpatrick17k ood_3k | structured | 3000 | 37.93 | 37.93 | 39.33 | 5.20 | – | – | – | – |
+
+Qwen3.5-9B Fitzpatrick17k raw at 512 tokens · 9/3000 unparsed, 0 at cap.
+
+Qwen3.5-9B Fitzpatrick17k structured at 512 tokens · 1313/3000 unparsed, 0 at cap, 3000 format-valid.
+
+### MedThinkVQA output audit and voting analysis plan
+
+The SFT-only raw prompt returned a valid answer option for all 720 questions and got 304 right (42.22%). Predictions by option A through E were 112, 132, 144, 181 and 151. Structured outputs had 720 nonempty answer fields and 720 valid traces. None of these answers were parsed as a letter choice under the original rules. The resulting zero accuracy reflects failure to return the requested label, so it does not measure how often a textual diagnosis might have matched an option. No label mapping or post-hoc rescoring is used.
+
+Before beginning GRPO, we retain the specified structured voting analysis for the 2,000-step outcome policy and add a clearly separated raw-prompt sensitivity analysis. Each uses 16 nested draws per case at temperature 0.8 and N = 1, 2, 4, 8 and 16, identical case seeds, 512 tokens and the corresponding original prediction parser. We will report no-valid-answer counts at every budget and the paired changes from the first sampled answer. The raw condition uses the original raw prompt and its normal model termination. These two curves are reported separately even if one is entirely unparseable.

@@ -49,3 +49,5 @@ timestamp_utc,task_id,method,backbone,dataset,split,acc,bacc,macro_f1,mal_sens,n
 2026-12-14T23:04:43Z,TASK-002,SFT-Only-structured,Qwen3.5-9B,DDI,V-VI,0.19323671,0.16214623,0.24891439,0.10416667,,,,"n=207, cap=512, b2d623922926"
 2026-12-14T23:05:23Z,TASK-002,SFT-Only-raw,Qwen3.5-9B,MedThinkVQA,test,0.42222222,,,,,,,"n=720, cap=512, 9781e0f7dd23, unparsed=0, length=0"
 2026-12-14T23:05:23Z,TASK-002,SFT-Only-structured,Qwen3.5-9B,MedThinkVQA,test,0.00000000,,,,,,,"n=720, cap=512, 9781e0f7dd23, unparsed=720, length=0"
+2026-12-14T23:06:08Z,TASK-002,SFT-Only-raw,Qwen3.5-9B,Fitzpatrick17k,ood_3k,0.70266667,0.70266667,0.68457520,0.94800000,,,,"n=3000, cap=512, 36397ac13eb8, unparsed=9, length=0"
+2026-12-14T23:06:08Z,TASK-002,SFT-Only-structured,Qwen3.5-9B,Fitzpatrick17k,ood_3k,0.37933333,0.37933333,0.39334930,0.05200000,,,,"n=3000, cap=512, 36397ac13eb8, unparsed=1313, length=0"
