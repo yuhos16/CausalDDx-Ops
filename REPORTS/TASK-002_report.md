@@ -30,3 +30,24 @@ Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-14T21
 | 7 | 74.80 | 74.82 | 74.82 | 5.67 | 76.56 | 0 |
 
 The first window includes environment discovery, model startup, Qwen baselines, warmup and the scheduled 4B follow-up jobs. No keepalive load was used. Reproduce the measurement with `scripts/summarize_gpus.py` and the local GPU CSV. See code 55988de for the [baseline runbook](https://github.com/yuhos16/CausalDDx/blob/55988de/docs/BASELINE_EXECUTION.md). The milestone includes 58 passing tests across the full codebase and the GPU audit test.
+
+## 2026-12-14 22:10 UTC · BLOCKED · torchrun: error: ambiguous option: --run could match --run-path, --run_path
+
+All eight Qwen3.5-9B visual workers exited 0. The first SFT launch stopped in the torchrun CLI parser before rank creation. Environment Python 3.12 and PyTorch 2.10.0. No update or checkpoint was written. Full launcher output follows.
+
+```text
+/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+usage: torchrun [-h] [--nnodes NNODES] [--nproc-per-node NPROC_PER_NODE] [--rdzv-backend RDZV_BACKEND]
+                [--rdzv-endpoint RDZV_ENDPOINT] [--rdzv-id RDZV_ID] [--rdzv-conf RDZV_CONF] [--standalone]
+                [--max-restarts MAX_RESTARTS] [--monitor-interval MONITOR_INTERVAL]
+                [--start-method {spawn,fork,forkserver}] [--event-log-handler EVENT_LOG_HANDLER] [--role ROLE] [-m]
+                [--no-python] [--run-path] [--log-dir LOG_DIR] [-r REDIRECTS] [-t TEE]
+                [--local-ranks-filter LOCAL_RANKS_FILTER] [--duplicate-stdout-filters DUPLICATE_STDOUT_FILTERS]
+                [--duplicate-stderr-filters DUPLICATE_STDERR_FILTERS] [--node-rank NODE_RANK]
+                [--master-addr MASTER_ADDR] [--master-port MASTER_PORT] [--local-addr LOCAL_ADDR]
+                [--logs-specs LOGS_SPECS] [--numa-binding {node,socket,exclusive,core-complex}]
+                [--signals-to-handle SIGNALS_TO_HANDLE] [--virtual-local-rank]
+                training_script ...
+torchrun: error: ambiguous option: --run could match --run-path, --run_path
+```
