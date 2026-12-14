@@ -305,3 +305,18 @@ The [VGMED paper](https://arxiv.org/pdf/2603.14323) in §2 describes 13,962 imag
 The official [Derm7pt data portal](https://derm.cs.sfu.ca/Download.html) still requires a password request. The [authors' processing code](https://github.com/jeremykawahara/derm7pt) establishes official train, valid and test row indices. Code 5862fa8 includes a conditional importer, paired-image prompts and distinct five-way diagnosis and seven-criterion evaluations. The mappings and disjoint-split checks have fixture tests only. MedGemma and DermLIP remain gated. There is no new HF credential. No restricted benchmark or model results are imputed.
 
 The expanded suite has 56 passing tests. A separate CPU interoperability check loaded all 128 target module pairs from the exact PEFT 9B architecture through the vLLM weight mapper. On all 47,651 provisional training examples the tokenizer aligned 89,135 of 89,135 labeled observation spans to target-token boundaries. This tests the reference corpus only. Alignment on model-generated text will be recorded during GRPO.
+
+## Paired SkinCon prompt differences
+
+The comparison is structured minus raw, in percentage points. Intervals are percentile estimates from 10,000 paired bootstrap replicates with seed 2027. Resampling all 48 questions together within each of the 644 content groups avoids counting the 31,008 prompts as independent patients. Intervals do not reflect training seed or subject-level uncertainty.
+
+| Qwen3.5 | Concepts | Queries | Positive F1 change [95% interval] | Negative specificity change [95% interval] |
+|---|---|---:|---:|---:|
+| 4B | all | 31008 | +4.31 [+4.07, +4.56] | +17.28 [+16.63, +17.95] |
+| 4B | seen | 24548 | +4.44 [+4.19, +4.70] | +17.64 [+16.95, +18.35] |
+| 4B | unseen | 6460 | +2.90 [+2.36, +3.44] | +16.00 [+14.90, +17.13] |
+| 9B | all | 31008 | -4.39 [-4.87, -3.92] | -7.04 [-7.71, -6.37] |
+| 9B | seen | 24548 | -4.33 [-4.84, -3.83] | -6.64 [-7.34, -5.91] |
+| 9B | unseen | 6460 | -3.42 [-4.22, -2.62] | -8.51 [-9.54, -7.48] |
+
+These paired effects go in opposite directions across model sizes. Both prompts remain in the comparison. See the [cohort inventory](../INVENTORY/DATASETS.md) for checks on duplicate content and held-out terms.
