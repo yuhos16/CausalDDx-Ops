@@ -163,3 +163,127 @@ All downstream comparisons start from the final step 2,235, including SFT-only t
 ### Separating reversals and invalid answers
 
 In the 9B zero-shot control, the structured prompt reduced SkinCon negative specificity by 7.04 points compared with the raw prompt. There were 29,002 negative annotations. The raw-to-structured switch changed 1,355 correct exclusions to present and 965 present responses to correct exclusions, a net change of -390. Another 1,653 correct exclusions became unparsable and 0 changed in the opposite direction, a net change of -1,653. The conservative score therefore has a substantial formatting component. A drop alone cannot establish that the model more often asserted a finding. See code b94f7ec for the paired decomposition used below. All 85 tests passed before adapter evaluation.
+
+## 2026-12-14 22:58 UTC · BLOCKED · IndexError: list index out of range
+
+Evaluating the final 9B SFT LoRA on vLLM 0.17.1, PyTorch 2.10.0, Python 3.12 and eight RTX 4090 GPUs. All eight engines failed during warmup before any predictions were written. The full rank-zero worker and parent tracebacks follow. The final step 2235 checkpoint remains verified and intact.
+
+```text
+(EngineCore_DP0 pid=58114) Traceback (most recent call last):
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+(EngineCore_DP0 pid=58114)     self.run()
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/multiprocessing/process.py", line 108, in run
+(EngineCore_DP0 pid=58114)     self._target(*self._args, **self._kwargs)
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1104, in run_engine_core
+(EngineCore_DP0 pid=58114)     raise e
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1090, in run_engine_core
+(EngineCore_DP0 pid=58114)     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore_DP0 pid=58114)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore_DP0 pid=58114)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=58114)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 834, in __init__
+(EngineCore_DP0 pid=58114)     super().__init__(
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 120, in __init__
+(EngineCore_DP0 pid=58114)     num_gpu_blocks, num_cpu_blocks, kv_cache_config = self._initialize_kv_caches(
+(EngineCore_DP0 pid=58114)                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore_DP0 pid=58114)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=58114)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 279, in _initialize_kv_caches
+(EngineCore_DP0 pid=58114)     self.model_executor.initialize_from_config(kv_cache_configs)
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 118, in initialize_from_config
+(EngineCore_DP0 pid=58114)     compilation_times: list[float] = self.collective_rpc("compile_or_warm_up_model")
+(EngineCore_DP0 pid=58114)                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/uniproc_executor.py", line 76, in collective_rpc
+(EngineCore_DP0 pid=58114)     result = run_method(self.driver_worker, method, args, kwargs)
+(EngineCore_DP0 pid=58114)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/serial_utils.py", line 459, in run_method
+(EngineCore_DP0 pid=58114)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=58114)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore_DP0 pid=58114)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=58114)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 530, in compile_or_warm_up_model
+(EngineCore_DP0 pid=58114)     cuda_graph_memory_bytes = self.model_runner.capture_model()
+(EngineCore_DP0 pid=58114)                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore_DP0 pid=58114)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=58114)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu_model_runner.py", line 5363, in capture_model
+(EngineCore_DP0 pid=58114)     self._capture_cudagraphs(
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu_model_runner.py", line 5456, in _capture_cudagraphs
+(EngineCore_DP0 pid=58114)     dummy_run(
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore_DP0 pid=58114)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=58114)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu_model_runner.py", line 4933, in _dummy_run
+(EngineCore_DP0 pid=58114)     with self.maybe_dummy_run_with_lora(
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/contextlib.py", line 137, in __enter__
+(EngineCore_DP0 pid=58114)     return next(self.gen)
+(EngineCore_DP0 pid=58114)            ^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/lora_model_runner_mixin.py", line 254, in maybe_dummy_run_with_lora
+(EngineCore_DP0 pid=58114)     with (
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/contextlib.py", line 137, in __enter__
+(EngineCore_DP0 pid=58114)     return next(self.gen)
+(EngineCore_DP0 pid=58114)            ^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/lora_model_runner_mixin.py", line 224, in maybe_select_dummy_loras
+(EngineCore_DP0 pid=58114)     self._set_active_loras(
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/lora_model_runner_mixin.py", line 67, in _set_active_loras
+(EngineCore_DP0 pid=58114)     self.lora_manager.set_active_adapters(lora_requests, lora_mapping)
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/lora/worker_manager.py", line 166, in set_active_adapters
+(EngineCore_DP0 pid=58114)     self._apply_adapters(requests)
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/lora/worker_manager.py", line 253, in _apply_adapters
+(EngineCore_DP0 pid=58114)     self.add_adapter(lora)
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/lora/worker_manager.py", line 288, in add_adapter
+(EngineCore_DP0 pid=58114)     self._adapter_manager.activate_adapter(lora_request.lora_int_id)
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/lora/model_manager.py", line 848, in activate_adapter
+(EngineCore_DP0 pid=58114)     result = super().activate_adapter(lora_id)
+(EngineCore_DP0 pid=58114)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/lora/model_manager.py", line 258, in activate_adapter
+(EngineCore_DP0 pid=58114)     module.set_lora(
+(EngineCore_DP0 pid=58114)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/lora/layers/column_parallel_linear.py", line 268, in set_lora
+(EngineCore_DP0 pid=58114)     if (lora_a_i := lora_a[i]) is not None:
+(EngineCore_DP0 pid=58114)                     ~~~~~~^^^
+(EngineCore_DP0 pid=58114) IndexError: list index out of range
+[rank0]:[W1214 22:58:43.711733003 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/eval_zeroshot.py", line 459, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/225045038/CausalDDx/scripts/eval_zeroshot.py", line 414, in main
+    return run(args)
+           ^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/eval_zeroshot.py", line 376, in run
+    processor, llm = load_engine(args, entry)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/eval_zeroshot.py", line 134, in load_engine
+    llm = LLM(
+          ^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/entrypoints/llm.py", line 379, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 177, in from_engine_args
+    return cls(
+           ^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 111, in __init__
+    self.engine_core = EngineCoreClient.make_client(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 98, in make_client
+    return SyncMPClient(vllm_config, executor_class, log_stats)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 734, in __init__
+    super().__init__(
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 569, in __init__
+    with launch_core_engines(
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 951, in launch_core_engines
+    wait_for_engine_startup(
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1010, in wait_for_engine_startup
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+```

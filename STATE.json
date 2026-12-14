@@ -20,9 +20,9 @@
     "MIMIC-CXR"
   ],
   "active_task": "TASK-002",
-  "active_status": "IN_PROGRESS",
+  "active_status": "BLOCKED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-14T22:56:59Z",
+  "last_updated_utc": "2026-12-14T22:58:59Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -78,7 +78,7 @@
     {
       "id": "TASK-002",
       "file": "TASKS/002_sft_and_outcome_grpo_baselines.md",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "runs": {
         "q9_sft_open_v1": {
           "last_step": 2235,
