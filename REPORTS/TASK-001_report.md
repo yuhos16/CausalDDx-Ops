@@ -212,3 +212,16 @@ Qwen3.5-9B MedThinkVQA raw at 512 tokens · 319/720 unparsed, 681 at cap.
 Qwen3.5-9B MedThinkVQA structured at 512 tokens · 66/720 unparsed, 66 at cap, 563 format-valid.
 
 All DDI and MedThinkVQA IDs were scored once per condition. The 9B structured DDI result includes 106 unclosed outputs at the token cap. No numerical advantage is assumed for the structured prompt. In 12 consecutive 10-second telemetry samples starting 21:08:42 UTC, per-GPU compute utilization averaged 99.7–100%. Model loading and compilation intervals are excluded from this two-minute summary and included in the local log. Next in the same running job are Fitzpatrick17k OOD, SkinCon, VGMED localization, then the longer MedThinkVQA sensitivity run.
+
+## 2026-12-14T21:13:06Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | Fitzpatrick17k ood_3k | raw | 3000 | 72.83 | 72.83 | 72.02 | 55.73 | – | – | – | – |
+| Qwen3.5-9B | Fitzpatrick17k ood_3k | structured | 3000 | 68.30 | 68.30 | 70.40 | 54.87 | – | – | – | – |
+
+Qwen3.5-9B Fitzpatrick17k raw at 512 tokens · 0/3000 unparsed, 4 at cap.
+
+Qwen3.5-9B Fitzpatrick17k structured at 512 tokens · 233/3000 unparsed, 233 at cap, 2396 format-valid.
+
+The 45K Derm1M cohort is fixed. See INVENTORY/DATASETS.md for the checksums, selection and limitations. Unlike the planning estimate of 130 concepts, this release contains 134 raw terms including noisy annotations. The filtered training set retains 115 finding names after unseen-concept exclusions. The exact ontology and patient group restrictions require independent confirmation. The 9B job is evaluating all 646 × 48 SkinCon pairs under both prompts.
