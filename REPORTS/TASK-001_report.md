@@ -191,3 +191,24 @@ Qwen3.5-4B MedThinkVQA raw at 512 tokens · 441/720 unparsed, 638 at cap.
 Qwen3.5-4B MedThinkVQA structured at 512 tokens · 273/720 unparsed, 273 at cap, 370 format-valid.
 
 All 22 tests passed, including backward and parser regression tests. Scoring uses complete ID joins against the held-out answer file. The raw parser prioritizes explicit verdicts or a final stand-alone choice letter. Structured scoring requires exactly one closed answer element. Format validity is audited separately. Unparsed outputs count as errors on the full denominator. The primary MedThinkVQA figures are strongly affected by truncation. A separate increased decode budget is queued for both models.
+
+## 2026-12-14T21:10:50Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | DDI full_ood_656 | raw | 656 | 75.30 | 64.56 | 65.48 | 42.11 | – | – | – | – |
+| Qwen3.5-9B | DDI V-VI | raw | 207 | 71.50 | 58.18 | 58.45 | 33.33 | – | – | – | – |
+| Qwen3.5-9B | DDI full_ood_656 | structured | 656 | 54.57 | 53.76 | 55.73 | 52.05 | – | – | – | – |
+| Qwen3.5-9B | DDI V-VI | structured | 207 | 52.66 | 48.82 | 52.13 | 41.67 | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test | raw | 720 | 23.61 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test | structured | 720 | 37.36 | – | – | – | – | – | – | – |
+
+Qwen3.5-9B DDI raw at 512 tokens · 0/656 unparsed, 0 at cap.
+
+Qwen3.5-9B DDI structured at 512 tokens · 106/656 unparsed, 106 at cap, 476 format-valid.
+
+Qwen3.5-9B MedThinkVQA raw at 512 tokens · 319/720 unparsed, 681 at cap.
+
+Qwen3.5-9B MedThinkVQA structured at 512 tokens · 66/720 unparsed, 66 at cap, 563 format-valid.
+
+All DDI and MedThinkVQA IDs were scored once per condition. The 9B structured DDI result includes 106 unclosed outputs at the token cap. No numerical advantage is assumed for the structured prompt. In 12 consecutive 10-second telemetry samples starting 21:08:42 UTC, per-GPU compute utilization averaged 99.7–100%. Model loading and compilation intervals are excluded from this two-minute summary and included in the local log. Next in the same running job are Fitzpatrick17k OOD, SkinCon, VGMED localization, then the longer MedThinkVQA sensitivity run.
