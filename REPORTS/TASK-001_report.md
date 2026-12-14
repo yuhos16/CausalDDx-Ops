@@ -399,3 +399,18 @@ The exploratory prompt explicitly requested one numeric coordinate array in each
 Qwen3.5-9B IU-Xray raw at 512 tokens · 2/607 unparsed, 0 at cap.
 
 Qwen3.5-9B IU-Xray structured at 512 tokens · 0/607 unparsed, 0 at cap, 607 format-valid.
+
+## 2026-12-14T22:02:20Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | DDI full_ood_656_2048 | raw | 656 | 75.76 | 65.25 | 66.19 | 43.27 | – | – | – | – |
+| Qwen3.5-9B | DDI V-VI_2048 | raw | 207 | 72.95 | 59.85 | 60.25 | 35.42 | – | – | – | – |
+| Qwen3.5-9B | DDI full_ood_656_2048 | structured | 656 | 57.32 | 56.94 | 57.77 | 56.14 | – | – | – | – |
+| Qwen3.5-9B | DDI V-VI_2048 | structured | 207 | 55.56 | 51.43 | 53.75 | 43.75 | – | – | – | – |
+
+Qwen3.5-9B DDI raw at 2048 tokens · 0/656 unparsed, 0 at cap.
+
+Qwen3.5-9B DDI structured at 2048 tokens · 85/656 unparsed, 85 at cap, 487 format-valid.
+
+At the same temperature, model, inputs and template, changes in maximum length can alter batching. Different engine batch shapes can change the greedy result even if a case never hits the cap. These comparisons are descriptive.
