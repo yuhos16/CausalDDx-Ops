@@ -51,3 +51,7 @@ usage: torchrun [-h] [--nnodes NNODES] [--nproc-per-node NPROC_PER_NODE] [--rdzv
                 training_script ...
 torchrun: error: ambiguous option: --run could match --run-path, --run_path
 ```
+
+## 2026-12-14 22:11 UTC · IN_PROGRESS · SFT ranks launched, 9B projected feature cache complete
+
+Code f9023b8 uses --experiment for SFT, eliminating the ambiguous abbreviation. All eight worker ranks launched. The 9B frozen projection pass completed all 47,651 training and 515 validation samples, with 8,082,824 and 102,476 projected tokens respectively. The local cache has 128 training and 8 validation chunks plus 222 distinct blank grids. Training starts with a checkpoint and reload test. Code 019cab9 independently recomputed 250,060 zero-shot and follow-up predictions from 144 shards. All 44 public metric rows agree, including the exploratory VGMED condition. There are 62 passing tests.
