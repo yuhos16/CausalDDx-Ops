@@ -126,18 +126,18 @@ The step 800 PEFT files passed a CPU load through the installed vLLM Qwen3.5 map
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-14T23:14:24 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-14T23:24:24 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 74.20 | 72.38 | 79.56 | 7.17 | 68.31 | 0 |
-| 1 | 74.45 | 72.36 | 80.40 | 7.33 | 68.57 | 0 |
-| 2 | 74.34 | 72.60 | 80.34 | 7.33 | 68.23 | 0 |
-| 3 | 74.74 | 71.80 | 80.55 | 7.17 | 68.84 | 0 |
-| 4 | 73.87 | 70.97 | 80.34 | 7.33 | 68.07 | 0 |
-| 5 | 74.45 | 69.86 | 79.72 | 7.17 | 68.92 | 0 |
-| 6 | 74.43 | 72.53 | 80.72 | 7.17 | 68.04 | 0 |
-| 7 | 74.21 | 71.45 | 79.40 | 7.33 | 68.11 | 0 |
+| 0 | 74.78 | 72.38 | 81.56 | 7.17 | 69.73 | 0 |
+| 1 | 75.19 | 72.36 | 83.12 | 7.33 | 70.17 | 0 |
+| 2 | 75.18 | 72.60 | 82.96 | 7.33 | 69.82 | 0 |
+| 3 | 75.49 | 71.80 | 83.11 | 7.17 | 70.52 | 0 |
+| 4 | 74.80 | 70.97 | 83.17 | 7.33 | 69.72 | 0 |
+| 5 | 75.38 | 69.86 | 83.54 | 7.17 | 70.48 | 0 |
+| 6 | 74.88 | 72.53 | 82.55 | 7.17 | 69.53 | 0 |
+| 7 | 75.12 | 71.45 | 82.59 | 7.33 | 69.75 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
@@ -674,3 +674,27 @@ Qwen3.5-9B VGMED structured at 512 tokens · 12574/12574 unparsed, 0 at cap, 125
 Qwen3.5-9B VGMED raw at 512 tokens · 110/12574 unparsed, 0 at cap.
 
 Qwen3.5-9B VGMED structured at 512 tokens · 8185/12574 unparsed, 0 at cap, 12574 format-valid.
+
+### Output audit · Qwen3.5-9B · SFT-Only
+
+Recomputed 122,278 predictions from 56 shards and matched all 16 leaderboard rows including input identities, prediction digests, denominators and numerical values. Each table row below uses one structured output per question. Missing includes empty or ambiguous answer fields. Unrecognized means a unique nonempty value failed the original label or coordinate parser. The two columns sum to all unparsed outputs. The last column overlaps those totals.
+
+| Task | Questions | Format valid | Missing | Unrecognized | Unparsed despite valid format |
+|---|---:|---:|---:|---:|---:|
+| DDI | 656 | 656 | 0 | 478 | 478 |
+| MedThinkVQA | 720 | 720 | 0 | 720 | 720 |
+| Fitzpatrick17k | 3,000 | 3,000 | 0 | 1,313 | 1,313 |
+| SkinCon | 31,008 | 31,008 | 0 | 0 | 0 |
+| IU-Xray | 607 | 607 | 0 | 0 | 0 |
+| VGMED_Box | 12,574 | 12,574 | 0 | 12,574 | 12,574 |
+| VGMED_Box_coords | 12,574 | 12,574 | 0 | 8,185 | 8,185 |
+
+All unparsed responses count as errors. Voting diagnostics, when available, are reported by sample budget separately.
+
+### Training answer audit
+
+The 47,651 examples included 45,000 weak Derm1M diagnosis targets and 2,651 binary finding targets. Exact comparisons after trimming and case folding found no training answer consisting of one option letter A through E, either requested benign/malignant label, or a complete numeric coordinate array. This distribution is consistent with a possible target-vocabulary mismatch. It does not establish which part of adaptation caused any performance change.
+
+An additional review screen flagged three possible placeholders in Derm1M. The source labels are absent, a question mark and indeterminate. This screen cannot establish the error rate in the remaining weak labels. The case IDs remain under the local outputs/answer_space directory. We keep the original frozen cohort across the three arms, including those rows, and recommend adjudication when defining a new cohort. Code in scripts/audit_training_answers.py checks both source digests and reports aggregate counts. The revised test suite passed 92 tests.
+
+The explicit coordinate instruction recovered 4,389 parseable structured VGMED boxes, yielding 9.31% pointing hits and 1.72% of questions with IoU at least 0.5. It reduced raw pointing hits from 25.99% to 24.22%. These are separate, exploratory sensitivity results. All eight rank exit codes were zero. The eight GPUs have switched to the Outcome-GRPO launch with the final immutable SFT adapter.
