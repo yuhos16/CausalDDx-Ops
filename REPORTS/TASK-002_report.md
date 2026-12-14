@@ -386,3 +386,119 @@ Traceback (most recent call last):
     raise RuntimeError(
 RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
 ```
+
+## 2026-12-14 23:01 UTC · BLOCKED · KeyError: 'base_layer'
+
+The projection-restricted worker verified the 8 QKV, 8 attention output, 32 gate/up and 32 down projections. Torch then loaded the old compiled AOT function for the original, incompatible module tree. No predictions were made. The full worker and parent errors are below. An isolated compilation cache will be used for the corrected graph.
+
+```text
+(EngineCore_DP0 pid=60120) INFO 12-14 23:01:16 [decorators.py:465] Directly load AOT compilation from path /root/.cache/vllm/torch_compile_cache/torch_aot_compile/f485ea7832e9c86c838b85013a5911c537aba2032f5e491bc3a7ef256c7c2435/rank_0_0/model
+(EngineCore_DP0 pid=60120) Traceback (most recent call last):
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+(EngineCore_DP0 pid=60120)     self.run()
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/multiprocessing/process.py", line 108, in run
+(EngineCore_DP0 pid=60120)     self._target(*self._args, **self._kwargs)
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1104, in run_engine_core
+(EngineCore_DP0 pid=60120)     raise e
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1090, in run_engine_core
+(EngineCore_DP0 pid=60120)     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore_DP0 pid=60120)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore_DP0 pid=60120)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=60120)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 834, in __init__
+(EngineCore_DP0 pid=60120)     super().__init__(
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 120, in __init__
+(EngineCore_DP0 pid=60120)     num_gpu_blocks, num_cpu_blocks, kv_cache_config = self._initialize_kv_caches(
+(EngineCore_DP0 pid=60120)                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore_DP0 pid=60120)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=60120)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 252, in _initialize_kv_caches
+(EngineCore_DP0 pid=60120)     available_gpu_memory = self.model_executor.determine_available_memory()
+(EngineCore_DP0 pid=60120)                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 136, in determine_available_memory
+(EngineCore_DP0 pid=60120)     return self.collective_rpc("determine_available_memory")
+(EngineCore_DP0 pid=60120)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/uniproc_executor.py", line 76, in collective_rpc
+(EngineCore_DP0 pid=60120)     result = run_method(self.driver_worker, method, args, kwargs)
+(EngineCore_DP0 pid=60120)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/serial_utils.py", line 459, in run_method
+(EngineCore_DP0 pid=60120)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=60120)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore_DP0 pid=60120)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=60120)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 390, in determine_available_memory
+(EngineCore_DP0 pid=60120)     self.model_runner.profile_run()
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu_model_runner.py", line 5308, in profile_run
+(EngineCore_DP0 pid=60120)     hidden_states, last_hidden_states = self._dummy_run(
+(EngineCore_DP0 pid=60120)                                         ^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore_DP0 pid=60120)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=60120)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu_model_runner.py", line 5002, in _dummy_run
+(EngineCore_DP0 pid=60120)     outputs = self.model(
+(EngineCore_DP0 pid=60120)               ^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/compilation/cuda_graph.py", line 223, in __call__
+(EngineCore_DP0 pid=60120)     return self.runnable(*args, **kwargs)
+(EngineCore_DP0 pid=60120)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+(EngineCore_DP0 pid=60120)     return self._call_impl(*args, **kwargs)
+(EngineCore_DP0 pid=60120)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+(EngineCore_DP0 pid=60120)     return forward_call(*args, **kwargs)
+(EngineCore_DP0 pid=60120)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/model_executor/models/qwen3_5.py", line 738, in forward
+(EngineCore_DP0 pid=60120)     hidden_states = self.language_model.model(
+(EngineCore_DP0 pid=60120)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/compilation/decorators.py", line 470, in __call__
+(EngineCore_DP0 pid=60120)     return self.aot_compiled_fn(self, *args, **kwargs)
+(EngineCore_DP0 pid=60120)            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/_dynamo/aot_compile.py", line 124, in __call__
+(EngineCore_DP0 pid=60120)     return self.fn(*args, **kwargs)
+(EngineCore_DP0 pid=60120)            ^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60120)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/model_executor/models/qwen3_next.py", line 1132, in forward
+(EngineCore_DP0 pid=60120)     def forward(
+(EngineCore_DP0 pid=60120) KeyError: 'base_layer'
+[rank0]:[W1214 23:01:17.329328742 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/eval_zeroshot.py", line 462, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/225045038/CausalDDx/scripts/eval_zeroshot.py", line 417, in main
+    return run(args)
+           ^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/eval_zeroshot.py", line 379, in run
+    processor, llm = load_engine(args, entry)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/eval_zeroshot.py", line 134, in load_engine
+    llm = LLM(
+          ^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/entrypoints/llm.py", line 379, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 177, in from_engine_args
+    return cls(
+           ^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 111, in __init__
+    self.engine_core = EngineCoreClient.make_client(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 98, in make_client
+    return SyncMPClient(vllm_config, executor_class, log_stats)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 734, in __init__
+    super().__init__(
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 569, in __init__
+    with launch_core_engines(
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 951, in launch_core_engines
+    wait_for_engine_startup(
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1010, in wait_for_engine_startup
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+```
