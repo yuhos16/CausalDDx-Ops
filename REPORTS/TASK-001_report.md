@@ -97,3 +97,7 @@ derm7pt
 HTTP/1.1 401 Unauthorized
 WWW-Authenticate: Basic realm="7-Point Criteria Skin Database Login"
 ```
+
+## 21:00 UTC · Models
+
+Qwen3.5-9B download and verification finished. Four shard checksums and tensor index match. The first guarded eight-way Qwen3.5-4B run is initializing (DDI and MedThinkVQA).
