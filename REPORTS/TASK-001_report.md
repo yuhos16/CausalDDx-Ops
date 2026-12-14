@@ -101,3 +101,72 @@ WWW-Authenticate: Basic realm="7-Point Criteria Skin Database Login"
 ## 21:00 UTC · Models
 
 Qwen3.5-9B download and verification finished. Four shard checksums and tensor index match. The first guarded eight-way Qwen3.5-4B run is initializing (DDI and MedThinkVQA).
+
+## 21:05 UTC · First eight-way inference checkpoint
+
+- All eight Qwen3.5-4B ranks exited successfully. 656 DDI + 720 MedThinkVQA inputs were each processed twice (raw and structured) for 2,752 predictions. All eight GPUs sampled at 100% compute, 44,728–44,896 MiB in the 21:04:52 UTC snapshot. The CSV series including cold start is retained locally at /225045038/CausalDDx/logs/gpus-20261214.csv. Do not extrapolate one snapshot to the whole session.
+- Qwen3.5-9B initialization started. Both models use greedy decoding, no thinking, 512 tokens per answer, all views. High MedThinkVQA truncation prompted a separate 2,048-token sensitivity run. No test responses were used to change the primary prompt. No synthetic workload counted as research.
+- Isolated DeepSpeed 0.20.3 install and import succeeded in /225045038/.causalddx-local/session/deps without replacing the shared environment. The default OpenCV install lacked libGL. The content audit uses Pillow and SciPy. Headless OpenCV was also verified in that isolated directory.
+- VGMED concurrent ZIP extraction raised a decompression error. A fresh archive SHA-256 check matched fd15be978f2b7102db881613a1c492252ea994e17bfd8b30b7d7668b2f9f5d58. Sequential extraction verified all 12,832 distinct image hashes. The initial cross-source near-duplicate assertion caught two SkinCon candidates touching DDI. They now stay in test only. All disjointness assertions on train/val vs test passed. Patient-level independence remains unverified. Please supply a patient grouping map if available.
+- See [dataset inventory](../INVENTORY/DATASETS.md) for the fixed protocol. [VGMED authors](https://github.com/Guimeng-Leo-Liu/Medical-MLLMs-Fail) provide grounding supervision. A binary answer key is absent from the release. Requesting controller confirmation of the proposed localization accuracy definition or a validated answer key.
+
+### Recovered errors
+
+```text
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/image_audit.py", line 11, in <module>
+    import cv2
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/cv2/__init__.py", line 181, in <module>
+    bootstrap()
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/cv2/__init__.py", line 153, in bootstrap
+    native_module = importlib.import_module("cv2")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: libGL.so.1: cannot open shared object file: No such file or directory
+```
+
+```text
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/prepare_vgmed.py", line 47, in <module>
+    main()
+  File "/225045038/CausalDDx/scripts/prepare_vgmed.py", line 32, in main
+    for i, _ in enumerate(ex.map(extract, ordered), 1):
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/prepare_vgmed.py", line 25, in extract
+    raw = path.read_bytes() if path.exists() else z.read(images[key])
+                                                  ^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/zipfile/__init__.py", line 1550, in read
+    return fp.read()
+           ^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/zipfile/__init__.py", line 964, in read
+    buf += self._read1(self.MAX_N)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/zipfile/__init__.py", line 1054, in _read1
+    data = self._decompressor.decompress(data, n)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+zlib.error: Error -3 while decompressing data: invalid code lengths set
+```
+
+```text
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/prepare_dermatology.py", line 194, in <module>
+    main()
+  File "/225045038/CausalDDx/scripts/prepare_dermatology.py", line 150, in main
+    assert not any(group[r["ImageID"]] in ddi for r in skin)
+AssertionError
+```
