@@ -320,3 +320,14 @@ The comparison is structured minus raw, in percentage points. Intervals are perc
 | 9B | unseen | 6460 | -3.42 [-4.22, -2.62] | -8.51 [-9.54, -7.48] |
 
 These paired effects go in opposite directions across model sizes. Both prompts remain in the comparison. See the [cohort inventory](../INVENTORY/DATASETS.md) for checks on duplicate content and held-out terms.
+
+## 2026-12-14T21:52:24Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-4B | VGMED localization_IoU50 | raw | 12574 | 12.02 | – | – | – | – | – | 31.79 | 17.45 |
+| Qwen3.5-4B | VGMED localization_IoU50 | structured | 12574 | 0.14 | – | – | – | – | – | 0.35 | 0.18 |
+
+Qwen3.5-4B VGMED raw at 512 tokens · 1650/12574 unparsed, 17 at cap.
+
+Qwen3.5-4B VGMED structured at 512 tokens · 12453/12574 unparsed, 48 at cap, 11865 format-valid.
