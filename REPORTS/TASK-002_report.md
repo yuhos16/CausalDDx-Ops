@@ -13,3 +13,20 @@
 - Training curves include positive F1 and negative specificity on fixed, presampled SkinCon validation queries. Final metrics query all 48 findings separately on every test image. For MedThinkVQA majority voting, take prefixes of lengths 1, 2, 4, 8 and 16 from each 16-sample group. Invalid votes abstain and ties go to the earliest valid sample. A case with no valid vote is incorrect.
 
 No checkpoint or training outcome is claimed in this opening entry.
+
+## GPU utilization audit
+
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-14T21:56:23 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+
+| GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 74.13 | 74.15 | 74.15 | 5.67 | 76.75 | 0 |
+| 1 | 73.15 | 73.17 | 73.17 | 7.33 | 76.95 | 0 |
+| 2 | 72.58 | 72.60 | 72.60 | 7.17 | 76.24 | 0 |
+| 3 | 74.70 | 74.72 | 74.72 | 5.67 | 77.23 | 0 |
+| 4 | 74.13 | 74.15 | 74.15 | 5.67 | 76.54 | 0 |
+| 5 | 75.67 | 75.69 | 75.69 | 5.67 | 77.55 | 0 |
+| 6 | 73.67 | 73.69 | 73.69 | 5.67 | 75.92 | 0 |
+| 7 | 74.80 | 74.82 | 74.82 | 5.67 | 76.56 | 0 |
+
+The first window includes environment discovery, model startup, Qwen baselines, warmup and the scheduled 4B follow-up jobs. No keepalive load was used. Reproduce the measurement with `scripts/summarize_gpus.py` and the local GPU CSV. See code 55988de for the [baseline runbook](https://github.com/yuhos16/CausalDDx/blob/55988de/docs/BASELINE_EXECUTION.md). The milestone includes 58 passing tests across the full codebase and the GPU audit test.
