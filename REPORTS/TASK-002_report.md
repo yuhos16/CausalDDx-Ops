@@ -79,3 +79,22 @@ Qwen3.5-9B native BF16 visual audit before training, all ranks on RTX 4090 and T
 ## 2026-12-14 22:15 UTC · IN_PROGRESS · Native Qwen3.5-9B projector check passed on all eight ranks
 
 Code 7ba8c5e. The vision-only loader originally cast the FP32 rotary frequency buffer to BF16 together with the weights. The corrected loader preserves the full precision frequency buffer and the original BF16 weights. All 128 train, 8 validation chunks and 222 blank grid projections were regenerated for 9B. The old directory was excluded. No optimizer updates used the old cache. Across 16 native comparisons on eight ranks, maximum relative L2 error was 0.0362720 and minimum mean token cosine similarity was 0.9992190. The thresholds of 0.05 and 0.998 were unchanged. A collective check now fails all ranks together on a mismatch. All 63 tests pass including the frequency precision regression test.
+
+<!-- q9_sft_open_v1 start -->
+## SFT-only · q9_sft_open_v1
+
+Last verified at 2026-12-14T22:17:51Z. Step 5/2,235. Duration 0.064 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
+
+Latest `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000005`. Best `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000005`. Latest adapter SHA-256 `7e3518070f1e1c7501f22e6738f5dc5b83601f849608f32df06ebc0363600321`.
+
+Compared 16 original and precomputed projected feature sequences across all eight cards. The largest relative L2 difference was 0.0362720. The smallest mean token cosine similarity was 0.9992190.
+
+| Step | Training loss | Validation loss | Examples/s | Tokens/s | Peak GiB |
+|---:|---:|---:|---:|---:|---:|
+| 5 | 0.34281 | 0.39230 | 69.67 | 22241 | 29.29 |
+
+The training loss and throughput are recent logging-window means. Validation loss is the token-weighted mean over all 515 validation examples. Peak memory is the maximum allocated tensor memory across ranks.
+
+<!-- q9_sft_open_v1 end -->
+
+Initial five-step smoke used 58,195,968 trainable LoRA parameters. Training loss decreased from 1.350554 to 0.342813. All five global pre-clipping gradient norms were finite (3.2537 to 0.3810). The 4B projection cache was also built under the guard with the corrected precision while the 9B model was loading. It awaits an independent native audit before training. Corpus polarity is imbalanced. Of the 89,135 training observations, 83,198 (93.34%) are positive, including 81,755 from Derm1M. Only 227 of 1,309 validation observations are positive. The validation set contains SkinCon and IU-Xray. This distribution shift is a limitation when interpreting loss and specificity.
