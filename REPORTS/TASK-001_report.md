@@ -375,3 +375,16 @@ Qwen3.5-4B IU-Xray raw at 512 tokens · 0/607 unparsed, 0 at cap.
 Qwen3.5-4B IU-Xray structured at 512 tokens · 0/607 unparsed, 0 at cap, 503 format-valid.
 
 IU-Xray numbers are auxiliary results over 607 explicitly labeled findings from 338 held-out studies. Longer DDI and MedThinkVQA prompts retain identical inputs and grouping with a 2,048-token cap. The primary comparisons remain at 512 tokens.
+
+## 2026-12-14T21:58:43Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-4B | VGMED localization_IoU50_coords_sensitivity | raw | 12574 | 12.08 | – | – | – | – | – | 34.25 | 18.39 |
+| Qwen3.5-4B | VGMED localization_IoU50_coords_sensitivity | structured | 12574 | 8.37 | – | – | – | – | – | 29.78 | 14.76 |
+
+Qwen3.5-4B VGMED raw at 512 tokens · 2/12574 unparsed, 0 at cap.
+
+Qwen3.5-4B VGMED structured at 512 tokens · 199/12574 unparsed, 20 at cap, 8721 format-valid.
+
+The exploratory prompt explicitly requested one numeric coordinate array in each style. The original 512-token conditions remain the primary results. Both prompts and both denominator counts are unchanged in the primary table.
