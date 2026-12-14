@@ -229,3 +229,16 @@ The 45K Derm1M cohort is fixed. See INVENTORY/DATASETS.md for the checksums, sel
 ## 21:16 UTC · Reproducibility and auxiliary data
 
 All 35 unit tests passed. Rebuilding the eight MedThinkVQA shards matched all input image bytes in order and all 720 row IDs. A provisional restricted-to-available-data training corpus is ready for the dependent task. Its limitations and exact manifest hashes are in INVENTORY/DATASETS.md. No SFT results yet. For SkinCon, some generated observation bodies literally repeat the word "evidence" from the prompt. Format compliance is not a measure of visual faithfulness. The primary prompts remain fixed.
+
+## 2026-12-14T21:24:10Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | SkinCon test_content_grouped | raw | 31008 | 68.43 | – | 17.11 | – | 66.74 | 27.58 | – | – |
+| Qwen3.5-9B | SkinCon test_content_grouped | structured | 31008 | 61.62 | – | 13.99 | – | 59.69 | 23.19 | – | – |
+
+Qwen3.5-9B SkinCon raw at 512 tokens · 0/31008 unparsed, 0 at cap.
+
+Qwen3.5-9B SkinCon structured at 512 tokens · 2302/31008 unparsed, 2302 at cap, 26418 format-valid.
+
+SkinCon uses the content-grouped evaluation split pending patient identifiers. The unit of analysis is a (study, finding) pair. Macro-F1 averages the 48 per-finding positive F1 scores. Negative specificity and positive F1 use pooled decisions. Missing decisions count as errors for their target polarity. All 62,016 expected predictions joined exactly once. VGMED localization is running. The training preprocessor also reproduced native Qwen3.5 input IDs, grid shapes and M-RoPE positions on 40 single-view and multi-view checks. The 9B frozen projector was loaded independently and produced a finite BF16 CPU result at the expected 64 × 4096 shape. These are readiness checks only.

@@ -13,3 +13,5 @@ timestamp_utc,task_id,method,backbone,dataset,split,acc,bacc,macro_f1,mal_sens,n
 2026-12-14T21:10:50Z,TASK-001,Zero-shot-structured,Qwen3.5-9B,MedThinkVQA,test,0.37361111,,,,,,,"n=720, cap=512, eca8a4367c8c, unparsed=66, length=66"
 2026-12-14T21:13:06Z,TASK-001,Zero-shot-raw,Qwen3.5-9B,Fitzpatrick17k,ood_3k,0.72833333,0.72833333,0.72015025,0.55733333,,,,"n=3000, cap=512, da6cc7098a00, unparsed=0, length=4"
 2026-12-14T21:13:06Z,TASK-001,Zero-shot-structured,Qwen3.5-9B,Fitzpatrick17k,ood_3k,0.68300000,0.68300000,0.70400827,0.54866667,,,,"n=3000, cap=512, da6cc7098a00, unparsed=233, length=233"
+2026-12-14T21:24:10Z,TASK-001,Zero-shot-raw,Qwen3.5-9B,SkinCon,test_content_grouped,0.68430728,,0.17114330,,0.66736777,0.27580084,,"n=31008, cap=512, f21e66256f8e, unparsed=0, length=0, 646 images x 48 findings, patient grouping unavailable"
+2026-12-14T21:24:10Z,TASK-001,Zero-shot-structured,Qwen3.5-9B,SkinCon,test_content_grouped,0.61622807,,0.13991090,,0.59692435,0.23186161,,"n=31008, cap=512, f21e66256f8e, unparsed=2302, length=2302, 646 images x 48 findings, patient grouping unavailable"
