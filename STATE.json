@@ -6,7 +6,7 @@
   "server": {
     "user_id": "225045038",
     "workspace_root": "/225045038/CausalDDx",
-    "default_model_root": "PENDING_DISCOVERY",
+    "default_model_root": "/225045038/models",
     "gpu_spec": "8x RTX 4090 48GB",
     "max_session_hours": 72,
     "ops_root": "/225045038/CausalDDx-Ops"
@@ -22,7 +22,7 @@
   "active_task": "TASK-001",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-14T20:55:58Z",
+  "last_updated_utc": "2026-12-14T20:57:54Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -41,5 +41,6 @@
       "status": "PENDING"
     }
   ],
-  "notes": "Controller initialized CausalDDx and queued Tasks 001-003. Executor should run Task 001 immediately, verify all 3 backbones, and pipeline into Task 002."
+  "notes": "Controller initialized CausalDDx and queued Tasks 001-003. Executor should run Task 001 immediately, verify all 3 backbones, and pipeline into Task 002.",
+  "last_step": 0
 }

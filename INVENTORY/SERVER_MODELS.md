@@ -1,10 +1,10 @@
 # Server model inventory
 
-Preflight on 2026-12-14 UTC. Existing shared directory `/225045038/models`. Official discovery is pending code access. No weights downloaded. Sizes are decimal GB of safetensors only.
+Official audit on 2026-12-14 UTC with --extra_roots including `/225045038/models`. Recommended shared directory `/225045038/models`. Sizes are decimal GB of safetensors only.
 
 | Key | Model | Local path | Size (GB) | Evidence |
 |---|---|---|---:|---|
-| qwen3_5_9b | Qwen/Qwen3.5-9B | — | — | Exact model absent in inspected caches. Public HF manifest available. |
+| qwen3_5_9b | Qwen/Qwen3.5-9B | — | — | Downloading pinned revision c202236235762e1c871ad0ccb60c8ee5ba337b9a under /225045038/models/Qwen3.5-9B, checksums pending. |
 | qwen3_5_4b | Qwen/Qwen3.5-4B | /225045038/models/Qwen3.5-4B | 9.320 | 738 tensors. Both shard SHA-256 hashes matched HF revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a. Local config and processor loaded. |
 | medgemma_4b | google/medgemma-4b-it | — | — | Exact model absent. Config returned HTTP 401 GatedRepo. |
 | dermlip | redlessone/DermLIP_PanDerm-base-w-PubMed-256 | — | — | Absent. Config returned HTTP 401 GatedRepo. |

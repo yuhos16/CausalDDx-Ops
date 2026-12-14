@@ -1,6 +1,6 @@
 # Server dataset inventory
 
-Preflight on 2026-12-14 UTC. Shared data root `/225045038/Dataset`. Project data root `/225045038/CausalDDx/data` (abbreviated as `data/` below) contains public data and links to shared sources. Code checkout pending. No evaluation split was inferred.
+Preflight on 2026-12-14 UTC. Shared data root `/225045038/Dataset`. Project data root `/225045038/CausalDDx/data` (abbreviated as `data/` below) contains public data and links to shared sources. Code checkout restored. Evaluation split updates below supersede preflight notes.
 
 | Dataset | Local source or upstream | Counts and status |
 |---|---|---|

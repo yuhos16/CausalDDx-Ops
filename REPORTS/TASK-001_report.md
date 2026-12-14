@@ -1,4 +1,4 @@
-# TASK-001 · Bootstrap blocked
+# TASK-001 · Bootstrap and zero-shot evaluation
 
 2026-12-14 06:01 UTC. Initial Ops base d895d4e. Workspace /225045038, Git 2.34.1, eight RTX 4090s reporting 49140 MiB each and 2 MiB in use. No Git HTTPS credential helper available. Code repo and docs/SERVER_RULES.md returned HTTP 404 anonymously. The initial IN_PROGRESS commit could not be published. Please confirm repository visibility and enable server read/write access to both repositories.
 
@@ -70,3 +70,30 @@ Eight CPU workers independently decoded all 5,845 MedThinkVQA images and 656 DDI
 ## 2026-12-14T20:55:58Z · Resumed
 
 Authenticated code checkout succeeded. Retained the verified data directory, read both repos’ operating rules, and resumed TASK-001. The Git authentication blocker above is historical.
+
+## 20:57 UTC · Hardware and access audit
+
+The supplied discovery script ran twice. With HOME=/root the default scan omitted shared models. Re-running with --extra_roots /225045038/models /225045038/PanDerm /225045038/SkinGPT-R1-hf selected /225045038/models. Qwen3.5-9B-Base was a substring match only. The exact Qwen3.5-9B download is in progress. Core modules including the torch backward test passed (3 passed, 1 pynvml deprecation warning). The cgroup CPU quota in this session is 12000000/100000 = 120 CPUs. GPU, torch, transformers, vLLM, FLA and PEFT match preflight. Discovery also found datasets 4.8.3. DeepSpeed, TRL and Swift are absent from this environment. The discovery process exited 0 with the following nonfatal shutdown diagnostic.
+```text
+Exception ignored in: <function ResourceTracker.__del__ at 0x7f1841a90540>
+Traceback (most recent call last):
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/multiprocess/resource_tracker.py", line 80, in __del__
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/multiprocess/resource_tracker.py", line 89, in _stop
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/multiprocess/resource_tracker.py", line 102, in _stop_locked
+AttributeError: '_thread.RLock' object has no attribute '_recursion_count'
+```
+
+Restricted resources were rechecked. No HF authentication is configured. Requesting authorized access to both model IDs and the official Derm7pt release. These are partial blockers. The available Qwen benchmarks proceed as specified in TASK-001. MIMIC-CXR deferred.
+```text
+google
+HTTP/2 401
+x-error-code: GatedRepo
+x-error-message: Access to model google/medgemma-4b-it is restricted. You must have access to it and be authenticated to access it. Please log in.
+redlessone
+HTTP/2 401
+x-error-code: GatedRepo
+x-error-message: Access to model redlessone/DermLIP_PanDerm-base-w-PubMed-256 is restricted. You must have access to it and be authenticated to access it. Please log in.
+derm7pt
+HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Basic realm="7-Point Criteria Skin Database Login"
+```
