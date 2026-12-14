@@ -663,3 +663,14 @@ The 9B SFT policy improved both finding endpoints on the available SkinCon annot
 Qwen3.5-9B VGMED raw at 512 tokens · 2120/12574 unparsed, 0 at cap.
 
 Qwen3.5-9B VGMED structured at 512 tokens · 12574/12574 unparsed, 0 at cap, 12574 format-valid.
+
+## 2026-12-14T23:24:14Z · SFT-Only metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | VGMED localization_IoU50_coords_sensitivity | raw | 12574 | 5.36 | – | – | – | – | – | 24.22 | 12.32 |
+| Qwen3.5-9B | VGMED localization_IoU50_coords_sensitivity | structured | 12574 | 1.72 | – | – | – | – | – | 9.31 | 4.75 |
+
+Qwen3.5-9B VGMED raw at 512 tokens · 110/12574 unparsed, 0 at cap.
+
+Qwen3.5-9B VGMED structured at 512 tokens · 8185/12574 unparsed, 0 at cap, 12574 format-valid.
