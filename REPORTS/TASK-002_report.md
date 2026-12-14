@@ -83,18 +83,21 @@ Code 7ba8c5e. The vision-only loader originally cast the FP32 rotary frequency b
 <!-- q9_sft_open_v1 start -->
 ## SFT-only · q9_sft_open_v1
 
-Last verified at 2026-12-14T22:17:51Z. Step 5/2,235. Duration 0.064 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
+Last verified at 2026-12-14T22:21:58Z. Step 200/2,235. Duration 0.131 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
 
-Latest `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000005`. Best `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000005`. Latest adapter SHA-256 `7e3518070f1e1c7501f22e6738f5dc5b83601f849608f32df06ebc0363600321`.
+Latest `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000200`. Best `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000200`. Latest adapter SHA-256 `c1fd6dc127940bffc40cca49caaa77853ab44611845384c266e07eab07d04680`.
 
 Compared 16 original and precomputed projected feature sequences across all eight cards. The largest relative L2 difference was 0.0362720. The smallest mean token cosine similarity was 0.9992190.
 
 | Step | Training loss | Validation loss | Examples/s | Tokens/s | Peak GiB |
 |---:|---:|---:|---:|---:|---:|
 | 5 | 0.34281 | 0.39230 | 69.67 | 22241 | 29.29 |
+| 200 | 0.20433 | 0.07856 | 64.26 | 21881 | 30.50 |
 
 The training loss and throughput are recent logging-window means. Validation loss is the token-weighted mean over all 515 validation examples. Peak memory is the maximum allocated tensor memory across ranks.
 
 <!-- q9_sft_open_v1 end -->
 
 Initial five-step smoke used 58,195,968 trainable LoRA parameters. Training loss decreased from 1.350554 to 0.342813. All five global pre-clipping gradient norms were finite (3.2537 to 0.3810). The 4B projection cache was also built under the guard with the corrected precision while the 9B model was loading. It awaits an independent native audit before training. Corpus polarity is imbalanced. Of the 89,135 training observations, 83,198 (93.34%) are positive, including 81,755 from Derm1M. Only 227 of 1,309 validation observations are positive. The validation set contains SkinCon and IU-Xray. This distribution shift is a limitation when interpreting loss and specificity.
+
+Resume test passed. A fresh eight-rank process restored step 5, including ZeRO-2 state, dataloader offsets and rank-specific RNG. On every rank all 256 restored adapter tensors matched the separately exported inference file exactly. The optimizer then continued through step 200. All results in this section use the corrected v2 projector features.
