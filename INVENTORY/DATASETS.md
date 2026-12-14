@@ -19,3 +19,5 @@ SHA-256 checks found no byte-identical images within or between the three local 
 All 209,613 referenced Derm1M concept files were checked against the 17,233 local DDI and Fitzpatrick files by size and SHA-256 for matching sizes. No byte-identical matches found.
 
 Local preflight manifests in `data/preflight/` separate inputs from targets for DDI and MedThinkVQA. Draft row allocations cover each benchmark exactly once per pass across eight workers. VGMED shares the allocation across both aligned files. No scoring has been performed.
+
+`data/preflight/MedThinkVQA.inputs/worker-{0..7}.parquet` contains input-only shards in source order within each worker. The manifest records per-file SHA-256 and case and image counts. The files preserve every original image byte and image order. Join predictions by sample ID, never by concatenation order.
