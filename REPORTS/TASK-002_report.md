@@ -551,3 +551,20 @@ Qwen3.5-9B Fitzpatrick17k structured at 512 tokens · 1313/3000 unparsed, 0 at c
 The SFT-only raw prompt returned a valid answer option for all 720 questions and got 304 right (42.22%). Predictions by option A through E were 112, 132, 144, 181 and 151. Structured outputs had 720 nonempty answer fields and 720 valid traces. None of these answers were parsed as a letter choice under the original rules. The resulting zero accuracy reflects failure to return the requested label, so it does not measure how often a textual diagnosis might have matched an option. No label mapping or post-hoc rescoring is used.
 
 Before beginning GRPO, we retain the specified structured voting analysis for the 2,000-step outcome policy and add a clearly separated raw-prompt sensitivity analysis. Each uses 16 nested draws per case at temperature 0.8 and N = 1, 2, 4, 8 and 16, identical case seeds, 512 tokens and the corresponding original prediction parser. We will report no-valid-answer counts at every budget and the paired changes from the first sampled answer. The raw condition uses the original raw prompt and its normal model termination. These two curves are reported separately even if one is entirely unparseable.
+
+## 2026-12-14T23:13:55Z · SFT-Only metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | SkinCon test_content_grouped | raw | 31008 | 93.57 | – | 34.94 | – | 94.33 | 62.46 | – | – |
+| Qwen3.5-9B | SkinCon test_content_grouped | structured | 31008 | 94.14 | – | 36.52 | – | 94.98 | 64.41 | – | – |
+
+Qwen3.5-9B SkinCon raw at 512 tokens · 0/31008 unparsed, 0 at cap.
+
+Qwen3.5-9B SkinCon structured at 512 tokens · 0/31008 unparsed, 0 at cap, 31008 format-valid.
+
+### Matched rollout order declared before optimization
+
+Code aeaa077 reconstructed the planned order using the encoded case list, original eight cache partitions, four rollout ranks and seed 2027. Both GRPO runs use the final SFT adapter fca01d731da4ebb53ef0a345e76d96404486d28e6c9c9407b5ca106ebe675aa9. Each uses 64,000 prompt groups across 2,000 optimizer steps, or 512,000 sampled responses with G = 8. The planned sequence of prompt groups has SHA-256 f568f9b2134555201507994e4eecba569633d41289bb715395cb467e44bf721c. A per-update collective records the actual IDs as a digest after checking all eight samples per group. The local audit checks each committed update against this plan independently of training. These are prospective counts. Successful completion will be reported after verification.
+
+The first three SFT benchmark checks reconciled 8,752 individual records over 24 rank files with eight leaderboard rows. A separate accounting found 478, 720 and 1,313 nonempty unrecognized structured answers on DDI, MedThinkVQA and Fitzpatrick17k respectively, with no missing fields on these tasks. No scores were changed. The test suite passes 91 checks.
