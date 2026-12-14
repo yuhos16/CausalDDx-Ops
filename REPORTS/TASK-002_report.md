@@ -502,3 +502,7 @@ Traceback (most recent call last):
     raise RuntimeError(
 RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
 ```
+
+## 2026-12-14 23:04 UTC · IN_PROGRESS · All eight vLLM engines initialized with the corrected Qwen graph
+
+The final adapter matched all 256 expected factor keys. Each engine now wraps 32 gate/up, 32 down, eight QKV and eight attention output projections. Gated DeltaNet layers were frozen in SFT and require no LoRA wrappers. A new private compilation cache removed the incompatible AOT graph. The previous single-rank retry was interrupted before generation because it referenced that obsolete cache. All eight new ranks initialized on distinct ports with the original inference settings and started DDI. No records from failed attempts were used. Code 4d616ca adds these checks for evaluation and RL, with 86 tests passing. The restart gap is retained in the GPU audit, including the brief dip in one rolling-hour mean below 70 percent.
