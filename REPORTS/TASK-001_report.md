@@ -44,3 +44,13 @@ HTTP 401
 x-error-code: GatedRepo
 x-error-message: Access to model redlessone/DermLIP_PanDerm-base-w-PubMed-256 is restricted. You must have access to it and be authenticated to access it. Please log in.
 ```
+
+## 06:14 UTC · Public data staging
+
+Public files and links are now under `/225045038/CausalDDx/data`. Only the data directory exists under that project path. A fresh clone must preserve it. No shared weights or source datasets were altered.
+
+- MedThinkVQA test passed archive hash and image decoding checks. The local eight-way case allocation covers all 720 cases once with 730–732 images per shard.
+- IU-Xray archive paths had a different prefix from the JSONL files. Relative manifests now resolve all 5,910 image paths. One training case has duplicate views. Keep this in view when constructing the training corpus.
+- VGMED attributes and localization have question and organ label fields, but no explicit yes/no answer field. Verify the accuracy protocol in the code repository before scoring.
+- Derm7pt archive request failed with `HTTP/1.1 401 Unauthorized` at https://derm.cs.sfu.ca/restricted/release_v0.zip.
+- The initial MedThinkVQA download returned `curl: (28) Operation timed out after 90001 milliseconds with 20475556 out of 607574657 bytes received`. Resumable range requests recovered the full file and verified SHA-256.
