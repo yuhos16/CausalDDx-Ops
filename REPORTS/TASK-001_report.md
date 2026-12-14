@@ -25,3 +25,22 @@ fatal: could not read Username for 'https://github.com': terminal prompts disabl
 ```
 
 Official discovery, core tests, model downloads and guarded evaluation await code access. No metrics or checkpoints yet. TASK-002 depends on TASK-001.
+
+## Independent preflight, 2026-12-14 06:05 UTC
+
+- PyTorch saw eight CUDA devices. NVIDIA driver 570.124.06. Candidate environment `/225045038/miniconda3/envs/verl` has Python 3.12.0, torch 2.10.0+cu128, transformers 5.5.0.dev0, vllm 0.17.1, flash-linear-attention 0.5.0, flash-attn 2.8.3, accelerate 1.13.0 and peft 0.18.1. DeepSpeed absent in this environment. CPU quota 12 cores. Shared memory 4 GiB.
+- See [models](../INVENTORY/SERVER_MODELS.md) and [datasets](../INVENTORY/DATASETS.md) for checksum results, actual counts and holdout risks. The 9B Base and MedGemma 1.5 variants were excluded. Do not treat the existing Fitzpatrick test partition as OOD 3K.
+- No project tests or inference launched. Official scripts, project split definitions and checkpoint guard are unavailable until code access is restored. No leaderboard changes. Initial GPFS free space reported by df was 467 TiB, user quota unknown.
+- Derm7pt requires a password request through the dataset site. The following partial blockers affect restricted model downloads only. Proceed with available Qwen models once bootstrap is possible.
+
+```text
+GET https://huggingface.co/google/medgemma-4b-it/resolve/main/config.json
+HTTP 401
+x-error-code: GatedRepo
+x-error-message: Access to model google/medgemma-4b-it is restricted. You must have access to it and be authenticated to access it. Please log in.
+
+GET https://huggingface.co/redlessone/DermLIP_PanDerm-base-w-PubMed-256/resolve/main/open_clip_config.json
+HTTP 401
+x-error-code: GatedRepo
+x-error-message: Access to model redlessone/DermLIP_PanDerm-base-w-PubMed-256 is restricted. You must have access to it and be authenticated to access it. Please log in.
+```

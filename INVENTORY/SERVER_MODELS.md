@@ -1,17 +1,16 @@
-# Server Local Model Inventory
+# Server model inventory
 
-> Maintained by the Server Executor Agent. Always reuse existing local weights first; store newly downloaded weights inside `Default Model Root`.
+Preflight on 2026-12-14 UTC. Existing shared directory `/225045038/models`. Official discovery is pending code access. No weights downloaded. Sizes are decimal GB of safetensors only.
 
-- **Default Model Root**: `PENDING_DISCOVERY`
-- **Last Audited (UTC)**: `PENDING`
+| Key | Model | Local path | Size (GB) | Evidence |
+|---|---|---|---:|---|
+| qwen3_5_9b | Qwen/Qwen3.5-9B | — | — | Exact model absent in inspected caches. Public HF manifest available. |
+| qwen3_5_4b | Qwen/Qwen3.5-4B | /225045038/models/Qwen3.5-4B | 9.320 | 738 tensors. Both shard SHA-256 hashes matched HF revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a. Local config and processor loaded. |
+| medgemma_4b | google/medgemma-4b-it | — | — | Exact model absent. Config returned HTTP 401 GatedRepo. |
+| dermlip | redlessone/DermLIP_PanDerm-base-w-PubMed-256 | — | — | Absent. Config returned HTTP 401 GatedRepo. |
+| huatuogpt_vision_2 | FreedomIntelligence/HuatuoGPT-Vision-7B-Qwen2.5VL | /225045038/models/HuatuoGPT-Vision-7B-Qwen2.5VL | 16.584 | 729 tensors. All four shard SHA-256 hashes matched HF revision 451ac32400e36cfd07b41b62cbe63e6894895b38. |
 
-| Key | HuggingFace ID | Role | Local Path | Status | Size (GB) |
-| :--- | :--- | :--- | :--- | :--- | :---: |
-| `qwen3_5_9b` | `Qwen/Qwen3.5-9B` | Primary Backbone | `PENDING` | `pending_discovery` | - |
-| `qwen3_5_4b` | `Qwen/Qwen3.5-4B` | Scale Backbone | `PENDING` | `pending_discovery` | - |
-| `medgemma_4b` | `google/medgemma-4b-it` | Medical Backbone | `PENDING` | `pending_discovery` | - |
-| `dermlip` | `redlessone/DermLIP_PanDerm-base-w-PubMed-256` | Dermatology CLIP Baseline | `PENDING` | `pending_discovery` | - |
-| `huatuogpt_vision_2` | `FreedomIntelligence/HuatuoGPT-Vision-7B-Qwen2.5VL` | Medical MLLM Baseline | `PENDING` | `pending_discovery` | - |
+## Other local variants
 
-## Other Pre-Existing Local Models Discovered on Server
-*(Executor: paste relevant medical/VLM models already found on disk here so the Controller can leverage them.)*
+- `/225045038/models/Qwen3.5-9B-Base` (19.306 GB, 775 tensors) and `/225045038/models/medgemma-1.5-4b-it` (8.600 GB, 883 tensors) passed shard header and index checks. Both are different from the requested revisions and excluded from the baseline.
+- Other directories under the shared root include Lingshu-7B, Hulu-Med-7B and llava-med-v1.5-mistral-7b. These were not validated.
