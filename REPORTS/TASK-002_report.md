@@ -83,9 +83,9 @@ Code 7ba8c5e. The vision-only loader originally cast the FP32 rotary frequency b
 <!-- q9_sft_open_v1 start -->
 ## SFT-only · q9_sft_open_v1
 
-Last verified at 2026-12-14T22:21:58Z. Step 200/2,235. Duration 0.131 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
+Last verified at 2026-12-14T22:25:21Z. Step 400/2,235. Duration 0.188 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
 
-Latest `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000200`. Best `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000200`. Latest adapter SHA-256 `c1fd6dc127940bffc40cca49caaa77853ab44611845384c266e07eab07d04680`.
+Latest `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000400`. Best `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000400`. Latest adapter SHA-256 `73efdd958b668515a3f1fc9ceb4041a3b9f07e9842112edccb7f69e9693b64e3`.
 
 Compared 16 original and precomputed projected feature sequences across all eight cards. The largest relative L2 difference was 0.0362720. The smallest mean token cosine similarity was 0.9992190.
 
@@ -93,6 +93,7 @@ Compared 16 original and precomputed projected feature sequences across all eigh
 |---:|---:|---:|---:|---:|---:|
 | 5 | 0.34281 | 0.39230 | 69.67 | 22241 | 29.29 |
 | 200 | 0.20433 | 0.07856 | 64.26 | 21881 | 30.50 |
+| 400 | 0.18725 | 0.07371 | 64.93 | 21986 | 30.91 |
 
 The training loss and throughput are recent logging-window means. Validation loss is the token-weighted mean over all 515 validation examples. Peak memory is the maximum allocated tensor memory across ranks.
 

@@ -21,8 +21,8 @@
   ],
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000200",
-  "last_updated_utc": "2026-12-14T22:21:58Z",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000400",
+  "last_updated_utc": "2026-12-14T22:25:21Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -68,11 +68,11 @@
       "status": "IN_PROGRESS",
       "runs": {
         "q9_sft_open_v1": {
-          "last_step": 200,
+          "last_step": 400,
           "total_steps": 2235,
-          "latest": "/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000200",
-          "best": "/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000200",
-          "adapter_sha256": "c1fd6dc127940bffc40cca49caaa77853ab44611845384c266e07eab07d04680",
+          "latest": "/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000400",
+          "best": "/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0000400",
+          "adapter_sha256": "73efdd958b668515a3f1fc9ceb4041a3b9f07e9842112edccb7f69e9693b64e3",
           "status": "IN_PROGRESS"
         }
       },
@@ -85,6 +85,6 @@
     }
   ],
   "notes": "Controller initialized CausalDDx and queued Tasks 001-003. Executor should run Task 001 immediately, verify all 3 backbones, and pipeline into Task 002.",
-  "last_step": 200,
+  "last_step": 400,
   "current_run": "q9_sft_open_v1"
 }
