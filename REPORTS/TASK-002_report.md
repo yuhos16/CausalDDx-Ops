@@ -519,3 +519,18 @@ The final adapter matched all 256 expected factor keys. Each engine now wraps 32
 Qwen3.5-9B DDI raw at 512 tokens · 8/656 unparsed, 0 at cap.
 
 Qwen3.5-9B DDI structured at 512 tokens · 478/656 unparsed, 0 at cap, 656 format-valid.
+
+## 2026-12-14T23:05:23Z · SFT-Only metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | MedThinkVQA test | raw | 720 | 42.22 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test | structured | 720 | 0.00 | – | – | – | – | – | – | – |
+
+Qwen3.5-9B MedThinkVQA raw at 512 tokens · 0/720 unparsed, 0 at cap.
+
+Qwen3.5-9B MedThinkVQA structured at 512 tokens · 720/720 unparsed, 0 at cap, 720 format-valid.
+
+### DDI output audit for SFT-only
+
+All 656 structured outputs met the syntax checks. Of these, 478 failed the required binary decision parser, with zero length-capped traces. The model often returned a diagnosis name instead of a binary label. Of the 178 recognized decisions, 159 were benign and 19 were malignant. The raw prompt yielded 578 malignant, 70 benign and 8 unparsed responses. Disease names were never converted into binary labels after observing the results. Counts describe model outputs only.
