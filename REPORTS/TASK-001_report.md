@@ -348,3 +348,30 @@ These paired effects go in opposite directions across model sizes. Both prompts 
 Qwen3.5-4B VGMED raw at 512 tokens · 1650/12574 unparsed, 17 at cap.
 
 Qwen3.5-4B VGMED structured at 512 tokens · 12453/12574 unparsed, 48 at cap, 11865 format-valid.
+
+## 2026-12-14T21:54:54Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-4B | MedThinkVQA test_2048 | raw | 720 | 39.31 | – | – | – | – | – | – | – |
+| Qwen3.5-4B | MedThinkVQA test_2048 | structured | 720 | 40.69 | – | – | – | – | – | – | – |
+| Qwen3.5-4B | DDI full_ood_656_2048 | raw | 656 | 67.68 | 65.08 | 62.69 | 59.65 | – | – | – | – |
+| Qwen3.5-4B | DDI V-VI_2048 | raw | 207 | 60.87 | 51.99 | 51.24 | 35.42 | – | – | – | – |
+| Qwen3.5-4B | DDI full_ood_656_2048 | structured | 656 | 52.13 | 57.97 | 50.95 | 70.18 | – | – | – | – |
+| Qwen3.5-4B | DDI V-VI_2048 | structured | 207 | 44.44 | 51.47 | 43.25 | 64.58 | – | – | – | – |
+| Qwen3.5-4B | IU-Xray test_explicit | raw | 607 | 93.08 | – | 51.88 | – | 94.78 | 64.41 | – | – |
+| Qwen3.5-4B | IU-Xray test_explicit | structured | 607 | 93.41 | – | 53.44 | – | 94.78 | 66.67 | – | – |
+
+Qwen3.5-4B MedThinkVQA raw at 2048 tokens · 4/720 unparsed, 13 at cap.
+
+Qwen3.5-4B MedThinkVQA structured at 2048 tokens · 3/720 unparsed, 3 at cap, 632 format-valid.
+
+Qwen3.5-4B DDI raw at 2048 tokens · 0/656 unparsed, 0 at cap.
+
+Qwen3.5-4B DDI structured at 2048 tokens · 0/656 unparsed, 0 at cap, 656 format-valid.
+
+Qwen3.5-4B IU-Xray raw at 512 tokens · 0/607 unparsed, 0 at cap.
+
+Qwen3.5-4B IU-Xray structured at 512 tokens · 0/607 unparsed, 0 at cap, 503 format-valid.
+
+IU-Xray numbers are auxiliary results over 607 explicitly labeled findings from 338 held-out studies. Longer DDI and MedThinkVQA prompts retain identical inputs and grouping with a 2,048-token cap. The primary comparisons remain at 512 tokens.
