@@ -21,8 +21,8 @@
   ],
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0002200",
-  "last_updated_utc": "2026-12-14T22:56:09Z",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0002235",
+  "last_updated_utc": "2026-12-14T22:56:47Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -81,12 +81,12 @@
       "status": "IN_PROGRESS",
       "runs": {
         "q9_sft_open_v1": {
-          "last_step": 2200,
+          "last_step": 2235,
           "total_steps": 2235,
-          "latest": "/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0002200",
+          "latest": "/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0002235",
           "best": "/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0001800",
-          "adapter_sha256": "24d89081549ec08371dcceff4011800bcc547b8263dc21ce7377221762fdf391",
-          "status": "IN_PROGRESS",
+          "adapter_sha256": "fca01d731da4ebb53ef0a345e76d96404486d28e6c9c9407b5ca106ebe675aa9",
+          "status": "COMPLETED",
           "optimizer_shards_verified": 8
         }
       },
@@ -99,16 +99,16 @@
     }
   ],
   "notes": "Controller initialized CausalDDx and queued Tasks 001-003. Executor should run Task 001 immediately, verify all 3 backbones, and pipeline into Task 002.",
-  "last_step": 2200,
+  "last_step": 2235,
   "current_run": "q9_sft_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-14T22:56:04.136000+00:00",
+    "sample_end_utc": "2026-12-14T22:56:44.141000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 72.289,
-    "min_last_hour_pct": 77.56,
+    "min_last_hour_pct": 77.764,
     "longest_below_s": 440.09,
     "max_gaps": 0
   }
