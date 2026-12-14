@@ -126,18 +126,18 @@ The step 800 PEFT files passed a CPU load through the installed vLLM Qwen3.5 map
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-14T23:24:24 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-14T23:27:54 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 74.78 | 72.38 | 81.56 | 7.17 | 69.73 | 0 |
-| 1 | 75.19 | 72.36 | 83.12 | 7.33 | 70.17 | 0 |
-| 2 | 75.18 | 72.60 | 82.96 | 7.33 | 69.82 | 0 |
-| 3 | 75.49 | 71.80 | 83.11 | 7.17 | 70.52 | 0 |
-| 4 | 74.80 | 70.97 | 83.17 | 7.33 | 69.72 | 0 |
-| 5 | 75.38 | 69.86 | 83.54 | 7.17 | 70.48 | 0 |
-| 6 | 74.88 | 72.53 | 82.55 | 7.17 | 69.53 | 0 |
-| 7 | 75.12 | 71.45 | 82.59 | 7.33 | 69.75 | 0 |
+| 0 | 73.82 | 72.38 | 77.82 | 7.17 | 69.33 | 0 |
+| 1 | 74.22 | 72.36 | 79.52 | 7.33 | 69.76 | 0 |
+| 2 | 74.25 | 72.60 | 79.49 | 7.33 | 69.42 | 0 |
+| 3 | 74.51 | 71.80 | 79.43 | 7.17 | 70.10 | 0 |
+| 4 | 73.41 | 70.97 | 78.44 | 7.33 | 69.02 | 0 |
+| 5 | 74.00 | 69.86 | 78.96 | 7.17 | 69.74 | 0 |
+| 6 | 73.47 | 72.53 | 77.86 | 7.17 | 68.81 | 0 |
+| 7 | 73.71 | 71.45 | 77.93 | 7.33 | 69.02 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
@@ -698,3 +698,25 @@ The 47,651 examples included 45,000 weak Derm1M diagnosis targets and 2,651 bina
 An additional review screen flagged three possible placeholders in Derm1M. The source labels are absent, a question mark and indeterminate. This screen cannot establish the error rate in the remaining weak labels. The case IDs remain under the local outputs/answer_space directory. We keep the original frozen cohort across the three arms, including those rows, and recommend adjudication when defining a new cohort. Code in scripts/audit_training_answers.py checks both source digests and reports aggregate counts. The revised test suite passed 92 tests.
 
 The explicit coordinate instruction recovered 4,389 parseable structured VGMED boxes, yielding 9.31% pointing hits and 1.72% of questions with IoU at least 0.5. It reduced raw pointing hits from 25.99% to 24.22%. These are separate, exploratory sensitivity results. All eight rank exit codes were zero. The eight GPUs have switched to the Outcome-GRPO launch with the final immutable SFT adapter.
+
+<!-- q9_outcome_open_v1 start -->
+## Outcome GRPO · q9_outcome_open_v1
+
+Last verified at 2026-12-14T23:27:55Z. Step 3/2,000. Duration 0.055 hours across launches. All 4 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
+
+Latest `/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0000003`. Best `/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0000003`. Latest adapter SHA-256 `36999c4b573c053fb59f6c54d757717faedeaff46d41bc8895363b53369a4e51`.
+
+Verified step 3 against the shared model state, standalone export and all 4 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
+
+All 96 ordered prompt groups match the independent replay through update 3. They produced 768 responses, 50,857 completion tokens and 0 length stops. The digest of the checked prefix is 40e57eeddaac4e464bd6fdaa06ccaa1a2093719e8f7ab00b2f7c2ae1bbcfa139. The first-update mean absolute log probability difference was 0.001938. Maximum observed gradient norm 0.12224. Mean wall time per optimizer step 10.542 s, excluding setup, validation and checkpointing.
+
+All 4 pending rollout files contain the expected generation and 64 finite sequences apiece. A restart reads them once before requesting new work.
+
+| Step | Rolling rollout Acc % | Mean KL | Validation Acc % | Positive F1 % | Negative specificity % | Invalid |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | – | – | 88.24 | 87.16 | 89.14 | 0 |
+| 3 | 27.47 | 0.000083 | 88.54 | 87.54 | 89.14 | 0 |
+
+Training statistics use the last 50 optimizer steps or all available steps if fewer. Validation metrics are over 323 fixed SkinCon prompts. They are separate from the 31,008 held-out test questions.
+
+<!-- q9_outcome_open_v1 end -->
