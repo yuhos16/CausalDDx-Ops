@@ -83,11 +83,11 @@ Code 7ba8c5e. The vision-only loader originally cast the FP32 rotary frequency b
 <!-- q9_sft_open_v1 start -->
 ## SFT-only · q9_sft_open_v1
 
-Last verified at 2026-12-14T22:42:28Z. Step 1,400/2,235. Duration 0.473 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
+Last verified at 2026-12-14T22:44:03Z. Step 1,490/2,235. Duration 0.499 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
 
-Latest `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0001400`. Best `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0001000`. Latest adapter SHA-256 `1bd72e5e936368ebafba1434cb3331b630debc0714f2bb76210fc2b79040ae63`.
+Latest `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0001490`. Best `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0001000`. Latest adapter SHA-256 `001a1f9e8bd5858198b013e381c7700346699c14606a4af573182f7697cd2976`.
 
-Verified step 1,400 against the shared model state, standalone export and all 8 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
+Verified step 1,490 against the shared model state, standalone export and all 8 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
 
 Compared 16 original and precomputed projected feature sequences across all eight cards. The largest relative L2 difference was 0.0362720. The smallest mean token cosine similarity was 0.9992190.
 
@@ -102,6 +102,7 @@ Compared 16 original and precomputed projected feature sequences across all eigh
 | 1000 | 0.16380 | 0.07123 | 65.34 | 22095 | 30.91 |
 | 1200 | 0.16026 | 0.07393 | 63.94 | 22041 | 30.91 |
 | 1400 | 0.16203 | 0.07373 | 65.28 | 22464 | 30.91 |
+| 1490 | 0.16081 | 0.07229 | 63.62 | 21820 | 30.91 |
 
 The training loss and throughput are recent logging-window means. Validation loss is the token-weighted mean over all 515 validation examples. Peak memory is the maximum allocated tensor memory across ranks.
 
@@ -120,18 +121,20 @@ The step 800 PEFT files passed a CPU load through the installed vLLM Qwen3.5 map
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-14T22:42:23 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-14T22:43:54 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 74.56 | 73.65 | 79.24 | 5.67 | 69.31 | 0 |
-| 1 | 74.22 | 73.17 | 79.62 | 7.33 | 69.66 | 0 |
-| 2 | 74.08 | 72.60 | 79.37 | 7.17 | 69.42 | 0 |
-| 3 | 74.68 | 74.30 | 79.15 | 5.67 | 69.86 | 0 |
-| 4 | 73.53 | 72.29 | 77.20 | 5.67 | 69.05 | 0 |
-| 5 | 74.20 | 73.00 | 76.97 | 5.67 | 70.11 | 0 |
-| 6 | 73.99 | 73.08 | 78.87 | 5.67 | 68.91 | 0 |
-| 7 | 74.33 | 73.75 | 78.67 | 5.67 | 69.07 | 0 |
+| 0 | 74.86 | 73.65 | 79.23 | 5.67 | 69.26 | 0 |
+| 1 | 74.55 | 73.17 | 79.65 | 7.33 | 69.61 | 0 |
+| 2 | 74.41 | 72.60 | 79.65 | 7.17 | 69.37 | 0 |
+| 3 | 74.97 | 74.30 | 79.12 | 5.67 | 69.80 | 0 |
+| 4 | 73.82 | 72.29 | 77.40 | 5.67 | 69.00 | 0 |
+| 5 | 74.50 | 73.00 | 76.94 | 5.67 | 70.05 | 0 |
+| 6 | 74.30 | 73.08 | 78.92 | 5.67 | 68.88 | 0 |
+| 7 | 74.62 | 73.75 | 78.62 | 5.67 | 69.02 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
+
+At the end of epoch 2 the latest and best model exports remain separate. The full CPU checkpoint checker in code 7500464 verifies the optimizer arrays, step counters, RNG archives and the correspondence between the model-state adapter and the standalone export. Ahead of the operator gate, a shape-only parameter count shows 218,182,657 operator parameters at D = 4,096 and 85,246,081 at D = 2,560, each in 33 tensors. The supplied architecture at native dimensions exceeds the approximate 18M in the early design. The implementation retains the provided architecture and uses the actual parameter counts for memory planning.
