@@ -1,1 +1,7 @@
 timestamp_utc,task_id,method,backbone,dataset,split,acc,bacc,macro_f1,mal_sens,neg_spec,pos_f1,pointing_game,notes
+2026-12-14T21:08:45Z,TASK-001,Zero-shot-raw,Qwen3.5-4B,DDI,full_ood_656,0.67835366,0.64806776,0.62621688,0.58479532,,,,"n=656, cap=512, 18eeb5441058, unparsed=0, length=0"
+2026-12-14T21:08:45Z,TASK-001,Zero-shot-raw,Qwen3.5-4B,DDI,V-VI,0.61352657,0.53026730,0.52094423,0.37500000,,,,"n=207, cap=512, 18eeb5441058"
+2026-12-14T21:08:45Z,TASK-001,Zero-shot-structured,Qwen3.5-4B,DDI,full_ood_656,0.52286585,0.57698800,0.50982485,0.69005848,,,,"n=656, cap=512, 18eeb5441058, unparsed=0, length=0"
+2026-12-14T21:08:45Z,TASK-001,Zero-shot-structured,Qwen3.5-4B,DDI,V-VI,0.46859903,0.52319182,0.45106075,0.62500000,,,,"n=207, cap=512, 18eeb5441058"
+2026-12-14T21:08:45Z,TASK-001,Zero-shot-raw,Qwen3.5-4B,MedThinkVQA,test,0.14861111,,,,,,,"n=720, cap=512, 34de6597d9aa, unparsed=441, length=638"
+2026-12-14T21:08:45Z,TASK-001,Zero-shot-structured,Qwen3.5-4B,MedThinkVQA,test,0.24861111,,,,,,,"n=720, cap=512, 34de6597d9aa, unparsed=273, length=273"

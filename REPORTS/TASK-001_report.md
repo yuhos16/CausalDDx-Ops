@@ -170,3 +170,24 @@ Traceback (most recent call last):
     assert not any(group[r["ImageID"]] in ddi for r in skin)
 AssertionError
 ```
+
+## 2026-12-14T21:08:45Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-4B | DDI full_ood_656 | raw | 656 | 67.84 | 64.81 | 62.62 | 58.48 | – | – | – | – |
+| Qwen3.5-4B | DDI V-VI | raw | 207 | 61.35 | 53.03 | 52.09 | 37.50 | – | – | – | – |
+| Qwen3.5-4B | DDI full_ood_656 | structured | 656 | 52.29 | 57.70 | 50.98 | 69.01 | – | – | – | – |
+| Qwen3.5-4B | DDI V-VI | structured | 207 | 46.86 | 52.32 | 45.11 | 62.50 | – | – | – | – |
+| Qwen3.5-4B | MedThinkVQA test | raw | 720 | 14.86 | – | – | – | – | – | – | – |
+| Qwen3.5-4B | MedThinkVQA test | structured | 720 | 24.86 | – | – | – | – | – | – | – |
+
+Qwen3.5-4B DDI raw at 512 tokens · 0/656 unparsed, 0 at cap.
+
+Qwen3.5-4B DDI structured at 512 tokens · 0/656 unparsed, 0 at cap, 656 format-valid.
+
+Qwen3.5-4B MedThinkVQA raw at 512 tokens · 441/720 unparsed, 638 at cap.
+
+Qwen3.5-4B MedThinkVQA structured at 512 tokens · 273/720 unparsed, 273 at cap, 370 format-valid.
+
+All 22 tests passed, including backward and parser regression tests. Scoring uses complete ID joins against the held-out answer file. The raw parser prioritizes explicit verdicts or a final stand-alone choice letter. Structured scoring requires exactly one closed answer element. Format validity is audited separately. Unparsed outputs count as errors on the full denominator. The primary MedThinkVQA figures are strongly affected by truncation. A separate increased decode budget is queued for both models.
