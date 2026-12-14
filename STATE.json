@@ -5,10 +5,11 @@
   "target_venue": "MICCAI2027",
   "server": {
     "user_id": "225045038",
-    "workspace_root": "PENDING_BOOTSTRAP",
+    "workspace_root": "/225045038/CausalDDx",
     "default_model_root": "PENDING_DISCOVERY",
     "gpu_spec": "8x RTX 4090 48GB",
-    "max_session_hours": 72
+    "max_session_hours": 72,
+    "ops_root": "/225045038/CausalDDx-Ops"
   },
   "backbones": [
     "Qwen/Qwen3.5-9B",
@@ -19,15 +20,15 @@
     "MIMIC-CXR"
   ],
   "active_task": "TASK-001",
-  "active_status": "PENDING",
+  "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-14T05:45:00Z",
-  "last_updated_by": "controller",
+  "last_updated_utc": "2026-12-14T06:00:50Z",
+  "last_updated_by": "executor",
   "task_queue": [
     {
       "id": "TASK-001",
       "file": "TASKS/001_bootstrap_inventory_and_zeroshot.md",
-      "status": "PENDING"
+      "status": "IN_PROGRESS"
     },
     {
       "id": "TASK-002",
