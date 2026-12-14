@@ -66,3 +66,7 @@ Public files and links are now under `/225045038/CausalDDx/data`. Only the data 
 ## 06:32 UTC · Parallel data read verification
 
 Eight CPU workers independently decoded all 5,845 MedThinkVQA images and 656 DDI images. All 720 MedThinkVQA and 656 DDI sample IDs matched their target manifests exactly once. The input-only Parquet shards contain sample ID, row number, clinical history, choices and ordered images. Their image bytes match the pinned source. An initial Arrow schema equality assertion detected the list child name change from item to element on Parquet round-trip. Setting the child name explicitly fixed it and the strict equality check passed. No model or GPU inference ran. GitHub read access to code and write access to Ops remain blocked.
+
+## 2026-12-14T20:55:58Z · Resumed
+
+Authenticated code checkout succeeded. Retained the verified data directory, read both repos’ operating rules, and resumed TASK-001. The Git authentication blocker above is historical.
