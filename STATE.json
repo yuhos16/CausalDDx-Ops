@@ -22,7 +22,7 @@
   "active_task": "TASK-002",
   "active_status": "BLOCKED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-14T22:58:59Z",
+  "last_updated_utc": "2026-12-14T23:00:46Z",
   "last_updated_by": "executor",
   "task_queue": [
     {

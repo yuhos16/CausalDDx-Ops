@@ -287,3 +287,102 @@ Traceback (most recent call last):
     raise RuntimeError(
 RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
 ```
+
+## 2026-12-14 23:00 UTC · BLOCKED · torch.distributed.DistNetworkError: EADDRINUSE on port 39821
+
+While testing the LoRA fix, a separate rank-2 attempt collided with a local TCP rendezvous port during torch.distributed initialization. The other seven engines are loading. No output from that worker had been written. The rank is being relaunched separately with its original shard assignment and unchanged generation options.
+
+```text
+(EngineCore_DP0 pid=60121) Traceback (most recent call last):
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+(EngineCore_DP0 pid=60121)     self.run()
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/multiprocessing/process.py", line 108, in run
+(EngineCore_DP0 pid=60121)     self._target(*self._args, **self._kwargs)
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1104, in run_engine_core
+(EngineCore_DP0 pid=60121)     raise e
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1090, in run_engine_core
+(EngineCore_DP0 pid=60121)     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore_DP0 pid=60121)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore_DP0 pid=60121)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=60121)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 834, in __init__
+(EngineCore_DP0 pid=60121)     super().__init__(
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 110, in __init__
+(EngineCore_DP0 pid=60121)     self.model_executor = executor_class(vllm_config)
+(EngineCore_DP0 pid=60121)                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore_DP0 pid=60121)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=60121)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 103, in __init__
+(EngineCore_DP0 pid=60121)     self._init_executor()
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/executor/uniproc_executor.py", line 48, in _init_executor
+(EngineCore_DP0 pid=60121)     self.driver_worker.init_device()
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/worker_base.py", line 326, in init_device
+(EngineCore_DP0 pid=60121)     self.worker.init_device()  # type: ignore
+(EngineCore_DP0 pid=60121)     ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore_DP0 pid=60121)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=60121)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 265, in init_device
+(EngineCore_DP0 pid=60121)     init_worker_distributed_environment(
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 949, in init_worker_distributed_environment
+(EngineCore_DP0 pid=60121)     init_distributed_environment(
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/distributed/parallel_state.py", line 1415, in init_distributed_environment
+(EngineCore_DP0 pid=60121)     torch.distributed.init_process_group(
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/c10d_logger.py", line 83, in wrapper
+(EngineCore_DP0 pid=60121)     return func(*args, **kwargs)
+(EngineCore_DP0 pid=60121)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/c10d_logger.py", line 97, in wrapper
+(EngineCore_DP0 pid=60121)     func_return = func(*args, **kwargs)
+(EngineCore_DP0 pid=60121)                   ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py", line 1806, in init_process_group
+(EngineCore_DP0 pid=60121)     store, rank, world_size = next(rendezvous_iterator)
+(EngineCore_DP0 pid=60121)                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/rendezvous.py", line 233, in _tcp_rendezvous_handler
+(EngineCore_DP0 pid=60121)     store = _create_c10d_store(
+(EngineCore_DP0 pid=60121)             ^^^^^^^^^^^^^^^^^^^
+(EngineCore_DP0 pid=60121)   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/rendezvous.py", line 200, in _create_c10d_store
+(EngineCore_DP0 pid=60121)     return TCPStore(
+(EngineCore_DP0 pid=60121)            ^^^^^^^^^
+(EngineCore_DP0 pid=60121) torch.distributed.DistNetworkError: The server socket has failed to listen on any local network address. port: 39821, useIpv6: false, code: -98, name: EADDRINUSE, message: address already in use
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/eval_zeroshot.py", line 462, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/225045038/CausalDDx/scripts/eval_zeroshot.py", line 417, in main
+    return run(args)
+           ^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/eval_zeroshot.py", line 379, in run
+    processor, llm = load_engine(args, entry)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/eval_zeroshot.py", line 134, in load_engine
+    llm = LLM(
+          ^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/entrypoints/llm.py", line 379, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 177, in from_engine_args
+    return cls(
+           ^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 111, in __init__
+    self.engine_core = EngineCoreClient.make_client(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 98, in make_client
+    return SyncMPClient(vllm_config, executor_class, log_stats)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 734, in __init__
+    super().__init__(
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 569, in __init__
+    with launch_core_engines(
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 951, in launch_core_engines
+    wait_for_engine_startup(
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1010, in wait_for_engine_startup
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+```
