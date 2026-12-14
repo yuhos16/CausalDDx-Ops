@@ -1,0 +1,44 @@
+{
+  "project": "CausalDDx",
+  "code_repo": "https://github.com/yuhos16/CausalDDx",
+  "ops_repo": "https://github.com/yuhos16/CausalDDx-Ops",
+  "target_venue": "MICCAI2027",
+  "server": {
+    "user_id": "225045038",
+    "workspace_root": "PENDING_BOOTSTRAP",
+    "default_model_root": "PENDING_DISCOVERY",
+    "gpu_spec": "8x RTX 4090 48GB",
+    "max_session_hours": 72
+  },
+  "backbones": [
+    "Qwen/Qwen3.5-9B",
+    "Qwen/Qwen3.5-4B",
+    "google/medgemma-4b-it"
+  ],
+  "deferred_datasets": [
+    "MIMIC-CXR"
+  ],
+  "active_task": "TASK-001",
+  "active_status": "PENDING",
+  "resume_checkpoint_path": null,
+  "last_updated_utc": "2026-12-14T05:45:00Z",
+  "last_updated_by": "controller",
+  "task_queue": [
+    {
+      "id": "TASK-001",
+      "file": "TASKS/001_bootstrap_inventory_and_zeroshot.md",
+      "status": "PENDING"
+    },
+    {
+      "id": "TASK-002",
+      "file": "TASKS/002_sft_and_outcome_grpo_baselines.md",
+      "status": "PENDING"
+    },
+    {
+      "id": "TASK-003",
+      "file": "TASKS/003_stage1_latent_counterfactual_align.md",
+      "status": "PENDING"
+    }
+  ],
+  "notes": "Controller initialized CausalDDx and queued Tasks 001-003. Executor should run Task 001 immediately, verify all 3 backbones, and pipeline into Task 002."
+}
