@@ -720,3 +720,7 @@ All 4 pending rollout files contain the expected generation and 64 finite sequen
 Training statistics use the last 50 optimizer steps or all available steps if fewer. Validation metrics are over 323 fixed SkinCon prompts. They are separate from the 31,008 held-out test questions.
 
 <!-- q9_outcome_open_v1 end -->
+
+## 2026-12-14 23:30 UTC · IN_PROGRESS · Outcome policy and queued rollouts restored and verified
+
+Outcome-GRPO passed the stop and restart check. The guard exited cleanly at update 3 and the fresh four-rank ZeRO-2 process restored every optimizer partition, global step and RNG state. All four ranks verified all 256 adapter tensors exactly. Code 98b4f95 independently replayed the four saved rollout files and matched update 4 with the correct behavior version, ordered prompt digest, 16,816 response tokens, 501 aligned evidence spans, 231 unique reference evaluations, 14 informative groups and zero length stops. The first-step SFT versus behavior mean absolute log-probability gap was 0.001938. All 93 unit tests passed. The run is continuing toward 2,000 steps under the 70-hour guard.
