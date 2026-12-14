@@ -20,15 +20,47 @@
     "MIMIC-CXR"
   ],
   "active_task": "TASK-001",
-  "active_status": "IN_PROGRESS",
+  "active_status": "COMPLETED",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-14T21:52:24Z",
+  "last_updated_utc": "2026-12-14T21:53:42Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
       "id": "TASK-001",
       "file": "TASKS/001_bootstrap_inventory_and_zeroshot.md",
-      "status": "IN_PROGRESS"
+      "status": "COMPLETED",
+      "completion_scope": "Available Qwen3.5-9B and Qwen3.5-4B, five accessible main benchmarks, raw and structured prompts, 512-token cap. VGMED localization only.",
+      "full_matrix_complete": false,
+      "verified_predictions": 191832,
+      "verified_primary_metric_rows": 24,
+      "report": "REPORTS/TASK-001_report.md",
+      "partial_blockers": [
+        {
+          "source": "google/medgemma-4b-it",
+          "status": "BLOCKED",
+          "reason": "HTTP 401 GatedRepo"
+        },
+        {
+          "source": "redlessone/DermLIP_PanDerm-base-w-PubMed-256",
+          "status": "BLOCKED",
+          "reason": "HTTP 401 GatedRepo"
+        },
+        {
+          "source": "Derm7pt",
+          "status": "BLOCKED",
+          "reason": "HTTP 401 Unauthorized for official release"
+        },
+        {
+          "source": "SkinCon patient identifiers",
+          "status": "BLOCKED",
+          "reason": "No patient key provided. Provisional content-grouped split."
+        },
+        {
+          "source": "VGMED binary answer keys",
+          "status": "BLOCKED",
+          "reason": "Public files provide region annotations without binary ground truth."
+        }
+      ]
     },
     {
       "id": "TASK-002",

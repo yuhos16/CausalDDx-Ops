@@ -1,5 +1,22 @@
 # TASK-001 · Bootstrap and zero-shot evaluation
 
+## Primary evaluation handoff · 2026-12-14
+
+**Available scope completed. The requested full matrix remains incomplete.** Both accessible Qwen models ran both prompts on all five accessible primary datasets. The executor verified all 191,832 primary predictions, all 80 shard files and all 24 corresponding leaderboard rows against local digests. The DDI subgroup is reported separately without repeating inference. Code revision 8740695. Elapsed approximately one hour. Training uses a provisional open cohort unless and until the outstanding data issues are resolved.
+
+| Qwen3.5 | Prompt | DDI BAcc | DDI V–VI BAcc | Fitz Acc | SkinCon Macro-F1 | SkinCon Neg. Spec. | MedThink Acc | VGMED IoU ≥ .50 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 9B | raw | 64.56 | 58.18 | 72.83 | 17.11 | 66.74 | 23.61 | 20.57 |
+| 9B | structured | 53.76 | 48.82 | 68.30 | 13.99 | 59.69 | 37.36 | 0.00 |
+| 4B | raw | 64.81 | 53.03 | 73.50 | 12.52 | 33.88 | 14.86 | 12.02 |
+| 4B | structured | 57.70 | 52.32 | 71.47 | 14.47 | 51.16 | 24.86 | 0.14 |
+
+All table entries are percentages under the original 512-token cap. VGMED is box localization over 12,574 annotated rows. The structured condition frequently returned a label in place of a box. The longer generation cap and the explicit-coordinate follow-up are reported separately. No result has been selected using its performance. See [leaderboard](../METRICS/leaderboard.csv) for sensitivities and other metrics. All local predictions remain under `/225045038/CausalDDx/outputs/zero/`.
+
+The formal gaps are the requested MedGemma and DermLIP weight revisions, the password-protected Derm7pt release, patient identifiers and yes/no VGMED answer keys. Exact access errors are recorded below. No row is populated with a substitute model, synthetic answer key or zero imputation for an unavailable resource. No MIMIC-CXR data was used. The [model inventory](../INVENTORY/SERVER_MODELS.md) and [data inventory](../INVENTORY/DATASETS.md) identify the pinned sources and exclusions. Task 002 can proceed on the disclosed available subset.
+
+## Chronological execution record
+
 2026-12-14 06:01 UTC. Initial Ops base d895d4e. Workspace /225045038, Git 2.34.1, eight RTX 4090s reporting 49140 MiB each and 2 MiB in use. No Git HTTPS credential helper available. Code repo and docs/SERVER_RULES.md returned HTTP 404 anonymously. The initial IN_PROGRESS commit could not be published. Please confirm repository visibility and enable server read/write access to both repositories.
 
 ## Exact Git errors
