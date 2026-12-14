@@ -83,9 +83,11 @@ Code 7ba8c5e. The vision-only loader originally cast the FP32 rotary frequency b
 <!-- q9_sft_open_v1 start -->
 ## SFT-only · q9_sft_open_v1
 
-Last verified at 2026-12-14T22:39:03Z. Step 1,200/2,235. Duration 0.416 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
+Last verified at 2026-12-14T22:42:28Z. Step 1,400/2,235. Duration 0.473 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
 
-Latest `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0001200`. Best `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0001000`. Latest adapter SHA-256 `d0180a2e1c64c1468ec3833dabef7ccd7db1e7c7e085fa8eb27100f07bf48625`.
+Latest `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0001400`. Best `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0001000`. Latest adapter SHA-256 `1bd72e5e936368ebafba1434cb3331b630debc0714f2bb76210fc2b79040ae63`.
+
+Verified step 1,400 against the shared model state, standalone export and all 8 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
 
 Compared 16 original and precomputed projected feature sequences across all eight cards. The largest relative L2 difference was 0.0362720. The smallest mean token cosine similarity was 0.9992190.
 
@@ -99,6 +101,7 @@ Compared 16 original and precomputed projected feature sequences across all eigh
 | 800 | 0.16153 | 0.07393 | 62.20 | 20971 | 30.91 |
 | 1000 | 0.16380 | 0.07123 | 65.34 | 22095 | 30.91 |
 | 1200 | 0.16026 | 0.07393 | 63.94 | 22041 | 30.91 |
+| 1400 | 0.16203 | 0.07373 | 65.28 | 22464 | 30.91 |
 
 The training loss and throughput are recent logging-window means. Validation loss is the token-weighted mean over all 515 validation examples. Peak memory is the maximum allocated tensor memory across ranks.
 
@@ -113,3 +116,22 @@ Both Qwen projected feature sets cover all 2,181 nonquarantined SkinCon training
 Epoch 1 finished. The first 745 batches include 47,651 distinct training examples and 29 deterministic tail repeats. All eight ranks have used the corrected visual cache since the initial update. Observed compute utilization over the 10 minutes ending 22:30:43 UTC averaged 93.9–96.7% per GPU. The remaining two epochs use the same fixed learning rate. The independent probe and attention evaluation definitions are recorded in code revision 49df956 before any operator training.
 
 The step 800 PEFT files passed a CPU load through the installed vLLM Qwen3.5 mapping. All 128 target modules, both BF16 factors for each module, and the scale of 2 matched exactly. The environment logs the same optional Triton import message recorded during zero-shot worker startup. The actual adapter inference pass follows the final supervised checkpoint. Code de6f2f1 adds GRPO timing, memory and finite gradient statistics. The test suite passed 76 tests.
+
+<!-- live_GPU_start -->
+## Updated GPU utilization through the latest training snapshot
+
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-14T22:42:23 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+
+| GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 74.56 | 73.65 | 79.24 | 5.67 | 69.31 | 0 |
+| 1 | 74.22 | 73.17 | 79.62 | 7.33 | 69.66 | 0 |
+| 2 | 74.08 | 72.60 | 79.37 | 7.17 | 69.42 | 0 |
+| 3 | 74.68 | 74.30 | 79.15 | 5.67 | 69.86 | 0 |
+| 4 | 73.53 | 72.29 | 77.20 | 5.67 | 69.05 | 0 |
+| 5 | 74.20 | 73.00 | 76.97 | 5.67 | 70.11 | 0 |
+| 6 | 73.99 | 73.08 | 78.87 | 5.67 | 68.91 | 0 |
+| 7 | 74.33 | 73.75 | 78.67 | 5.67 | 69.07 | 0 |
+
+Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
+<!-- live_GPU_end -->
