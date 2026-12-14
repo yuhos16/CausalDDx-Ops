@@ -43,3 +43,7 @@ timestamp_utc,task_id,method,backbone,dataset,split,acc,bacc,macro_f1,mal_sens,n
 2026-12-14T22:02:20Z,TASK-001,Zero-shot-structured,Qwen3.5-9B,DDI,V-VI_2048,0.55555556,0.51434748,0.53751014,0.43750000,,,,"n=207, cap=2048, 71c42a4fd243"
 2026-12-14T22:08:17Z,TASK-001,Zero-shot-raw,Qwen3.5-9B,VGMED,localization_IoU50_coords_sensitivity,0.23222523,,,,,,0.45784953,"n=12574, cap=512, be121cc0f099, unparsed=16, length=4, best-box IoU>=.50, mean IoU=0.259312, box-center pointing, no yes/no keys"
 2026-12-14T22:08:17Z,TASK-001,Zero-shot-structured,Qwen3.5-9B,VGMED,localization_IoU50_coords_sensitivity,0.18212184,,,,,,0.40424686,"n=12574, cap=512, be121cc0f099, unparsed=491, length=1, best-box IoU>=.50, mean IoU=0.218504, box-center pointing, no yes/no keys"
+2026-12-14T23:04:43Z,TASK-002,SFT-Only-raw,Qwen3.5-9B,DDI,full_ood_656,0.34298780,0.54052571,0.32933521,0.95321637,,,,"n=656, cap=512, b2d623922926, unparsed=8, length=0"
+2026-12-14T23:04:43Z,TASK-002,SFT-Only-raw,Qwen3.5-9B,DDI,V-VI,0.26570048,0.49292453,0.25125258,0.91666667,,,,"n=207, cap=512, b2d623922926"
+2026-12-14T23:04:43Z,TASK-002,SFT-Only-structured,Qwen3.5-9B,DDI,full_ood_656,0.20426829,0.15328872,0.23775744,0.04678363,,,,"n=656, cap=512, b2d623922926, unparsed=478, length=0"
+2026-12-14T23:04:43Z,TASK-002,SFT-Only-structured,Qwen3.5-9B,DDI,V-VI,0.19323671,0.16214623,0.24891439,0.10416667,,,,"n=207, cap=512, b2d623922926"

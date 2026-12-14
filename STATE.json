@@ -22,7 +22,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-14T23:04:33Z",
+  "last_updated_utc": "2026-12-14T23:04:43Z",
   "last_updated_by": "executor",
   "task_queue": [
     {

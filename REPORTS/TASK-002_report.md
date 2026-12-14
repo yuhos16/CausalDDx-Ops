@@ -506,3 +506,16 @@ RuntimeError: Engine core initialization failed. See root cause above. Failed co
 ## 2026-12-14 23:04 UTC · IN_PROGRESS · All eight vLLM engines initialized with the corrected Qwen graph
 
 The final adapter matched all 256 expected factor keys. Each engine now wraps 32 gate/up, 32 down, eight QKV and eight attention output projections. Gated DeltaNet layers were frozen in SFT and require no LoRA wrappers. A new private compilation cache removed the incompatible AOT graph. The previous single-rank retry was interrupted before generation because it referenced that obsolete cache. All eight new ranks initialized on distinct ports with the original inference settings and started DDI. No records from failed attempts were used. Code 4d616ca adds these checks for evaluation and RL, with 86 tests passing. The restart gap is retained in the GPU audit, including the brief dip in one rolling-hour mean below 70 percent.
+
+## 2026-12-14T23:04:43Z · SFT-Only metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | DDI full_ood_656 | raw | 656 | 34.30 | 54.05 | 32.93 | 95.32 | – | – | – | – |
+| Qwen3.5-9B | DDI V-VI | raw | 207 | 26.57 | 49.29 | 25.13 | 91.67 | – | – | – | – |
+| Qwen3.5-9B | DDI full_ood_656 | structured | 656 | 20.43 | 15.33 | 23.78 | 4.68 | – | – | – | – |
+| Qwen3.5-9B | DDI V-VI | structured | 207 | 19.32 | 16.21 | 24.89 | 10.42 | – | – | – | – |
+
+Qwen3.5-9B DDI raw at 512 tokens · 8/656 unparsed, 0 at cap.
+
+Qwen3.5-9B DDI structured at 512 tokens · 478/656 unparsed, 0 at cap, 656 format-valid.
