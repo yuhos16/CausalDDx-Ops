@@ -724,3 +724,30 @@ Training statistics use the last 50 optimizer steps or all available steps if fe
 ## 2026-12-14 23:30 UTC · IN_PROGRESS · Outcome policy and queued rollouts restored and verified
 
 Outcome-GRPO passed the stop and restart check. The guard exited cleanly at update 3 and the fresh four-rank ZeRO-2 process restored every optimizer partition, global step and RNG state. All four ranks verified all 256 adapter tensors exactly. Code 98b4f95 independently replayed the four saved rollout files and matched update 4 with the correct behavior version, ordered prompt digest, 16,816 response tokens, 501 aligned evidence spans, 231 unique reference evaluations, 14 informative groups and zero length stops. The first-step SFT versus behavior mean absolute log-probability gap was 0.001938. All 93 unit tests passed. The run is continuing toward 2,000 steps under the 70-hour guard.
+
+## 2026-12-14 23:35 UTC · IN_PROGRESS · Reconciled image-clustered VGMED comparisons and rollout timing
+
+### VGMED · SFT-Only compared with Zero-shot · Qwen3.5-9B
+
+All 12,574 localized questions enter the comparison. The paired bootstrap resamples 12,252 image paths and keeps repeated queries from the same image together. Changes are in percentage points with 95% percentile intervals from 10,000 draws, seed 2027. Malformed or missing boxes receive zero. The explicit coordinate condition is exploratory.
+
+| Prompt | Endpoint | Zero-shot % | SFT-Only % | Change [95% interval] |
+|---|---|---:|---:|---:|
+| raw original | Pointing | 39.40 | 25.99 | -13.41 [-14.27, -12.55] |
+| raw original | Mean IoU | 22.72 | 13.24 | -9.47 [-9.84, -9.10] |
+| raw original | Acc at IoU ≥ 0.5 | 20.57 | 6.64 | -13.93 [-14.62, -13.23] |
+| structured original | Pointing | 0.01 | 0.00 | -0.01 [-0.02, 0.00] |
+| structured original | Mean IoU | 0.00 | 0.00 | 0.00 [-0.01, 0.00] |
+| structured original | Acc at IoU ≥ 0.5 | 0.00 | 0.00 | 0.00 [0.00, 0.00] |
+| raw explicit | Pointing | 45.78 | 24.22 | -21.56 [-22.45, -20.67] |
+| raw explicit | Mean IoU | 25.93 | 12.32 | -13.61 [-14.00, -13.24] |
+| raw explicit | Acc at IoU ≥ 0.5 | 23.22 | 5.36 | -17.86 [-18.61, -17.14] |
+| structured explicit | Pointing | 40.42 | 9.31 | -31.11 [-31.99, -30.23] |
+| structured explicit | Mean IoU | 21.85 | 4.75 | -17.10 [-17.51, -16.68] |
+| structured explicit | Acc at IoU ≥ 0.5 | 18.21 | 1.72 | -16.49 [-17.20, -15.80] |
+
+
+
+The decrease in raw pointing is also visible under the coordinate-specific instruction, despite the improved availability of parseable SFT boxes. These are generation metrics, separate from the upcoming spatial operator audit. Code 4de04ec passes 96 tests.
+
+A one-second supplementary hardware profile from 23:31:46 through 23:34:55 UTC recorded 190 samples per GPU on the restarted Outcome-GRPO run. Average utilization by GPU 0 through 7 was 86.9, 91.1, 90.1, 89.6, 86.9, 88.3, 86.0 and 87.5 percent. The independent ten-second series retains all earlier startup and retry intervals.
