@@ -75,3 +75,7 @@ Qwen3.5-9B native BF16 visual audit before training, all ranks on RTX 4090 and T
 [rank4]:     raise ValueError(
 [rank4]: ValueError: Native projector mismatch, relative error 0.07444644719362259, mean cosine 0.9980943202972412
 ```
+
+## 2026-12-14 22:15 UTC · IN_PROGRESS · Native Qwen3.5-9B projector check passed on all eight ranks
+
+Code 7ba8c5e. The vision-only loader originally cast the FP32 rotary frequency buffer to BF16 together with the weights. The corrected loader preserves the full precision frequency buffer and the original BF16 weights. All 128 train, 8 validation chunks and 222 blank grid projections were regenerated for 9B. The old directory was excluded. No optimizer updates used the old cache. Across 16 native comparisons on eight ranks, maximum relative L2 error was 0.0362720 and minimum mean token cosine similarity was 0.9992190. The thresholds of 0.05 and 0.998 were unchanged. A collective check now fails all ranks together on a mismatch. All 63 tests pass including the frequency precision regression test.
