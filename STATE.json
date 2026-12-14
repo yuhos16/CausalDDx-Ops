@@ -22,7 +22,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0001000",
-  "last_updated_utc": "2026-12-14T22:35:38Z",
+  "last_updated_utc": "2026-12-14T22:38:04Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -60,7 +60,20 @@
           "status": "BLOCKED",
           "reason": "Public files provide region annotations without binary ground truth."
         }
-      ]
+      ],
+      "supplementary_audit": {
+        "verified_total_with_supplements": 250060,
+        "leaderboard_rows": 44,
+        "total_shards": 144,
+        "additional_conditions": [
+          "DDI 2048",
+          "MedThinkVQA 2048",
+          "IU-Xray",
+          "VGMED explicit coordinates"
+        ],
+        "audit_code": "019cab9",
+        "paired_intervals_code": "00c0147"
+      }
     },
     {
       "id": "TASK-002",

@@ -427,3 +427,32 @@ Qwen3.5-9B VGMED raw at 512 tokens · 16/12574 unparsed, 4 at cap.
 Qwen3.5-9B VGMED structured at 512 tokens · 491/12574 unparsed, 1 at cap, 8682 format-valid.
 
 The explicit coordinate answer template is an exploratory output-format sensitivity comparison for the two Qwen models. It uses identical images, descriptions and boxes. These are localization endpoints. In a separate check of the structured DDI outputs, all 106 of 106 capped 9B responses at 512 tokens and all 85 of 85 capped responses at 2,048 tokens contained over ten opening observation tags without a differential or answer tag. The requested trace contained at most three observations. The 4B model had zero such DDI truncations. See code 2f5a9b2 for the exact detection rule. No main baseline scores were altered.
+
+## Supplementary paired prompt effects at 512 tokens
+
+The comparison holds model, examples and budget constant. All values are percentages. Changes use structured minus raw in percentage points. Intervals use 10,000 paired percentile bootstrap replicates with seed 2027. IU-Xray keeps all findings from the same study together. DDI and Fitzpatrick17k resample images. MedThinkVQA resamples complete questions with all views. The intervals quantify sampling variation over these units. They exclude training-seed variation and are unadjusted for multiple comparisons.
+
+| Model | Dataset | Metric | Units | Raw | Structured | Change [95% interval] |
+|---|---|---|---:|---:|---:|---:|
+| Qwen3.5-9B | DDI | BAcc | 656 | 64.56 | 53.76 | -10.80 [-14.90, -6.62] |
+| Qwen3.5-9B | DDI | Mal. Sens. | 656 | 42.11 | 52.05 | +9.94 [+2.94, +17.16] |
+| Qwen3.5-9B | DDI-V-VI | BAcc | 207 | 58.18 | 48.82 | -9.36 [-16.56, -1.97] |
+| Qwen3.5-9B | DDI-V-VI | Mal. Sens. | 207 | 33.33 | 41.67 | +8.33 [-4.35, +21.43] |
+| Qwen3.5-9B | Fitzpatrick17k | Acc | 3000 | 72.83 | 68.30 | -4.53 [-6.00, -3.03] |
+| Qwen3.5-9B | Fitzpatrick17k | BAcc | 3000 | 72.83 | 68.30 | -4.53 [-6.00, -3.07] |
+| Qwen3.5-9B | MedThinkVQA | Acc | 720 | 23.61 | 37.36 | +13.75 [+10.14, +17.36] |
+| Qwen3.5-9B | IU-Xray | Pos F1 | 338 | 75.73 | 72.92 | -2.81 [-9.47, +2.74] |
+| Qwen3.5-9B | IU-Xray | Neg. Spec. | 338 | 97.66 | 98.20 | +0.54 [-0.18, +1.40] |
+| Qwen3.5-4B | DDI | BAcc | 656 | 64.81 | 57.70 | -7.11 [-11.58, -2.52] |
+| Qwen3.5-4B | DDI | Mal. Sens. | 656 | 58.48 | 69.01 | +10.53 [+2.67, +18.44] |
+| Qwen3.5-4B | DDI-V-VI | BAcc | 207 | 53.03 | 52.32 | -0.71 [-9.43, +8.25] |
+| Qwen3.5-4B | DDI-V-VI | Mal. Sens. | 207 | 37.50 | 62.50 | +25.00 [+9.09, +40.91] |
+| Qwen3.5-4B | Fitzpatrick17k | Acc | 3000 | 73.50 | 71.47 | -2.03 [-3.47, -0.57] |
+| Qwen3.5-4B | Fitzpatrick17k | BAcc | 3000 | 73.50 | 71.47 | -2.03 [-3.47, -0.56] |
+| Qwen3.5-4B | MedThinkVQA | Acc | 720 | 14.86 | 24.86 | +10.00 [+6.53, +13.61] |
+| Qwen3.5-4B | IU-Xray | Pos F1 | 338 | 64.41 | 66.67 | +2.26 [-5.23, +9.30] |
+| Qwen3.5-4B | IU-Xray | Neg. Spec. | 338 | 94.78 | 94.78 | +0.00 [-1.65, +1.76] |
+
+Both models lost balanced accuracy on DDI and gained accuracy on MedThinkVQA. The latter finding is sensitive to the completion limit, as shown in the separate 2,048-token comparison. On DDI, sensitivity and balanced accuracy can move in opposite directions. Unparsed answers count as incorrect. See `scripts/compare_endpoints.py` and the earlier SkinCon comparison for reproducibility.
+
+Including separate prompt and length controls, the executor reconciled 250,060 predictions from 144 files with all 44 published rows. The main table is unchanged. Paired comparison code 00c0147.
