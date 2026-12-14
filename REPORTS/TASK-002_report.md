@@ -126,18 +126,18 @@ The step 800 PEFT files passed a CPU load through the installed vLLM Qwen3.5 map
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-14T22:56:44 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-14T23:14:24 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 77.14 | 73.65 | 80.05 | 5.67 | 68.89 | 0 |
-| 1 | 76.78 | 73.17 | 80.31 | 7.33 | 69.19 | 0 |
-| 2 | 76.70 | 72.60 | 80.70 | 7.17 | 69.01 | 0 |
-| 3 | 77.19 | 74.30 | 79.57 | 5.67 | 69.38 | 0 |
-| 4 | 76.14 | 72.29 | 78.02 | 5.67 | 68.63 | 0 |
-| 5 | 76.78 | 73.00 | 77.76 | 5.67 | 69.58 | 0 |
-| 6 | 76.56 | 73.08 | 79.32 | 5.67 | 68.65 | 0 |
-| 7 | 76.81 | 73.75 | 78.72 | 5.67 | 68.66 | 0 |
+| 0 | 74.20 | 72.38 | 79.56 | 7.17 | 68.31 | 0 |
+| 1 | 74.45 | 72.36 | 80.40 | 7.33 | 68.57 | 0 |
+| 2 | 74.34 | 72.60 | 80.34 | 7.33 | 68.23 | 0 |
+| 3 | 74.74 | 71.80 | 80.55 | 7.17 | 68.84 | 0 |
+| 4 | 73.87 | 70.97 | 80.34 | 7.33 | 68.07 | 0 |
+| 5 | 74.45 | 69.86 | 79.72 | 7.17 | 68.92 | 0 |
+| 6 | 74.43 | 72.53 | 80.72 | 7.17 | 68.04 | 0 |
+| 7 | 74.21 | 71.45 | 79.40 | 7.33 | 68.11 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
@@ -579,3 +579,76 @@ The first three SFT benchmark checks reconciled 8,752 individual records over 24
 Qwen3.5-9B IU-Xray raw at 512 tokens · 0/607 unparsed, 0 at cap.
 
 Qwen3.5-9B IU-Xray structured at 512 tokens · 0/607 unparsed, 0 at cap, 607 format-valid.
+
+## SFT-Only compared with Zero-shot on Qwen3.5-9B
+
+All score changes are in percentage points. Estimates are paired by input. The 95% percentile intervals use 10,000 resamples with seed 2027, with the same sampled units for both methods. The units are complete questions for MedThinkVQA, studies for IU-Xray, images for the dermatology classification datasets and 644 content groups for SkinCon. The estimates cover the empirical evaluation sets and exclude training randomness. Multiple comparisons are unadjusted. Unparsed outputs count as errors.
+
+### Structured prompt
+
+| Model | Dataset | Metric | Units | Zero-shot | SFT-Only | Change [95% interval] |
+|---|---|---|---:|---:|---:|---:|
+| Qwen3.5-9B | DDI | BAcc | 656 | 53.76 | 15.33 | -38.43 [-43.24, -33.64] |
+| Qwen3.5-9B | DDI | Mal. Sens. | 656 | 52.05 | 4.68 | -47.37 [-55.56, -39.02] |
+| Qwen3.5-9B | DDI-V-VI | BAcc | 207 | 48.82 | 16.21 | -32.61 [-41.81, -23.00] |
+| Qwen3.5-9B | DDI-V-VI | Mal. Sens. | 207 | 41.67 | 10.42 | -31.25 [-47.62, -14.28] |
+| Qwen3.5-9B | Fitzpatrick17k | Acc | 3000 | 68.30 | 37.93 | -30.37 [-32.43, -28.27] |
+| Qwen3.5-9B | Fitzpatrick17k | BAcc | 3000 | 68.30 | 37.93 | -30.37 [-32.31, -28.38] |
+| Qwen3.5-9B | MedThinkVQA | Acc | 720 | 37.36 | 0.00 | -37.36 [-40.83, -33.75] |
+| Qwen3.5-9B | IU-Xray | Pos F1 | 338 | 72.92 | 87.23 | +14.32 [+5.17, +25.06] |
+| Qwen3.5-9B | IU-Xray | Neg. Spec. | 338 | 98.20 | 99.64 | +1.44 [+0.53, +2.51] |
+| Qwen3.5-9B | SkinCon all | Pos F1 | 644 | 23.19 | 64.41 | +41.22 [+39.85, +42.61] |
+| Qwen3.5-9B | SkinCon all | Neg. Spec. | 644 | 59.69 | 94.98 | +35.29 [+34.24, +36.35] |
+| Qwen3.5-9B | SkinCon seen | Pos F1 | 644 | 25.42 | 66.88 | +41.46 [+40.15, +42.82] |
+| Qwen3.5-9B | SkinCon seen | Neg. Spec. | 644 | 58.42 | 94.33 | +35.91 [+34.90, +36.93] |
+| Qwen3.5-9B | SkinCon unseen | Pos F1 | 644 | 11.98 | 36.54 | +24.56 [+18.88, +30.25] |
+| Qwen3.5-9B | SkinCon unseen | Neg. Spec. | 644 | 64.29 | 97.34 | +33.05 [+31.34, +34.80] |
+
+SkinCon counts below pair the same image and concept across both methods. Rows use the reference annotation. A and P stand for absent and present. X means an unparsed answer. Arrows go from the first method to the second.
+
+| Subset | Truth | N | A → P | P → A | A → X | X → A | P → X | X → P | Unchanged |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | present | 2006 | 47 | 275 | 0 | 21 | 0 | 76 | 1587 |
+| all | absent | 29002 | 89 | 8182 | 0 | 2142 | 0 | 63 | 18526 |
+| seen | present | 1833 | 47 | 196 | 0 | 16 | 0 | 75 | 1499 |
+| seen | absent | 22715 | 86 | 6545 | 0 | 1698 | 0 | 58 | 14328 |
+| unseen | present | 173 | 0 | 79 | 0 | 5 | 0 | 1 | 88 |
+| unseen | absent | 6287 | 3 | 1637 | 0 | 444 | 0 | 5 | 4198 |
+
+On 29,002 negative annotations, the change in correct exclusions is +8,093 from switches between labels and +2,142 from transitions involving an unparsed answer.
+
+### Raw prompt
+
+| Model | Dataset | Metric | Units | Zero-shot | SFT-Only | Change [95% interval] |
+|---|---|---|---:|---:|---:|---:|
+| Qwen3.5-9B | DDI | BAcc | 656 | 64.56 | 54.05 | -10.51 [-14.76, -6.25] |
+| Qwen3.5-9B | DDI | Mal. Sens. | 656 | 42.11 | 95.32 | +53.22 [+45.76, +60.69] |
+| Qwen3.5-9B | DDI-V-VI | BAcc | 207 | 58.18 | 49.29 | -8.88 [-16.61, -1.24] |
+| Qwen3.5-9B | DDI-V-VI | Mal. Sens. | 207 | 33.33 | 91.67 | +58.33 [+44.19, +72.22] |
+| Qwen3.5-9B | Fitzpatrick17k | Acc | 3000 | 72.83 | 70.27 | -2.57 [-4.87, -0.27] |
+| Qwen3.5-9B | Fitzpatrick17k | BAcc | 3000 | 72.83 | 70.27 | -2.57 [-4.32, -0.81] |
+| Qwen3.5-9B | MedThinkVQA | Acc | 720 | 23.61 | 42.22 | +18.61 [+14.58, +22.64] |
+| Qwen3.5-9B | IU-Xray | Pos F1 | 338 | 75.73 | 89.80 | +14.07 [+7.39, +22.34] |
+| Qwen3.5-9B | IU-Xray | Neg. Spec. | 338 | 97.66 | 99.46 | +1.80 [+0.71, +3.11] |
+| Qwen3.5-9B | SkinCon all | Pos F1 | 644 | 27.58 | 62.46 | +34.88 [+33.58, +36.19] |
+| Qwen3.5-9B | SkinCon all | Neg. Spec. | 644 | 66.74 | 94.33 | +27.59 [+26.57, +28.65] |
+| Qwen3.5-9B | SkinCon seen | Pos F1 | 644 | 29.75 | 65.11 | +35.36 [+34.06, +36.67] |
+| Qwen3.5-9B | SkinCon seen | Neg. Spec. | 644 | 65.06 | 93.73 | +28.67 [+27.69, +29.66] |
+| Qwen3.5-9B | SkinCon unseen | Pos F1 | 644 | 15.39 | 35.83 | +20.44 [+15.59, +25.28] |
+| Qwen3.5-9B | SkinCon unseen | Neg. Spec. | 644 | 72.80 | 96.48 | +23.68 [+22.13, +25.30] |
+
+SkinCon counts below pair the same image and concept across both methods. Rows use the reference annotation. A and P stand for absent and present. X means an unparsed answer. Arrows go from the first method to the second.
+
+| Subset | Truth | N | A → P | P → A | A → X | X → A | P → X | X → P | Unchanged |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | present | 2006 | 61 | 267 | 0 | 0 | 0 | 0 | 1678 |
+| all | absent | 29002 | 117 | 8119 | 0 | 0 | 0 | 0 | 20766 |
+| seen | present | 1833 | 61 | 196 | 0 | 0 | 0 | 0 | 1576 |
+| seen | absent | 22715 | 102 | 6615 | 0 | 0 | 0 | 0 | 15998 |
+| unseen | present | 173 | 0 | 71 | 0 | 0 | 0 | 0 | 102 |
+| unseen | absent | 6287 | 15 | 1504 | 0 | 0 | 0 | 0 | 4768 |
+
+On 29,002 negative annotations, the change in correct exclusions is +8,002 from switches between labels and +0 from transitions involving an unparsed answer.
+
+
+The 9B SFT policy improved both finding endpoints on the available SkinCon annotations. Its structured positive F1 remained 30.34 percentage points lower for held-out concepts than for seen concepts. The ten-concept holdout applies to project supervision. There is no claim about the pretraining corpus. The prompt-specific MedThinkVQA reversal and the poor DDI results preclude a general conclusion about diagnostic performance. The separate IU-Xray numbers use report-derived labels with 338 study groups. This comparison precedes both RL runs and cannot test the effect of an occlusion reward.
