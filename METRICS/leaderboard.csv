@@ -19,3 +19,5 @@ timestamp_utc,task_id,method,backbone,dataset,split,acc,bacc,macro_f1,mal_sens,n
 2026-12-14T21:31:06Z,TASK-001,Zero-shot-structured,Qwen3.5-9B,VGMED,localization_IoU50,0.00000000,,,,,,0.00007953,"n=12574, cap=512, ad88bb3e36ce, unparsed=12573, length=39, best-box IoU>=.50, mean IoU=0.000019, box-center pointing, no yes/no keys"
 2026-12-14T21:33:52Z,TASK-001,Zero-shot-raw,Qwen3.5-9B,MedThinkVQA,test_2048,0.41250000,,,,,,,"n=720, cap=2048, f640e5e9204c, unparsed=3, length=12"
 2026-12-14T21:33:52Z,TASK-001,Zero-shot-structured,Qwen3.5-9B,MedThinkVQA,test_2048,0.40416667,,,,,,,"n=720, cap=2048, f640e5e9204c, unparsed=21, length=21"
+2026-12-14T21:37:53Z,TASK-001,Zero-shot-raw,Qwen3.5-4B,Fitzpatrick17k,ood_3k,0.73500000,0.73500000,0.73290291,0.64400000,,,,"n=3000, cap=512, 0a57594873fd, unparsed=1, length=1"
+2026-12-14T21:37:53Z,TASK-001,Zero-shot-structured,Qwen3.5-4B,Fitzpatrick17k,ood_3k,0.71466667,0.71466667,0.71360964,0.62866667,,,,"n=3000, cap=512, 0a57594873fd, unparsed=9, length=9"

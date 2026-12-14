@@ -270,3 +270,21 @@ Qwen3.5-9B MedThinkVQA raw at 2048 tokens · 3/720 unparsed, 12 at cap.
 Qwen3.5-9B MedThinkVQA structured at 2048 tokens · 21/720 unparsed, 21 at cap, 601 format-valid.
 
 The 2,048-token sensitivity check uses the same 720 cases, all original image views, order and prompts as the 512-token condition. It was run because many unconstrained answers hit the generation cap. Do not select the better condition per case.
+
+## 2026-12-14T21:37:53Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-4B | Fitzpatrick17k ood_3k | raw | 3000 | 73.50 | 73.50 | 73.29 | 64.40 | – | – | – | – |
+| Qwen3.5-4B | Fitzpatrick17k ood_3k | structured | 3000 | 71.47 | 71.47 | 71.36 | 62.87 | – | – | – | – |
+
+Qwen3.5-4B Fitzpatrick17k raw at 512 tokens · 1/3000 unparsed, 1 at cap.
+
+Qwen3.5-4B Fitzpatrick17k structured at 512 tokens · 9/3000 unparsed, 9 at cap, 2991 format-valid.
+
+The 4B eager read reduced model loading on rank 2 from 44.70 to 14.59 seconds. Both Qwen sizes use dense paths. The optional GPT-OSS MoE extension logged the following non-fatal diagnostic on engine initialization. The eight workers continued with the selected dense attention backend.
+
+
+```text
+ERROR 12-14 21:34:27 [gpt_oss_triton_kernels_moe.py:61] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: module 'triton.language' has no attribute 'constexpr_function'
+```
