@@ -568,3 +568,14 @@ Qwen3.5-9B SkinCon structured at 512 tokens · 0/31008 unparsed, 0 at cap, 31008
 Code aeaa077 reconstructed the planned order using the encoded case list, original eight cache partitions, four rollout ranks and seed 2027. Both GRPO runs use the final SFT adapter fca01d731da4ebb53ef0a345e76d96404486d28e6c9c9407b5ca106ebe675aa9. Each uses 64,000 prompt groups across 2,000 optimizer steps, or 512,000 sampled responses with G = 8. The planned sequence of prompt groups has SHA-256 f568f9b2134555201507994e4eecba569633d41289bb715395cb467e44bf721c. A per-update collective records the actual IDs as a digest after checking all eight samples per group. The local audit checks each committed update against this plan independently of training. These are prospective counts. Successful completion will be reported after verification.
 
 The first three SFT benchmark checks reconciled 8,752 individual records over 24 rank files with eight leaderboard rows. A separate accounting found 478, 720 and 1,313 nonempty unrecognized structured answers on DDI, MedThinkVQA and Fitzpatrick17k respectively, with no missing fields on these tasks. No scores were changed. The test suite passes 91 checks.
+
+## 2026-12-14T23:14:08Z · SFT-Only metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | IU-Xray test_explicit | raw | 607 | 98.35 | – | 64.10 | – | 99.46 | 89.80 | – | – |
+| Qwen3.5-9B | IU-Xray test_explicit | structured | 607 | 98.02 | – | 61.61 | – | 99.64 | 87.23 | – | – |
+
+Qwen3.5-9B IU-Xray raw at 512 tokens · 0/607 unparsed, 0 at cap.
+
+Qwen3.5-9B IU-Xray structured at 512 tokens · 0/607 unparsed, 0 at cap, 607 format-valid.
