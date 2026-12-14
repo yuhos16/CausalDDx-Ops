@@ -225,3 +225,7 @@ Qwen3.5-9B Fitzpatrick17k raw at 512 tokens · 0/3000 unparsed, 4 at cap.
 Qwen3.5-9B Fitzpatrick17k structured at 512 tokens · 233/3000 unparsed, 233 at cap, 2396 format-valid.
 
 The 45K Derm1M cohort is fixed. See INVENTORY/DATASETS.md for the checksums, selection and limitations. Unlike the planning estimate of 130 concepts, this release contains 134 raw terms including noisy annotations. The filtered training set retains 115 finding names after unseen-concept exclusions. The exact ontology and patient group restrictions require independent confirmation. The 9B job is evaluating all 646 × 48 SkinCon pairs under both prompts.
+
+## 21:16 UTC · Reproducibility and auxiliary data
+
+All 35 unit tests passed. Rebuilding the eight MedThinkVQA shards matched all input image bytes in order and all 720 row IDs. A provisional restricted-to-available-data training corpus is ready for the dependent task. Its limitations and exact manifest hashes are in INVENTORY/DATASETS.md. No SFT results yet. For SkinCon, some generated observation bodies literally repeat the word "evidence" from the prompt. Format compliance is not a measure of visual faithfulness. The primary prompts remain fixed.
