@@ -83,11 +83,11 @@ Code 7ba8c5e. The vision-only loader originally cast the FP32 rotary frequency b
 <!-- q9_sft_open_v1 start -->
 ## SFT-only · q9_sft_open_v1
 
-Last verified at 2026-12-14T22:45:56Z. Step 1,600/2,235. Duration 0.531 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
+Last verified at 2026-12-14T22:49:20Z. Step 1,800/2,235. Duration 0.588 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
 
-Latest `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0001600`. Best `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0001000`. Latest adapter SHA-256 `05ff075618f9407cdcafdfcc0330142aa7d7ee306374391cd337e8efee314608`.
+Latest `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0001800`. Best `/225045038/CausalDDx/checkpoints/q9_sft_open_v1/step_0001800`. Latest adapter SHA-256 `dc1e08325538401c1e87828b479b2e2192cd447874eea417a9cf48218bdbecb0`.
 
-Verified step 1,600 against the shared model state, standalone export and all 8 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
+Verified step 1,800 against the shared model state, standalone export and all 8 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
 
 Compared 16 original and precomputed projected feature sequences across all eight cards. The largest relative L2 difference was 0.0362720. The smallest mean token cosine similarity was 0.9992190.
 
@@ -104,6 +104,7 @@ Compared 16 original and precomputed projected feature sequences across all eigh
 | 1400 | 0.16203 | 0.07373 | 65.28 | 22464 | 30.91 |
 | 1490 | 0.16081 | 0.07229 | 63.62 | 21820 | 30.91 |
 | 1600 | 0.13010 | 0.07196 | 63.97 | 21858 | 30.91 |
+| 1800 | 0.12916 | 0.07094 | 63.36 | 22079 | 30.91 |
 
 The training loss and throughput are recent logging-window means. Validation loss is the token-weighted mean over all 515 validation examples. Peak memory is the maximum allocated tensor memory across ranks.
 
@@ -122,18 +123,18 @@ The step 800 PEFT files passed a CPU load through the installed vLLM Qwen3.5 map
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-14T22:45:54 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-14T22:49:14 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 75.26 | 73.65 | 79.24 | 5.67 | 69.20 | 0 |
-| 1 | 74.94 | 73.17 | 79.58 | 7.33 | 69.53 | 0 |
-| 2 | 74.81 | 72.60 | 79.58 | 7.17 | 69.31 | 0 |
-| 3 | 75.33 | 74.30 | 79.11 | 5.67 | 69.73 | 0 |
-| 4 | 74.24 | 72.29 | 77.40 | 5.67 | 68.94 | 0 |
-| 5 | 74.92 | 73.00 | 76.95 | 5.67 | 69.97 | 0 |
-| 6 | 74.70 | 73.08 | 78.82 | 5.67 | 68.84 | 0 |
-| 7 | 74.99 | 73.75 | 78.54 | 5.67 | 68.96 | 0 |
+| 0 | 75.88 | 73.65 | 79.47 | 5.67 | 69.10 | 0 |
+| 1 | 75.54 | 73.17 | 79.55 | 7.33 | 69.42 | 0 |
+| 2 | 75.44 | 72.60 | 79.59 | 7.17 | 69.21 | 0 |
+| 3 | 75.96 | 74.30 | 79.04 | 5.67 | 69.61 | 0 |
+| 4 | 74.85 | 72.29 | 77.25 | 5.67 | 68.84 | 0 |
+| 5 | 75.50 | 73.00 | 77.11 | 5.67 | 69.84 | 0 |
+| 6 | 75.30 | 73.08 | 78.75 | 5.67 | 68.77 | 0 |
+| 7 | 75.58 | 73.75 | 78.45 | 5.67 | 68.86 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
