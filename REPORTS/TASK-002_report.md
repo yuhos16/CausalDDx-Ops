@@ -793,3 +793,28 @@ A one-second supplementary hardware profile from 23:31:46 through 23:34:55 UTC r
 ### Matched evaluation inputs · 2026-12-15T02:54:27Z
 
 All 122,278 SFT-only case and style pairs in seven common conditions match the Qwen3.5-9B zero-shot records in prompt SHA-256 and actual input length. Sources and labels have matching manifest digests. Each prediction shard was read again against its saved digest. Code 2f20490 records the combined prompt digest `6ec4a3cbf77a6441c16b44f1e6ab90e0c920a8b4bc2354afb4339cad4cf0b85d`. The same checks will cover both GRPO adapters and greedy versus sampled MedThinkVQA inputs. These checks concern prompt text, case identity and length. They cannot establish patient independence.
+
+## 2026-12-15T03:44:13Z · Outcome-GRPO metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | DDI full_ood_656 | raw | 656 | 44.51 | 59.07 | 44.52 | 89.47 | – | – | – | – |
+| Qwen3.5-9B | DDI V-VI | raw | 207 | 36.23 | 51.95 | 36.22 | 81.25 | – | – | – | – |
+| Qwen3.5-9B | DDI full_ood_656 | structured | 656 | 24.24 | 18.85 | 27.66 | 7.60 | – | – | – | – |
+| Qwen3.5-9B | DDI V-VI | structured | 207 | 24.64 | 20.40 | 28.82 | 12.50 | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test | raw | 720 | 40.42 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test | structured | 720 | 0.00 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | Fitzpatrick17k ood_3k | raw | 3000 | 75.00 | 75.00 | 75.01 | 82.67 | – | – | – | – |
+| Qwen3.5-9B | Fitzpatrick17k ood_3k | structured | 3000 | 42.97 | 42.97 | 43.33 | 7.47 | – | – | – | – |
+
+Qwen3.5-9B DDI raw at 512 tokens · 1/656 unparsed, 0 at cap.
+
+Qwen3.5-9B DDI structured at 512 tokens · 422/656 unparsed, 0 at cap, 656 format-valid.
+
+Qwen3.5-9B MedThinkVQA raw at 512 tokens · 1/720 unparsed, 0 at cap.
+
+Qwen3.5-9B MedThinkVQA structured at 512 tokens · 718/720 unparsed, 0 at cap, 719 format-valid.
+
+Qwen3.5-9B Fitzpatrick17k raw at 512 tokens · 13/3000 unparsed, 0 at cap.
+
+Qwen3.5-9B Fitzpatrick17k structured at 512 tokens · 1135/3000 unparsed, 0 at cap, 3000 format-valid.
