@@ -486,3 +486,28 @@ The native chat template already emits BOS. In a preflight, vLLM added a duplica
 Use the [authors' PanDerm-base and PubMedBERT definitions](https://github.com/SiyuanYan1/Derm1M/tree/92d8fa9d9775aaf65bf3150c998d32daf4f1d32f) as the reference for the independent local loader. All checkpoint keys were accounted for. Four synthetic images with seed 2027 and four paired texts gave maximum absolute differences of 2.02e-7 for normalized visual embeddings, 0 for text and 4.03e-7 for cosine similarities (rounded up). Use the pinned RGB, 224px crop and normalization. Each image is encoded once.
 
 On DDI and Fitzpatrick17k compare “This is a skin image of a benign lesion” against “This is a skin image of a malignant lesion”. SkinCon uses “This is a skin image without {finding}” and “This is a skin image with {finding}”. Apply the positive label only when its cosine similarity is larger. The classifier produces one prediction per query, without generative trace scoring or threshold tuning. Use the same 656, 3,000 and 646-image cohorts. The latter has 48 queries per image. Report exact ties and verify all 34,664 outputs against the original manifests.
+
+## 2026-12-15T11:10:08Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| MedGemma-4B | DDI full_ood_656 | raw | 656 | 70.88 | 60.43 | 60.88 | 38.60 | – | – | – | – |
+| MedGemma-4B | DDI V-VI | raw | 207 | 69.57 | 58.37 | 58.37 | 37.50 | – | – | – | – |
+| MedGemma-4B | DDI full_ood_656 | structured | 656 | 67.68 | 63.19 | 62.27 | 53.80 | – | – | – | – |
+| MedGemma-4B | DDI V-VI | structured | 207 | 65.22 | 56.27 | 55.91 | 39.58 | – | – | – | – |
+| MedGemma-4B | MedThinkVQA test | raw | 720 | 33.89 | – | – | – | – | – | – | – |
+| MedGemma-4B | MedThinkVQA test | structured | 720 | 31.39 | – | – | – | – | – | – | – |
+| MedGemma-4B | Fitzpatrick17k ood_3k | raw | 3000 | 70.03 | 70.03 | 70.02 | 63.27 | – | – | – | – |
+| MedGemma-4B | Fitzpatrick17k ood_3k | structured | 3000 | 71.37 | 71.37 | 71.76 | 71.40 | – | – | – | – |
+
+MedGemma-4B DDI raw at 512 tokens · 2/656 unparsed, 0 at cap.
+
+MedGemma-4B DDI structured at 512 tokens · 11/656 unparsed, 10 at cap, 566 format-valid.
+
+MedGemma-4B MedThinkVQA raw at 512 tokens · 0/720 unparsed, 9 at cap.
+
+MedGemma-4B MedThinkVQA structured at 512 tokens · 52/720 unparsed, 38 at cap, 614 format-valid.
+
+MedGemma-4B Fitzpatrick17k raw at 512 tokens · 11/3000 unparsed, 0 at cap.
+
+MedGemma-4B Fitzpatrick17k structured at 512 tokens · 33/3000 unparsed, 22 at cap, 2822 format-valid.
