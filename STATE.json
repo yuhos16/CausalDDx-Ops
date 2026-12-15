@@ -21,8 +21,8 @@
   ],
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0000400",
-  "last_updated_utc": "2026-12-15T00:21:41Z",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0000600",
+  "last_updated_utc": "2026-12-15T00:46:43Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -101,15 +101,15 @@
           }
         },
         "q9_outcome_open_v1": {
-          "last_step": 400,
+          "last_step": 600,
           "total_steps": 2000,
-          "latest": "/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0000400",
+          "latest": "/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0000600",
           "best": "/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0000200",
-          "adapter_sha256": "0b7b91e68284abc330ec0313a3f2b1542a4d3887111a81b699b30200220fb99f",
+          "adapter_sha256": "cc3e6be0a2c78bc8e457c4a0fa58380f67140a6098d17e5c390651798f35808e",
           "status": "IN_PROGRESS",
-          "verified_prompt_groups": 12800,
-          "verified_samples": 102400,
-          "prompt_sequence_sha256": "c8a4e3cc43e0dfd73b99ed73f6683f90c4a5911b1bc374646d2a880afa89309f",
+          "verified_prompt_groups": 19200,
+          "verified_samples": 153600,
+          "prompt_sequence_sha256": "cdfa58e558f023aa656dc4af60be5586d8ad68fcaf716c635c5c52aa1a0063a3",
           "queued_shards": 4,
           "sft_sha256": "fca01d731da4ebb53ef0a345e76d96404486d28e6c9c9407b5ca106ebe675aa9",
           "optimizer_shards_verified": 4
@@ -124,16 +124,16 @@
     }
   ],
   "notes": "Controller initialized CausalDDx and queued Tasks 001-003. Executor should run Task 001 immediately, verify all 3 backbones, and pipeline into Task 002.",
-  "last_step": 400,
+  "last_step": 600,
   "current_run": "q9_outcome_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T00:21:35.643000+00:00",
+    "sample_end_utc": "2026-12-15T00:46:45.927000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 69.862,
-    "min_last_hour_pct": 77.84,
+    "min_last_hour_pct": 83.515,
     "longest_below_s": 440.09,
     "max_gaps": 0
   }
