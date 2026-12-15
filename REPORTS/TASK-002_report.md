@@ -302,3 +302,28 @@ Independent replay rechecked all 20 published pending batches (382,408 sampled t
 Training statistics use the last 50 optimizer steps or all available steps if fewer. Validation metrics are over 323 fixed SkinCon prompts. They are separate from the 31,008 held-out test questions.
 
 <!-- q9_fullstep_open_v1 end -->
+
+## 2026-12-15T21:37:55Z · Occlusion-FullStep-GRPO metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | DDI full_ood_656 | raw | 656 | 44.66 | 59.36 | 44.81 | 90.06 | – | – | – | – |
+| Qwen3.5-9B | DDI V-VI | raw | 207 | 35.75 | 51.63 | 35.99 | 81.25 | – | – | – | – |
+| Qwen3.5-9B | DDI full_ood_656 | structured | 656 | 29.57 | 23.60 | 33.05 | 11.11 | – | – | – | – |
+| Qwen3.5-9B | DDI V-VI | structured | 207 | 31.40 | 24.08 | 32.46 | 10.42 | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test | raw | 720 | 39.58 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test | structured | 720 | 0.00 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | Fitzpatrick17k ood_3k | raw | 3000 | 75.50 | 75.50 | 75.54 | 81.80 | – | – | – | – |
+| Qwen3.5-9B | Fitzpatrick17k ood_3k | structured | 3000 | 46.67 | 46.67 | 48.24 | 13.60 | – | – | – | – |
+
+Qwen3.5-9B DDI raw at 512 tokens · 5/656 unparsed, 0 at cap.
+
+Qwen3.5-9B DDI structured at 512 tokens · 376/656 unparsed, 9 at cap, 647 format-valid.
+
+Qwen3.5-9B MedThinkVQA raw at 512 tokens · 0/720 unparsed, 0 at cap.
+
+Qwen3.5-9B MedThinkVQA structured at 512 tokens · 720/720 unparsed, 1 at cap, 719 format-valid.
+
+Qwen3.5-9B Fitzpatrick17k raw at 512 tokens · 11/3000 unparsed, 0 at cap.
+
+Qwen3.5-9B Fitzpatrick17k structured at 512 tokens · 982/3000 unparsed, 50 at cap, 2949 format-valid.
