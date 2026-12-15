@@ -37,11 +37,11 @@ The earlier runs have reached their reporting milestone on the available data. F
 <!-- q9_sft_filtered_v1 start -->
 ## SFT-only · q9_sft_filtered_v1
 
-Last verified at 2026-12-15T22:11:43Z. Step 200/2,223. Duration 0.086 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
+Last verified at 2026-12-15T22:15:08Z. Step 400/2,223. Duration 0.143 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
 
-Latest `/225045038/CausalDDx/checkpoints/q9_sft_filtered_v1/step_0000200`. Best `/225045038/CausalDDx/checkpoints/q9_sft_filtered_v1/step_0000200`. Latest adapter SHA-256 `1870028aa7188288dbcb1cd0d9aa734f27c828d1346c5db630dc11f836f250cb`.
+Latest `/225045038/CausalDDx/checkpoints/q9_sft_filtered_v1/step_0000400`. Best `/225045038/CausalDDx/checkpoints/q9_sft_filtered_v1/step_0000400`. Latest adapter SHA-256 `5ac05883d369a8a13fbfed6abac11042f3c39bb2fea996a5669ccfbcf12f8a69`.
 
-Verified step 200 against the shared model state, standalone export and all 8 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
+Verified step 400 against the shared model state, standalone export and all 8 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
 
 Compared 16 original and precomputed projected feature sequences across all eight cards. The largest relative L2 difference was 0.0362720. The smallest mean token cosine similarity was 0.9991439.
 
@@ -49,6 +49,7 @@ Compared 16 original and precomputed projected feature sequences across all eigh
 |---:|---:|---:|---:|---:|---:|
 | 5 | 0.34177 | 0.27054 | 63.44 | 21817 | 30.18 |
 | 200 | 0.19920 | 0.07766 | 65.27 | 22211 | 30.38 |
+| 400 | 0.18492 | 0.07569 | 63.43 | 22088 | 30.88 |
 
 The training loss and throughput are recent logging-window means. Validation loss is the token-weighted mean over all 515 validation examples. Peak memory is the maximum allocated tensor memory across ranks.
 
@@ -57,33 +58,33 @@ The training loss and throughput are recent logging-window means. Validation los
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T22:11:36 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T22:15:06 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 80.53 | 65.56 | 75.66 | 7.17 | 86.14 | 0 |
-| 1 | 81.76 | 70.31 | 75.11 | 7.33 | 86.42 | 0 |
-| 2 | 81.23 | 68.68 | 76.13 | 7.33 | 86.27 | 0 |
-| 3 | 81.10 | 68.59 | 76.96 | 7.17 | 86.36 | 0 |
-| 4 | 83.75 | 67.60 | 76.16 | 7.33 | 78.12 | 0 |
-| 5 | 84.44 | 67.31 | 77.54 | 7.17 | 75.09 | 0 |
-| 6 | 84.45 | 68.50 | 76.32 | 7.17 | 77.34 | 0 |
-| 7 | 84.64 | 68.89 | 76.32 | 7.33 | 73.46 | 0 |
+| 0 | 80.57 | 65.56 | 75.85 | 7.17 | 86.09 | 0 |
+| 1 | 81.79 | 70.31 | 75.53 | 7.33 | 86.37 | 0 |
+| 2 | 81.26 | 68.68 | 75.98 | 7.33 | 86.22 | 0 |
+| 3 | 81.14 | 68.59 | 76.93 | 7.17 | 86.31 | 0 |
+| 4 | 83.78 | 67.60 | 76.64 | 7.33 | 78.09 | 0 |
+| 5 | 84.47 | 67.31 | 77.96 | 7.17 | 75.07 | 0 |
+| 6 | 84.48 | 68.50 | 77.18 | 7.17 | 77.31 | 0 |
+| 7 | 84.67 | 68.89 | 76.91 | 7.33 | 73.44 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T22:11:49 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T22:15:13 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 80,478 | 81.42 | 66.56 | 75.55 | 173.06 | 0 |
-| 1 | 80,478 | 82.57 | 68.22 | 75.12 | 209.09 | 0 |
-| 2 | 80,478 | 82.58 | 67.46 | 76.56 | 208.09 | 0 |
-| 3 | 80,478 | 81.88 | 68.80 | 76.39 | 208.09 | 0 |
-| 4 | 80,478 | 85.17 | 67.81 | 76.19 | 182.27 | 0 |
-| 5 | 80,478 | 85.63 | 67.58 | 77.35 | 182.27 | 0 |
-| 6 | 80,478 | 85.63 | 68.71 | 75.80 | 239.12 | 0 |
-| 7 | 80,478 | 86.12 | 68.63 | 76.86 | 175.27 | 0 |
+| 0 | 80,682 | 81.45 | 66.56 | 76.11 | 173.06 | 0 |
+| 1 | 80,682 | 82.60 | 68.22 | 75.61 | 209.09 | 0 |
+| 2 | 80,682 | 82.61 | 67.46 | 76.96 | 208.09 | 0 |
+| 3 | 80,682 | 81.91 | 68.80 | 76.89 | 208.09 | 0 |
+| 4 | 80,682 | 85.20 | 67.81 | 76.62 | 182.27 | 0 |
+| 5 | 80,682 | 85.66 | 67.58 | 77.80 | 182.27 | 0 |
+| 6 | 80,682 | 85.66 | 68.71 | 76.35 | 239.12 | 0 |
+| 7 | 80,682 | 86.14 | 68.63 | 77.26 | 175.27 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
