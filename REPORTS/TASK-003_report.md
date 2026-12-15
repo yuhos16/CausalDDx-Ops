@@ -100,3 +100,145 @@ This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T12:24:45 UTC
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
+
+## 2026-12-15 12:28 UTC · BLOCKED · AssertionError matching validation digest in supplemental gate diagnostic
+
+The supplemental validation-only diagnostic compared the step 50 validation identifier to the raw annotation hash. The main training guard remains RUNNING. Checking both raw and encoded input hashes independently.
+
+```text
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 252, in <module>
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 252, in <module>
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 252, in <module>
+        main()main()
+
+    main()  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 222, in main
+
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 222, in main
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 222, in main
+    assert state["val"] == sha(CORPUS / "val.jsonl") and state["margin_gamma"] == 0.3
+assert state["val"] == sha(CORPUS / "val.jsonl") and state["margin_gamma"] == 0.3
+    assert state["val"] == sha(CORPUS / "val.jsonl") and state["margin_gamma"] == 0.3
+AssertionError
+AssertionError
+AssertionError
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 252, in <module>
+    main()
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 222, in main
+    assert state["val"] == sha(CORPUS / "val.jsonl") and state["margin_gamma"] == 0.3
+AssertionError
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 252, in <module>
+Traceback (most recent call last):
+      File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 252, in <module>
+main()
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 222, in main
+    assert state["val"] == sha(CORPUS / "val.jsonl") and state["margin_gamma"] == 0.3
+    main()
+AssertionError
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 222, in main
+    assert state["val"] == sha(CORPUS / "val.jsonl") and state["margin_gamma"] == 0.3
+AssertionError
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 252, in <module>
+    main()
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 222, in main
+    assert state["val"] == sha(CORPUS / "val.jsonl") and state["margin_gamma"] == 0.3
+AssertionError
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 252, in <module>
+    main()
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 222, in main
+    assert state["val"] == sha(CORPUS / "val.jsonl") and state["margin_gamma"] == 0.3
+AssertionError
+W1215 12:28:13.605000 165899 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 165904 closing signal SIGTERM
+W1215 12:28:13.606000 165899 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 165907 closing signal SIGTERM
+W1215 12:28:13.606000 165899 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 165908 closing signal SIGTERM
+W1215 12:28:13.607000 165899 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 165909 closing signal SIGTERM
+W1215 12:28:13.607000 165899 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 165910 closing signal SIGTERM
+W1215 12:28:13.607000 165899 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 165911 closing signal SIGTERM
+E1215 12:28:13.672000 165899 site-packages/torch/distributed/elastic/multiprocessing/api.py:984] failed (exitcode: 1) local_rank: 1 (pid: 165905) of binary: /225045038/miniconda3/envs/verl/bin/python3.12
+Traceback (most recent call last):
+  File "/225045038/miniconda3/envs/verl/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/run.py", line 991, in main
+    run(args)
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/run.py", line 982, in run
+    elastic_launch(
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError:
+============================================================
+scripts/diagnose_gates.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-15_12:28:13
+  host      : ab9ll68fkp0m0-0
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 165906)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[2]:
+  time      : 2026-12-15_12:28:13
+  host      : ab9ll68fkp0m0-0
+  rank      : 0 (local_rank: 0)
+  exitcode  : -15 (pid: 165904)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 165904
+[3]:
+  time      : 2026-12-15_12:28:13
+  host      : ab9ll68fkp0m0-0
+  rank      : 3 (local_rank: 3)
+  exitcode  : -15 (pid: 165907)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 165907
+[4]:
+  time      : 2026-12-15_12:28:13
+  host      : ab9ll68fkp0m0-0
+  rank      : 4 (local_rank: 4)
+  exitcode  : -15 (pid: 165908)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 165908
+[5]:
+  time      : 2026-12-15_12:28:13
+  host      : ab9ll68fkp0m0-0
+  rank      : 5 (local_rank: 5)
+  exitcode  : -15 (pid: 165909)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 165909
+[6]:
+  time      : 2026-12-15_12:28:13
+  host      : ab9ll68fkp0m0-0
+  rank      : 6 (local_rank: 6)
+  exitcode  : -15 (pid: 165910)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 165910
+[7]:
+  time      : 2026-12-15_12:28:13
+  host      : ab9ll68fkp0m0-0
+  rank      : 7 (local_rank: 7)
+  exitcode  : -15 (pid: 165911)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 165911
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-15_12:28:13
+  host      : ab9ll68fkp0m0-0
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 165905)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+```
