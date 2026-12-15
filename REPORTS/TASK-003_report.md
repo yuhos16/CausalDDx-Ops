@@ -651,3 +651,19 @@ This diagnostic was added after observing the early 9B losses and before scoring
 | Restricted | unseen | inject | 5,836 / 5,864 | 0 / 1,005,093 | 1.36e-23 / 1.17e-22 | 1,005,065 | 28 | 28 / 4,116,860,928 |
 
 In 30,864 attempts the input was identical after editing. Interpret preservation alongside actual target flips and joint success.
+
+## 2026-12-15 13:24 UTC · BLOCKED · ValueError: Unexpected qwen3_5_4b adapter keys, extra output head in ZeRO state
+
+The step 50 ZeRO model state for Qwen3.5-4B also lists an output head. The separate adapter file has 256 language LoRA tensors. Verifying the extra tensor against the frozen source embedding and checking both optimizer partitions before publication. The guard resumed training.
+
+```text
+Traceback (most recent call last):
+  File "/225045038/.causalddx-local/session/sft_status.py", line 25, in <module>
+    full=inspect_snapshot(folder,dest.name)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/inspect_checkpoint.py", line 138, in inspect
+    check_keys(factors, state.get("model"))
+  File "/225045038/CausalDDx/causalddx/training/qwen_targets.py", line 42, in check_keys
+    raise ValueError(
+ValueError: Unexpected qwen3_5_4b adapter keys: missing [], extra ['base_model.model.lm_head.weight']
+```
