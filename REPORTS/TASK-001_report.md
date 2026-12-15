@@ -528,3 +528,34 @@ MedGemma-4B SkinCon structured at 512 tokens · 641/31008 unparsed, 430 at cap, 
 MedGemma-4B IU-Xray raw at 512 tokens · 1/607 unparsed, 0 at cap.
 
 MedGemma-4B IU-Xray structured at 512 tokens · 0/607 unparsed, 0 at cap, 607 format-valid.
+
+## 2026-12-15T11:34:20Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| MedGemma-4B | VGMED localization_IoU50 | raw | 12574 | 2.85 | – | – | – | – | – | 14.89 | 9.10 |
+| MedGemma-4B | VGMED localization_IoU50 | structured | 12574 | 0.00 | – | – | – | – | – | 0.00 | 0.00 |
+| MedGemma-4B | VGMED localization_IoU50_coords_sensitivity | raw | 12574 | 1.99 | – | – | – | – | – | 17.23 | 9.12 |
+| MedGemma-4B | VGMED localization_IoU50_coords_sensitivity | structured | 12574 | 1.30 | – | – | – | – | – | 17.12 | 7.18 |
+| MedGemma-4B | DDI full_ood_656_2048 | raw | 656 | 70.73 | 60.52 | 60.92 | 39.18 | – | – | – | – |
+| MedGemma-4B | DDI V-VI_2048 | raw | 207 | 69.57 | 58.37 | 58.37 | 37.50 | – | – | – | – |
+| MedGemma-4B | DDI full_ood_656_2048 | structured | 656 | 68.29 | 63.22 | 62.56 | 52.63 | – | – | – | – |
+| MedGemma-4B | DDI V-VI_2048 | structured | 207 | 64.73 | 55.96 | 55.71 | 39.58 | – | – | – | – |
+| MedGemma-4B | MedThinkVQA test_2048 | raw | 720 | 33.89 | – | – | – | – | – | – | – |
+| MedGemma-4B | MedThinkVQA test_2048 | structured | 720 | 30.69 | – | – | – | – | – | – | – |
+
+MedGemma-4B VGMED raw at 512 tokens · 2432/12574 unparsed, 7 at cap.
+
+MedGemma-4B VGMED structured at 512 tokens · 12573/12574 unparsed, 66 at cap, 7649 format-valid.
+
+MedGemma-4B VGMED raw at 512 tokens · 44/12574 unparsed, 0 at cap.
+
+MedGemma-4B VGMED structured at 512 tokens · 723/12574 unparsed, 78 at cap, 10496 format-valid.
+
+MedGemma-4B DDI raw at 2048 tokens · 2/656 unparsed, 0 at cap.
+
+MedGemma-4B DDI structured at 2048 tokens · 11/656 unparsed, 10 at cap, 565 format-valid.
+
+MedGemma-4B MedThinkVQA raw at 2048 tokens · 0/720 unparsed, 4 at cap.
+
+MedGemma-4B MedThinkVQA structured at 2048 tokens · 56/720 unparsed, 37 at cap, 606 format-valid.
