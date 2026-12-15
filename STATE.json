@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-003",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002200",
-  "last_updated_utc": "2026-12-15T14:57:59Z",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
+  "last_updated_utc": "2026-12-15T14:58:48Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -592,13 +592,13 @@
           }
         },
         "mg4_align_open_v1": {
-          "last_step": 2200,
+          "last_step": 2235,
           "total_steps": 2235,
-          "latest": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002200",
+          "latest": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
           "best": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0001490",
-          "adapter_sha256": "052f2e19e11e9fa72d9d5480478c271b31d78e6d2402454b5e4277c8374a8937",
-          "status": "IN_PROGRESS",
-          "operator_sha256": "7628356123e9e199944ed1454b6ebd7320783c63f656556750ede65c2b55ba94",
+          "adapter_sha256": "e1617645e521067c7d507488ab87581848422edf3a526c43d3e5e2617c7e8e78",
+          "status": "COMPLETED",
+          "operator_sha256": "4eb7bcd3462ced7e750b5ce5330988b5f9f66ca4a761d063cacc16cd49500ebb",
           "operator_parameters": 85246081,
           "optimizer_shards_verified": 8
         }
@@ -1073,27 +1073,27 @@
     }
   ],
   "notes": "Controller initialized CausalDDx and queued Tasks 001-003. Executor should run Task 001 immediately, verify all 3 backbones, and pipeline into Task 002.",
-  "last_step": 2200,
+  "last_step": 2235,
   "current_run": "mg4_align_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T14:57:57.978000+00:00",
+    "sample_end_utc": "2026-12-15T14:58:47.984000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 65.557,
-    "min_last_hour_pct": 95.57,
+    "min_last_hour_pct": 95.154,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T14:58:03.292000+00:00",
+    "sample_end_utc": "2026-12-15T14:58:52.452000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 66.561,
-    "min_last_hour_pct": 95.69,
+    "min_last_hour_pct": 95.084,
     "longest_below_s": 169.45,
     "max_gaps": 0
   },
