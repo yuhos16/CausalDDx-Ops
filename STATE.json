@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-15T22:01:48Z",
+  "last_updated_utc": "2026-12-15T22:05:57Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -2106,7 +2106,7 @@
       "followup_rows": 17,
       "largest_followup_delta_pp": 0.0514665872390232,
       "reference_profile": {
-        "status": "PLANNED",
+        "status": "COMPLETED",
         "source": "q9_occlusion_open_v1",
         "code": "9a227a8b3c38e0165d83d5c215613b3a2ffac858",
         "sizes": [
@@ -2128,7 +2128,48 @@
         "required_exact": true,
         "min_speedup": 1.05,
         "max_extra_reserved_gib": 1.0,
-        "registered_utc": "2026-12-15T17:46:25Z"
+        "registered_utc": "2026-12-15T17:46:25Z",
+        "path": "/225045038/CausalDDx/outputs/reference_profile.json",
+        "sha256": "353943b611ad30a07a8f56cf27c9d937c8e2c79f7ec3602838a7e3f859b0c3d0",
+        "selected": 2,
+        "measurements": {
+          "2": {
+            "scores": 282080,
+            "changed": 0,
+            "mean_abs": 0.0,
+            "max_abs": 0.0,
+            "elapsed": 166.91044975444674,
+            "max_reserved_gib": 17.9921875,
+            "max_allocated_gib": 17.05611276626587,
+            "speedup": 1.0,
+            "extra_reserved_gib": 0.0
+          },
+          "4": {
+            "scores": 282080,
+            "changed": 99763,
+            "mean_abs": 0.009294963475272982,
+            "max_abs": 0.625,
+            "elapsed": 155.26762278191745,
+            "max_reserved_gib": 17.8359375,
+            "max_allocated_gib": 17.290133953094482,
+            "speedup": 1.074985542793312,
+            "extra_reserved_gib": -0.15625
+          },
+          "8": {
+            "scores": 282080,
+            "changed": 100295,
+            "mean_abs": 0.009233552409074487,
+            "max_abs": 0.6898345947265625,
+            "elapsed": 188.23614143393934,
+            "max_reserved_gib": 19.39453125,
+            "max_allocated_gib": 17.786078929901123,
+            "speedup": 0.8867077729226789,
+            "extra_reserved_gib": 1.40234375
+          }
+        },
+        "sft_sha": "fca01d731da4ebb53ef0a345e76d96404486d28e6c9c9407b5ca106ebe675aa9",
+        "elapsed_hours": 0.07064,
+        "completed_utc": "2026-12-15T22:05:57Z"
       }
     }
   },
