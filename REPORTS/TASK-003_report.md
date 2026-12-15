@@ -667,3 +667,7 @@ Traceback (most recent call last):
     raise ValueError(
 ValueError: Unexpected qwen3_5_4b adapter keys: missing [], extra ['base_model.model.lm_head.weight']
 ```
+
+## 2026-12-15 13:25 UTC · IN_PROGRESS · verified frozen output head alias and all trainable parameters
+
+The saved shared_params entry maps the output head to the input embeddings. All 635,699,200 BF16 values match the pinned local Qwen3.5-4B source exactly. Neither embedding name appears in the trainable groups. The strict adapter check still requires 256 LoRA tensors. All eight optimizer partitions and both parameter counts passed.
