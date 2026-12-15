@@ -230,3 +230,7 @@ Traceback (most recent call last):
     from execution_report import execution_lines
 ModuleNotFoundError: No module named 'execution_report'
 ```
+
+## 2026-12-15 15:06 UTC · IN_PROGRESS · loaded report helper from its local directory
+
+The isolated report process now explicitly searches the local utility folder. Import verification passed. Rechecking the same checkpoint and committed validation denominators from the beginning. No training inputs or optimizer settings were touched.
