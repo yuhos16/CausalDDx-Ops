@@ -126,33 +126,33 @@ The step 800 PEFT files passed a CPU load through the installed vLLM Qwen3.5 map
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T02:51:18 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T02:54:18 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 80.18 | 69.96 | 86.95 | 7.17 | 83.92 | 0 |
-| 1 | 81.02 | 71.52 | 86.80 | 7.33 | 84.12 | 0 |
-| 2 | 81.59 | 72.45 | 87.08 | 7.33 | 83.92 | 0 |
-| 3 | 81.22 | 71.80 | 85.60 | 7.17 | 84.27 | 0 |
-| 4 | 81.01 | 70.28 | 88.13 | 7.33 | 75.85 | 0 |
-| 5 | 82.23 | 69.86 | 88.40 | 7.17 | 68.36 | 0 |
-| 6 | 81.39 | 71.48 | 87.83 | 7.17 | 75.73 | 0 |
-| 7 | 81.50 | 71.45 | 87.45 | 7.33 | 68.01 | 0 |
+| 0 | 80.21 | 69.96 | 86.59 | 7.17 | 84.02 | 0 |
+| 1 | 81.07 | 71.52 | 86.93 | 7.33 | 84.22 | 0 |
+| 2 | 81.59 | 72.45 | 86.30 | 7.33 | 84.01 | 0 |
+| 3 | 81.25 | 71.80 | 85.52 | 7.17 | 84.36 | 0 |
+| 4 | 81.04 | 70.28 | 87.90 | 7.33 | 75.94 | 0 |
+| 5 | 82.30 | 69.86 | 88.29 | 7.17 | 68.36 | 0 |
+| 6 | 81.44 | 71.48 | 87.81 | 7.17 | 75.81 | 0 |
+| 7 | 81.56 | 71.45 | 87.62 | 7.33 | 68.01 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T02:51:25 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T02:54:28 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 11,049 | 86.46 | 85.46 | 86.77 | 23.20 | 0 |
-| 1 | 11,049 | 87.28 | 86.69 | 87.39 | 24.20 | 0 |
-| 2 | 11,049 | 88.17 | 87.72 | 88.50 | 24.20 | 0 |
-| 3 | 11,049 | 86.85 | 86.31 | 86.67 | 23.20 | 0 |
-| 4 | 11,049 | 88.02 | 87.80 | 87.81 | 10.10 | 0 |
-| 5 | 11,049 | 88.94 | 88.15 | 89.11 | 8.00 | 0 |
-| 6 | 11,049 | 88.75 | 88.22 | 88.61 | 9.01 | 0 |
-| 7 | 11,049 | 89.39 | 88.77 | 89.65 | 10.01 | 0 |
+| 0 | 11,232 | 86.45 | 85.46 | 86.59 | 23.20 | 0 |
+| 1 | 11,232 | 87.29 | 86.69 | 87.45 | 24.20 | 0 |
+| 2 | 11,232 | 88.19 | 87.72 | 88.43 | 24.20 | 0 |
+| 3 | 11,232 | 86.83 | 86.31 | 86.57 | 23.20 | 0 |
+| 4 | 11,232 | 88.01 | 87.74 | 87.78 | 10.10 | 0 |
+| 5 | 11,232 | 88.94 | 88.15 | 89.12 | 8.00 | 0 |
+| 6 | 11,232 | 88.75 | 88.22 | 88.61 | 9.01 | 0 |
+| 7 | 11,232 | 89.40 | 88.77 | 89.74 | 10.01 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
@@ -787,3 +787,7 @@ All 12,574 localized questions enter the comparison. The paired bootstrap resamp
 The decrease in raw pointing is also visible under the coordinate-specific instruction, despite the improved availability of parseable SFT boxes. These are generation metrics, separate from the upcoming spatial operator audit. Code 4de04ec passes 96 tests.
 
 A one-second supplementary hardware profile from 23:31:46 through 23:34:55 UTC recorded 190 samples per GPU on the restarted Outcome-GRPO run. Average utilization by GPU 0 through 7 was 86.9, 91.1, 90.1, 89.6, 86.9, 88.3, 86.0 and 87.5 percent. The independent ten-second series retains all earlier startup and retry intervals.
+
+### Matched evaluation inputs · 2026-12-15T02:54:27Z
+
+All 122,278 SFT-only case and style pairs in seven common conditions match the Qwen3.5-9B zero-shot records in prompt SHA-256 and actual input length. Sources and labels have matching manifest digests. Each prediction shard was read again against its saved digest. Code 2f20490 records the combined prompt digest `6ec4a3cbf77a6441c16b44f1e6ab90e0c920a8b4bc2354afb4339cad4cf0b85d`. The same checks will cover both GRPO adapters and greedy versus sampled MedThinkVQA inputs. These checks concern prompt text, case identity and length. They cannot establish patient independence.

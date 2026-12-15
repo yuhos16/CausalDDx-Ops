@@ -22,7 +22,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0001600",
-  "last_updated_utc": "2026-12-15T02:51:20Z",
+  "last_updated_utc": "2026-12-15T02:54:27Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -97,7 +97,10 @@
             "predictions": 122278,
             "verified": true,
             "report_path": "/225045038/CausalDDx/outputs/q9_sft_open_v1_eval/reconciled.json",
-            "sha256": "704f42d9c597e07c4ed59ab2a88b45c356c2c658a08fcee3a1b2d09f0809465d"
+            "sha256": "704f42d9c597e07c4ed59ab2a88b45c356c2c658a08fcee3a1b2d09f0809465d",
+            "matched_prompts": 122278,
+            "matched_voting_inputs": 0,
+            "prompt_digest": "6ec4a3cbf77a6441c16b44f1e6ab90e0c920a8b4bc2354afb4339cad4cf0b85d"
           }
         },
         "q9_outcome_open_v1": {
@@ -128,23 +131,23 @@
   "current_run": "q9_outcome_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T02:51:18.232000+00:00",
+    "sample_end_utc": "2026-12-15T02:54:18.278000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 69.862,
-    "min_last_hour_pct": 85.596,
+    "min_last_hour_pct": 85.519,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T02:51:25.238000+00:00",
+    "sample_end_utc": "2026-12-15T02:54:28.393000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 85.464,
-    "min_last_hour_pct": 86.675,
+    "min_last_hour_pct": 86.57,
     "longest_below_s": 24.2,
     "max_gaps": 0
   }
