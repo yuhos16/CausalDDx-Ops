@@ -1121,3 +1121,9 @@ Only the two model downloads are blocked. The active occlusion arm passed step 6
 ## HF authorization restored · 2026-12-15T06:11:47Z
 
 Both official model repositories now permit downloads. DermLIP safetensors and the standalone text config passed hash verification. MedGemma is downloading. The [model inventory](../INVENTORY/SERVER_MODELS.md) supersedes earlier authorization failures. Schedule the missing zero-shot evaluations as soon as the current eight-rank experiments release the GPUs. DermLIP is a two-tower similarity classifier and will receive a separate dermatology-only evaluation. The frozen training cohort remains unchanged.
+
+## Run order after authorization · 2026-12-15T06:28:55Z
+
+Finish and evaluate the original occlusion control first. Insert the newly authorized MedGemma zero-shot and DermLIP cosine baselines, then a single MedGemma frozen feature pass, before the prespecified full-observation control. Results for those two newly available models belong to [TASK-001](TASK-001_report.md). No training data, schedule, reward definition or starting weights have changed.
+
+The original MedGemma has 476 LoRA tensors spanning all 34 layers and 59,604,992 adapter parameters. The standalone scaled concept embeddings agree exactly with the language model on four test names. A real-weight BF16 CPU check on one single-view and one two-view validation example found zero maximum absolute difference for both the projected tokens and the language hidden states. Tokenization matched the native multimodal template for 24 training and 16 validation cases. The 47,651 training rows encode to 20,218,389 tokens with maximum length 727. The 515 validation rows have 278,923 tokens with maximum length 717. GPU smoke training and the final audit remain pending for TASK-003.

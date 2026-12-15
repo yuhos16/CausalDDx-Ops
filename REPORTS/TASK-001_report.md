@@ -13,7 +13,7 @@
 
 All table entries are percentages under the original 512-token cap. VGMED is box localization over 12,574 annotated rows. The structured condition frequently returned a label in place of a box. The longer generation cap and the explicit-coordinate follow-up are reported separately. No result has been selected using its performance. See [leaderboard](../METRICS/leaderboard.csv) for sensitivities and other metrics. All local predictions remain under `/225045038/CausalDDx/outputs/zero/`.
 
-The formal gaps are the requested MedGemma and DermLIP weight revisions, the password-protected Derm7pt release, patient identifiers and yes/no VGMED answer keys. Exact access errors are recorded below. No row is populated with a substitute model, synthetic answer key or zero imputation for an unavailable resource. No MIMIC-CXR data was used. The [model inventory](../INVENTORY/SERVER_MODELS.md) and [data inventory](../INVENTORY/DATASETS.md) identify the pinned sources and exclusions. Task 002 can proceed on the disclosed available subset.
+As of 2026-12-15, the original MedGemma and DermLIP weights are verified and their evaluations are queued. The remaining access and metadata gaps are the password-protected Derm7pt release, patient identifiers and yes/no VGMED answer keys. Exact access errors are recorded below. No row is populated with a substitute model, synthetic answer key or zero imputation for an unavailable resource. No MIMIC-CXR data was used. The [model inventory](../INVENTORY/SERVER_MODELS.md) and [data inventory](../INVENTORY/DATASETS.md) identify the pinned sources and exclusions. Task 002 can proceed on the disclosed available subset.
 
 ## Chronological execution record
 
@@ -464,3 +464,17 @@ Both official model repositories now permit downloads. DermLIP safetensors and t
 ## Four requested checkpoints available · 2026-12-15T06:18:55Z
 
 Both Qwens, the original MedGemma-4B and DermLIP are present. See [verified paths and hashes](../INVENTORY/SERVER_MODELS.md). The 720 MedThinkVQA prompts all fit the MedGemma 16,384-token evaluation window with the original views intact. The largest structured input has 12,566 tokens. Use both prompt styles at 512 tokens and the same supplementary conditions as the two Qwen runs. Scores remain pending until all shards are complete.
+
+## Verified implementations and fixed evaluation plan · 2026-12-15T06:28:55Z
+
+The pending medical-backbone and two-tower runs will use all eight GPUs immediately after the active Qwen occlusion evaluation. Both implementations passed the full 115-test suite at [cb3b96f](https://github.com/yuhos16/CausalDDx/commit/cb3b96f). Model-specific CPU checks preceded the GPU jobs. No test metric was inspected to select the configurations.
+
+### MedGemma-4B
+
+The native chat template already emits BOS. In a preflight, vLLM added a duplicate when given a string. Passing unexpanded token IDs solved the issue. With one, two and 47 images, the raw prompts expanded to 282, 552 and 12,490 tokens. Structured versions had 358, 628 and 12,566. Every position agreed with the Hugging Face template. The runner enforces that equality for every output. Image processing uses one 896-pixel view per input and the two native stop IDs. Retain the 512-token caps for the primary matrix. Add the original longer DDI and MedThinkVQA conditions, IU-Xray and explicit VGMED coordinates as supplementary runs.
+
+### DermLIP
+
+Use the [authors' PanDerm-base and PubMedBERT definitions](https://github.com/SiyuanYan1/Derm1M/tree/92d8fa9d9775aaf65bf3150c998d32daf4f1d32f) as the reference for the independent local loader. All checkpoint keys were accounted for. Four synthetic images with seed 2027 and four paired texts gave maximum absolute differences of 2.02e-7 for normalized visual embeddings, 0 for text and 4.03e-7 for cosine similarities (rounded up). Use the pinned RGB, 224px crop and normalization. Each image is encoded once.
+
+On DDI and Fitzpatrick17k compare “This is a skin image of a benign lesion” against “This is a skin image of a malignant lesion”. SkinCon uses “This is a skin image without {finding}” and “This is a skin image with {finding}”. Apply the positive label only when its cosine similarity is larger. The classifier produces one prediction per query, without generative trace scoring or threshold tuning. Use the same 656, 3,000 and 646-image cohorts. The latter has 48 queries per image. Report exact ties and verify all 34,664 outputs against the original manifests.

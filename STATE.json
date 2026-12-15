@@ -23,7 +23,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0000800",
-  "last_updated_utc": "2026-12-15T06:18:55Z",
+  "last_updated_utc": "2026-12-15T06:28:55Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -68,7 +68,17 @@
       "pending_evaluation": [
         "google/medgemma-4b-it",
         "redlessone/DermLIP_PanDerm-base-w-PubMed-256"
-      ]
+      ],
+      "follow_up": {
+        "order": [
+          "zs_medgemma",
+          "zs_dermlip",
+          "mg4_visual"
+        ],
+        "after": "q9_occlusion_open_v1_eval",
+        "status": "QUEUED",
+        "code_revision": "cb3b96f"
+      }
     },
     {
       "id": "TASK-002",
@@ -229,5 +239,12 @@
         "open_clip_model.safetensors": "c01315cc8bda77decb7bfaaafaf4668979d065d0ded33c1cb42108cd8d56fedf"
       }
     }
-  }
+  },
+  "next_runs": [
+    "q9_occlusion_open_v1_eval",
+    "zs_medgemma",
+    "zs_dermlip",
+    "mg4_visual",
+    "q9_fullstep_open_v1"
+  ]
 }
