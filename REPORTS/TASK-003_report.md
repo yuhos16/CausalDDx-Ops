@@ -786,3 +786,7 @@ Both margin conditions and the number of changed sequences use all attempts in e
 | 2235 | inject | 0.00 (0/11,402) | 0.00 (0/11,402) | 0.00 (0/3,193) | 0.00 (0/3,193) | 0.00 (0/3,193) | 0.00 (0/10,970) |
 
 At the final checkpoint the two readouts agreed with the starting label on 3,611 of 12,274 targets. Among these, 0 crossed the internal decision boundary, 0 changed the probe decision and 0 did both. These are validation results. The main audit uses a separate test split. The local records and their hashes are in the task state.
+
+## 2026-12-15 14:10 UTC · IN_PROGRESS · MedGemma internal flips rarely transfer to the frozen probe at epoch 1
+
+At the end of epoch 1 on the 323 validation images, the MedGemma internal score flipped on 10,687 of 10,823 eligible injections. The independent probe flipped on only 2 of the same 10,823 targets, with 2 joint flips. For erasure there were just 37 initially correct pairs out of 872 positives and neither readout flipped. Qwen3.5-4B had no flips among 1,322 eligible pairs and Qwen3.5-9B had no flips either. All baseline independent decisions and step 50 summaries were reproduced. Treat the MedGemma internal result as an operator diagnostic only. Final test and restricted gates remain unchanged.
