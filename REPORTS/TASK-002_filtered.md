@@ -70,33 +70,33 @@ The training loss and throughput are recent logging-window means. Validation los
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T22:46:16 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T23:08:46 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 80.88 | 65.56 | 82.25 | 7.17 | 85.68 | 0 |
-| 1 | 82.08 | 70.31 | 82.44 | 7.33 | 85.97 | 0 |
-| 2 | 81.56 | 68.68 | 82.28 | 7.33 | 85.81 | 0 |
-| 3 | 81.44 | 68.59 | 83.02 | 7.17 | 85.89 | 0 |
-| 4 | 84.02 | 67.60 | 81.51 | 7.33 | 77.84 | 0 |
-| 5 | 84.70 | 67.31 | 82.10 | 7.17 | 74.87 | 0 |
-| 6 | 84.71 | 68.50 | 81.69 | 7.17 | 77.08 | 0 |
-| 7 | 84.89 | 68.89 | 82.20 | 7.33 | 73.28 | 0 |
+| 0 | 80.91 | 65.56 | 90.94 | 7.17 | 85.68 | 0 |
+| 1 | 82.07 | 70.31 | 90.43 | 7.33 | 85.98 | 0 |
+| 2 | 81.58 | 68.68 | 91.16 | 7.33 | 85.82 | 0 |
+| 3 | 81.45 | 68.59 | 91.12 | 7.17 | 85.91 | 0 |
+| 4 | 84.00 | 67.60 | 90.81 | 7.33 | 77.97 | 0 |
+| 5 | 84.67 | 67.31 | 91.16 | 7.17 | 75.04 | 0 |
+| 6 | 84.68 | 68.50 | 91.01 | 7.17 | 77.20 | 0 |
+| 7 | 84.89 | 68.89 | 91.61 | 7.33 | 73.48 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T22:46:23 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T23:08:58 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 82,546 | 81.77 | 66.56 | 81.77 | 173.06 | 0 |
-| 1 | 82,546 | 82.89 | 68.22 | 81.85 | 209.09 | 0 |
-| 2 | 82,546 | 82.90 | 67.46 | 82.25 | 208.09 | 0 |
-| 3 | 82,546 | 82.22 | 68.80 | 82.74 | 208.09 | 0 |
-| 4 | 82,546 | 85.42 | 67.81 | 81.15 | 182.27 | 0 |
-| 5 | 82,546 | 85.88 | 67.58 | 81.88 | 182.27 | 0 |
-| 6 | 82,546 | 85.87 | 68.71 | 80.94 | 239.12 | 0 |
-| 7 | 82,546 | 86.34 | 68.63 | 81.75 | 175.27 | 0 |
+| 0 | 83,898 | 81.77 | 66.56 | 90.42 | 173.06 | 0 |
+| 1 | 83,898 | 82.91 | 68.22 | 90.98 | 209.09 | 0 |
+| 2 | 83,898 | 82.91 | 67.46 | 90.93 | 208.09 | 0 |
+| 3 | 83,898 | 82.24 | 68.80 | 91.09 | 208.09 | 0 |
+| 4 | 83,898 | 85.38 | 67.81 | 90.57 | 182.27 | 0 |
+| 5 | 83,898 | 85.85 | 67.58 | 91.10 | 182.27 | 0 |
+| 6 | 83,898 | 85.82 | 68.71 | 90.36 | 239.12 | 0 |
+| 7 | 83,898 | 86.31 | 68.63 | 91.01 | 175.27 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
@@ -169,3 +169,113 @@ Qwen3.5-9B VGMED structured at 512 tokens · 12574/12574 unparsed, 0 at cap, 125
 Qwen3.5-9B VGMED raw at 512 tokens · 49/12574 unparsed, 0 at cap.
 
 Qwen3.5-9B VGMED structured at 512 tokens · 2852/12574 unparsed, 0 at cap, 12574 format-valid.
+
+### Output audit · Qwen3.5-9B · SFT-Only-Filtered
+
+Recomputed 122,278 predictions from 56 shards and matched all 16 leaderboard rows including input identities, prediction digests, denominators and numerical values. Each table row below uses one structured output per question. Missing includes empty or ambiguous answer fields. Unrecognized means a unique nonempty value failed the original label or coordinate parser. The two columns sum to all unparsed outputs. The last column overlaps those totals.
+
+| Task | Questions | Format valid | Missing | Unrecognized | Unparsed despite valid format |
+|---|---:|---:|---:|---:|---:|
+| DDI | 656 | 656 | 0 | 563 | 563 |
+| MedThinkVQA | 720 | 720 | 0 | 720 | 720 |
+| Fitzpatrick17k | 3,000 | 3,000 | 0 | 2,729 | 2,729 |
+| SkinCon | 31,008 | 31,008 | 0 | 0 | 0 |
+| IU-Xray | 607 | 607 | 0 | 0 | 0 |
+| VGMED_Box | 12,574 | 12,574 | 0 | 12,574 | 12,574 |
+| VGMED_Box_coords | 12,574 | 12,574 | 0 | 2,852 | 2,852 |
+
+All unparsed responses count as errors. Voting diagnostics, when available, are reported by sample budget separately.
+
+Across seven conditions, all 122,278 case and style pairs matched the same backbone’s zero-shot evaluation in prompt SHA-256 and actual input length. The input and label manifest hashes agree. The joint prompt digest is `6ec4a3cbf77a6441c16b44f1e6ab90e0c920a8b4bc2354afb4339cad4cf0b85d`.
+
+## SFT-Only-Filtered compared with Zero-shot on Qwen3.5-9B
+
+All score changes are in percentage points. Estimates are paired by input. The 95% percentile intervals use 10,000 resamples with seed 2027, with the same sampled units for both methods. The units are complete questions for MedThinkVQA, studies for IU-Xray, images for the dermatology classification datasets and 644 content groups for SkinCon. The estimates cover the empirical evaluation sets and exclude training randomness. Multiple comparisons are unadjusted. Unparsed outputs count as errors.
+
+### Structured prompt
+
+| Model | Dataset | Metric | Units | Zero-shot | SFT-Only-Filtered | Change [95% interval] |
+|---|---|---|---:|---:|---:|---:|
+| Qwen3.5-9B | DDI | BAcc | 656 | 53.76 | 9.31 | -44.44 [-48.85, -40.03] |
+| Qwen3.5-9B | DDI | Mal. Sens. | 656 | 52.05 | 2.34 | -49.71 [-57.30, -42.21] |
+| Qwen3.5-9B | DDI-V-VI | BAcc | 207 | 48.82 | 11.30 | -37.52 [-45.62, -29.63] |
+| Qwen3.5-9B | DDI-V-VI | Mal. Sens. | 207 | 41.67 | 6.25 | -35.42 [-48.98, -21.74] |
+| Qwen3.5-9B | Fitzpatrick17k | Acc | 3000 | 68.30 | 6.37 | -61.93 [-63.70, -60.17] |
+| Qwen3.5-9B | Fitzpatrick17k | BAcc | 3000 | 68.30 | 6.37 | -61.93 [-63.70, -60.17] |
+| Qwen3.5-9B | MedThinkVQA | Acc | 720 | 37.36 | 0.00 | -37.36 [-40.83, -33.75] |
+| Qwen3.5-9B | IU-Xray | Pos F1 | 338 | 72.92 | 81.42 | +8.50 [+0.05, +17.72] |
+| Qwen3.5-9B | IU-Xray | Neg. Spec. | 338 | 98.20 | 97.12 | -1.08 [-2.14, -0.18] |
+| Qwen3.5-9B | SkinCon all | Pos F1 | 644 | 23.19 | 57.19 | +34.01 [+32.91, +35.09] |
+| Qwen3.5-9B | SkinCon all | Neg. Spec. | 644 | 59.69 | 91.74 | +32.05 [+31.01, +33.08] |
+| Qwen3.5-9B | SkinCon seen | Pos F1 | 644 | 25.42 | 59.94 | +34.52 [+33.44, +35.61] |
+| Qwen3.5-9B | SkinCon seen | Neg. Spec. | 644 | 58.42 | 90.88 | +32.46 [+31.47, +33.47] |
+| Qwen3.5-9B | SkinCon unseen | Pos F1 | 644 | 11.98 | 31.24 | +19.26 [+14.86, +23.52] |
+| Qwen3.5-9B | SkinCon unseen | Neg. Spec. | 644 | 64.29 | 94.85 | +30.56 [+28.90, +32.20] |
+
+SkinCon counts below pair the same image and concept across both methods. Rows use the reference annotation. A and P stand for absent and present. X means an unparsed answer. Arrows go from the first method to the second.
+
+| Subset | Truth | N | A → P | P → A | A → X | X → A | P → X | X → P | Unchanged |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | present | 2006 | 69 | 184 | 0 | 15 | 0 | 82 | 1656 |
+| all | absent | 29002 | 232 | 7433 | 0 | 2093 | 0 | 112 | 19132 |
+| seen | present | 1833 | 68 | 119 | 0 | 11 | 0 | 80 | 1555 |
+| seen | absent | 22715 | 213 | 5929 | 0 | 1657 | 0 | 99 | 14817 |
+| unseen | present | 173 | 1 | 65 | 0 | 4 | 0 | 2 | 101 |
+| unseen | absent | 6287 | 19 | 1504 | 0 | 436 | 0 | 13 | 4315 |
+
+On 29,002 negative annotations, the change in correct exclusions is +7,201 from switches between labels and +2,093 from transitions involving an unparsed answer.
+
+### Raw prompt
+
+| Model | Dataset | Metric | Units | Zero-shot | SFT-Only-Filtered | Change [95% interval] |
+|---|---|---|---:|---:|---:|---:|
+| Qwen3.5-9B | DDI | BAcc | 656 | 64.56 | 54.86 | -9.70 [-13.97, -5.40] |
+| Qwen3.5-9B | DDI | Mal. Sens. | 656 | 42.11 | 95.91 | +53.80 [+46.25, +61.29] |
+| Qwen3.5-9B | DDI-V-VI | BAcc | 207 | 58.18 | 50.77 | -7.41 [-15.30, +0.44] |
+| Qwen3.5-9B | DDI-V-VI | Mal. Sens. | 207 | 33.33 | 89.58 | +56.25 [+42.00, +70.21] |
+| Qwen3.5-9B | Fitzpatrick17k | Acc | 3000 | 72.83 | 73.20 | +0.37 [-1.80, +2.47] |
+| Qwen3.5-9B | Fitzpatrick17k | BAcc | 3000 | 72.83 | 73.20 | +0.37 [-1.38, +2.07] |
+| Qwen3.5-9B | MedThinkVQA | Acc | 720 | 23.61 | 35.97 | +12.36 [+8.47, +16.25] |
+| Qwen3.5-9B | IU-Xray | Pos F1 | 338 | 75.73 | 79.31 | +3.58 [-3.76, +11.42] |
+| Qwen3.5-9B | IU-Xray | Neg. Spec. | 338 | 97.66 | 96.58 | -1.08 [-2.30, +0.00] |
+| Qwen3.5-9B | SkinCon all | Pos F1 | 644 | 27.58 | 57.02 | +29.44 [+28.33, +30.56] |
+| Qwen3.5-9B | SkinCon all | Neg. Spec. | 644 | 66.74 | 91.90 | +25.16 [+24.14, +26.20] |
+| Qwen3.5-9B | SkinCon seen | Pos F1 | 644 | 29.75 | 60.09 | +30.35 [+29.26, +31.45] |
+| Qwen3.5-9B | SkinCon seen | Neg. Spec. | 644 | 65.06 | 91.24 | +26.18 [+25.17, +27.17] |
+| Qwen3.5-9B | SkinCon unseen | Pos F1 | 644 | 15.39 | 30.25 | +14.86 [+10.96, +18.65] |
+| Qwen3.5-9B | SkinCon unseen | Neg. Spec. | 644 | 72.80 | 94.27 | +21.47 [+19.97, +23.03] |
+
+SkinCon counts below pair the same image and concept across both methods. Rows use the reference annotation. A and P stand for absent and present. X means an unparsed answer. Arrows go from the first method to the second.
+
+| Subset | Truth | N | A → P | P → A | A → X | X → A | P → X | X → P | Unchanged |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | present | 2006 | 79 | 206 | 0 | 0 | 0 | 0 | 1721 |
+| all | absent | 29002 | 286 | 7583 | 0 | 0 | 0 | 0 | 21133 |
+| seen | present | 1833 | 79 | 144 | 0 | 0 | 0 | 0 | 1610 |
+| seen | absent | 22715 | 237 | 6184 | 0 | 0 | 0 | 0 | 16294 |
+| unseen | present | 173 | 0 | 62 | 0 | 0 | 0 | 0 | 111 |
+| unseen | absent | 6287 | 49 | 1399 | 0 | 0 | 0 | 0 | 4839 |
+
+On 29,002 negative annotations, the change in correct exclusions is +7,297 from switches between labels and +0 from transitions involving an unparsed answer.
+
+### VGMED · SFT-Only-Filtered compared with Zero-shot · Qwen3.5-9B
+
+All 12,574 localized questions enter the comparison. The paired bootstrap resamples 12,252 image paths and keeps repeated queries from the same image together. Changes are in percentage points with 95% percentile intervals from 10,000 draws, seed 2027. Malformed or missing boxes receive zero. The explicit coordinate condition is exploratory.
+
+| Prompt | Endpoint | Zero-shot % | SFT-Only-Filtered % | Change [95% interval] |
+|---|---|---:|---:|---:|
+| raw original | Pointing | 39.40 | 25.90 | -13.50 [-14.33, -12.70] |
+| raw original | Mean IoU | 22.72 | 13.25 | -9.47 [-9.83, -9.12] |
+| raw original | Acc at IoU ≥ 0.5 | 20.57 | 6.78 | -13.78 [-14.49, -13.08] |
+| structured original | Pointing | 0.01 | 0.00 | -0.01 [-0.02, 0.00] |
+| structured original | Mean IoU | 0.00 | 0.00 | 0.00 [-0.01, 0.00] |
+| structured original | Acc at IoU ≥ 0.5 | 0.00 | 0.00 | 0.00 [0.00, 0.00] |
+| raw explicit | Pointing | 45.78 | 25.00 | -20.78 [-21.61, -19.94] |
+| raw explicit | Mean IoU | 25.93 | 12.75 | -13.18 [-13.54, -12.83] |
+| raw explicit | Acc at IoU ≥ 0.5 | 23.22 | 5.35 | -17.87 [-18.63, -17.14] |
+| structured explicit | Pointing | 40.42 | 17.47 | -22.95 [-23.79, -22.11] |
+| structured explicit | Mean IoU | 21.85 | 7.83 | -14.03 [-14.42, -13.65] |
+| structured explicit | Acc at IoU ≥ 0.5 | 18.21 | 3.10 | -15.11 [-15.78, -14.42] |
+
+
+All 31,008 structured SkinCon decisions were parseable. The refitted supervised policy changed positive F1 by −7.21 points and negative specificity by −3.24 points compared with the earlier supervised fit. On the 600 retained test groups the changes were −7.35 and −3.21. The comparison across fits is descriptive because training order also changed. The paired comparisons below use the frozen zero-shot reference. The complete cross-cohort intervals will be reported separately.
