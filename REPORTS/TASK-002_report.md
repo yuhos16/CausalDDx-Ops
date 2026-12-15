@@ -219,3 +219,14 @@ Research workloads only through this snapshot. This includes discovery, model in
 ## Additional reward range experiment
 
 All dispatched tasks on the available data have reached their reporting milestone. The supplemental control follows the earlier declaration in the [execution record](TASK-002_execution.md). It scores the span from the first token of the concept value through the observation body, including the status. Keep the SFT adapter, 2,000 updates, prompt groups, sampling, occlusion baseline, optimizer, and inference schedule fixed. Evaluate the terminal adapter regardless of its validation curve. Use the verified placement of the frozen reference microbatches for longer responses. This affects the worker assignment only. The primary tasks retain their reported status. `STATE.json` tracks this comparison separately under `supplemental_run`.
+
+## 2026-12-15 15:06 UTC · BLOCKED · ModuleNotFoundError: No module named 'execution_report'
+
+Supplemental checkpoint relay failed while rendering the step 3 report. The launcher already validated the saved queue and resumed the four policy and four rollout ranks. The failed local draft was saved outside Git.
+
+```text
+Traceback (most recent call last):
+  File "/225045038/.causalddx-local/session/supplement/sft_status.py", line 107, in <module>
+    from execution_report import execution_lines
+ModuleNotFoundError: No module named 'execution_report'
+```
