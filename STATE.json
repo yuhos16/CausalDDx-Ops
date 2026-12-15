@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-15T17:42:00Z",
+  "last_updated_utc": "2026-12-15T17:46:25Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1802,7 +1802,32 @@
         }
       },
       "followup_rows": 15,
-      "largest_followup_delta_pp": 0.0514665872390232
+      "largest_followup_delta_pp": 0.0514665872390232,
+      "reference_profile": {
+        "status": "PLANNED",
+        "source": "q9_occlusion_open_v1",
+        "code": "9a227a8b3c38e0165d83d5c215613b3a2ffac858",
+        "sizes": [
+          2,
+          4,
+          8
+        ],
+        "steps": [
+          200,
+          400,
+          600,
+          800,
+          1379,
+          1600,
+          1800,
+          1998
+        ],
+        "scores_per_size": 282080,
+        "required_exact": true,
+        "min_speedup": 1.05,
+        "max_extra_reserved_gib": 1.0,
+        "registered_utc": "2026-12-15T17:46:25Z"
+      }
     }
   },
   "supplemental_run": {
