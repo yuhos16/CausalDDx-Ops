@@ -763,3 +763,9 @@ After the first low residual norms on the 9B model we added this validation diag
 | inject | 11,402 | 2,918,912 | -37.8 / -24.4 / -11.3 | 1.222e-05 | 40.73 | 2,918,912 | 4,914 / 2,150,957 | 11,383 | 11,402 |
 
 Local aggregate `/225045038/CausalDDx/outputs/mg4_align_open_v1_audit/gate_validation.json`. SHA-256 `c6d1b159ec9fc3977a3a96cf71726e9d2ce3a21bcaf4b13256d2d7e0674d396a`. [Validation and final-audit procedures](https://github.com/yuhos16/CausalDDx/blob/e6db89a/docs/STAGE1_EXECUTION.md).
+
+## Comparing the training score with an independent probe on validation
+
+An exploratory follow-up was prompted by the MedGemma validation losses at steps 400–800 and by the 9B terminal audit. For all three backbones we will use the same 323 SkinCon validation images, all 38 seen findings and steps 50, 745, 1,490 and 2,235. The existing gate will still use the terminal test audit only. There is no checkpoint selection. This comparison uses the same validation labels and the previously frozen probe files.
+
+For each edit, read the operator's internal signed presence score and the independent linear classifier before and after the same edit. Report flips on a shared denominator where both readouts initially match the known label. The internal score must cross zero strictly. The independent probe uses its fixed positive threshold of greater than zero. A separate count requires the internal score to reach both signed margins of 0.3. Results are broken out by erase and inject because most targets are absent. The comparison is descriptive and uses no new training or clinical labels.
