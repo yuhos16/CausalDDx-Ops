@@ -21,8 +21,8 @@
   ],
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0001000",
-  "last_updated_utc": "2026-12-15T01:36:28Z",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0001200",
+  "last_updated_utc": "2026-12-15T02:01:46Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -101,15 +101,15 @@
           }
         },
         "q9_outcome_open_v1": {
-          "last_step": 1000,
+          "last_step": 1200,
           "total_steps": 2000,
-          "latest": "/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0001000",
+          "latest": "/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0001200",
           "best": "/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0001000",
-          "adapter_sha256": "de50ebadc31db24f17cd519eb8b397848556617b27ec264d72c8d8a7f2ef5d44",
+          "adapter_sha256": "cfd781a905d65a66eb7d57226c0043c3fae7beed9417174ce3763ae29bc1c721",
           "status": "IN_PROGRESS",
-          "verified_prompt_groups": 32000,
-          "verified_samples": 256000,
-          "prompt_sequence_sha256": "0f70fec6c99935a059582bde593f69f9dbfc1c6c42aa6053e8963f169b0d6dd6",
+          "verified_prompt_groups": 38400,
+          "verified_samples": 307200,
+          "prompt_sequence_sha256": "c2d02b5301f8eefd2f5aaa0a19b7fb5469cfe56b90f00b5085af4653d9e58636",
           "queued_shards": 4,
           "sft_sha256": "fca01d731da4ebb53ef0a345e76d96404486d28e6c9c9407b5ca106ebe675aa9",
           "optimizer_shards_verified": 4
@@ -124,27 +124,27 @@
     }
   ],
   "notes": "Controller initialized CausalDDx and queued Tasks 001-003. Executor should run Task 001 immediately, verify all 3 backbones, and pipeline into Task 002.",
-  "last_step": 1000,
+  "last_step": 1200,
   "current_run": "q9_outcome_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T01:36:27.013000+00:00",
+    "sample_end_utc": "2026-12-15T02:01:47.385000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 69.862,
-    "min_last_hour_pct": 84.108,
+    "min_last_hour_pct": 86.398,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T01:36:31.888000+00:00",
+    "sample_end_utc": "2026-12-15T02:01:49.775000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 85.464,
-    "min_last_hour_pct": 86.876,
+    "min_last_hour_pct": 87.032,
     "longest_below_s": 24.2,
     "max_gaps": 0
   }
