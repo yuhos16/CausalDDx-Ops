@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-15T22:11:43Z",
+  "last_updated_utc": "2026-12-15T22:12:26Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -626,7 +626,8 @@
         "/225045038/CausalDDx/outputs/figures/validation_primary.json",
         "/225045038/CausalDDx/outputs/figures/validation_primary_retained.json",
         "/225045038/CausalDDx/outputs/figures/validation_controls.json",
-        "/225045038/CausalDDx/outputs/figures/validation_controls_retained.json"
+        "/225045038/CausalDDx/outputs/figures/validation_controls_retained.json",
+        "/225045038/CausalDDx/outputs/figures/skincon_effects.json"
       ],
       "execution_records": {
         "execution": {
@@ -2187,7 +2188,7 @@
       "last_step": 200,
       "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_filtered_v1/step_0000200",
       "active_status": "IN_PROGRESS",
-      "last_updated_utc": "2026-12-15T22:11:43Z"
+      "last_updated_utc": "2026-12-15T22:12:26Z"
     }
   },
   "supplemental_run": {

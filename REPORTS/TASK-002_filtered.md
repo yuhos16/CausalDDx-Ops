@@ -87,3 +87,9 @@ This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T22:11:49 UTC
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
+
+## Checkpoint reporting and diagnostics
+
+The first five updates ended in a deliberate stop. On restart all eight ranks verified 256 adapter tensors. Between updates 5 and 200 the process waiting to publish the next snapshot exited with code 143 and no stderr. The trainer remained live. A replacement published the 200-step snapshot. The one-second GPU series continued across the replacement of the ten-second recorder, which exited with code 0. The ten-second interval across its restart was 14.084 s. No save or update was lost.
+
+The paired test panel now covers the original policies with and without the 44 flagged test images. All 15 input hashes and all three rendered file hashes were checked. The first unit test fixture omitted off-diagonal correct exclusions in its expected baseline. The expected count is the entire row of correct baseline exclusions. The implementation and experiment values were unchanged. Both cohort settings passed 219 tests.

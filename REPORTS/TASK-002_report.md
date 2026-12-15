@@ -301,3 +301,7 @@ This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T22:01:54 UTC
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
+
+## Paired test differences
+
+The original and test-exclusion differences are available locally in `outputs/figures/skincon_effects.pdf` and as SVG and PNG. The [plotting script](https://github.com/yuhos16/CausalDDx/blob/722b460/scripts/plot_skin_effects.py) checks the two margins of each answer transition table and reconciles the seen and unseen findings with the pooled counts. Each marker subtracts the matched outcome-only policy. Both reward ranges show lower positive F1 and lower negative specificity on the original and retained cohorts. See the separate [training-side analysis](TASK-002_filtered.md) for the refit.
