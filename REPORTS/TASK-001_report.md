@@ -714,3 +714,26 @@ Changes are structured minus raw, in percentage points. Intervals use 10,000 pai
 | VGMED_Box_coords | 12,574 | 11,531 | 182 | 21 | 6 |
 
 The two middle failure categories sum to all unparsed responses. The last column overlaps those failures.
+
+## Derm7pt access recheck · 2026-12-15T17:15:24Z
+
+The archive remains a separate access dependency for the incomplete cells of TASK-001 and TASK-002. The earlier HTTP 401 challenge asked for a site-specific login. The Hugging Face login check still succeeded. No model credentials went to the data portal. There was no local archive or extracted release under the project data root. These retries could not verify a new authorization state. Keep the original experiment manifests and the reported scope unchanged.
+
+The HTTPS portal and archive returned the following curl error.
+
+```text
+curl: (60) SSL certificate problem: unable to get local issuer certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+```
+
+A metadata request to the published HTTP path timed out. A second HTTPS attempt using the system CA bundle also timed out. A Python HTTPS check confirmed the certificate failure.
+
+```text
+curl: (28) Connection timeout after 12001 ms
+curl: (28) Connection timeout after 10000 ms
+SSLError HTTPSConnectionPool(host='derm.cs.sfu.ca', port=443): Max retries exceeded with url: /restricted/release_v0.zip (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))
+```

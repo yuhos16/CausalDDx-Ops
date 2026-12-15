@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-15T17:13:24Z",
+  "last_updated_utc": "2026-12-15T17:15:24Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -39,7 +39,14 @@
         {
           "source": "Derm7pt",
           "status": "BLOCKED",
-          "reason": "HTTP 401 Unauthorized for official release"
+          "reason": "HTTP 401 Unauthorized for official release",
+          "recheck": {
+            "utc": "2026-12-15T17:15:24Z",
+            "status": "BLOCKED",
+            "result": "curl: (60) SSL certificate problem: unable to get local issuer certificate",
+            "details": "REPORTS/TASK-001_report.md",
+            "local_release_found": false
+          }
         },
         {
           "source": "SkinCon patient identifiers",
