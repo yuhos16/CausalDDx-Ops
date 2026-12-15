@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-15T15:37:14Z",
+  "last_updated_utc": "2026-12-15T16:05:49Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -228,11 +228,11 @@
           }
         },
         "q9_fullstep_open_v1": {
-          "last_step": 200,
+          "last_step": 399,
           "total_steps": 2000,
-          "latest": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0000200",
+          "latest": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0000399",
           "best": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0000186",
-          "adapter_sha256": "ccb40b084f867e647b0b54f95ea04c1c79861b5e203447990cc4d7f382f85138",
+          "adapter_sha256": "23bc9994acac9b1b0d4ad9d34e7f52eb7a51760d8d1759d110bb7d0a39bb8b50",
           "status": "IN_PROGRESS",
           "observation_span": "full",
           "reference_micro": 2,
@@ -243,16 +243,16 @@
             "pairs_five_slots": 0,
             "placement_checks": 0
           },
-          "verified_prompt_groups": 6400,
-          "verified_samples": 51200,
-          "prompt_sequence_sha256": "984113fe4bfd6db886892db30e2755697fcff4466b28971a52834ab97627dd49",
+          "verified_prompt_groups": 12768,
+          "verified_samples": 102144,
+          "prompt_sequence_sha256": "8fd8ad024880a70a53373716df58574a3ad617e8ad3877e9376ed0409ca6c7b8",
           "queued_shards": 4,
           "sft_sha256": "fca01d731da4ebb53ef0a345e76d96404486d28e6c9c9407b5ca106ebe675aa9",
           "training_validation": {
-            "checked_calls": 1292,
-            "n_checkpoints": 4,
+            "checked_calls": 1615,
+            "n_checkpoints": 5,
             "path": "/225045038/CausalDDx/outputs/q9_fullstep_open_v1_validation_live.json",
-            "sha256": "20d63cfdb8ffb3584dfad659da23738b741d7ebd1eb36ce7c85c429bfb483fbf"
+            "sha256": "c163ec49687bde73a9b7639cfb56511a1779735f9f4e2b5f7231bae81d6ff953"
           },
           "optimizer_shards_verified": 4
         }
@@ -1363,23 +1363,23 @@
   "current_run": "mg4_align_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T15:37:18.600000+00:00",
+    "sample_end_utc": "2026-12-15T16:05:49.165000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 65.557,
-    "min_last_hour_pct": 75.095,
+    "min_last_hour_pct": 80.143,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T15:37:23.946000+00:00",
+    "sample_end_utc": "2026-12-15T16:05:57.988000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 66.561,
-    "min_last_hour_pct": 75.396,
+    "min_last_hour_pct": 80.393,
     "longest_below_s": 239.12,
     "max_gaps": 0
   },
@@ -1795,9 +1795,9 @@
     "active_task": "TASK-002",
     "current_run": "q9_fullstep_open_v1",
     "started_utc": "2026-12-15T15:01:30Z",
-    "last_step": 200,
-    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0000200",
+    "last_step": 399,
+    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0000399",
     "active_status": "IN_PROGRESS",
-    "last_updated_utc": "2026-12-15T15:37:14Z"
+    "last_updated_utc": "2026-12-15T16:05:49Z"
   }
 }
