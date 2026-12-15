@@ -469,3 +469,13 @@ The two weighted margin terms sum to 0.3 on every checked pair. For an unchanged
 The consistency error above was reproduced on four validation images. An expanded view with zero batch stride gave 7 different presence scores out of 152 on identical feature values, maximum absolute difference 0.00002251. With the indexed training layout on both sides, all 152 agreed exactly. The complete check also passed with the original equality assertion. Both the raw validation labels and the encoded input hashes have been verified.
 
 Local aggregate `/225045038/CausalDDx/outputs/q9_align_open_v1_audit/gate_validation.json`. SHA-256 `16620e2e187d06051dcd1473ec2647fb6a77255c3df5ac552605b0e27eaefd7c`. [Validation and final-audit procedures](https://github.com/yuhos16/CausalDDx/blob/e6db89a/docs/STAGE1_EXECUTION.md).
+
+## Frozen linear readouts before the test audits
+
+All three independent classifiers used the same 2,181 SkinCon training rows, pooled to 2,180 unique pixel hashes. The conflicting label for one Erosion example is masked. Each probe includes all 48 findings. The alignment operator sees 38 of these. The remaining 10 are held out from alignment, while the probe still needs their training labels to measure transfer. L2 strength 0.01 and decision threshold zero were fixed in advance. After writing the weights, we loaded each probe again and reproduced every validation decision summary on 323 images. BAcc is a macro average across findings with both labels present. We do not use these results to choose a checkpoint.
+
+| Frozen features | Seen BAcc % (findings) | Held-out BAcc % (findings) | All BAcc % (findings) | Largest solver iteration count | SHA-256 |
+|---|---:|---:|---:|---:|---|
+| Qwen3.5-9B | 69.49 (34/38) | 78.03 (10/10) | 71.43 (44/48) | 359 | `c88c62d79b7e63f6177fa7889abd43d6ebe81c414a9dba063e6f06fbe739ff84` |
+| Qwen3.5-4B | 69.23 (34/38) | 74.41 (10/10) | 70.41 (44/48) | 274 | `7ff0985b71680cd5c62ef9e0b781fb0ca3cb1930a6d7f30f3dca63e24ddd2138` |
+| MedGemma-4B | 68.91 (34/38) | 70.02 (10/10) | 69.17 (44/48) | 264 | `988807a21dc967f7c59fd9629aac3e0474d3bfde7bc67c2e41e2df42017cba41` |

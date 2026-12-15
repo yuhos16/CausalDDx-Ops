@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_align_open_v1/step_0000600",
-  "last_updated_utc": "2026-12-15T12:35:15Z",
+  "last_updated_utc": "2026-12-15T12:36:09Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -474,6 +474,74 @@
           "wide_add_changed_edits": 0,
           "identical_scores": 12274,
           "inside_margin": 12274
+        }
+      },
+      "frozen_probes": {
+        "q9_align_open_v1": {
+          "sha256": "c88c62d79b7e63f6177fa7889abd43d6ebe81c414a9dba063e6f06fbe739ff84",
+          "summary_sha256": "79bd2f8b4d3ee7207b6a6c57f65fb325617234db5567320667726c79ade38263",
+          "path": "/225045038/CausalDDx/outputs/features/qwen3_5_9b-4919413e07ab930e/audit/probe.safetensors",
+          "validation": {
+            "seen": {
+              "bacc": 0.694884844076447,
+              "supported": 34,
+              "total": 38
+            },
+            "unseen": {
+              "bacc": 0.7802604732707832,
+              "supported": 10,
+              "total": 10
+            },
+            "all": {
+              "bacc": 0.7142883961660689,
+              "supported": 44,
+              "total": 48
+            }
+          }
+        },
+        "q4_align_open_v1": {
+          "sha256": "7ff0985b71680cd5c62ef9e0b781fb0ca3cb1930a6d7f30f3dca63e24ddd2138",
+          "summary_sha256": "b4100c788b51edc5a561f6a03e45c531fab9292ec06de684feb22c5a277a0a82",
+          "path": "/225045038/CausalDDx/outputs/features/qwen3_5_4b-4919413e07ab930e/audit/probe.safetensors",
+          "validation": {
+            "seen": {
+              "bacc": 0.6922996488963926,
+              "supported": 34,
+              "total": 38
+            },
+            "unseen": {
+              "bacc": 0.7441207882970149,
+              "supported": 10,
+              "total": 10
+            },
+            "all": {
+              "bacc": 0.7040771805783522,
+              "supported": 44,
+              "total": 48
+            }
+          }
+        },
+        "mg4_align_open_v1": {
+          "sha256": "988807a21dc967f7c59fd9629aac3e0474d3bfde7bc67c2e41e2df42017cba41",
+          "summary_sha256": "d94bb94f689c97e18de7872384f578e5e67f5c7a31d6cec2aa49f0f6f2539592",
+          "path": "/225045038/CausalDDx/outputs/features/medgemma_4b-4919413e07ab930e/audit/probe.safetensors",
+          "validation": {
+            "seen": {
+              "bacc": 0.6891303037198884,
+              "supported": 34,
+              "total": 38
+            },
+            "unseen": {
+              "bacc": 0.7002408772589604,
+              "supported": 10,
+              "total": 10
+            },
+            "all": {
+              "bacc": 0.6916554340696774,
+              "supported": 44,
+              "total": 48
+            }
+          }
         }
       }
     }
