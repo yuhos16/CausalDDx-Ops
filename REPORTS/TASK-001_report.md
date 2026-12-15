@@ -655,3 +655,20 @@ HuatuoGPT-Vision-7B-Qwen2.5VL SkinCon structured at 512 tokens · 233/31008 unpa
 HuatuoGPT-Vision-7B-Qwen2.5VL IU-Xray raw at 512 tokens · 0/607 unparsed, 0 at cap.
 
 HuatuoGPT-Vision-7B-Qwen2.5VL IU-Xray structured at 512 tokens · 3/607 unparsed, 3 at cap, 222 format-valid.
+
+## 2026-12-15T12:15:49Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| HuatuoGPT-Vision-7B-Qwen2.5VL | VGMED localization_IoU50 | raw | 12574 | 3.49 | – | – | – | – | – | 21.54 | 9.13 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | VGMED localization_IoU50 | structured | 12574 | 1.66 | – | – | – | – | – | 18.26 | 9.01 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | VGMED localization_IoU50_coords_sensitivity | raw | 12574 | 2.28 | – | – | – | – | – | 13.64 | 5.43 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | VGMED localization_IoU50_coords_sensitivity | structured | 12574 | 0.58 | – | – | – | – | – | 10.96 | 4.19 |
+
+HuatuoGPT-Vision-7B-Qwen2.5VL VGMED raw at 512 tokens · 2/12574 unparsed, 0 at cap.
+
+HuatuoGPT-Vision-7B-Qwen2.5VL VGMED structured at 512 tokens · 83/12574 unparsed, 52 at cap, 12248 format-valid.
+
+HuatuoGPT-Vision-7B-Qwen2.5VL VGMED raw at 512 tokens · 0/12574 unparsed, 0 at cap.
+
+HuatuoGPT-Vision-7B-Qwen2.5VL VGMED structured at 512 tokens · 203/12574 unparsed, 180 at cap, 11531 format-valid.
