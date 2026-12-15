@@ -33,7 +33,7 @@ Reproduced the feature counts and fits on the original hashed files. Two runs of
 
 ## Rescored endpoints
 
-As of 2026-12-15T08:23:54Z, 4 model and method combinations cover 56 affected rows. The input lock was created at 2026-12-15T08:19:29Z. Every original value and prediction digest was rechecked against the leaderboard. The same records were then rescored without the flagged examples. The retained set has 600 SkinCon content groups and 28,896 binary answers. The supplementary 2,048-token and explicit box-format conditions use the same exclusions. IU-Xray and MedThinkVQA are unchanged.
+As of 2026-12-15T11:05:11Z, 5 model and method combinations cover 68 affected rows. The input lock was created at 2026-12-15T08:19:29Z. Every original value and prediction digest was rechecked against the leaderboard. The same records were then rescored without the flagged examples. The retained set has 600 SkinCon content groups and 28,896 binary answers. The supplementary 2,048-token and explicit box-format conditions use the same exclusions. IU-Xray and MedThinkVQA are unchanged.
 
 The following paired changes use the second method minus the first, in percentage points. Each 95% interval uses 10,000 paired bootstrap draws of the 600 retained image-content groups. The intervals describe image resampling. Unknown patient dependence and variation across training seeds remain unmeasured.
 
@@ -41,6 +41,10 @@ The following paired changes use the second method minus the first, in percentag
 |---|---|---:|---:|
 | SFT-Only → Outcome-GRPO | structured | -4.991 [-5.829, -4.124] | -2.288 [-2.488, -2.092] |
 | SFT-Only → Outcome-GRPO | raw | -4.568 [-5.342, -3.779] | -2.137 [-2.323, -1.948] |
+| SFT-Only → Occlusion-VPMI-GRPO | structured | -9.970 [-11.034, -8.876] | -3.431 [-3.683, -3.181] |
+| SFT-Only → Occlusion-VPMI-GRPO | raw | -5.071 [-5.830, -4.284] | -2.233 [-2.432, -2.033] |
+| Outcome-GRPO → Occlusion-VPMI-GRPO | structured | -4.979 [-5.715, -4.268] | -1.142 [-1.320, -0.969] |
+| Outcome-GRPO → Occlusion-VPMI-GRPO | raw | -0.503 [-0.862, -0.149] | -0.096 [-0.199, +0.007] |
 
 ### Scores before and after exclusions
 
@@ -58,6 +62,8 @@ Each cell gives **original → retained** in percent. The numbers in the heading
 | Qwen3.5-9B | SFT-Only | structured | 19.324 → 19.324 | 16.215 → 16.215 | 24.891 → 24.891 | 10.417 → 10.417 |
 | Qwen3.5-9B | Outcome-GRPO | raw | 36.232 → 36.232 | 51.946 → 51.946 | 36.218 → 36.218 | 81.250 → 81.250 |
 | Qwen3.5-9B | Outcome-GRPO | structured | 24.638 → 24.638 | 20.401 → 20.401 | 28.824 → 28.824 | 12.500 → 12.500 |
+| Qwen3.5-9B | Occlusion-VPMI-GRPO | raw | 31.884 → 31.884 | 49.843 → 49.843 | 32.680 → 32.680 | 83.333 → 83.333 |
+| Qwen3.5-9B | Occlusion-VPMI-GRPO | structured | 35.749 → 35.749 | 29.815 → 29.815 | 36.449 → 36.449 | 18.750 → 18.750 |
 
 #### DDI · 656 → 654
 
@@ -71,6 +77,8 @@ Each cell gives **original → retained** in percent. The numbers in the heading
 | Qwen3.5-9B | SFT-Only | structured | 20.427 → 20.489 | 15.329 → 15.383 | 23.776 → 23.837 | 4.678 → 4.678 |
 | Qwen3.5-9B | Outcome-GRPO | raw | 44.512 → 44.648 | 59.067 → 59.126 | 44.521 → 44.657 | 89.474 → 89.474 |
 | Qwen3.5-9B | Outcome-GRPO | structured | 24.238 → 24.312 | 18.853 → 18.915 | 27.663 → 27.756 | 7.602 → 7.602 |
+| Qwen3.5-9B | Occlusion-VPMI-GRPO | raw | 41.463 → 41.590 | 57.383 → 57.433 | 41.790 → 41.920 | 90.643 → 90.643 |
+| Qwen3.5-9B | Occlusion-VPMI-GRPO | structured | 37.043 → 37.156 | 32.624 → 32.710 | 40.400 → 40.562 | 23.392 → 23.392 |
 
 #### DDI V–VI 2,048 tokens · 207 → 207
 
@@ -102,6 +110,8 @@ Each cell gives **original → retained** in percent. The numbers in the heading
 | Qwen3.5-9B | SFT-Only | structured | 37.933 → 37.582 | 37.933 → 37.629 | 39.335 → 38.995 | 5.200 → 4.931 |
 | Qwen3.5-9B | Outcome-GRPO | raw | 75.000 → 74.982 | 75.000 → 74.971 | 75.012 → 75.004 | 82.667 → 82.306 |
 | Qwen3.5-9B | Outcome-GRPO | structured | 42.967 → 42.956 | 42.967 → 43.007 | 43.333 → 43.465 | 7.467 → 7.469 |
+| Qwen3.5-9B | Occlusion-VPMI-GRPO | raw | 72.567 → 72.912 | 72.567 → 72.894 | 72.948 → 73.266 | 85.400 → 85.207 |
+| Qwen3.5-9B | Occlusion-VPMI-GRPO | structured | 57.100 → 57.335 | 57.100 → 57.376 | 58.157 → 58.432 | 28.800 → 29.079 |
 
 #### SkinCon · 31,008 → 28,896
 
@@ -115,6 +125,8 @@ Each cell gives **original → retained** in percent. The numbers in the heading
 | Qwen3.5-9B | SFT-Only | structured | 94.140 → 94.252 | 36.520 → 36.725 | 64.407 → 64.577 | 94.983 → 95.083 |
 | Qwen3.5-9B | Outcome-GRPO | raw | 91.847 → 91.989 | 31.594 → 31.717 | 58.007 → 58.145 | 92.180 → 92.318 |
 | Qwen3.5-9B | Outcome-GRPO | structured | 92.325 → 92.442 | 33.366 → 33.471 | 59.496 → 59.585 | 92.683 → 92.795 |
+| Qwen3.5-9B | Occlusion-VPMI-GRPO | raw | 91.747 → 91.867 | 31.496 → 31.556 | 57.597 → 57.642 | 92.101 → 92.222 |
+| Qwen3.5-9B | Occlusion-VPMI-GRPO | structured | 91.002 → 91.134 | 26.524 → 26.663 | 54.501 → 54.607 | 91.535 → 91.653 |
 
 #### VGMED default · 12,574 → 12,571
 
@@ -128,6 +140,8 @@ Each cell gives **original → retained** in percent. The numbers in the heading
 | Qwen3.5-9B | SFT-Only | structured | 0.000 → 0.000 | 0.000 → 0.000 | 0.000 → 0.000 |
 | Qwen3.5-9B | Outcome-GRPO | raw | 6.816 → 6.801 | 13.543 → 13.537 | 26.388 → 26.378 |
 | Qwen3.5-9B | Outcome-GRPO | structured | 0.000 → 0.000 | 0.000 → 0.000 | 0.000 → 0.000 |
+| Qwen3.5-9B | Occlusion-VPMI-GRPO | raw | 7.086 → 7.072 | 13.900 → 13.892 | 26.666 → 26.657 |
+| Qwen3.5-9B | Occlusion-VPMI-GRPO | structured | 0.000 → 0.000 | 0.000 → 0.000 | 0.000 → 0.000 |
 
 #### VGMED coordinates · 12,574 → 12,571
 
@@ -141,12 +155,14 @@ Each cell gives **original → retained** in percent. The numbers in the heading
 | Qwen3.5-9B | SFT-Only | structured | 1.718 → 1.718 | 4.754 → 4.756 | 9.313 → 9.315 |
 | Qwen3.5-9B | Outcome-GRPO | raw | 6.092 → 6.077 | 13.355 → 13.346 | 25.966 → 25.957 |
 | Qwen3.5-9B | Outcome-GRPO | structured | 3.507 → 3.500 | 8.816 → 8.812 | 17.178 → 17.174 |
+| Qwen3.5-9B | Occlusion-VPMI-GRPO | raw | 6.259 → 6.245 | 13.626 → 13.617 | 26.308 → 26.299 |
+| Qwen3.5-9B | Occlusion-VPMI-GRPO | structured | 4.637 → 4.622 | 11.166 → 11.158 | 22.252 → 22.242 |
 
 The [inventory](../INVENTORY/DATASETS.md) records search coverage and the review thresholds. The complete input and output digests are in the local analysis files listed in [STATE.json](../STATE.json). Both analyses describe the same underlying experiments. An image screen cannot certify that separate people were evaluated.
 
 ## Additional Fitzpatrick17k exclusion
 
-The [training-side search](TASK-002_filtered.md) uncovered one further test image. After the first geometric review, the original 3,000 cases fell to 2,754. The follow-up removes this additional case, leaving 2,753. The other endpoints retain exactly their earlier membership. Both selections are frozen. Predictions are identical across the two analyses. The second selection has SHA-256 `ff84a2dd59f01537ba935f0179ccbf399c31ee47da4c5857bb4551d631e5accd`. Across these 8 rows the largest absolute metric change is 0.04068 percentage points.
+The [training-side search](TASK-002_filtered.md) uncovered one further test image. After the first geometric review, the original 3,000 cases fell to 2,754. The follow-up removes this additional case, leaving 2,753. The other endpoints retain exactly their earlier membership. Both selections are frozen. Predictions are identical across the two analyses. The second selection has SHA-256 `ff84a2dd59f01537ba935f0179ccbf399c31ee47da4c5857bb4551d631e5accd`. Across these 10 rows the largest absolute metric change is 0.05147 percentage points.
 
 Each entry shows the first restricted score followed by the second, in percent.
 
@@ -160,3 +176,5 @@ Each entry shows the first restricted score followed by the second, in percent.
 | SFT-Only Qwen3.5-9B | structured | 37.5817 → 37.5954 | 37.6292 → 37.6310 | 38.9952 → 38.9983 | 4.9311 → 4.9347 |
 | Outcome-GRPO Qwen3.5-9B | raw | 74.9818 → 74.9728 | 74.9712 → 74.9648 | 75.0038 → 74.9960 | 82.3060 → 82.2932 |
 | Outcome-GRPO Qwen3.5-9B | structured | 42.9557 → 42.9713 | 43.0073 → 43.0100 | 43.4652 → 43.4698 | 7.4692 → 7.4746 |
+| Occlusion-VPMI-GRPO Qwen3.5-9B | raw | 72.9121 → 72.9023 | 72.8942 → 72.8889 | 73.2656 → 73.2581 | 85.2067 → 85.1959 |
+| Occlusion-VPMI-GRPO Qwen3.5-9B | structured | 57.3348 → 57.3193 | 57.3759 → 57.3502 | 58.4316 → 58.4009 | 29.0790 → 29.0276 |
