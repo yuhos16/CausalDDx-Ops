@@ -152,3 +152,20 @@ Qwen3.5-9B SkinCon structured at 512 tokens · 0/31008 unparsed, 0 at cap, 31008
 Qwen3.5-9B IU-Xray raw at 512 tokens · 0/607 unparsed, 0 at cap.
 
 Qwen3.5-9B IU-Xray structured at 512 tokens · 0/607 unparsed, 0 at cap, 607 format-valid.
+
+## 2026-12-15T23:08:28Z · SFT-Only-Filtered metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | VGMED localization_IoU50 | raw | 12574 | 6.78 | – | – | – | – | – | 25.90 | 13.25 |
+| Qwen3.5-9B | VGMED localization_IoU50 | structured | 12574 | 0.00 | – | – | – | – | – | 0.00 | 0.00 |
+| Qwen3.5-9B | VGMED localization_IoU50_coords_sensitivity | raw | 12574 | 5.35 | – | – | – | – | – | 25.00 | 12.75 |
+| Qwen3.5-9B | VGMED localization_IoU50_coords_sensitivity | structured | 12574 | 3.10 | – | – | – | – | – | 17.47 | 7.83 |
+
+Qwen3.5-9B VGMED raw at 512 tokens · 1724/12574 unparsed, 0 at cap.
+
+Qwen3.5-9B VGMED structured at 512 tokens · 12574/12574 unparsed, 0 at cap, 12574 format-valid.
+
+Qwen3.5-9B VGMED raw at 512 tokens · 49/12574 unparsed, 0 at cap.
+
+Qwen3.5-9B VGMED structured at 512 tokens · 2852/12574 unparsed, 0 at cap, 12574 format-valid.
