@@ -67,3 +67,7 @@ timestamp_utc,task_id,method,backbone,dataset,split,acc,bacc,macro_f1,mal_sens,n
 2026-12-15T03:44:13Z,TASK-002,Outcome-GRPO-structured,Qwen3.5-9B,MedThinkVQA,test,0.00000000,,,,,,,"n=720, cap=512, 32653599c4fa, unparsed=718, length=0"
 2026-12-15T03:44:13Z,TASK-002,Outcome-GRPO-raw,Qwen3.5-9B,Fitzpatrick17k,ood_3k,0.75000000,0.75000000,0.75012184,0.82666667,,,,"n=3000, cap=512, a808b98e7371, unparsed=13, length=0"
 2026-12-15T03:44:13Z,TASK-002,Outcome-GRPO-structured,Qwen3.5-9B,Fitzpatrick17k,ood_3k,0.42966667,0.42966667,0.43332551,0.07466667,,,,"n=3000, cap=512, a808b98e7371, unparsed=1135, length=0"
+2026-12-15T03:52:24Z,TASK-002,Outcome-GRPO-raw,Qwen3.5-9B,SkinCon,test_content_grouped,0.91847265,,0.31593650,,0.92179850,0.58006645,,"n=31008, cap=512, 6f36951066a3, unparsed=0, length=0, 646 images x 48 findings, patient grouping unavailable"
+2026-12-15T03:52:24Z,TASK-002,Outcome-GRPO-structured,Qwen3.5-9B,SkinCon,test_content_grouped,0.92324561,,0.33365997,,0.92683263,0.59496256,,"n=31008, cap=512, 6f36951066a3, unparsed=0, length=0, 646 images x 48 findings, patient grouping unavailable"
+2026-12-15T03:52:24Z,TASK-002,Outcome-GRPO-raw,Qwen3.5-9B,IU-Xray,test_explicit,0.98352554,,0.64347555,,0.99100719,0.90196078,,"n=607, cap=512, 0ca243ce24db, unparsed=0, length=0, explicit report labels only, weak supervision"
+2026-12-15T03:52:24Z,TASK-002,Outcome-GRPO-structured,Qwen3.5-9B,IU-Xray,test_explicit,0.98352554,,0.63657220,,0.99280576,0.90000000,,"n=607, cap=512, 0ca243ce24db, unparsed=0, length=0, explicit report labels only, weak supervision"

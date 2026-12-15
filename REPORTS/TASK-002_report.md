@@ -818,3 +818,20 @@ Qwen3.5-9B MedThinkVQA structured at 512 tokens · 718/720 unparsed, 0 at cap, 7
 Qwen3.5-9B Fitzpatrick17k raw at 512 tokens · 13/3000 unparsed, 0 at cap.
 
 Qwen3.5-9B Fitzpatrick17k structured at 512 tokens · 1135/3000 unparsed, 0 at cap, 3000 format-valid.
+
+## 2026-12-15T03:52:24Z · Outcome-GRPO metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | SkinCon test_content_grouped | raw | 31008 | 91.85 | – | 31.59 | – | 92.18 | 58.01 | – | – |
+| Qwen3.5-9B | SkinCon test_content_grouped | structured | 31008 | 92.32 | – | 33.37 | – | 92.68 | 59.50 | – | – |
+| Qwen3.5-9B | IU-Xray test_explicit | raw | 607 | 98.35 | – | 64.35 | – | 99.10 | 90.20 | – | – |
+| Qwen3.5-9B | IU-Xray test_explicit | structured | 607 | 98.35 | – | 63.66 | – | 99.28 | 90.00 | – | – |
+
+Qwen3.5-9B SkinCon raw at 512 tokens · 0/31008 unparsed, 0 at cap.
+
+Qwen3.5-9B SkinCon structured at 512 tokens · 0/31008 unparsed, 0 at cap, 31008 format-valid.
+
+Qwen3.5-9B IU-Xray raw at 512 tokens · 0/607 unparsed, 0 at cap.
+
+Qwen3.5-9B IU-Xray structured at 512 tokens · 0/607 unparsed, 0 at cap, 607 format-valid.
