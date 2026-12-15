@@ -511,3 +511,20 @@ MedGemma-4B MedThinkVQA structured at 512 tokens · 52/720 unparsed, 38 at cap, 
 MedGemma-4B Fitzpatrick17k raw at 512 tokens · 11/3000 unparsed, 0 at cap.
 
 MedGemma-4B Fitzpatrick17k structured at 512 tokens · 33/3000 unparsed, 22 at cap, 2822 format-valid.
+
+## 2026-12-15T11:21:46Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| MedGemma-4B | SkinCon test_content_grouped | raw | 31008 | 64.18 | – | 14.20 | – | 63.56 | 20.90 | – | – |
+| MedGemma-4B | SkinCon test_content_grouped | structured | 31008 | 58.92 | – | 13.30 | – | 57.86 | 18.95 | – | – |
+| MedGemma-4B | IU-Xray test_explicit | raw | 607 | 96.71 | – | 51.54 | – | 99.10 | 78.26 | – | – |
+| MedGemma-4B | IU-Xray test_explicit | structured | 607 | 97.03 | – | 52.52 | – | 99.10 | 80.85 | – | – |
+
+MedGemma-4B SkinCon raw at 512 tokens · 80/31008 unparsed, 1 at cap.
+
+MedGemma-4B SkinCon structured at 512 tokens · 641/31008 unparsed, 430 at cap, 29815 format-valid.
+
+MedGemma-4B IU-Xray raw at 512 tokens · 1/607 unparsed, 0 at cap.
+
+MedGemma-4B IU-Xray structured at 512 tokens · 0/607 unparsed, 0 at cap, 607 format-valid.

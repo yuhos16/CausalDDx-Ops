@@ -109,3 +109,7 @@ timestamp_utc,task_id,method,backbone,dataset,split,acc,bacc,macro_f1,mal_sens,n
 2026-12-15T11:10:08Z,TASK-001,Zero-shot-structured,MedGemma-4B,MedThinkVQA,test,0.31388889,,,,,,,"n=720, cap=512, 172db7b8d492, unparsed=52, length=38"
 2026-12-15T11:10:08Z,TASK-001,Zero-shot-raw,MedGemma-4B,Fitzpatrick17k,ood_3k,0.70033333,0.70033333,0.70023753,0.63266667,,,,"n=3000, cap=512, f455d31f7ac2, unparsed=11, length=0"
 2026-12-15T11:10:08Z,TASK-001,Zero-shot-structured,MedGemma-4B,Fitzpatrick17k,ood_3k,0.71366667,0.71366667,0.71761389,0.71400000,,,,"n=3000, cap=512, f455d31f7ac2, unparsed=33, length=22"
+2026-12-15T11:21:46Z,TASK-001,Zero-shot-raw,MedGemma-4B,SkinCon,test_content_grouped,0.64180212,,0.14195182,,0.63561134,0.20895948,,"n=31008, cap=512, e16a3b0782d7, unparsed=80, length=1, 646 images x 48 findings, patient grouping unavailable"
+2026-12-15T11:21:46Z,TASK-001,Zero-shot-structured,MedGemma-4B,SkinCon,test_content_grouped,0.58923504,,0.13303387,,0.57864975,0.18950048,,"n=31008, cap=512, e16a3b0782d7, unparsed=641, length=430, 646 images x 48 findings, patient grouping unavailable"
+2026-12-15T11:21:46Z,TASK-001,Zero-shot-raw,MedGemma-4B,IU-Xray,test_explicit,0.96705107,,0.51535132,,0.99100719,0.78260870,,"n=607, cap=512, 3afd5ba951d1, unparsed=1, length=0, explicit report labels only, weak supervision"
+2026-12-15T11:21:46Z,TASK-001,Zero-shot-structured,MedGemma-4B,IU-Xray,test_explicit,0.97034596,,0.52518631,,0.99100719,0.80851064,,"n=607, cap=512, 3afd5ba951d1, unparsed=0, length=0, explicit report labels only, weak supervision"
