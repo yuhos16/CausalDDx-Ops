@@ -132,33 +132,33 @@ The step 800 PEFT files passed a CPU load through the installed vLLM Qwen3.5 map
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T11:42:32 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T11:51:43 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 79.81 | 69.96 | 73.33 | 7.17 | 88.91 | 0 |
-| 1 | 80.86 | 71.52 | 76.43 | 7.33 | 89.33 | 0 |
-| 2 | 80.67 | 72.45 | 75.11 | 7.33 | 89.08 | 0 |
-| 3 | 80.45 | 71.79 | 75.99 | 7.17 | 89.21 | 0 |
-| 4 | 82.08 | 70.12 | 75.13 | 7.33 | 80.38 | 0 |
-| 5 | 82.89 | 69.86 | 74.06 | 7.17 | 76.01 | 0 |
-| 6 | 82.68 | 71.10 | 75.39 | 7.17 | 80.28 | 0 |
-| 7 | 82.96 | 71.45 | 75.15 | 7.33 | 73.17 | 0 |
+| 0 | 79.49 | 65.67 | 65.68 | 7.17 | 88.38 | 0 |
+| 1 | 80.61 | 70.31 | 70.31 | 7.33 | 88.80 | 0 |
+| 2 | 80.40 | 68.68 | 68.74 | 7.33 | 88.57 | 0 |
+| 3 | 80.15 | 68.79 | 68.83 | 7.17 | 88.69 | 0 |
+| 4 | 81.74 | 67.60 | 67.63 | 7.33 | 79.96 | 0 |
+| 5 | 82.58 | 67.31 | 67.38 | 7.17 | 75.62 | 0 |
+| 6 | 82.40 | 68.77 | 68.80 | 7.17 | 79.85 | 0 |
+| 7 | 82.68 | 68.89 | 68.93 | 7.33 | 72.82 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T11:42:44 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T11:51:45 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 42,868 | 81.26 | 72.82 | 72.99 | 164.14 | 0 |
-| 1 | 42,868 | 82.32 | 74.21 | 74.85 | 140.12 | 0 |
-| 2 | 42,868 | 82.62 | 73.61 | 73.67 | 141.12 | 0 |
-| 3 | 42,868 | 81.68 | 72.93 | 75.21 | 141.12 | 0 |
-| 4 | 42,868 | 84.10 | 71.88 | 74.09 | 110.08 | 0 |
-| 5 | 42,868 | 84.67 | 71.02 | 74.25 | 109.08 | 0 |
-| 6 | 42,868 | 84.58 | 70.12 | 74.79 | 110.08 | 0 |
-| 7 | 42,868 | 85.24 | 72.31 | 74.51 | 119.65 | 0 |
+| 0 | 43,407 | 80.92 | 66.56 | 66.63 | 164.14 | 0 |
+| 1 | 43,407 | 81.96 | 68.22 | 68.24 | 147.31 | 0 |
+| 2 | 43,407 | 82.28 | 67.46 | 67.50 | 141.12 | 0 |
+| 3 | 43,407 | 81.34 | 68.80 | 68.85 | 141.12 | 0 |
+| 4 | 43,407 | 83.74 | 67.81 | 67.87 | 147.31 | 0 |
+| 5 | 43,407 | 84.28 | 67.59 | 67.59 | 136.31 | 0 |
+| 6 | 43,407 | 84.24 | 68.71 | 68.77 | 131.30 | 0 |
+| 7 | 43,407 | 84.91 | 68.63 | 68.65 | 147.31 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
@@ -1546,3 +1546,46 @@ Code revision 5e2edd2 uses --source-experiment. The replay relaunched under its 
 The primary occlusion fit used a fixed one-third policy share for scoring the frozen reference. Its final 200 updates averaged over 16 seconds per update. Longer sampled responses increased the generation time and left policy workers waiting for their partners. Subsequent occlusion fits will use the [optional placement](https://github.com/yuhos16/CausalDDx/blob/5e2edd2/docs/BASELINE_EXECUTION.md) to shift whole microbatches of frozen reference scoring onto policy GPUs for responses of at least 320 tokens. Each pair retains the same model, generated answers, microbatch size, order and two image conditions. The alternative placement was tested on the original SFT model before enabling it. No observed speedup is claimed from this check.
 
 Two 8-GPU replays used the non-final queues at steps 1,379, 1,400, 1,517, 1,600, 1,703, 1,800, 1,900 and 1,998. All 32 paired batches covered their 64 sampled answers exactly once. Of the 32 rank batches, 20 used two policy slots per six consecutive microbatches, two used four slots, and ten used five slots. The 256 prompts produced 2,048 saved answers with 162,263 tokens. All 324,526 original and blank token log probabilities matched the stored values exactly. Local aggregate and hashes are recorded in `STATE.json`. During training each newly used longer placement also requires exact agreement with an unpartitioned frozen pass for that pair. The application of the flag is tracked on the replacement runs. The original baseline uses the fixed allocation throughout.
+
+## Validation replay checks
+
+### Replayed validation after removing possible image matches
+
+Replayed 22 checkpoints including the starting SFT adapter for each arm. All 7,106 decisions used the full, ordered inference batches and the original stopping rule. Scoring then removed 7 positive and 9 negative questions identified in the image review. The retained validation set has 141 positive and 166 negative questions. Across 10 of 22 checkpoints, every full-cohort aggregate matched the training log exactly. The starting decision digests matched across arms. The logs contain no per-case decisions for comparison.
+
+**Outcome only replay discrepancies.** Steps 200, 400, 600, 800, 1400. Maximum absolute difference in positive F1 0.710 points and specificity 0.571 points. The original logs remain authoritative for the initial validation curve. Compare full and retained metrics within this replay to isolate the effect of removing cases.
+
+**Occlusion · body replay discrepancies.** Steps 400, 600, 800, 1400, 1600, 1800, 2000. Maximum absolute difference in positive F1 0.649 points and specificity 0.571 points. The original logs remain authoritative for the initial validation curve. Compare full and retained metrics within this replay to isolate the effect of removing cases.
+
+| Step | Policy | Replayed F1 % | Retained F1 % | Replayed specificity % | Retained specificity % | Invalid on retained cases |
+|---:|---|---:|---:|---:|---:|---:|
+| 0 | Outcome only | 87.16 | 87.23 | 89.14 | 89.16 | 0 |
+| 0 | Occlusion · body | 87.16 | 87.23 | 89.14 | 89.16 | 0 |
+| 200 | Outcome only | 87.87 | 87.59 | 86.86 | 86.75 | 0 |
+| 200 | Occlusion · body | 87.87 | 87.59 | 86.86 | 86.75 | 0 |
+| 400 | Outcome only | 88.54 | 88.29 | 84.57 | 84.34 | 0 |
+| 400 | Occlusion · body | 88.25 | 88.00 | 84.00 | 83.73 | 0 |
+| 600 | Outcome only | 89.17 | 88.96 | 85.14 | 84.94 | 0 |
+| 600 | Occlusion · body | 89.24 | 89.04 | 84.57 | 84.34 | 0 |
+| 800 | Outcome only | 89.03 | 88.81 | 86.29 | 86.14 | 0 |
+| 800 | Occlusion · body | 88.82 | 88.59 | 85.14 | 84.94 | 0 |
+| 1,000 | Outcome only | 89.24 | 89.04 | 84.57 | 84.34 | 0 |
+| 1,000 | Occlusion · body | 89.59 | 89.40 | 84.57 | 84.34 | 0 |
+| 1,200 | Outcome only | 88.67 | 88.44 | 86.29 | 86.14 | 0 |
+| 1,200 | Occlusion · body | 88.75 | 88.51 | 85.71 | 85.54 | 0 |
+| 1,400 | Outcome only | 88.03 | 87.76 | 85.71 | 85.54 | 0 |
+| 1,400 | Occlusion · body | 87.66 | 87.37 | 85.71 | 85.54 | 0 |
+| 1,600 | Outcome only | 88.75 | 88.51 | 85.71 | 85.54 | 0 |
+| 1,600 | Occlusion · body | 87.38 | 87.07 | 85.14 | 84.94 | 1 |
+| 1,800 | Outcome only | 87.66 | 87.37 | 85.71 | 85.54 | 0 |
+| 1,800 | Occlusion · body | 86.18 | 85.81 | 85.71 | 85.54 | 5 |
+| 2,000 | Outcome only | 87.95 | 87.67 | 86.29 | 86.14 | 0 |
+| 2,000 | Occlusion · body | 85.34 | 84.93 | 84.00 | 83.73 | 10 |
+
+The validation curves are descriptive. All held-out results use the fixed final update. The local figure manifest is `/225045038/CausalDDx/outputs/figures/validation_primary_retained.json`. [Reproduction steps](https://github.com/yuhos16/CausalDDx/blob/main/docs/BASELINE_EXECUTION.md#replay-of-skincon-validation-after-image-review).
+
+This is a fresh inference pass. Equality of aggregate results cannot establish equality of the individual answers. The first two GRPO runs retained aggregate validation metrics only. The individual choices from the new pass remain local. Subsequent GRPO jobs save the training-time decisions before reduction and can check those decisions directly against every logged metric. The original held-out endpoints already have their own saved, verified prediction files.
+
+The frozen visual caches for all three models have been prepared while running independent jobs. Each contains 646 SkinCon and 12,574 VGMED inputs, verified against the original manifests and projector revisions. No probe or learned edit was evaluated on these inputs during caching. Both the full and training-filtered configurations passed 173 software tests.
+
+The rolling 60-minute utilization averages dipped below 70% during the change from MedGemma to the additional backbone. This includes CPU-bound image processing, model loading, initialization and rank completion at different times. The longest uninterrupted period of readings below 70% is reported separately. The continuous and rolling statistics have different meanings.

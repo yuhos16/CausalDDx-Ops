@@ -23,7 +23,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0002000",
-  "last_updated_utc": "2026-12-15T11:42:42Z",
+  "last_updated_utc": "2026-12-15T11:51:42Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -269,6 +269,77 @@
         "flag": "--balance-long-rollouts",
         "sft": "fca01d731da4ebb53ef0a345e76d96404486d28e6c9c9407b5ca106ebe675aa9",
         "train": "c5ac261751d0750568b192c46e20b240e4752cf40fed4415f9e602732ae789d8"
+      },
+      "retained_validation_replay": {
+        "lock_sha": "b4f0d1ca77e7be97cee798fd23b613f3d4b9dd83873f61e29a99a0c5b49fdcca",
+        "guard_runs": [
+          "skin_validation_replay"
+        ],
+        "retained_questions": 307,
+        "checked": 22,
+        "full_aggregates_matched": 10,
+        "replayed_predictions": 7106,
+        "initial_predictions_agree": true,
+        "details": {
+          "q9_outcome_open_v1": {
+            "path": "/225045038/CausalDDx/outputs/q9_outcome_open_v1_validation/summary.json",
+            "sha256": "00a90347f6a71a6022b26670da2cd8a8d77ea0979b8115f6a7c055f056901691",
+            "reproduced": 6,
+            "differing_steps": [
+              200,
+              400,
+              600,
+              800,
+              1400
+            ],
+            "max_abs_error": {
+              "pos_f1": 0.007104360607545379,
+              "neg_spec": 0.005714285714285783,
+              "acc": 0.006191950464396245,
+              "invalid": 0
+            },
+            "terminal_retained": {
+              "n": 307,
+              "n_positive": 141,
+              "n_negative": 166,
+              "invalid": 0,
+              "acc": 0.8827361563517915,
+              "pos_f1": 0.8767123287671232,
+              "neg_spec": 0.8614457831325302
+            }
+          },
+          "q9_occlusion_open_v1": {
+            "path": "/225045038/CausalDDx/outputs/q9_occlusion_open_v1_validation/summary.json",
+            "sha256": "ede25e2f0046b9f00ab5634cf69435d829fec8be35e25bbb1e45d12e89e47578",
+            "reproduced": 4,
+            "differing_steps": [
+              400,
+              600,
+              800,
+              1400,
+              1600,
+              1800,
+              2000
+            ],
+            "max_abs_error": {
+              "pos_f1": 0.00649350649350644,
+              "neg_spec": 0.005714285714285783,
+              "acc": 0.006191950464396356,
+              "invalid": 1
+            },
+            "terminal_retained": {
+              "n": 307,
+              "n_positive": 141,
+              "n_negative": 166,
+              "invalid": 10,
+              "acc": 0.8566775244299675,
+              "pos_f1": 0.8493150684931506,
+              "neg_spec": 0.8373493975903614
+            }
+          }
+        },
+        "plot_manifest": "/225045038/CausalDDx/outputs/figures/validation_primary_retained.json",
+        "plot_sha": "88582bdcee0117b7dcaa706dc5594a743d353b316083fa1d1751031f50cf2b57"
       }
     },
     {
@@ -282,23 +353,23 @@
   "current_run": "q9_occlusion_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T11:42:32.985000+00:00",
+    "sample_end_utc": "2026-12-15T11:51:43.152000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
-    "worst_full_hour_mean_pct": 69.862,
-    "min_last_hour_pct": 73.332,
+    "worst_full_hour_mean_pct": 65.665,
+    "min_last_hour_pct": 65.677,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T11:42:44.915000+00:00",
+    "sample_end_utc": "2026-12-15T11:51:45.618000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
-    "worst_full_hour_mean_pct": 70.118,
-    "min_last_hour_pct": 72.989,
+    "worst_full_hour_mean_pct": 66.561,
+    "min_last_hour_pct": 66.628,
     "longest_below_s": 164.14,
     "max_gaps": 0
   },
