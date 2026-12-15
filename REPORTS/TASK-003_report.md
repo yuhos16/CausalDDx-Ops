@@ -506,3 +506,7 @@ Traceback (most recent call last):
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: dict() got multiple values for keyword argument 'sha256'
 ```
+
+## 2026-12-15 13:19 UTC · IN_PROGRESS · 9B export and check both validated the existing frozen manifest
+
+Separated manifest_sha256 from the nested sha256 map of files and tested export plus check mode. Both actual read-only 9B manifest passes produced identical summaries. The verified artifacts were never rewritten.
