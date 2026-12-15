@@ -83,33 +83,33 @@ Components are mean unweighted term values in the recent train window. Total inc
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T14:06:06 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T14:13:46 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 80.50 | 65.56 | 86.35 | 7.17 | 84.87 | 0 |
-| 1 | 81.63 | 70.31 | 87.02 | 7.33 | 85.27 | 0 |
-| 2 | 81.44 | 68.68 | 87.26 | 7.33 | 85.08 | 0 |
-| 3 | 81.20 | 68.59 | 87.14 | 7.17 | 85.14 | 0 |
-| 4 | 82.53 | 67.60 | 87.91 | 7.33 | 77.58 | 0 |
-| 5 | 83.27 | 67.31 | 86.42 | 7.17 | 73.79 | 0 |
-| 6 | 82.98 | 68.50 | 86.70 | 7.17 | 77.47 | 0 |
-| 7 | 83.43 | 68.89 | 87.22 | 7.33 | 71.37 | 0 |
+| 0 | 80.64 | 65.56 | 87.28 | 7.17 | 84.77 | 0 |
+| 1 | 81.76 | 70.31 | 88.11 | 7.33 | 85.16 | 0 |
+| 2 | 81.57 | 68.68 | 88.14 | 7.33 | 84.97 | 0 |
+| 3 | 81.33 | 68.59 | 88.53 | 7.17 | 85.03 | 0 |
+| 4 | 82.66 | 67.60 | 88.81 | 7.33 | 77.53 | 0 |
+| 5 | 83.38 | 67.31 | 87.21 | 7.17 | 73.76 | 0 |
+| 6 | 83.10 | 68.50 | 88.15 | 7.17 | 77.42 | 0 |
+| 7 | 83.55 | 68.89 | 87.93 | 7.33 | 71.36 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T14:06:15 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T14:13:56 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 51,453 | 81.95 | 66.56 | 86.82 | 164.14 | 0 |
-| 1 | 51,453 | 82.98 | 68.22 | 87.61 | 147.31 | 0 |
-| 2 | 51,453 | 83.19 | 67.46 | 87.43 | 153.37 | 0 |
-| 3 | 51,453 | 82.35 | 68.80 | 87.31 | 153.37 | 0 |
-| 4 | 51,453 | 84.38 | 67.81 | 87.53 | 169.45 | 0 |
-| 5 | 51,453 | 84.83 | 67.58 | 86.82 | 143.37 | 0 |
-| 6 | 51,453 | 84.69 | 68.71 | 87.06 | 169.45 | 0 |
-| 7 | 51,453 | 85.41 | 68.63 | 87.30 | 147.31 | 0 |
+| 0 | 51,910 | 82.10 | 66.56 | 87.74 | 164.14 | 0 |
+| 1 | 51,910 | 83.12 | 68.22 | 88.47 | 147.31 | 0 |
+| 2 | 51,910 | 83.33 | 67.46 | 88.26 | 153.37 | 0 |
+| 3 | 51,910 | 82.50 | 68.80 | 88.34 | 153.37 | 0 |
+| 4 | 51,910 | 84.50 | 67.81 | 88.43 | 169.45 | 0 |
+| 5 | 51,910 | 84.96 | 67.58 | 87.71 | 143.37 | 0 |
+| 6 | 51,910 | 84.82 | 68.71 | 88.17 | 169.45 | 0 |
+| 7 | 51,910 | 85.53 | 68.63 | 88.25 | 147.31 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
@@ -725,13 +725,13 @@ Local record `/225045038/CausalDDx/outputs/q9_align_open_v1_audit/coordinate_rep
 <!-- mg4_align_open_v1 start -->
 ## Stage 1 joint training · mg4_align_open_v1
 
-Last verified at 2026-12-15T14:04:39Z. Step 800/2,235. Duration 0.624 hours across launches. All 8 optimizer and RNG partitions are present. The 476 LoRA tensors are finite.
+Last verified at 2026-12-15T14:13:52Z. Step 1,000/2,235. Duration 0.777 hours across launches. All 8 optimizer and RNG partitions are present. The 476 LoRA tensors are finite.
 
-Latest `/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0000800`. Best `/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0000600`. Latest adapter SHA-256 `5e213538efe9ab649694f5c5a8fad7bf05424d5e622a339b758325295d54e858`.
+Latest `/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0001000`. Best `/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0001000`. Latest adapter SHA-256 `ad626477537e31e308b1e92c858e60bfb64630ed1c99b4ceacfd7e52f636ebb4`.
 
-Verified step 800 against the shared model state, standalone export and all 8 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
+Verified step 1,000 against the shared model state, standalone export and all 8 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
 
-The operator contains 85,246,081 parameters in 33 tensors. Its SHA-256 is `d95c5718175802b5e98adf848ea4a49d50c47a25badd9a1cdceff7b485a17848`. The standalone operator and the ZeRO model state match. All gradient norms were finite through this update. Maximum norm 9.16785.
+The operator contains 85,246,081 parameters in 33 tensors. Its SHA-256 is `9554cbd2bc768cf17e81b7a977744968269920b76523c1af4ed5b03ade69cf3d`. The standalone operator and the ZeRO model state match. All gradient norms were finite through this update. Maximum norm 9.16785.
 
 Compared 16 original and precomputed projected feature sequences across all eight cards. The largest relative L2 difference was 0.0169967. The smallest mean token cosine similarity was 0.9998896.
 
@@ -745,6 +745,7 @@ The native input insertion check passed on every rank for D = 2560. All scattere
 | 600 | 0.187710 | 0.478630 | 0.097889 | 0.002396 | 0.000791 | 0.000088 | 0.476625 | 0.074519 |
 | 745 | 0.194852 | 0.462313 | 0.121433 | 0.001114 | 0.000191 | 0.000054 | 0.486997 | 0.079924 |
 | 800 | 0.170605 | 0.438613 | 0.139063 | 0.001751 | 0.000812 | 0.000088 | 0.459972 | 0.075179 |
+| 1000 | 0.167633 | 0.496009 | 0.084768 | 0.001060 | 0.000193 | 0.000056 | 0.458284 | 0.074038 |
 
 Components are mean unweighted term values in the recent train window. Total includes the specified coefficients. Validation SFT is a token-weighted mean.
 
