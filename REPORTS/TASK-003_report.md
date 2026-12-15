@@ -46,13 +46,13 @@ Step 50 verified on disk. DeepSpeed saves compact FP32 masters but keeps 15 tail
 <!-- q9_align_open_v1 start -->
 ## Stage 1 joint training · q9_align_open_v1
 
-Last verified at 2026-12-15T12:22:50Z. Step 50/2,235. Duration 0.039 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
+Last verified at 2026-12-15T12:24:42Z. Step 200/2,235. Duration 0.117 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
 
-Latest `/225045038/CausalDDx/checkpoints/q9_align_open_v1/step_0000050`. Best `/225045038/CausalDDx/checkpoints/q9_align_open_v1/step_0000050`. Latest adapter SHA-256 `6960bd9d96224780ffab67afed1f9502240463ef2ccac5972fff869bff0a3511`.
+Latest `/225045038/CausalDDx/checkpoints/q9_align_open_v1/step_0000200`. Best `/225045038/CausalDDx/checkpoints/q9_align_open_v1/step_0000200`. Latest adapter SHA-256 `7a9e97bc04cc51bd23f80b727515fbfed01690a22742bb32393d44cbe75c92a2`.
 
-Verified step 50 against the shared model state, standalone export and all 8 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
+Verified step 200 against the shared model state, standalone export and all 8 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
 
-The operator contains 218,182,657 parameters in 33 tensors. Its SHA-256 is `210fc4ae17e7d55f74df88682d21bf81b5934a5eb2e9b4590c056d8e3bc674e5`. The standalone operator and the ZeRO model state match. All gradient norms were finite through this update. Maximum norm 9.28596.
+The operator contains 218,182,657 parameters in 33 tensors. Its SHA-256 is `beeca8e32d48bcf308608a93ad7fa2361ac80db25cd4b66b570580a61e0e9f54`. The standalone operator and the ZeRO model state match. All gradient norms were finite through this update. Maximum norm 9.28596.
 
 Compared 16 original and precomputed projected feature sequences across all eight cards. The largest relative L2 difference was 0.0362720. The smallest mean token cosine similarity was 0.9992190.
 
@@ -61,6 +61,7 @@ The native input insertion check passed on every rank for D = 4096. All scattere
 | Step | SFT | PAM | CF | Sparse | Invariance | Cycle | Total | Validation SFT |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 50 | 0.226464 | 0.261143 | 0.338857 | 0.000000 | 0.000000 | 0.000000 | 0.526464 | 0.102883 |
+| 200 | 0.193316 | 0.318725 | 0.281510 | 0.000000 | 0.000000 | 0.000000 | 0.493434 | 0.078830 |
 
 Components are mean unweighted term values in the recent train window. Total includes the specified coefficients. Validation SFT is a token-weighted mean.
 
@@ -69,33 +70,33 @@ Components are mean unweighted term values in the recent train window. Total inc
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T12:22:43 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T12:24:33 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 79.57 | 65.56 | 70.48 | 7.17 | 87.98 | 0 |
-| 1 | 80.79 | 70.31 | 76.56 | 7.33 | 88.43 | 0 |
-| 2 | 80.57 | 68.68 | 74.36 | 7.33 | 88.18 | 0 |
-| 3 | 80.32 | 68.59 | 74.42 | 7.17 | 88.29 | 0 |
-| 4 | 81.78 | 67.60 | 72.94 | 7.33 | 79.83 | 0 |
-| 5 | 82.64 | 67.31 | 72.37 | 7.17 | 75.66 | 0 |
-| 6 | 82.34 | 68.50 | 72.07 | 7.17 | 79.69 | 0 |
-| 7 | 82.77 | 68.89 | 74.86 | 7.33 | 72.97 | 0 |
+| 0 | 79.60 | 65.56 | 71.69 | 7.17 | 87.92 | 0 |
+| 1 | 80.81 | 70.31 | 77.14 | 7.33 | 88.37 | 0 |
+| 2 | 80.56 | 68.68 | 75.31 | 7.33 | 88.11 | 0 |
+| 3 | 80.34 | 68.59 | 75.48 | 7.17 | 88.22 | 0 |
+| 4 | 81.80 | 67.60 | 73.63 | 7.33 | 79.78 | 0 |
+| 5 | 82.66 | 67.31 | 73.72 | 7.17 | 75.62 | 0 |
+| 6 | 82.36 | 68.50 | 73.07 | 7.17 | 79.64 | 0 |
+| 7 | 82.79 | 68.89 | 75.92 | 7.33 | 72.93 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T12:22:54 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T12:24:45 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 45,273 | 81.03 | 66.56 | 72.77 | 164.14 | 0 |
-| 1 | 45,273 | 82.07 | 68.22 | 74.39 | 147.31 | 0 |
-| 2 | 45,273 | 82.34 | 67.46 | 72.90 | 153.37 | 0 |
-| 3 | 45,273 | 81.43 | 68.80 | 74.07 | 153.37 | 0 |
-| 4 | 45,273 | 83.71 | 67.81 | 72.89 | 169.45 | 0 |
-| 5 | 45,273 | 84.28 | 67.58 | 73.58 | 143.37 | 0 |
-| 6 | 45,273 | 84.17 | 68.71 | 73.38 | 169.45 | 0 |
-| 7 | 45,273 | 84.89 | 68.63 | 74.40 | 147.31 | 0 |
+| 0 | 45,384 | 81.05 | 66.56 | 73.61 | 164.14 | 0 |
+| 1 | 45,384 | 82.09 | 68.22 | 75.33 | 147.31 | 0 |
+| 2 | 45,384 | 82.36 | 67.46 | 73.80 | 153.37 | 0 |
+| 3 | 45,384 | 81.45 | 68.80 | 74.97 | 153.37 | 0 |
+| 4 | 45,384 | 83.72 | 67.81 | 73.76 | 169.45 | 0 |
+| 5 | 45,384 | 84.29 | 67.58 | 74.56 | 143.37 | 0 |
+| 6 | 45,384 | 84.18 | 68.71 | 74.27 | 169.45 | 0 |
+| 7 | 45,384 | 84.91 | 68.63 | 75.43 | 147.31 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
