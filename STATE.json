@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0000050",
-  "last_updated_utc": "2026-12-15T13:30:12Z",
+  "last_updated_utc": "2026-12-15T13:30:41Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -581,6 +581,27 @@
           "wide_add_changed_edits": 11404,
           "identical_scores": 12274,
           "inside_margin": 12273
+        },
+        "mg4_align_open_v1": {
+          "path": "/225045038/CausalDDx/outputs/mg4_align_open_v1_audit/gate_validation.json",
+          "sha256": "c6d1b159ec9fc3977a3a96cf71726e9d2ce3a21bcaf4b13256d2d7e0674d396a",
+          "step": 50,
+          "operator": "3ae93ae1fe565543ab513d460d7243806ea792a08413f5ec9a22a87513226533",
+          "edits": 12274,
+          "tokens": 3142144,
+          "min_logit": -69.5,
+          "max_logit": -11.3125,
+          "mean_logit": -26.726643038161203,
+          "mean_raw_l2": 39.185454132175295,
+          "max_gate": 1.2218952178955078e-05,
+          "zero_gate_tokens": 0,
+          "proposed_tokens": 3142144,
+          "changed_tokens": 4917,
+          "wide_add_changed_tokens": 2150960,
+          "changed_edits": 3015,
+          "wide_add_changed_edits": 11405,
+          "identical_scores": 12255,
+          "inside_margin": 12274
         }
       },
       "frozen_probes": {

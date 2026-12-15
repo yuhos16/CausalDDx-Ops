@@ -740,3 +740,15 @@ Components are mean unweighted term values in the recent train window. Total inc
 <!-- mg4_align_open_v1 end -->
 
 Both 4B jobs use independent eight-rank ZeRO-2 groups, local model caches, optimizer files and 70-hour guards. Their training overlaps to fill gaps in Qwen3.5-4B utilization. Shared-state writes are serialized. Each run retains its own verified resume path in the TASK-003 runs map. The global pointer identifies the most recently published checkpoint. All original data order, optimization and thresholds are unchanged.
+
+## Early gate check · mg4_align_open_v1 · step 50
+
+After the first low residual norms on the 9B model we added this validation diagnostic for all three runs. The 323 SkinCon validation images and 38 seen concepts are fixed. The check uses neither test data nor the linear probe. It does not select a checkpoint. The same BF16 delta is added in BF16 and separately in FP32. The wider sum tests only that last operation.
+
+| Direction | Edits | Visual tokens | Gate logit min / mean / max | Max gate | Mean raw L2 | Nonzero delta tokens | Changed BF16 / FP32 tokens | Identical presence scores | Inside margin |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| all | 12,274 | 3,142,144 | -69.5 / -26.7 / -11.3 | 1.222e-05 | 39.19 | 3,142,144 | 4,917 / 2,150,960 | 12,255 | 12,274 |
+| erase | 872 | 223,232 | -69.5 / -57.5 / -44.8 | 3.685e-20 | 19.03 | 223,232 | 3 / 3 | 872 | 872 |
+| inject | 11,402 | 2,918,912 | -37.8 / -24.4 / -11.3 | 1.222e-05 | 40.73 | 2,918,912 | 4,914 / 2,150,957 | 11,383 | 11,402 |
+
+Local aggregate `/225045038/CausalDDx/outputs/mg4_align_open_v1_audit/gate_validation.json`. SHA-256 `c6d1b159ec9fc3977a3a96cf71726e9d2ce3a21bcaf4b13256d2d7e0674d396a`. [Validation and final-audit procedures](https://github.com/yuhos16/CausalDDx/blob/e6db89a/docs/STAGE1_EXECUTION.md).
