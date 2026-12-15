@@ -215,3 +215,7 @@ This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T12:16:56 UTC
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
+
+## Additional reward range experiment
+
+All dispatched tasks on the available data have reached their reporting milestone. The supplemental control follows the earlier declaration in the [execution record](TASK-002_execution.md). It scores the span from the first token of the concept value through the observation body, including the status. Keep the SFT adapter, 2,000 updates, prompt groups, sampling, occlusion baseline, optimizer, and inference schedule fixed. Evaluate the terminal adapter regardless of its validation curve. Use the verified placement of the frozen reference microbatches for longer responses. This affects the worker assignment only. The primary tasks retain their reported status. `STATE.json` tracks this comparison separately under `supplemental_run`.

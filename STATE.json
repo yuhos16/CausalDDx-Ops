@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-15T15:01:15Z",
+  "last_updated_utc": "2026-12-15T15:01:30Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -243,7 +243,7 @@
           "span": "first concept value byte through end of observation body, including status",
           "steps": 2000,
           "sft": "q9_sft_open_v1/step_0002235",
-          "status": "PLANNED"
+          "status": "IN_PROGRESS"
         },
         "heldout_model_selection": false,
         "schedule": "After mandatory Stage 1 audits. Preserve full 2000-step paired specification, subject to controller queue and available time."
@@ -1761,5 +1761,14 @@
       "followup_rows": 15,
       "largest_followup_delta_pp": 0.0514665872390232
     }
+  },
+  "supplemental_run": {
+    "active_task": "TASK-002",
+    "current_run": "q9_fullstep_open_v1",
+    "started_utc": "2026-12-15T15:01:30Z",
+    "last_step": 0,
+    "resume_checkpoint_path": null,
+    "active_status": "IN_PROGRESS",
+    "last_updated_utc": "2026-12-15T15:01:30Z"
   }
 }
