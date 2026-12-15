@@ -1589,3 +1589,18 @@ This is a fresh inference pass. Equality of aggregate results cannot establish e
 The frozen visual caches for all three models have been prepared while running independent jobs. Each contains 646 SkinCon and 12,574 VGMED inputs, verified against the original manifests and projector revisions. No probe or learned edit was evaluated on these inputs during caching. Both the full and training-filtered configurations passed 173 software tests.
 
 The rolling 60-minute utilization averages dipped below 70% during the change from MedGemma to the additional backbone. This includes CPU-bound image processing, model loading, initialization and rank completion at different times. The longest uninterrupted period of readings below 70% is reported separately. The continuous and rolling statistics have different meanings.
+
+## 2026-12-15 12:16 UTC · BLOCKED · ValueError: 'REPORTS/TASK-002_execution.md' is not in the subpath of '/225045038/CausalDDx-Ops'
+
+The local report formatter used a repository-relative report path and an absolute root in pathlib. All three checkpoint and evaluation audits, including the rollout reconstruction, finished before this error. Resolve both paths from the repository and rebuild the archive. No model or score files have been modified.
+
+```text
+Traceback (most recent call last):
+  File "<stdin>", line 33, in <module>
+  File "/225045038/.causalddx-local/session/summarize_archives.py", line 51, in archive
+    path=str(execution.relative_to(ops)), sha256=sha(execution)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/pathlib.py", line 683, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'REPORTS/TASK-002_execution.md' is not in the subpath of '/225045038/CausalDDx-Ops'
+```
