@@ -83,33 +83,33 @@ Components are mean unweighted term values in the recent train window. Total inc
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T13:18:24 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T13:20:54 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 80.25 | 65.56 | 90.02 | 7.17 | 86.11 | 0 |
-| 1 | 81.39 | 70.31 | 90.00 | 7.33 | 86.53 | 0 |
-| 2 | 81.19 | 68.68 | 90.45 | 7.33 | 86.31 | 0 |
-| 3 | 80.93 | 68.59 | 89.96 | 7.17 | 86.39 | 0 |
-| 4 | 82.33 | 67.60 | 90.19 | 7.33 | 78.44 | 0 |
-| 5 | 83.15 | 67.31 | 90.00 | 7.17 | 74.48 | 0 |
-| 6 | 82.79 | 68.50 | 88.61 | 7.17 | 78.33 | 0 |
-| 7 | 83.29 | 68.89 | 90.68 | 7.33 | 71.94 | 0 |
+| 0 | 80.05 | 65.56 | 87.81 | 7.17 | 85.91 | 0 |
+| 1 | 81.21 | 70.31 | 88.00 | 7.33 | 86.33 | 0 |
+| 2 | 81.01 | 68.68 | 88.12 | 7.33 | 86.11 | 0 |
+| 3 | 80.74 | 68.59 | 87.67 | 7.17 | 86.19 | 0 |
+| 4 | 82.14 | 67.60 | 87.91 | 7.33 | 78.26 | 0 |
+| 5 | 82.96 | 67.31 | 88.19 | 7.17 | 74.31 | 0 |
+| 6 | 82.60 | 68.50 | 86.76 | 7.17 | 78.15 | 0 |
+| 7 | 83.09 | 68.89 | 88.37 | 7.33 | 71.77 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T13:18:32 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T13:21:07 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 48,605 | 81.70 | 66.56 | 89.44 | 164.14 | 0 |
-| 1 | 48,605 | 82.74 | 68.22 | 90.42 | 147.31 | 0 |
-| 2 | 48,605 | 82.99 | 67.46 | 90.27 | 153.37 | 0 |
-| 3 | 48,605 | 82.09 | 68.80 | 89.62 | 153.37 | 0 |
-| 4 | 48,605 | 84.23 | 67.81 | 89.95 | 169.45 | 0 |
-| 5 | 48,605 | 84.76 | 67.58 | 89.99 | 143.37 | 0 |
-| 6 | 48,605 | 84.58 | 68.71 | 88.76 | 169.45 | 0 |
-| 7 | 48,605 | 85.33 | 68.63 | 89.94 | 147.31 | 0 |
+| 0 | 48,758 | 81.46 | 66.56 | 87.19 | 164.14 | 0 |
+| 1 | 48,758 | 82.50 | 68.22 | 88.13 | 147.31 | 0 |
+| 2 | 48,758 | 82.74 | 67.46 | 88.02 | 153.37 | 0 |
+| 3 | 48,758 | 81.84 | 68.80 | 87.31 | 153.37 | 0 |
+| 4 | 48,758 | 83.98 | 67.81 | 87.71 | 169.45 | 0 |
+| 5 | 48,758 | 84.51 | 67.58 | 87.70 | 143.37 | 0 |
+| 6 | 48,758 | 84.33 | 68.71 | 86.52 | 169.45 | 0 |
+| 7 | 48,758 | 85.08 | 68.63 | 87.62 | 147.31 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
@@ -510,3 +510,144 @@ TypeError: dict() got multiple values for keyword argument 'sha256'
 ## 2026-12-15 13:19 UTC · IN_PROGRESS · 9B export and check both validated the existing frozen manifest
 
 Separated manifest_sha256 from the nested sha256 map of files and tested export plus check mode. Both actual read-only 9B manifest passes produced identical summaries. The verified artifacts were never rewritten.
+
+## Qwen3.5-9B · independent intervention and localization audit
+
+**Threshold check FAIL** on the available SkinCon split. Seen target flip 0.00% (goal >80%), seen co-occurring preservation 100.00% and pooled co-occurring preservation 100.00% (goal >92%). The decision uses seen target flips and pooled co-occurring preservation. Subgroup preservation and held-out transfer are reported separately. The missing Derm7pt and negative-region data limit the scope of this audit. A saved reference alone does not authorize the next training stage.
+
+Frozen reference manifest `/225045038/CausalDDx/checkpoints/q9_align_open_v1/step_0002235/frozen_reference.json`. SHA-256 `a154df181b74a9f5e236bd37a37801cb67ad83a4c700142fe706ea6dacf2f3e2`. Frozen probe SHA-256 `c88c62d79b7e63f6177fa7889abd43d6ebe81c414a9dba063e6f06fbe739ff84`. Local aggregate `/225045038/CausalDDx/outputs/q9_align_open_v1_audit/audit.json` with SHA-256 `d75bbbc737301ce5c9b84439ac3449520165ac3d2401a509ae90c80b52b37f1e`.
+
+Independent forward replay loaded the exported policy and operator with all parameters frozen on 8 ranks. Across 515 validation cases and 40,464 response tokens, the largest absolute difference from the end-of-training validation was 0 over all seven component means and the token-weighted language loss.
+
+### SkinCon interventions
+
+Each proportion reports percent and numerator/denominator. The primary target flip counts only originally correct probe decisions. Erase targets annotated positives. Inject targets annotated negatives. BAcc is averaged over concepts with both classes. A high flip rate can be driven by injection on common negatives, so both directions are shown.
+
+| Target concepts | Probe BAcc % | Flip | Erase | Inject | All decision changes |
+|---|---:|---:|---:|---:|---:|
+| all (48) | 66.98 | 0.00 (0/29,380) | 0.00 (0/1,365) | 0.00 (0/28,015) | 0.00 (0/31,008) |
+| seen (38) | 65.99 | 0.00 (0/23,169) | 0.00 (0/1,282) | 0.00 (0/21,887) | 0.00 (0/24,548) |
+| unseen (10) | 70.74 | 0.00 (0/6,211) | 0.00 (0/83) | 0.00 (0/6,128) | 0.00 (0/6,460) |
+
+Preservation means an unchanged probe decision. Other findings include every non-target. Co-occurring findings are annotated positives among them. The detected columns also require the initial probe to have detected the positive. Success requires a target flip from a correct baseline. A failed edit can trivially leave all other decisions unchanged.
+
+| Targets | All others | Co-occurring | Detected | Co-occurring on success | Detected on success |
+|---|---:|---:|---:|---:|---:|
+| all | 100.00 (1,457,376/1,457,376) | 100.00 (94,282/94,282) | 100.00 (64,155/64,155) | – (0/0) | – (0/0) |
+| seen | 100.00 (1,153,756/1,153,756) | 100.00 (74,395/74,395) | 100.00 (50,588/50,588) | – (0/0) | – (0/0) |
+| unseen | 100.00 (303,620/303,620) | 100.00 (19,887/19,887) | 100.00 (13,567/13,567) | – (0/0) | – (0/0) |
+
+#### Ten concepts held out of joint training
+
+| Name | Positive cases | Probe BAcc % | Flip | Erase | Inject | Co-occurring preservation |
+|---|---:|---:|---:|---:|---:|---:|
+| Atrophy | 13 | 59.96 | 0.00 (0/616) | 0.00 (0/3) | 0.00 (0/613) | 100.00 (1,993/1,993) |
+| Bulla | 15 | 69.13 | 0.00 (0/626) | 0.00 (0/6) | 0.00 (0/620) | 100.00 (1,991/1,991) |
+| Exudate | 29 | 81.22 | 0.00 (0/617) | 0.00 (0/19) | 0.00 (0/598) | 100.00 (1,977/1,977) |
+| Fissure | 7 | 77.87 | 0.00 (0/634) | 0.00 (0/4) | 0.00 (0/630) | 100.00 (1,999/1,999) |
+| Pustule | 21 | 77.21 | 0.00 (0/620) | 0.00 (0/12) | 0.00 (0/608) | 100.00 (1,985/1,985) |
+| Scar | 21 | 66.65 | 0.00 (0/603) | 0.00 (0/8) | 0.00 (0/595) | 100.00 (1,985/1,985) |
+| Telangiectasia | 21 | 70.15 | 0.00 (0/618) | 0.00 (0/9) | 0.00 (0/609) | 100.00 (1,985/1,985) |
+| Ulcer | 28 | 78.82 | 0.00 (0/616) | 0.00 (0/17) | 0.00 (0/599) | 100.00 (1,978/1,978) |
+| Umbilicated | 9 | 66.12 | 0.00 (0/633) | 0.00 (0/3) | 0.00 (0/630) | 100.00 (1,997/1,997) |
+| Vesicle | 9 | 60.25 | 0.00 (0/628) | 0.00 (0/2) | 0.00 (0/626) | 100.00 (1,997/1,997) |
+
+### VGMED presence maps
+
+The maximum attention cell center is the prediction. The enclosing rectangle uses cells at or above half the maximum attention. IoU uses the highest overlap with an annotated target box. Image-center pointing and full-frame IoU provide controls. The attention map precedes conditioning on edit direction. The release has no verified negative spatial targets, so exclusion maps cannot be scored.
+
+| Modality | Queries | Pointing % | Center % | Mean IoU % | Full-frame IoU % |
+|---|---:|---:|---:|---:|---:|
+| all | 12,574 | 22.32 | 19.80 | 4.89 | 4.80 |
+| ct | 1,754 | 10.32 | 12.83 | 4.32 | 4.32 |
+| dermoscopy | 1,014 | 45.17 | 89.55 | 11.82 | 11.82 |
+| endoscopy | 1,711 | 18.64 | 23.03 | 5.59 | 5.59 |
+| fundus_photography | 1,009 | 16.45 | 8.92 | 2.33 | 2.33 |
+| mr | 1,757 | 37.34 | 17.13 | 4.26 | 3.64 |
+| pet | 1,697 | 27.99 | 8.13 | 0.62 | 0.62 |
+| ultrasound | 1,699 | 17.60 | 22.54 | 5.34 | 5.34 |
+| x_ray | 1,933 | 13.09 | 2.64 | 6.42 | 6.42 |
+
+### Paired group intervals
+
+Descriptive 95% percentile intervals use 10,000 draws with seed 2027. Each draw keeps questions from a common image or content group together. No training-seed or unobserved patient variation is included. An interval remains undefined if a draw lacks a denominator. Threshold decisions use the original point estimates.
+
+| Targets | Flip % | Erase % | Inject % | Co-occurring preservation % | Preservation on success % |
+|---|---:|---:|---:|---:|---:|
+| all | [0.00, 0.00] | [0.00, 0.00] | [0.00, 0.00] | [100.00, 100.00] | Undefined (0 supported) |
+| seen | [0.00, 0.00] | [0.00, 0.00] | [0.00, 0.00] | [100.00, 100.00] | Undefined (0 supported) |
+| unseen | [0.00, 0.00] | [0.00, 0.00] | [0.00, 0.00] | [100.00, 100.00] | Undefined (0 supported) |
+
+### Joint success for a single edit
+
+The starting target decision must be correct and at least one other annotated positive must already be detected. The denominator counts each eligible target once. Joint success requires both a target flip and retention of every such detected positive. The first two columns share the same denominator. This is a secondary diagnostic. It does not affect the gate.
+
+| Targets | Flip with peer | Joint success | Joint 95% interval | Joint erasure | Joint injection |
+|---|---:|---:|---:|---:|---:|
+| all | 0.00 (0/28,093) | 0.00 (0/28,093) | [0.00, 0.00] | 0.00 (0/1,213) | 0.00 (0/26,880) |
+| seen | 0.00 (0/22,132) | 0.00 (0/22,132) | [0.00, 0.00] | 0.00 (0/1,133) | 0.00 (0/20,999) |
+| unseen | 0.00 (0/5,961) | 0.00 (0/5,961) | [0.00, 0.00] | 0.00 (0/80) | 0.00 (0/5,881) |
+
+The intervention analysis resamples 644 content groups. Localization resamples 12,252 original image paths, including all queries per path. Changes are percentage points over the control.
+
+| VGMED metric | Estimate and interval % | Control % | Change [95% interval] |
+|---|---:|---:|---:|
+| Pointing vs. image center | 22.32 [21.59, 23.08] | 19.80 | +2.52 [1.59, 3.44] |
+| IoU vs. full frame | 4.89 [4.77, 5.01] | 4.80 | +0.09 [0.07, 0.11] |
+
+### Sensitivity to possible training overlap
+
+After excluding image matches, 602 SkinCon images in 600 groups remain, with 1,845 positive findings out of 28,896 targets. The same thresholds give **FAIL** on this subset. A separate calculation uses 12,571 VGMED queries on 12,250 image paths. We used the same frozen probe, operator, and predictions for both analyses. The restricted analysis uses the image review lock `b4f0d1ca77e7be97cee798fd23b613f3d4b9dd83873f61e29a99a0c5b49fdcca`. Aggregate SHA-256 `624508e2f37ea5513619cbf3e9f2ac5a9f6b5d8ca01e47c5ff03b2f8f99c07a4`.
+
+| Targets | Probe BAcc % | Flip % [95% interval] | Erase | Inject | Preservation % [95% interval] | Joint success % [95% interval] |
+|---|---:|---:|---:|---:|---:|---:|
+| all | 66.94 | 0.00 [0.00, 0.00] | 0.00 (0/1,240) | 0.00 (0/26,130) | 100.00 [100.00, 100.00] | 0.00 [0.00, 0.00] |
+| seen | 65.92 | 0.00 [0.00, 0.00] | 0.00 (0/1,166) | 0.00 (0/20,412) | 100.00 [100.00, 100.00] | 0.00 [0.00, 0.00] |
+| unseen | 70.84 | 0.00 [0.00, 0.00] | 0.00 (0/74) | 0.00 (0/5,718) | 100.00 [100.00, 100.00] | 0.00 [0.00, 0.00] |
+
+| VGMED metric | Estimate and interval % | Control % | Change [95% interval] |
+|---|---:|---:|---:|
+| Pointing vs. image center | 22.31 [21.57, 23.05] | 19.79 | +2.52 [1.59, 3.46] |
+| IoU vs. full frame | 4.89 [4.77, 5.01] | 4.80 | +0.09 [0.07, 0.11] |
+
+### Does editing the named finding change its own probe more often?
+
+The same probe is read on the same image after a targeted edit and after every other edit in the same direction. Average the alternative flips for each target first, then average across eligible targets. The target decision must be correct before editing and at least one other finding must share its annotated polarity. Seen or held-out refers to the probe being read. The alternative edits may use either set. Differences use target minus alternative in percentage points with paired image-group intervals. This diagnostic does not affect the threshold check.
+
+| Evaluation | Readout | Direction | Eligible targets | Other edits | Target flip % | Other edit flip % | Difference [95% interval] |
+|---|---|---|---:|---:|---:|---:|---:|
+| Full | all | erase | 1,355 | 3,418 | 0.00 | 0.00 | +0.00 [0.00, 0.00] |
+| Full | all | inject | 28,015 | 1,230,775 | 0.00 | 0.00 | +0.00 [0.00, 0.00] |
+| Full | seen | erase | 1,272 | 3,103 | 0.00 | 0.00 | +0.00 [0.00, 0.00] |
+| Full | seen | inject | 21,887 | 961,453 | 0.00 | 0.00 | +0.00 [0.00, 0.00] |
+| Full | unseen | erase | 83 | 315 | 0.00 | 0.00 | +0.00 [0.00, 0.00] |
+| Full | unseen | inject | 6,128 | 269,322 | 0.00 | 0.00 | +0.00 [0.00, 0.00] |
+| Restricted | all | erase | 1,231 | 3,022 | 0.00 | 0.00 | +0.00 [0.00, 0.00] |
+| Restricted | all | inject | 26,130 | 1,148,959 | 0.00 | 0.00 | +0.00 [0.00, 0.00] |
+| Restricted | seen | erase | 1,157 | 2,742 | 0.00 | 0.00 | +0.00 [0.00, 0.00] |
+| Restricted | seen | inject | 20,412 | 897,437 | 0.00 | 0.00 | +0.00 [0.00, 0.00] |
+| Restricted | unseen | erase | 74 | 280 | 0.00 | 0.00 | +0.00 [0.00, 0.00] |
+| Restricted | unseen | inject | 5,718 | 251,522 | 0.00 | 0.00 | +0.00 [0.00, 0.00] |
+
+### Effective visual edits
+
+This diagnostic was added after observing the early 9B losses and before scoring any frozen operator. We count all attempted edits, including initially wrong probe decisions. Each valid visual token counts once per attempt. The changed counts require a difference after BF16 addition. The rounding column counts tokens with a nonzero residual and no change after addition. The last column counts individual coordinates. A probe decision change on an identical sequence fails the audit.
+
+| Cohort | Targets | Direction | Unchanged edits / attempted | Zero gates / valid tokens | Mean / max gate | Lost to rounding | Changed tokens | Changed coordinates / total |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Full | all | all | 30,864 / 31,008 | 10,934 / 5,308,848 | 1.26e-23 / 1.17e-22 | 5,297,770 | 144 | 144 / 21,745,041,408 |
+| Full | all | erase | 1,997 / 2,006 | 10,934 / 344,573 | 5.43e-35 / 5.99e-34 | 333,630 | 9 | 9 / 1,411,371,008 |
+| Full | all | inject | 28,867 / 29,002 | 0 / 4,964,275 | 1.35e-23 / 1.17e-22 | 4,964,140 | 135 | 135 / 20,333,670,400 |
+| Full | seen | erase | 1,826 / 1,833 | 9,999 / 315,428 | 5.44e-35 / 5.99e-34 | 305,422 | 7 | 7 / 1,291,993,088 |
+| Full | seen | inject | 22,608 / 22,715 | 0 / 3,887,410 | 1.35e-23 / 1.17e-22 | 3,887,303 | 107 | 107 / 15,922,831,360 |
+| Full | unseen | erase | 171 / 173 | 935 / 29,145 | 5.3e-35 / 5.99e-34 | 28,208 | 2 | 2 / 119,377,920 |
+| Full | unseen | inject | 6,259 / 6,287 | 0 / 1,076,865 | 1.35e-23 / 1.17e-22 | 1,076,837 | 28 | 28 / 4,410,839,040 |
+| Restricted | all | all | 28,752 / 28,896 | 9,955 / 4,951,584 | 1.27e-23 / 1.17e-22 | 4,941,485 | 144 | 144 / 20,281,688,064 |
+| Restricted | all | erase | 1,836 / 1,845 | 9,955 / 317,292 | 5.44e-35 / 5.99e-34 | 307,328 | 9 | 9 / 1,299,628,032 |
+| Restricted | all | inject | 26,916 / 27,051 | 0 / 4,634,292 | 1.35e-23 / 1.17e-22 | 4,634,157 | 135 | 135 / 18,982,060,032 |
+| Restricted | seen | erase | 1,682 / 1,689 | 9,115 / 290,805 | 5.45e-35 / 5.99e-34 | 281,683 | 7 | 7 / 1,191,137,280 |
+| Restricted | seen | inject | 21,080 / 21,187 | 0 / 3,629,199 | 1.35e-23 / 1.17e-22 | 3,629,092 | 107 | 107 / 14,865,199,104 |
+| Restricted | unseen | erase | 154 / 156 | 840 / 26,487 | 5.31e-35 / 5.99e-34 | 25,645 | 2 | 2 / 108,490,752 |
+| Restricted | unseen | inject | 5,836 / 5,864 | 0 / 1,005,093 | 1.36e-23 / 1.17e-22 | 1,005,065 | 28 | 28 / 4,116,860,928 |
+
+In 30,864 attempts the input was identical after editing. Interpret preservation alongside actual target flips and joint success.
