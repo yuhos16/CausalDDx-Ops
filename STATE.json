@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0001800",
-  "last_updated_utc": "2026-12-15T14:49:13Z",
+  "last_updated_utc": "2026-12-15T14:49:22Z",
   "last_updated_by": "executor",
   "task_queue": [
     {

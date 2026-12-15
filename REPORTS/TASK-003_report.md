@@ -803,3 +803,11 @@ At the final checkpoint the two readouts agreed with the starting label on 3,611
 ## 2026-12-15 14:10 UTC · IN_PROGRESS · MedGemma internal flips rarely transfer to the frozen probe at epoch 1
 
 At the end of epoch 1 on the 323 validation images, the MedGemma internal score flipped on 10,687 of 10,823 eligible injections. The independent probe flipped on only 2 of the same 10,823 targets, with 2 joint flips. For erasure there were just 37 initially correct pairs out of 872 positives and neither readout flipped. Qwen3.5-4B had no flips among 1,322 eligible pairs and Qwen3.5-9B had no flips either. All baseline independent decisions and step 50 summaries were reproduced. Treat the MedGemma internal result as an operator diagnostic only. Final test and restricted gates remain unchanged.
+
+## 2026-12-15 14:49 UTC · IN_PROGRESS · Qwen3.5-4B terminal publication verified after local shell exit
+
+The older Qwen3.5-4B publisher exited 2 while closing its shell loop after it had pushed the final verified step in commit 2114191. I had updated the local script in place to track the two active training runs separately. The new script passes bash -n and exits 0 when restarted at the published terminal step. Training exited 0. No step or Git update was lost. The MedGemma publisher started with the updated file. Future live scripts will be replaced atomically.
+
+```text
+/225045038/.causalddx-local/session/publish_next_snapshots: line 19: unexpected EOF while looking for matching `''
+```
