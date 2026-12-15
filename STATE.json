@@ -23,7 +23,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0002000",
-  "last_updated_utc": "2026-12-15T12:15:49Z",
+  "last_updated_utc": "2026-12-15T12:16:04Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -53,15 +53,16 @@
         }
       ],
       "supplementary_audit": {
-        "verified_total_with_supplements": 409754,
-        "leaderboard_rows": 70,
-        "total_shards": 240,
+        "verified_total_with_supplements": 532032,
+        "leaderboard_rows": 86,
+        "total_shards": 296,
         "additional_conditions": [
           "DDI 2048",
           "MedThinkVQA 2048",
           "IU-Xray",
           "VGMED explicit coordinates",
-          "DermLIP cosine on DDI, Fitzpatrick17k and SkinCon"
+          "DermLIP cosine on DDI, Fitzpatrick17k and SkinCon",
+          "HuatuoGPT-Vision 7B (supplementary)"
         ],
         "audit_code": "019cab9",
         "paired_intervals_code": "00c0147"
@@ -92,6 +93,14 @@
         "shards": 72,
         "rows": 22,
         "predictions": 125030
+      },
+      "huatuo": {
+        "model": "huatuogpt_vision_2",
+        "method": "Zero-shot",
+        "datasets": 7,
+        "shards": 56,
+        "rows": 16,
+        "predictions": 122278
       }
     },
     {

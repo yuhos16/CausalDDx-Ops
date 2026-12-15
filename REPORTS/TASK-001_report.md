@@ -8,9 +8,9 @@ A locked sensitivity cohort keeps 654 of 656 DDI images, 2,754 of 3,000 Fitzpatr
 
 The locked 47,651-example training cohort is unchanged. Of 515 validation cases, 498 have no flagged image. For each arm the reported reference uses the final scheduled update, with no held-out checkpoint selection. Training trajectories on the original validation subset remain provisional. See the [integrity inventory](../INVENTORY/DATASETS.md) for coverage and limitations.
 
-## Current scope · 2026-12-15T11:42:38Z
+## Current scope · 2026-12-15T12:16:04Z
 
-All three required generative backbones were evaluated on five accessible primary benchmarks. The same two prompts and 512-token budget produced 287,748 responses from 120 rank files. The full record, including longer limits, explicit coordinates, IU-Xray and the separate DermLIP classifier, contains 409,754 predictions in 240 shards and 70 verified CSV rows. All weights and per-case artifacts remain on the server.
+All three required generative backbones were evaluated on five accessible primary benchmarks. The same two prompts and 512-token budget produced 287,748 responses from 120 rank files. The full record, including longer limits, explicit coordinates, IU-Xray and the separate DermLIP classifier and HuatuoGPT-Vision, contains 532,032 predictions in 296 shards and 86 verified CSV rows. All weights and per-case artifacts remain on the server.
 
 | Model | Prompt | DDI BAcc | DDI V–VI BAcc | Fitz Acc | SkinCon Pos F1 | SkinCon Macro-F1 | SkinCon Neg. Spec. | MedThink Acc | VGMED IoU ≥ .50 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -20,6 +20,8 @@ All three required generative backbones were evaluated on five accessible primar
 | Qwen3.5-4B | structured | 57.70 | 52.32 | 71.47 | 21.36 | 14.47 | 51.16 | 24.86 | 0.14 |
 | MedGemma-4B | raw | 60.43 | 58.37 | 70.03 | 20.90 | 14.20 | 63.56 | 33.89 | 2.85 |
 | MedGemma-4B | structured | 63.19 | 56.27 | 71.37 | 18.95 | 13.30 | 57.86 | 31.39 | 0.00 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | raw | 61.01 | 52.08 | 73.87 | 20.43 | 15.67 | 52.14 | 36.94 | 3.49 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | structured | 54.33 | 50.45 | 65.17 | 14.99 | 12.05 | 24.89 | 35.28 | 1.66 |
 | DermLIP | cosine | 55.46 | 57.88 | 69.40 | 14.99 | 10.93 | 63.41 | – | – |
 
 Entries are percentages. VGMED reports box-localization success at IoU ≥ 0.5 on 12,574 questions. DermLIP directly classifies paired descriptions. Missing cells are outside its evaluated scope. Derm7pt remains unavailable. The SkinCon split uses content groups because patient IDs are absent. See [datasets](../INVENTORY/DATASETS.md) and [checkpoint verification](../INVENTORY/SERVER_MODELS.md) for limitations and provenance.
@@ -672,3 +674,43 @@ HuatuoGPT-Vision-7B-Qwen2.5VL VGMED structured at 512 tokens · 83/12574 unparse
 HuatuoGPT-Vision-7B-Qwen2.5VL VGMED raw at 512 tokens · 0/12574 unparsed, 0 at cap.
 
 HuatuoGPT-Vision-7B-Qwen2.5VL VGMED structured at 512 tokens · 203/12574 unparsed, 180 at cap, 11531 format-valid.
+
+## HuatuoGPT-Vision-7B-Qwen2.5VL zero-shot audit · 2026-12-15T12:16:04Z
+
+The independent scorer reproduced 122,278 predictions across 56 shards and confirmed the digests, counts and values of 16 leaderboard entries. Both prompt types use the same images and output budget. All unparsed outputs count as incorrect.
+
+### Paired prompt effects · HuatuoGPT-Vision-7B-Qwen2.5VL
+
+Changes are structured minus raw, in percentage points. Intervals use 10,000 paired bootstrap replicates with seed 2027. Each MedThinkVQA case, IU-Xray study or dermatology content group stays together across the two prompts. The intervals reflect sampling variation conditional on this backbone.
+
+| Model | Dataset | Metric | Units | Raw % | Structured % | Change [95% interval] |
+|---|---|---|---:|---:|---:|---:|
+| HuatuoGPT-Vision-7B-Qwen2.5VL | DDI | BAcc | 656 | 61.01 | 54.33 | -6.68 [-10.93, -2.43] |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | DDI | Mal. Sens. | 656 | 54.39 | 92.98 | +38.60 [+31.39, +46.11] |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | DDI-V-VI | BAcc | 207 | 52.08 | 50.45 | -1.63 [-10.03, +6.44] |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | DDI-V-VI | Mal. Sens. | 207 | 37.50 | 89.58 | +52.08 [+37.78, +66.67] |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | Fitzpatrick17k | Acc | 3000 | 73.87 | 65.17 | -8.70 [-10.60, -6.83] |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | Fitzpatrick17k | BAcc | 3000 | 73.87 | 65.17 | -8.70 [-10.31, -7.16] |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | MedThinkVQA | Acc | 720 | 36.94 | 35.28 | -1.67 [-4.86, +1.53] |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | IU-Xray | Pos F1 | 338 | 37.74 | 15.93 | -21.81 [-33.19, -8.50] |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | IU-Xray | Neg. Spec. | 338 | 93.71 | 15.65 | -78.06 [-81.90, -74.13] |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | SkinCon all | pos_f1 | 644 | 20.43 | 14.99 | -5.44 [-5.80, -5.08] |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | SkinCon all | neg_spec | 644 | 52.14 | 24.89 | -27.24 [-27.94, -26.54] |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | SkinCon seen | pos_f1 | 644 | 22.31 | 16.95 | -5.36 [-5.74, -4.99] |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | SkinCon seen | neg_spec | 644 | 49.97 | 24.47 | -25.50 [-26.20, -24.79] |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | SkinCon unseen | pos_f1 | 644 | 10.56 | 6.80 | -3.76 [-4.59, -2.94] |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | SkinCon unseen | neg_spec | 644 | 59.97 | 26.42 | -33.55 [-34.89, -32.20] |
+
+### Structured answer diagnostics
+
+| Inputs | N | Format valid | Missing or ambiguous | Unrecognized value | Unparsed despite valid format |
+|---|---:|---:|---:|---:|---:|
+| DDI | 656 | 654 | 0 | 0 | 0 |
+| MedThinkVQA | 720 | 589 | 35 | 0 | 0 |
+| Fitzpatrick17k | 3,000 | 2,995 | 1 | 0 | 0 |
+| SkinCon | 31,008 | 25,380 | 233 | 0 | 0 |
+| IU-Xray | 607 | 222 | 3 | 0 | 0 |
+| VGMED_Box | 12,574 | 12,248 | 53 | 30 | 15 |
+| VGMED_Box_coords | 12,574 | 11,531 | 182 | 21 | 6 |
+
+The two middle failure categories sum to all unparsed responses. The last column overlaps those failures.
