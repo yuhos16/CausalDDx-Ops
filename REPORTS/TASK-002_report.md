@@ -344,3 +344,20 @@ The prompt asks for a single option letter. The first column of counts uses the 
 
 
 The original zero-shot and SFT score files predate some answer counters. The first diagnostic pass raised `KeyError: 'missing_answer'`. The audit now replays the same parser on every saved output and checks all previously recorded counters. The tests passed in both environments (217 each).
+
+## 2026-12-15T21:46:56Z · Occlusion-FullStep-GRPO metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | SkinCon test_content_grouped | raw | 31008 | 88.33 | – | 26.35 | – | 88.18 | 50.08 | – | – |
+| Qwen3.5-9B | SkinCon test_content_grouped | structured | 31008 | 88.85 | – | 26.88 | – | 88.69 | 51.40 | – | – |
+| Qwen3.5-9B | IU-Xray test_explicit | raw | 607 | 97.86 | – | 63.46 | – | 98.56 | 87.62 | – | – |
+| Qwen3.5-9B | IU-Xray test_explicit | structured | 607 | 98.35 | – | 64.02 | – | 99.10 | 90.20 | – | – |
+
+Qwen3.5-9B SkinCon raw at 512 tokens · 0/31008 unparsed, 0 at cap.
+
+Qwen3.5-9B SkinCon structured at 512 tokens · 5/31008 unparsed, 5 at cap, 31003 format-valid.
+
+Qwen3.5-9B IU-Xray raw at 512 tokens · 0/607 unparsed, 0 at cap.
+
+Qwen3.5-9B IU-Xray structured at 512 tokens · 0/607 unparsed, 0 at cap, 607 format-valid.
