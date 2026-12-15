@@ -490,3 +490,19 @@ All three independent classifiers used the same 2,181 SkinCon training rows, poo
 | Qwen3.5-9B | 69.49 (34/38) | 78.03 (10/10) | 71.43 (44/48) | 359 | `c88c62d79b7e63f6177fa7889abd43d6ebe81c414a9dba063e6f06fbe739ff84` |
 | Qwen3.5-4B | 69.23 (34/38) | 74.41 (10/10) | 70.41 (44/48) | 274 | `7ff0985b71680cd5c62ef9e0b781fb0ca3cb1930a6d7f30f3dca63e24ddd2138` |
 | MedGemma-4B | 68.91 (34/38) | 70.02 (10/10) | 69.17 (44/48) | 264 | `988807a21dc967f7c59fd9629aac3e0474d3bfde7bc67c2e41e2df42017cba41` |
+
+## 2026-12-15 13:19 UTC · BLOCKED · TypeError: dict() got multiple values for keyword argument 'sha256'
+
+Final 9B training and all eight optimizer shards are verified. The local manifest utility failed while rendering its output summary. No Stage 2 policy has been initialized.
+
+```text
+/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/freeze_reference.py", line 52, in <module>
+    main()
+  File "/225045038/CausalDDx/scripts/freeze_reference.py", line 48, in main
+    print(json.dumps(dict(path=str(target), sha256=sha(target), **contents), indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dict() got multiple values for keyword argument 'sha256'
+```
