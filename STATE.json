@@ -22,7 +22,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0000003",
-  "last_updated_utc": "2026-12-15T04:18:40Z",
+  "last_updated_utc": "2026-12-15T04:19:57Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -159,7 +159,24 @@
           "optimizer_shards_verified": 4
         }
       },
-      "report": "REPORTS/TASK-002_report.md"
+      "report": "REPORTS/TASK-002_report.md",
+      "occlusion_sensitivity_plan": {
+        "declared_at_utc": "2026-12-15T04:19:57Z",
+        "trigger": "Pre-test diagnostic on the 3-step checkpoint's pending generation",
+        "planned_control": {
+          "run": "q9_occlusion_open_v1",
+          "method": "Occlusion-VPMI-GRPO",
+          "span": "body of each obs element, as initially specified"
+        },
+        "additional_control": {
+          "run": "q9_fullstep_open_v1",
+          "method": "Occlusion-FullStep-GRPO",
+          "span": "first concept value byte through end of observation body, including status",
+          "steps": 2000,
+          "sft": "q9_sft_open_v1/step_0002235"
+        },
+        "heldout_model_selection": false
+      }
     },
     {
       "id": "TASK-003",

@@ -1053,3 +1053,20 @@ Training statistics use the last 50 optimizer steps or all available steps if fe
 <!-- q9_occlusion_open_v1 end -->
 
 The initial 323-question validation exactly matches the outcome branch. The full original and gray reference replay on all four policy ranks after update one had zero mean and maximum absolute discrepancy from the split scores. Sampled response lengths differ slightly even at the first update. Matching the prompt schedule and seed does not imply identical sampled text. The planned open-cohort arm uses the repository parser’s observation body span. We are checking for a potential limitation arising from the concept and status already appearing in the opening tag.
+
+## Occlusion reward scope · diagnostic and sensitivity plan · 2026-12-15T04:19:57Z
+
+The planned occlusion control is running. No held-out result from either occlusion condition was available when recording this additional comparison. The diagnostic below uses only the four pending training queues from the three-step checkpoint, with 32 prompts and 256 completions. All four policy ranks restored their 256 LoRA tensors. A full recomputation after the first optimizer step matched both conditions on all sampled tokens exactly.
+
+The parser supplied with the project locates only the text inside the observation element. That text typically repeats the concept and polarity from the opening tag. Conditional on that tag, predicting the text can require almost no visual information. An original-minus-gray likelihood comparison over that range can miss the visual choice of concept and polarity. Matching the sampled BPE tokens preserved all 503 parsed observations in this diagnostic.
+
+| Scored range | Sign | Spans | Mean absolute log probability difference | Absolute difference ≤ 0.00001 |
+|---|---|---:|---:|---:|
+| Body | Positive | 466 | 0.000000383 | 466 |
+| Body | Negative | 37 | 0.000020506 | 27 |
+| Concept, status and body | Positive | 466 | 2.420389 | 0 |
+| Concept, status and body | Negative | 37 | 0.204908 | 0 |
+
+Only 10 of 32 prompt groups had nonzero standardized process advantages using the body. All 32 did when scoring from the first byte of the concept value through the end of the observation text, including the status. The latter range omits the fixed markup prefix and closing delimiter. A sampled token overlapping a boundary is included in full. The magnitude cutoff in this table is descriptive. Training continues to use the existing standard deviation floor of 0.000001. These 32 groups are a diagnostic sample from training, with no estimate of held-out performance.
+
+Preserve the original 2,000-step **Occlusion-VPMI-GRPO** body-only control. Separately run **Occlusion-FullStep-GRPO** from the identical final SFT checkpoint with the extended range for both likelihood and advantage assignment. Keep the original prompt order, objective weights, generation settings, gray images, KL term, optimizer and step count. Use the final model in each case. Report both conditions regardless of sign. Compare both with Outcome-GRPO and each other on the same available benchmarks, showing structured SkinCon positive F1 and negative specificity as the key paired endpoints. The additional analysis was motivated by this training diagnostic. It is a sensitivity test, separate from the original body-only result. No ground-truth sign or test labels enter the reward.
