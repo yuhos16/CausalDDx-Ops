@@ -31,3 +31,7 @@ Download complete. The authenticated fetch of the first shard resumed from byte 
 |---|---|
 | model-00001-of-00002.safetensors | acd1c5fbeda43edbd93f164edc23844da1cb6136d0af5120c7ece561be8fbd01 |
 | model-00002-of-00002.safetensors | 1bed82e64597da81b1e663c59c4dae77df93edf8af95221054b541225d4f0313 |
+
+## Shared root discovery recheck · 2026-12-15 06:41 UTC
+
+The training environment sees 8 cards and the existing shared root `/225045038/models`. All five paths above matched the YAML inventory, including the OpenCLIP layout of DermLIP. Run `python scripts/discover_env_and_models.py --output_json server_audit.json` with the training dependencies on `PYTHONPATH`. The scan lists candidates. The tensor counts and content hashes above provide independent weight verification. The local snapshot has SHA-256 `24d4fa1589bc7ed41824656ba245dc74441bc479c231b9d99c706d0fea064c07`.
