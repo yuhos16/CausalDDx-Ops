@@ -1515,3 +1515,24 @@ Each row is a single saved batch of 32 prompts with eight answers each. A queue 
 The 21 non-final checkpoint queues contained 5,376 sampled responses. Early body scores on templated observations often had nearly zero magnitude. At update 1,999 only 3 of 348 positive observations retained the template. The late change in wording, training KL, length stops and reward values is descriptive. The separate full-span comparison tests the definition of the reward without changing this run.
 
 **Monitoring.** At about 10:38:38 UTC the ten-second utilization sampler and a score-waiting shell both exited with status 143. Both were restarted immediately. Adjacent ten-second samples were 14.66 seconds apart and the independent one-second record covers that interval. The inference guard and all eight evaluation processes continued. All outputs have been audited.
+
+## 2026-12-15 11:34 UTC · BLOCKED · torchrun: error: ambiguous option: --run could match --run-path, --run_path
+
+The optional paired scoring replay exited with status 2 before worker startup. This is torchrun argument abbreviation on the local PyTorch installation. The independent DermLIP and MedGemma jobs are unaffected. Use the unambiguous name --source-experiment, then repeat verification against the same saved responses.
+
+```text
+/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+usage: torchrun [-h] [--nnodes NNODES] [--nproc-per-node NPROC_PER_NODE] [--rdzv-backend RDZV_BACKEND]
+                [--rdzv-endpoint RDZV_ENDPOINT] [--rdzv-id RDZV_ID] [--rdzv-conf RDZV_CONF] [--standalone]
+                [--max-restarts MAX_RESTARTS] [--monitor-interval MONITOR_INTERVAL]
+                [--start-method {spawn,fork,forkserver}] [--event-log-handler EVENT_LOG_HANDLER] [--role ROLE] [-m]
+                [--no-python] [--run-path] [--log-dir LOG_DIR] [-r REDIRECTS] [-t TEE]
+                [--local-ranks-filter LOCAL_RANKS_FILTER] [--duplicate-stdout-filters DUPLICATE_STDOUT_FILTERS]
+                [--duplicate-stderr-filters DUPLICATE_STDERR_FILTERS] [--node-rank NODE_RANK]
+                [--master-addr MASTER_ADDR] [--master-port MASTER_PORT] [--local-addr LOCAL_ADDR]
+                [--logs-specs LOGS_SPECS] [--numa-binding {node,socket,exclusive,core-complex}]
+                [--signals-to-handle SIGNALS_TO_HANDLE] [--virtual-local-rank]
+                training_script ...
+torchrun: error: ambiguous option: --run could match --run-path, --run_path
+```
