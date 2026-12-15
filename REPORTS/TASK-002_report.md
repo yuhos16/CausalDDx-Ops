@@ -1087,3 +1087,27 @@ The parser supplied with the project locates only the text inside the observatio
 Only 10 of 32 prompt groups had nonzero standardized process advantages using the body. All 32 did when scoring from the first byte of the concept value through the end of the observation text, including the status. The latter range omits the fixed markup prefix and closing delimiter. A sampled token overlapping a boundary is included in full. The magnitude cutoff in this table is descriptive. Training continues to use the existing standard deviation floor of 0.000001. These 32 groups are a diagnostic sample from training, with no estimate of held-out performance.
 
 Preserve the original 2,000-step **Occlusion-VPMI-GRPO** body-only control. Separately run **Occlusion-FullStep-GRPO** from the identical final SFT checkpoint with the extended range for both likelihood and advantage assignment. Keep the original prompt order, objective weights, generation settings, gray images, KL term, optimizer and step count. Use the final model in each case. Report both conditions regardless of sign. Compare both with Outcome-GRPO and each other on the same available benchmarks, showing structured SkinCon positive F1 and negative specificity as the key paired endpoints. The additional analysis was motivated by this training diagnostic. It is a sensitivity test, separate from the original body-only result. No ground-truth sign or test labels enter the reward.
+
+## 2026-12-15 06:00 UTC · BLOCKED · HTTP 403 GatedRepo for both MedGemma and DermLIP after successful HF login
+
+Partial access blocker during the requested authenticated inventory refresh. Discovery again selected /225045038/models. The Hugging Face CLI authenticated and whoami returned exit code 0. Hub metadata was readable, but the authenticated config and weight requests below were denied. The MedGemma access form requires license acknowledgement, and the DermLIP access form requires researcher information and a noncommercial use commitment. No key, identity, token name or signed URL is included. Running Qwen experiments are unaffected.
+
+```text
+GET https://huggingface.co/google/medgemma-4b-it/resolve/290cda5eeccbee130f987c4ad74a59ae6f196408/config.json
+HTTP 403 Forbidden
+x-error-code: GatedRepo
+x-error-message: Access to model google/medgemma-4b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/medgemma-4b-it to ask for access.
+Access to model google/medgemma-4b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/medgemma-4b-it to ask for access.
+
+GET https://huggingface.co/google/medgemma-4b-it/resolve/290cda5eeccbee130f987c4ad74a59ae6f196408/model-00001-of-00002.safetensors
+HTTP 403 Forbidden
+x-error-code: GatedRepo
+x-error-message: Access to model google/medgemma-4b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/medgemma-4b-it to ask for access.
+Access to model google/medgemma-4b-it is restricted and you are not in the authorized list. Visit https://huggingface.co/google/medgemma-4b-it to ask for access.
+
+GET https://huggingface.co/redlessone/DermLIP_PanDerm-base-w-PubMed-256/resolve/b455d4ca3b39a742ae9a8ea7d3246216c6d4bf4f/open_clip_model.safetensors
+HTTP 403 Forbidden
+x-error-code: GatedRepo
+x-error-message: Access to model redlessone/DermLIP_PanDerm-base-w-PubMed-256 is restricted and you are not in the authorized list. Visit https://huggingface.co/redlessone/DermLIP_PanDerm-base-w-PubMed-256 to ask for access.
+Access to model redlessone/DermLIP_PanDerm-base-w-PubMed-256 is restricted and you are not in the authorized list. Visit https://huggingface.co/redlessone/DermLIP_PanDerm-base-w-PubMed-256 to ask for access.
+```
