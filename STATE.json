@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-15T17:15:24Z",
+  "last_updated_utc": "2026-12-15T17:17:39Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -41,11 +41,18 @@
           "status": "BLOCKED",
           "reason": "HTTP 401 Unauthorized for official release",
           "recheck": {
-            "utc": "2026-12-15T17:15:24Z",
+            "utc": "2026-12-15T17:17:39Z",
             "status": "BLOCKED",
             "result": "curl: (60) SSL certificate problem: unable to get local issuer certificate",
             "details": "REPORTS/TASK-001_report.md",
-            "local_release_found": false
+            "local_release_found": false,
+            "tls_diagnostic": [
+              "verify error:num=20:unable to get local issuer certificate",
+              "verify error:num=21:unable to verify the first certificate",
+              "verify error:num=10:certificate has expired",
+              "notAfter=Oct  2 20:26:37 2021 GMT"
+            ],
+            "http_head_retry": "HTTP/1.1 404 Not Found"
           }
         },
         {

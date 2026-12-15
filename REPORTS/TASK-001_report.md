@@ -737,3 +737,13 @@ curl: (28) Connection timeout after 12001 ms
 curl: (28) Connection timeout after 10000 ms
 SSLError HTTPSConnectionPool(host='derm.cs.sfu.ca', port=443): Max retries exceeded with url: /restricted/release_v0.zip (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))
 ```
+
+Follow-up checks found an expired certificate on this connection and an HTTP 404 response to the plain HTTP metadata retry. The [official registration page](https://derm.cs.sfu.ca/Download.html) describes a separate password request. No credentials were submitted. The site responses do not establish anything about a user’s access rights.
+
+```text
+verify error:num=20:unable to get local issuer certificate
+verify error:num=21:unable to verify the first certificate
+verify error:num=10:certificate has expired
+notAfter=Oct  2 20:26:37 2021 GMT
+HTTP/1.1 404 Not Found
+```
