@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q4_align_open_v1/step_0001200",
-  "last_updated_utc": "2026-12-15T14:07:44Z",
+  "last_updated_utc": "2026-12-15T14:09:28Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -669,6 +669,174 @@
               "supported": 44,
               "total": 48
             }
+          }
+        }
+      },
+      "validation_readouts": {
+        "q9_align_open_v1": {
+          "50": {
+            "path": "/225045038/CausalDDx/outputs/q9_align_open_v1_audit/paired_0000050/gate_validation.json",
+            "sha256": "adc9326ac3a77c1e2cbfefe0212c3c6e69206d8d2b069cc740fdca50d7a5fc7b",
+            "operator": "210fc4ae17e7d55f74df88682d21bf81b5934a5eb2e9b4590c056d8e3bc674e5",
+            "paired": {
+              "all": {
+                "n": 12274,
+                "internal_before": 6181,
+                "independent_before": 11586,
+                "both_margins": 0,
+                "both_correct": 5841,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "inject": {
+                "n": 11402,
+                "internal_before": 5498,
+                "independent_before": 10970,
+                "both_margins": 0,
+                "both_correct": 5337,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "erase": {
+                "n": 872,
+                "internal_before": 683,
+                "independent_before": 616,
+                "both_margins": 0,
+                "both_correct": 504,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              }
+            },
+            "changed_edits": 0
+          },
+          "745": {
+            "path": "/225045038/CausalDDx/outputs/q9_align_open_v1_audit/paired_0000745/gate_validation.json",
+            "sha256": "d49dfc98ecd76efe5f256a1ec0654a2b54b76ba002c3799f253507de239b40e4",
+            "operator": "ad1838fc66558b0278cfac9e9836d4d33b9a61303a5a238f643e83c047dadfdc",
+            "paired": {
+              "all": {
+                "n": 12274,
+                "internal_before": 3965,
+                "independent_before": 11586,
+                "both_margins": 0,
+                "both_correct": 3646,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "inject": {
+                "n": 11402,
+                "internal_before": 3377,
+                "independent_before": 10970,
+                "both_margins": 0,
+                "both_correct": 3229,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "erase": {
+                "n": 872,
+                "internal_before": 588,
+                "independent_before": 616,
+                "both_margins": 0,
+                "both_correct": 417,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              }
+            },
+            "changed_edits": 0
+          },
+          "1490": {
+            "path": "/225045038/CausalDDx/outputs/q9_align_open_v1_audit/paired_0001490/gate_validation.json",
+            "sha256": "261ac9997af8fd54b238d4aee829bd93c33f584d08027348c0276622fa172a0a",
+            "operator": "0f0a8bd87d36cf158eddb379f607f1dc2dfed3695681b45b63734a7407d9ec90",
+            "paired": {
+              "all": {
+                "n": 12274,
+                "internal_before": 3956,
+                "independent_before": 11586,
+                "both_margins": 0,
+                "both_correct": 3637,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "inject": {
+                "n": 11402,
+                "internal_before": 3367,
+                "independent_before": 10970,
+                "both_margins": 0,
+                "both_correct": 3219,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "erase": {
+                "n": 872,
+                "internal_before": 589,
+                "independent_before": 616,
+                "both_margins": 0,
+                "both_correct": 418,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              }
+            },
+            "changed_edits": 0
+          },
+          "2235": {
+            "path": "/225045038/CausalDDx/outputs/q9_align_open_v1_audit/paired_0002235/gate_validation.json",
+            "sha256": "6a13584ee3d715c0dc421d4e70db4eeeb1165117d835841cf7eb51ea05f3803e",
+            "operator": "0100914ab12f276a05642ce60a40f2a4b6fb7fde864b8529dc8f944f1c68999c",
+            "paired": {
+              "all": {
+                "n": 12274,
+                "internal_before": 3930,
+                "independent_before": 11586,
+                "both_margins": 0,
+                "both_correct": 3611,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "inject": {
+                "n": 11402,
+                "internal_before": 3341,
+                "independent_before": 10970,
+                "both_margins": 0,
+                "both_correct": 3193,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "erase": {
+                "n": 872,
+                "internal_before": 589,
+                "independent_before": 616,
+                "both_margins": 0,
+                "both_correct": 418,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              }
+            },
+            "changed_edits": 0
           }
         }
       }

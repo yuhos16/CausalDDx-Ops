@@ -769,3 +769,20 @@ Local aggregate `/225045038/CausalDDx/outputs/mg4_align_open_v1_audit/gate_valid
 An exploratory follow-up was prompted by the MedGemma validation losses at steps 400–800 and by the 9B terminal audit. For all three backbones we will use the same 323 SkinCon validation images, all 38 seen findings and steps 50, 745, 1,490 and 2,235. The existing gate will still use the terminal test audit only. There is no checkpoint selection. This comparison uses the same validation labels and the previously frozen probe files.
 
 For each edit, read the operator's internal signed presence score and the independent linear classifier before and after the same edit. Report flips on a shared denominator where both readouts initially match the known label. The internal score must cross zero strictly. The independent probe uses its fixed positive threshold of greater than zero. A separate count requires the internal score to reach both signed margins of 0.3. Results are broken out by erase and inject because most targets are absent. The comparison is descriptive and uses no new training or clinical labels.
+
+### Validation readouts · q9_align_open_v1
+
+Both margin conditions and the number of changed sequences use all attempts in each direction. Flip rates use the same subset of targets on which both readouts were initially correct. Joint means that both readouts crossed to the requested opposite decision. The last column gives the independent probe result over its own initially correct targets. The same frozen probe and unedited probe decisions were verified across all four snapshots.
+
+| Step | Direction | Feature sequence changed | Both margins | Internal flip | Probe flip | Joint flip | Probe flip on own denominator |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 50 | erase | 0.00 (0/872) | 0.00 (0/872) | 0.00 (0/504) | 0.00 (0/504) | 0.00 (0/504) | 0.00 (0/616) |
+| 50 | inject | 0.00 (0/11,402) | 0.00 (0/11,402) | 0.00 (0/5,337) | 0.00 (0/5,337) | 0.00 (0/5,337) | 0.00 (0/10,970) |
+| 745 | erase | 0.00 (0/872) | 0.00 (0/872) | 0.00 (0/417) | 0.00 (0/417) | 0.00 (0/417) | 0.00 (0/616) |
+| 745 | inject | 0.00 (0/11,402) | 0.00 (0/11,402) | 0.00 (0/3,229) | 0.00 (0/3,229) | 0.00 (0/3,229) | 0.00 (0/10,970) |
+| 1490 | erase | 0.00 (0/872) | 0.00 (0/872) | 0.00 (0/418) | 0.00 (0/418) | 0.00 (0/418) | 0.00 (0/616) |
+| 1490 | inject | 0.00 (0/11,402) | 0.00 (0/11,402) | 0.00 (0/3,219) | 0.00 (0/3,219) | 0.00 (0/3,219) | 0.00 (0/10,970) |
+| 2235 | erase | 0.00 (0/872) | 0.00 (0/872) | 0.00 (0/418) | 0.00 (0/418) | 0.00 (0/418) | 0.00 (0/616) |
+| 2235 | inject | 0.00 (0/11,402) | 0.00 (0/11,402) | 0.00 (0/3,193) | 0.00 (0/3,193) | 0.00 (0/3,193) | 0.00 (0/10,970) |
+
+At the final checkpoint the two readouts agreed with the starting label on 3,611 of 12,274 targets. Among these, 0 crossed the internal decision boundary, 0 changed the probe decision and 0 did both. These are validation results. The main audit uses a separate test split. The local records and their hashes are in the task state.
