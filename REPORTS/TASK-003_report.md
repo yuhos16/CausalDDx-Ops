@@ -83,33 +83,33 @@ Components are mean unweighted term values in the recent train window. Total inc
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T13:20:54 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T13:25:14 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 80.05 | 65.56 | 87.81 | 7.17 | 85.91 | 0 |
-| 1 | 81.21 | 70.31 | 88.00 | 7.33 | 86.33 | 0 |
-| 2 | 81.01 | 68.68 | 88.12 | 7.33 | 86.11 | 0 |
-| 3 | 80.74 | 68.59 | 87.67 | 7.17 | 86.19 | 0 |
-| 4 | 82.14 | 67.60 | 87.91 | 7.33 | 78.26 | 0 |
-| 5 | 82.96 | 67.31 | 88.19 | 7.17 | 74.31 | 0 |
-| 6 | 82.60 | 68.50 | 86.76 | 7.17 | 78.15 | 0 |
-| 7 | 83.09 | 68.89 | 88.37 | 7.33 | 71.77 | 0 |
+| 0 | 79.83 | 65.56 | 83.28 | 7.17 | 85.62 | 0 |
+| 1 | 80.99 | 70.31 | 83.75 | 7.33 | 86.04 | 0 |
+| 2 | 80.80 | 68.68 | 84.29 | 7.33 | 85.82 | 0 |
+| 3 | 80.54 | 68.59 | 83.50 | 7.17 | 85.90 | 0 |
+| 4 | 81.93 | 67.60 | 83.94 | 7.33 | 78.01 | 0 |
+| 5 | 82.73 | 67.31 | 83.63 | 7.17 | 74.07 | 0 |
+| 6 | 82.38 | 68.50 | 82.68 | 7.17 | 77.89 | 0 |
+| 7 | 82.88 | 68.89 | 84.19 | 7.33 | 71.55 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T13:21:07 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T13:25:25 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 48,758 | 81.46 | 66.56 | 87.19 | 164.14 | 0 |
-| 1 | 48,758 | 82.50 | 68.22 | 88.13 | 147.31 | 0 |
-| 2 | 48,758 | 82.74 | 67.46 | 88.02 | 153.37 | 0 |
-| 3 | 48,758 | 81.84 | 68.80 | 87.31 | 153.37 | 0 |
-| 4 | 48,758 | 83.98 | 67.81 | 87.71 | 169.45 | 0 |
-| 5 | 48,758 | 84.51 | 67.58 | 87.70 | 143.37 | 0 |
-| 6 | 48,758 | 84.33 | 68.71 | 86.52 | 169.45 | 0 |
-| 7 | 48,758 | 85.08 | 68.63 | 87.62 | 147.31 | 0 |
+| 0 | 49,015 | 81.22 | 66.56 | 83.30 | 164.14 | 0 |
+| 1 | 49,015 | 82.27 | 68.22 | 84.37 | 147.31 | 0 |
+| 2 | 49,015 | 82.51 | 67.46 | 84.34 | 153.37 | 0 |
+| 3 | 49,015 | 81.62 | 68.80 | 83.60 | 153.37 | 0 |
+| 4 | 49,015 | 83.75 | 67.81 | 83.96 | 169.45 | 0 |
+| 5 | 49,015 | 84.26 | 67.58 | 83.82 | 143.37 | 0 |
+| 6 | 49,015 | 84.09 | 68.71 | 82.79 | 169.45 | 0 |
+| 7 | 49,015 | 84.84 | 68.63 | 83.87 | 147.31 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
@@ -671,3 +671,26 @@ ValueError: Unexpected qwen3_5_4b adapter keys: missing [], extra ['base_model.m
 ## 2026-12-15 13:25 UTC · IN_PROGRESS · verified frozen output head alias and all trainable parameters
 
 The saved shared_params entry maps the output head to the input embeddings. All 635,699,200 BF16 values match the pinned local Qwen3.5-4B source exactly. Neither embedding name appears in the trainable groups. The strict adapter check still requires 256 LoRA tensors. All eight optimizer partitions and both parameter counts passed.
+
+<!-- q4_align_open_v1 start -->
+## Stage 1 joint training · q4_align_open_v1
+
+Last verified at 2026-12-15T13:25:21Z. Step 50/2,235. Duration 0.035 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
+
+Latest `/225045038/CausalDDx/checkpoints/q4_align_open_v1/step_0000050`. Best `/225045038/CausalDDx/checkpoints/q4_align_open_v1/step_0000050`. Latest adapter SHA-256 `6ab9ae951b0a1c0b4d953e375404e5cc232d1b56ad73a923be9a3f412cb7d698`.
+
+Verified step 50 against the shared model state, standalone export and all 8 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
+
+The operator contains 85,246,081 parameters in 33 tensors. Its SHA-256 is `dd05a709bbeacf5e5ea11e782e2ecbd899d66ce45907adccabaa264273b8c7e8`. The standalone operator and the ZeRO model state match. All gradient norms were finite through this update. Maximum norm 7.88396.
+
+Compared 16 original and precomputed projected feature sequences across all eight cards. The largest relative L2 difference was 0.0475348. The smallest mean token cosine similarity was 0.9980471.
+
+The native input insertion check passed on every rank for D = 2560. All scattered visual values and untouched text embeddings matched exactly.
+
+| Step | SFT | PAM | CF | Sparse | Invariance | Cycle | Total | Validation SFT |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 50 | 0.231019 | 0.257720 | 0.342282 | 0.000000 | 0.000000 | 0.000000 | 0.531019 | 0.102275 |
+
+Components are mean unweighted term values in the recent train window. Total includes the specified coefficients. Validation SFT is a token-weighted mean.
+
+<!-- q4_align_open_v1 end -->
