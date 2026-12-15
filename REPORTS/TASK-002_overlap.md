@@ -10,6 +10,25 @@ The locked 47,651-example training cohort is unchanged. Of 515 validation cases,
 
 The selection digest is `b4f0d1ca77e7be97cee798fd23b613f3d4b9dd83873f61e29a99a0c5b49fdcca`. This file collects the independently recomputed results.
 
+## Texture agreement on flagged images
+
+We checked how much of each flagged image agrees with the training view. Of the 335 pairs with geometric support, 309 had matching texture in at least one tenth of the tiles and 204 in at least half. The additional unresolved pair lacks a reliable transform and remains excluded. Shifting the normalized textures by half a tile along both axes left 48 pairs with at least one matching tile and none above the 10% threshold. This is a descriptive check on retrieved pairs. It does not estimate the false positive rate of the search. The selection was frozen before this check and has not changed.
+
+Each held image uses its best-supported training match for the path counts. All 256 tiles per held image count in the denominator, including flat and uncovered areas. An agreeing tile has at least 75% mapped support, local contrast of two gray levels or more in both band-pass images and correlation at least 0.60. Matching structures can include shared graphics. The screen does not establish whether the people pictured are the same.
+
+| Source | Reviewed | Geometric support | ≥10% tiles | ≥25% tiles | ≥50% tiles |
+|---|---:|---:|---:|---:|---:|
+| All pairs | 336 | 335 | 309 | 258 | 204 |
+| Shifted pairs | 336 | 335 | 0 | 0 | 0 |
+| All held paths | 311 | 310 | 287 | 245 | 195 |
+| val | 17 | 17 | 16 | 13 | 10 |
+| DDI | 2 | 2 | 1 | 0 | 0 |
+| Fitzpatrick17k | 246 | 246 | 227 | 198 | 157 |
+| SkinCon | 44 | 44 | 42 | 34 | 28 |
+| VGMED_Box | 2 | 1 | 1 | 0 | 0 |
+
+Reproduced the feature counts and fits on the original hashed files. Two runs of [the pixel audit](https://github.com/yuhos16/CausalDDx/blob/c48886f/scripts/audit_match_support.py) with 8 and 3 CPU workers reproduced all pair scores and gave the same aggregate SHA-256 `f4e337b386611da1e8968572df963dd233a4965e9f2946ff67843ce2347549b1`. Individual paths and images remain local.
+
 ## Rescored endpoints
 
 As of 2026-12-15T08:23:54Z, 4 model and method combinations cover 56 affected rows. The input lock was created at 2026-12-15T08:19:29Z. Every original value and prediction digest was rechecked against the leaderboard. The same records were then rescored without the flagged examples. The retained set has 600 SkinCon content groups and 28,896 binary answers. The supplementary 2,048-token and explicit box-format conditions use the same exclusions. IU-Xray and MedThinkVQA are unchanged.

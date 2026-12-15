@@ -23,7 +23,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0001517",
-  "last_updated_utc": "2026-12-15T08:26:28Z",
+  "last_updated_utc": "2026-12-15T08:38:18Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -200,23 +200,23 @@
   "current_run": "q9_occlusion_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T08:26:24.492000+00:00",
+    "sample_end_utc": "2026-12-15T08:38:14.656000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 69.862,
-    "min_last_hour_pct": 72.773,
+    "min_last_hour_pct": 72.26,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T08:26:30.117000+00:00",
+    "sample_end_utc": "2026-12-15T08:38:19.997000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
-    "worst_full_hour_mean_pct": 74.506,
-    "min_last_hour_pct": 74.506,
+    "worst_full_hour_mean_pct": 72.931,
+    "min_last_hour_pct": 73.158,
     "longest_below_s": 164.14,
     "max_gaps": 0
   },
@@ -351,7 +351,98 @@
           }
         }
       },
-      "report": "REPORTS/TASK-002_overlap.md"
+      "report": "REPORTS/TASK-002_overlap.md",
+      "texture_support": {
+        "summary": "/225045038/CausalDDx/data/preflight/transforms/neighbors/texture_support.json",
+        "sha256": "f4e337b386611da1e8968572df963dd233a4965e9f2946ff67843ce2347549b1",
+        "code": "c48886f",
+        "lock_sha": "b4f0d1ca77e7be97cee798fd23b613f3d4b9dd83873f61e29a99a0c5b49fdcca",
+        "scores_sha": "769d91c778546bb7ba50e802e0ef60957e2aaa4f1f7020ba60c159c5a920114b",
+        "opencv": "4.11.0",
+        "tiles": 256,
+        "pairs": {
+          "considered": 336,
+          "geometric": 335,
+          "any_texture": 335,
+          "at_least_10pct": 309,
+          "at_least_25pct": 258,
+          "at_least_50pct": 204
+        },
+        "shifted_pairs": {
+          "considered": 336,
+          "geometric": 335,
+          "any_texture": 48,
+          "at_least_10pct": 0,
+          "at_least_25pct": 0,
+          "at_least_50pct": 0
+        },
+        "held_out_paths": {
+          "considered": 311,
+          "geometric": 310,
+          "any_texture": 310,
+          "at_least_10pct": 287,
+          "at_least_25pct": 245,
+          "at_least_50pct": 195
+        },
+        "splits": {
+          "val": {
+            "considered": 17,
+            "geometric": 17,
+            "any_texture": 17,
+            "at_least_10pct": 16,
+            "at_least_25pct": 13,
+            "at_least_50pct": 10
+          },
+          "DDI": {
+            "considered": 2,
+            "geometric": 2,
+            "any_texture": 2,
+            "at_least_10pct": 1,
+            "at_least_25pct": 0,
+            "at_least_50pct": 0
+          },
+          "Fitzpatrick17k": {
+            "considered": 246,
+            "geometric": 246,
+            "any_texture": 246,
+            "at_least_10pct": 227,
+            "at_least_25pct": 198,
+            "at_least_50pct": 157
+          },
+          "SkinCon": {
+            "considered": 44,
+            "geometric": 44,
+            "any_texture": 44,
+            "at_least_10pct": 42,
+            "at_least_25pct": 34,
+            "at_least_50pct": 28
+          },
+          "IU-Xray": {
+            "considered": 0,
+            "geometric": 0,
+            "any_texture": 0,
+            "at_least_10pct": 0,
+            "at_least_25pct": 0,
+            "at_least_50pct": 0
+          },
+          "VGMED_Box": {
+            "considered": 2,
+            "geometric": 1,
+            "any_texture": 1,
+            "at_least_10pct": 1,
+            "at_least_25pct": 0,
+            "at_least_50pct": 0
+          },
+          "MedThinkVQA": {
+            "considered": 0,
+            "geometric": 0,
+            "any_texture": 0,
+            "at_least_10pct": 0,
+            "at_least_25pct": 0,
+            "at_least_50pct": 0
+          }
+        }
+      }
     }
   }
 }
