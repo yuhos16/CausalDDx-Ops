@@ -132,33 +132,33 @@ The step 800 PEFT files passed a CPU load through the installed vLLM Qwen3.5 map
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T11:05:02 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T11:39:02 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 80.54 | 69.96 | 80.70 | 7.17 | 89.74 | 0 |
-| 1 | 81.44 | 71.52 | 83.14 | 7.33 | 89.85 | 0 |
-| 2 | 81.29 | 72.45 | 83.29 | 7.33 | 89.72 | 0 |
-| 3 | 81.06 | 71.79 | 82.18 | 7.17 | 89.98 | 0 |
-| 4 | 82.74 | 70.12 | 78.32 | 7.33 | 80.63 | 0 |
-| 5 | 83.77 | 69.86 | 79.56 | 7.17 | 76.00 | 0 |
-| 6 | 83.43 | 71.10 | 77.64 | 7.17 | 80.44 | 0 |
-| 7 | 83.69 | 71.45 | 79.77 | 7.33 | 73.04 | 0 |
+| 0 | 79.93 | 69.96 | 75.96 | 7.17 | 89.23 | 0 |
+| 1 | 80.97 | 71.52 | 79.00 | 7.33 | 89.65 | 0 |
+| 2 | 80.77 | 72.45 | 77.56 | 7.33 | 89.40 | 0 |
+| 3 | 80.53 | 71.79 | 78.20 | 7.17 | 89.53 | 0 |
+| 4 | 82.18 | 70.12 | 77.45 | 7.33 | 80.66 | 0 |
+| 5 | 83.00 | 69.86 | 76.46 | 7.17 | 76.28 | 0 |
+| 6 | 82.78 | 71.10 | 77.38 | 7.17 | 80.57 | 0 |
+| 7 | 83.10 | 71.45 | 78.17 | 7.33 | 73.43 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T11:05:14 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T11:39:10 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 40,623 | 82.20 | 74.24 | 80.94 | 164.14 | 0 |
-| 1 | 40,623 | 83.20 | 74.63 | 82.76 | 140.12 | 0 |
-| 2 | 40,623 | 83.61 | 74.42 | 83.49 | 141.12 | 0 |
-| 3 | 40,623 | 82.51 | 72.93 | 81.84 | 141.12 | 0 |
-| 4 | 40,623 | 85.14 | 71.88 | 78.35 | 110.08 | 0 |
-| 5 | 40,623 | 85.76 | 71.02 | 77.99 | 109.08 | 0 |
-| 6 | 40,623 | 85.61 | 70.12 | 77.06 | 110.08 | 0 |
-| 7 | 40,623 | 86.33 | 72.31 | 78.94 | 119.65 | 0 |
+| 0 | 42,654 | 81.45 | 72.82 | 76.16 | 164.14 | 0 |
+| 1 | 42,654 | 82.49 | 74.21 | 77.76 | 140.12 | 0 |
+| 2 | 42,654 | 82.79 | 73.61 | 76.47 | 141.12 | 0 |
+| 3 | 42,654 | 81.81 | 72.93 | 77.81 | 141.12 | 0 |
+| 4 | 42,654 | 84.29 | 71.88 | 77.08 | 110.08 | 0 |
+| 5 | 42,654 | 84.83 | 71.02 | 76.91 | 109.08 | 0 |
+| 6 | 42,654 | 84.74 | 70.12 | 77.41 | 110.08 | 0 |
+| 7 | 42,654 | 85.44 | 72.31 | 77.46 | 119.65 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
@@ -1540,3 +1540,9 @@ torchrun: error: ambiguous option: --run could match --run-path, --run_path
 ## 2026-12-15 11:35 UTC · IN_PROGRESS · eight replay workers connected after removing the ambiguous torchrun flag
 
 Code revision 5e2edd2 uses --source-experiment. The replay relaunched under its 70-hour guard and all eight workers joined the process group. The MedGemma evaluation independently reconciled 125,030 predictions on 72 shards with 22 rows. DermLIP finished with status 0. MedGemma feature extraction is running alongside the replay.
+
+## Verification of paired reference scoring for longer responses
+
+The primary occlusion fit used a fixed one-third policy share for scoring the frozen reference. Its final 200 updates averaged over 16 seconds per update. Longer sampled responses increased the generation time and left policy workers waiting for their partners. Subsequent occlusion fits will use the [optional placement](https://github.com/yuhos16/CausalDDx/blob/5e2edd2/docs/BASELINE_EXECUTION.md) to shift whole microbatches of frozen reference scoring onto policy GPUs for responses of at least 320 tokens. Each pair retains the same model, generated answers, microbatch size, order and two image conditions. The alternative placement was tested on the original SFT model before enabling it. No observed speedup is claimed from this check.
+
+Two 8-GPU replays used the non-final queues at steps 1,379, 1,400, 1,517, 1,600, 1,703, 1,800, 1,900 and 1,998. All 32 paired batches covered their 64 sampled answers exactly once. Of the 32 rank batches, 20 used two policy slots per six consecutive microbatches, two used four slots, and ten used five slots. The 256 prompts produced 2,048 saved answers with 162,263 tokens. All 324,526 original and blank token log probabilities matched the stored values exactly. Local aggregate and hashes are recorded in `STATE.json`. During training each newly used longer placement also requires exact agreement with an unpartitioned frozen pass for that pair. The application of the flag is tracked on the replacement runs. The original baseline uses the fixed allocation throughout.

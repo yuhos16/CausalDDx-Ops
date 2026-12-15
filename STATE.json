@@ -23,7 +23,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0002000",
-  "last_updated_utc": "2026-12-15T11:35:16Z",
+  "last_updated_utc": "2026-12-15T11:39:08Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -225,7 +225,38 @@
         "heldout_model_selection": false,
         "schedule": "After mandatory Stage 1 audits. Preserve full 2000-step paired specification, subject to controller queue and available time."
       },
-      "split_integrity_note": "See split_integrity. Retain the original benchmark for audit and report the exclusion analysis alongside it."
+      "split_integrity_note": "See split_integrity. Retain the original benchmark for audit and report the exclusion analysis alongside it.",
+      "reference_placement_verification": {
+        "path": "/225045038/CausalDDx/outputs/q9_placement_audit.json",
+        "sha256": "cc2d39bb330a9f82fba94b827308bfc0039241971ea9e6c977cdf6e776edf61d",
+        "groups": 256,
+        "token_scores": 324526,
+        "responses": 2048,
+        "rank_batches_by_policy_slots": {
+          "2": 20,
+          "5": 10,
+          "4": 2
+        },
+        "replay_logs": {
+          "/225045038/CausalDDx/outputs/q9_occlusion_open_v1_placement_initial.json": "fd21626c5c38caea7d054ea2d5e27aaf04a702dcf154c7e3cd8ccb5f2fb9755d",
+          "/225045038/CausalDDx/outputs/q9_occlusion_open_v1_placement_cutoffs.json": "0bc9a32c5f1a4a8cbb3fc6ad62c8fc914f23d438d0f684865fa883205c3220a8"
+        },
+        "steps": [
+          1379,
+          1400,
+          1517,
+          1600,
+          1703,
+          1800,
+          1900,
+          1998
+        ],
+        "exact": true,
+        "per_pair_batch_slots": 6,
+        "flag": "--balance-long-rollouts",
+        "sft": "fca01d731da4ebb53ef0a345e76d96404486d28e6c9c9407b5ca106ebe675aa9",
+        "train": "c5ac261751d0750568b192c46e20b240e4752cf40fed4415f9e602732ae789d8"
+      }
     },
     {
       "id": "TASK-003",
@@ -238,23 +269,23 @@
   "current_run": "q9_occlusion_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T11:05:02.393000+00:00",
+    "sample_end_utc": "2026-12-15T11:39:02.945000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 69.862,
-    "min_last_hour_pct": 77.635,
+    "min_last_hour_pct": 75.962,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T11:05:14.298000+00:00",
+    "sample_end_utc": "2026-12-15T11:39:10.778000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 70.118,
-    "min_last_hour_pct": 77.057,
+    "min_last_hour_pct": 76.161,
     "longest_below_s": 164.14,
     "max_gaps": 0
   },
