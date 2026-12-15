@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-15T21:58:22Z",
+  "last_updated_utc": "2026-12-15T21:58:54Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -291,7 +291,21 @@
             1925
           ],
           "replayed_pending_tokens": 382408,
-          "optimizer_shards_verified": 4
+          "optimizer_shards_verified": 4,
+          "evaluation": {
+            "model": "qwen3_5_9b",
+            "method": "Occlusion-FullStep-GRPO",
+            "datasets": 7,
+            "shards": 56,
+            "rows": 16,
+            "predictions": 122278,
+            "verified": true,
+            "report_path": "/225045038/CausalDDx/outputs/q9_fullstep_open_v1_eval/reconciled.json",
+            "sha256": "994085349f5b8e44b3882efabb7b48f8b7de3e5b801038e41af57905b491a129",
+            "matched_prompts": 122278,
+            "matched_voting_inputs": 0,
+            "prompt_digest": "6ec4a3cbf77a6441c16b44f1e6ab90e0c920a8b4bc2354afb4339cad4cf0b85d"
+          }
         }
       },
       "report": "REPORTS/TASK-002_report.md",
@@ -1408,23 +1422,23 @@
   "current_run": "mg4_align_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T21:33:41.211000+00:00",
+    "sample_end_utc": "2026-12-15T21:58:51.542000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 65.557,
-    "min_last_hour_pct": 84.414,
+    "min_last_hour_pct": 84.338,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T21:33:48.493000+00:00",
+    "sample_end_utc": "2026-12-15T21:58:59.465000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 66.561,
-    "min_last_hour_pct": 84.208,
+    "min_last_hour_pct": 84.109,
     "longest_below_s": 239.12,
     "max_gaps": 0
   },
@@ -1868,6 +1882,6 @@
     "last_step": 2000,
     "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0002000",
     "active_status": "IN_PROGRESS",
-    "last_updated_utc": "2026-12-15T21:58:22Z"
+    "last_updated_utc": "2026-12-15T21:58:54Z"
   }
 }
