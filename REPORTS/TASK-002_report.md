@@ -126,33 +126,33 @@ The step 800 PEFT files passed a CPU load through the installed vLLM Qwen3.5 map
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T07:49:43 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T07:52:43 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 81.54 | 69.96 | 80.39 | 7.17 | 88.42 | 0 |
-| 1 | 82.30 | 71.52 | 81.53 | 7.33 | 88.55 | 0 |
-| 2 | 82.18 | 72.45 | 80.41 | 7.33 | 88.40 | 0 |
-| 3 | 82.17 | 71.80 | 78.78 | 7.17 | 88.65 | 0 |
-| 4 | 84.38 | 70.28 | 89.48 | 7.33 | 78.69 | 0 |
-| 5 | 85.37 | 69.86 | 89.64 | 7.17 | 72.82 | 0 |
-| 6 | 84.92 | 71.48 | 90.76 | 7.17 | 78.62 | 0 |
-| 7 | 85.30 | 71.45 | 91.22 | 7.33 | 69.06 | 0 |
+| 0 | 81.50 | 69.96 | 79.15 | 7.17 | 88.45 | 0 |
+| 1 | 82.27 | 71.52 | 80.93 | 7.33 | 88.58 | 0 |
+| 2 | 82.18 | 72.45 | 79.95 | 7.33 | 88.43 | 0 |
+| 3 | 82.14 | 71.80 | 78.41 | 7.17 | 88.68 | 0 |
+| 4 | 84.39 | 70.28 | 89.28 | 7.33 | 78.73 | 0 |
+| 5 | 85.34 | 69.86 | 88.83 | 7.17 | 72.88 | 0 |
+| 6 | 84.89 | 71.48 | 90.04 | 7.17 | 78.65 | 0 |
+| 7 | 85.31 | 71.45 | 91.06 | 7.33 | 69.13 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T07:49:53 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T07:52:53 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 28,925 | 83.88 | 75.83 | 80.51 | 164.14 | 0 |
-| 1 | 28,925 | 84.96 | 77.79 | 82.11 | 140.12 | 0 |
-| 2 | 28,925 | 85.46 | 78.75 | 81.36 | 141.12 | 0 |
-| 3 | 28,925 | 84.45 | 77.31 | 80.47 | 141.12 | 0 |
-| 4 | 28,925 | 88.28 | 81.01 | 89.60 | 110.08 | 0 |
-| 5 | 28,925 | 89.14 | 81.92 | 90.06 | 109.08 | 0 |
-| 6 | 28,925 | 88.98 | 80.99 | 90.71 | 110.08 | 0 |
-| 7 | 28,925 | 89.55 | 82.22 | 91.38 | 119.65 | 0 |
+| 0 | 29,105 | 83.75 | 75.83 | 79.48 | 164.14 | 0 |
+| 1 | 29,105 | 84.90 | 77.79 | 81.64 | 140.12 | 0 |
+| 2 | 29,105 | 85.37 | 78.75 | 80.57 | 141.12 | 0 |
+| 3 | 29,105 | 84.34 | 77.31 | 79.63 | 141.12 | 0 |
+| 4 | 29,105 | 88.27 | 81.01 | 89.35 | 110.08 | 0 |
+| 5 | 29,105 | 89.08 | 81.92 | 89.31 | 109.08 | 0 |
+| 6 | 29,105 | 88.92 | 80.99 | 90.03 | 110.08 | 0 |
+| 7 | 29,105 | 89.53 | 82.22 | 91.06 | 119.65 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
@@ -1139,3 +1139,22 @@ The original MedGemma has 476 LoRA tensors spanning all 34 layers and 59,604,992
 The recent higher positive mean motivated a check for concentrated scores. At 13 saved queues through step 1,200 we re-evaluated 3,328 sampled responses from 416 prompt groups. Counts and raw means for the applied body range reconciled with the consumed updates for both polarities. Of 5,426 positive spans, 6 have absolute differences above 0.1. The median magnitude is 1.19209e-07 and the maximum is 11.9404.
 
 The 55 largest magnitudes account for 99.992% of the absolute score total and 12.114% of the absolute standardized advantages on those same observations. Including the concept and status on the same saved responses, the corresponding shares for that range's own largest scores are 4.373% and 1.707%. This motivates reporting both raw and standardized concentrations. The observations are training data, the later arm has yet to run and these shares do not measure policy gradients. No optimizer settings changed. See code revision `eea2baa` for the definitions.
+
+## Follow-up on the shift in phrasing · update 1,400
+
+The earlier description of a few extreme scores applied to the saved samples through checkpoint 1,200. Behavior has since changed. We checked the queued positive and negative scores against all 15 corresponding updates through 1,401. The medians below use absolute log differences. A template match compares the generated body with the SFT wording for the same generated concept and status. It does not check the truth of the finding.
+
+| Update | Positive template matches | Positive median | Positive above 0.1 | Negative template matches | Negative median |
+|---:|---:|---:|---:|---:|---:|
+| 1,201 | 430/434 | 1.19e-7 | 4/434 | 30/30 | 1.19e-7 |
+| 1,380 | 136/400 | 1.645 | 267/400 | 45/45 | 3.58e-7 |
+| 1,401 | 48/383 | 4.661 | 327/383 | 24/24 | 1.19e-7 |
+
+Over updates 1,201–1,400, sampled training answers were 0.75 percentage points less accurate than Outcome-GRPO on the same 6,400 ordered prompts. The runs used independently sampled completions. The higher log differences coincided with changes in phrasing, KL and generation length. This association alone cannot show a gain in clinical accuracy or establish the positive versus negative hypothesis. Code revision `d9b8710` records both template and annotation counts per saved queue.
+
+| Updates | Arm | Accuracy % | Format % | Tokens / response | Length stops | Mean KL | Time / update (s) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 1,001–1,200 | Outcome-GRPO | 38.160 | 99.998 | 61.75 | 1 | 0.01590 | 7.54 |
+| 1,001–1,200 | Occlusion-VPMI-GRPO | 38.178 | 99.996 | 61.62 | 1 | 0.01712 | 8.71 |
+| 1,201–1,400 | Outcome-GRPO | 38.738 | 100.000 | 60.33 | 0 | 0.01849 | 7.40 |
+| 1,201–1,400 | Occlusion-VPMI-GRPO | 37.988 | 99.777 | 62.03 | 39 | 0.15489 | 9.92 |

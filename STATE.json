@@ -23,7 +23,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0001400",
-  "last_updated_utc": "2026-12-15T07:49:47Z",
+  "last_updated_utc": "2026-12-15T07:52:51Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -197,23 +197,23 @@
   "current_run": "q9_occlusion_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T07:49:43.794000+00:00",
+    "sample_end_utc": "2026-12-15T07:52:43.831000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 69.862,
-    "min_last_hour_pct": 78.785,
+    "min_last_hour_pct": 78.406,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T07:49:53.205000+00:00",
+    "sample_end_utc": "2026-12-15T07:52:53.408000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 75.825,
-    "min_last_hour_pct": 80.473,
+    "min_last_hour_pct": 79.479,
     "longest_below_s": 164.14,
     "max_gaps": 0
   },
