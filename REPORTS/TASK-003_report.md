@@ -242,3 +242,7 @@ Root Cause (first observed failure):
   traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
 ============================================================
 ```
+
+## 2026-12-15 12:28 UTC · IN_PROGRESS · verified the two validation hashes independently
+
+The training loader records the encoded validation manifest SHA-256. It matches the encoded file and its metadata. The separate corpus SHA-256 also matches the annotations. Both comparisons passed before restarting the auxiliary validation audit. No inputs, model state or optimization settings changed.
