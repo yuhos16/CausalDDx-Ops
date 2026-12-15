@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-15T22:46:17Z",
+  "last_updated_utc": "2026-12-15T22:46:57Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -2188,7 +2188,29 @@
       "last_step": 2223,
       "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_filtered_v1/step_0002223",
       "active_status": "IN_PROGRESS",
-      "last_updated_utc": "2026-12-15T22:46:17Z"
+      "last_updated_utc": "2026-12-15T22:46:57Z",
+      "rollout_plan": {
+        "file": "/225045038/CausalDDx/outputs/rollout_plan_filtered.json",
+        "sha256": "31d43f2ff67d1a530797eb8421c501bdf80e0006fc4591bcfdfa09e55a3ee0c8",
+        "planned_prompts_sha256": "b90a671617c1e90a078b68488b30a6acb8febc80a115baa6756fe592dd815950",
+        "config": {
+          "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+          "model": "qwen3_5_9b",
+          "train": "08c8c4bb05f374e14495221b4d0d12aa19e805d548a6b3402f18e99376c34f24",
+          "val": "0f1efa6e13fd33463381aae9d3f123ff4cda05bd22c765a3ee0730c3b841ae16",
+          "sft": "814063e235c4387b24d148665b504a8a26849de6c4aa2fe503cb36254ab53246",
+          "total_steps": 2000,
+          "lr": 5e-06,
+          "kl_beta": 0.02,
+          "world": 4,
+          "seed": 2027,
+          "group": 8,
+          "global_prompt_batch": 32,
+          "temperature": 0.8,
+          "max_new_tokens": 512
+        },
+        "locked_utc": "2026-12-15T22:46:57Z"
+      }
     }
   },
   "supplemental_run": {
