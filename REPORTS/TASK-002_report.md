@@ -1181,3 +1181,28 @@ Complete the prescribed baseline evaluation and the newly authorized MedGemma an
 The [texture check](TASK-002_overlap.md#texture-agreement-on-flagged-images) found agreement in at least a quarter of the tiles on 245 of the 311 flagged validation or test paths. The original exclusion lock applies to all reported sensitivity analyses. Reported validation curves retain the 17 flagged validation cases.
 
 **Further image review.** The training-side search identified one additional Fitzpatrick17k test image. The first evaluation-side selection remains locked at 2,754 images. A [follow-up](TASK-002_overlap.md#additional-fitzpatrick17k-exclusion) separately checks 2,753. The [training-side sensitivity analysis](TASK-002_filtered.md) preserves all original held-out inputs while removing 279 training cases.
+
+## 2026-12-15T10:41:14Z · Occlusion-VPMI-GRPO metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | DDI full_ood_656 | raw | 656 | 41.46 | 57.38 | 41.79 | 90.64 | – | – | – | – |
+| Qwen3.5-9B | DDI V-VI | raw | 207 | 31.88 | 49.84 | 32.68 | 83.33 | – | – | – | – |
+| Qwen3.5-9B | DDI full_ood_656 | structured | 656 | 37.04 | 32.62 | 40.40 | 23.39 | – | – | – | – |
+| Qwen3.5-9B | DDI V-VI | structured | 207 | 35.75 | 29.82 | 36.45 | 18.75 | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test | raw | 720 | 39.31 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test | structured | 720 | 0.83 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | Fitzpatrick17k ood_3k | raw | 3000 | 72.57 | 72.57 | 72.95 | 85.40 | – | – | – | – |
+| Qwen3.5-9B | Fitzpatrick17k ood_3k | structured | 3000 | 57.10 | 57.10 | 58.16 | 28.80 | – | – | – | – |
+
+Qwen3.5-9B DDI raw at 512 tokens · 16/656 unparsed, 0 at cap.
+
+Qwen3.5-9B DDI structured at 512 tokens · 262/656 unparsed, 36 at cap, 618 format-valid.
+
+Qwen3.5-9B MedThinkVQA raw at 512 tokens · 8/720 unparsed, 0 at cap.
+
+Qwen3.5-9B MedThinkVQA structured at 512 tokens · 703/720 unparsed, 13 at cap, 707 format-valid.
+
+Qwen3.5-9B Fitzpatrick17k raw at 512 tokens · 71/3000 unparsed, 2 at cap.
+
+Qwen3.5-9B Fitzpatrick17k structured at 512 tokens · 496/3000 unparsed, 99 at cap, 2900 format-valid.
