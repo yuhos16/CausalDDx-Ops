@@ -445,3 +445,7 @@ Root Cause (first observed failure):
   traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
 ============================================================
 ```
+
+## 2026-12-15 12:29 UTC · IN_PROGRESS · match the training tensor layout in the supplemental validation check
+
+Retrying the validation readout with the same contiguous layout on both sides of each addition. Exact checks on score equality, finite features and token counts remain mandatory.
