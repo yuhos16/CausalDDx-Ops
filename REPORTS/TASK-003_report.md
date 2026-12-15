@@ -450,3 +450,21 @@ Root Cause (first observed failure):
 ## 2026-12-15 12:29 UTC · IN_PROGRESS · match the training tensor layout in the supplemental validation check
 
 Retrying the validation readout with the same contiguous layout on both sides of each addition. Exact checks on score equality, finite features and token counts remain mandatory.
+
+## Early gate check · q9_align_open_v1 · step 50
+
+After the first low residual norms on the 9B model we added this validation diagnostic for all three runs. The 323 SkinCon validation images and 38 seen concepts are fixed. The check uses neither test data nor the linear probe. It does not select a checkpoint. The same BF16 delta is added in BF16 and separately in FP32. The wider sum tests only that last operation.
+
+| Direction | Edits | Visual tokens | Gate logit min / mean / max | Max gate | Mean raw L2 | Nonzero delta tokens | Changed BF16 / FP32 tokens | Identical presence scores | Inside margin |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| all | 12,274 | 2,143,238 | -97 / -57.5 / -51 | 7.114e-23 | 47.43 | 2,135,254 | 0 / 0 | 12,274 | 12,274 |
+| erase | 872 | 151,222 | -97 / -82.4 / -77.5 | 2.197e-34 | 87.21 | 143,238 | 0 / 0 | 872 | 872 |
+| inject | 11,402 | 1,992,016 | -70.5 / -55.6 / -51 | 7.114e-23 | 44.41 | 1,992,016 | 0 / 0 | 11,402 | 11,402 |
+
+**No validation token changed at step 50.** The raw generator produced nonzero residuals. The spatial gate attenuated them so strongly that even the FP32 sum left every token unchanged. Exactly 7,984 gates returned zero. The remainder were too small to yield a representable edit. Increasing only the precision of the final addition did not restore the signal.
+
+The two weighted margin terms sum to 0.3 on every checked pair. For an unchanged signed score s in [−0.3, 0.3], the two terms are (0.3 − s)/2 and (0.3 + s)/2. This flat combined loss can be compatible with complete edit failure. We preserve the assigned configuration and will use the independent final audit to assess the gate.
+
+The consistency error above was reproduced on four validation images. An expanded view with zero batch stride gave 7 different presence scores out of 152 on identical feature values, maximum absolute difference 0.00002251. With the indexed training layout on both sides, all 152 agreed exactly. The complete check also passed with the original equality assertion. Both the raw validation labels and the encoded input hashes have been verified.
+
+Local aggregate `/225045038/CausalDDx/outputs/q9_align_open_v1_audit/gate_validation.json`. SHA-256 `16620e2e187d06051dcd1473ec2647fb6a77255c3df5ac552605b0e27eaefd7c`. [Validation and final-audit procedures](https://github.com/yuhos16/CausalDDx/blob/e6db89a/docs/STAGE1_EXECUTION.md).

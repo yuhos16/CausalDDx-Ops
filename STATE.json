@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_align_open_v1/step_0000400",
-  "last_updated_utc": "2026-12-15T12:29:57Z",
+  "last_updated_utc": "2026-12-15T12:31:19Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -451,6 +451,29 @@
           "operator_sha256": "e3c07752391ff5122c94a1c1cfb21d1c6d2e9e14089ffea60d13f9ac5ac70761",
           "operator_parameters": 218182657,
           "optimizer_shards_verified": 8
+        }
+      },
+      "validation_diagnostics": {
+        "q9_align_open_v1": {
+          "path": "/225045038/CausalDDx/outputs/q9_align_open_v1_audit/gate_validation.json",
+          "sha256": "16620e2e187d06051dcd1473ec2647fb6a77255c3df5ac552605b0e27eaefd7c",
+          "step": 50,
+          "operator": "210fc4ae17e7d55f74df88682d21bf81b5934a5eb2e9b4590c056d8e3bc674e5",
+          "edits": 12274,
+          "tokens": 2143238,
+          "min_logit": -97.0,
+          "max_logit": -51.0,
+          "mean_logit": -57.474202001830875,
+          "mean_raw_l2": 47.43291420917224,
+          "max_gate": 7.113753267956038e-23,
+          "zero_gate_tokens": 7984,
+          "proposed_tokens": 2135254,
+          "changed_tokens": 0,
+          "wide_add_changed_tokens": 0,
+          "changed_edits": 0,
+          "wide_add_changed_edits": 0,
+          "identical_scores": 12274,
+          "inside_margin": 12274
         }
       }
     }
