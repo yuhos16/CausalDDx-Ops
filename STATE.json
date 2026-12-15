@@ -23,7 +23,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0002000",
-  "last_updated_utc": "2026-12-15T11:04:24Z",
+  "last_updated_utc": "2026-12-15T11:05:04Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -189,7 +189,21 @@
             1999
           ],
           "replayed_pending_tokens": 365024,
-          "optimizer_shards_verified": 4
+          "optimizer_shards_verified": 4,
+          "evaluation": {
+            "model": "qwen3_5_9b",
+            "method": "Occlusion-VPMI-GRPO",
+            "datasets": 7,
+            "shards": 56,
+            "rows": 16,
+            "predictions": 122278,
+            "verified": true,
+            "report_path": "/225045038/CausalDDx/outputs/q9_occlusion_open_v1_eval/reconciled.json",
+            "sha256": "5a74144c73403736c6aa3e5ec0c263b550d66bcb4498c736fb0a94c4e36def60",
+            "matched_prompts": 122278,
+            "matched_voting_inputs": 0,
+            "prompt_digest": "6ec4a3cbf77a6441c16b44f1e6ab90e0c920a8b4bc2354afb4339cad4cf0b85d"
+          }
         }
       },
       "report": "REPORTS/TASK-002_report.md",
@@ -224,23 +238,23 @@
   "current_run": "q9_occlusion_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T10:36:37.506000+00:00",
+    "sample_end_utc": "2026-12-15T11:05:02.393000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 69.862,
-    "min_last_hour_pct": 72.442,
+    "min_last_hour_pct": 77.635,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T10:36:47.516000+00:00",
+    "sample_end_utc": "2026-12-15T11:05:07.293000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
-    "worst_full_hour_mean_pct": 71.584,
-    "min_last_hour_pct": 71.584,
+    "worst_full_hour_mean_pct": 70.118,
+    "min_last_hour_pct": 77.14,
     "longest_below_s": 164.14,
     "max_gaps": 0
   },
