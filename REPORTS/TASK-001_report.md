@@ -613,3 +613,28 @@ The classifier uses the predeclared two-prompt pairs. All ties use the negative 
 | DDI | V-VI | 207 | 38.65 | 57.88 | 93.75 | – | 38.50 | – | – |
 | Fitzpatrick17k | ood_3k | 3000 | 69.40 | 69.40 | 92.33 | – | 67.70 | – | 0 |
 | SkinCon | test_content_grouped | 31008 | 62.60 | – | – | 14.99 | 10.93 | 63.41 | 0 |
+
+## 2026-12-15T11:52:48Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| HuatuoGPT-Vision-7B-Qwen2.5VL | DDI full_ood_656 | raw | 656 | 64.18 | 61.01 | 58.90 | 54.39 | – | – | – | – |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | DDI V-VI | raw | 207 | 59.90 | 52.08 | 51.06 | 37.50 | – | – | – | – |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | DDI full_ood_656 | structured | 656 | 35.82 | 54.33 | 34.78 | 92.98 | – | – | – | – |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | DDI V-VI | structured | 207 | 29.47 | 50.45 | 28.42 | 89.58 | – | – | – | – |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | MedThinkVQA test | raw | 720 | 36.94 | – | – | – | – | – | – | – |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | MedThinkVQA test | structured | 720 | 35.28 | – | – | – | – | – | – | – |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | Fitzpatrick17k ood_3k | raw | 3000 | 73.87 | 73.87 | 73.87 | 74.40 | – | – | – | – |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | Fitzpatrick17k ood_3k | structured | 3000 | 65.17 | 65.17 | 62.03 | 93.93 | – | – | – | – |
+
+HuatuoGPT-Vision-7B-Qwen2.5VL DDI raw at 512 tokens · 0/656 unparsed, 0 at cap.
+
+HuatuoGPT-Vision-7B-Qwen2.5VL DDI structured at 512 tokens · 0/656 unparsed, 0 at cap, 654 format-valid.
+
+HuatuoGPT-Vision-7B-Qwen2.5VL MedThinkVQA raw at 512 tokens · 0/720 unparsed, 0 at cap.
+
+HuatuoGPT-Vision-7B-Qwen2.5VL MedThinkVQA structured at 512 tokens · 35/720 unparsed, 32 at cap, 589 format-valid.
+
+HuatuoGPT-Vision-7B-Qwen2.5VL Fitzpatrick17k raw at 512 tokens · 0/3000 unparsed, 0 at cap.
+
+HuatuoGPT-Vision-7B-Qwen2.5VL Fitzpatrick17k structured at 512 tokens · 1/3000 unparsed, 0 at cap, 2995 format-valid.
