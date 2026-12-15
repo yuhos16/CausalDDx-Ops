@@ -21,3 +21,20 @@ The primary target flip rate conditions on an originally correct decision. Erase
 As a secondary control, compare each target flip with flips of the same probe after editing a different finding on that image in the same direction. Average across same-direction alternatives within the target first. Require an initially correct target decision and at least one alternative. Provide paired intervals for both full and restricted analyses. A high flip rate can also arise from a response that depends on the direction of the edit alone. The control has no role in the threshold decision. See the [evaluation specification](https://github.com/yuhos16/CausalDDx/blob/965f2d3/docs/STAGE1_EXECUTION.md).
 
 For VGMED, the highest-attention token center gives the pointing prediction. The box encloses all cells with at least half the maximum attention. Compare with image-center pointing and full-frame IoU. The mapped release supplies 12,574 positive localization queries without verified exclusion regions. Negative-region metrics remain unavailable. Bootstrap intervals use 10,000 paired content-group or image resamples with seed 2027. See the [execution guide](https://github.com/yuhos16/CausalDDx/blob/main/docs/STAGE1_EXECUTION.md).
+
+## 2026-12-15 12:21 UTC · BLOCKED · AssertionError verifying ZeRO optimizer group shape
+
+Local CPU inspection of the step 50 ZeRO optimizer partitions blocked publication. The eight-rank smoke test and restore succeeded and training is running. Checking partition lengths against explicit padding and Adam buffers.
+
+```text
+Traceback (most recent call last):
+  File "/225045038/.causalddx-local/session/sft_status.py", line 25, in <module>
+    full=inspect_snapshot(folder,dest.name)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/inspect_checkpoint.py", line 168, in inspect
+    numel += check_optimizer(data, step, world, lrs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/inspect_checkpoint.py", line 42, in check_optimizer
+    assert tensor.numel() > 0 and tensor.shape == weights.shape
+AssertionError
+```
