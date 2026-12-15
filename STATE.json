@@ -23,7 +23,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0002000",
-  "last_updated_utc": "2026-12-15T11:42:38Z",
+  "last_updated_utc": "2026-12-15T11:42:42Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -282,23 +282,23 @@
   "current_run": "q9_occlusion_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T11:39:02.945000+00:00",
+    "sample_end_utc": "2026-12-15T11:42:32.985000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 69.862,
-    "min_last_hour_pct": 75.962,
+    "min_last_hour_pct": 73.332,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T11:39:10.778000+00:00",
+    "sample_end_utc": "2026-12-15T11:42:44.915000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 70.118,
-    "min_last_hour_pct": 76.161,
+    "min_last_hour_pct": 72.989,
     "longest_below_s": 164.14,
     "max_gaps": 0
   },
@@ -374,7 +374,7 @@
         "IU-Xray": 1
       },
       "scores": "VERIFIED_FOR_LISTED_RUNS",
-      "affected_rows": 68,
+      "affected_rows": 88,
       "rescored": {
         "Zero-shot Qwen3.5-4B": {
           "path": "/225045038/CausalDDx/outputs/zero/qwen3_5_4b/exclusion_sensitivity.json",
@@ -383,6 +383,14 @@
         "Zero-shot Qwen3.5-9B": {
           "path": "/225045038/CausalDDx/outputs/zero/qwen3_5_9b/exclusion_sensitivity.json",
           "sha256": "56e715d0767f278ca5f977330190a3b2c8545e45a7b2dccd8cacde5152103132"
+        },
+        "Zero-shot MedGemma-4B": {
+          "path": "/225045038/CausalDDx/outputs/zero/medgemma_4b/exclusion_sensitivity.json",
+          "sha256": "e3643475ce2d7520c28f71114bed3521a8a005a550e1dcfb2d7b28cef35c6e99"
+        },
+        "Zero-shot DermLIP": {
+          "path": "/225045038/CausalDDx/outputs/zero/dermlip/exclusion_sensitivity.json",
+          "sha256": "e58fad8763a5b94b34553973391390ae6c2a596c1269330d04260a86e64eaa13"
         },
         "SFT-Only Qwen3.5-9B": {
           "path": "/225045038/CausalDDx/outputs/q9_sft_open_v1_eval/qwen3_5_9b/exclusion_sensitivity.json",
@@ -675,6 +683,14 @@
           "path": "/225045038/CausalDDx/outputs/zero/qwen3_5_9b/exclusion_followup.json",
           "sha256": "dfd4b9772a92f1fad40e712275d488937a90290d0b2b5fe0c05a6c3874d7dd2d"
         },
+        "Zero-shot MedGemma-4B": {
+          "path": "/225045038/CausalDDx/outputs/zero/medgemma_4b/exclusion_followup.json",
+          "sha256": "5a6f54d66392cafd44f82610df0e5d6e38f26a5e6a3f50facf59ed42270e2d80"
+        },
+        "Zero-shot DermLIP": {
+          "path": "/225045038/CausalDDx/outputs/zero/dermlip/exclusion_followup.json",
+          "sha256": "92f38dabcfab27ae3d4ccadf56d56c6147e5c22588957e260dd406a84bfb29ee"
+        },
         "SFT-Only Qwen3.5-9B": {
           "path": "/225045038/CausalDDx/outputs/q9_sft_open_v1_eval/qwen3_5_9b/exclusion_followup.json",
           "sha256": "22d858a92ad8607d2f03819db2b1da9025370abc90e78d90b808d4108fbc8034"
@@ -688,7 +704,7 @@
           "sha256": "96376469921d6e06a52298f83e843c5875bc21e2d1dff77f87e4b4a0c5e59b83"
         }
       },
-      "followup_rows": 10,
+      "followup_rows": 13,
       "largest_followup_delta_pp": 0.0514665872390232
     }
   }
