@@ -21,9 +21,9 @@
     "MIMIC-CXR"
   ],
   "active_task": "TASK-002",
-  "active_status": "IN_PROGRESS",
+  "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0002000",
-  "last_updated_utc": "2026-12-15T12:16:43Z",
+  "last_updated_utc": "2026-12-15T12:16:52Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -106,7 +106,7 @@
     {
       "id": "TASK-002",
       "file": "TASKS/002_sft_and_outcome_grpo_baselines.md",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "runs": {
         "q9_sft_open_v1": {
           "last_step": 2235,
@@ -242,7 +242,8 @@
           "method": "Occlusion-FullStep-GRPO",
           "span": "first concept value byte through end of observation body, including status",
           "steps": 2000,
-          "sft": "q9_sft_open_v1/step_0002235"
+          "sft": "q9_sft_open_v1/step_0002235",
+          "status": "PLANNED"
         },
         "heldout_model_selection": false,
         "schedule": "After mandatory Stage 1 audits. Preserve full 2000-step paired specification, subject to controller queue and available time."
@@ -348,7 +349,67 @@
           }
         },
         "plot_manifest": "/225045038/CausalDDx/outputs/figures/validation_primary_retained.json",
-        "plot_sha": "88582bdcee0117b7dcaa706dc5594a743d353b316083fa1d1751031f50cf2b57"
+        "plot_sha": "7e27934dd9ead26ce7416010d7f6c4b0b69fbdb2b03168a68c335480f8eb24a1"
+      },
+      "full_matrix_complete": false,
+      "completion_scope": "Three matched Qwen3.5-9B controls on the available cohort. Both MedThinkVQA voting prompts. VGMED localization only.",
+      "verified_predictions": 389874,
+      "verified_metric_rows": 58,
+      "verified_output_shards": 184,
+      "original_controls": {
+        "predictions": 389874,
+        "metric_rows": 58,
+        "output_shards": 184
+      },
+      "partial_blockers": [
+        {
+          "source": "Derm7pt",
+          "status": "BLOCKED",
+          "reason": "HTTP 401 Unauthorized for official release"
+        },
+        {
+          "source": "SkinCon patient identifiers",
+          "status": "BLOCKED",
+          "reason": "No patient key provided. Provisional content-grouped split."
+        },
+        {
+          "source": "VGMED binary answer keys",
+          "status": "BLOCKED",
+          "reason": "Public files provide region annotations without binary ground truth."
+        }
+      ],
+      "proposition1_skincon_structured": {
+        "Occlusion-VPMI-GRPO": {
+          "point_estimates_in_predicted_directions": false,
+          "both_marginal_intervals_exclude_zero_in_predicted_directions": false,
+          "pos_f1_change_pp": -4.995277,
+          "neg_spec_change_pp": -1.148197
+        },
+        "restricted_structured": {
+          "point_estimates_in_predicted_directions": false,
+          "pos_f1_change_pp": -4.978830286094082,
+          "neg_spec_change_pp": -1.142286791615832,
+          "both_marginal_intervals_exclude_zero_in_predicted_directions": false
+        },
+        "restricted_raw": {
+          "point_estimates_in_predicted_directions": false,
+          "pos_f1_change_pp": -0.5026072486243538,
+          "neg_spec_change_pp": -0.09611474622009952,
+          "both_marginal_intervals_exclude_zero_in_predicted_directions": false
+        }
+      },
+      "completed_utc": "2026-12-15T12:16:52Z",
+      "code_revision": "ebc0c57e575b9174e80f9fbc1016cabdd847863b",
+      "local_figure_manifests": [
+        "/225045038/CausalDDx/outputs/figures/medthink_voting.json",
+        "/225045038/CausalDDx/outputs/figures/validation_primary.json",
+        "/225045038/CausalDDx/outputs/figures/validation_primary_retained.json"
+      ],
+      "execution_records": {
+        "execution": {
+          "path": "REPORTS/TASK-002_execution.md",
+          "sha256": "ad0541d5a50010aa78305ab939112532e0c21da87bf8c69e3fe8f919e51c19a9"
+        }
       }
     },
     {
@@ -362,23 +423,23 @@
   "current_run": "q9_occlusion_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T12:16:03.483000+00:00",
+    "sample_end_utc": "2026-12-15T12:16:53.489000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 65.557,
-    "min_last_hour_pct": 72.251,
+    "min_last_hour_pct": 71.578,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T12:16:14.109000+00:00",
+    "sample_end_utc": "2026-12-15T12:16:56.132000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 66.561,
-    "min_last_hour_pct": 74.46,
+    "min_last_hour_pct": 73.659,
     "longest_below_s": 164.14,
     "max_gaps": 0
   },
