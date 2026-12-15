@@ -1536,3 +1536,7 @@ usage: torchrun [-h] [--nnodes NNODES] [--nproc-per-node NPROC_PER_NODE] [--rdzv
                 training_script ...
 torchrun: error: ambiguous option: --run could match --run-path, --run_path
 ```
+
+## 2026-12-15 11:35 UTC · IN_PROGRESS · eight replay workers connected after removing the ambiguous torchrun flag
+
+Code revision 5e2edd2 uses --source-experiment. The replay relaunched under its 70-hour guard and all eight workers joined the process group. The MedGemma evaluation independently reconciled 125,030 predictions on 72 shards with 22 rows. DermLIP finished with status 0. MedGemma feature extraction is running alongside the replay.
