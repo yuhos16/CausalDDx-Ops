@@ -75,3 +75,8 @@ timestamp_utc,task_id,method,backbone,dataset,split,acc,bacc,macro_f1,mal_sens,n
 2026-12-15T04:02:21Z,TASK-002,Outcome-GRPO-structured,Qwen3.5-9B,VGMED,localization_IoU50,0.00000000,,,,,,0.00000000,"n=12574, cap=512, 45a326f32630, unparsed=12574, length=0, best-box IoU>=.50, mean IoU=0.000000, box-center pointing, no yes/no keys"
 2026-12-15T04:02:21Z,TASK-002,Outcome-GRPO-raw,Qwen3.5-9B,VGMED,localization_IoU50_coords_sensitivity,0.06091936,,,,,,0.25966280,"n=12574, cap=512, ed23003eefa9, unparsed=65, length=0, best-box IoU>=.50, mean IoU=0.133554, box-center pointing, no yes/no keys"
 2026-12-15T04:02:21Z,TASK-002,Outcome-GRPO-structured,Qwen3.5-9B,VGMED,localization_IoU50_coords_sensitivity,0.03507237,,,,,,0.17178304,"n=12574, cap=512, ed23003eefa9, unparsed=5528, length=0, best-box IoU>=.50, mean IoU=0.088155, box-center pointing, no yes/no keys"
+2026-12-15T04:09:14Z,TASK-002,Outcome-GRPO-structured,Qwen3.5-9B,MedThinkVQA,test_Maj@1,0.00138889,,,,,,,"n=720, cap=512, 21e8ce28b382, no valid votes=715, nested draws=16, T=0.8"
+2026-12-15T04:09:14Z,TASK-002,Outcome-GRPO-structured,Qwen3.5-9B,MedThinkVQA,test_Maj@2,0.00138889,,,,,,,"n=720, cap=512, 21e8ce28b382, no valid votes=714, nested draws=16, T=0.8"
+2026-12-15T04:09:14Z,TASK-002,Outcome-GRPO-structured,Qwen3.5-9B,MedThinkVQA,test_Maj@4,0.00277778,,,,,,,"n=720, cap=512, 21e8ce28b382, no valid votes=711, nested draws=16, T=0.8"
+2026-12-15T04:09:14Z,TASK-002,Outcome-GRPO-structured,Qwen3.5-9B,MedThinkVQA,test_Maj@8,0.00555556,,,,,,,"n=720, cap=512, 21e8ce28b382, no valid votes=707, nested draws=16, T=0.8"
+2026-12-15T04:09:14Z,TASK-002,Outcome-GRPO-structured,Qwen3.5-9B,MedThinkVQA,test_Maj@16,0.01111111,,,,,,,"n=720, cap=512, 21e8ce28b382, no valid votes=698, nested draws=16, T=0.8"
