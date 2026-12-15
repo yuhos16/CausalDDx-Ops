@@ -9,7 +9,8 @@
     "default_model_root": "/225045038/models",
     "gpu_spec": "8x RTX 4090 48GB",
     "max_session_hours": 72,
-    "ops_root": "/225045038/CausalDDx-Ops"
+    "ops_root": "/225045038/CausalDDx-Ops",
+    "model_inventory_revision": "b55ae117b070d5bf1e2270c211cd02b93d05e852"
   },
   "backbones": [
     "Qwen/Qwen3.5-9B",
@@ -22,7 +23,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0000800",
-  "last_updated_utc": "2026-12-15T06:18:01Z",
+  "last_updated_utc": "2026-12-15T06:18:55Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -209,8 +210,14 @@
   "model_access": {
     "google/medgemma-4b-it": {
       "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
-      "status": "DOWNLOADING",
-      "checked_at_utc": "2026-12-15T06:11:47Z"
+      "status": "verified_download",
+      "checked_at_utc": "2026-12-15T06:18:55Z",
+      "local_path": "/225045038/models/medgemma-4b-it",
+      "tensor_count": 883,
+      "sha256": {
+        "model-00001-of-00002.safetensors": "acd1c5fbeda43edbd93f164edc23844da1cb6136d0af5120c7ece561be8fbd01",
+        "model-00002-of-00002.safetensors": "1bed82e64597da81b1e663c59c4dae77df93edf8af95221054b541225d4f0313"
+      }
     },
     "redlessone/DermLIP_PanDerm-base-w-PubMed-256": {
       "revision": "b455d4ca3b39a742ae9a8ea7d3246216c6d4bf4f",

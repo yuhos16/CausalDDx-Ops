@@ -460,3 +460,7 @@ Including separate prompt and length controls, the executor reconciled 250,060 p
 ## HF authorization restored · 2026-12-15T06:11:47Z
 
 Both official model repositories now permit downloads. DermLIP safetensors and the standalone text config passed hash verification. MedGemma is downloading. The [model inventory](../INVENTORY/SERVER_MODELS.md) supersedes earlier authorization failures. Schedule the missing zero-shot evaluations as soon as the current eight-rank experiments release the GPUs. DermLIP is a two-tower similarity classifier and will receive a separate dermatology-only evaluation. The frozen training cohort remains unchanged.
+
+## Four requested checkpoints available · 2026-12-15T06:18:55Z
+
+Both Qwens, the original MedGemma-4B and DermLIP are present. See [verified paths and hashes](../INVENTORY/SERVER_MODELS.md). The 720 MedThinkVQA prompts all fit the MedGemma 16,384-token evaluation window with the original views intact. The largest structured input has 12,566 tokens. Use both prompt styles at 512 tokens and the same supplementary conditions as the two Qwen runs. Scores remain pending until all shards are complete.
