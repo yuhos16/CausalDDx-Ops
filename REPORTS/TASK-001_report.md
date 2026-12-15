@@ -638,3 +638,20 @@ HuatuoGPT-Vision-7B-Qwen2.5VL MedThinkVQA structured at 512 tokens · 35/720 unp
 HuatuoGPT-Vision-7B-Qwen2.5VL Fitzpatrick17k raw at 512 tokens · 0/3000 unparsed, 0 at cap.
 
 HuatuoGPT-Vision-7B-Qwen2.5VL Fitzpatrick17k structured at 512 tokens · 1/3000 unparsed, 0 at cap, 2995 format-valid.
+
+## 2026-12-15T12:03:27Z · Zero-shot metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| HuatuoGPT-Vision-7B-Qwen2.5VL | SkinCon test_content_grouped | raw | 31008 | 54.59 | – | 15.67 | – | 52.14 | 20.43 | – | – |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | SkinCon test_content_grouped | structured | 31008 | 29.50 | – | 12.05 | – | 24.89 | 14.99 | – | – |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | IU-Xray test_explicit | raw | 607 | 89.13 | – | 33.33 | – | 93.71 | 37.74 | – | – |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | IU-Xray test_explicit | structured | 607 | 21.75 | – | 38.34 | – | 15.65 | 15.93 | – | – |
+
+HuatuoGPT-Vision-7B-Qwen2.5VL SkinCon raw at 512 tokens · 0/31008 unparsed, 0 at cap.
+
+HuatuoGPT-Vision-7B-Qwen2.5VL SkinCon structured at 512 tokens · 233/31008 unparsed, 232 at cap, 25380 format-valid.
+
+HuatuoGPT-Vision-7B-Qwen2.5VL IU-Xray raw at 512 tokens · 0/607 unparsed, 0 at cap.
+
+HuatuoGPT-Vision-7B-Qwen2.5VL IU-Xray structured at 512 tokens · 3/607 unparsed, 3 at cap, 222 format-valid.
