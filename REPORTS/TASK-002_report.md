@@ -327,3 +327,20 @@ Qwen3.5-9B MedThinkVQA structured at 512 tokens · 720/720 unparsed, 1 at cap, 7
 Qwen3.5-9B Fitzpatrick17k raw at 512 tokens · 11/3000 unparsed, 0 at cap.
 
 Qwen3.5-9B Fitzpatrick17k structured at 512 tokens · 982/3000 unparsed, 50 at cap, 2949 format-valid.
+
+### MedThinkVQA structured answer fields
+
+The prompt asks for a single option letter. The first column of counts uses the original parser. For answers it rejected, compare the full answer field with the text of the options in that question after case folding and collapsing whitespace. Duplicate wording can yield multiple matches. This diagnostic reads no answer keys. A match says nothing about correctness. Every rejected answer remains an error in the benchmark.
+
+| Qwen3.5-9B | Letter parsed | No single nonempty field | One text match | Multiple matches | No text match |
+|---|---:|---:|---:|---:|---:|
+| zero | 654 | 66 | 0 | 0 | 0 |
+| q9_sft_open_v1 | 0 | 0 | 302 | 3 | 415 |
+| q9_outcome_open_v1 | 2 | 1 | 381 | 3 | 333 |
+| q9_occlusion_open_v1 | 17 | 13 | 302 | 2 | 386 |
+| q9_fullstep_open_v1 | 0 | 1 | 396 | 3 | 320 |
+
+[Audit script](https://github.com/yuhos16/CausalDDx/blob/main/scripts/audit_choice_text.py). Local count and prediction digests are in `/225045038/CausalDDx/outputs/choice_text_open.json`.
+
+
+The original zero-shot and SFT score files predate some answer counters. The first diagnostic pass raised `KeyError: 'missing_answer'`. The audit now replays the same parser on every saved output and checks all previously recorded counters. The tests passed in both environments (217 each).

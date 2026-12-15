@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-15T21:37:55Z",
+  "last_updated_utc": "2026-12-15T21:41:02Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -476,6 +476,14 @@
           "path": "REPORTS/TASK-002_execution.md",
           "sha256": "ad0541d5a50010aa78305ab939112532e0c21da87bf8c69e3fe8f919e51c19a9"
         }
+      },
+      "choice_text_diagnostic": {
+        "sha256": "04a7dcc6ff2bb67cc3a1c3fb9a763f7250b88317e4e9182a11130306cc030b11",
+        "file": "/225045038/CausalDDx/outputs/choice_text_open.json",
+        "runs": 5,
+        "answers": 3600,
+        "used_answer_key": false,
+        "benchmark_scores_changed": false
       }
     },
     {
@@ -1860,6 +1868,6 @@
     "last_step": 2000,
     "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0002000",
     "active_status": "IN_PROGRESS",
-    "last_updated_utc": "2026-12-15T21:37:55Z"
+    "last_updated_utc": "2026-12-15T21:41:02Z"
   }
 }
