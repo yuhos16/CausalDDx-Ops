@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0001800",
-  "last_updated_utc": "2026-12-15T14:49:22Z",
+  "last_updated_utc": "2026-12-15T14:50:53Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -525,7 +525,71 @@
           "status": "COMPLETED",
           "operator_sha256": "722d0700c75ebbf0ec8e265f4c84e0d9b3590f183f1d418df550ae444ddf017f",
           "operator_parameters": 85246081,
-          "optimizer_shards_verified": 8
+          "optimizer_shards_verified": 8,
+          "frozen_reference": "/225045038/CausalDDx/checkpoints/q4_align_open_v1/step_0002235/frozen_reference.json",
+          "frozen_reference_sha256": "dcddfd54cc2c91d2aae94b49af53fa6f9f69953a33cee7f52391e739c92cd5a9",
+          "operator_audit_path": "/225045038/CausalDDx/outputs/q4_align_open_v1_audit/audit.json",
+          "operator_audit_sha256": "1fb827be97ea8b2071ebacb39e18b52b166daa8b0c8e4707e286742cc56c668e",
+          "probe_sha256": "7ff0985b71680cd5c62ef9e0b781fb0ca3cb1930a6d7f30f3dca63e24ddd2138",
+          "threshold_checks": {
+            "seen_flip_gt_80": false,
+            "seen_preservation_gt_92": true,
+            "overall_preservation_gt_92": true
+          },
+          "threshold_result": "FAIL",
+          "frozen_replay": {
+            "cases": 515,
+            "world": 8,
+            "tokens": 40464,
+            "max_abs": 0.0,
+            "sha256": "78a46a496db7fd7786370907c67854cc4b879b59abe4044764572c7f20ade330"
+          },
+          "restricted_audit": {
+            "path": "/225045038/CausalDDx/outputs/q4_align_open_v1_audit/audit_exclusions.json",
+            "sha256": "d1c50787e99e5d577d4faf270b4a30881822187a1d8d45fe112fb94639dd7698",
+            "lock_sha": "b4f0d1ca77e7be97cee798fd23b613f3d4b9dd83873f61e29a99a0c5b49fdcca",
+            "edits": 28896,
+            "localizations": 12571,
+            "seen_flip": 0.0,
+            "heldout_flip": 0.0,
+            "preservation": 1.0,
+            "joint_success": 0.0,
+            "pointing": 0.014000477288998489,
+            "iou": 0.04801225902049676,
+            "threshold_result": "FAIL"
+          },
+          "effective_edits": {
+            "edits": 31008,
+            "unchanged_edits": 30179,
+            "valid_tokens": 5308848,
+            "zero_gate_tokens": 0,
+            "proposed_tokens": 5308848,
+            "unchanged_despite_delta": 5307927,
+            "changed_tokens": 921,
+            "changed_coordinates": 921,
+            "total_coordinates": 13590650880,
+            "gate_mean": 1.2046265564570138e-10,
+            "gate_max": 7.566995918750763e-10
+          },
+          "coordinate_replay": {
+            "path": "/225045038/CausalDDx/outputs/q4_align_open_v1_audit/coordinate_replay.json",
+            "sha256": "bbc348df1a5ed4bb8d1d8327e7f9bfc388cbff4dc207bf64f65cfe384e457bb9",
+            "operator": "722d0700c75ebbf0ec8e265f4c84e0d9b3590f183f1d418df550ae444ddf017f",
+            "probe": "7ff0985b71680cd5c62ef9e0b781fb0ca3cb1930a6d7f30f3dca63e24ddd2138",
+            "model": "qwen3_5_4b",
+            "run": "q4_align_open_v1",
+            "audit": "1fb827be97ea8b2071ebacb39e18b52b166daa8b0c8e4707e286742cc56c668e",
+            "images": 646,
+            "input_zeros": 3,
+            "min_abs_nonzero": 4.656612873077393e-10,
+            "affected_images": 20,
+            "replayed_images": 40,
+            "replayed_batches": 20,
+            "max_abs_change": 5.820766091346741e-11,
+            "from_zero": 144,
+            "from_nonzero": 777,
+            "changed_edits": 829
+          }
         },
         "mg4_align_open_v1": {
           "last_step": 1800,
@@ -838,6 +902,172 @@
             },
             "changed_edits": 0
           }
+        },
+        "q4_align_open_v1": {
+          "50": {
+            "path": "/225045038/CausalDDx/outputs/q4_align_open_v1_audit/paired_0000050/gate_validation.json",
+            "sha256": "f72edf393d72716f82c04341d2e882e24b43b5475dfc1e2c65af6247a6ad92a5",
+            "operator": "dd05a709bbeacf5e5ea11e782e2ecbd899d66ce45907adccabaa264273b8c7e8",
+            "paired": {
+              "all": {
+                "n": 12274,
+                "internal_before": 1578,
+                "independent_before": 11614,
+                "both_margins": 0,
+                "both_correct": 1309,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "inject": {
+                "n": 11402,
+                "internal_before": 970,
+                "independent_before": 10992,
+                "both_margins": 0,
+                "both_correct": 882,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "erase": {
+                "n": 872,
+                "internal_before": 608,
+                "independent_before": 622,
+                "both_margins": 0,
+                "both_correct": 427,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              }
+            },
+            "changed_edits": 3308
+          },
+          "745": {
+            "path": "/225045038/CausalDDx/outputs/q4_align_open_v1_audit/paired_0000745/gate_validation.json",
+            "sha256": "17651614b24b10b3251ebd116d82dd98f4e0c5967934bb0ab6ca3e5f3378d12f",
+            "operator": "0f606ad1c15e3fa70e9cb3a7beff1d2b472c0b96e9ee27e99ce569fee0d61402",
+            "paired": {
+              "all": {
+                "n": 12274,
+                "internal_before": 1598,
+                "independent_before": 11614,
+                "both_margins": 0,
+                "both_correct": 1322,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "inject": {
+                "n": 11402,
+                "internal_before": 914,
+                "independent_before": 10992,
+                "both_margins": 0,
+                "both_correct": 834,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "erase": {
+                "n": 872,
+                "internal_before": 684,
+                "independent_before": 622,
+                "both_margins": 0,
+                "both_correct": 488,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              }
+            },
+            "changed_edits": 675
+          },
+          "1490": {
+            "path": "/225045038/CausalDDx/outputs/q4_align_open_v1_audit/paired_0001490/gate_validation.json",
+            "sha256": "e7b55dee5aedbb9cc330bde931018d78a50149427eecd06085761f973a8ecc87",
+            "operator": "3e5090c30cbc15fd62fdb34acd57bd60f308dac4dc4d59882b05df0862a71749",
+            "paired": {
+              "all": {
+                "n": 12274,
+                "internal_before": 1597,
+                "independent_before": 11614,
+                "both_margins": 0,
+                "both_correct": 1322,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "inject": {
+                "n": 11402,
+                "internal_before": 912,
+                "independent_before": 10992,
+                "both_margins": 0,
+                "both_correct": 833,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "erase": {
+                "n": 872,
+                "internal_before": 685,
+                "independent_before": 622,
+                "both_margins": 0,
+                "both_correct": 489,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              }
+            },
+            "changed_edits": 215
+          },
+          "2235": {
+            "path": "/225045038/CausalDDx/outputs/q4_align_open_v1_audit/paired_0002235/gate_validation.json",
+            "sha256": "3e781e8e4c4705c7cfe42a6e6ccfa8c406622e75fbe7f160cb7fcda9f3098b61",
+            "operator": "722d0700c75ebbf0ec8e265f4c84e0d9b3590f183f1d418df550ae444ddf017f",
+            "paired": {
+              "all": {
+                "n": 12274,
+                "internal_before": 1595,
+                "independent_before": 11614,
+                "both_margins": 0,
+                "both_correct": 1320,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "inject": {
+                "n": 11402,
+                "internal_before": 910,
+                "independent_before": 10992,
+                "both_margins": 0,
+                "both_correct": 831,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "erase": {
+                "n": 872,
+                "internal_before": 685,
+                "independent_before": 622,
+                "both_margins": 0,
+                "both_correct": 489,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              }
+            },
+            "changed_edits": 108
+          }
         }
       }
     }
@@ -847,23 +1077,23 @@
   "current_run": "mg4_align_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T14:49:07.796000+00:00",
+    "sample_end_utc": "2026-12-15T14:50:47.906000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 65.557,
-    "min_last_hour_pct": 98.24,
+    "min_last_hour_pct": 97.577,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T14:49:17.919000+00:00",
+    "sample_end_utc": "2026-12-15T14:50:57.857000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 66.561,
-    "min_last_hour_pct": 98.413,
+    "min_last_hour_pct": 97.961,
     "longest_below_s": 169.45,
     "max_gaps": 0
   },
