@@ -126,33 +126,33 @@ The step 800 PEFT files passed a CPU load through the installed vLLM Qwen3.5 map
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T07:16:23 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T07:20:43 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 81.74 | 69.96 | 83.69 | 7.17 | 88.03 | 0 |
-| 1 | 82.51 | 71.52 | 84.58 | 7.33 | 88.17 | 0 |
-| 2 | 82.44 | 72.45 | 83.13 | 7.33 | 88.02 | 0 |
-| 3 | 82.51 | 71.80 | 82.37 | 7.17 | 88.28 | 0 |
-| 4 | 84.13 | 70.28 | 89.29 | 7.33 | 78.30 | 0 |
-| 5 | 85.27 | 69.86 | 92.11 | 7.17 | 72.19 | 0 |
-| 6 | 84.71 | 71.48 | 91.98 | 7.17 | 78.26 | 0 |
-| 7 | 85.01 | 71.45 | 92.22 | 7.33 | 68.92 | 0 |
+| 0 | 81.73 | 69.96 | 84.18 | 7.17 | 88.08 | 0 |
+| 1 | 82.46 | 71.52 | 84.23 | 7.33 | 88.22 | 0 |
+| 2 | 82.39 | 72.45 | 83.66 | 7.33 | 88.07 | 0 |
+| 3 | 82.52 | 71.80 | 82.59 | 7.17 | 88.33 | 0 |
+| 4 | 84.18 | 70.28 | 89.74 | 7.33 | 78.35 | 0 |
+| 5 | 85.33 | 69.86 | 92.36 | 7.17 | 72.28 | 0 |
+| 6 | 84.76 | 71.48 | 92.30 | 7.17 | 78.31 | 0 |
+| 7 | 85.06 | 71.45 | 92.38 | 7.33 | 68.92 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T07:16:25 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T07:20:45 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 26,921 | 84.28 | 75.83 | 83.34 | 164.14 | 0 |
-| 1 | 26,921 | 85.28 | 77.79 | 83.71 | 140.12 | 0 |
-| 2 | 26,921 | 85.88 | 78.75 | 83.56 | 141.12 | 0 |
-| 3 | 26,921 | 84.93 | 77.31 | 83.14 | 141.12 | 0 |
-| 4 | 26,921 | 88.22 | 81.01 | 90.15 | 110.08 | 0 |
-| 5 | 26,921 | 89.17 | 81.92 | 91.54 | 109.08 | 0 |
-| 6 | 26,921 | 88.95 | 80.99 | 91.71 | 110.08 | 0 |
-| 7 | 26,921 | 89.46 | 82.22 | 91.52 | 119.65 | 0 |
+| 0 | 27,180 | 84.26 | 75.83 | 83.39 | 164.14 | 0 |
+| 1 | 27,180 | 85.27 | 77.79 | 83.84 | 140.12 | 0 |
+| 2 | 27,180 | 85.88 | 78.75 | 83.62 | 141.12 | 0 |
+| 3 | 27,180 | 84.93 | 77.31 | 83.44 | 141.12 | 0 |
+| 4 | 27,180 | 88.26 | 81.01 | 90.72 | 110.08 | 0 |
+| 5 | 27,180 | 89.20 | 81.92 | 91.87 | 109.08 | 0 |
+| 6 | 27,180 | 88.98 | 80.99 | 92.16 | 110.08 | 0 |
+| 7 | 27,180 | 89.49 | 82.22 | 91.97 | 119.65 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
@@ -1131,3 +1131,9 @@ Both official model repositories now permit downloads. DermLIP safetensors and t
 Finish and evaluate the original occlusion control first. Insert the newly authorized MedGemma zero-shot and DermLIP cosine baselines, then a single MedGemma frozen feature pass, before the prespecified full-observation control. Results for those two newly available models belong to [TASK-001](TASK-001_report.md). No training data, schedule, reward definition or starting weights have changed.
 
 The original MedGemma has 476 LoRA tensors spanning all 34 layers and 59,604,992 adapter parameters. The standalone scaled concept embeddings agree exactly with the language model on four test names. A real-weight BF16 CPU check on one single-view and one two-view validation example found zero maximum absolute difference for both the projected tokens and the language hidden states. Tokenization matched the native multimodal template for 24 training and 16 validation cases. The 47,651 training rows encode to 20,218,389 tokens with maximum length 727. The 515 validation rows have 278,923 tokens with maximum length 717. GPU smoke training and the final audit remain pending for TASK-003.
+
+## Interim check of the positive reward · update 1,200
+
+The recent higher positive mean motivated a check for concentrated scores. At 13 saved queues through step 1,200 we re-evaluated 3,328 sampled responses from 416 prompt groups. Counts and raw means for the applied body range reconciled with the consumed updates for both polarities. Of 5,426 positive spans, 6 have absolute differences above 0.1. The median magnitude is 1.19209e-07 and the maximum is 11.9404.
+
+The 55 largest magnitudes account for 99.992% of the absolute score total and 12.114% of the absolute standardized advantages on those same observations. Including the concept and status on the same saved responses, the corresponding shares for that range's own largest scores are 4.373% and 1.707%. This motivates reporting both raw and standardized concentrations. The observations are training data, the later arm has yet to run and these shares do not measure policy gradients. No optimizer settings changed. See code revision `eea2baa` for the definitions.
