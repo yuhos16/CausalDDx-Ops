@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-15T20:30:21Z",
+  "last_updated_utc": "2026-12-15T20:46:48Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -242,31 +242,31 @@
           }
         },
         "q9_fullstep_open_v1": {
-          "last_step": 1727,
+          "last_step": 1800,
           "total_steps": 2000,
-          "latest": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0001727",
+          "latest": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0001800",
           "best": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0000186",
-          "adapter_sha256": "7cd0a7501a7778dfba338e9648dcb2aa93025315f48c360b6f01b85b0dcd884a",
+          "adapter_sha256": "5216d5b7cabaf56207c0371e72feb8c2e950b89fc5551bbcb2e41275094262a6",
           "status": "IN_PROGRESS",
           "observation_span": "full",
           "reference_micro": 2,
           "split_reference": true,
           "balance_long_rollouts": true,
           "reference_placement": {
-            "pairs_four_slots": 118,
-            "pairs_five_slots": 373,
+            "pairs_four_slots": 150,
+            "pairs_five_slots": 393,
             "placement_checks": 8
           },
-          "verified_prompt_groups": 55264,
-          "verified_samples": 442112,
-          "prompt_sequence_sha256": "412b6999b9025dbf68d2636f53e3766d640636408ecb954babd0debcc1f9f5a8",
+          "verified_prompt_groups": 57600,
+          "verified_samples": 460800,
+          "prompt_sequence_sha256": "e21468bfdfb7830a58474d276656c667092d7b0837867009027c4fcc77ea2248",
           "queued_shards": 4,
           "sft_sha256": "fca01d731da4ebb53ef0a345e76d96404486d28e6c9c9407b5ca106ebe675aa9",
           "training_validation": {
-            "checked_calls": 6137,
-            "n_checkpoints": 19,
+            "checked_calls": 6460,
+            "n_checkpoints": 20,
             "path": "/225045038/CausalDDx/outputs/q9_fullstep_open_v1_validation_live.json",
-            "sha256": "f66900461c3ff4e6731c76f909df5f3a4c86e99920915cd5b5e7961edfa9127d"
+            "sha256": "70c0d08e38c7eff5ec4bc447cf893b846ba12ac03cca74aa5ac8720218b595fe"
           },
           "optimizer_shards_verified": 4
         }
@@ -1377,23 +1377,23 @@
   "current_run": "mg4_align_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T20:30:19.685000+00:00",
+    "sample_end_utc": "2026-12-15T20:46:49.963000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 65.557,
-    "min_last_hour_pct": 82.637,
+    "min_last_hour_pct": 83.629,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T20:30:32.307000+00:00",
+    "sample_end_utc": "2026-12-15T20:46:59.420000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 66.561,
-    "min_last_hour_pct": 82.604,
+    "min_last_hour_pct": 83.081,
     "longest_below_s": 239.12,
     "max_gaps": 0
   },
@@ -1834,9 +1834,9 @@
     "active_task": "TASK-002",
     "current_run": "q9_fullstep_open_v1",
     "started_utc": "2026-12-15T15:01:30Z",
-    "last_step": 1727,
-    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0001727",
+    "last_step": 1800,
+    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0001800",
     "active_status": "IN_PROGRESS",
-    "last_updated_utc": "2026-12-15T20:30:21Z"
+    "last_updated_utc": "2026-12-15T20:46:48Z"
   }
 }
