@@ -23,7 +23,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0001703",
-  "last_updated_utc": "2026-12-15T09:10:48Z",
+  "last_updated_utc": "2026-12-15T09:27:19Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -200,23 +200,23 @@
   "current_run": "q9_occlusion_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T09:10:45.085000+00:00",
+    "sample_end_utc": "2026-12-15T09:27:15.654000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 69.862,
-    "min_last_hour_pct": 73.733,
+    "min_last_hour_pct": 74.705,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T09:10:54.897000+00:00",
+    "sample_end_utc": "2026-12-15T09:27:22.281000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 72.931,
-    "min_last_hour_pct": 74.88,
+    "min_last_hour_pct": 75.174,
     "longest_below_s": 164.14,
     "max_gaps": 0
   },
@@ -443,6 +443,99 @@
           }
         }
       }
+    },
+    "training_filter": {
+      "registered_utc": "2026-12-15T09:27:19Z",
+      "cohort": "train_filtered_v1",
+      "code": "bc47ac2",
+      "manifest": "/225045038/CausalDDx/data/corpus_train_filtered_v1/manifest.json",
+      "manifest_sha": "6b80c4fa9d8e8428f36d5dc9420cdbc50c09c5f0e0be7adeb3f86f4e5782f966",
+      "train": {
+        "count": 47372,
+        "sha256": "538fb7d6c68235ecf650ccaaaf5df61d64f03d6cfbcfc741f24806043e9eb0ca",
+        "source_counts": {
+          "Derm1M": 44935,
+          "SkinCon": 1968,
+          "IU-Xray": 469
+        },
+        "observations": {
+          "present": 82931,
+          "absent": 5438
+        }
+      },
+      "train_paths": 47841,
+      "validation": 515,
+      "training_exclusions": {
+        "original_sha256": "4919413e07ab930e66d5ba40eae90f3decfb8fe3e2fddb1aa0c058104252d4c7",
+        "lock_sha": "b4f0d1ca77e7be97cee798fd23b613f3d4b9dd83873f61e29a99a0c5b49fdcca",
+        "source_paths": "8f9ad8a1e79e79c9c58f62d97893574e2d23ad3506501825ffb843833fe8cc60",
+        "unfiltered_validation": "65ee257a1913fb5a9cfae52d025181af70306244903cfe181224c8d10a9a7c4b",
+        "excluded_views": 280,
+        "excluded_cases": 279,
+        "excluded_sources": {
+          "Derm1M": 65,
+          "SkinCon": 213,
+          "IU-Xray": 1
+        },
+        "excluded_sha256": "cb1d34b7eb56b41aa94ed28ea48d946362d0da9e04d4574b98b05f3fabd51114",
+        "searches": [
+          {
+            "iteration": 1,
+            "training_views": 47844,
+            "training_descriptors": 4650108,
+            "replaced_winners": 360072,
+            "comparisons": 209056709259,
+            "candidates": 18637,
+            "geometry_rechecked": 761,
+            "new_pairs": 3,
+            "audit_sha256": "69b46d545b6dd568c6714f2d3231264dcbba3c1532bd670b42465f6403b913f5"
+          },
+          {
+            "iteration": 2,
+            "training_views": 47841,
+            "training_descriptors": 4649828,
+            "replaced_winners": 363614,
+            "comparisons": 211105163747,
+            "candidates": 18629,
+            "geometry_rechecked": 755,
+            "new_pairs": 0,
+            "audit_sha256": "608ccd8169292934c1e5eb98081fb0f0b28415412c21c41e390be39a0781d679"
+          }
+        ],
+        "patient_independence_verified": false
+      },
+      "followup_lock": "/225045038/CausalDDx/data/preflight/transforms/training_filter_v1/evaluation_exclusions.json",
+      "followup_lock_sha": "ff84a2dd59f01537ba935f0179ccbf399c31ee47da4c5857bb4551d631e5accd",
+      "patient_independence_verified": false,
+      "report": "REPORTS/TASK-002_filtered.md",
+      "status": "PREPARED",
+      "scope": "Separate matched training after the dispatched queue and the predeclared sensitivity run. Keep all earlier results and the original evaluation denominators.",
+      "planned_runs": [
+        "q9_sft_filtered_v1",
+        "q9_outcome_filtered_v1",
+        "q9_occlusion_filtered_v1"
+      ],
+      "runs": {},
+      "followup_scores": {
+        "Zero-shot Qwen3.5-4B": {
+          "path": "/225045038/CausalDDx/outputs/zero/qwen3_5_4b/exclusion_followup.json",
+          "sha256": "3e2d08d9c9f4b4ca8539b83af609d958ee98b3936376b22060d406c10f025ebe"
+        },
+        "Zero-shot Qwen3.5-9B": {
+          "path": "/225045038/CausalDDx/outputs/zero/qwen3_5_9b/exclusion_followup.json",
+          "sha256": "dfd4b9772a92f1fad40e712275d488937a90290d0b2b5fe0c05a6c3874d7dd2d"
+        },
+        "SFT-Only Qwen3.5-9B": {
+          "path": "/225045038/CausalDDx/outputs/q9_sft_open_v1_eval/qwen3_5_9b/exclusion_followup.json",
+          "sha256": "22d858a92ad8607d2f03819db2b1da9025370abc90e78d90b808d4108fbc8034"
+        },
+        "Outcome-GRPO Qwen3.5-9B": {
+          "path": "/225045038/CausalDDx/outputs/q9_outcome_open_v1_eval/qwen3_5_9b/exclusion_followup.json",
+          "sha256": "54cdf8dc212642226aa7cc792a5ca15a2a546902e4875cbb6f8e85b3291c57e2"
+        }
+      },
+      "followup_rows": 8,
+      "largest_followup_delta_pp": 0.04067860116131783
     }
   }
 }

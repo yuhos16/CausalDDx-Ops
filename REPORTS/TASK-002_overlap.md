@@ -10,6 +10,8 @@ The locked 47,651-example training cohort is unchanged. Of 515 validation cases,
 
 The selection digest is `b4f0d1ca77e7be97cee798fd23b613f3d4b9dd83873f61e29a99a0c5b49fdcca`. This file collects the independently recomputed results.
 
+**Further image review.** The training-side search identified one additional Fitzpatrick17k test image. The first evaluation-side selection remains locked at 2,754 images. A [follow-up](TASK-002_overlap.md#additional-fitzpatrick17k-exclusion) separately checks 2,753. The [training-side sensitivity analysis](TASK-002_filtered.md) preserves all original held-out inputs while removing 279 training cases.
+
 ## Texture agreement on flagged images
 
 We checked how much of each flagged image agrees with the training view. Of the 335 pairs with geometric support, 309 had matching texture in at least one tenth of the tiles and 204 in at least half. The additional unresolved pair lacks a reliable transform and remains excluded. Shifting the normalized textures by half a tile along both axes left 48 pairs with at least one matching tile and none above the 10% threshold. This is a descriptive check on retrieved pairs. It does not estimate the false positive rate of the search. The selection was frozen before this check and has not changed.
@@ -141,3 +143,20 @@ Each cell gives **original → retained** in percent. The numbers in the heading
 | Qwen3.5-9B | Outcome-GRPO | structured | 3.507 → 3.500 | 8.816 → 8.812 | 17.178 → 17.174 |
 
 The [inventory](../INVENTORY/DATASETS.md) records search coverage and the review thresholds. The complete input and output digests are in the local analysis files listed in [STATE.json](../STATE.json). Both analyses describe the same underlying experiments. An image screen cannot certify that separate people were evaluated.
+
+## Additional Fitzpatrick17k exclusion
+
+The [training-side search](TASK-002_filtered.md) uncovered one further test image. After the first geometric review, the original 3,000 cases fell to 2,754. The follow-up removes this additional case, leaving 2,753. The other endpoints retain exactly their earlier membership. Both selections are frozen. Predictions are identical across the two analyses. The second selection has SHA-256 `ff84a2dd59f01537ba935f0179ccbf399c31ee47da4c5857bb4551d631e5accd`. Across these 8 rows the largest absolute metric change is 0.04068 percentage points.
+
+Each entry shows the first restricted score followed by the second, in percent.
+
+| Model and method | Prompt | Accuracy | Balanced accuracy | Macro-F1 | Malignant sensitivity |
+|---|---|---:|---:|---:|---:|
+| Zero-shot Qwen3.5-4B | raw | 73.8199 → 73.8104 | 73.8340 → 73.8210 | 73.5878 → 73.5762 | 64.1044 → 64.0784 |
+| Zero-shot Qwen3.5-4B | structured | 71.8591 → 71.8489 | 71.8721 → 71.8586 | 71.7430 → 71.7307 | 62.9442 → 62.9173 |
+| Zero-shot Qwen3.5-9B | raw | 73.3842 → 73.4108 | 73.4094 → 73.4297 | 72.5681 → 72.5950 | 56.0551 → 56.0958 |
+| Zero-shot Qwen3.5-9B | structured | 68.8090 → 68.7977 | 68.8285 → 68.8123 | 71.0181 → 71.0034 | 55.4025 → 55.3701 |
+| SFT-Only Qwen3.5-9B | raw | 70.4430 → 70.4323 | 70.4078 → 70.4059 | 68.6763 → 68.6694 | 94.6338 → 94.6299 |
+| SFT-Only Qwen3.5-9B | structured | 37.5817 → 37.5954 | 37.6292 → 37.6310 | 38.9952 → 38.9983 | 4.9311 → 4.9347 |
+| Outcome-GRPO Qwen3.5-9B | raw | 74.9818 → 74.9728 | 74.9712 → 74.9648 | 75.0038 → 74.9960 | 82.3060 → 82.2932 |
+| Outcome-GRPO Qwen3.5-9B | structured | 42.9557 → 42.9713 | 43.0073 → 43.0100 | 43.4652 → 43.4698 | 7.4692 → 7.4746 |
