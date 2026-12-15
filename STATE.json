@@ -21,9 +21,9 @@
     "MIMIC-CXR"
   ],
   "active_task": "TASK-003",
-  "active_status": "IN_PROGRESS",
+  "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-15T15:00:52Z",
+  "last_updated_utc": "2026-12-15T15:01:15Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -415,7 +415,7 @@
     {
       "id": "TASK-003",
       "file": "TASKS/003_stage1_latent_counterfactual_align.md",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "started_utc": "2026-12-15T12:17:00Z",
       "report": "REPORTS/TASK-003_report.md",
       "full_matrix_complete": false,
@@ -1299,7 +1299,34 @@
             "changed_edits": 11402
           }
         }
-      }
+      },
+      "attention_sensitivity": {
+        "q9_align_open_v1": {
+          "path": "/225045038/CausalDDx/outputs/q9_align_open_v1_audit/attention_ties.json",
+          "sha256": "065ae82700631361820cf9ce945140111dc979b4e0eb2e113a5db398ec7dd211"
+        },
+        "q4_align_open_v1": {
+          "path": "/225045038/CausalDDx/outputs/q4_align_open_v1_audit/attention_ties.json",
+          "sha256": "14154ac10d2ea3ac0f619e6f2e959751442a2a440ea44fcabe9e7f40102d0c24"
+        },
+        "mg4_align_open_v1": {
+          "path": "/225045038/CausalDDx/outputs/mg4_align_open_v1_audit/attention_ties.json",
+          "sha256": "e9b0b5d03327186f299f86b5c9596c52e3de62ad5c6c276993549e2533282ce9"
+        }
+      },
+      "completed_utc": "2026-12-15T15:01:15Z",
+      "completion_scope": "Three final frozen references, independent eight-rank replay, SkinCon seen and unseen intervention audit and VGMED positive localization on the available cohort.",
+      "gate_pass_backbones": [],
+      "operator_rows": 36,
+      "tested_edits": 93024,
+      "positive_localizations": 37722,
+      "local_figure_manifest": "/225045038/CausalDDx/outputs/figures/stage1_probes.json",
+      "restricted_figure_manifest": "/225045038/CausalDDx/outputs/figures/stage1_probes_restricted.json",
+      "gate_figure_manifest": "/225045038/CausalDDx/outputs/figures/stage1_gates.json",
+      "restricted_edits": 86688,
+      "restricted_localizations": 37713,
+      "restricted_gate_pass_backbones": [],
+      "code_revision": "1a403f68de261420ecd8c9e30a8043dbafc479dd"
     }
   ],
   "notes": "Controller initialized CausalDDx and queued Tasks 001-003. Executor should run Task 001 immediately, verify all 3 backbones, and pipeline into Task 002.",
@@ -1307,23 +1334,23 @@
   "current_run": "mg4_align_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T15:00:48.190000+00:00",
+    "sample_end_utc": "2026-12-15T15:01:08.192000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 65.557,
-    "min_last_hour_pct": 91.856,
+    "min_last_hour_pct": 91.301,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T15:00:57.414000+00:00",
+    "sample_end_utc": "2026-12-15T15:01:18.427000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 66.561,
-    "min_last_hour_pct": 91.815,
+    "min_last_hour_pct": 91.235,
     "longest_below_s": 169.45,
     "max_gaps": 0
   },
@@ -1350,10 +1377,7 @@
       }
     }
   },
-  "next_runs": [
-    "q9_fullstep_open_v1",
-    "q9_fullstep_open_v1_eval"
-  ],
+  "next_runs": [],
   "split_integrity": {
     "checked_utc": "2026-12-15T08:09:38Z",
     "screen": "584 crop and orientation comparisons per path pair",

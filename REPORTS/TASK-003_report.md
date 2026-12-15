@@ -1,5 +1,89 @@
 # TASK-003 · Stage 1 alignment and independent probe audit
 
+## Final audit on the available data
+
+All three models completed the 50-step checkpoint and restart, 2,235 optimizer updates, and independent eight-rank validation replay on 515 cases. Each audit tested 31,008 individual edits across 646 SkinCon images and 12,574 positive VGMED queries. The thresholds use the original point estimates. Completion records the measurements, including failures.
+
+| Backbone | Seen flip % | Held-out flip % | Pooled preservation % | Joint success % | Thresholds |
+|---|---:|---:|---:|---:|---|
+| Qwen3.5-9B | 0.00 | 0.00 | 100.00 | 0.00 | FAIL |
+| Qwen3.5-4B | 0.00 | 0.00 | 100.00 | 0.00 | FAIL |
+| MedGemma-4B | 0.00 | 0.00 | 100.00 | 0.00 | FAIL |
+
+| Backbone | Unchanged edits | Changed tokens / valid | Changed coordinates / total | Mean gate | Max gate |
+|---|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | 30,864 / 31,008 | 144 / 5,308,848 | 144 / 21,745,041,408 | 1.264e-23 | 1.166e-22 |
+| Qwen3.5-4B | 30,179 / 31,008 | 921 / 5,308,848 | 921 / 13,590,650,880 | 1.205e-10 | 7.567e-10 |
+| MedGemma-4B | 2,004 / 31,008 | 42,204 / 7,938,048 | 101,977,295 / 20,321,402,880 | 0.004996 | 1 |
+
+Preservation includes edits that change no visual features. A high preservation score alone cannot demonstrate selective editing. In the identity case, the two equally weighted hinge losses add to 0.3 when the score is within the margin. Their sum can stay flat even if neither edit direction works.
+
+0 of 3 backbones cleared both thresholds of greater than 80% seen target flips and greater than 92% pooled co-occurring preservation. The current references do not meet the requested gate. Review the directional rates and probe discrimination before any Stage 2 use.
+
+Joint success counts an eligible change to the target with every other originally detected positive retained. It conditions on a correct target and at least one detected positive peer. The detailed tables separate erasure and injection, supported denominators, per-concept transfer, uncertainty, and changes relative to controls.
+
+| Backbone | Pointing % | Center % | Mean IoU % | Full frame % |
+|---|---:|---:|---:|---:|
+| Qwen3.5-9B | 22.32 | 19.80 | 4.89 | 4.80 |
+| Qwen3.5-4B | 1.40 | 19.80 | 4.80 | 4.80 |
+| MedGemma-4B | 0.41 | 19.80 | 0.02 | 4.80 |
+
+### Results after excluding potential image matches
+
+The restricted analysis retains 28,896 edits on 602 SkinCon images and 12,571 VGMED queries per backbone. Interpret this analysis alongside the original gate. The screening method can flag shared graphics or miss related images. Patient-level independence cannot be established from these files. We used the final fixed step, with no selection by validation scores. The 515 validation cases include 17 potential matches.
+
+| Backbone | Seen flip % | Held-out flip % | Preservation % | Joint success % | Pointing % | IoU % | Thresholds |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Qwen3.5-9B | 0.00 | 0.00 | 100.00 | 0.00 | 22.31 | 4.89 | FAIL |
+| Qwen3.5-4B | 0.00 | 0.00 | 100.00 | 0.00 | 1.40 | 4.80 | FAIL |
+| MedGemma-4B | 0.00 | 0.00 | 100.00 | 0.00 | 0.41 | 0.02 | FAIL |
+
+### Training and replay
+
+| Backbone | Operator parameters | Validation SFT | Validation total | Replay max abs. error | Train hours |
+|---|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | 218,182,657 | 0.071494 | 0.369891 | 0 | 1.013 |
+| Qwen3.5-4B | 85,246,081 | 0.071543 | 0.369993 | 0 | 1.448 |
+| MedGemma-4B | 85,246,081 | 0.073282 | 0.128466 | 0 | 1.526 |
+
+Validation SFT weights by supervised tokens. Total uses the case-weighted mean of the joint objective across validation batches. Hours cover training, validation and earlier checkpoint saves across both launches. The per-backbone sections include the complete component trajectories and frozen reference hashes.
+
+Derm7pt still requires separate access. SkinCon groups use image content because patient identifiers are unavailable. VGMED supplies no independently verified negative regions, so the negative localization scores remain unavailable. The controller can review the three frozen references and the gate results before dispatching further training.
+
+Local intervention figure files are in `/225045038/CausalDDx/outputs/figures/stage1_probes*`. The adjacent `stage1_gates` figure compares the first 50 training steps with the validation gate outputs. Reproduce them with `python scripts/plot_diagnostics.py operators restricted gates`. See the [runbook](https://github.com/yuhos16/CausalDDx/blob/main/docs/STAGE1_EXECUTION.md) and [leaderboard](../METRICS/leaderboard.csv).
+
+### Final validation comparison
+
+The following results are for the 38 seen validation findings. The internal score and the independent linear probe both had to agree with the original label. A joint flip requires both to switch on the same target. Counting only an internal flip could overstate transfer to the external probe.
+
+| Model | Direction | Both initially correct / total | Internal flips | Probe flips | Joint flips |
+|---|---|---:|---:|---:|---:|
+| Qwen3.5-9B | Erase | 418 / 872 | 0 | 0 | 0 |
+| Qwen3.5-9B | Inject | 3,193 / 11,402 | 0 | 0 | 0 |
+| Qwen3.5-4B | Erase | 489 / 872 | 0 | 0 | 0 |
+| Qwen3.5-4B | Inject | 831 / 11,402 | 0 | 0 | 0 |
+| MedGemma-4B | Erase | 0 / 872 | 0 | 0 | 0 |
+| MedGemma-4B | Inject | 10,987 / 11,402 | 10,955 | 0 | 0 |
+
+MedGemma correctly signed 11,396 of 11,402 absent targets but none of the 872 present targets before editing. This leaves no eligible erasures for the matched analysis. On eligible injections its internal score changed sign 10,955 times out of 10,987, with zero independent flips. The margin objective alone gives a misleading impression of transfer. Preserve the negative results and review the loss and edit mechanism before using these references for a causal reward.
+
+
+### Sensitivity to tied attention peaks
+
+This exploratory check followed the Qwen3.5-4B result. We verified the primary scores against the original saved maps. The first peak is the primary row-major choice. The equal-peaks column gives the expected hit rate when choosing uniformly among cells with the exact maximum. The grid column uses all cells. The difference is equal peaks minus first peak in percentage points with 10,000 paired image resamples. The all-cells column counts maps where every cell reached half the maximum. The full-box column counts maps whose half-peak bounding rectangle spanned the image. Full rectangles may include gaps. None of these controls changes the primary metric.
+
+| Cohort | Model | Tied / total | All cells | Full box | First peak % | Equal peaks % | Grid % | Difference [95% interval] |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Full | Qwen3.5-9B | 1,977 / 12,574 | 10,909 | 12,243 | 22.32 | 21.81 | 4.86 | -0.52 [-0.72, -0.32] |
+| Restricted | Qwen3.5-9B | 1,976 / 12,571 | 10,906 | 12,240 | 22.31 | 21.80 | 4.86 | -0.52 [-0.72, -0.32] |
+| Full | Qwen3.5-4B | 10,285 / 12,574 | 12,574 | 12,574 | 1.40 | 1.18 | 4.86 | -0.22 [-0.40, -0.05] |
+| Restricted | Qwen3.5-4B | 10,284 / 12,571 | 12,571 | 12,571 | 1.40 | 1.18 | 4.86 | -0.22 [-0.40, -0.05] |
+| Full | MedGemma-4B | 2 / 12,574 | 0 | 0 | 0.41 | 0.41 | 4.83 | +0.00 [+0.00, +0.00] |
+| Restricted | MedGemma-4B | 2 / 12,571 | 0 | 0 | 0.41 | 0.41 | 4.82 | +0.00 [+0.00, +0.00] |
+
+All 12,574 original Qwen3.5-4B maps produced a full-frame box at the fixed threshold. There were exact ties for the maximum on 10,285 maps. Averaging over tied maxima did not recover the center baseline. Qwen3.5-9B exceeded the center control on the original sample, but 12,243 of its boxes still covered the entire image. Box IoU and pointing answer different questions here.
+
+
 ## Opening handoff · 2026-12-15T12:17:00Z
 
 The completed [matched controls](TASK-002_report.md) use the same 47,651 training rows and 515 validation rows. Train the operator and language adapter jointly from the two Qwen3.5 backbones and the original MedGemma-4B on the frozen cohort. Run Qwen 9B first, then Qwen 4B and MedGemma. MedGemma authorization has been restored. Derm7pt remains unavailable. The [bootstrap report](TASK-001_report.md) contains the exact access errors. No MIMIC-CXR data is included.
@@ -83,33 +167,33 @@ Components are mean unweighted term values in the recent train window. Total inc
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T15:00:48 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T15:01:08 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 81.07 | 65.56 | 92.39 | 7.17 | 83.71 | 0 |
-| 1 | 82.16 | 70.31 | 92.69 | 7.33 | 84.08 | 0 |
-| 2 | 81.96 | 68.68 | 92.28 | 7.33 | 83.92 | 0 |
-| 3 | 81.72 | 68.59 | 92.25 | 7.17 | 83.96 | 0 |
-| 4 | 82.98 | 67.60 | 92.10 | 7.33 | 76.79 | 0 |
-| 5 | 83.68 | 67.31 | 92.06 | 7.17 | 73.18 | 0 |
-| 6 | 83.39 | 68.50 | 91.86 | 7.17 | 76.70 | 0 |
-| 7 | 83.86 | 68.89 | 92.69 | 7.33 | 70.87 | 0 |
+| 0 | 81.06 | 65.56 | 92.08 | 7.17 | 83.68 | 0 |
+| 1 | 82.14 | 70.31 | 92.13 | 7.33 | 84.06 | 0 |
+| 2 | 81.93 | 68.68 | 91.73 | 7.33 | 83.89 | 0 |
+| 3 | 81.70 | 68.59 | 91.73 | 7.17 | 83.93 | 0 |
+| 4 | 82.96 | 67.60 | 91.55 | 7.33 | 76.77 | 0 |
+| 5 | 83.66 | 67.31 | 91.53 | 7.17 | 73.16 | 0 |
+| 6 | 83.37 | 68.50 | 91.30 | 7.17 | 76.67 | 0 |
+| 7 | 83.84 | 68.89 | 92.14 | 7.33 | 70.85 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T15:00:57 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T15:01:18 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 54,715 | 82.54 | 66.56 | 92.33 | 164.14 | 0 |
-| 1 | 54,715 | 83.50 | 68.22 | 92.42 | 147.31 | 0 |
-| 2 | 54,715 | 83.69 | 67.46 | 92.13 | 153.37 | 0 |
-| 3 | 54,715 | 82.91 | 68.80 | 92.29 | 153.37 | 0 |
-| 4 | 54,715 | 84.78 | 67.81 | 91.81 | 169.45 | 0 |
-| 5 | 54,715 | 85.22 | 67.58 | 91.98 | 143.37 | 0 |
-| 6 | 54,715 | 85.08 | 68.71 | 91.89 | 169.45 | 0 |
-| 7 | 54,715 | 85.79 | 68.63 | 92.45 | 147.31 | 0 |
+| 0 | 54,736 | 82.51 | 66.56 | 91.76 | 164.14 | 0 |
+| 1 | 54,736 | 83.47 | 68.22 | 91.85 | 147.31 | 0 |
+| 2 | 54,736 | 83.66 | 67.46 | 91.56 | 153.37 | 0 |
+| 3 | 54,736 | 82.87 | 68.80 | 91.71 | 153.37 | 0 |
+| 4 | 54,736 | 84.75 | 67.81 | 91.23 | 169.45 | 0 |
+| 5 | 54,736 | 85.19 | 67.58 | 91.41 | 143.37 | 0 |
+| 6 | 54,736 | 85.05 | 68.71 | 91.30 | 169.45 | 0 |
+| 7 | 54,736 | 85.76 | 68.63 | 91.88 | 147.31 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
