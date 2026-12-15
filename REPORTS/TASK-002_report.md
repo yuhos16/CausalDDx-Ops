@@ -1604,3 +1604,7 @@ Traceback (most recent call last):
     raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
 ValueError: 'REPORTS/TASK-002_execution.md' is not in the subpath of '/225045038/CausalDDx-Ops'
 ```
+
+## 2026-12-15 12:16 UTC · IN_PROGRESS · resolved the local report path and preserved the uncommitted draft locally
+
+The archive path now resolves under the absolute Ops root. Rechecking all final counts and regenerating the execution record from the committed report.
