@@ -22,7 +22,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0000600",
-  "last_updated_utc": "2026-12-15T06:00:51Z",
+  "last_updated_utc": "2026-12-15T06:11:47Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -35,20 +35,6 @@
       "verified_primary_metric_rows": 24,
       "report": "REPORTS/TASK-001_report.md",
       "partial_blockers": [
-        {
-          "source": "google/medgemma-4b-it",
-          "status": "BLOCKED",
-          "reason": "HTTP 403 GatedRepo after successful account authentication",
-          "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
-          "checked_at_utc": "2026-12-15T06:00:51Z"
-        },
-        {
-          "source": "redlessone/DermLIP_PanDerm-base-w-PubMed-256",
-          "status": "BLOCKED",
-          "reason": "HTTP 403 GatedRepo after successful account authentication",
-          "revision": "b455d4ca3b39a742ae9a8ea7d3246216c6d4bf4f",
-          "checked_at_utc": "2026-12-15T06:00:51Z"
-        },
         {
           "source": "Derm7pt",
           "status": "BLOCKED",
@@ -77,7 +63,11 @@
         ],
         "audit_code": "019cab9",
         "paired_intervals_code": "00c0147"
-      }
+      },
+      "pending_evaluation": [
+        "google/medgemma-4b-it",
+        "redlessone/DermLIP_PanDerm-base-w-PubMed-256"
+      ]
     },
     {
       "id": "TASK-002",
@@ -219,15 +209,18 @@
   "model_access": {
     "google/medgemma-4b-it": {
       "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
-      "status": "BLOCKED",
-      "reason": "HTTP 403 GatedRepo",
-      "checked_at_utc": "2026-12-15T06:00:51Z"
+      "status": "DOWNLOADING",
+      "checked_at_utc": "2026-12-15T06:11:47Z"
     },
     "redlessone/DermLIP_PanDerm-base-w-PubMed-256": {
       "revision": "b455d4ca3b39a742ae9a8ea7d3246216c6d4bf4f",
-      "status": "BLOCKED",
-      "reason": "HTTP 403 GatedRepo",
-      "checked_at_utc": "2026-12-15T06:00:51Z"
+      "status": "verified_download",
+      "checked_at_utc": "2026-12-15T06:11:47Z",
+      "local_path": "/225045038/models/DermLIP_PanDerm-base-w-PubMed-256",
+      "tensor_count": 388,
+      "sha256": {
+        "open_clip_model.safetensors": "c01315cc8bda77decb7bfaaafaf4668979d065d0ded33c1cb42108cd8d56fedf"
+      }
     }
   }
 }

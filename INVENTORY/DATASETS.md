@@ -50,3 +50,7 @@ Running `scripts/verify_cohort.py` at code revision 1727227 against the frozen t
 All 48,121 training image paths were checked against 707 validation paths, 656 DDI, 646 SkinCon, 3,000 Fitzpatrick17k, 676 IU-Xray, 12,252 distinct VGMED paths with boxes and 5,845 MedThinkVQA images. Each comparison returned zero shared paths, zero byte-identical hashes, zero decoded RGB hash matches and zero matches within Hamming distance eight. The nearest perceptual hash distance was 10 for every comparison. Patient identity remains unresolved.
 
 Within training there are 48,119 distinct decoded pixel hashes. One IU-Xray study has two identical views. Two SkinCon records in the same training group have identical decoded pixels. The only disagreement among their 48 original labels concerns Erosion. Neither templated trace asks about or supervises Erosion for those records. Retain the frozen corpus and exclude this ambiguous target when fitting probes. No holdout is affected.
+
+## Authenticated provenance check · 2026-12-15T06:11:47Z
+
+Rechecked eleven local source files against Hub Git blob IDs or LFS SHA-256 digests. All match. The two Derm1M CSVs match [redlessone/Derm1M](https://huggingface.co/datasets/redlessone/Derm1M) revision 3c1da1beeae41027b73d5aa8e9b4ec4c5dc83ad7. MedThinkVQA test JSONL and Parquet, VGMED attribute and localization JSONL and image archive, and all three IU-Xray JSONL files and image archive match the revisions above. No split or label was changed. Derm7pt has separate access control at the authors' site.

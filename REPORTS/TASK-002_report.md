@@ -1115,3 +1115,7 @@ Access to model redlessone/DermLIP_PanDerm-base-w-PubMed-256 is restricted and y
 ## 2026-12-15 06:00 UTC · IN_PROGRESS · Qwen controls continue
 
 Only the two model downloads are blocked. The active occlusion arm passed step 680. The 600-step checkpoint and both pending evaluations remain on their original schedule. The inventory retains the exact unavailable revisions. Both weights will be rechecked if access changes.
+
+## HF authorization restored · 2026-12-15T06:11:47Z
+
+Both official model repositories now permit downloads. DermLIP safetensors and the standalone text config passed hash verification. MedGemma is downloading. The [model inventory](../INVENTORY/SERVER_MODELS.md) supersedes earlier authorization failures. Schedule the missing zero-shot evaluations as soon as the current eight-rank experiments release the GPUs. DermLIP is a two-tower similarity classifier and will receive a separate dermatology-only evaluation. The frozen training cohort remains unchanged.

@@ -456,3 +456,7 @@ The comparison holds model, examples and budget constant. All values are percent
 Both models lost balanced accuracy on DDI and gained accuracy on MedThinkVQA. The latter finding is sensitive to the completion limit, as shown in the separate 2,048-token comparison. On DDI, sensitivity and balanced accuracy can move in opposite directions. Unparsed answers count as incorrect. See `scripts/compare_endpoints.py` and the earlier SkinCon comparison for reproducibility.
 
 Including separate prompt and length controls, the executor reconciled 250,060 predictions from 144 files with all 44 published rows. The main table is unchanged. Paired comparison code 00c0147.
+
+## HF authorization restored · 2026-12-15T06:11:47Z
+
+Both official model repositories now permit downloads. DermLIP safetensors and the standalone text config passed hash verification. MedGemma is downloading. The [model inventory](../INVENTORY/SERVER_MODELS.md) supersedes earlier authorization failures. Schedule the missing zero-shot evaluations as soon as the current eight-rank experiments release the GPUs. DermLIP is a two-tower similarity classifier and will receive a separate dermatology-only evaluation. The frozen training cohort remains unchanged.
