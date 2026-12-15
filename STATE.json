@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-15T21:58:54Z",
+  "last_updated_utc": "2026-12-15T21:59:03Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1422,23 +1422,23 @@
   "current_run": "mg4_align_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T21:58:51.542000+00:00",
+    "sample_end_utc": "2026-12-15T21:59:01.543000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 65.557,
-    "min_last_hour_pct": 84.338,
+    "min_last_hour_pct": 84.302,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T21:58:59.465000+00:00",
+    "sample_end_utc": "2026-12-15T21:59:09.471000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 66.561,
-    "min_last_hour_pct": 84.109,
+    "min_last_hour_pct": 83.833,
     "longest_below_s": 239.12,
     "max_gaps": 0
   },
@@ -1508,7 +1508,7 @@
         "IU-Xray": 1
       },
       "scores": "VERIFIED_FOR_LISTED_RUNS",
-      "affected_rows": 100,
+      "affected_rows": 112,
       "rescored": {
         "Zero-shot Qwen3.5-4B": {
           "path": "/225045038/CausalDDx/outputs/zero/qwen3_5_4b/exclusion_sensitivity.json",
@@ -1541,6 +1541,10 @@
         "Occlusion-VPMI-GRPO Qwen3.5-9B": {
           "path": "/225045038/CausalDDx/outputs/q9_occlusion_open_v1_eval/qwen3_5_9b/exclusion_sensitivity.json",
           "sha256": "5a2dc16d91331a0e67a524eab39ee153c15e8ffbcd82f7b97221b720ebecc06d"
+        },
+        "Occlusion-FullStep-GRPO Qwen3.5-9B": {
+          "path": "/225045038/CausalDDx/outputs/q9_fullstep_open_v1_eval/qwen3_5_9b/exclusion_sensitivity.json",
+          "sha256": "2813a6d0d9a799935dd3c230b2a846608a6e4f104cae4dc09d2970e4abd09fea"
         }
       },
       "paired_contrasts": {
@@ -1644,6 +1648,108 @@
             "delta": -0.0009611474622009952,
             "lower": -0.00199248207162086,
             "upper": 7.39754401538617e-05
+          }
+        },
+        "SFT-Only vs Occlusion-FullStep-GRPO structured": {
+          "sha256": "af4b63dc6cbd1dfb2608be83628b12c9cf656e50486672d9d69913fffd4af2f3",
+          "pos_f1": {
+            "base": 0.6457666879931755,
+            "comparison": 0.5132283223734516,
+            "delta": -0.13253836561972387,
+            "lower": -0.14341438790369376,
+            "upper": -0.12143478117229596
+          },
+          "neg_spec": {
+            "base": 0.950833610587409,
+            "comparison": 0.8885068943846808,
+            "delta": -0.06232671620272823,
+            "lower": -0.06578271117375668,
+            "upper": -0.05889516218310642
+          }
+        },
+        "SFT-Only vs Occlusion-FullStep-GRPO raw": {
+          "sha256": "568877066b87c1de55d4e963c69a86b4b91ad909823cb5ad2f8e988fd81ed1a0",
+          "pos_f1": {
+            "base": 0.6271290785963473,
+            "comparison": 0.49984998499849986,
+            "delta": -0.1272790935978474,
+            "lower": -0.1378014258312749,
+            "upper": -0.11688181115704821
+          },
+          "neg_spec": {
+            "base": 0.9445491848730176,
+            "comparison": 0.8833684521829137,
+            "delta": -0.061180732690103934,
+            "lower": -0.06460056164165558,
+            "upper": -0.057799620459633765
+          }
+        },
+        "Outcome-GRPO vs Occlusion-FullStep-GRPO structured": {
+          "sha256": "68ac84e225af41114727c3819c30eae5d9f58364a243dd877ae1b708a4455a7f",
+          "pos_f1": {
+            "base": 0.5958549222797928,
+            "comparison": 0.5132283223734516,
+            "delta": -0.08262659990634114,
+            "lower": -0.0898847315389488,
+            "upper": -0.07552439095210002
+          },
+          "neg_spec": {
+            "base": 0.9279509075450075,
+            "comparison": 0.8885068943846808,
+            "delta": -0.03944401316032675,
+            "lower": -0.042148534695387124,
+            "upper": -0.036801324178633486
+          }
+        },
+        "Outcome-GRPO vs Occlusion-FullStep-GRPO raw": {
+          "sha256": "064a9de569f5d7c121a747d435fb0bdc4a99d95d56246023ef17abeca69d1bcb",
+          "pos_f1": {
+            "base": 0.5814500090399566,
+            "comparison": 0.49984998499849986,
+            "delta": -0.08160002404145672,
+            "lower": -0.08890499830004175,
+            "upper": -0.07437784698840776
+          },
+          "neg_spec": {
+            "base": 0.9231821374440871,
+            "comparison": 0.8833684521829137,
+            "delta": -0.03981368526117335,
+            "lower": -0.04254457986444993,
+            "upper": -0.03714616860895303
+          }
+        },
+        "Occlusion-VPMI-GRPO vs Occlusion-FullStep-GRPO structured": {
+          "sha256": "9c681865fae563c0816e8bb6fcc9846e4c8df739dd59a038cfa4c13e66a89697",
+          "pos_f1": {
+            "base": 0.5460666194188519,
+            "comparison": 0.5132283223734516,
+            "delta": -0.03283829704540031,
+            "lower": -0.041718070599489475,
+            "upper": -0.023765739768295935
+          },
+          "neg_spec": {
+            "base": 0.9165280396288492,
+            "comparison": 0.8885068943846808,
+            "delta": -0.028021145244168433,
+            "lower": -0.03102879431073675,
+            "upper": -0.02499773195789814
+          }
+        },
+        "Occlusion-VPMI-GRPO vs Occlusion-FullStep-GRPO raw": {
+          "sha256": "97f3d1a8020af8c009127148e1fdac4a9f4906774d60fbf335f4b5bb92ab28c6",
+          "pos_f1": {
+            "base": 0.576423936553713,
+            "comparison": 0.49984998499849986,
+            "delta": -0.07657395155521318,
+            "lower": -0.08385290658798689,
+            "upper": -0.06919371081229769
+          },
+          "neg_spec": {
+            "base": 0.9222209899818861,
+            "comparison": 0.8833684521829137,
+            "delta": -0.03885253779897235,
+            "lower": -0.04144699612186376,
+            "upper": -0.03627313158100147
           }
         }
       },
@@ -1844,9 +1950,13 @@
         "Occlusion-VPMI-GRPO Qwen3.5-9B": {
           "path": "/225045038/CausalDDx/outputs/q9_occlusion_open_v1_eval/qwen3_5_9b/exclusion_followup.json",
           "sha256": "96376469921d6e06a52298f83e843c5875bc21e2d1dff77f87e4b4a0c5e59b83"
+        },
+        "Occlusion-FullStep-GRPO Qwen3.5-9B": {
+          "path": "/225045038/CausalDDx/outputs/q9_fullstep_open_v1_eval/qwen3_5_9b/exclusion_followup.json",
+          "sha256": "2948d8eee9c2bc4386e0f1661469697e2b682b203ef1a60dfac121e2fc366990"
         }
       },
-      "followup_rows": 15,
+      "followup_rows": 17,
       "largest_followup_delta_pp": 0.0514665872390232,
       "reference_profile": {
         "status": "PLANNED",
@@ -1882,6 +1992,6 @@
     "last_step": 2000,
     "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0002000",
     "active_status": "IN_PROGRESS",
-    "last_updated_utc": "2026-12-15T21:58:54Z"
+    "last_updated_utc": "2026-12-15T21:59:03Z"
   }
 }
