@@ -20,10 +20,10 @@
   "deferred_datasets": [
     "MIMIC-CXR"
   ],
-  "active_task": "TASK-002",
-  "active_status": "COMPLETED",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0002000",
-  "last_updated_utc": "2026-12-15T12:16:52Z",
+  "active_task": "TASK-003",
+  "active_status": "IN_PROGRESS",
+  "resume_checkpoint_path": null,
+  "last_updated_utc": "2026-12-15T12:17:00Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -415,12 +415,37 @@
     {
       "id": "TASK-003",
       "file": "TASKS/003_stage1_latent_counterfactual_align.md",
-      "status": "PENDING"
+      "status": "IN_PROGRESS",
+      "started_utc": "2026-12-15T12:17:00Z",
+      "report": "REPORTS/TASK-003_report.md",
+      "full_matrix_complete": false,
+      "partial_blockers": [
+        {
+          "source": "Derm7pt",
+          "status": "BLOCKED",
+          "reason": "HTTP 401 Unauthorized for official release"
+        },
+        {
+          "source": "SkinCon patient identifiers",
+          "status": "BLOCKED",
+          "reason": "No patient key provided. Provisional content-grouped split."
+        },
+        {
+          "source": "VGMED binary answer keys",
+          "status": "BLOCKED",
+          "reason": "Public files provide region annotations without binary ground truth."
+        }
+      ],
+      "gate_criteria": {
+        "seen_flip_strictly_above": 0.8,
+        "pooled_cooccurring_preservation_strictly_above": 0.92
+      },
+      "runs": {}
     }
   ],
   "notes": "Controller initialized CausalDDx and queued Tasks 001-003. Executor should run Task 001 immediately, verify all 3 backbones, and pipeline into Task 002.",
-  "last_step": 2000,
-  "current_run": "q9_occlusion_open_v1",
+  "last_step": 0,
+  "current_run": "q9_align_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-15T12:16:53.489000+00:00",
@@ -467,7 +492,6 @@
     }
   },
   "next_runs": [
-    "q9_align_open_v1",
     "q4_align_open_v1",
     "mg4_align_open_v1",
     "q9_fullstep_open_v1",
