@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-15T22:05:57Z",
+  "last_updated_utc": "2026-12-15T22:06:01Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -2057,7 +2057,7 @@
       "followup_lock_sha": "ff84a2dd59f01537ba935f0179ccbf399c31ee47da4c5857bb4551d631e5accd",
       "patient_independence_verified": false,
       "report": "REPORTS/TASK-002_filtered.md",
-      "status": "PREPARED",
+      "status": "IN_PROGRESS",
       "scope": "Separate matched training after the dispatched queue and the predeclared sensitivity run. Keep all earlier results and the original evaluation denominators.",
       "planned_runs": [
         "q9_sft_filtered_v1",
@@ -2170,7 +2170,14 @@
         "sft_sha": "fca01d731da4ebb53ef0a345e76d96404486d28e6c9c9407b5ca106ebe675aa9",
         "elapsed_hours": 0.07064,
         "completed_utc": "2026-12-15T22:05:57Z"
-      }
+      },
+      "started_utc": "2026-12-15T22:06:01Z",
+      "active_task": "TASK-002",
+      "current_run": "q9_sft_filtered_v1",
+      "last_step": 0,
+      "resume_checkpoint_path": null,
+      "active_status": "IN_PROGRESS",
+      "last_updated_utc": "2026-12-15T22:06:01Z"
     }
   },
   "supplemental_run": {
