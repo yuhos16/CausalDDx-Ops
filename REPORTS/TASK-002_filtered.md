@@ -110,3 +110,28 @@ The paired test panel now covers the original policies with and without the 44 f
 ## Fixed training order for the filtered GRPO comparison
 
 Before the first reinforcement update, replayed the 2,000-step prompt plan from the filtered training IDs. The 64,000 prompt groups have ordered SHA-256 `b90a671617c1e90a078b68488b30a6acb8febc80a115baa6756fe592dd815950`. Each arm will sample 512,000 responses. Both start from the final supervised adapter at step 2,223, SHA-256 `814063e235c4387b24d148665b504a8a26849de6c4aa2fe503cb36254ab53246`. Both use four training workers with a microbatch of 4 and four generation workers with the original reference scoring microbatch of 2. The occlusion arm uses the verified placement of the frozen reference for longer generations. The original 47,651-case plan differs and remains separate.
+
+## 2026-12-15T22:50:11Z · SFT-Only-Filtered metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | DDI full_ood_656 | raw | 656 | 35.21 | 54.86 | 33.77 | 95.91 | – | – | – | – |
+| Qwen3.5-9B | DDI V-VI | raw | 207 | 29.95 | 50.77 | 29.00 | 89.58 | – | – | – | – |
+| Qwen3.5-9B | DDI full_ood_656 | structured | 656 | 12.65 | 9.31 | 16.11 | 2.34 | – | – | – | – |
+| Qwen3.5-9B | DDI V-VI | structured | 207 | 14.01 | 11.30 | 19.64 | 6.25 | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test | raw | 720 | 35.97 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test | structured | 720 | 0.00 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | Fitzpatrick17k ood_3k | raw | 3000 | 73.20 | 73.20 | 72.30 | 91.20 | – | – | – | – |
+| Qwen3.5-9B | Fitzpatrick17k ood_3k | structured | 3000 | 6.37 | 6.37 | 10.91 | 0.47 | – | – | – | – |
+
+Qwen3.5-9B DDI raw at 512 tokens · 0/656 unparsed, 0 at cap.
+
+Qwen3.5-9B DDI structured at 512 tokens · 563/656 unparsed, 0 at cap, 656 format-valid.
+
+Qwen3.5-9B MedThinkVQA raw at 512 tokens · 3/720 unparsed, 0 at cap.
+
+Qwen3.5-9B MedThinkVQA structured at 512 tokens · 720/720 unparsed, 0 at cap, 720 format-valid.
+
+Qwen3.5-9B Fitzpatrick17k raw at 512 tokens · 0/3000 unparsed, 0 at cap.
+
+Qwen3.5-9B Fitzpatrick17k structured at 512 tokens · 2729/3000 unparsed, 0 at cap, 3000 format-valid.
