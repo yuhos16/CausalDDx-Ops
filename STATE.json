@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-15T21:15:34Z",
+  "last_updated_utc": "2026-12-15T21:33:25Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -242,32 +242,55 @@
           }
         },
         "q9_fullstep_open_v1": {
-          "last_step": 1924,
+          "last_step": 2000,
           "total_steps": 2000,
-          "latest": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0001924",
+          "latest": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0002000",
           "best": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0000186",
-          "adapter_sha256": "9cf30d3f2c4a4a77d004d7af5ef6127e12a814980de0fcea8b8fe35ae4434f00",
-          "status": "IN_PROGRESS",
+          "adapter_sha256": "6310382bd10f9c4d6f57ca41343465ad06175e0f45fe6e569c7bd741b0d5f897",
+          "status": "COMPLETED",
           "observation_span": "full",
           "reference_micro": 2,
           "split_reference": true,
           "balance_long_rollouts": true,
           "reference_placement": {
-            "pairs_four_slots": 199,
-            "pairs_five_slots": 447,
+            "pairs_four_slots": 232,
+            "pairs_five_slots": 497,
             "placement_checks": 8
           },
-          "verified_prompt_groups": 61568,
-          "verified_samples": 492544,
-          "prompt_sequence_sha256": "72a48da8e9f641eae8d100f57c372134d772d45dbef9bfae17f3b1c130f60b62",
-          "queued_shards": 4,
+          "verified_prompt_groups": 64000,
+          "verified_samples": 512000,
+          "prompt_sequence_sha256": "f568f9b2134555201507994e4eecba569633d41289bb715395cb467e44bf721c",
+          "queued_shards": 0,
           "sft_sha256": "fca01d731da4ebb53ef0a345e76d96404486d28e6c9c9407b5ca106ebe675aa9",
           "training_validation": {
-            "checked_calls": 6783,
-            "n_checkpoints": 21,
+            "checked_calls": 7106,
+            "n_checkpoints": 22,
             "path": "/225045038/CausalDDx/outputs/q9_fullstep_open_v1_validation_live.json",
-            "sha256": "8723b4281537c680b5b96304d9d7ef571887412713aaff0df94ba0d4148fcaa3"
+            "sha256": "5f1d92850b9be37cfc92f1e946da0e2a2b561b302dd10ac7872aa6bf925c4312"
           },
+          "replayed_pending_updates": [
+            4,
+            187,
+            201,
+            400,
+            401,
+            596,
+            601,
+            750,
+            801,
+            951,
+            1001,
+            1138,
+            1201,
+            1337,
+            1401,
+            1532,
+            1601,
+            1728,
+            1801,
+            1925
+          ],
+          "replayed_pending_tokens": 382408,
           "optimizer_shards_verified": 4
         }
       },
@@ -1377,23 +1400,23 @@
   "current_run": "mg4_align_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T21:15:30.783000+00:00",
+    "sample_end_utc": "2026-12-15T21:33:41.211000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 65.557,
-    "min_last_hour_pct": 83.973,
+    "min_last_hour_pct": 84.414,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T21:15:44.483000+00:00",
+    "sample_end_utc": "2026-12-15T21:33:48.493000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 66.561,
-    "min_last_hour_pct": 84.212,
+    "min_last_hour_pct": 84.208,
     "longest_below_s": 239.12,
     "max_gaps": 0
   },
@@ -1834,9 +1857,9 @@
     "active_task": "TASK-002",
     "current_run": "q9_fullstep_open_v1",
     "started_utc": "2026-12-15T15:01:30Z",
-    "last_step": 1924,
-    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0001924",
+    "last_step": 2000,
+    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0002000",
     "active_status": "IN_PROGRESS",
-    "last_updated_utc": "2026-12-15T21:15:34Z"
+    "last_updated_utc": "2026-12-15T21:33:25Z"
   }
 }
