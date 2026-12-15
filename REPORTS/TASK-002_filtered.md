@@ -37,11 +37,11 @@ The earlier runs have reached their reporting milestone on the available data. F
 <!-- q9_sft_filtered_v1 start -->
 ## SFT-only · q9_sft_filtered_v1
 
-Last verified at 2026-12-15T22:15:08Z. Step 400/2,223. Duration 0.143 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
+Last verified at 2026-12-15T22:18:30Z. Step 600/2,223. Duration 0.200 hours across launches. All 8 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
 
-Latest `/225045038/CausalDDx/checkpoints/q9_sft_filtered_v1/step_0000400`. Best `/225045038/CausalDDx/checkpoints/q9_sft_filtered_v1/step_0000400`. Latest adapter SHA-256 `5ac05883d369a8a13fbfed6abac11042f3c39bb2fea996a5669ccfbcf12f8a69`.
+Latest `/225045038/CausalDDx/checkpoints/q9_sft_filtered_v1/step_0000600`. Best `/225045038/CausalDDx/checkpoints/q9_sft_filtered_v1/step_0000600`. Latest adapter SHA-256 `ba8b33255f3ae36bc386876d4555a5b55400aac4ce0f55340cb3e433427e3675`.
 
-Verified step 400 against the shared model state, standalone export and all 8 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
+Verified step 600 against the shared model state, standalone export and all 8 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
 
 Compared 16 original and precomputed projected feature sequences across all eight cards. The largest relative L2 difference was 0.0362720. The smallest mean token cosine similarity was 0.9991439.
 
@@ -50,6 +50,7 @@ Compared 16 original and precomputed projected feature sequences across all eigh
 | 5 | 0.34177 | 0.27054 | 63.44 | 21817 | 30.18 |
 | 200 | 0.19920 | 0.07766 | 65.27 | 22211 | 30.38 |
 | 400 | 0.18492 | 0.07569 | 63.43 | 22088 | 30.88 |
+| 600 | 0.18448 | 0.07423 | 62.23 | 21437 | 30.88 |
 
 The training loss and throughput are recent logging-window means. Validation loss is the token-weighted mean over all 515 validation examples. Peak memory is the maximum allocated tensor memory across ranks.
 
@@ -58,33 +59,33 @@ The training loss and throughput are recent logging-window means. Validation los
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T22:15:06 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T22:18:26 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 80.57 | 65.56 | 75.85 | 7.17 | 86.09 | 0 |
-| 1 | 81.79 | 70.31 | 75.53 | 7.33 | 86.37 | 0 |
-| 2 | 81.26 | 68.68 | 75.98 | 7.33 | 86.22 | 0 |
-| 3 | 81.14 | 68.59 | 76.93 | 7.17 | 86.31 | 0 |
-| 4 | 83.78 | 67.60 | 76.64 | 7.33 | 78.09 | 0 |
-| 5 | 84.47 | 67.31 | 77.96 | 7.17 | 75.07 | 0 |
-| 6 | 84.48 | 68.50 | 77.18 | 7.17 | 77.31 | 0 |
-| 7 | 84.67 | 68.89 | 76.91 | 7.33 | 73.44 | 0 |
+| 0 | 80.61 | 65.56 | 76.59 | 7.17 | 86.05 | 0 |
+| 1 | 81.83 | 70.31 | 76.90 | 7.33 | 86.33 | 0 |
+| 2 | 81.29 | 68.68 | 76.30 | 7.33 | 86.18 | 0 |
+| 3 | 81.17 | 68.59 | 77.71 | 7.17 | 86.26 | 0 |
+| 4 | 83.81 | 67.60 | 77.44 | 7.33 | 78.06 | 0 |
+| 5 | 84.49 | 67.31 | 78.21 | 7.17 | 75.05 | 0 |
+| 6 | 84.51 | 68.50 | 77.96 | 7.17 | 77.29 | 0 |
+| 7 | 84.69 | 68.89 | 77.93 | 7.33 | 73.42 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T22:15:13 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T22:18:36 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 80,682 | 81.45 | 66.56 | 76.11 | 173.06 | 0 |
-| 1 | 80,682 | 82.60 | 68.22 | 75.61 | 209.09 | 0 |
-| 2 | 80,682 | 82.61 | 67.46 | 76.96 | 208.09 | 0 |
-| 3 | 80,682 | 81.91 | 68.80 | 76.89 | 208.09 | 0 |
-| 4 | 80,682 | 85.20 | 67.81 | 76.62 | 182.27 | 0 |
-| 5 | 80,682 | 85.66 | 67.58 | 77.80 | 182.27 | 0 |
-| 6 | 80,682 | 85.66 | 68.71 | 76.35 | 239.12 | 0 |
-| 7 | 80,682 | 86.14 | 68.63 | 77.26 | 175.27 | 0 |
+| 0 | 80,884 | 81.49 | 66.56 | 76.85 | 173.06 | 0 |
+| 1 | 80,884 | 82.64 | 68.22 | 76.44 | 209.09 | 0 |
+| 2 | 80,884 | 82.64 | 67.46 | 77.55 | 208.09 | 0 |
+| 3 | 80,884 | 81.95 | 68.80 | 77.67 | 208.09 | 0 |
+| 4 | 80,884 | 85.23 | 67.81 | 77.21 | 182.27 | 0 |
+| 5 | 80,884 | 85.69 | 67.58 | 78.25 | 182.27 | 0 |
+| 6 | 80,884 | 85.69 | 68.71 | 77.03 | 239.12 | 0 |
+| 7 | 80,884 | 86.17 | 68.63 | 78.00 | 175.27 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
