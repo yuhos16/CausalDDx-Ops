@@ -38,3 +38,7 @@ Traceback (most recent call last):
     assert tensor.numel() > 0 and tensor.shape == weights.shape
 AssertionError
 ```
+
+## 2026-12-15 12:22 UTC · IN_PROGRESS · validated all step 50 partitions with recorded padding
+
+Step 50 verified on disk. DeepSpeed saves compact FP32 masters but keeps 15 tail elements in both Adam buffers of operator rank 7. The updated inspector requires exact group_paddings, equal partition widths, exact compact model sizes, finite moments and valid counters. All 8 partitions, 58,195,968 LoRA parameters and 218,182,657 operator parameters passed. Training continued after the successful restore without changing the model or optimizer.
