@@ -123,3 +123,7 @@ timestamp_utc,task_id,method,backbone,dataset,split,acc,bacc,macro_f1,mal_sens,n
 2026-12-15T11:34:20Z,TASK-001,Zero-shot-structured,MedGemma-4B,DDI,V-VI_2048,0.64734300,0.55955189,0.55710805,0.39583333,,,,"n=207, cap=2048, 5f5b5f193a39"
 2026-12-15T11:34:20Z,TASK-001,Zero-shot-raw,MedGemma-4B,MedThinkVQA,test_2048,0.33888889,,,,,,,"n=720, cap=2048, 17e0a0578e63, unparsed=0, length=4"
 2026-12-15T11:34:20Z,TASK-001,Zero-shot-structured,MedGemma-4B,MedThinkVQA,test_2048,0.30694444,,,,,,,"n=720, cap=2048, 17e0a0578e63, unparsed=56, length=37"
+2026-12-15T11:42:38Z,TASK-001,Zero-shot-cosine,DermLIP,DDI,full_ood_656,0.37500000,0.55460300,0.36737920,0.92982456,,,,"n=656, cosine, 6c51dd50a372, ties=0/656, templates=74e64d99ca64, fixed negative tie break"
+2026-12-15T11:42:38Z,TASK-001,Zero-shot-cosine,DermLIP,DDI,V-VI,0.38647343,0.57881289,0.38503825,0.93750000,,,,"n=207, cosine, 6c51dd50a372, ties=0/656, templates=74e64d99ca64, fixed negative tie break"
+2026-12-15T11:42:38Z,TASK-001,Zero-shot-cosine,DermLIP,Fitzpatrick17k,ood_3k,0.69400000,0.69400000,0.67701289,0.92333333,,,,"n=3000, cosine, a3ce2e1700cc, ties=0/3000, templates=74e64d99ca64, fixed negative tie break"
+2026-12-15T11:42:38Z,TASK-001,Zero-shot-cosine,DermLIP,SkinCon,test_content_grouped,0.62603199,,0.10926875,,0.63409420,0.14985337,,"n=31008, cosine, baf44e8315ec, ties=0/31008, templates=b3718d4636e1, fixed negative tie break, 646 images x 48 findings, grouped by content"

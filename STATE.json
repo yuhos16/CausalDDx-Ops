@@ -23,17 +23,17 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0002000",
-  "last_updated_utc": "2026-12-15T11:39:08Z",
+  "last_updated_utc": "2026-12-15T11:42:38Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
       "id": "TASK-001",
       "file": "TASKS/001_bootstrap_inventory_and_zeroshot.md",
       "status": "COMPLETED",
-      "completion_scope": "Available Qwen3.5-9B and Qwen3.5-4B, five accessible main benchmarks, raw and structured prompts, 512-token cap. VGMED localization only.",
+      "completion_scope": "All three requested generative backbones on five accessible primary benchmarks with both prompts. Independent dermatology-only DermLIP cosine baseline. VGMED covers localization only.",
       "full_matrix_complete": false,
-      "verified_predictions": 191832,
-      "verified_primary_metric_rows": 24,
+      "verified_predictions": 287748,
+      "verified_primary_metric_rows": 36,
       "report": "REPORTS/TASK-001_report.md",
       "partial_blockers": [
         {
@@ -53,22 +53,20 @@
         }
       ],
       "supplementary_audit": {
-        "verified_total_with_supplements": 250060,
-        "leaderboard_rows": 44,
-        "total_shards": 144,
+        "verified_total_with_supplements": 409754,
+        "leaderboard_rows": 70,
+        "total_shards": 240,
         "additional_conditions": [
           "DDI 2048",
           "MedThinkVQA 2048",
           "IU-Xray",
-          "VGMED explicit coordinates"
+          "VGMED explicit coordinates",
+          "DermLIP cosine on DDI, Fitzpatrick17k and SkinCon"
         ],
         "audit_code": "019cab9",
         "paired_intervals_code": "00c0147"
       },
-      "pending_evaluation": [
-        "google/medgemma-4b-it",
-        "redlessone/DermLIP_PanDerm-base-w-PubMed-256"
-      ],
+      "pending_evaluation": [],
       "follow_up": {
         "order": [
           "zs_medgemma",
@@ -76,10 +74,25 @@
           "mg4_visual"
         ],
         "after": "q9_occlusion_open_v1_eval",
-        "status": "QUEUED",
-        "code_revision": "cb3b96f"
+        "status": "COMPLETED",
+        "code_revision": "cb3b96f",
+        "completed_utc": "2026-12-15T11:42:38Z"
       },
-      "split_integrity_note": "See split_integrity. Retain the original benchmark for audit and report the exclusion analysis alongside it."
+      "split_integrity_note": "See split_integrity. Retain the original benchmark for audit and report the exclusion analysis alongside it.",
+      "verified_primary_shards": 120,
+      "dermlip": {
+        "predictions": 34664,
+        "rows": 4,
+        "shards": 24
+      },
+      "medgemma": {
+        "model": "medgemma_4b",
+        "method": "Zero-shot",
+        "datasets": 9,
+        "shards": 72,
+        "rows": 22,
+        "predictions": 125030
+      }
     },
     {
       "id": "TASK-002",
@@ -313,10 +326,6 @@
     }
   },
   "next_runs": [
-    "q9_occlusion_open_v1_eval",
-    "zs_medgemma",
-    "zs_dermlip",
-    "mg4_visual",
     "q9_align_open_v1",
     "q4_align_open_v1",
     "mg4_align_open_v1",

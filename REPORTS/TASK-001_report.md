@@ -8,20 +8,21 @@ A locked sensitivity cohort keeps 654 of 656 DDI images, 2,754 of 3,000 Fitzpatr
 
 The locked 47,651-example training cohort is unchanged. Of 515 validation cases, 498 have no flagged image. For each arm the reported reference uses the final scheduled update, with no held-out checkpoint selection. Training trajectories on the original validation subset remain provisional. See the [integrity inventory](../INVENTORY/DATASETS.md) for coverage and limitations.
 
-## Primary evaluation handoff · 2026-12-14
+## Current scope · 2026-12-15T11:42:38Z
 
-**Available scope completed. The requested full matrix remains incomplete.** Both accessible Qwen models ran both prompts on all five accessible primary datasets. The executor verified all 191,832 primary predictions, all 80 shard files and all 24 corresponding leaderboard rows against local digests. The DDI subgroup is reported separately without repeating inference. Code revision 8740695. Elapsed approximately one hour. Training uses a provisional open cohort unless and until the outstanding data issues are resolved.
+All three required generative backbones were evaluated on five accessible primary benchmarks. The same two prompts and 512-token budget produced 287,748 responses from 120 rank files. The full record, including longer limits, explicit coordinates, IU-Xray and the separate DermLIP classifier, contains 409,754 predictions in 240 shards and 70 verified CSV rows. All weights and per-case artifacts remain on the server.
 
-| Qwen3.5 | Prompt | DDI BAcc | DDI V–VI BAcc | Fitz Acc | SkinCon Macro-F1 | SkinCon Neg. Spec. | MedThink Acc | VGMED IoU ≥ .50 |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| 9B | raw | 64.56 | 58.18 | 72.83 | 17.11 | 66.74 | 23.61 | 20.57 |
-| 9B | structured | 53.76 | 48.82 | 68.30 | 13.99 | 59.69 | 37.36 | 0.00 |
-| 4B | raw | 64.81 | 53.03 | 73.50 | 12.52 | 33.88 | 14.86 | 12.02 |
-| 4B | structured | 57.70 | 52.32 | 71.47 | 14.47 | 51.16 | 24.86 | 0.14 |
+| Model | Prompt | DDI BAcc | DDI V–VI BAcc | Fitz Acc | SkinCon Pos F1 | SkinCon Macro-F1 | SkinCon Neg. Spec. | MedThink Acc | VGMED IoU ≥ .50 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | raw | 64.56 | 58.18 | 72.83 | 27.58 | 17.11 | 66.74 | 23.61 | 20.57 |
+| Qwen3.5-9B | structured | 53.76 | 48.82 | 68.30 | 23.19 | 13.99 | 59.69 | 37.36 | 0.00 |
+| Qwen3.5-4B | raw | 64.81 | 53.03 | 73.50 | 17.06 | 12.52 | 33.88 | 14.86 | 12.02 |
+| Qwen3.5-4B | structured | 57.70 | 52.32 | 71.47 | 21.36 | 14.47 | 51.16 | 24.86 | 0.14 |
+| MedGemma-4B | raw | 60.43 | 58.37 | 70.03 | 20.90 | 14.20 | 63.56 | 33.89 | 2.85 |
+| MedGemma-4B | structured | 63.19 | 56.27 | 71.37 | 18.95 | 13.30 | 57.86 | 31.39 | 0.00 |
+| DermLIP | cosine | 55.46 | 57.88 | 69.40 | 14.99 | 10.93 | 63.41 | – | – |
 
-All table entries are percentages under the original 512-token cap. VGMED is box localization over 12,574 annotated rows. The structured condition frequently returned a label in place of a box. The longer generation cap and the explicit-coordinate follow-up are reported separately. No result has been selected using its performance. See [leaderboard](../METRICS/leaderboard.csv) for sensitivities and other metrics. All local predictions remain under `/225045038/CausalDDx/outputs/zero/`.
-
-As of 2026-12-15, the original MedGemma and DermLIP weights are verified and their evaluations are queued. The remaining access and metadata gaps are the password-protected Derm7pt release, patient identifiers and yes/no VGMED answer keys. Exact access errors are recorded below. No row is populated with a substitute model, synthetic answer key or zero imputation for an unavailable resource. No MIMIC-CXR data was used. The [model inventory](../INVENTORY/SERVER_MODELS.md) and [data inventory](../INVENTORY/DATASETS.md) identify the pinned sources and exclusions. Task 002 can proceed on the disclosed available subset.
+Entries are percentages. VGMED reports box-localization success at IoU ≥ 0.5 on 12,574 questions. DermLIP directly classifies paired descriptions. Missing cells are outside its evaluated scope. Derm7pt remains unavailable. The SkinCon split uses content groups because patient IDs are absent. See [datasets](../INVENTORY/DATASETS.md) and [checkpoint verification](../INVENTORY/SERVER_MODELS.md) for limitations and provenance.
 
 ## Chronological execution record
 
@@ -559,3 +560,56 @@ MedGemma-4B DDI structured at 2048 tokens · 11/656 unparsed, 10 at cap, 565 for
 MedGemma-4B MedThinkVQA raw at 2048 tokens · 0/720 unparsed, 4 at cap.
 
 MedGemma-4B MedThinkVQA structured at 2048 tokens · 56/720 unparsed, 37 at cap, 606 format-valid.
+
+## MedGemma-4B zero-shot audit · 2026-12-15T11:42:38Z
+
+The independent scorer reproduced 125,030 predictions across 72 shards and confirmed the digests, counts and values of 22 leaderboard entries. Both prompt types use the same images and output budget. All unparsed outputs count as incorrect.
+
+### Paired prompt effects · MedGemma-4B
+
+Changes are structured minus raw, in percentage points. Intervals use 10,000 paired bootstrap replicates with seed 2027. Each MedThinkVQA case, IU-Xray study or dermatology content group stays together across the two prompts. The intervals reflect sampling variation conditional on this backbone.
+
+| Model | Dataset | Metric | Units | Raw % | Structured % | Change [95% interval] |
+|---|---|---|---:|---:|---:|---:|
+| MedGemma-4B | DDI | BAcc | 656 | 60.43 | 63.19 | +2.76 [-0.49, +6.10] |
+| MedGemma-4B | DDI | Mal. Sens. | 656 | 38.60 | 53.80 | +15.20 [+9.44, +21.20] |
+| MedGemma-4B | DDI-V-VI | BAcc | 207 | 58.37 | 56.27 | -2.10 [-6.34, +2.23] |
+| MedGemma-4B | DDI-V-VI | Mal. Sens. | 207 | 37.50 | 39.58 | +2.08 [-4.76, +9.76] |
+| MedGemma-4B | Fitzpatrick17k | Acc | 3000 | 70.03 | 71.37 | +1.33 [+0.27, +2.40] |
+| MedGemma-4B | Fitzpatrick17k | BAcc | 3000 | 70.03 | 71.37 | +1.33 [+0.30, +2.37] |
+| MedGemma-4B | MedThinkVQA | Acc | 720 | 33.89 | 31.39 | -2.50 [-4.58, -0.42] |
+| MedGemma-4B | IU-Xray | Pos F1 | 338 | 78.26 | 80.85 | +2.59 [+0.00, +7.09] |
+| MedGemma-4B | IU-Xray | Neg. Spec. | 338 | 99.10 | 99.10 | +0.00 [+0.00, +0.00] |
+| MedGemma-4B | SkinCon all | pos_f1 | 644 | 20.90 | 18.95 | -1.95 [-2.24, -1.67] |
+| MedGemma-4B | SkinCon all | neg_spec | 644 | 63.56 | 57.86 | -5.70 [-6.10, -5.29] |
+| MedGemma-4B | SkinCon seen | pos_f1 | 644 | 23.82 | 21.51 | -2.31 [-2.65, -1.97] |
+| MedGemma-4B | SkinCon seen | neg_spec | 644 | 64.96 | 58.98 | -5.98 [-6.42, -5.54] |
+| MedGemma-4B | SkinCon unseen | pos_f1 | 644 | 9.78 | 9.00 | -0.77 [-1.07, -0.46] |
+| MedGemma-4B | SkinCon unseen | neg_spec | 644 | 58.50 | 53.83 | -4.68 [-5.32, -4.03] |
+
+### Structured answer diagnostics
+
+| Inputs | N | Format valid | Missing or ambiguous | Unrecognized value | Unparsed despite valid format |
+|---|---:|---:|---:|---:|---:|
+| DDI | 656 | 566 | 11 | 0 | 0 |
+| MedThinkVQA | 720 | 614 | 52 | 0 | 0 |
+| Fitzpatrick17k | 3,000 | 2,822 | 33 | 0 | 0 |
+| SkinCon | 31,008 | 29,815 | 641 | 0 | 0 |
+| IU-Xray | 607 | 607 | 0 | 0 | 0 |
+| VGMED_Box | 12,574 | 7,649 | 2,186 | 10,387 | 7,648 |
+| VGMED_Box_coords | 12,574 | 10,496 | 87 | 636 | 604 |
+| DDI_long | 656 | 565 | 11 | 0 | 0 |
+| MedThinkVQA_long | 720 | 606 | 56 | 0 | 0 |
+
+The two middle failure categories sum to all unparsed responses. The last column overlaps those failures.
+
+### DermLIP cosine baseline
+
+The classifier uses the predeclared two-prompt pairs. All ties use the negative label. No language trace is generated. Each of the 646 SkinCon images has 48 binary queries. All values are percentages.
+
+| Dataset | Split | N | Acc | BAcc | Mal. Sens. | Pos. F1 | Macro-F1 | Neg. Spec. | Ties in full dataset |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| DDI | full_ood_656 | 656 | 37.50 | 55.46 | 92.98 | – | 36.74 | – | 0 |
+| DDI | V-VI | 207 | 38.65 | 57.88 | 93.75 | – | 38.50 | – | – |
+| Fitzpatrick17k | ood_3k | 3000 | 69.40 | 69.40 | 92.33 | – | 67.70 | – | 0 |
+| SkinCon | test_content_grouped | 31008 | 62.60 | – | – | 14.99 | 10.93 | 63.41 | 0 |
