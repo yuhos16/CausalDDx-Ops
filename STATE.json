@@ -21,8 +21,8 @@
   ],
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0001800",
-  "last_updated_utc": "2026-12-15T03:15:53Z",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0002000",
+  "last_updated_utc": "2026-12-15T03:40:22Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -104,17 +104,30 @@
           }
         },
         "q9_outcome_open_v1": {
-          "last_step": 1800,
+          "last_step": 2000,
           "total_steps": 2000,
-          "latest": "/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0001800",
+          "latest": "/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0002000",
           "best": "/225045038/CausalDDx/checkpoints/q9_outcome_open_v1/step_0001000",
-          "adapter_sha256": "f5543659a6f7e2c5caf746c28e37608823271757d80ec889c67f369293815134",
-          "status": "IN_PROGRESS",
-          "verified_prompt_groups": 57600,
-          "verified_samples": 460800,
-          "prompt_sequence_sha256": "e21468bfdfb7830a58474d276656c667092d7b0837867009027c4fcc77ea2248",
-          "queued_shards": 4,
+          "adapter_sha256": "e0514832da438403bad76a4afb43ee092099af3084c624fcbbad6deb255d1aba",
+          "status": "COMPLETED",
+          "verified_prompt_groups": 64000,
+          "verified_samples": 512000,
+          "prompt_sequence_sha256": "f568f9b2134555201507994e4eecba569633d41289bb715395cb467e44bf721c",
+          "queued_shards": 0,
           "sft_sha256": "fca01d731da4ebb53ef0a345e76d96404486d28e6c9c9407b5ca106ebe675aa9",
+          "replayed_pending_updates": [
+            4,
+            201,
+            401,
+            601,
+            801,
+            1001,
+            1201,
+            1401,
+            1601,
+            1801
+          ],
+          "replayed_pending_tokens": 155483,
           "optimizer_shards_verified": 4
         }
       },
@@ -127,28 +140,28 @@
     }
   ],
   "notes": "Controller initialized CausalDDx and queued Tasks 001-003. Executor should run Task 001 immediately, verify all 3 backbones, and pipeline into Task 002.",
-  "last_step": 1800,
+  "last_step": 2000,
   "current_run": "q9_outcome_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T03:15:48.503000+00:00",
+    "sample_end_utc": "2026-12-15T03:40:28.803000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 69.862,
-    "min_last_hour_pct": 86.771,
+    "min_last_hour_pct": 87.025,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T03:15:57.148000+00:00",
+    "sample_end_utc": "2026-12-15T03:40:37.073000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 85.464,
-    "min_last_hour_pct": 86.516,
-    "longest_below_s": 24.2,
+    "min_last_hour_pct": 86.066,
+    "longest_below_s": 27.58,
     "max_gaps": 0
   }
 }
