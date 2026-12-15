@@ -21,9 +21,9 @@
     "MIMIC-CXR"
   ],
   "active_task": "TASK-003",
-  "active_status": "IN_PROGRESS",
+  "active_status": "BLOCKED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_align_open_v1/step_0000200",
-  "last_updated_utc": "2026-12-15T12:28:58Z",
+  "last_updated_utc": "2026-12-15T12:29:34Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -415,7 +415,7 @@
     {
       "id": "TASK-003",
       "file": "TASKS/003_stage1_latent_counterfactual_align.md",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "started_utc": "2026-12-15T12:17:00Z",
       "report": "REPORTS/TASK-003_report.md",
       "full_matrix_complete": false,

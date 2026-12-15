@@ -246,3 +246,202 @@ Root Cause (first observed failure):
 ## 2026-12-15 12:28 UTC · IN_PROGRESS · verified the two validation hashes independently
 
 The training loader records the encoded validation manifest SHA-256. It matches the encoded file and its metadata. The separate corpus SHA-256 also matches the annotations. Both comparisons passed before restarting the auxiliary validation audit. No inputs, model state or optimization settings changed.
+
+## 2026-12-15 12:29 UTC · BLOCKED · ValueError: Inconsistent validation intervention
+
+The validation-only intervention check stopped on every rank. Testing identical contiguous pre-edit and post-edit layouts against the expanded view. The joint training loop already uses indexed tensors and continues.
+
+```text
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 257, in <module>
+    main()
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 253, in main
+    worker(args, rank, state, path, targets, names, dest, pin)
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 153, in worker
+    observe(
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 70, in observe
+    raise ValueError("Inconsistent validation intervention")
+ValueError: Inconsistent validation intervention
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 257, in <module>
+    main()
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 253, in main
+    worker(args, rank, state, path, targets, names, dest, pin)
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 153, in worker
+    observe(
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 70, in observe
+    raise ValueError("Inconsistent validation intervention")
+ValueError: Inconsistent validation intervention
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 257, in <module>
+    main()
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 253, in main
+    worker(args, rank, state, path, targets, names, dest, pin)
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 153, in worker
+    observe(
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 70, in observe
+    raise ValueError("Inconsistent validation intervention")
+ValueError: Inconsistent validation intervention
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 257, in <module>
+    main()
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 253, in main
+    worker(args, rank, state, path, targets, names, dest, pin)
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 153, in worker
+    observe(
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 70, in observe
+    raise ValueError("Inconsistent validation intervention")
+ValueError: Inconsistent validation intervention
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 257, in <module>
+    main()
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 253, in main
+    worker(args, rank, state, path, targets, names, dest, pin)
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 153, in worker
+    observe(
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 70, in observe
+    raise ValueError("Inconsistent validation intervention")
+ValueError: Inconsistent validation intervention
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 257, in <module>
+    main()
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 253, in main
+    worker(args, rank, state, path, targets, names, dest, pin)
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 153, in worker
+    observe(
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 70, in observe
+    raise ValueError("Inconsistent validation intervention")
+ValueError: Inconsistent validation intervention
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 257, in <module>
+    main()
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 253, in main
+    worker(args, rank, state, path, targets, names, dest, pin)
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 153, in worker
+    observe(
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 70, in observe
+    raise ValueError("Inconsistent validation intervention")
+ValueError: Inconsistent validation intervention
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 257, in <module>
+    main()
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 253, in main
+    worker(args, rank, state, path, targets, names, dest, pin)
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 153, in worker
+    observe(
+  File "/225045038/CausalDDx/scripts/diagnose_gates.py", line 70, in observe
+    raise ValueError("Inconsistent validation intervention")
+ValueError: Inconsistent validation intervention
+W1215 12:29:15.903000 166538 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 166585 closing signal SIGTERM
+W1215 12:29:15.904000 166538 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 166586 closing signal SIGTERM
+W1215 12:29:15.905000 166538 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 166587 closing signal SIGTERM
+W1215 12:29:15.905000 166538 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 166588 closing signal SIGTERM
+W1215 12:29:15.905000 166538 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 166589 closing signal SIGTERM
+W1215 12:29:15.906000 166538 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 166590 closing signal SIGTERM
+W1215 12:29:15.906000 166538 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 166591 closing signal SIGTERM
+E1215 12:29:16.622000 166538 site-packages/torch/distributed/elastic/multiprocessing/api.py:984] failed (exitcode: 1) local_rank: 0 (pid: 166584) of binary: /225045038/miniconda3/envs/verl/bin/python3.12
+Traceback (most recent call last):
+  File "/225045038/miniconda3/envs/verl/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/run.py", line 991, in main
+    run(args)
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/run.py", line 982, in run
+    elastic_launch(
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError:
+============================================================
+scripts/diagnose_gates.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-15_12:29:16
+  host      : ab9ll68fkp0m0-0
+  rank      : 1 (local_rank: 1)
+  exitcode  : -15 (pid: 166585)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 166585
+[2]:
+  time      : 2026-12-15_12:29:16
+  host      : ab9ll68fkp0m0-0
+  rank      : 2 (local_rank: 2)
+  exitcode  : -15 (pid: 166586)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 166586
+[3]:
+  time      : 2026-12-15_12:29:16
+  host      : ab9ll68fkp0m0-0
+  rank      : 3 (local_rank: 3)
+  exitcode  : -15 (pid: 166587)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 166587
+[4]:
+  time      : 2026-12-15_12:29:16
+  host      : ab9ll68fkp0m0-0
+  rank      : 4 (local_rank: 4)
+  exitcode  : -15 (pid: 166588)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 166588
+[5]:
+  time      : 2026-12-15_12:29:16
+  host      : ab9ll68fkp0m0-0
+  rank      : 5 (local_rank: 5)
+  exitcode  : -15 (pid: 166589)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 166589
+[6]:
+  time      : 2026-12-15_12:29:16
+  host      : ab9ll68fkp0m0-0
+  rank      : 6 (local_rank: 6)
+  exitcode  : -15 (pid: 166590)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 166590
+[7]:
+  time      : 2026-12-15_12:29:16
+  host      : ab9ll68fkp0m0-0
+  rank      : 7 (local_rank: 7)
+  exitcode  : 1 (pid: 166591)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-15_12:29:15
+  host      : ab9ll68fkp0m0-0
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 166584)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+```
