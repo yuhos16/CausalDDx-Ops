@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-15T14:58:48Z",
+  "last_updated_utc": "2026-12-15T15:00:52Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -600,7 +600,71 @@
           "status": "COMPLETED",
           "operator_sha256": "4eb7bcd3462ced7e750b5ce5330988b5f9f66ca4a761d063cacc16cd49500ebb",
           "operator_parameters": 85246081,
-          "optimizer_shards_verified": 8
+          "optimizer_shards_verified": 8,
+          "frozen_reference": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235/frozen_reference.json",
+          "frozen_reference_sha256": "93d0165c7fc6fbf18383ebb66abac483c1e39d6d1e435b46870137c6c0140fe4",
+          "operator_audit_path": "/225045038/CausalDDx/outputs/mg4_align_open_v1_audit/audit.json",
+          "operator_audit_sha256": "c414e697e5384a6632668cf4363cd56cbd360327dbf99e3be187fbf8a45cb8c2",
+          "probe_sha256": "988807a21dc967f7c59fd9629aac3e0474d3bfde7bc67c2e41e2df42017cba41",
+          "threshold_checks": {
+            "seen_flip_gt_80": false,
+            "seen_preservation_gt_92": true,
+            "overall_preservation_gt_92": true
+          },
+          "threshold_result": "FAIL",
+          "frozen_replay": {
+            "cases": 515,
+            "world": 8,
+            "tokens": 40008,
+            "max_abs": 0.0,
+            "sha256": "943b71fd28ff0880201a28a469a93ebb662c8a02dbe1aacce3690152aa12441d"
+          },
+          "restricted_audit": {
+            "path": "/225045038/CausalDDx/outputs/mg4_align_open_v1_audit/audit_exclusions.json",
+            "sha256": "0415d74c197bdcfafe96ddbe9a3f22f721c8b29c61ba486324ea4fe68659afb8",
+            "lock_sha": "b4f0d1ca77e7be97cee798fd23b613f3d4b9dd83873f61e29a99a0c5b49fdcca",
+            "edits": 28896,
+            "localizations": 12571,
+            "seen_flip": 0.0,
+            "heldout_flip": 0.0,
+            "preservation": 1.0,
+            "joint_success": 0.0,
+            "pointing": 0.004056956487152971,
+            "iou": 0.000156405446384244,
+            "threshold_result": "FAIL"
+          },
+          "effective_edits": {
+            "edits": 31008,
+            "unchanged_edits": 2004,
+            "valid_tokens": 7938048,
+            "zero_gate_tokens": 7776572,
+            "proposed_tokens": 161476,
+            "unchanged_despite_delta": 119272,
+            "changed_tokens": 42204,
+            "changed_coordinates": 101977295,
+            "total_coordinates": 20321402880,
+            "gate_mean": 0.004996342463740065,
+            "gate_max": 1.0
+          },
+          "coordinate_replay": {
+            "path": "/225045038/CausalDDx/outputs/mg4_align_open_v1_audit/coordinate_replay.json",
+            "sha256": "1a5b224986b0895e42bf5d71a12dd7f86dbe641ebba191684cc8586f3f3f510a",
+            "operator": "4eb7bcd3462ced7e750b5ce5330988b5f9f66ca4a761d063cacc16cd49500ebb",
+            "probe": "988807a21dc967f7c59fd9629aac3e0474d3bfde7bc67c2e41e2df42017cba41",
+            "model": "medgemma_4b",
+            "run": "mg4_align_open_v1",
+            "audit": "c414e697e5384a6632668cf4363cd56cbd360327dbf99e3be187fbf8a45cb8c2",
+            "images": 646,
+            "input_zeros": 3,
+            "min_abs_nonzero": 1.862645149230957e-09,
+            "affected_images": 646,
+            "replayed_images": 646,
+            "replayed_batches": 326,
+            "max_abs_change": 0.3037109375,
+            "from_zero": 0,
+            "from_nonzero": 101977295,
+            "changed_edits": 29004
+          }
         }
       },
       "validation_diagnostics": {
@@ -1068,6 +1132,172 @@
             },
             "changed_edits": 108
           }
+        },
+        "mg4_align_open_v1": {
+          "50": {
+            "path": "/225045038/CausalDDx/outputs/mg4_align_open_v1_audit/paired_0000050/gate_validation.json",
+            "sha256": "2880d8b6c8c7a014ddc070dc25e565a1af43fef8e5bdc85e536f8f9369293ae4",
+            "operator": "3ae93ae1fe565543ab513d460d7243806ea792a08413f5ec9a22a87513226533",
+            "paired": {
+              "all": {
+                "n": 12274,
+                "internal_before": 3191,
+                "independent_before": 11610,
+                "both_margins": 0,
+                "both_correct": 2891,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "inject": {
+                "n": 11402,
+                "internal_before": 2588,
+                "independent_before": 10992,
+                "both_margins": 0,
+                "both_correct": 2469,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "erase": {
+                "n": 872,
+                "internal_before": 603,
+                "independent_before": 618,
+                "both_margins": 0,
+                "both_correct": 422,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              }
+            },
+            "changed_edits": 3015
+          },
+          "745": {
+            "path": "/225045038/CausalDDx/outputs/mg4_align_open_v1_audit/paired_0000745/gate_validation.json",
+            "sha256": "f387ff77031ce44da36c1d9cb22483329335267f864f5f7dd141a42d6207a867",
+            "operator": "561e8de73aae0e9882b6a3c7ac5d512f9e35240fa1734086f3aae7d3f30d64b6",
+            "paired": {
+              "all": {
+                "n": 12274,
+                "internal_before": 11268,
+                "independent_before": 11610,
+                "both_margins": 2797,
+                "both_correct": 10860,
+                "internal_flips": 10687,
+                "independent_flips": 2,
+                "joint_flips": 2,
+                "all_independent_flips": 5
+              },
+              "inject": {
+                "n": 11402,
+                "internal_before": 11219,
+                "independent_before": 10992,
+                "both_margins": 2797,
+                "both_correct": 10823,
+                "internal_flips": 10687,
+                "independent_flips": 2,
+                "joint_flips": 2,
+                "all_independent_flips": 5
+              },
+              "erase": {
+                "n": 872,
+                "internal_before": 49,
+                "independent_before": 618,
+                "both_margins": 0,
+                "both_correct": 37,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              }
+            },
+            "changed_edits": 11402
+          },
+          "1490": {
+            "path": "/225045038/CausalDDx/outputs/mg4_align_open_v1_audit/paired_0001490/gate_validation.json",
+            "sha256": "b024e652ccf448fa2f2bf10b99452d0522d76e90149ac4c72a1bca7de5a2748f",
+            "operator": "e1b53d0f5445ad4404c53b438cf1b47e1a2392bbb0589e98112ba50ba93fa351",
+            "paired": {
+              "all": {
+                "n": 12274,
+                "internal_before": 11402,
+                "independent_before": 11610,
+                "both_margins": 4760,
+                "both_correct": 10992,
+                "internal_flips": 10992,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "inject": {
+                "n": 11402,
+                "internal_before": 11402,
+                "independent_before": 10992,
+                "both_margins": 4760,
+                "both_correct": 10992,
+                "internal_flips": 10992,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "erase": {
+                "n": 872,
+                "internal_before": 0,
+                "independent_before": 618,
+                "both_margins": 0,
+                "both_correct": 0,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              }
+            },
+            "changed_edits": 11402
+          },
+          "2235": {
+            "path": "/225045038/CausalDDx/outputs/mg4_align_open_v1_audit/paired_0002235/gate_validation.json",
+            "sha256": "cabe37adbf45c451d2c374cb77454e34a1c8d947b131950a7233dc1a7aa050a8",
+            "operator": "4eb7bcd3462ced7e750b5ce5330988b5f9f66ca4a761d063cacc16cd49500ebb",
+            "paired": {
+              "all": {
+                "n": 12274,
+                "internal_before": 11396,
+                "independent_before": 11610,
+                "both_margins": 6223,
+                "both_correct": 10987,
+                "internal_flips": 10955,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "inject": {
+                "n": 11402,
+                "internal_before": 11396,
+                "independent_before": 10992,
+                "both_margins": 6223,
+                "both_correct": 10987,
+                "internal_flips": 10955,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              },
+              "erase": {
+                "n": 872,
+                "internal_before": 0,
+                "independent_before": 618,
+                "both_margins": 0,
+                "both_correct": 0,
+                "internal_flips": 0,
+                "independent_flips": 0,
+                "joint_flips": 0,
+                "all_independent_flips": 0
+              }
+            },
+            "changed_edits": 11402
+          }
         }
       }
     }
@@ -1077,23 +1307,23 @@
   "current_run": "mg4_align_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T14:58:47.984000+00:00",
+    "sample_end_utc": "2026-12-15T15:00:48.190000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 65.557,
-    "min_last_hour_pct": 95.154,
+    "min_last_hour_pct": 91.856,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T14:58:52.452000+00:00",
+    "sample_end_utc": "2026-12-15T15:00:57.414000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 66.561,
-    "min_last_hour_pct": 95.084,
+    "min_last_hour_pct": 91.815,
     "longest_below_s": 169.45,
     "max_gaps": 0
   },
