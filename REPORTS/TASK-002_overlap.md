@@ -9,3 +9,116 @@ A locked sensitivity cohort keeps 654 of 656 DDI images, 2,754 of 3,000 Fitzpatr
 The locked 47,651-example training cohort is unchanged. Of 515 validation cases, 498 have no flagged image. For each arm the reported reference uses the final scheduled update, with no held-out checkpoint selection. Training trajectories on the original validation subset remain provisional. See the [integrity inventory](../INVENTORY/DATASETS.md) for coverage and limitations.
 
 The selection digest is `b4f0d1ca77e7be97cee798fd23b613f3d4b9dd83873f61e29a99a0c5b49fdcca`. This file collects the independently recomputed results.
+
+## Rescored endpoints
+
+As of 2026-12-15T08:23:54Z, 4 model and method combinations cover 56 affected rows. The input lock was created at 2026-12-15T08:19:29Z. Every original value and prediction digest was rechecked against the leaderboard. The same records were then rescored without the flagged examples. The retained set has 600 SkinCon content groups and 28,896 binary answers. The supplementary 2,048-token and explicit box-format conditions use the same exclusions. IU-Xray and MedThinkVQA are unchanged.
+
+The following paired changes use the second method minus the first, in percentage points. Each 95% interval uses 10,000 paired bootstrap draws of the 600 retained image-content groups. The intervals describe image resampling. Unknown patient dependence and variation across training seeds remain unmeasured.
+
+| Comparison | Prompt | Change in positive F1 | Change in negative specificity |
+|---|---|---:|---:|
+| SFT-Only → Outcome-GRPO | structured | -4.991 [-5.829, -4.124] | -2.288 [-2.488, -2.092] |
+| SFT-Only → Outcome-GRPO | raw | -4.568 [-5.342, -3.779] | -2.137 [-2.323, -1.948] |
+
+### Scores before and after exclusions
+
+Each cell gives **original → retained** in percent. The numbers in the heading are the two denominators, including subgroup-specific exclusions. The DDI V–VI split may have the same denominator on both sides. All controls retain the original final checkpoint. The task-specific eligibility rules and unparsed-response penalties are unchanged.
+
+#### DDI V–VI · 207 → 207
+
+| Model | Method | Prompt | Accuracy | Balanced accuracy | Macro-F1 | Mal. sensitivity |
+|---|---|---|---:|---:|---:|---:|
+| Qwen3.5-4B | Zero-shot | raw | 61.353 → 61.353 | 53.027 → 53.027 | 52.094 → 52.094 | 37.500 → 37.500 |
+| Qwen3.5-4B | Zero-shot | structured | 46.860 → 46.860 | 52.319 → 52.319 | 45.106 → 45.106 | 62.500 → 62.500 |
+| Qwen3.5-9B | Zero-shot | raw | 71.498 → 71.498 | 58.176 → 58.176 | 58.449 → 58.449 | 33.333 → 33.333 |
+| Qwen3.5-9B | Zero-shot | structured | 52.657 → 52.657 | 48.821 → 48.821 | 52.133 → 52.133 | 41.667 → 41.667 |
+| Qwen3.5-9B | SFT-Only | raw | 26.570 → 26.570 | 49.292 → 49.292 | 25.125 → 25.125 | 91.667 → 91.667 |
+| Qwen3.5-9B | SFT-Only | structured | 19.324 → 19.324 | 16.215 → 16.215 | 24.891 → 24.891 | 10.417 → 10.417 |
+| Qwen3.5-9B | Outcome-GRPO | raw | 36.232 → 36.232 | 51.946 → 51.946 | 36.218 → 36.218 | 81.250 → 81.250 |
+| Qwen3.5-9B | Outcome-GRPO | structured | 24.638 → 24.638 | 20.401 → 20.401 | 28.824 → 28.824 | 12.500 → 12.500 |
+
+#### DDI · 656 → 654
+
+| Model | Method | Prompt | Accuracy | Balanced accuracy | Macro-F1 | Mal. sensitivity |
+|---|---|---|---:|---:|---:|---:|
+| Qwen3.5-4B | Zero-shot | raw | 67.835 → 68.043 | 64.807 → 64.954 | 62.622 → 62.826 | 58.480 → 58.480 |
+| Qwen3.5-4B | Zero-shot | structured | 52.287 → 52.446 | 57.699 → 57.795 | 50.982 → 51.139 | 69.006 → 69.006 |
+| Qwen3.5-9B | Zero-shot | raw | 75.305 → 75.535 | 64.558 → 64.738 | 65.478 → 65.716 | 42.105 → 42.105 |
+| Qwen3.5-9B | Zero-shot | structured | 54.573 → 54.740 | 53.755 → 53.870 | 55.734 → 55.931 | 52.047 → 52.047 |
+| Qwen3.5-9B | SFT-Only | raw | 34.299 → 34.404 | 54.053 → 54.079 | 32.934 → 33.032 | 95.322 → 95.322 |
+| Qwen3.5-9B | SFT-Only | structured | 20.427 → 20.489 | 15.329 → 15.383 | 23.776 → 23.837 | 4.678 → 4.678 |
+| Qwen3.5-9B | Outcome-GRPO | raw | 44.512 → 44.648 | 59.067 → 59.126 | 44.521 → 44.657 | 89.474 → 89.474 |
+| Qwen3.5-9B | Outcome-GRPO | structured | 24.238 → 24.312 | 18.853 → 18.915 | 27.663 → 27.756 | 7.602 → 7.602 |
+
+#### DDI V–VI 2,048 tokens · 207 → 207
+
+| Model | Method | Prompt | Accuracy | Balanced accuracy | Macro-F1 | Mal. sensitivity |
+|---|---|---|---:|---:|---:|---:|
+| Qwen3.5-4B | Zero-shot | raw | 60.870 → 60.870 | 51.985 → 51.985 | 51.237 → 51.237 | 35.417 → 35.417 |
+| Qwen3.5-4B | Zero-shot | structured | 44.444 → 44.444 | 51.474 → 51.474 | 43.253 → 43.253 | 64.583 → 64.583 |
+| Qwen3.5-9B | Zero-shot | raw | 72.947 → 72.947 | 59.847 → 59.847 | 60.247 → 60.247 | 35.417 → 35.417 |
+| Qwen3.5-9B | Zero-shot | structured | 55.556 → 55.556 | 51.435 → 51.435 | 53.751 → 53.751 | 43.750 → 43.750 |
+
+#### DDI  2,048 tokens · 656 → 654
+
+| Model | Method | Prompt | Accuracy | Balanced accuracy | Macro-F1 | Mal. sensitivity |
+|---|---|---|---:|---:|---:|---:|
+| Qwen3.5-4B | Zero-shot | raw | 67.683 → 67.890 | 65.082 → 65.228 | 62.689 → 62.893 | 59.649 → 59.649 |
+| Qwen3.5-4B | Zero-shot | structured | 52.134 → 52.294 | 57.974 → 58.069 | 50.948 → 51.104 | 70.175 → 70.175 |
+| Qwen3.5-9B | Zero-shot | raw | 75.762 → 75.994 | 65.246 → 65.426 | 66.194 → 66.436 | 43.275 → 43.275 |
+| Qwen3.5-9B | Zero-shot | structured | 57.317 → 57.492 | 56.936 → 57.056 | 57.767 → 57.968 | 56.140 → 56.140 |
+
+#### Fitzpatrick17k · 3,000 → 2,754
+
+| Model | Method | Prompt | Accuracy | Balanced accuracy | Macro-F1 | Mal. sensitivity |
+|---|---|---|---:|---:|---:|---:|
+| Qwen3.5-4B | Zero-shot | raw | 73.500 → 73.820 | 73.500 → 73.834 | 73.290 → 73.588 | 64.400 → 64.104 |
+| Qwen3.5-4B | Zero-shot | structured | 71.467 → 71.859 | 71.467 → 71.872 | 71.361 → 71.743 | 62.867 → 62.944 |
+| Qwen3.5-9B | Zero-shot | raw | 72.833 → 73.384 | 72.833 → 73.409 | 72.015 → 72.568 | 55.733 → 56.055 |
+| Qwen3.5-9B | Zero-shot | structured | 68.300 → 68.809 | 68.300 → 68.829 | 70.401 → 71.018 | 54.867 → 55.402 |
+| Qwen3.5-9B | SFT-Only | raw | 70.267 → 70.443 | 70.267 → 70.408 | 68.458 → 68.676 | 94.800 → 94.634 |
+| Qwen3.5-9B | SFT-Only | structured | 37.933 → 37.582 | 37.933 → 37.629 | 39.335 → 38.995 | 5.200 → 4.931 |
+| Qwen3.5-9B | Outcome-GRPO | raw | 75.000 → 74.982 | 75.000 → 74.971 | 75.012 → 75.004 | 82.667 → 82.306 |
+| Qwen3.5-9B | Outcome-GRPO | structured | 42.967 → 42.956 | 42.967 → 43.007 | 43.333 → 43.465 | 7.467 → 7.469 |
+
+#### SkinCon · 31,008 → 28,896
+
+| Model | Method | Prompt | Accuracy | Macro-F1 | Positive F1 | Negative specificity |
+|---|---|---|---:|---:|---:|---:|
+| Qwen3.5-4B | Zero-shot | raw | 38.055 → 38.351 | 12.522 → 12.425 | 17.057 → 16.936 | 33.877 → 34.254 |
+| Qwen3.5-4B | Zero-shot | structured | 54.086 → 54.326 | 14.467 → 14.415 | 21.364 → 21.262 | 51.159 → 51.444 |
+| Qwen3.5-9B | Zero-shot | raw | 68.431 → 68.930 | 17.114 → 17.126 | 27.580 → 27.597 | 66.737 → 67.306 |
+| Qwen3.5-9B | Zero-shot | structured | 61.623 → 62.074 | 13.991 → 13.930 | 23.186 → 23.100 | 59.692 → 60.223 |
+| Qwen3.5-9B | SFT-Only | raw | 93.573 → 93.712 | 34.942 → 35.270 | 62.460 → 62.713 | 94.328 → 94.455 |
+| Qwen3.5-9B | SFT-Only | structured | 94.140 → 94.252 | 36.520 → 36.725 | 64.407 → 64.577 | 94.983 → 95.083 |
+| Qwen3.5-9B | Outcome-GRPO | raw | 91.847 → 91.989 | 31.594 → 31.717 | 58.007 → 58.145 | 92.180 → 92.318 |
+| Qwen3.5-9B | Outcome-GRPO | structured | 92.325 → 92.442 | 33.366 → 33.471 | 59.496 → 59.585 | 92.683 → 92.795 |
+
+#### VGMED default · 12,574 → 12,571
+
+| Model | Method | Prompt | Accuracy | Mean IoU | Pointing |
+|---|---|---|---:|---:|---:|
+| Qwen3.5-4B | Zero-shot | raw | 12.017 → 11.996 | 17.450 → 17.441 | 31.788 → 31.772 |
+| Qwen3.5-4B | Zero-shot | structured | 0.135 → 0.135 | 0.185 → 0.185 | 0.350 → 0.350 |
+| Qwen3.5-9B | Zero-shot | raw | 20.566 → 20.555 | 22.717 → 22.708 | 39.399 → 39.392 |
+| Qwen3.5-9B | Zero-shot | structured | 0.000 → 0.000 | 0.002 → 0.002 | 0.008 → 0.008 |
+| Qwen3.5-9B | SFT-Only | raw | 6.641 → 6.626 | 13.244 → 13.237 | 25.990 → 25.980 |
+| Qwen3.5-9B | SFT-Only | structured | 0.000 → 0.000 | 0.000 → 0.000 | 0.000 → 0.000 |
+| Qwen3.5-9B | Outcome-GRPO | raw | 6.816 → 6.801 | 13.543 → 13.537 | 26.388 → 26.378 |
+| Qwen3.5-9B | Outcome-GRPO | structured | 0.000 → 0.000 | 0.000 → 0.000 | 0.000 → 0.000 |
+
+#### VGMED coordinates · 12,574 → 12,571
+
+| Model | Method | Prompt | Accuracy | Mean IoU | Pointing |
+|---|---|---|---:|---:|---:|
+| Qwen3.5-4B | Zero-shot | raw | 12.080 → 12.067 | 18.387 → 18.379 | 34.253 → 34.238 |
+| Qwen3.5-4B | Zero-shot | structured | 8.366 → 8.368 | 14.755 → 14.749 | 29.776 → 29.759 |
+| Qwen3.5-9B | Zero-shot | raw | 23.223 → 23.212 | 25.931 → 25.923 | 45.785 → 45.780 |
+| Qwen3.5-9B | Zero-shot | structured | 18.212 → 18.193 | 21.850 → 21.839 | 40.425 → 40.410 |
+| Qwen3.5-9B | SFT-Only | raw | 5.360 → 5.346 | 12.317 → 12.309 | 24.225 → 24.214 |
+| Qwen3.5-9B | SFT-Only | structured | 1.718 → 1.718 | 4.754 → 4.756 | 9.313 → 9.315 |
+| Qwen3.5-9B | Outcome-GRPO | raw | 6.092 → 6.077 | 13.355 → 13.346 | 25.966 → 25.957 |
+| Qwen3.5-9B | Outcome-GRPO | structured | 3.507 → 3.500 | 8.816 → 8.812 | 17.178 → 17.174 |
+
+The [inventory](../INVENTORY/DATASETS.md) records search coverage and the review thresholds. The complete input and output digests are in the local analysis files listed in [STATE.json](../STATE.json). Both analyses describe the same underlying experiments. An image screen cannot certify that separate people were evaluated.

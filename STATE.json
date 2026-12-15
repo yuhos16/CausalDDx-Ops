@@ -23,7 +23,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0001517",
-  "last_updated_utc": "2026-12-15T08:20:40Z",
+  "last_updated_utc": "2026-12-15T08:23:54Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -199,23 +199,23 @@
   "current_run": "q9_occlusion_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T08:20:34.166000+00:00",
+    "sample_end_utc": "2026-12-15T08:23:54.298000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 69.862,
-    "min_last_hour_pct": 74.034,
+    "min_last_hour_pct": 73.295,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T08:20:42.792000+00:00",
+    "sample_end_utc": "2026-12-15T08:23:55.928000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 74.728,
-    "min_last_hour_pct": 74.797,
+    "min_last_hour_pct": 74.989,
     "longest_below_s": 164.14,
     "max_gaps": 0
   },
@@ -263,7 +263,7 @@
       "Fitzpatrick17k": 1,
       "VGMED_Box": 1
     },
-    "sensitivity_scoring": "IN_PROGRESS",
+    "sensitivity_scoring": "VERIFIED_FOR_LISTED_RUNS",
     "reference_path": "/225045038/CausalDDx/data/preflight/transforms/support.json",
     "sha256": "ce682c2e8401d865bde3d0e34e815acc0ac64e6e51c92e56646670aa4e24a454",
     "patient_independence_verified": false,
@@ -290,7 +290,63 @@
         "SkinCon": 211,
         "IU-Xray": 1
       },
-      "scores": "IN_PROGRESS"
+      "scores": "VERIFIED_FOR_LISTED_RUNS",
+      "affected_rows": 56,
+      "rescored": {
+        "Zero-shot Qwen3.5-4B": {
+          "path": "/225045038/CausalDDx/outputs/zero/qwen3_5_4b/exclusion_sensitivity.json",
+          "sha256": "dfa1a1f05ed54c6c24eee1c103c777b7682de095cad298a91e2759907289678f"
+        },
+        "Zero-shot Qwen3.5-9B": {
+          "path": "/225045038/CausalDDx/outputs/zero/qwen3_5_9b/exclusion_sensitivity.json",
+          "sha256": "56e715d0767f278ca5f977330190a3b2c8545e45a7b2dccd8cacde5152103132"
+        },
+        "SFT-Only Qwen3.5-9B": {
+          "path": "/225045038/CausalDDx/outputs/q9_sft_open_v1_eval/qwen3_5_9b/exclusion_sensitivity.json",
+          "sha256": "1676785d74403829335fac361ff39459b07098754fcdbafecc7c923fd83d7f70"
+        },
+        "Outcome-GRPO Qwen3.5-9B": {
+          "path": "/225045038/CausalDDx/outputs/q9_outcome_open_v1_eval/qwen3_5_9b/exclusion_sensitivity.json",
+          "sha256": "d1dcc8c211fd29d31a5a35731a9b3fda8e4db7bb6775a95edaf510067678bb59"
+        }
+      },
+      "paired_contrasts": {
+        "SFT-Only vs Outcome-GRPO structured": {
+          "sha256": "1bba853303d3feb2e5d266992171c44befcebaa2a920177fe965ec675574870a",
+          "pos_f1": {
+            "base": 0.6457666879931755,
+            "comparison": 0.5958549222797928,
+            "delta": -0.04991176571338274,
+            "lower": -0.058286181288082974,
+            "upper": -0.04124339855164466
+          },
+          "neg_spec": {
+            "base": 0.950833610587409,
+            "comparison": 0.9279509075450075,
+            "delta": -0.022882703042401475,
+            "lower": -0.024880794929287468,
+            "upper": -0.020919020463915142
+          }
+        },
+        "SFT-Only vs Outcome-GRPO raw": {
+          "sha256": "68e4c671d6451aed220472ea165ec4263dd309bfb372de8061aaf5c62672e047",
+          "pos_f1": {
+            "base": 0.6271290785963473,
+            "comparison": 0.5814500090399566,
+            "delta": -0.04567906955639067,
+            "lower": -0.0534229615223612,
+            "upper": -0.03779177170863666
+          },
+          "neg_spec": {
+            "base": 0.9445491848730176,
+            "comparison": 0.9231821374440871,
+            "delta": -0.021367047428930586,
+            "lower": -0.023230032084546996,
+            "upper": -0.019481695721044096
+          }
+        }
+      },
+      "report": "REPORTS/TASK-002_overlap.md"
     }
   }
 }
