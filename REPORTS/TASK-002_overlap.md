@@ -33,7 +33,7 @@ Reproduced the feature counts and fits on the original hashed files. Two runs of
 
 ## Rescored endpoints
 
-As of 2026-12-15T11:42:42Z, 7 model and method combinations cover 88 affected rows. The input lock was created at 2026-12-15T08:19:29Z. Every original value and prediction digest was rechecked against the leaderboard. The same records were then rescored without the flagged examples. The retained set has 600 SkinCon content groups and 28,896 binary answers. The supplementary 2,048-token and explicit box-format conditions use the same exclusions. IU-Xray and MedThinkVQA are unchanged.
+As of 2026-12-15T12:16:11Z, 8 model and method combinations cover 100 affected rows. The input lock was created at 2026-12-15T08:19:29Z. Every original value and prediction digest was rechecked against the leaderboard. The same records were then rescored without the flagged examples. The retained set has 600 SkinCon content groups and 28,896 binary answers. The supplementary 2,048-token and explicit box-format conditions use the same exclusions. IU-Xray and MedThinkVQA are unchanged.
 
 The following paired changes use the second method minus the first, in percentage points. Each 95% interval uses 10,000 paired bootstrap draws of the 600 retained image-content groups. The intervals describe image resampling. Unknown patient dependence and variation across training seeds remain unmeasured.
 
@@ -61,6 +61,8 @@ Each cell gives **original → retained** in percent. The numbers in the heading
 | MedGemma-4B | Zero-shot | raw | 69.565 → 69.565 | 58.373 → 58.373 | 58.367 → 58.367 | 37.500 → 37.500 |
 | MedGemma-4B | Zero-shot | structured | 65.217 → 65.217 | 56.270 → 56.270 | 55.915 → 55.915 | 39.583 → 39.583 |
 | DermLIP | Zero-shot | cosine | 38.647 → 38.647 | 57.881 → 57.881 | 38.504 → 38.504 | 93.750 → 93.750 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | Zero-shot | raw | 59.903 → 59.903 | 52.083 → 52.083 | 51.058 → 51.058 | 37.500 → 37.500 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | Zero-shot | structured | 29.469 → 29.469 | 50.452 → 50.452 | 28.425 → 28.425 | 89.583 → 89.583 |
 | Qwen3.5-9B | SFT-Only | raw | 26.570 → 26.570 | 49.292 → 49.292 | 25.125 → 25.125 | 91.667 → 91.667 |
 | Qwen3.5-9B | SFT-Only | structured | 19.324 → 19.324 | 16.215 → 16.215 | 24.891 → 24.891 | 10.417 → 10.417 |
 | Qwen3.5-9B | Outcome-GRPO | raw | 36.232 → 36.232 | 51.946 → 51.946 | 36.218 → 36.218 | 81.250 → 81.250 |
@@ -79,6 +81,8 @@ Each cell gives **original → retained** in percent. The numbers in the heading
 | MedGemma-4B | Zero-shot | raw | 70.884 → 70.948 | 60.432 → 60.499 | 60.882 → 60.967 | 38.596 → 38.596 |
 | MedGemma-4B | Zero-shot | structured | 67.683 → 67.890 | 63.189 → 63.340 | 62.266 → 62.473 | 53.801 → 53.801 |
 | DermLIP | Zero-shot | cosine | 37.500 → 37.615 | 55.460 → 55.497 | 36.738 → 36.849 | 92.982 → 92.982 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | Zero-shot | raw | 64.177 → 64.373 | 61.007 → 61.147 | 58.903 → 59.091 | 54.386 → 54.386 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | Zero-shot | structured | 35.823 → 35.933 | 54.326 → 54.359 | 34.779 → 34.884 | 92.982 → 92.982 |
 | Qwen3.5-9B | SFT-Only | raw | 34.299 → 34.404 | 54.053 → 54.079 | 32.934 → 33.032 | 95.322 → 95.322 |
 | Qwen3.5-9B | SFT-Only | structured | 20.427 → 20.489 | 15.329 → 15.383 | 23.776 → 23.837 | 4.678 → 4.678 |
 | Qwen3.5-9B | Outcome-GRPO | raw | 44.512 → 44.648 | 59.067 → 59.126 | 44.521 → 44.657 | 89.474 → 89.474 |
@@ -119,6 +123,8 @@ Each cell gives **original → retained** in percent. The numbers in the heading
 | MedGemma-4B | Zero-shot | raw | 70.033 → 70.625 | 70.033 → 70.635 | 70.024 → 70.611 | 63.267 → 63.307 |
 | MedGemma-4B | Zero-shot | structured | 71.367 → 71.714 | 71.367 → 71.714 | 71.761 → 72.120 | 71.400 → 71.356 |
 | DermLIP | Zero-shot | cosine | 69.400 → 69.572 | 69.400 → 69.538 | 67.701 → 67.869 | 92.333 → 92.458 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | Zero-shot | raw | 73.867 → 74.401 | 73.867 → 74.401 | 73.866 → 74.401 | 74.400 → 74.402 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | Zero-shot | structured | 65.167 → 65.105 | 65.167 → 65.064 | 62.034 → 61.995 | 93.933 → 93.619 |
 | Qwen3.5-9B | SFT-Only | raw | 70.267 → 70.443 | 70.267 → 70.408 | 68.458 → 68.676 | 94.800 → 94.634 |
 | Qwen3.5-9B | SFT-Only | structured | 37.933 → 37.582 | 37.933 → 37.629 | 39.335 → 38.995 | 5.200 → 4.931 |
 | Qwen3.5-9B | Outcome-GRPO | raw | 75.000 → 74.982 | 75.000 → 74.971 | 75.012 → 75.004 | 82.667 → 82.306 |
@@ -137,6 +143,8 @@ Each cell gives **original → retained** in percent. The numbers in the heading
 | MedGemma-4B | Zero-shot | raw | 64.180 → 64.504 | 14.195 → 14.074 | 20.896 → 20.716 | 63.561 → 63.950 |
 | MedGemma-4B | Zero-shot | structured | 58.924 → 59.223 | 13.303 → 13.199 | 18.950 → 18.788 | 57.865 → 58.223 |
 | DermLIP | Zero-shot | cosine | 62.603 → 62.690 | 10.927 → 10.792 | 14.985 → 14.822 | 63.409 → 63.499 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | Zero-shot | raw | 54.592 → 54.994 | 15.670 → 15.693 | 20.425 → 20.327 | 52.138 → 52.612 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | Zero-shot | structured | 29.499 → 29.696 | 12.052 → 11.955 | 14.987 → 14.833 | 24.895 → 25.182 |
 | Qwen3.5-9B | SFT-Only | raw | 93.573 → 93.712 | 34.942 → 35.270 | 62.460 → 62.713 | 94.328 → 94.455 |
 | Qwen3.5-9B | SFT-Only | structured | 94.140 → 94.252 | 36.520 → 36.725 | 64.407 → 64.577 | 94.983 → 95.083 |
 | Qwen3.5-9B | Outcome-GRPO | raw | 91.847 → 91.989 | 31.594 → 31.717 | 58.007 → 58.145 | 92.180 → 92.318 |
@@ -154,6 +162,8 @@ Each cell gives **original → retained** in percent. The numbers in the heading
 | Qwen3.5-9B | Zero-shot | structured | 0.000 → 0.000 | 0.002 → 0.002 | 0.008 → 0.008 |
 | MedGemma-4B | Zero-shot | raw | 2.847 → 2.832 | 9.104 → 9.095 | 14.888 → 14.876 |
 | MedGemma-4B | Zero-shot | structured | 0.000 → 0.000 | 0.000 → 0.000 | 0.000 → 0.000 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | Zero-shot | raw | 3.491 → 3.476 | 9.131 → 9.123 | 21.544 → 21.534 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | Zero-shot | structured | 1.662 → 1.663 | 9.010 → 9.005 | 18.260 → 18.248 |
 | Qwen3.5-9B | SFT-Only | raw | 6.641 → 6.626 | 13.244 → 13.237 | 25.990 → 25.980 |
 | Qwen3.5-9B | SFT-Only | structured | 0.000 → 0.000 | 0.000 → 0.000 | 0.000 → 0.000 |
 | Qwen3.5-9B | Outcome-GRPO | raw | 6.816 → 6.801 | 13.543 → 13.537 | 26.388 → 26.378 |
@@ -171,6 +181,8 @@ Each cell gives **original → retained** in percent. The numbers in the heading
 | Qwen3.5-9B | Zero-shot | structured | 18.212 → 18.193 | 21.850 → 21.839 | 40.425 → 40.410 |
 | MedGemma-4B | Zero-shot | raw | 1.988 → 1.989 | 9.115 → 9.110 | 17.226 → 17.206 |
 | MedGemma-4B | Zero-shot | structured | 1.304 → 1.305 | 7.183 → 7.183 | 17.123 → 17.111 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | Zero-shot | raw | 2.282 → 2.267 | 5.433 → 5.426 | 13.639 → 13.627 |
+| HuatuoGPT-Vision-7B-Qwen2.5VL | Zero-shot | structured | 0.581 → 0.573 | 4.194 → 4.187 | 10.959 → 10.946 |
 | Qwen3.5-9B | SFT-Only | raw | 5.360 → 5.346 | 12.317 → 12.309 | 24.225 → 24.214 |
 | Qwen3.5-9B | SFT-Only | structured | 1.718 → 1.718 | 4.754 → 4.756 | 9.313 → 9.315 |
 | Qwen3.5-9B | Outcome-GRPO | raw | 6.092 → 6.077 | 13.355 → 13.346 | 25.966 → 25.957 |
@@ -182,7 +194,7 @@ The [inventory](../INVENTORY/DATASETS.md) records search coverage and the review
 
 ## Additional Fitzpatrick17k exclusion
 
-The [training-side search](TASK-002_filtered.md) uncovered one further test image. After the first geometric review, the original 3,000 cases fell to 2,754. The follow-up removes this additional case, leaving 2,753. The other endpoints retain exactly their earlier membership. Both selections are frozen. Predictions are identical across the two analyses. The second selection has SHA-256 `ff84a2dd59f01537ba935f0179ccbf399c31ee47da4c5857bb4551d631e5accd`. Across these 13 rows the largest absolute metric change is 0.05147 percentage points.
+The [training-side search](TASK-002_filtered.md) uncovered one further test image. After the first geometric review, the original 3,000 cases fell to 2,754. The follow-up removes this additional case, leaving 2,753. The other endpoints retain exactly their earlier membership. Both selections are frozen. Predictions are identical across the two analyses. The second selection has SHA-256 `ff84a2dd59f01537ba935f0179ccbf399c31ee47da4c5857bb4551d631e5accd`. Across these 15 rows the largest absolute metric change is 0.05147 percentage points.
 
 Each entry shows the first restricted score followed by the second, in percent.
 
@@ -195,6 +207,8 @@ Each entry shows the first restricted score followed by the second, in percent.
 | Zero-shot MedGemma-4B | raw | 70.6245 → 70.6139 | 70.6352 → 70.6219 | 70.6113 → 70.5989 | 63.3067 → 63.2801 |
 | Zero-shot MedGemma-4B | structured | 71.7139 → 71.7036 | 71.7144 → 71.7040 | 72.1198 → 72.1095 | 71.3561 → 71.3353 |
 | Zero-shot DermLIP | cosine | 69.5715 → 69.5605 | 69.5382 → 69.5355 | 67.8687 → 67.8614 | 92.4583 → 92.4528 |
+| Zero-shot HuatuoGPT-Vision-7B-Qwen2.5VL | raw | 74.4009 → 74.3916 | 74.4009 → 74.3916 | 74.4008 → 74.3916 | 74.4017 → 74.3832 |
+| Zero-shot HuatuoGPT-Vision-7B-Qwen2.5VL | structured | 65.1053 → 65.0926 | 65.0638 → 65.0615 | 61.9954 → 61.9878 | 93.6186 → 93.6139 |
 | SFT-Only Qwen3.5-9B | raw | 70.4430 → 70.4323 | 70.4078 → 70.4059 | 68.6763 → 68.6694 | 94.6338 → 94.6299 |
 | SFT-Only Qwen3.5-9B | structured | 37.5817 → 37.5954 | 37.6292 → 37.6310 | 38.9952 → 38.9983 | 4.9311 → 4.9347 |
 | Outcome-GRPO Qwen3.5-9B | raw | 74.9818 → 74.9728 | 74.9712 → 74.9648 | 75.0038 → 74.9960 | 82.3060 → 82.2932 |

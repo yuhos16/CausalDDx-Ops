@@ -23,7 +23,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0002000",
-  "last_updated_utc": "2026-12-15T12:16:04Z",
+  "last_updated_utc": "2026-12-15T12:16:11Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -362,23 +362,23 @@
   "current_run": "q9_occlusion_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T11:51:43.152000+00:00",
+    "sample_end_utc": "2026-12-15T12:16:03.483000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
-    "worst_full_hour_mean_pct": 65.665,
-    "min_last_hour_pct": 65.677,
+    "worst_full_hour_mean_pct": 65.557,
+    "min_last_hour_pct": 72.251,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T11:51:45.618000+00:00",
+    "sample_end_utc": "2026-12-15T12:16:14.109000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 66.561,
-    "min_last_hour_pct": 66.628,
+    "min_last_hour_pct": 74.46,
     "longest_below_s": 164.14,
     "max_gaps": 0
   },
@@ -454,7 +454,7 @@
         "IU-Xray": 1
       },
       "scores": "VERIFIED_FOR_LISTED_RUNS",
-      "affected_rows": 88,
+      "affected_rows": 100,
       "rescored": {
         "Zero-shot Qwen3.5-4B": {
           "path": "/225045038/CausalDDx/outputs/zero/qwen3_5_4b/exclusion_sensitivity.json",
@@ -471,6 +471,10 @@
         "Zero-shot DermLIP": {
           "path": "/225045038/CausalDDx/outputs/zero/dermlip/exclusion_sensitivity.json",
           "sha256": "e58fad8763a5b94b34553973391390ae6c2a596c1269330d04260a86e64eaa13"
+        },
+        "Zero-shot HuatuoGPT-Vision-7B-Qwen2.5VL": {
+          "path": "/225045038/CausalDDx/outputs/zero/huatuogpt_vision_2/exclusion_sensitivity.json",
+          "sha256": "9c5feb00c06ab4710fa1cf382874e169e9e24957ce273aa489f6bde18c3a673b"
         },
         "SFT-Only Qwen3.5-9B": {
           "path": "/225045038/CausalDDx/outputs/q9_sft_open_v1_eval/qwen3_5_9b/exclusion_sensitivity.json",
@@ -771,6 +775,10 @@
           "path": "/225045038/CausalDDx/outputs/zero/dermlip/exclusion_followup.json",
           "sha256": "92f38dabcfab27ae3d4ccadf56d56c6147e5c22588957e260dd406a84bfb29ee"
         },
+        "Zero-shot HuatuoGPT-Vision-7B-Qwen2.5VL": {
+          "path": "/225045038/CausalDDx/outputs/zero/huatuogpt_vision_2/exclusion_followup.json",
+          "sha256": "62af9b0136cb46727a2ac3cda969b9320255d0a703e6ae54a2e9e648e57ec147"
+        },
         "SFT-Only Qwen3.5-9B": {
           "path": "/225045038/CausalDDx/outputs/q9_sft_open_v1_eval/qwen3_5_9b/exclusion_followup.json",
           "sha256": "22d858a92ad8607d2f03819db2b1da9025370abc90e78d90b808d4108fbc8034"
@@ -784,7 +792,7 @@
           "sha256": "96376469921d6e06a52298f83e843c5875bc21e2d1dff77f87e4b4a0c5e59b83"
         }
       },
-      "followup_rows": 13,
+      "followup_rows": 15,
       "largest_followup_delta_pp": 0.0514665872390232
     }
   }

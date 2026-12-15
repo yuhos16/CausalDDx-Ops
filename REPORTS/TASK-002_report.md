@@ -132,33 +132,33 @@ The step 800 PEFT files passed a CPU load through the installed vLLM Qwen3.5 map
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T11:51:43 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T12:16:03 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 79.49 | 65.67 | 65.68 | 7.17 | 88.38 | 0 |
-| 1 | 80.61 | 70.31 | 70.31 | 7.33 | 88.80 | 0 |
-| 2 | 80.40 | 68.68 | 68.74 | 7.33 | 88.57 | 0 |
-| 3 | 80.15 | 68.79 | 68.83 | 7.17 | 88.69 | 0 |
-| 4 | 81.74 | 67.60 | 67.63 | 7.33 | 79.96 | 0 |
-| 5 | 82.58 | 67.31 | 67.38 | 7.17 | 75.62 | 0 |
-| 6 | 82.40 | 68.77 | 68.80 | 7.17 | 79.85 | 0 |
-| 7 | 82.68 | 68.89 | 68.93 | 7.33 | 72.82 | 0 |
+| 0 | 79.78 | 65.56 | 72.25 | 7.17 | 88.36 | 0 |
+| 1 | 81.00 | 70.31 | 78.30 | 7.33 | 88.81 | 0 |
+| 2 | 80.76 | 68.68 | 76.61 | 7.33 | 88.56 | 0 |
+| 3 | 80.51 | 68.59 | 76.29 | 7.17 | 88.67 | 0 |
+| 4 | 81.99 | 67.60 | 74.62 | 7.33 | 80.14 | 0 |
+| 5 | 82.88 | 67.31 | 74.67 | 7.17 | 75.95 | 0 |
+| 6 | 82.59 | 68.50 | 74.53 | 7.17 | 80.01 | 0 |
+| 7 | 82.98 | 68.89 | 76.50 | 7.33 | 73.23 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T11:51:45 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T12:16:14 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 43,407 | 80.92 | 66.56 | 66.63 | 164.14 | 0 |
-| 1 | 43,407 | 81.96 | 68.22 | 68.24 | 147.31 | 0 |
-| 2 | 43,407 | 82.28 | 67.46 | 67.50 | 141.12 | 0 |
-| 3 | 43,407 | 81.34 | 68.80 | 68.85 | 141.12 | 0 |
-| 4 | 43,407 | 83.74 | 67.81 | 67.87 | 147.31 | 0 |
-| 5 | 43,407 | 84.28 | 67.59 | 67.59 | 136.31 | 0 |
-| 6 | 43,407 | 84.24 | 68.71 | 68.77 | 131.30 | 0 |
-| 7 | 43,407 | 84.91 | 68.63 | 68.65 | 147.31 | 0 |
+| 0 | 44,874 | 81.28 | 66.56 | 74.46 | 164.14 | 0 |
+| 1 | 44,874 | 82.33 | 68.22 | 76.16 | 147.31 | 0 |
+| 2 | 44,874 | 82.61 | 67.46 | 74.75 | 141.12 | 0 |
+| 3 | 44,874 | 81.69 | 68.80 | 75.99 | 141.12 | 0 |
+| 4 | 44,874 | 83.98 | 67.81 | 74.84 | 147.31 | 0 |
+| 5 | 44,874 | 84.55 | 67.58 | 75.31 | 136.31 | 0 |
+| 6 | 44,874 | 84.45 | 68.71 | 75.38 | 131.30 | 0 |
+| 7 | 44,874 | 85.17 | 68.63 | 76.12 | 147.31 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
