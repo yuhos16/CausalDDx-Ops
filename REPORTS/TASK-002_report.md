@@ -1,16 +1,12 @@
 # TASK-002 · Supervised and reinforcement learning baselines
 
-## Cross-split image review · 2026-12-15T08:09:38Z
+## Cross-split image review · 2026-12-15T08:19:29Z
 
-**A likely overlap affects one Fitzpatrick17k test image.** The exact file, pixel and perceptual hash screens missed a crop shared by one SkinCon training example and one of the 3,000 Fitzpatrick17k inputs. The files have different sizes and hashes. Of 320 mutual descriptor matches, 319 support one similarity transform, covering 80.8% of the larger normalized convex hull. Local agreement exceeds the review criterion in 42 of 49 tiles. No conclusion about the patient's identity is possible.
+**The unfiltered cohorts have evidence of image overlap.** The extended local feature search supersedes the first fixed-crop screen. There are 335 distinct pairs with geometric support, involving 274 training and 310 held-out paths. We also retained one unresolved grid candidate. Shared illustrations or templates may account for some matches. No patient identifier was recovered.
 
-One Derm1M training image and one positive VGMED query agree in 27 of 49 tiles but have zero reciprocal keypoint matches. This is an unresolved screen hit. It is not counted as confirmed leakage. DDI, held-out SkinCon, IU-Xray, MedThinkVQA and validation had no pairs meeting either secondary review threshold.
+A locked sensitivity cohort keeps 654 of 656 DDI images, 2,754 of 3,000 Fitzpatrick17k images, 602 of 646 SkinCon images and 12,571 of 12,574 VGMED queries. It keeps all 720 MedThinkVQA and 607 IU-Xray questions. The exclusion list was frozen without reading affected prediction values. The same mask applies to every matching arm. Original scores remain in the leaderboard to document the full experiments. Use the [paired restricted-cohort analysis](TASK-002_overlap.md) alongside the original figures. Patient-level independence cannot be verified.
 
-The frozen training data remain unchanged for matched comparisons. Retain the original full-cohort metrics with this caveat. Before inspecting the effect on model scores, define an additional paired evaluation without the two flagged held-out paths. This removes one image from Fitzpatrick17k and one query from each VGMED localization prompt. Apply identical exclusions to every eligible method, including zero-shot. Continue screening for additional geometric matches without using predictions or labels. Any newly supported overlaps will be reported separately. The patient-level requirement remains unresolved.
-
-See the [inventory](../INVENTORY/DATASETS.md) and [reproducible checks](https://github.com/yuhos16/CausalDDx/blob/main/docs/BASELINE_EXECUTION.md).
-
-**IN_PROGRESS on the provisional cohort.** The full requested data mix and patient-level independence cannot yet be certified. The same training JSONL is frozen for all three available-data controls. The research question is whether the two endpoints move in opposite directions. We report the observed effects regardless of sign.
+The locked 47,651-example training cohort is unchanged. Of 515 validation cases, 498 have no flagged image. For each arm the reported reference uses the final scheduled update, with no held-out checkpoint selection. Training trajectories on the original validation subset remain provisional. See the [integrity inventory](../INVENTORY/DATASETS.md) for coverage and limitations.
 
 ## Initial handoff
 
@@ -136,33 +132,33 @@ The step 800 PEFT files passed a CPU load through the installed vLLM Qwen3.5 map
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T08:18:34 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T08:20:34 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 81.12 | 69.96 | 74.80 | 7.17 | 88.72 | 0 |
-| 1 | 81.97 | 71.52 | 76.94 | 7.33 | 88.86 | 0 |
-| 2 | 81.79 | 72.45 | 75.37 | 7.33 | 88.70 | 0 |
-| 3 | 81.82 | 71.80 | 74.71 | 7.17 | 88.95 | 0 |
-| 4 | 84.39 | 70.28 | 86.88 | 7.33 | 79.03 | 0 |
-| 5 | 85.24 | 69.86 | 84.70 | 7.17 | 73.40 | 0 |
-| 6 | 84.89 | 71.48 | 86.54 | 7.17 | 78.94 | 0 |
-| 7 | 85.15 | 71.45 | 86.31 | 7.33 | 69.77 | 0 |
+| 0 | 81.12 | 69.96 | 74.84 | 7.17 | 88.74 | 0 |
+| 1 | 81.94 | 71.52 | 76.64 | 7.33 | 88.88 | 0 |
+| 2 | 81.76 | 72.45 | 75.30 | 7.33 | 88.72 | 0 |
+| 3 | 81.78 | 71.80 | 74.03 | 7.17 | 88.97 | 0 |
+| 4 | 84.38 | 70.28 | 86.46 | 7.33 | 79.05 | 0 |
+| 5 | 85.19 | 69.86 | 83.75 | 7.17 | 73.44 | 0 |
+| 6 | 84.90 | 71.48 | 86.33 | 7.17 | 78.96 | 0 |
+| 7 | 85.14 | 71.45 | 85.95 | 7.33 | 69.82 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T08:18:44 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T08:20:42 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 30,652 | 83.17 | 74.92 | 74.95 | 164.14 | 0 |
-| 1 | 30,652 | 84.32 | 77.08 | 77.14 | 140.12 | 0 |
-| 2 | 30,652 | 84.75 | 76.27 | 76.29 | 141.12 | 0 |
-| 3 | 30,652 | 83.86 | 75.78 | 75.79 | 141.12 | 0 |
-| 4 | 30,652 | 88.02 | 81.01 | 86.36 | 110.08 | 0 |
-| 5 | 30,652 | 88.77 | 81.92 | 85.57 | 109.08 | 0 |
-| 6 | 30,652 | 88.66 | 80.99 | 86.39 | 110.08 | 0 |
-| 7 | 30,652 | 89.09 | 82.22 | 86.17 | 119.65 | 0 |
+| 0 | 30,770 | 83.15 | 74.73 | 74.80 | 164.14 | 0 |
+| 1 | 30,770 | 84.30 | 76.92 | 76.97 | 140.12 | 0 |
+| 2 | 30,770 | 84.70 | 75.80 | 75.82 | 141.12 | 0 |
+| 3 | 30,770 | 83.82 | 75.45 | 75.48 | 141.12 | 0 |
+| 4 | 30,770 | 87.99 | 81.01 | 85.94 | 110.08 | 0 |
+| 5 | 30,770 | 88.71 | 81.92 | 84.98 | 109.08 | 0 |
+| 6 | 30,770 | 88.64 | 80.99 | 86.07 | 110.08 | 0 |
+| 7 | 30,770 | 89.06 | 82.22 | 85.82 | 119.65 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->

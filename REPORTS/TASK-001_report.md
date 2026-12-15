@@ -1,14 +1,12 @@
 # TASK-001 · Bootstrap and zero-shot evaluation
 
-## Cross-split image review · 2026-12-15T08:09:38Z
+## Cross-split image review · 2026-12-15T08:19:29Z
 
-**A likely overlap affects one Fitzpatrick17k test image.** The exact file, pixel and perceptual hash screens missed a crop shared by one SkinCon training example and one of the 3,000 Fitzpatrick17k inputs. The files have different sizes and hashes. Of 320 mutual descriptor matches, 319 support one similarity transform, covering 80.8% of the larger normalized convex hull. Local agreement exceeds the review criterion in 42 of 49 tiles. No conclusion about the patient's identity is possible.
+**The unfiltered cohorts have evidence of image overlap.** The extended local feature search supersedes the first fixed-crop screen. There are 335 distinct pairs with geometric support, involving 274 training and 310 held-out paths. We also retained one unresolved grid candidate. Shared illustrations or templates may account for some matches. No patient identifier was recovered.
 
-One Derm1M training image and one positive VGMED query agree in 27 of 49 tiles but have zero reciprocal keypoint matches. This is an unresolved screen hit. It is not counted as confirmed leakage. DDI, held-out SkinCon, IU-Xray, MedThinkVQA and validation had no pairs meeting either secondary review threshold.
+A locked sensitivity cohort keeps 654 of 656 DDI images, 2,754 of 3,000 Fitzpatrick17k images, 602 of 646 SkinCon images and 12,571 of 12,574 VGMED queries. It keeps all 720 MedThinkVQA and 607 IU-Xray questions. The exclusion list was frozen without reading affected prediction values. The same mask applies to every matching arm. Original scores remain in the leaderboard to document the full experiments. Use the [paired restricted-cohort analysis](TASK-002_overlap.md) alongside the original figures. Patient-level independence cannot be verified.
 
-The frozen training data remain unchanged for matched comparisons. Retain the original full-cohort metrics with this caveat. Before inspecting the effect on model scores, define an additional paired evaluation without the two flagged held-out paths. This removes one image from Fitzpatrick17k and one query from each VGMED localization prompt. Apply identical exclusions to every eligible method, including zero-shot. Continue screening for additional geometric matches without using predictions or labels. Any newly supported overlaps will be reported separately. The patient-level requirement remains unresolved.
-
-See the [inventory](../INVENTORY/DATASETS.md) and [reproducible checks](https://github.com/yuhos16/CausalDDx/blob/main/docs/BASELINE_EXECUTION.md).
+The locked 47,651-example training cohort is unchanged. Of 515 validation cases, 498 have no flagged image. For each arm the reported reference uses the final scheduled update, with no held-out checkpoint selection. Training trajectories on the original validation subset remain provisional. See the [integrity inventory](../INVENTORY/DATASETS.md) for coverage and limitations.
 
 ## Primary evaluation handoff · 2026-12-14
 

@@ -70,3 +70,21 @@ The search rechecked source hashes for 48,121 training and 23,782 held-out paths
 | MedThinkVQA | 5,845 | 58 | 33 | 0 | 0 | 0 |
 
 One likely crop overlap was found between SkinCon training and Fitzpatrick17k test. One Derm1M and VGMED pair remains unresolved. Treat the original cohorts as provisional. See the [integrity notice](../REPORTS/TASK-002_report.md) for the exclusion rule. The local support summary is `/225045038/CausalDDx/data/preflight/transforms/support.json`, SHA-256 `ce682c2e8401d865bde3d0e34e815acc0ac64e6e51c92e56646670aa4e24a454`. The candidate list, thumbnails and image keys remain local. The review used code revisions `2722cb3` and `3216a87`.
+
+## Expanded geometric search · 2026-12-15T08:19:29Z
+
+The broader search supersedes the two-pair result from the fixed crop grid. It compared 4,785,620 held-out local descriptors, including reflections, with 4,683,402 training descriptors on eight GPUs. The predeclared local overlap criterion is at least eight geometrically consistent SIFT correspondences covering 5% of at least one normalized image area. The first unresolved VGMED pair is also retained for exclusion.
+
+| Source | Original paths | Pair orientations checked | Distinct supported pairs | Held paths with geometric support | At least 100 inliers | Excluded paths |
+|---|---:|---:|---:|---:|---:|---:|
+| val | 707 | 240 | 19 | 17 | 8 | 17 |
+| DDI | 656 | 7,711 | 2 | 2 | 0 | 2 |
+| Fitzpatrick17k | 3,000 | 2,511 | 266 | 246 | 128 | 246 |
+| SkinCon | 646 | 562 | 47 | 44 | 26 | 44 |
+| IU-Xray | 676 | 85 | 0 | 0 | 0 | 0 |
+| VGMED_Box | 12,252 | 3,776 | 1 | 1 | 0 | 2 |
+| MedThinkVQA | 5,845 | 4,262 | 0 | 0 | 0 | 0 |
+
+The 274 implicated training paths map to these training sources by example count. Derm1M 62, IU-Xray 1, SkinCon 211. Among 515 validation examples, 17 contain a flagged view. The full evaluation cohort is retained for audit. The sensitivity cohort removes all affected views, associated questions and existing content groups. The independent search recovered the first Fitzpatrick17k overlap. A matched graphic can also produce consistent features. Neither inclusion nor absence of a match establishes patient identity.
+
+The local selection is `/225045038/CausalDDx/data/preflight/transforms/neighbors/evaluation_exclusions.json`, SHA-256 `b4f0d1ca77e7be97cee798fd23b613f3d4b9dd83873f61e29a99a0c5b49fdcca`. See [comparison tables](../REPORTS/TASK-002_overlap.md) and [procedures](https://github.com/yuhos16/CausalDDx/blob/main/docs/BASELINE_EXECUTION.md). No public identifiers or image pairs are stored in this report.
