@@ -694,3 +694,15 @@ The native input insertion check passed on every rank for D = 2560. All scattere
 Components are mean unweighted term values in the recent train window. Total includes the specified coefficients. Validation SFT is a token-weighted mean.
 
 <!-- q4_align_open_v1 end -->
+
+## Early gate check · q4_align_open_v1 · step 50
+
+After the first low residual norms on the 9B model we added this validation diagnostic for all three runs. The 323 SkinCon validation images and 38 seen concepts are fixed. The check uses neither test data nor the linear probe. It does not select a checkpoint. The same BF16 delta is added in BF16 and separately in FP32. The wider sum tests only that last operation.
+
+| Direction | Edits | Visual tokens | Gate logit min / mean / max | Max gate | Mean raw L2 | Nonzero delta tokens | Changed BF16 / FP32 tokens | Identical presence scores | Inside margin |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| all | 12,274 | 2,143,238 | -60 / -23.5 / -18.8 | 7.189e-09 | 3.104 | 2,143,238 | 4,036 / 1,749,128 | 12,274 | 12,273 |
+| erase | 872 | 151,222 | -60 / -51.3 / -48.5 | 8.669e-22 | 3.689 | 151,222 | 2 / 2 | 872 | 871 |
+| inject | 11,402 | 1,992,016 | -30.1 / -21.4 / -18.8 | 7.189e-09 | 3.059 | 1,992,016 | 4,034 / 1,749,126 | 11,402 | 11,402 |
+
+Local aggregate `/225045038/CausalDDx/outputs/q4_align_open_v1_audit/gate_validation.json`. SHA-256 `6732f14afb1dba87a9969599b1f1f58cedcbdb3ab619d249b4b1dc4930b3bfcc`. [Validation and final-audit procedures](https://github.com/yuhos16/CausalDDx/blob/e6db89a/docs/STAGE1_EXECUTION.md).
