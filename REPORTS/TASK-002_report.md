@@ -185,33 +185,33 @@ The validation curves are descriptive. All held-out results use the fixed final 
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T16:06:09 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T16:34:39 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 80.74 | 65.56 | 80.41 | 7.17 | 84.03 | 0 |
-| 1 | 81.84 | 70.31 | 81.49 | 7.33 | 84.38 | 0 |
-| 2 | 81.77 | 68.68 | 84.03 | 7.33 | 84.22 | 0 |
-| 3 | 81.46 | 68.59 | 82.47 | 7.17 | 84.26 | 0 |
-| 4 | 82.97 | 67.60 | 88.72 | 7.33 | 76.05 | 0 |
-| 5 | 83.68 | 67.31 | 89.66 | 7.17 | 72.61 | 0 |
-| 6 | 83.38 | 68.50 | 89.25 | 7.17 | 75.92 | 0 |
-| 7 | 83.88 | 68.89 | 90.23 | 7.33 | 70.43 | 0 |
+| 0 | 80.74 | 65.56 | 80.99 | 7.17 | 84.31 | 0 |
+| 1 | 81.90 | 70.31 | 83.05 | 7.33 | 84.65 | 0 |
+| 2 | 81.74 | 68.68 | 83.80 | 7.33 | 84.49 | 0 |
+| 3 | 81.51 | 68.59 | 83.66 | 7.17 | 84.53 | 0 |
+| 4 | 83.12 | 67.60 | 90.98 | 7.33 | 76.22 | 0 |
+| 5 | 83.85 | 67.31 | 91.66 | 7.17 | 72.49 | 0 |
+| 6 | 83.57 | 68.50 | 91.61 | 7.17 | 75.72 | 0 |
+| 7 | 84.10 | 68.89 | 92.61 | 7.33 | 70.43 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T16:06:16 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T16:34:52 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 58,610 | 82.09 | 66.56 | 80.77 | 173.06 | 0 |
-| 1 | 58,610 | 83.10 | 68.22 | 82.64 | 209.09 | 0 |
-| 2 | 58,610 | 83.34 | 67.46 | 83.65 | 208.09 | 0 |
-| 3 | 58,610 | 82.51 | 68.80 | 82.09 | 208.09 | 0 |
-| 4 | 58,610 | 84.60 | 67.81 | 88.32 | 169.45 | 0 |
-| 5 | 58,610 | 85.11 | 67.58 | 89.78 | 149.00 | 0 |
-| 6 | 58,610 | 84.97 | 68.71 | 89.83 | 239.12 | 0 |
-| 7 | 58,610 | 85.63 | 68.63 | 89.69 | 148.00 | 0 |
+| 0 | 60,324 | 82.10 | 66.56 | 82.03 | 173.06 | 0 |
+| 1 | 60,324 | 83.11 | 68.22 | 83.56 | 209.09 | 0 |
+| 2 | 60,324 | 83.34 | 67.46 | 84.20 | 208.09 | 0 |
+| 3 | 60,324 | 82.51 | 68.80 | 83.14 | 208.09 | 0 |
+| 4 | 60,324 | 84.77 | 67.81 | 90.53 | 169.45 | 0 |
+| 5 | 60,324 | 85.32 | 67.58 | 92.20 | 149.00 | 0 |
+| 6 | 60,324 | 85.19 | 68.71 | 91.96 | 239.12 | 0 |
+| 7 | 60,324 | 85.83 | 68.63 | 92.03 | 148.00 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
@@ -238,21 +238,21 @@ The isolated report process now explicitly searches the local utility folder. Im
 <!-- q9_fullstep_open_v1 start -->
 ## Occlusion sensitivity including the concept and status · q9_fullstep_open_v1
 
-Last verified at 2026-12-15T16:06:06Z. Step 400/2,000. Duration 1.064 hours across launches. All 4 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
+Last verified at 2026-12-15T16:34:42Z. Step 595/2,000. Duration 1.541 hours across launches. All 4 optimizer and RNG partitions are present. The 256 LoRA tensors are finite.
 
-Latest `/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0000400`. Best `/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0000186`. Latest adapter SHA-256 `1287315d78e1d04ee65570f13b46c21370b5617cd7abc1bcb5111eaaa6951a82`.
+Latest `/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0000595`. Best `/225045038/CausalDDx/checkpoints/q9_fullstep_open_v1/step_0000186`. Latest adapter SHA-256 `87b9ecbb77e6f2f235344f9637b783c2ba663907bb1ae038efdd933d613bce27`.
 
-Verified step 400 against the shared model state, standalone export and all 4 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
+Verified step 595 against the shared model state, standalone export and all 4 Adam partitions. The first and second moments are finite with nonnegative second moments, all optimizer counters agree, and every rank RNG archive passes its CRC check.
 
-All 12,800 ordered prompt groups match the independent replay through update 400. They produced 102,400 responses, 6,226,193 completion tokens and 0 length stops. The digest of the checked prefix is c8a4e3cc43e0dfd73b99ed73f6683f90c4a5911b1bc374646d2a880afa89309f. The first-update mean absolute log probability difference was 0.002032. Maximum observed gradient norm 0.44311. Mean wall time per optimizer step 8.755 s, excluding setup, validation and checkpointing.
+All 19,040 ordered prompt groups match the independent replay through update 595. They produced 152,320 responses, 9,306,365 completion tokens and 1 length stops. The digest of the checked prefix is 8d4440a2528c09195d600068684774409ff28ab19e06c2c52955781825747edf. The first-update mean absolute log probability difference was 0.002032. Maximum observed gradient norm 5.23485. Mean wall time per optimizer step 8.753 s, excluding setup, validation and checkpointing.
 
 The declared additional comparison includes the concept, status and body of each observation for both scoring and local advantage assignment.
 
-Token alignment covered 179,280 of 179,280 parsed observations. 12,396 of 12,800 prompt groups had at least one nonzero standardized advantage. Deduplication reduced frozen reference work to 77,379 distinct sequences across updates, preserving all 102,400 terms in the loss.
+Token alignment covered 264,812 of 264,812 parsed observations. 18,360 of 19,040 prompt groups had at least one nonzero standardized advantage. Deduplication reduced frozen reference work to 112,924 distinct sequences across updates, preserving all 152,320 terms in the loss.
 
-Mean policy-rank-zero train time 8.557 s per update and remaining synchronization or wait time 0.197 s. The mean of the per-step maximum generation times was 4.956 s. The matching mean for reference scoring on the rollout cards was 3.477 s. These phases overlap. Minimum free rollout memory was 1.40 GiB. Peak allocated policy memory was 30.58 GiB.
+Mean policy-rank-zero train time 8.534 s per update and remaining synchronization or wait time 0.220 s. The mean of the per-step maximum generation times was 4.986 s. The matching mean for reference scoring on the rollout cards was 3.445 s. These phases overlap. Minimum free rollout memory was 1.40 GiB. Peak allocated policy memory was 38.93 GiB.
 
-Across 1,600 paired worker batches, the policy rank processed both image conditions of two in six reference microbatches in 1,600 cases, four in six in 0 cases (longest response 320–415 tokens), and five in six in 0 cases (at least 416 tokens). Each remainder stayed on the paired rollout rank. There were 0 independent replays at the longer placements, each requiring exact token scores. This accounted for 25,802 distinct sequences (33.34%). The mean of the slowest policy reference calls was 1.775 s per step, included in training time. Each policy temporarily installed the frozen SFT adapter. Every checkpoint holds a fully scored pending batch until the final update.
+Across 2,380 paired worker batches, the policy rank processed both image conditions of two in six reference microbatches in 2,379 cases, four in six in 0 cases (longest response 320–415 tokens), and five in six in 1 cases (at least 416 tokens). Each remainder stayed on the paired rollout rank. There were 1 independent replays at the longer placements, each requiring exact token scores. This accounted for 37,668 distinct sequences (33.36%). The mean of the slowest policy reference calls was 1.767 s per step, included in training time. Each policy temporarily installed the frozen SFT adapter. Every checkpoint holds a fully scored pending batch until the final update.
 
 After update 1 all four ranks rescored the entire next batch on their policy cards. Across both original and gray images, the maximum absolute difference in individual token log probabilities was 0. The largest rank mean absolute error was 0 against the prespecified 0.001 tolerance.
 
@@ -260,17 +260,17 @@ Mean original-minus-gray reference log probabilities, summed within each evidenc
 
 | Sign | Matched spans | Mean log probability difference |
 |---|---:|---:|
-| positive | 166,622 | 3.349158 |
-| negative | 12,658 | 0.048227 |
+| positive | 246,965 | 4.224955 |
+| negative | 17,847 | 0.056207 |
 
 The following means use each rollout process’s logged batches at offsets 10, 20 and so on, through the most recent consumed batch. The paired training rank receives those completions through a local socket.
 
 | Generator GPU | Trainer GPU | Sampled batches | Generation s | Reference s |
 |---:|---:|---:|---:|---:|
-| 0 | 4 | 39 | 4.528 | 3.068 |
-| 1 | 5 | 39 | 4.565 | 2.993 |
-| 2 | 6 | 39 | 4.670 | 3.141 |
-| 3 | 7 | 39 | 4.656 | 2.992 |
+| 0 | 4 | 59 | 4.552 | 3.048 |
+| 1 | 5 | 59 | 4.649 | 2.958 |
+| 2 | 6 | 59 | 4.704 | 3.054 |
+| 3 | 7 | 59 | 4.764 | 2.967 |
 
 All 4 pending rollout files contain the expected generation and 64 finite sequences apiece. A restart reads them once before requesting new work.
 
@@ -282,6 +282,7 @@ All 4 pending rollout files contain the expected generation and 64 finite sequen
 | 200 | 31.98 | 0.023815 | 88.85 | 88.75 | 82.86 | 0 |
 | 399 | 33.38 | 0.103200 | 88.54 | 88.62 | 81.14 | 0 |
 | 400 | 33.70 | 0.103189 | 88.54 | 88.62 | 81.14 | 0 |
+| 595 | 32.80 | 0.221392 | 88.24 | 88.34 | 80.57 | 0 |
 
 Training statistics use the last 50 optimizer steps or all available steps if fewer. Validation metrics are over 323 fixed SkinCon prompts. They are separate from the 31,008 held-out test questions.
 
