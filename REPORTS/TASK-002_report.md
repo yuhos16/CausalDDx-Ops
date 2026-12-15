@@ -132,33 +132,33 @@ The step 800 PEFT files passed a CPU load through the installed vLLM Qwen3.5 map
 <!-- live_GPU_start -->
 ## Updated GPU utilization through the latest training snapshot
 
-Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T08:23:54 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
+Sampling started at 2026-12-14T20:56:22 UTC. This snapshot ends at 2026-12-15T08:26:24 UTC. Every 10 seconds the executor sampled hardware GPU utilization and memory use with nvidia-smi. The audit weights the prior sample by the elapsed interval. It excludes gaps longer than 30 seconds. The rolling minimum uses only complete 60-minute windows. Memory use is reported separately. These hardware counters do not measure model accuracy or effective FLOPS.
 
 | GPU | Session mean % | Lowest 60 min mean % | Last 60 min mean % | Longest continuous below 70% (min) | Mean VRAM % | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 81.14 | 69.96 | 74.47 | 7.17 | 88.78 | 0 |
-| 1 | 81.85 | 71.52 | 76.37 | 7.33 | 88.91 | 0 |
-| 2 | 81.65 | 72.45 | 74.03 | 7.33 | 88.76 | 0 |
-| 3 | 81.73 | 71.80 | 73.30 | 7.17 | 89.00 | 0 |
-| 4 | 84.27 | 70.28 | 84.56 | 7.33 | 79.09 | 0 |
-| 5 | 85.20 | 69.86 | 83.38 | 7.17 | 73.50 | 0 |
-| 6 | 84.91 | 71.48 | 86.37 | 7.17 | 78.99 | 0 |
-| 7 | 85.07 | 71.45 | 84.97 | 7.33 | 69.90 | 0 |
+| 0 | 81.12 | 69.96 | 73.93 | 7.17 | 88.80 | 0 |
+| 1 | 81.77 | 71.52 | 75.56 | 7.33 | 88.93 | 0 |
+| 2 | 81.59 | 72.45 | 73.52 | 7.33 | 88.78 | 0 |
+| 3 | 81.71 | 71.80 | 72.77 | 7.17 | 89.03 | 0 |
+| 4 | 84.23 | 70.28 | 83.79 | 7.33 | 79.12 | 0 |
+| 5 | 85.19 | 69.86 | 82.89 | 7.17 | 73.55 | 0 |
+| 6 | 84.93 | 71.48 | 86.31 | 7.17 | 79.02 | 0 |
+| 7 | 85.03 | 71.45 | 84.41 | 7.33 | 69.96 | 0 |
 
 ### Supplemental one-second utilization record
 
-This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T08:23:55 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
+This independent series runs from 2026-12-14T23:46:58 to 2026-12-15T08:26:30 UTC. It starts during Outcome GRPO and excludes the earlier discovery, setup and restart periods. The full ten-second series above retains those periods. Both audits weight utilization by elapsed time and exclude gaps over 30 seconds.
 
 | GPU | Samples | Mean % | Lowest 60 min mean % | Last 60 min mean % | Longest below 70% (s) | Gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 30,963 | 83.20 | 74.73 | 75.14 | 164.14 | 0 |
-| 1 | 30,963 | 84.23 | 76.42 | 76.44 | 140.12 | 0 |
-| 2 | 30,963 | 84.59 | 74.93 | 74.99 | 141.12 | 0 |
-| 3 | 30,963 | 83.78 | 75.01 | 75.12 | 141.12 | 0 |
-| 4 | 30,963 | 87.83 | 81.01 | 84.41 | 110.08 | 0 |
-| 5 | 30,963 | 88.64 | 81.92 | 84.15 | 109.08 | 0 |
-| 6 | 30,963 | 88.62 | 80.99 | 85.72 | 110.08 | 0 |
-| 7 | 30,963 | 88.97 | 82.22 | 84.72 | 119.65 | 0 |
+| 0 | 31,117 | 83.18 | 74.73 | 74.82 | 164.14 | 0 |
+| 1 | 31,117 | 84.14 | 75.64 | 75.64 | 140.12 | 0 |
+| 2 | 31,117 | 84.53 | 74.51 | 74.51 | 141.12 | 0 |
+| 3 | 31,117 | 83.74 | 74.69 | 74.70 | 141.12 | 0 |
+| 4 | 31,117 | 87.75 | 81.01 | 83.53 | 110.08 | 0 |
+| 5 | 31,117 | 88.63 | 81.92 | 83.85 | 109.08 | 0 |
+| 6 | 31,117 | 88.57 | 80.99 | 85.17 | 110.08 | 0 |
+| 7 | 31,117 | 88.92 | 82.22 | 84.07 | 119.65 | 0 |
 
 Research workloads only through this snapshot. This includes discovery, model initialization, compilation, evaluation, training, validation, checkpoint I/O and process restarts.
 <!-- live_GPU_end -->
@@ -1165,3 +1165,9 @@ Over updates 1,201–1,400, sampled training answers were 0.75 percentage points
 | 1,001–1,200 | Occlusion-VPMI-GRPO | 38.178 | 99.996 | 61.62 | 1 | 0.01712 | 8.71 |
 | 1,201–1,400 | Outcome-GRPO | 38.738 | 100.000 | 60.33 | 0 | 0.01849 | 7.40 |
 | 1,201–1,400 | Occlusion-VPMI-GRPO | 37.988 | 99.777 | 62.03 | 39 | 0.15489 | 9.92 |
+
+## Execution order update · 2026-12-15T08:26:28Z
+
+The longer tail of generated answers increased the last 15-step average to about 16.8 seconds per update. As of checkpoint 1,517 the original 323-prompt validation has positive F1 of 87.38% and specificity of 85.14% with one invalid answer. The subsequent screen flagged 16 of these validation images. The primary run still uses all 2,000 steps with no test-based checkpoint selection.
+
+Complete the prescribed baseline evaluation and the newly authorized MedGemma and DermLIP evaluations. Give the dispatched three-backbone Stage 1 runs and probe audits priority over the additional full-span comparison. The latter remains specified as a separate 2,000-update comparison with the same prompts and initial SFT snapshot. No evaluation result has been used to select or discard a treatment. At Stage 1, report both the original 646-image audit and the 602-image sensitivity cohort using the same model, probe, editor and thresholds.

@@ -23,7 +23,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0001517",
-  "last_updated_utc": "2026-12-15T08:23:54Z",
+  "last_updated_utc": "2026-12-15T08:26:28Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -184,7 +184,8 @@
           "steps": 2000,
           "sft": "q9_sft_open_v1/step_0002235"
         },
-        "heldout_model_selection": false
+        "heldout_model_selection": false,
+        "schedule": "After mandatory Stage 1 audits. Preserve full 2000-step paired specification, subject to controller queue and available time."
       },
       "split_integrity_note": "See split_integrity. Retain the original benchmark for audit and report the exclusion analysis alongside it."
     },
@@ -199,23 +200,23 @@
   "current_run": "q9_occlusion_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T08:23:54.298000+00:00",
+    "sample_end_utc": "2026-12-15T08:26:24.492000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 69.862,
-    "min_last_hour_pct": 73.295,
+    "min_last_hour_pct": 72.773,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T08:23:55.928000+00:00",
+    "sample_end_utc": "2026-12-15T08:26:30.117000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
-    "worst_full_hour_mean_pct": 74.728,
-    "min_last_hour_pct": 74.989,
+    "worst_full_hour_mean_pct": 74.506,
+    "min_last_hour_pct": 74.506,
     "longest_below_s": 164.14,
     "max_gaps": 0
   },
@@ -247,7 +248,11 @@
     "zs_medgemma",
     "zs_dermlip",
     "mg4_visual",
-    "q9_fullstep_open_v1"
+    "q9_align_open_v1",
+    "q4_align_open_v1",
+    "mg4_align_open_v1",
+    "q9_fullstep_open_v1",
+    "q9_fullstep_open_v1_eval"
   ],
   "split_integrity": {
     "checked_utc": "2026-12-15T08:09:38Z",
