@@ -20,9 +20,9 @@
     "MIMIC-CXR"
   ],
   "active_task": "TASK-002",
-  "active_status": "BLOCKED",
+  "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0000600",
-  "last_updated_utc": "2026-12-15T06:00:22Z",
+  "last_updated_utc": "2026-12-15T06:00:51Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -38,12 +38,16 @@
         {
           "source": "google/medgemma-4b-it",
           "status": "BLOCKED",
-          "reason": "HTTP 401 GatedRepo"
+          "reason": "HTTP 403 GatedRepo after successful account authentication",
+          "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+          "checked_at_utc": "2026-12-15T06:00:51Z"
         },
         {
           "source": "redlessone/DermLIP_PanDerm-base-w-PubMed-256",
           "status": "BLOCKED",
-          "reason": "HTTP 401 GatedRepo"
+          "reason": "HTTP 403 GatedRepo after successful account authentication",
+          "revision": "b455d4ca3b39a742ae9a8ea7d3246216c6d4bf4f",
+          "checked_at_utc": "2026-12-15T06:00:51Z"
         },
         {
           "source": "Derm7pt",
@@ -78,7 +82,7 @@
     {
       "id": "TASK-002",
       "file": "TASKS/002_sft_and_outcome_grpo_baselines.md",
-      "status": "BLOCKED",
+      "status": "IN_PROGRESS",
       "runs": {
         "q9_sft_open_v1": {
           "last_step": 2235,
@@ -211,5 +215,19 @@
     "min_last_hour_pct": 81.578,
     "longest_below_s": 164.14,
     "max_gaps": 0
+  },
+  "model_access": {
+    "google/medgemma-4b-it": {
+      "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+      "status": "BLOCKED",
+      "reason": "HTTP 403 GatedRepo",
+      "checked_at_utc": "2026-12-15T06:00:51Z"
+    },
+    "redlessone/DermLIP_PanDerm-base-w-PubMed-256": {
+      "revision": "b455d4ca3b39a742ae9a8ea7d3246216c6d4bf4f",
+      "status": "BLOCKED",
+      "reason": "HTTP 403 GatedRepo",
+      "checked_at_utc": "2026-12-15T06:00:51Z"
+    }
   }
 }

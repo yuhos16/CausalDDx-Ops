@@ -1111,3 +1111,7 @@ x-error-code: GatedRepo
 x-error-message: Access to model redlessone/DermLIP_PanDerm-base-w-PubMed-256 is restricted and you are not in the authorized list. Visit https://huggingface.co/redlessone/DermLIP_PanDerm-base-w-PubMed-256 to ask for access.
 Access to model redlessone/DermLIP_PanDerm-base-w-PubMed-256 is restricted and you are not in the authorized list. Visit https://huggingface.co/redlessone/DermLIP_PanDerm-base-w-PubMed-256 to ask for access.
 ```
+
+## 2026-12-15 06:00 UTC · IN_PROGRESS · Qwen controls continue
+
+Only the two model downloads are blocked. The active occlusion arm passed step 680. The 600-step checkpoint and both pending evaluations remain on their original schedule. The inventory retains the exact unavailable revisions. Both weights will be rechecked if access changes.
