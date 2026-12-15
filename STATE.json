@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q4_align_open_v1/step_0000200",
-  "last_updated_utc": "2026-12-15T13:27:10Z",
+  "last_updated_utc": "2026-12-15T13:27:18Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -495,6 +495,25 @@
             "total_coordinates": 21745041408,
             "gate_mean": 1.2639556134117771e-23,
             "gate_max": 1.166324663699769e-22
+          },
+          "coordinate_replay": {
+            "path": "/225045038/CausalDDx/outputs/q9_align_open_v1_audit/coordinate_replay.json",
+            "sha256": "0d5d67a397fc910b9a236a4aab294abb90cb8f8d2964eed7e890266dea3c03ef",
+            "operator": "0100914ab12f276a05642ce60a40f2a4b6fb7fde864b8529dc8f944f1c68999c",
+            "probe": "c88c62d79b7e63f6177fa7889abd43d6ebe81c414a9dba063e6f06fbe739ff84",
+            "model": "qwen3_5_9b",
+            "run": "q9_align_open_v1",
+            "audit": "d75bbbc737301ce5c9b84439ac3449520165ac3d2401a509ae90c80b52b37f1e",
+            "images": 646,
+            "input_zeros": 3,
+            "min_abs_nonzero": 4.656612873077393e-10,
+            "affected_images": 3,
+            "replayed_images": 6,
+            "replayed_batches": 3,
+            "max_abs_change": 9.098986738083304e-24,
+            "from_zero": 144,
+            "from_nonzero": 0,
+            "changed_edits": 144
           }
         },
         "q4_align_open_v1": {

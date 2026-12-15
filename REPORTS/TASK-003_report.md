@@ -707,3 +707,11 @@ After the first low residual norms on the 9B model we added this validation diag
 | inject | 11,402 | 1,992,016 | -30.1 / -21.4 / -18.8 | 7.189e-09 | 3.059 | 1,992,016 | 4,034 / 1,749,126 | 11,402 | 11,402 |
 
 Local aggregate `/225045038/CausalDDx/outputs/q4_align_open_v1_audit/gate_validation.json`. SHA-256 `6732f14afb1dba87a9969599b1f1f58cedcbdb3ab619d249b4b1dc4930b3bfcc`. [Validation and final-audit procedures](https://github.com/yuhos16/CausalDDx/blob/e6db89a/docs/STAGE1_EXECUTION.md).
+
+### Replaying the changed coordinates · q9_align_open_v1
+
+An exploratory replay after the original 9B audit checked all eight input shards. Across 646 images, 3 input coordinates were exactly zero. The smallest nonzero magnitude was 4.6566e-10. Each input is counted once before editing.
+
+Of 31,008 edits, 144 changed at least one coordinate across 3 images. Repeating all 3 original batches containing these changes reproduced the probe decisions and every measured edit count exactly. Across edits, 144 changed coordinates started at zero and 0 started at a nonzero value. Maximum absolute change 9.099e-24. The same input coordinate can be counted once per edit. This check cannot establish clinical relevance.
+
+Local record `/225045038/CausalDDx/outputs/q9_align_open_v1_audit/coordinate_replay.json`. SHA-256 `0d5d67a397fc910b9a236a4aab294abb90cb8f8d2964eed7e890266dea3c03ef`. [Reproduction code](https://github.com/yuhos16/CausalDDx/blob/133c645/scripts/replay_feature_changes.py).
