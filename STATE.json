@@ -23,7 +23,7 @@
   "active_task": "TASK-002",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_open_v1/step_0001400",
-  "last_updated_utc": "2026-12-15T07:52:51Z",
+  "last_updated_utc": "2026-12-15T08:09:38Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -78,7 +78,8 @@
         "after": "q9_occlusion_open_v1_eval",
         "status": "QUEUED",
         "code_revision": "cb3b96f"
-      }
+      },
+      "split_integrity_note": "See split_integrity. Retain the original benchmark for audit and report the exclusion analysis alongside it."
     },
     {
       "id": "TASK-002",
@@ -184,7 +185,8 @@
           "sft": "q9_sft_open_v1/step_0002235"
         },
         "heldout_model_selection": false
-      }
+      },
+      "split_integrity_note": "See split_integrity. Retain the original benchmark for audit and report the exclusion analysis alongside it."
     },
     {
       "id": "TASK-003",
@@ -197,23 +199,23 @@
   "current_run": "q9_occlusion_open_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
-    "sample_end_utc": "2026-12-15T07:52:43.831000+00:00",
+    "sample_end_utc": "2026-12-15T08:09:34.049000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 69.862,
-    "min_last_hour_pct": 78.406,
+    "min_last_hour_pct": 75.135,
     "longest_below_s": 440.09,
     "max_gaps": 0
   },
   "gpu_audit_1s": {
     "sample_start_utc": "2026-12-14T23:46:58.937000+00:00",
-    "sample_end_utc": "2026-12-15T07:52:53.408000+00:00",
+    "sample_end_utc": "2026-12-15T08:09:40.235000+00:00",
     "window_s": 3600,
     "threshold_pct": 70,
     "gpu_count": 8,
     "worst_full_hour_mean_pct": 75.825,
-    "min_last_hour_pct": 79.479,
+    "min_last_hour_pct": 75.865,
     "longest_below_s": 164.14,
     "max_gaps": 0
   },
@@ -246,5 +248,24 @@
     "zs_dermlip",
     "mg4_visual",
     "q9_fullstep_open_v1"
-  ]
+  ],
+  "split_integrity": {
+    "checked_utc": "2026-12-15T08:09:38Z",
+    "screen": "584 crop and orientation comparisons per path pair",
+    "review_pairs": 2,
+    "confirmed_or_probable": {
+      "SkinCon training to Fitzpatrick17k test": 1
+    },
+    "unresolved": {
+      "Derm1M training to VGMED localization": 1
+    },
+    "held_out_queries": {
+      "Fitzpatrick17k": 1,
+      "VGMED_Box": 1
+    },
+    "sensitivity_scoring": "IN_PROGRESS",
+    "reference_path": "/225045038/CausalDDx/data/preflight/transforms/support.json",
+    "sha256": "ce682c2e8401d865bde3d0e34e815acc0ac64e6e51c92e56646670aa4e24a454",
+    "patient_independence_verified": false
+  }
 }

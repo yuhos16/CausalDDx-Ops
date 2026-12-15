@@ -54,3 +54,19 @@ Within training there are 48,119 distinct decoded pixel hashes. One IU-Xray stud
 ## Authenticated provenance check · 2026-12-15T06:11:47Z
 
 Rechecked eleven local source files against Hub Git blob IDs or LFS SHA-256 digests. All match. The two Derm1M CSVs match [redlessone/Derm1M](https://huggingface.co/datasets/redlessone/Derm1M) revision 3c1da1beeae41027b73d5aa8e9b4ec4c5dc83ad7. MedThinkVQA test JSONL and Parquet, VGMED attribute and localization JSONL and image archive, and all three IU-Xray JSONL files and image archive match the revisions above. No split or label was changed. Derm7pt has separate access control at the authors' site.
+
+## Additional transformed-image screen · 2026-12-15T08:09:38Z
+
+The search rechecked source hashes for 48,121 training and 23,782 held-out paths, including validation. It evaluated 668,337,555,248 transformed correlations on eight GPUs. The threshold was 0.80 after high-pass filtering. The first check counted distinct path pairs, keeping the maximum over 584 transformations per pair. The second check used 49 local tiles and original-image SIFT features. These screens are descriptive. A low score cannot establish independence.
+
+| Held-out source | Paths | Pairs above cutoff | Flagged paths | Broad tile support | Geometric support | Review pairs |
+|---|---:|---:|---:|---:|---:|---:|
+| val | 707 | 22 | 9 | 0 | 0 | 0 |
+| DDI | 656 | 0 | 0 | 0 | 0 | 0 |
+| Fitzpatrick17k | 3,000 | 110 | 35 | 1 | 1 | 1 |
+| SkinCon | 646 | 38 | 12 | 0 | 0 | 0 |
+| IU-Xray | 676 | 6 | 3 | 0 | 0 | 0 |
+| VGMED_Box | 12,252 | 355 | 256 | 1 | 0 | 1 |
+| MedThinkVQA | 5,845 | 58 | 33 | 0 | 0 | 0 |
+
+One likely crop overlap was found between SkinCon training and Fitzpatrick17k test. One Derm1M and VGMED pair remains unresolved. Treat the original cohorts as provisional. See the [integrity notice](../REPORTS/TASK-002_report.md) for the exclusion rule. The local support summary is `/225045038/CausalDDx/data/preflight/transforms/support.json`, SHA-256 `ce682c2e8401d865bde3d0e34e815acc0ac64e6e51c92e56646670aa4e24a454`. The candidate list, thumbnails and image keys remain local. The review used code revisions `2722cb3` and `3216a87`.

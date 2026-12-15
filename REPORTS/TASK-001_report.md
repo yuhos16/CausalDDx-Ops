@@ -1,5 +1,15 @@
 # TASK-001 · Bootstrap and zero-shot evaluation
 
+## Cross-split image review · 2026-12-15T08:09:38Z
+
+**A likely overlap affects one Fitzpatrick17k test image.** The exact file, pixel and perceptual hash screens missed a crop shared by one SkinCon training example and one of the 3,000 Fitzpatrick17k inputs. The files have different sizes and hashes. Of 320 mutual descriptor matches, 319 support one similarity transform, covering 80.8% of the larger normalized convex hull. Local agreement exceeds the review criterion in 42 of 49 tiles. No conclusion about the patient's identity is possible.
+
+One Derm1M training image and one positive VGMED query agree in 27 of 49 tiles but have zero reciprocal keypoint matches. This is an unresolved screen hit. It is not counted as confirmed leakage. DDI, held-out SkinCon, IU-Xray, MedThinkVQA and validation had no pairs meeting either secondary review threshold.
+
+The frozen training data remain unchanged for matched comparisons. Retain the original full-cohort metrics with this caveat. Before inspecting the effect on model scores, define an additional paired evaluation without the two flagged held-out paths. This removes one image from Fitzpatrick17k and one query from each VGMED localization prompt. Apply identical exclusions to every eligible method, including zero-shot. Continue screening for additional geometric matches without using predictions or labels. Any newly supported overlaps will be reported separately. The patient-level requirement remains unresolved.
+
+See the [inventory](../INVENTORY/DATASETS.md) and [reproducible checks](https://github.com/yuhos16/CausalDDx/blob/main/docs/BASELINE_EXECUTION.md).
+
 ## Primary evaluation handoff · 2026-12-14
 
 **Available scope completed. The requested full matrix remains incomplete.** Both accessible Qwen models ran both prompts on all five accessible primary datasets. The executor verified all 191,832 primary predictions, all 80 shard files and all 24 corresponding leaderboard rows against local digests. The DDI subgroup is reported separately without repeating inference. Code revision 8740695. Elapsed approximately one hour. Training uses a provisional open cohort unless and until the outstanding data issues are resolved.
