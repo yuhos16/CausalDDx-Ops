@@ -251,3 +251,7 @@ While Outcome-GRPO continued, a CPU replay of its step-3 training queue found 41
 ## Audit eight-card utilization through 2026-12-16T08:22Z · 2026-12-16T08:22:40Z
 
 On all eight cards the latest time-weighted hour spans 85.92–87.20% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.54%. The startup and transition periods are included. Continuous low activity and a low hourly mean are different conditions. [Details](TASK-004_gpu.md).
+
+## Adopt FEEDBACK/002 and reserve final comparisons for the stratified cohort · 2026-12-16T08:27:06Z
+
+The 200-update uniform Outcome run is continuing uninterrupted on four generation and four optimizer ranks. Keep the three-epoch SFT scores and the unstratified Outcome training and validation results as development references. Keep the verified Stage 1 operator frozen. The first SFT comparison will use its saved 800 and 2,643 updates on the 697 retained validation cases and seven checklist questions per retained Derm7pt validation case. Selection requires a strict gain in five-way Derm7pt validation balanced accuracy and less than 1% invalid answers in each validation panel. We will track both malignant and benign recall before choosing the false-negative penalty. [Details](TASK-004_exp2_policies.md).

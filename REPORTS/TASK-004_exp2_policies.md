@@ -161,3 +161,19 @@ The clinical recovery independently logged all eight original rank exits and all
 
 
 Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v1/step_0000003`.
+
+## Adopt FEEDBACK/002 and reserve final comparisons for the stratified cohort · 2026-12-16T08:27:06Z
+
+The 200-update uniform Outcome run is continuing uninterrupted on four generation and four optimizer ranks. Keep the three-epoch SFT scores and the unstratified Outcome training and validation results as development references. Keep the verified Stage 1 operator frozen. The first SFT comparison will use its saved 800 and 2,643 updates on the 697 retained validation cases and seven checklist questions per retained Derm7pt validation case. Selection requires a strict gain in five-way Derm7pt validation balanced accuracy and less than 1% invalid answers in each validation panel. We will track both malignant and benign recall before choosing the false-negative penalty.
+
+Before the matched sweep we will measure frozen XML and direct polarity scores on the 410 training observations. An unmentioned finding is not an explicit negative. We will account for unknown annotations separately, assess claim alignment and report both multiplicity-preserving and deduplicated comparisons. No new test score will be used for selection.
+
+The final comparison increases the common budget to 600 updates, with intermediate 200- and 400-update snapshots. The stratified schedule will be identical across treatment and control arms, including VALOR and both ablations. This supersedes the original 200-update final protocol. The old reference will finish with a training and validation audit before the two new preflights.
+
+The first post-feedback pull returned the following transport error and succeeded on retry.
+
+```text
+fatal: unable to access 'https://github.com/yuhos16/CausalDDx-Ops.git/': Empty reply from server
+```
+
+Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v1/step_0000003`.
