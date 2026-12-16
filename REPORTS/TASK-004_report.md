@@ -27,3 +27,7 @@ Reconciled 5 of 5 models, 28,440 predictions and 18 rows, covering the 395-case 
 ## Start q9_film_acl_v1 with frozen independent probe banks · 2026-12-16T06:22:47Z
 
 The executor completed all five official zero-shot evaluations. The fixed probe banks cover 38 seen and 10 withheld SkinCon names and all seven Derm7pt criteria. The executor verified the independent coefficients and the combined training manifest before launching the eight-rank editor fit. [Details](TASK-004_exp1_stage1_fix.md).
+
+## TypeError at step 3 saving duplicate 'lr' keyword · 2026-12-16T06:24:06Z
+
+The first three training updates finished. At the first save, the configured learning rate and scheduled learning rate collided. No adapter or operator snapshot was committed. All eight ranks stopped. Restart from the same seed with distinct fields. [Details](TASK-004_exp1_stage1_fix.md).

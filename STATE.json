@@ -21,9 +21,9 @@
     "MIMIC-CXR"
   ],
   "active_task": "TASK-004",
-  "active_status": "IN_PROGRESS",
+  "active_status": "BLOCKED",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T06:22:47Z",
+  "last_updated_utc": "2026-12-16T06:24:06Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1580,7 +1580,7 @@
     {
       "id": "TASK-004",
       "file": "TASKS/004_acl2027_core_sprint.md",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "started_utc": "2026-12-16T06:04:57Z",
       "phase": "Experiment 1: frozen LLM FiLM training and independent gate",
       "report": "REPORTS/TASK-004_report.md",
@@ -2650,9 +2650,9 @@
       "q9_film_acl_v1": {
         "registered_utc": "2026-12-16T06:22:47Z",
         "revision": "b5a51ec0f523e93c51b23ca808c5cd3976d0b06b",
-        "updated_utc": "2026-12-16T06:22:47Z",
+        "updated_utc": "2026-12-16T06:24:06Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_film_acl_v1/RESUME_STATE.json",
-        "status": "RUNNING",
+        "status": "FAILED",
         "started_utc": "2026-12-16T06:22:44.302475+00:00",
         "last_step": 0,
         "resume_checkpoint_path": null,
@@ -2690,7 +2690,9 @@
           "5.5",
           "3.0"
         ],
-        "model": "qwen3_5_9b"
+        "model": "qwen3_5_9b",
+        "finished_utc": "2026-12-16T06:23:40.176476+00:00",
+        "exit_code": 1
       }
     },
     "legacy_queue_locked": true
