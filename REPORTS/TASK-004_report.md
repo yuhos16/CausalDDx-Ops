@@ -623,3 +623,7 @@ After scaling within each prompt, 841/2,694 (31.22%) of contradicted present cla
 ## Measure recurrence and scaling of errors in q9_cvc_no_gate_flip_acl_v3 · 2026-12-16T16:28:01Z
 
 Post hoc training audit for q9_cvc_no_gate_flip_acl_v3. Positive local credit reached 841/2,694 (31.22%) of false present occurrences and 2,057/4,576 (44.95%) of false absent occurrences. After averaging within each distinct case, concept and polarity the counts were 95/471 (20.17%) and 101/490 (20.61%). The promotion test was limited to pilot A. The completed policy sampled a different distribution. No intervention, checkpoint or held-out prediction was changed. [Details](TASK-004_exp2_claims.md).
+
+## Verify q9_cvc_no_gate_flip_acl_v3 clinical endpoints · 2026-12-16T16:39:53Z
+
+The Qwen3.5-9B CVC w/o Faithfulness Gating and r_flip 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_clinical.md).
