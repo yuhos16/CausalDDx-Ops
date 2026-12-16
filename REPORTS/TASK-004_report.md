@@ -823,3 +823,7 @@ The frozen medgemma_4b decoder crossed the present/absent boundary on 51.85% of 
 ## mg4_film_acl_v2 step=600 elapsed=0.282h · 2026-12-16T21:24:56Z
 
 The frozen medgemma_4b decoder crossed the present/absent boundary on 73.64% of initially correct **training** queries during steps 401–600. The guide loss averaged 0.8236 and the spatial gate averaged 0.0545. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).
+
+## mg4_film_acl_v2 step=800 elapsed=0.373h · 2026-12-16T21:30:27Z
+
+The frozen medgemma_4b decoder crossed the present/absent boundary on 84.97% of initially correct **training** queries during steps 601–800. The guide loss averaged 0.4890 and the spatial gate averaged 0.0493. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).
