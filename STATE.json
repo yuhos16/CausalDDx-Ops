@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_film_acl_v2/step_0000800",
-  "last_updated_utc": "2026-12-16T21:41:37Z",
+  "resume_checkpoint_path": null,
+  "last_updated_utc": "2026-12-16T21:41:47Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,15 +1582,15 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "Experiment 3, MedGemma FiLM transfer and independent gate",
+      "phase": "Experiment 3: cross-family MedGemma policies",
       "report": "REPORTS/TASK-004_report.md",
       "derm7pt_zero_rows": 18,
       "derm7pt_zero_predictions": 28440
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
-  "last_step": 800,
-  "current_run": "mg4_film_acl_v2",
+  "last_step": 0,
+  "current_run": "mg4_sft_acl_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -3982,6 +3982,20 @@
             }
           }
         }
+      },
+      "mg4_sft_acl_v1": {
+        "registered_utc": "2026-12-16T21:41:47Z",
+        "revision": "5f7feee79735bdb1ab87744a7cdcb58b8d4f0e03",
+        "updated_utc": "2026-12-16T21:41:47Z",
+        "guard": "/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/RESUME_STATE.json",
+        "status": "RUNNING",
+        "started_utc": "2026-12-16T21:41:45.925115+00:00",
+        "last_step": 0,
+        "resume_checkpoint_path": null,
+        "mode": "sft",
+        "model": "medgemma_4b",
+        "depends_on": "mg4_film_acl_v2",
+        "command_sha256": "bc682b4ba99c738dffb3c3c6be130df833047b006952427420105b539d3d338f"
       }
     },
     "legacy_queue_locked": true,
