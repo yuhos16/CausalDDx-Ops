@@ -123,3 +123,7 @@ Eight ZeRO-2 ranks started the three-epoch SFT comparison on qwen3_5_9b. Each ra
 ## q9_sft_acl_v1 step=3 elapsed=0.012h · 2026-12-16T07:11:45Z
 
 Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 3/2,643. Peak policy memory reached 29.98 GiB on the reported rank. Elapsed time is 43.3 seconds. On the unchanged 697-case development set the token loss at step 3 is 0.35130. The minimum is 0.35130. The last training interval processed 65.2 examples/s. The planned comparison uses the same final SFT snapshot for every arm. [Details](TASK-004_exp2_policies.md).
+
+## Verify both tokenizer mappings and inventory the independent calibration subset · 2026-12-16T07:12:54Z
+
+The ACL training views are in \`/225045038/CausalDDx/data/corpus_derm7pt_v1/acl_v1\`. The 47,688 source cases yield 56,351 questions. These include 29,041 diagnostic, 7,093 explicit benign/malignant, 9,117 choice and 11,100 present/absent responses. All four views use training sources only. The 697 development records retain the parent split. The parent cohort and its sealed manifests are unchanged. [Details](TASK-004_exp2_format.md).
