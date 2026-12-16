@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/step_0000025",
-  "last_updated_utc": "2026-12-16T13:20:31Z",
+  "last_updated_utc": "2026-12-16T13:34:03Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3511,14 +3511,14 @@
     "primary_decoding": "unconstrained first structured response",
     "supplementary_decoding": "direct closed-label decision on malformed responses only",
     "gpu_activity": {
-      "through": "2026-12-16T12:33:43Z",
+      "through": "2026-12-16T13:34:03Z",
       "start": "2026-12-16T06:00:00Z",
       "longest_s": 380.9,
       "lowest_hour_pct": 65.27,
-      "latest_hour_pct": 83.507,
-      "mean_pct": "77.28–79.63",
+      "latest_hour_pct": 81.419,
+      "mean_pct": "77.83–80.33",
       "max_interval_s": 24.017,
-      "sha256": "9bc16eb76b74791d83269fc83c192dc08a8ae5176bea28f3b8b18d0d055f0c8a",
+      "sha256": "3ef3342cd07ff4d9a65b5c1ef262809ecfb77a2451ba0cffb4062adfd36880e9",
       "longest_low_hour_s": 3438.0,
       "card": 0,
       "from_utc": "2026-12-16T10:36:54Z",

@@ -531,3 +531,7 @@ For Qwen, CVC versus Outcome changed five-way Derm7pt balanced accuracy by +6.02
 ## Measure matched training and voting costs for q9_main · 2026-12-16T13:20:31Z
 
 All reported training arms used the same ordered 19,200 prompts and 153,600 samples in 600 updates. The eight-card timer includes model loading, validation, checkpoint writing and shutdown. The Occlusion timer adds both segments and excludes the suspension between them. Shared Stage 1, SFT, verifier development, pilots and clinical evaluation are outside this incremental comparison. [Details](TASK-004_compute.md).
+
+## Audit eight-card utilization through 2026-12-16T13:34Z · 2026-12-16T13:34:03Z
+
+On all eight cards the latest time-weighted hour spans 81.42–84.86% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.27%. The startup and transition periods are included. As a separate check, the longest period with a trailing one-hour average below 70% was 3438.00 s on GPU 0, from 2026-12-16T10:36:54Z through 2026-12-16T11:34:12Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-004_gpu.md).
