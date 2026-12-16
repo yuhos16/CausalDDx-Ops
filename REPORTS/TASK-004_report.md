@@ -927,3 +927,7 @@ The evaluation ID mg4_sft_acl_v2 points to mg4_sft_acl_v1 at update 2,643, with 
 ## Start mg4_sft_acl_v2 clinical evaluation · 2026-12-16T22:38:58Z
 
 All eight evaluation ranks are launching for medgemma_4b at the 2,643-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-004_exp2_clinical.md).
+
+## Verify mg4_sft_acl_v2 clinical endpoints · 2026-12-16T22:52:54Z
+
+The MedGemma-4B SFT-Only evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_clinical.md).

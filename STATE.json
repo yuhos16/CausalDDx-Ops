@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/step_0002643",
-  "last_updated_utc": "2026-12-16T22:38:58Z",
+  "last_updated_utc": "2026-12-16T22:52:54Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -4010,7 +4010,7 @@
       "mg4_sft_acl_v2": {
         "registered_utc": "2026-12-16T22:38:49Z",
         "revision": "5f7feee79735bdb1ab87744a7cdcb58b8d4f0e03",
-        "updated_utc": "2026-12-16T22:38:58Z",
+        "updated_utc": "2026-12-16T22:52:54Z",
         "status": "COMPLETED",
         "mode": "sft",
         "model": "medgemma_4b",
@@ -4022,7 +4022,33 @@
         "state_sha256": "e6aa6a93d2009f72158d4effafbca78d6e86a36c37975444503553670c198844",
         "adapter_sha256": "4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535",
         "development_choice_sha256": "f7012fa8add84f41c8807a4c018e5274c96552135e0712e11552592569fd178a",
-        "clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_mg4_sft_acl_v2/RESUME_STATE.json"
+        "clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_mg4_sft_acl_v2/RESUME_STATE.json",
+        "clinical": {
+          "rows": 24,
+          "predictions": 78302,
+          "prediction_shards": 56,
+          "direct_retries": 0,
+          "root": "/225045038/CausalDDx/outputs/mg4_sft_acl_v2_eval/medgemma_4b",
+          "unparsed": {
+            "Derm7pt": 0,
+            "Derm7pt_findings": 0,
+            "SkinCon": 0,
+            "DDI": 0,
+            "Fitzpatrick17k": 0,
+            "MedThinkVQA": 0,
+            "IU-Xray": 0,
+            "DDI-V-VI": 0
+          },
+          "structured_within_limit": true,
+          "hash": "f5dda525aa45b56c49d2fcc108a0a2351077b8920c037a3de12a744cbce015be",
+          "method": "SFT-Only",
+          "ddi_malignant": {
+            "all_explicit_fn": 77,
+            "all_invalid": 0,
+            "vvi_explicit_fn": 22,
+            "vvi_invalid": 0
+          }
+        }
       }
     },
     "legacy_queue_locked": true,
@@ -4125,6 +4151,10 @@
           "highest_fraction": 0.002531645569620253
         },
         "q9_vgrefine_acl_v2": {
+          "above_or_at_limit": [],
+          "highest_fraction": 0.0
+        },
+        "mg4_sft_acl_v2": {
           "above_or_at_limit": [],
           "highest_fraction": 0.0
         }
