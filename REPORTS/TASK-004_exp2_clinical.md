@@ -26,3 +26,12 @@ DDI balanced accuracy was 59.23% and malignant sensitivity was 76.61%. In the 20
 
 
 Verified local step 2643 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0002643`.
+
+## Recover the clinical evaluation wrapper without restarting its eight active workers · 2026-12-16T08:04:05Z
+
+The terminal reported exit 143 for the clinical evaluation shell without any associated stderr or Python traceback. The external 10-second sampler separately returned 0 after 08:01:55 UTC and was restarted at 08:03:25. The independent 1-second stream covers that interval. At 08:03:33 all eight VLLM engines were still active on devices 0–7, the original inference parent was reparented to PID 1 and its status file retained RUNNING. The SFT checkpoint at step 2643 is intact.
+
+The original workers will finish their unique shards under a replacement deadline monitor. Then the same manifest will be resumed under the normal guard, which skips recorded predictions and fills only missing pairs. A successful new guard and complete scoring replay are required before publication or transition. No original exit status will be inferred from the presence of predictions. There is no outstanding action for the controller.
+
+
+Verified local step 2643 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0002643`.

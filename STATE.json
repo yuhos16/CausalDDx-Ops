@@ -21,9 +21,9 @@
     "MIMIC-CXR"
   ],
   "active_task": "TASK-004",
-  "active_status": "IN_PROGRESS",
+  "active_status": "BLOCKED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0002643",
-  "last_updated_utc": "2026-12-16T08:01:13Z",
+  "last_updated_utc": "2026-12-16T08:04:05Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1580,7 +1580,7 @@
     {
       "id": "TASK-004",
       "file": "TASKS/004_acl2027_core_sprint.md",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "started_utc": "2026-12-16T06:04:57Z",
       "phase": "Experiment 2: language policies on the format-diverse cohort",
       "report": "REPORTS/TASK-004_report.md",
@@ -2909,7 +2909,7 @@
       "q9_sft_acl_v1": {
         "registered_utc": "2026-12-16T07:10:55Z",
         "revision": "6882a19843ba1dbc66ffb9e5e8af8c08ed300e5a",
-        "updated_utc": "2026-12-16T08:01:13Z",
+        "updated_utc": "2026-12-16T08:04:05Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-16T07:10:52.262548+00:00",

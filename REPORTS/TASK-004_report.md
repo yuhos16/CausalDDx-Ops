@@ -215,3 +215,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 2,643-update endp
 ## Flag lower balanced accuracy despite complete SFT formatting on Derm7pt and DDI · 2026-12-16T08:01:13Z
 
 All eight diagnosis shards on Derm7pt and DDI are complete. The frozen scoring script found no unparsed first structured answers on either dataset. All 395 Derm7pt traces and 656 DDI traces contain observations, a differential and a valid answer. No direct retry was needed. The other tasks are still running. The public CSV will receive the jointly verified rows after all seven datasets finish. [Details](TASK-004_exp2_clinical.md).
+
+## Recover the clinical evaluation wrapper without restarting its eight active workers · 2026-12-16T08:04:05Z
+
+The terminal reported exit 143 for the clinical evaluation shell without any associated stderr or Python traceback. The external 10-second sampler separately returned 0 after 08:01:55 UTC and was restarted at 08:03:25. The independent 1-second stream covers that interval. At 08:03:33 all eight VLLM engines were still active on devices 0–7, the original inference parent was reparented to PID 1 and its status file retained RUNNING. The SFT checkpoint at step 2643 is intact. [Details](TASK-004_exp2_clinical.md).
