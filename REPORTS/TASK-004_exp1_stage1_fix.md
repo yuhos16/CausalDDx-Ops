@@ -402,3 +402,18 @@ The cyclic control edits the next name in a fixed order with the same sign, then
 Local summary SHA-256 is 3fc1d8e91743ca7b57261414db0aa8b6868ccc995375a8251c3509d5e6c18e82. The controller receives only aggregate scores.
 
 Verified local step 800 at `/225045038/CausalDDx/checkpoints/q9_film_acl_v2/step_0000800`.
+
+## Qwen3.5-9B passes the independent official test probe gate · 2026-12-16T07:05:45Z
+
+The locked Qwen3.5-9B editor passed the specified independent gate on all 646 SkinCon and 395 Derm7pt test cases. The extra frozen-decoder audit is still processing the 31,008 SkinCon queries. Its results and the three leaderboard rows will follow immediately.
+
+| Set | Target flip % | Non-target preservation % | Co-occurrence preservation % | Probe BAcc % |
+| --- | ---: | ---: | ---: | ---: |
+| SkinCon 38 seen | 98.69 (22,836/23,139) | 98.81 | 97.16 | 64.64 |
+| SkinCon 10 held out | 43.09 (2,677/6,213) | 98.18 | 96.07 | 70.25 |
+| Derm7pt 7 seen | 98.84 (2,134/2,159) | 98.98 | 98.24 | 68.63 |
+
+Against the other nine held-out names alone, the unseen erasure difference is +14.06 pp (95% CI +1.67 to +30.26) and injection is +37.32 pp (+36.05 to +38.61). Against all alternatives, the margins are +62.18 pp and +38.92 pp. The reference weights and audit readouts were frozen before the test. Held-out directions come from unlabeled image retrieval, with one global gain selected on validation. Diagnostic accuracy is modest. Feature flips are not a clinical diagnosis endpoint.
+
+
+Verified local step 800 at `/225045038/CausalDDx/checkpoints/q9_film_acl_v2/step_0000800`.

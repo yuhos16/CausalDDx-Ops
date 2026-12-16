@@ -107,3 +107,7 @@ The optional independent COCO128 calibration file check assumed all JPEGs were R
 ## COCO128 verified for independent attention calibration · 2026-12-16T07:05:22Z
 
 The COCO128 archive now passes full CRC, path and image verification. The one grayscale input is converted in memory on read. Source files are preserved. This natural-scene subset is reserved for attention-head ranking, independent of all medical questions. Source [COCO128](https://docs.ultralytics.com/datasets/detect/coco128/). [Details](TASK-004_exp2_external.md).
+
+## Qwen3.5-9B passes the independent official test probe gate · 2026-12-16T07:05:45Z
+
+The locked Qwen3.5-9B editor passed the specified independent gate on all 646 SkinCon and 395 Derm7pt test cases. The extra frozen-decoder audit is still processing the 31,008 SkinCon queries. Its results and the three leaderboard rows will follow immediately. [Details](TASK-004_exp1_stage1_fix.md).
