@@ -111,3 +111,7 @@ The COCO128 archive now passes full CRC, path and image verification. The one gr
 ## Qwen3.5-9B passes the independent official test probe gate · 2026-12-16T07:05:45Z
 
 The locked Qwen3.5-9B editor passed the specified independent gate on all 646 SkinCon and 395 Derm7pt test cases. The extra frozen-decoder audit is still processing the 31,008 SkinCon queries. Its results and the three leaderboard rows will follow immediately. [Details](TASK-004_exp1_stage1_fix.md).
+
+## q9_film_acl_v2 test independent probe gate passed · 2026-12-16T07:10:47Z
+
+The independent test audit of Qwen3.5-9B covers 33,773 edits. The seen flip rates are 98.69% on SkinCon and 98.84% on Derm7pt. Held-out SkinCon flip is 43.09%. The independent probe gate passed. The evaluation uses the complete official test sets. [Details](TASK-004_exp1_stage1_fix.md).
