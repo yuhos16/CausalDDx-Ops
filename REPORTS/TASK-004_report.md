@@ -707,3 +707,7 @@ Paired contrasts use the first unconstrained structured generation on Qwen3.5-9B
 ## q9_valor_acl_v2 step=3 elapsed=0.059h · 2026-12-16T18:37:42Z
 
 Verified the valor adapter and 4 optimizer and RNG shards on the common corpus at update 3/600. Peak policy memory reached 42.53 GiB on the reported rank. Elapsed time is 212.4 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
+
+## q9_valor_acl_v2 step=200 elapsed=0.445h · 2026-12-16T19:00:50Z
+
+Verified the valor adapter and 4 optimizer and RNG shards on the common corpus at update 200/600. Peak policy memory reached 42.92 GiB on the reported rank. Elapsed time is 1600.7 seconds. The run has sampled 6,400 prompts and 51,200 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
