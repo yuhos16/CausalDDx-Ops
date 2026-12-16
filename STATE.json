@@ -21,9 +21,9 @@
     "MIMIC-CXR"
   ],
   "active_task": "TASK-004",
-  "active_status": "BLOCKED",
-  "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T06:24:06Z",
+  "active_status": "IN_PROGRESS",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_film_acl_v1/step_0000003",
+  "last_updated_utc": "2026-12-16T06:25:38Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1580,7 +1580,7 @@
     {
       "id": "TASK-004",
       "file": "TASKS/004_acl2027_core_sprint.md",
-      "status": "BLOCKED",
+      "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
       "phase": "Experiment 1: frozen LLM FiLM training and independent gate",
       "report": "REPORTS/TASK-004_report.md",
@@ -1589,7 +1589,7 @@
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
-  "last_step": 0,
+  "last_step": 3,
   "current_run": "q9_film_acl_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -2650,12 +2650,12 @@
       "q9_film_acl_v1": {
         "registered_utc": "2026-12-16T06:22:47Z",
         "revision": "b5a51ec0f523e93c51b23ca808c5cd3976d0b06b",
-        "updated_utc": "2026-12-16T06:24:06Z",
+        "updated_utc": "2026-12-16T06:25:38Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_film_acl_v1/RESUME_STATE.json",
-        "status": "FAILED",
-        "started_utc": "2026-12-16T06:22:44.302475+00:00",
-        "last_step": 0,
-        "resume_checkpoint_path": null,
+        "status": "RUNNING",
+        "started_utc": "2026-12-16T06:24:17.563027+00:00",
+        "last_step": 3,
+        "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_film_acl_v1/step_0000003",
         "probes": {
           "SkinCon": {
             "path": "/225045038/CausalDDx/outputs/features/qwen3_5_9b-538fb7d6c68235ec/audit/probe.safetensors",
@@ -2692,7 +2692,11 @@
         ],
         "model": "qwen3_5_9b",
         "finished_utc": "2026-12-16T06:23:40.176476+00:00",
-        "exit_code": 1
+        "exit_code": 1,
+        "total_steps": 1000,
+        "state_sha256": "4bcc873d4e478dfa7b7ebd1e83bd7468f11adccb1eb513c22a1e67090fa24151",
+        "editor_sha256": "75eb6df9e5f7e33b7c3ec25e2729e9f0bf741fbf6cf242c29c4bf678860b489e",
+        "adapter_sha256": "76db27f1f8d6140e289fc24901b5376135ac3bc9470cc87847330f71bcdfb656"
       }
     },
     "legacy_queue_locked": true

@@ -28,3 +28,10 @@ Qwen3.5-9B, eight RTX 4090 GPUs, BF16 ZeRO-2, microbatch 6. Complete rank-zero t
 [rank0]:                        ^^^^^^^^^^^^^^^^^^^^^^^
 [rank0]: TypeError: dict() got multiple values for keyword argument 'lr'
 ```
+
+## Step 3 checkpoint verified after the learning-rate fix · 2026-12-16T06:25:38Z
+
+The save collision has been fixed in 88eac3c. The restarted fit wrote a verified step 3 snapshot with distinct base and scheduled learning rates. The independent loader reopened the deployed FiLM file and all eight optimizer and RNG shards are present. The earlier interrupted log stays local.
+
+
+Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_film_acl_v1/step_0000003`.

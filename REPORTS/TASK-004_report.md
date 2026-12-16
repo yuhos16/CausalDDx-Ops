@@ -31,3 +31,7 @@ The executor completed all five official zero-shot evaluations. The fixed probe 
 ## TypeError at step 3 saving duplicate 'lr' keyword · 2026-12-16T06:24:06Z
 
 The first three training updates finished. At the first save, the configured learning rate and scheduled learning rate collided. No adapter or operator snapshot was committed. All eight ranks stopped. Restart from the same seed with distinct fields. [Details](TASK-004_exp1_stage1_fix.md).
+
+## Step 3 checkpoint verified after the learning-rate fix · 2026-12-16T06:25:38Z
+
+The save collision has been fixed in 88eac3c. The restarted fit wrote a verified step 3 snapshot with distinct base and scheduled learning rates. The independent loader reopened the deployed FiLM file and all eight optimizer and RNG shards are present. The earlier interrupted log stays local. [Details](TASK-004_exp1_stage1_fix.md).
