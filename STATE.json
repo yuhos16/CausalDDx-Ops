@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-16T03:34:57Z",
+  "last_updated_utc": "2026-12-16T03:45:05Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -2235,7 +2235,7 @@
       "last_step": 2000,
       "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_filtered_v1/step_0002000",
       "active_status": "IN_PROGRESS",
-      "last_updated_utc": "2026-12-16T03:34:57Z",
+      "last_updated_utc": "2026-12-16T03:45:05Z",
       "rollout_plan": {
         "file": "/225045038/CausalDDx/outputs/rollout_plan_filtered.json",
         "sha256": "31d43f2ff67d1a530797eb8421c501bdf80e0006fc4591bcfdfa09e55a3ee0c8",
