@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_valor_acl_v2/step_0000600",
-  "last_updated_utc": "2026-12-16T20:01:39Z",
+  "resume_checkpoint_path": null,
+  "last_updated_utc": "2026-12-16T20:02:35Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,15 +1582,15 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "Experiment 2, calibrate VGRefine on the 126 archived pairs",
+      "phase": "Frozen VGRefine evaluation",
       "report": "REPORTS/TASK-004_report.md",
       "derm7pt_zero_rows": 18,
       "derm7pt_zero_predictions": 28440
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
-  "last_step": 600,
-  "current_run": "q9_valor_acl_v2",
+  "last_step": 0,
+  "current_run": "q9_vgrefine_acl_v2",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -3738,6 +3738,21 @@
             "vvi_invalid": 0
           }
         }
+      },
+      "q9_vgrefine_acl_v2": {
+        "registered_utc": "2026-12-16T20:02:35Z",
+        "revision": "d2cd64a97675b5448df10d7a806915402b2bb76b",
+        "updated_utc": "2026-12-16T20:02:35Z",
+        "status": "RUNNING",
+        "started_utc": "2026-12-16T20:01:46.706365+00:00",
+        "guard": "/225045038/CausalDDx/checkpoints/d7_vgrefine_q9/RESUME_STATE.json",
+        "depends_on": "q9_sft_acl_v1",
+        "adapter_sha256": "58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd",
+        "heads_sha256": "53bba835fc54037c96ba1a3ce8b17eb15778b0a19d2d7eb996a049492b22e824",
+        "model": "qwen3_5_9b",
+        "mode": "vgrefine",
+        "last_step": 0,
+        "resume_checkpoint_path": null
       }
     },
     "legacy_queue_locked": true,

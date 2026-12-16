@@ -739,3 +739,7 @@ VGRefine stopped on COCO128 calibration before writing a ranking or generating a
 ## Verify all 126 matched boxes and resume VGRefine · 2026-12-16T20:01:39Z
 
 I compared the 128 images and 128 box files with both the original ZIP contents and their saved hashes. The ZIP contains no box files for images 250 and 508, and no images for box files 656 and 659. The earlier count of 129 text files also included a non-annotation file. All 126 genuine image and annotation pairs passed class and box validation. Code d2cd64a accepts only that exact manifest and those specific unmatched stems. It retains all 128 attention heads, averages KL over 126 objects with their same-category boxes, and rejects further mismatches. No synthetic label or replacement image was introduced. No clinical prediction had been made before this correction. [Details](TASK-004_exp2_external.md).
+
+## Freeze the COCO128 head ranking for VGRefine · 2026-12-16T20:02:35Z
+
+All 126 matched independent calibration images were processed before clinical scoring. Re-sorting the 128 finite KL scores from the archived file gave the same 20 full-attention heads. Head file SHA-256 is 53bba835fc54037c96ba1a3ce8b17eb15778b0a19d2d7eb996a049492b22e824. Eight workers are evaluating the common Qwen SFT checkpoint with no training updates. [Details](TASK-004_exp2_external.md).
