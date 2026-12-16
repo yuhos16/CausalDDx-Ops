@@ -32,3 +32,9 @@ Verified local step 200 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_
 Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 400/2,643. Peak policy memory reached 30.78 GiB on the reported rank. Elapsed time is 455.5 seconds. On the unchanged 697-case development set the token loss at step 400 is 0.24160. The minimum is 0.24083. The last training interval processed 63.8 examples/s. The planned comparison uses the same final SFT snapshot for every arm.
 
 Verified local step 400 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0000400`.
+
+## q9_sft_acl_v1 step=600 elapsed=0.184h · 2026-12-16T07:22:07Z
+
+Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 600/2,643. Peak policy memory reached 31.27 GiB on the reported rank. Elapsed time is 664.1 seconds. On the unchanged 697-case development set the token loss at step 600 is 0.23720. The minimum is 0.23720. The last training interval processed 64.1 examples/s. The planned comparison uses the same final SFT snapshot for every arm.
+
+Verified local step 600 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0000600`.
