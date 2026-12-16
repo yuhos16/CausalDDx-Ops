@@ -327,3 +327,7 @@ The supplementary, training-only CVC claim audit hit an import collision in its 
 ## Verify the annotation index before the CVC pilots · 2026-12-16T10:06:48Z
 
 The import issue is resolved by using the project's script directory explicitly. The CPU guard completed and verified 56,351 training prompts from 47,688 cases and 10 excluded concepts. All 316 tests passed in each of the four cohort configurations. [Details](TASK-004_exp2_policies.md).
+
+## Verify q9_outcome_acl_v2 clinical endpoints · 2026-12-16T10:11:46Z
+
+The Qwen3.5-9B Outcome-GRPO 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_clinical.md).

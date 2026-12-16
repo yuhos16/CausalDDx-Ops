@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/step_0000600",
-  "last_updated_utc": "2026-12-16T10:06:48Z",
+  "last_updated_utc": "2026-12-16T10:11:46Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3005,7 +3005,7 @@
       "q9_outcome_acl_v2": {
         "registered_utc": "2026-12-16T08:44:28Z",
         "revision": "f82726d590e44000d437c96ab18ef73fec5bddd3",
-        "updated_utc": "2026-12-16T09:59:13Z",
+        "updated_utc": "2026-12-16T10:11:46Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-16T08:44:26.900827+00:00",
@@ -3055,7 +3055,33 @@
           "logp_gap": 0.001010485610459,
           "n_generated": 15043.073333333334
         },
-        "clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_q9_outcome_acl_v2/RESUME_STATE.json"
+        "clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_q9_outcome_acl_v2/RESUME_STATE.json",
+        "clinical": {
+          "rows": 24,
+          "predictions": 78302,
+          "prediction_shards": 56,
+          "direct_retries": 1,
+          "root": "/225045038/CausalDDx/outputs/q9_outcome_acl_v2_eval/qwen3_5_9b",
+          "unparsed": {
+            "Derm7pt": 1,
+            "Derm7pt_findings": 0,
+            "SkinCon": 0,
+            "DDI": 0,
+            "Fitzpatrick17k": 0,
+            "MedThinkVQA": 0,
+            "IU-Xray": 0,
+            "DDI-V-VI": 0
+          },
+          "structured_within_limit": true,
+          "hash": "1cdbd21bac7a959a81aba4d807b3b125086f9f1ca1feeb90e0eda42581f150ac",
+          "method": "Outcome-GRPO 600",
+          "ddi_malignant": {
+            "all_explicit_fn": 49,
+            "all_invalid": 0,
+            "vvi_explicit_fn": 20,
+            "vvi_invalid": 0
+          }
+        }
       }
     },
     "legacy_queue_locked": true,
@@ -3132,6 +3158,10 @@
         "q9_sft_acl_v1": {
           "above_or_at_limit": [],
           "highest_fraction": 0.0
+        },
+        "q9_outcome_acl_v2": {
+          "above_or_at_limit": [],
+          "highest_fraction": 0.002531645569620253
         }
       }
     },
