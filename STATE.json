@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/step_0000600",
-  "last_updated_utc": "2026-12-16T14:37:59Z",
+  "last_updated_utc": "2026-12-16T14:50:49Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3265,7 +3265,7 @@
       "q9_occlusion_acl_v2": {
         "registered_utc": "2026-12-16T11:12:34Z",
         "revision": "c915b7e720807019e65c009c1242be4120e283bc",
-        "updated_utc": "2026-12-16T14:37:59Z",
+        "updated_utc": "2026-12-16T14:50:49Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-16T13:17:08.536787+00:00",
@@ -3328,7 +3328,33 @@
           "logp_gap": 0.00139180921697213,
           "n_generated": 15294.473333333333
         },
-        "clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_q9_occlusion_acl_v2/RESUME_STATE.json"
+        "clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_q9_occlusion_acl_v2/RESUME_STATE.json",
+        "clinical": {
+          "rows": 24,
+          "predictions": 78302,
+          "prediction_shards": 56,
+          "direct_retries": 1,
+          "root": "/225045038/CausalDDx/outputs/q9_occlusion_acl_v2_eval/qwen3_5_9b",
+          "unparsed": {
+            "Derm7pt": 1,
+            "Derm7pt_findings": 0,
+            "SkinCon": 0,
+            "DDI": 0,
+            "Fitzpatrick17k": 0,
+            "MedThinkVQA": 0,
+            "IU-Xray": 0,
+            "DDI-V-VI": 0
+          },
+          "structured_within_limit": true,
+          "hash": "7e6f7579ed12185523242c527f42f431a27c0591b740b84d4226f193229f18aa",
+          "method": "Occlusion-VPMI-GRPO 600",
+          "ddi_malignant": {
+            "all_explicit_fn": 59,
+            "all_invalid": 0,
+            "vvi_explicit_fn": 25,
+            "vvi_invalid": 0
+          }
+        }
       },
       "q9_cvc_acl_v3": {
         "registered_utc": "2026-12-16T11:23:48Z",
@@ -3512,6 +3538,10 @@
         "q9_cvc_acl_v3": {
           "above_or_at_limit": [],
           "highest_fraction": 0.0
+        },
+        "q9_occlusion_acl_v2": {
+          "above_or_at_limit": [],
+          "highest_fraction": 0.002531645569620253
         }
       }
     },

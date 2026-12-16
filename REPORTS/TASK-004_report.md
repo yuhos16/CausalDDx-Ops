@@ -555,3 +555,7 @@ Verified the occlusion adapter and 4 optimizer and RNG shards on the common corp
 ## Start q9_occlusion_acl_v2 clinical evaluation · 2026-12-16T14:37:59Z
 
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-004_exp2_clinical.md).
+
+## Verify q9_occlusion_acl_v2 clinical endpoints · 2026-12-16T14:50:49Z
+
+The Qwen3.5-9B Occlusion-VPMI-GRPO 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_clinical.md).
