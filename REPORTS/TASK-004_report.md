@@ -35,3 +35,7 @@ The first three training updates finished. At the first save, the configured lea
 ## Step 3 checkpoint verified after the learning-rate fix · 2026-12-16T06:25:38Z
 
 The save collision has been fixed in 88eac3c. The restarted fit wrote a verified step 3 snapshot with distinct base and scheduled learning rates. The independent loader reopened the deployed FiLM file and all eight optimizer and RNG shards are present. The earlier interrupted log stays local. [Details](TASK-004_exp1_stage1_fix.md).
+
+## q9_film_acl_v1 step=200 elapsed=0.048h · 2026-12-16T06:27:46Z
+
+The frozen qwen3_5_9b decoder crossed the present/absent boundary on 74.47% of initially correct **training** queries during steps 1–200. The guide loss averaged 0.6356 and the spatial gate averaged 0.0782. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).

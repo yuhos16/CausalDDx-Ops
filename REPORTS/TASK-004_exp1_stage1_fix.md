@@ -35,3 +35,25 @@ The save collision has been fixed in 88eac3c. The restarted fit wrote a verified
 
 
 Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_film_acl_v1/step_0000003`.
+
+## q9_film_acl_v1 step=200 elapsed=0.048h · 2026-12-16T06:27:46Z
+
+The frozen qwen3_5_9b decoder crossed the present/absent boundary on 74.47% of initially correct **training** queries during steps 1–200. The guide loss averaged 0.6356 and the spatial gate averaged 0.0782. These are training diagnostics. The independent test gate is separate.
+
+The editor has 15,757,314 trainable parameters. Global batch size is 48 on eight ZeRO-2 ranks. All exported files and eight RNG and optimizer partitions are present. The guard covers 70 hours. Peak memory on rank zero reached 27.00 GiB. The checkpoint records 172.2 seconds since worker initialization.
+
+| Objective or diagnostic | Mean |
+| --- | ---: |
+| total | 0.954524 |
+| pam | 0.219191 |
+| cf | 0.056369 |
+| llm | 0.635595 |
+| proto | 1.001984 |
+| sparse | 0.187576 |
+| inv | 0.083926 |
+| cyc | 0.266559 |
+| gate | 0.078155 |
+| gain | 1.138801 |
+| shift | 3.864012 |
+
+Verified local step 200 at `/225045038/CausalDDx/checkpoints/q9_film_acl_v1/step_0000200`.
