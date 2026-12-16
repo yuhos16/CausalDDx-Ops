@@ -55,3 +55,7 @@ The frozen qwen3_5_9b decoder crossed the present/absent boundary on 99.94% of i
 ## Verify 56,351 answer-format views for the matched arms · 2026-12-16T06:35:15Z
 
 The matched corpus now covers 56,351 training questions over all 47,688 previously retained cases. Validation is byte-identical across answer-format versions. The paired and single-image feature stores were checked against the original case IDs, views, grid order and projected token values for both backbones. [Details](TASK-004_exp2_format.md).
+
+## q9_film_acl_v1 step=1000 elapsed=0.206h · 2026-12-16T06:37:12Z
+
+The frozen qwen3_5_9b decoder crossed the present/absent boundary on 99.97% of initially correct **training** queries during steps 801–1000. The guide loss averaged 0.0006 and the spatial gate averaged 0.0416. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).
