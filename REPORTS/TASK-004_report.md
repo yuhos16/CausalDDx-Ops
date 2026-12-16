@@ -455,3 +455,7 @@ Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at 
 ## Set the case-level CVC check before the 184-update comparison · 2026-12-16T11:30:32Z
 
 The new policy passed its live four-rank verification at step two with maximum discrepancy 0. The first three-step checkpoint was published. After the v3 step-200 snapshot, I will compare the two jobs through step 184 using their existing audit packets. All cases from the calibration pilot are excluded, including later occurrences. The comparison will count both making a contradicted assertion and crediting it. The jobs share prompt order, while sampled text can differ. The results will have no effect on the locked recipe. The incomplete v2 run will stay checkpointed. [Details](TASK-004_exp2_claims.md).
+
+## Audit eight-card utilization through 2026-12-16T11:35Z · 2026-12-16T11:35:58Z
+
+On all eight cards the latest time-weighted hour spans 72.18–77.36% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.27%. The startup and transition periods are included. As a separate check, the longest period with a trailing one-hour average below 70% was 3438.00 s on GPU 0, from 2026-12-16T10:36:54Z through 2026-12-16T11:34:12Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-004_gpu.md).
