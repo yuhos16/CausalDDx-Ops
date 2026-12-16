@@ -219,3 +219,7 @@ All eight diagnosis shards on Derm7pt and DDI are complete. The frozen scoring s
 ## Recover the clinical evaluation wrapper without restarting its eight active workers · 2026-12-16T08:04:05Z
 
 The terminal reported exit 143 for the clinical evaluation shell without any associated stderr or Python traceback. The external 10-second sampler separately returned 0 after 08:01:55 UTC and was restarted at 08:03:25. The independent 1-second stream covers that interval. At 08:03:33 all eight VLLM engines were still active on devices 0–7, the original inference parent was reparented to PID 1 and its status file retained RUNNING. The SFT checkpoint at step 2643 is intact. [Details](TASK-004_exp2_clinical.md).
+
+## Eight active workers verified and original deadline monitor restored · 2026-12-16T08:04:59Z
+
+The original inference process and all eight separate workers are producing predictions. At 08:04:25 UTC all 16,286 responses outside SkinCon were present, with zero unconstrained structured parse errors. A monitoring helper initially failed before attaching. [Details](TASK-004_exp2_clinical.md).

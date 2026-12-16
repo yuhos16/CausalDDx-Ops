@@ -35,3 +35,18 @@ The original workers will finish their unique shards under a replacement deadlin
 
 
 Verified local step 2643 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0002643`.
+
+## Eight active workers verified and original deadline monitor restored · 2026-12-16T08:04:59Z
+
+The original inference process and all eight separate workers are producing predictions. At 08:04:25 UTC all 16,286 responses outside SkinCon were present, with zero unconstrained structured parse errors. A monitoring helper initially failed before attaching.
+
+```text
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+AttributeError: module 'os' has no attribute 'pidfd_open'
+```
+
+The replacement checks the original process identity and absolute deadline using /proc, with the original start time retained. Parent exit codes are kept distinct from subsequent guarded replays. Future policy launches use an isolated process group with a finite exit receipt. All generated records and checks remain local pending whole-panel replay.
+
+
+Verified local step 2643 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0002643`.
