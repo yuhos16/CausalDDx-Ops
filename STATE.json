@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0000200",
-  "last_updated_utc": "2026-12-16T07:15:11Z",
+  "last_updated_utc": "2026-12-16T07:16:18Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -2909,7 +2909,7 @@
       "q9_sft_acl_v1": {
         "registered_utc": "2026-12-16T07:10:55Z",
         "revision": "6882a19843ba1dbc66ffb9e5e8af8c08ed300e5a",
-        "updated_utc": "2026-12-16T07:15:11Z",
+        "updated_utc": "2026-12-16T07:16:18Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/RESUME_STATE.json",
         "status": "RUNNING",
         "started_utc": "2026-12-16T07:10:52.262548+00:00",
@@ -3005,6 +3005,8 @@
       "digest": "4cc53f2e9209fd1b0c64d24ede918a10b832247d7a4a9e9b162c12a642b1c189",
       "images": 128,
       "boxes": 941
-    }
+    },
+    "primary_decoding": "unconstrained first structured response",
+    "supplementary_decoding": "direct closed-label decision on malformed responses only"
   }
 }
