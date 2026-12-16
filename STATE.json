@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/step_0002643",
-  "last_updated_utc": "2026-12-16T22:38:49Z",
+  "last_updated_utc": "2026-12-16T22:38:58Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -4010,7 +4010,7 @@
       "mg4_sft_acl_v2": {
         "registered_utc": "2026-12-16T22:38:49Z",
         "revision": "5f7feee79735bdb1ab87744a7cdcb58b8d4f0e03",
-        "updated_utc": "2026-12-16T22:38:49Z",
+        "updated_utc": "2026-12-16T22:38:58Z",
         "status": "COMPLETED",
         "mode": "sft",
         "model": "medgemma_4b",
@@ -4021,7 +4021,8 @@
         "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/step_0002643",
         "state_sha256": "e6aa6a93d2009f72158d4effafbca78d6e86a36c37975444503553670c198844",
         "adapter_sha256": "4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535",
-        "development_choice_sha256": "f7012fa8add84f41c8807a4c018e5274c96552135e0712e11552592569fd178a"
+        "development_choice_sha256": "f7012fa8add84f41c8807a4c018e5274c96552135e0712e11552592569fd178a",
+        "clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_mg4_sft_acl_v2/RESUME_STATE.json"
       }
     },
     "legacy_queue_locked": true,
