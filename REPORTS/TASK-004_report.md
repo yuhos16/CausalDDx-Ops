@@ -679,3 +679,7 @@ Verified the cvc_no_risk adapter and 4 optimizer and RNG shards on the common co
 ## Start q9_cvc_no_risk_acl_v3 clinical evaluation · 2026-12-16T18:20:43Z
 
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-004_exp2_clinical.md).
+
+## Training claim replay for q9_norisk3 · 2026-12-16T18:20:47Z
+
+This post-update check uses explicit training annotations. No clinical test labels or development scores participate. The policy, pilot ranking and final adapter selection are unaffected. Positive credit for contradicted claims is a failure mode. A missing label cannot establish falsity. Derm1M supplies only positive annotations. The AUC excludes unknowns and gives half credit for ties. A dash means that only one class or no labels were available. Counts include repeated observations from the same image. [Details](TASK-004_exp2_claims.md).

@@ -331,3 +331,27 @@ We counted every explicit contradiction with a binary annotation. A prompt appea
 Two separate identities hold in each row. The process mean equals mean product plus covariance. It also equals distinct mean plus repeat shift. Never add the two corrections together. Each score is multiplied by 0.25 divided by the population standard deviation in that prompt plus 0.25. The mean product multiplies the two separate averages. Zero-SD groups have standard deviation at most 1e-12 and receive weight one. The distinct mean averages weighted scores within each case, concept and polarity, then gives those keys equal weight. A positive count requires credit above 1e-6. Unknowns and terminal returns cannot establish whether a policy update was correct.
 
 Local replay /225045038/CausalDDx/outputs/acl_audits/credit_concentration/q9_cvc_no_gate_flip_acl_v3.json. SHA-256 67d6422105cb96fe89114a3b222781b38a42893d097586cbe38543d193138665.
+
+## Training claim replay for q9_norisk3 · 2026-12-16T18:20:47Z
+
+This post-update check uses explicit training annotations. No clinical test labels or development scores participate. The policy, pilot ranking and final adapter selection are unaffected. Positive credit for contradicted claims is a failure mode. A missing label cannot establish falsity. Derm1M supplies only positive annotations. The AUC excludes unknowns and gives half credit for ties. A dash means that only one class or no labels were available. Counts include repeated observations from the same image.
+
+### q9_cvc_no_risk_acl_v3
+
+Verified all 600 updates on four policy ranks. The replay matched the question sequence, answer accuracy, gate frequency and both polarity means at every update. The verifier was calibrated_consensus_aligned.
+
+| Claims | Count | AUC × 100 | True with bonus | False with bonus | Unknown with bonus |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Occurrences | 253,113 | 85.25 | 135,880/158,790 (85.57%) | 3,526/8,326 (42.35%) | 66,321/85,997 (77.12%) |
+| One per case, concept and polarity | 47,959 | 83.76 | 13,349/17,785 (75.06%) | 199/1,001 (19.88%) | 17,967/29,173 (61.59%) |
+| present | 161,384 | 79.52 | 56,502/72,685 (77.74%) | 989/2,778 (35.60%) | 66,287/85,921 (77.15%) |
+| absent | 91,729 | 91.32 | 79,378/86,105 (92.19%) | 2,537/5,548 (45.73%) | 34/76 (44.74%) |
+| Derm1M | 137,913 | — | 39,770/52,028 (76.44%) | 0/0 | 66,269/85,885 (77.16%) |
+| Derm7pt | 76,800 | 87.44 | 60,531/69,480 (87.12%) | 2,884/7,208 (40.01%) | 52/112 (46.43%) |
+| IU-Xray | 9,600 | 94.36 | 8,803/9,521 (92.46%) | 24/79 (30.38%) | 0/0 |
+| SkinCon | 28,800 | 92.00 | 26,776/27,761 (96.45%) | 618/1,039 (59.48%) | 0/0 |
+| Steps 1 to 200 | 85,767 | 85.15 | 44,998/54,344 (82.80%) | 1,049/3,321 (31.59%) | 18,510/28,102 (65.87%) |
+| Steps 201 to 400 | 86,576 | 84.54 | 46,087/53,385 (86.33%) | 1,270/2,539 (50.02%) | 24,761/30,652 (80.78%) |
+| Steps 401 to 600 | 80,770 | 85.89 | 44,795/51,061 (87.73%) | 1,207/2,466 (48.95%) | 23,050/27,243 (84.61%) |
+
+Local summary at /225045038/CausalDDx/outputs/acl_audits/claims/q9_cvc_no_risk_acl_v3.json. SHA-256 582b80ffc7e53caedef9a816955e8865673bc2e4216d09fd515feaf1d441e0a6.
