@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/step_0000600",
-  "last_updated_utc": "2026-12-16T20:44:08Z",
+  "last_updated_utc": "2026-12-16T20:54:55Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3373,7 +3373,7 @@
       "q9_cvc_acl_v3": {
         "registered_utc": "2026-12-16T11:23:48Z",
         "revision": "067e28974ced65ef41f85fde0fc1e795ef5e0c37",
-        "updated_utc": "2026-12-16T20:44:08Z",
+        "updated_utc": "2026-12-16T20:54:55Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-16T11:23:46.379781+00:00",
@@ -3480,7 +3480,20 @@
           "local": "/225045038/CausalDDx/outputs/acl_paper/q9_external.json",
           "sha256": "cddf8fb5892f96ae4bf97e4fbca3c4823dff719555bba4cdeaadbb644c916b6e"
         },
-        "vote_guard": "/225045038/CausalDDx/checkpoints/d7_vote_q9_cvc_acl_v3/RESUME_STATE.json"
+        "vote_guard": "/225045038/CausalDDx/checkpoints/d7_vote_q9_cvc_acl_v3/RESUME_STATE.json",
+        "vote": {
+          "rows": 10,
+          "predictions": 17840,
+          "prediction_shards": 16,
+          "root": "/225045038/CausalDDx/outputs/q9_cvc_acl_v3_eval/qwen3_5_9b",
+          "unparsed": {
+            "Derm7pt_maj": 2,
+            "MedThinkVQA_maj": 0
+          },
+          "structured_within_limit": true,
+          "hash": "5d2a8f61feed8912f88eacab6e36e72910c6864f60db78ffdf19962af4f61e5d",
+          "method": "CausalDDx (CVC-GRPO) 600 Maj"
+        }
       },
       "q9_cvc_no_gate_flip_acl_v3": {
         "registered_utc": "2026-12-16T14:51:02Z",
