@@ -263,3 +263,7 @@ Exact matching against retained annotations identifies 116 truthful present, 31 
 ## q9_outcome_acl_v1 step=200 elapsed=0.464h · 2026-12-16T08:39:21Z
 
 Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 200/200. Peak policy memory reached 31.22 GiB on the reported rank. Elapsed time is 1670.3 seconds. The run has sampled 6,400 prompts and 51,200 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is f7b2074aa9a73f2188782b2981880021d0769b46ed67ec6ebfd665555239271e. [Details](TASK-004_exp2_policies.md).
+
+## Freeze the training-only CVC score comparison under FEEDBACK/002 · 2026-12-16T08:41:09Z
+
+The training-only audit selected **domain_aligned** for CVC and its ablations. The frozen score panel comprises 384 explicitly labeled, polarity-balanced training image and concept pairs. Both true and opposite claims were evaluated on each image. The 410 naturally sampled observations contain just **one** labeled error. The natural AUC is therefore a fragile descriptive statistic. Unknown findings never count as incorrect. [Details](TASK-004_exp2_policies.md).

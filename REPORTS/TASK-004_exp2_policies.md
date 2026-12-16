@@ -207,3 +207,74 @@ These diagnostics are training means.
 SkinCon development accuracy was 88.85%, positive F1 88.24% and negative specificity 86.86% on 323 prompts with 0 unparsed. The 70-hour guard returned zero and the final step matches the exported state.
 
 Verified local step 200 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v1/step_0000200`.
+
+## Freeze the training-only CVC score comparison under FEEDBACK/002 · 2026-12-16T08:41:09Z
+
+The training-only audit selected **domain_aligned** for CVC and its ablations. The frozen score panel comprises 384 explicitly labeled, polarity-balanced training image and concept pairs. Both true and opposite claims were evaluated on each image. The 410 naturally sampled observations contain just **one** labeled error. The natural AUC is therefore a fragile descriptive statistic. Unknown findings never count as incorrect.
+
+### Observed trajectories
+
+Correct present 116, correct absent 31, incorrect 1, unknown 262.
+
+| Formulation | True + | True − | False | Unknown | Mean gap | AUC | + AUC | − AUC | True bonus | False bonus |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| xml | 0.0787 | 0.0826 | 0.0859 | 0.0687 | -0.0063 | 0.4966 | 0.5000 | 0.4839 | 0.7347 | 1.0000 |
+| direct | 0.1106 | 0.6560 | 0.4942 | -0.0233 | -0.2687 | 0.4558 | 0.3793 | 0.7419 | 0.6122 | 1.0000 |
+| aligned | 0.1106 | -0.8890 | 0.4942 | -0.0233 | -0.5945 | 0.2993 | 0.3793 | 0.0000 | 0.4014 | 1.0000 |
+| domain | 0.5449 | 0.9911 | 0.9866 | 0.6441 | -0.3476 | 0.4014 | 0.3103 | 0.7419 | 0.8095 | 1.0000 |
+| domain_aligned | 0.3263 | -0.2648 | -0.3215 | 0.2713 | 0.5231 | 0.8605 | 0.9612 | 0.4839 | 0.6667 | 0.0000 |
+
+### Distinct case, concept and polarity claims
+
+Correct present 30, correct absent 4, incorrect 1, unknown 137.
+
+| Formulation | True + | True − | False | Unknown | Mean gap | AUC | + AUC | − AUC | True bonus | False bonus |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| xml | 0.0745 | 0.0877 | 0.0859 | 0.0637 | -0.0098 | 0.4412 | 0.4333 | 0.5000 | 0.7647 | 1.0000 |
+| direct | 0.0808 | 0.6575 | 0.4942 | -0.0118 | -0.3456 | 0.3824 | 0.3333 | 0.7500 | 0.5588 | 1.0000 |
+| aligned | 0.0808 | -0.8919 | 0.4942 | -0.0118 | -0.5278 | 0.2941 | 0.3333 | 0.0000 | 0.4412 | 1.0000 |
+| domain | 0.5622 | 0.9913 | 0.9866 | 0.5998 | -0.3740 | 0.4118 | 0.3667 | 0.7500 | 0.7941 | 1.0000 |
+| domain_aligned | 0.2812 | -0.2478 | -0.3215 | 0.1799 | 0.5405 | 0.8971 | 0.9500 | 0.5000 | 0.6471 | 0.0000 |
+
+### Canonical rewrites of annotated queue claims
+
+Correct present 30, correct absent 4, incorrect 34, unknown 0.
+
+| Formulation | True + | True − | False | Unknown | Mean gap | AUC | + AUC | − AUC | True bonus | False bonus |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| xml | 0.0734 | 0.0877 | 0.0201 | – | 0.0550 | 0.6073 | 0.6078 | 0.6029 | 0.7353 | 0.6176 |
+| direct | 0.0808 | 0.6584 | 0.4121 | – | -0.2633 | 0.3525 | 0.3123 | 0.6544 | 0.5588 | 0.7353 |
+| aligned | 0.0808 | -0.8918 | -0.8216 | – | 0.7880 | 0.8893 | 0.9461 | 0.4632 | 0.4412 | 0.0588 |
+| domain | 0.5622 | 0.9913 | 0.6948 | – | -0.0822 | 0.5251 | 0.4824 | 0.8456 | 0.7941 | 0.9118 |
+| domain_aligned | 0.2812 | -0.2464 | -0.3626 | – | 0.5817 | 0.8140 | 0.8510 | 0.5368 | 0.6471 | 0.1765 |
+
+### Balanced training controls for selection
+
+Correct present 192, correct absent 192, incorrect 384, unknown 0.
+
+| Formulation | True + | True − | False | Unknown | Mean gap | AUC | + AUC | − AUC | True bonus | False bonus |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| xml | 0.0010 | 0.0330 | -0.0025 | – | 0.0195 | 0.5412 | 0.5146 | 0.5677 | 0.5312 | 0.4948 |
+| direct | 0.0581 | 0.7488 | 0.3848 | – | 0.0187 | 0.5229 | 0.3432 | 0.7027 | 0.7474 | 0.7448 |
+| aligned | 0.0541 | -0.8930 | -0.4278 | – | 0.0083 | 0.4959 | 0.7353 | 0.2566 | 0.2734 | 0.2786 |
+| domain | 0.9963 | 0.9870 | 0.8551 | – | 0.1365 | 0.8025 | 0.8347 | 0.7703 | 1.0000 | 0.9583 |
+| domain_aligned | 0.3996 | 0.2352 | -0.3312 | – | 0.6486 | 0.8241 | 0.8602 | 0.7881 | 0.7266 | 0.2188 |
+
+### Does the original frozen model support the claimed sign?
+
+| Query | Claim | N | Mean signed log-odds | Mean signed shift | Support > 0 | Shift > 0 | Both > 0 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| literal | unannotated | 262 | 2.4447 | -0.0038 | 1.0000 | 0.4962 | 0.4962 |
+| literal | true_present | 116 | 3.1118 | 0.2406 | 1.0000 | 0.5086 | 0.5086 |
+| literal | true_absent | 31 | -2.6099 | 1.6119 | 0.0000 | 1.0000 | 0.0000 |
+| literal | incorrect | 1 | 3.3438 | 0.8125 | 1.0000 | 1.0000 | 1.0000 |
+| native | unannotated | 262 | 0.7679 | 3.3235 | 0.7824 | 0.8092 | 0.6450 |
+| native | true_present | 116 | 1.2020 | 2.6735 | 0.9052 | 0.7586 | 0.7155 |
+| native | true_absent | 31 | -0.9032 | 5.5202 | 0.4839 | 1.0000 | 0.4839 |
+| native | incorrect | 1 | -0.5000 | 3.7500 | 0.0000 | 1.0000 | 0.0000 |
+
+The XML score uses the original sampled concept, status and body tokens. Direct asks the literal single-concept question with the frozen present and absent verbalizers. Domain uses the same domain-specific query as Stage 1. A positive aligned reward requires both positive signed support in the original image and a positive signed intervention shift. Its margin is the smaller of these two signed log-odds. Each score uses tanh with temperature 1.5. Both canonical panels supply the same underlying request for each polarity. Each score is computed without access to annotations. Labels are joined for analysis after all eight inference shards finish.
+
+False bonus is the fraction of known false claims that receive strictly positive step credit. A nonzero value is a direct counterexample to perfect verification. A zero count would still not establish general immunity to reward hacking. AUC ranks known correct over known false claims with half credit on ties. The chosen score maximizes balanced-control AUC with fewer false bonuses and then literal wording as tie-breakers. The observed panel was never used to tune the editor or inspect any clinical test answer.
+
+Local summary SHA-256 is 2ef1321feb7205ba4a745771abe163549f9f340a04e9112090ce927b7e5bde5f.

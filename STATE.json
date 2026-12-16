@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v1/step_0000200",
-  "last_updated_utc": "2026-12-16T08:39:21Z",
+  "last_updated_utc": "2026-12-16T08:41:09Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3116,7 +3116,31 @@
         400,
         600
       ],
-      "phase": "reference and preflight"
+      "phase": "SFT development selection",
+      "signal": {
+        "selected": "domain_aligned",
+        "sha256": "2ef1321feb7205ba4a745771abe163549f9f340a04e9112090ce927b7e5bde5f",
+        "panel": "4d1a4b2dcf6fb952f88b4718c28700ad40a29ed04d7034a2ff1b597fd90deac9",
+        "balanced": {
+          "auc": 0.8241373697916666,
+          "positive_auc": 0.8601752387152778,
+          "negative_auc": 0.7880995008680556,
+          "mean": {
+            "incorrect": -0.3312167481629647,
+            "true_absent": 0.23516711422712344,
+            "true_present": 0.3995510933708591
+          },
+          "positive_error_rate": 0.21875,
+          "difference": 0.648575851961956,
+          "hit_rate": 0.7265625
+        },
+        "natural_counts": {
+          "unannotated": 262,
+          "true_present": 116,
+          "true_absent": 31,
+          "incorrect": 1
+        }
+      }
     }
   }
 }
