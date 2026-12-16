@@ -23,3 +23,16 @@ Verified images 128 annotation files 129 archive 61e5e3028863d8ffc3b81d6a5146039
 
 
 Verified local step 800 at `/225045038/CausalDDx/checkpoints/q9_film_acl_v2/step_0000800`.
+
+## Record a VALOR preflight assertion and correct the expected rank sum · 2026-12-16T17:09:48Z
+
+A supplemental CPU-only check of the upcoming DermLIP comparison failed in my own expected value for the sum of normalized ranks. A group of six normalized ranks has mean 0.5 and sum 3, including ties. I compared the sum with 2.5. That was a mistake in the check. The training implementation, schedule and models are unchanged. The guard for d7_valor_preflight returned exit 1 after verifying the scheduled paths, expert features and finite cosine scores. The corrected check uses the actual group size divided by two and is running under a new guard. The risk ablation continues independently.
+
+~~~text
+/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/cuda/__init__.py:65: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Traceback (most recent call last):
+  File "/225045038/.causalddx-local/session/acl/valor_preflight.py", line 54, in <module>
+    assert all(abs(sum(rank_norm(x.tolist()))-2.5)<1.e-5 for x in cosine)
+AssertionError
+~~~
