@@ -147,3 +147,12 @@ The editor has 15,757,314 trainable parameters. Global batch size is 48 on eight
 The final editor is frozen. Independent probe and decoder audits follow on the locked splits.
 
 Verified local step 1000 at `/225045038/CausalDDx/checkpoints/q9_film_acl_v1/step_0001000`.
+
+## Validation exposes a same-direction decoder shortcut · 2026-12-16T06:40:25Z
+
+The frozen validation probes show 98.55% seen flips and 96.84% co-occurring preservation on SkinCon, and 98.57% flips with 98.47% preservation on Derm7pt. Novel SkinCon queries flip 17.06% with positive matched margins. However the Derm7pt decoder flips on 738 of 739 originally correct target queries and 739 of 739 cyclic same-direction controls. This fails to establish concept specificity in the actual decoder. No official test results have been used for selection.
+
+A second editor fit will add direct same-image, same-direction wrong-concept supervision. Match unrelated decoder scores to the clean scores while optimizing target crossings. The separate probes and their thresholds remain frozen. The inference-only gallery will remove projections onto training axes to reduce collateral edits on observed peers. Keep v1 as the fixed comparison.
+
+
+Verified local step 1000 at `/225045038/CausalDDx/checkpoints/q9_film_acl_v1/step_0001000`.

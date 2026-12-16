@@ -59,3 +59,7 @@ The matched corpus now covers 56,351 training questions over all 47,688 previous
 ## q9_film_acl_v1 step=1000 elapsed=0.206h · 2026-12-16T06:37:12Z
 
 The frozen qwen3_5_9b decoder crossed the present/absent boundary on 99.97% of initially correct **training** queries during steps 801–1000. The guide loss averaged 0.0006 and the spatial gate averaged 0.0416. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).
+
+## Validation exposes a same-direction decoder shortcut · 2026-12-16T06:40:25Z
+
+The frozen validation probes show 98.55% seen flips and 96.84% co-occurring preservation on SkinCon, and 98.57% flips with 98.47% preservation on Derm7pt. Novel SkinCon queries flip 17.06% with positive matched margins. However the Derm7pt decoder flips on 738 of 739 originally correct target queries and 739 of 739 cyclic same-direction controls. This fails to establish concept specificity in the actual decoder. No official test results have been used for selection. [Details](TASK-004_exp1_stage1_fix.md).
