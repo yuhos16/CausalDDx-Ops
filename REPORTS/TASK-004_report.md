@@ -775,3 +775,7 @@ The qwen3_5_9b CVC policy asserted 984 correct distinct findings out of 2,765 po
 ## Complete the eight Qwen clinical evaluations and lock their predictions · 2026-12-16T20:34:49Z
 
 All eight Qwen policies passed the per-panel <1% first-answer parse threshold. There were three invalid structured answers in 313,208 requests across the eight evaluations. Six matched GRPO arms shared all 19,200 prompt positions and each generated 153,600 responses. The external baselines are adaptations. The changes in Derm7pt balanced accuracy for CVC versus VALOR and VGRefine were -0.59 [-5.38, +4.14] and +17.60 [+10.34, +24.94] percentage points respectively. The first interval spans zero. [Details](TASK-004_exp2_main.md).
+
+## Verify q9_outcome_acl_v2 vote endpoints · 2026-12-16T20:43:58Z
+
+The Qwen3.5-9B Outcome-GRPO 600 Maj evaluation verified 17,840 generated responses, 16 shards and 10 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp3_votes.md).

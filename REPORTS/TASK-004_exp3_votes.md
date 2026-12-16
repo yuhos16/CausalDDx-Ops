@@ -7,3 +7,35 @@ All eight evaluation ranks are launching for qwen3_5_9b with 16 nested stochasti
 The 70-hour guard is d7_vote_q9_outcome_acl_v2. Adapter SHA-256 is 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e.
 
 Verified local step 600 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/step_0000600`.
+
+## Verify q9_outcome_acl_v2 vote endpoints · 2026-12-16T20:43:58Z
+
+The Qwen3.5-9B Outcome-GRPO 600 Maj evaluation verified 17,840 generated responses, 16 shards and 10 score rows. All structured unparsed rates are below 1%.
+
+### Clinical results in percent
+
+| Task | Prompt or budget | Acc | BAcc | Macro F1 | Melanoma or malignant sensitivity | Negative specificity | Positive F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt official_test_diagnosis_Maj@1 | structured | 73.42 | 58.12 | 54.17 | 54.46 | – | – |
+| Derm7pt official_test_diagnosis_Maj@2 | structured | 73.42 | 58.12 | 53.80 | 54.46 | – | – |
+| Derm7pt official_test_diagnosis_Maj@4 | structured | 74.43 | 58.50 | 55.75 | 56.44 | – | – |
+| Derm7pt official_test_diagnosis_Maj@8 | structured | 75.19 | 58.64 | 56.65 | 58.42 | – | – |
+| Derm7pt official_test_diagnosis_Maj@16 | structured | 74.68 | 57.75 | 57.02 | 57.43 | – | – |
+| MedThinkVQA test_Maj@1 | structured | 42.92 | – | – | – | – | – |
+| MedThinkVQA test_Maj@2 | structured | 42.92 | – | – | – | – | – |
+| MedThinkVQA test_Maj@4 | structured | 43.61 | – | – | – | – | – |
+| MedThinkVQA test_Maj@8 | structured | 43.89 | – | – | – | – | – |
+| MedThinkVQA test_Maj@16 | structured | 43.47 | – | – | – | – | – |
+
+### Unconstrained structured decoding
+
+| Dataset | Unparsed | Total | Unparsed % |
+| --- | ---: | ---: | ---: |
+| Derm7pt_maj | 10 | 6320 | 0.16 |
+| MedThinkVQA_maj | 1 | 11520 | 0.01 |
+
+Unparsed responses remain in the denominator. The Derm7pt diagnosis metric uses melanoma as the sensitivity endpoint. Its seven explicit criteria are evaluated separately. IU-Xray includes only explicitly mentioned findings. Shared patient identities are unavailable. The adapter digest is 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e. The scored data remain under /225045038/CausalDDx/outputs/q9_outcome_acl_v2_eval/qwen3_5_9b on the server.
+
+Nested stochastic draws use the same prefix and temperature 0.8 at each budget. In a tie the first sampled valid answer wins. Invalid votes are omitted, with all-invalid groups scored as failures.
+
+Verified local step 600 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/step_0000600`.
