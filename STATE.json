@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/step_0000600",
-  "last_updated_utc": "2026-12-16T21:07:38Z",
+  "resume_checkpoint_path": null,
+  "last_updated_utc": "2026-12-16T21:07:47Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,15 +1582,15 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "Experiment 3, Qwen nested voting and CVC-TTS",
+      "phase": "Experiment 3, MedGemma FiLM transfer and independent gate",
       "report": "REPORTS/TASK-004_report.md",
       "derm7pt_zero_rows": 18,
       "derm7pt_zero_predictions": 28440
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
-  "last_step": 600,
-  "current_run": "q9_cvc_acl_v3",
+  "last_step": 0,
+  "current_run": "mg4_film_acl_v2",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -3830,6 +3830,53 @@
             "vvi_invalid": 0
           }
         }
+      },
+      "mg4_film_acl_v2": {
+        "registered_utc": "2026-12-16T21:07:47Z",
+        "revision": "5f7feee79735bdb1ab87744a7cdcb58b8d4f0e03",
+        "updated_utc": "2026-12-16T21:07:47Z",
+        "guard": "/225045038/CausalDDx/checkpoints/mg4_film_acl_v2/RESUME_STATE.json",
+        "status": "RUNNING",
+        "started_utc": "2026-12-16T21:07:45.675603+00:00",
+        "last_step": 0,
+        "resume_checkpoint_path": null,
+        "probes": {
+          "SkinCon": {
+            "path": "/225045038/CausalDDx/outputs/features/medgemma_4b-538fb7d6c68235ec/audit/probe.safetensors",
+            "sha256": "deb855421fbe263935e6d8c41d62325c98bf8e2febc23ab6248bd9946a85bce8",
+            "n_train": 1968,
+            "n_val": 323
+          },
+          "Derm7pt": {
+            "path": "/225045038/CausalDDx/outputs/mg4_align_open_v1_audit/derm7pt/probe.safetensors",
+            "sha256": "f558bbb9e584f00de5d6e1478455a779269ade8f1e8c75eaef167690012292c9",
+            "n_train": 341,
+            "n_val": 182
+          }
+        },
+        "axes_sha256": "33ee43b50592640bc356e02fad78f32109c2828cedf13cc9d99924c8ac5ee6da",
+        "command": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node",
+          "8",
+          "scripts/train_film.py",
+          "--experiment",
+          "mg4_film_acl_v2",
+          "--model",
+          "medgemma_4b",
+          "--steps",
+          "800",
+          "--micro",
+          "6",
+          "--scales",
+          "5.5",
+          "5.5",
+          "3.0",
+          "--specificity",
+          ".8"
+        ],
+        "model": "medgemma_4b"
       }
     },
     "legacy_queue_locked": true,

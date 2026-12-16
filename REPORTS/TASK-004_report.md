@@ -795,3 +795,7 @@ The Qwen3.5-9B verifier scored 34,907 observations from 17,840 draws with the fr
 ## Audit Qwen3.5-9B scaling paired comparisons · 2026-12-16T21:07:38Z
 
 For Qwen3.5-9B we resampled 10,000 sets of complete questions with all three decisions and all five budgets kept together. Percentages are accuracies and differences are in percentage points with paired percentile intervals. The two CVC decisions use identical sampled traces. [Details](TASK-004_exp3_votes.md).
+
+## Start mg4_film_acl_v2 with frozen independent probe banks · 2026-12-16T21:07:47Z
+
+The executor completed all five official zero-shot evaluations. The fixed probe banks cover 38 seen and 10 withheld SkinCon names and all seven Derm7pt criteria. The executor verified the independent coefficients and the combined training manifest before launching the eight-rank editor fit. [Details](TASK-004_exp1_stage1_fix.md).

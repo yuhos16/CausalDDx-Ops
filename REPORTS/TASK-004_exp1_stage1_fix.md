@@ -488,3 +488,18 @@ The vector graphic for q9_film_acl_v2 was rebuilt from the locked test audit. Al
 **Denominators.** Unrestricted erasure on held-out names succeeds on 64/81 initially correct positive predictions (79.01%). The restricted comparison includes 32 erasures with eligible alternatives, target 59.38% versus control 45.31%, difference +14.06 pp [+1.67, +30.26]. The corresponding **injection** contrast uses 6,132 decisions, difference +37.32 pp [+36.05, +38.61]. Positive and negative counts are markedly imbalanced.
 
 The audit digest is 285ec52fe3c5a65a79beaa0c702bd3dc29e7a80d2afd04052c5ea4bf8c7143a2. The vector PDF digest is 6cba69385de8ab9f2798c5ef259b7a38a7ba687f66ed8040a791893074a22d0b.
+
+## Start mg4_film_acl_v2 with frozen independent probe banks · 2026-12-16T21:07:47Z
+
+The executor completed all five official zero-shot evaluations. The fixed probe banks cover 38 seen and 10 withheld SkinCon names and all seven Derm7pt criteria. The executor verified the independent coefficients and the combined training manifest before launching the eight-rank editor fit.
+
+| Set | Training | Validation | Frozen probe SHA-256 |
+| --- | ---: | ---: | --- |
+| SkinCon | 1968 | 323 | deb855421fbe263935e6d8c41d62325c98bf8e2febc23ab6248bd9946a85bce8 |
+| Derm7pt | 341 | 182 | f558bbb9e584f00de5d6e1478455a779269ade8f1e8c75eaef167690012292c9 |
+
+The editor uses paired examples from retained training IDs, including explicitly labeled IU-Xray findings. Its smooth support directions were fitted from training annotations with no access to the evaluation classifiers. The held-out columns are excluded. The direction magnitudes for SkinCon, Derm7pt and IU-Xray are 5.5, 5.5, 3.0 training margin units. Calibration used seen validation cases. The operator conditions spatial FiLM layers on frozen text embeddings and direction, and uses a learned patch gate and centered residual. The decoder remains frozen. Opposite-polarity feature pull and actual log-odds supervision use the same unpadded image tokens. The sparse penalty begins after step 300 and reaches 0.015 at 500. See the [training protocol](https://github.com/yuhos16/CausalDDx/blob/main/docs/ACL_STAGE1.md).
+
+The independent probe is a diagnostic of pooled feature motion. The frozen language model receives the actual edits and its log-odds crossings will be reported separately. No test decisions select checkpoints.
+
+This run pairs each target edit with a different concept from the same domain in the same direction on the same image, holding the question fixed. Weight .8 multiplies smooth L1 drift from unedited log odds plus half the softplus ranking loss at margin 0.5. The purpose is to reduce nonspecific decoder crossings observed on validation. The official test split remains locked during selection.
