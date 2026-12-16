@@ -148,3 +148,29 @@ The fine series starts at 2026-12-16T06:00:00Z and ends at 2026-12-16T11:35:58Z.
 We retain the two records separately. Hardware activity does not measure model throughput or clinical quality.
 
 The raw counters remain local. The aggregate SHA-256 is b2ff6a92f0b2df9b7bd732e7f35217f9f933ca46eaa4d96ddd76bf12021d5a51.
+
+## Audit eight-card utilization through 2026-12-16T12:33Z · 2026-12-16T12:33:42Z
+
+On all eight cards the latest time-weighted hour spans 83.51–91.46% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.27%. The startup and transition periods are included. As a separate check, the longest period with a trailing one-hour average below 70% was 3438.00 s on GPU 0, from 2026-12-16T10:36:54Z through 2026-12-16T11:34:12Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention.
+
+| GPU | Mean % | Lowest hour % | Latest hour % | Longest below 70% (s) | Memory % | 10 s series latest hour % | 10 s series longest below 70% (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 77.28 | 65.27 | 83.51 | 380.90 | 75.62 | 83.18 | 390.09 |
+| 1 | 78.55 | 66.15 | 85.40 | 377.90 | 75.66 | 84.97 | 390.09 |
+| 2 | 77.83 | 65.41 | 84.56 | 371.42 | 75.81 | 83.40 | 390.09 |
+| 3 | 78.24 | 65.76 | 85.09 | 371.42 | 75.75 | 87.30 | 390.09 |
+| 4 | 78.39 | 65.54 | 90.08 | 375.90 | 73.41 | 89.93 | 380.09 |
+| 5 | 79.41 | 65.75 | 91.46 | 371.42 | 73.05 | 92.21 | 370.08 |
+| 6 | 79.63 | 65.57 | 91.39 | 369.42 | 72.97 | 91.08 | 370.08 |
+| 7 | 79.05 | 65.98 | 91.26 | 332.39 | 73.04 | 92.10 | 380.09 |
+
+The fine series starts at 2026-12-16T06:00:00Z and ends at 2026-12-16T12:33:43Z. Each sample is weighted by the elapsed interval until the next sample. Exclude gaps above 30 seconds from rolling windows. The largest interval between fine readings was 24.02 seconds. The 1 s sampler restarted shortly after 07:45 UTC. The independent 10 s series recorded eight utilization readings in each of the intervening samples at 07:45:05 and 07:45:15 UTC, ranging from 89% to 100%. The standard sampler also restarted just after 08:03 UTC. Each series is evaluated independently. An unavailable hour is marked with a dash. The table lists gaps over three seconds in the fine series and over thirty seconds in the standard series, with the number and range of readings across all eight cards in the other series.
+
+| Stream | Last UTC | Next UTC | Gap s | Other stream | Readings | Min–max % |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| fine | 2026-12-16T07:45:02Z | 2026-12-16T07:45:26Z | 23.96 | standard | 24 | 89–100 |
+| standard | 2026-12-16T08:01:55Z | 2026-12-16T08:03:25Z | 89.68 | fine | 720 | 0–100 |
+
+We retain the two records separately. Hardware activity does not measure model throughput or clinical quality.
+
+The raw counters remain local. The aggregate SHA-256 is 9bc16eb76b74791d83269fc83c192dc08a8ae5176bea28f3b8b18d0d055f0c8a.
