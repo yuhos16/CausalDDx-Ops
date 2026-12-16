@@ -1,0 +1,12 @@
+# TASK-004 · Fix the matched policy endpoint and development-only selection rule
+
+## Fix the matched policy endpoint and development-only selection rule · 2026-12-16T06:54:31Z
+
+We will compare the final three-epoch SFT adapter with policies at 200 RL updates (6,400 prompts, 51,200 sampled continuations per arm). All ACL arms share the format-diverse training fold, shuffled prompt order, frozen vision and SFT initialization within each family. We will verify the order and initialization by SHA-256. Archived 2,000-step runs on other formats stay separate. The common configuration uses group size 8, temperature 0.8, 512 generated tokens, learning rate 5e-6 and KL coefficient 0.02. Four vLLM GPUs feed four ZeRO-2 ranks. Every scored endpoint uses the final policy at the specified budget.
+
+Two 32-update CVC runs will compare a conservative setting (beta 0.25, tau 1.5, lambda_flip 0.25, kappa 3) and a stronger setting (0.5, 0.5, 0.75, 6) on the same development prompts. Selection uses the equal-weight mean of SkinCon and Derm7pt validation positive F1 and negative specificity. Ties favor the conservative setting. Lock the choice for the 200-update main run, the two ablations and the cross-family test. No test outcome will select reward parameters.
+
+The CVC implementation scores opposite-polarity edited inputs with the frozen Stage 1 base and exact sampled observation IDs. It separately measures the active policy probability drop for the correct answer sequence and checks ontology parents and explicit risk branches. Both ablation switches leave the remaining reward components unchanged. The VALOR-style adaptation uses the external frozen DermLIP cosine ranking reward on skin tasks and outcome on radiographs. See [the policy protocol](https://github.com/yuhos16/CausalDDx/blob/main/docs/ACL_POLICY.md). All four cohort configurations passed 264 CPU tests. Training and empirical checks remain pending.
+
+
+Verified local step 400 at `/225045038/CausalDDx/checkpoints/q9_film_acl_v2/step_0000400`.
