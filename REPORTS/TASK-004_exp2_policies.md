@@ -539,3 +539,30 @@ Pinned schedule SHA-256 is 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639
 Pilot A produced 13,153 scored observations. On the generated training claims, 320 of 378 contradicted present claims and 35 of 431 contradicted absent claims received a positive raw verifier score. Raw separation was 0.431 AUC among present claims, 0.825 among absent claims and 0.649 pooled. The earlier 0.824 AUC on a controlled, balanced set does not establish reliable on-policy truth verification. A further 3,782 claims lacked annotations. See [the full audit](TASK-004_exp2_claims.md).
 
 The optimizer centers step scores across all observations in a prompt's eight trajectories. Its local process contribution can be zero for a repeated positive score, or negative if a positive score is below the group mean. I am replaying the process term separately. These diagnostics cannot establish the sign of the full gradient or support a claim of zero reward hacking. I will retain the locked FEEDBACK/002 settings and dev-only rule for the matched experiment.
+
+## q9_cvc_pilot_b_acl_v2 step=3 elapsed=0.063h · 2026-12-16T10:25:14Z
+
+Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 3/32. Peak policy memory reached 41.84 GiB on the reported rank. Elapsed time is 228.6 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. All four queued rollouts are saved.
+
+These diagnostics are training means.
+
+| Quantity | Mean |
+| --- | ---: |
+| rollout_acc | 0.808594 |
+| valid_fraction | 1.000000 |
+| n_informative | 25.000000 |
+| kl | 0.000046 |
+| clip_fraction | 0.000048 |
+| step_s | 12.207024 |
+| logp_gap | 0.001088 |
+| n_generated | 15448.000000 |
+| cvc_coverage | 1.000000 |
+| mean_cvc | 0.286354 |
+| mean_flip | 0.197468 |
+| gated_rate | 0.110677 |
+| fn_rate | 0.019531 |
+| parent_rate | 0.006510 |
+
+SkinCon development accuracy was 89.78%, positive F1 88.89% and negative specificity 90.29% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 43.40% and negative specificity was 96.79% on 1,274 decisions from 182 cases, with 0 unparsed.
+
+Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_cvc_pilot_b_acl_v2/step_0000003`.

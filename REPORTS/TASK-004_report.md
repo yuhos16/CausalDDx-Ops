@@ -359,3 +359,7 @@ Pilot A produced 13,153 scored observations. On the generated training claims, 3
 ## Isolate the process contribution for q9_pilot_a · 2026-12-16T10:24:00Z
 
 After within-prompt normalization, 285/378 (75.40%) of contradicted present claims and 28/431 (6.50%) of contradicted absent claims in q9_cvc_pilot_a_acl_v2 receive positive process credit. These are local terms on observation spans. The sign of the entire policy update also depends on terminal rewards, gating and the policy objective. [Details](TASK-004_exp2_claims.md).
+
+## q9_cvc_pilot_b_acl_v2 step=3 elapsed=0.063h · 2026-12-16T10:25:14Z
+
+Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 3/32. Peak policy memory reached 41.84 GiB on the reported rank. Elapsed time is 228.6 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
