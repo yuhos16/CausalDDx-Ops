@@ -443,3 +443,7 @@ The paired Occlusion-VPMI control used the GPUs while the verifier gate was clos
 ## Deployable CVC verifier replay passes · 2026-12-16T11:23:39Z
 
 The deployed CVC verifier and loss pass on original pilot A groups. V3 is ready for 600 matched updates. The run replays the two training pilots on eight GPUs and calls the same frozen scoring and advantage functions as the optimizer. The additional pilot B replay shares A's training questions. It is a check on other trajectories and has no role in selection. [Details](TASK-004_exp2_claims.md).
+
+## Start q9_cvc_acl_v3 · 2026-12-16T11:23:48Z
+
+Four generation ranks and four ZeRO-2 optimizer ranks started cvc using qwen3_5_9b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 3,968 padded tokens per minibatch. The length cap and optimizer batch are unchanged. The sign of each observation requires agreement between both frozen SFT queries. The base FiLM difference is unchanged. Process credit uses population standard deviation plus 0.25 and no mean subtraction. The frozen verifier is q9_film_acl_v2 with calibrated_consensus_aligned evidence. Beta 0.25, tau 1.5, flip weight 0.25, gating kappa 3.0 and FN cost 0.5 apply subject to the named ablation. [Details](TASK-004_exp2_policies.md).
