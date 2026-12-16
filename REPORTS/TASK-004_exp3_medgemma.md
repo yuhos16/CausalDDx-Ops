@@ -144,3 +144,7 @@ Local development summary digests
 
 - mg4_sft_acl_v1@600 f03a0d6e9e2127c43af3b8e107a44eccb2cd77234ff8043dfad2eda74625a557
 - mg4_sft_acl_v1@2643 2ca5af1c9103b69e452e462abd61616737d972b69b54a5d67566f0625e6768be
+
+## Register the selected MedGemma SFT evaluation · 2026-12-16T22:38:49Z
+
+The evaluation ID mg4_sft_acl_v2 points to mg4_sft_acl_v1 at update 2,643, with adapter SHA-256 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. The physical source completed 2,643 updates under its original guard. No extra training or duplicate checkpoint was created. Use the same adapter for SFT-Only and both fresh 600-step GRPO runs. All choices used the retained development cases.

@@ -919,3 +919,7 @@ Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at 
 ## Choose mg4_sft_acl_v1 step 2643 for all matched arms · 2026-12-16T22:38:43Z
 
 The selected initialization is **mg4_sft_acl_v1 at step 2643**. The earlier checkpoint had to improve five-way development balanced accuracy over step 2,643 and remain below 1% unparsed in every panel. [Details](TASK-004_exp3_medgemma.md).
+
+## Register the selected MedGemma SFT evaluation · 2026-12-16T22:38:49Z
+
+The evaluation ID mg4_sft_acl_v2 points to mg4_sft_acl_v1 at update 2,643, with adapter SHA-256 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. The physical source completed 2,643 updates under its original guard. No extra training or duplicate checkpoint was created. Use the same adapter for SFT-Only and both fresh 600-step GRPO runs. All choices used the retained development cases. [Details](TASK-004_exp3_medgemma.md).

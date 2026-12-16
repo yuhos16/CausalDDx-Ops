@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/step_0002643",
-  "last_updated_utc": "2026-12-16T22:38:43Z",
+  "last_updated_utc": "2026-12-16T22:38:49Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,7 +1582,7 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "Experiment 3: cross-family language policies",
+      "phase": "Experiment 3, MedGemma efficacy and transfer",
       "report": "REPORTS/TASK-004_report.md",
       "derm7pt_zero_rows": 18,
       "derm7pt_zero_predictions": 28440
@@ -1590,7 +1590,7 @@
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
   "last_step": 2643,
-  "current_run": "mg4_sft_acl_v1",
+  "current_run": "mg4_sft_acl_v2",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -4006,6 +4006,22 @@
         "last_val": 0.292121674211695,
         "finished_utc": "2026-12-16T22:35:11.412969+00:00",
         "exit_code": 0
+      },
+      "mg4_sft_acl_v2": {
+        "registered_utc": "2026-12-16T22:38:49Z",
+        "revision": "5f7feee79735bdb1ab87744a7cdcb58b8d4f0e03",
+        "updated_utc": "2026-12-16T22:38:49Z",
+        "status": "COMPLETED",
+        "mode": "sft",
+        "model": "medgemma_4b",
+        "depends_on": "mg4_sft_acl_v1",
+        "guard": "/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/RESUME_STATE.json",
+        "last_step": 2643,
+        "total_steps": 2643,
+        "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/step_0002643",
+        "state_sha256": "e6aa6a93d2009f72158d4effafbca78d6e86a36c37975444503553670c198844",
+        "adapter_sha256": "4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535",
+        "development_choice_sha256": "f7012fa8add84f41c8807a4c018e5274c96552135e0712e11552592569fd178a"
       }
     },
     "legacy_queue_locked": true,
