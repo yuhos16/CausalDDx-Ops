@@ -64,3 +64,26 @@ Verified all 32 updates on four policy ranks. The replay matched the question se
 | SkinCon | 1,536 | 61.19 | 981/1,438 (68.22%) | 53/98 (54.08%) | 0/0 |
 
 Local summary at /225045038/CausalDDx/outputs/acl_audits/claims/q9_cvc_pilot_b_acl_v2.json. SHA-256 9dd623fdcf23d86554f1370569414250b2a85375c5d508fcb540cc455ba2aefd.
+
+## Isolate the process contribution for q9_pilot_b · 2026-12-16T10:30:55Z
+
+After within-prompt normalization, 358/465 (76.99%) of contradicted present claims and 26/379 (6.86%) of contradicted absent claims in q9_cvc_pilot_b_acl_v2 receive positive process credit. These are local terms on observation spans. The sign of the entire policy update also depends on terminal rewards, gating and the policy objective.
+
+This descriptive replay follows the first pilot. It applies the training function with a zero terminal reward to isolate the process contribution, retaining all unlabeled observations in their original groups. Absolute values at most 1e-6 count as ties. No results from this analysis enter the selector.
+
+### q9_cvc_pilot_b_acl_v2
+
+The step coefficient is 0.5. In 227 prompts with both true and false observations, the average process contribution favored the true claims in 124, favored contradicted claims in 97 and tied in 6. The mean within-prompt difference was +0.1100.
+
+| Claims | Positive raw on false | Positive process on false | Mean on false | Positive process on true | Mean on true | Positive process on unknown |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Occurrences | 421/844 (49.88%) | 384/844 (45.50%) | -0.0711 | 3,867/8,545 (45.25%) | +0.0331 | 2,061/3,783 (54.48%) |
+| One per case, concept and polarity | 192/381 (50.39%) | 187/381 (49.08%) | -0.0777 | 931/1,874 (49.68%) | +0.0040 | 1,027/2,114 (48.58%) |
+| present | 389/465 (83.66%) | 358/465 (76.99%) | +0.2998 | 2,824/4,610 (61.26%) | +0.0998 | 2,060/3,778 (54.53%) |
+| absent | 32/379 (8.44%) | 26/379 (6.86%) | -0.5261 | 1,043/3,935 (26.51%) | -0.0451 | 1/5 (20.00%) |
+| Derm1M | — | — | — | 2,109/3,252 (64.85%) | +0.0681 | 2,059/3,777 (54.51%) |
+| Derm7pt | 360/734 (49.05%) | 331/734 (45.10%) | -0.0745 | 1,605/3,355 (47.84%) | +0.0168 | 2/6 (33.33%) |
+| IU-Xray | 8/12 (66.67%) | 8/12 (66.67%) | -0.0421 | 20/500 (4.00%) | +0.0010 | — |
+| SkinCon | 53/98 (54.08%) | 45/98 (45.92%) | -0.0492 | 133/1,438 (9.25%) | +0.0034 | — |
+
+Local summary at /225045038/CausalDDx/outputs/acl_audits/claim_credit/q9_cvc_pilot_b_acl_v2.json. SHA-256 fc4b5a5652c34f2dab9de57f23d56ad417a1ef7b02941115df8ffd7759597d25.
