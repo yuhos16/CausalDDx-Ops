@@ -245,3 +245,7 @@ timestamp_utc,task_id,method,backbone,dataset,split,acc,bacc,macro_f1,mal_sens,n
 2026-12-16T06:13:28Z,TASK-004,Zero-shot-structured,Qwen3.5-4B,Derm7pt,official_test_diagnosis,0.50632911,0.53947436,0.37943515,0.55445545,,,,"n=395, cap=512, bd34617f1165, unparsed=0, length=0"
 2026-12-16T06:13:28Z,TASK-004,Zero-shot-raw,Qwen3.5-4B,Derm7pt,official_test_checklist,0.56564195,,0.47685770,,0.46224589,0.50351385,,"n=2765, cap=512, ce8f4a705437, unparsed=6, length=4, 395 cases x 7 criteria"
 2026-12-16T06:13:28Z,TASK-004,Zero-shot-structured,Qwen3.5-4B,Derm7pt,official_test_checklist,0.49005425,,0.45857650,,0.33397870,0.48540146,,"n=2765, cap=512, ce8f4a705437, unparsed=0, length=0, 395 cases x 7 criteria"
+2026-12-16T06:17:25Z,TASK-004,Zero-shot-raw,MedGemma-4B,Derm7pt,official_test_diagnosis,0.04303797,0.03869863,0.04102564,0.00000000,,,,"n=395, cap=512, 4f80bc9cbd9a, unparsed=344, length=0"
+2026-12-16T06:17:25Z,TASK-004,Zero-shot-structured,MedGemma-4B,Derm7pt,official_test_diagnosis,0.13924051,0.25055382,0.10381780,0.13861386,,,,"n=395, cap=512, 4f80bc9cbd9a, unparsed=1, length=1"
+2026-12-16T06:17:25Z,TASK-004,Zero-shot-raw,MedGemma-4B,Derm7pt,official_test_checklist,0.46292948,,0.34899434,,0.37850920,0.40145103,,"n=2765, cap=512, 1e01681475fd, unparsed=0, length=0, 395 cases x 7 criteria"
+2026-12-16T06:17:25Z,TASK-004,Zero-shot-structured,MedGemma-4B,Derm7pt,official_test_checklist,0.40795660,,0.35255821,,0.28218780,0.39970664,,"n=2765, cap=512, 1e01681475fd, unparsed=7, length=2, 395 cases x 7 criteria"
