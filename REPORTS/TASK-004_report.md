@@ -695,3 +695,7 @@ Post hoc training audit for q9_cvc_no_risk_acl_v3. Positive local credit reached
 ## Verify q9_cvc_no_risk_acl_v3 clinical endpoints · 2026-12-16T18:33:40Z
 
 The Qwen3.5-9B CVC w/o Clinical Risk Penalty 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_clinical.md).
+
+## Start q9_valor_acl_v2 · 2026-12-16T18:33:53Z
+
+Four generation ranks and four ZeRO-2 optimizer ranks started valor using qwen3_5_9b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 3,968 padded tokens per minibatch. The length cap and optimizer batch are unchanged. This VALOR-style adaptation ranks frozen DermLIP similarities. Each update covers 240 dermatology completions for the visual score, with outcome and format supervision alone on 16 X-ray completions. The expert was rechecked against the local preflight. [Details](TASK-004_exp2_policies.md).
