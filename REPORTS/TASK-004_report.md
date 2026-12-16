@@ -659,3 +659,7 @@ Verified the cvc_no_risk adapter and 4 optimizer and RNG shards on the common co
 ## q9_cvc_no_risk_acl_v3 step=384 elapsed=1.115h · 2026-12-16T17:47:17Z
 
 Verified the cvc_no_risk adapter and 4 optimizer and RNG shards on the common corpus at update 384/600. Peak policy memory reached 42.59 GiB on the reported rank. Elapsed time is 4015.1 seconds. The run has sampled 12,288 prompts and 98,304 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is cc150abf95516c83a7f04ff3580762bf229bae17d864fea627172898ae212d1b. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
+
+## q9_cvc_no_risk_acl_v3 step=400 elapsed=1.164h · 2026-12-16T17:50:11Z
+
+Verified the cvc_no_risk adapter and 4 optimizer and RNG shards on the common corpus at update 400/600. Peak policy memory reached 42.59 GiB on the reported rank. Elapsed time is 4188.9 seconds. The run has sampled 12,800 prompts and 102,400 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
