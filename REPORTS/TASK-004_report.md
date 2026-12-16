@@ -571,3 +571,7 @@ Paired contrasts use the first unconstrained structured generation on Qwen3.5-9B
 ## Verify all four main Qwen policies on identical prompts · 2026-12-16T14:52:38Z
 
 All four main Qwen policies completed. Each structured panel had <1% unparsed first answers. Derm7pt balanced accuracy was 44.28% after SFT, 57.20% for Outcome, 58.30% for Occlusion and 63.22% for CVC. Compared with Outcome, CVC gained +6.02 [+1.75, +10.98] pp. Compared with Occlusion the difference was +4.93 [-1.64, +11.66] pp, with an interval spanning zero. The two ablations, external comparisons and scaling results are separate. [Details](TASK-004_exp2_main.md).
+
+## q9_cvc_no_gate_flip_acl_v3 step=3 elapsed=0.065h · 2026-12-16T14:55:10Z
+
+Verified the cvc_no_gate_flip adapter and 4 optimizer and RNG shards on the common corpus at update 3/600. Peak policy memory reached 41.84 GiB on the reported rank. Elapsed time is 233.7 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).

@@ -1064,3 +1064,30 @@ Verified local step 600 at `/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2
 Four generation ranks and four ZeRO-2 optimizer ranks started cvc_no_gate_flip using qwen3_5_9b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 3,968 padded tokens per minibatch. The length cap and optimizer batch are unchanged. The sign of each observation requires agreement between both frozen SFT queries. The base FiLM difference is unchanged. Process credit uses population standard deviation plus 0.25 and no mean subtraction. The frozen verifier is q9_film_acl_v2 with calibrated_consensus_aligned evidence. Beta 0.25, tau 1.5, flip weight 0.25, gating kappa 3.0 and FN cost 0.5 apply subject to the named ablation.
 
 Pinned schedule SHA-256 is 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be. Six hundred updates expose 2,400 Derm7pt diagnoses, 2,400 checklist questions, 3,600 SkinCon findings, 3,600 binary risk decisions, 3,600 choices, 2,400 additional open diagnoses and 1,200 explicit radiographic findings. Diagnostic exposures include 931 nevi, 606 melanomas, 279 basal cell carcinomas, 228 seborrheic keratoses and 356 other cases counted with multiplicity.
+
+## q9_cvc_no_gate_flip_acl_v3 step=3 elapsed=0.065h · 2026-12-16T14:55:10Z
+
+Verified the cvc_no_gate_flip adapter and 4 optimizer and RNG shards on the common corpus at update 3/600. Peak policy memory reached 41.84 GiB on the reported rank. Elapsed time is 233.7 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. All four queued rollouts are saved.
+
+These diagnostics are training means.
+
+| Quantity | Mean |
+| --- | ---: |
+| rollout_acc | 0.813802 |
+| valid_fraction | 1.000000 |
+| n_informative | 32.000000 |
+| kl | 0.000048 |
+| clip_fraction | 0.000195 |
+| step_s | 13.108864 |
+| logp_gap | 0.001119 |
+| n_generated | 15475.333333 |
+| cvc_coverage | 1.000000 |
+| mean_cvc | 0.293443 |
+| mean_flip | 0.000000 |
+| gated_rate | 0.000000 |
+| fn_rate | 0.018229 |
+| parent_rate | 0.005208 |
+
+SkinCon development accuracy was 89.78%, positive F1 88.89% and negative specificity 90.29% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 43.25% and negative specificity was 97.01% on 1,274 decisions from 182 cases, with 0 unparsed.
+
+Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_cvc_no_gate_flip_acl_v3/step_0000003`.
