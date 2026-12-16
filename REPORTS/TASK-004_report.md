@@ -603,3 +603,7 @@ On all eight cards the latest time-weighted hour spans 83.44–88.91% utilizatio
 ## q9_cvc_no_gate_flip_acl_v3 step=599 elapsed=1.577h · 2026-12-16T16:25:55Z
 
 Verified the cvc_no_gate_flip adapter and 4 optimizer and RNG shards on the common corpus at update 599/600. Peak policy memory reached 42.23 GiB on the reported rank. Elapsed time is 5675.7 seconds. The run has sampled 19,168 prompts and 153,344 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is d7514776d2930d6ee07ff590f6952377fd6f48dd597b2d60dcd3da6dc9269bb2. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
+
+## q9_cvc_no_gate_flip_acl_v3 step=600 elapsed=1.587h · 2026-12-16T16:26:36Z
+
+Verified the cvc_no_gate_flip adapter and 4 optimizer and RNG shards on the common corpus at update 600/600. Peak policy memory reached 42.23 GiB on the reported rank. Elapsed time is 5712.4 seconds. The run has sampled 19,200 prompts and 153,600 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. [Details](TASK-004_exp2_policies.md).

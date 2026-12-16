@@ -1226,3 +1226,30 @@ These diagnostics are training means.
 SkinCon development accuracy was 88.85%, positive F1 88.08% and negative specificity 88.00% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 59.49% and negative specificity was 92.20% on 1,274 decisions from 182 cases, with 0 unparsed.
 
 Verified local step 599 at `/225045038/CausalDDx/checkpoints/q9_cvc_no_gate_flip_acl_v3/step_0000599`.
+
+## q9_cvc_no_gate_flip_acl_v3 step=600 elapsed=1.587h · 2026-12-16T16:26:36Z
+
+Verified the cvc_no_gate_flip adapter and 4 optimizer and RNG shards on the common corpus at update 600/600. Peak policy memory reached 42.23 GiB on the reported rank. Elapsed time is 5712.4 seconds. The run has sampled 19,200 prompts and 153,600 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5.
+
+These diagnostics are training means.
+
+| Quantity | Mean |
+| --- | ---: |
+| rollout_acc | 0.829297 |
+| valid_fraction | 0.999948 |
+| n_informative | 31.850000 |
+| kl | 0.017196 |
+| clip_fraction | 0.000081 |
+| step_s | 8.895243 |
+| logp_gap | 0.000856 |
+| n_generated | 15451.048333 |
+| cvc_coverage | 1.000000 |
+| mean_cvc | 0.570142 |
+| mean_flip | 0.000000 |
+| gated_rate | 0.000000 |
+| fn_rate | 0.022643 |
+| parent_rate | 0.007142 |
+
+SkinCon development accuracy was 88.85%, positive F1 88.08% and negative specificity 88.00% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 59.73% and negative specificity was 92.20% on 1,274 decisions from 182 cases, with 0 unparsed. The 70-hour guard returned zero and the final step matches the exported state.
+
+Verified local step 600 at `/225045038/CausalDDx/checkpoints/q9_cvc_no_gate_flip_acl_v3/step_0000600`.
