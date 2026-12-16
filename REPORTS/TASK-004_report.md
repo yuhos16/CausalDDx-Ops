@@ -527,3 +527,7 @@ Paired contrasts use the first unconstrained structured generation on Qwen3.5-9B
 ## Explain the Qwen balanced accuracy difference by diagnosis · 2026-12-16T13:20:25Z
 
 For Qwen, CVC versus Outcome changed five-way Derm7pt balanced accuracy by +6.02 [+1.75, +10.98] pp, macro F1 by +5.66 [+0.98, +10.94] pp and accuracy by +1.01 [-1.01, +3.04] pp. The net change was four correct answers in 395. Three additional correct decisions in 19 seborrheic keratoses accounted for 3.16 pp of balanced accuracy and five additional correct Other answers for 2.50 pp. The five-class average hides a net loss of four correct melanoma decisions. Among 101 melanomas, CVC recovered two and lost six. These decisions do not support a general melanoma safety benefit. [Details](TASK-004_exp2_paired.md).
+
+## Measure matched training and voting costs for q9_main · 2026-12-16T13:20:31Z
+
+All reported training arms used the same ordered 19,200 prompts and 153,600 samples in 600 updates. The eight-card timer includes model loading, validation, checkpoint writing and shutdown. The Occlusion timer adds both segments and excludes the suspension between them. Shared Stage 1, SFT, verifier development, pilots and clinical evaluation are outside this incremental comparison. [Details](TASK-004_compute.md).

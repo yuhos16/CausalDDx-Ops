@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/step_0000025",
-  "last_updated_utc": "2026-12-16T13:20:25Z",
+  "last_updated_utc": "2026-12-16T13:20:31Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3728,6 +3728,14 @@
     "initial_class_audit": {
       "path": "/225045038/CausalDDx/outputs/acl_paper/q9_split.json",
       "sha256": "886870fca87c0ee7a311e96d1f24e10d367d44cf9a151fd36d79f13986519081"
+    },
+    "compute": {
+      "q9_main": {
+        "local": "/225045038/CausalDDx/outputs/acl_paper/compute_q9_main.json",
+        "sha256": "3e74c93a25003ae42a47c5a97354547f1ed2b868791891ea9f54d37508d31ab6",
+        "jobs": 2,
+        "complete": false
+      }
     }
   }
 }
