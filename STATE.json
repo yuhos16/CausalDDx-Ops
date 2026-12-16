@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/step_0000003",
-  "last_updated_utc": "2026-12-16T08:51:21Z",
+  "last_updated_utc": "2026-12-16T08:57:34Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3192,6 +3192,16 @@
           "q9_sft_acl_v1@2643": "5358f06e90e1b0f519d1ac0304027696b1d248b7056677e87f23c60d840e4bf8",
           "q9_outcome_acl_v1@200": "a7c2cb8cd09d3c38f9cfe07af0e44d27fc6769f3ddc1ed3c6a4cb59e5adc80d2"
         }
+      }
+    },
+    "figures": {
+      "editor_q9": {
+        "run": "q9_film_acl_v2",
+        "local": "/225045038/CausalDDx/outputs/acl_paper/fig3_qwen.pdf",
+        "pdf": "6cba69385de8ab9f2798c5ef259b7a38a7ba687f66ed8040a791893074a22d0b",
+        "png": "084c6b0997a5f262afc2f2bc12fc7fd695cbc2b5d9f40be8ff12d067af581257",
+        "sha256": "8a4383fc83235166e365af7b48304db8ff53fec399cd09c8f9f9e93321d94d68",
+        "input_sha256": "285ec52fe3c5a65a79beaa0c702bd3dc29e7a80d2afd04052c5ea4bf8c7143a2"
       }
     }
   }

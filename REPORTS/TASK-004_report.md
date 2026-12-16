@@ -283,3 +283,7 @@ Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus
 ## Fix the development specificity rule before any CVC pilot · 2026-12-16T08:51:21Z
 
 Both 32-step development runs use a malignant false-negative cost magnitude of 0.5. Compare the original four-component mean of positive F1 and negative specificity from SkinCon and the Derm7pt checklist. Keep the higher mean and choose the conservative A on ties. Both use exactly the first 1,024 scheduled training prompts. No clinical test metrics participate in this decision. [Details](TASK-004_exp2_policies.md).
+
+## Verify the three-panel editor figure for q9_film_acl_v2 · 2026-12-16T08:57:34Z
+
+The vector graphic for q9_film_acl_v2 was rebuilt from the locked test audit. All 21 numeric labels match the source after one-decimal rounding. The figure and source data stay local. Reproduce with scripts/plot_acl_editor.py --family q9 --out /225045038/CausalDDx/outputs/acl_paper/fig3_qwen. [Details](TASK-004_exp1_stage1_fix.md).

@@ -478,3 +478,13 @@ The cyclic control edits the next name in a fixed order with the same sign, then
 Local summary SHA-256 is 285ec52fe3c5a65a79beaa0c702bd3dc29e7a80d2afd04052c5ea4bf8c7143a2. The controller receives only aggregate scores.
 
 Verified local step 800 at `/225045038/CausalDDx/checkpoints/q9_film_acl_v2/step_0000800`.
+
+## Verify the three-panel editor figure for q9_film_acl_v2 · 2026-12-16T08:57:34Z
+
+The vector graphic for q9_film_acl_v2 was rebuilt from the locked test audit. All 21 numeric labels match the source after one-decimal rounding. The figure and source data stay local. Reproduce with scripts/plot_acl_editor.py --family q9 --out /225045038/CausalDDx/outputs/acl_paper/fig3_qwen.
+
+**Proposed caption.** Independent probes and decoder response to a single latent intervention. A shows target flip, retention of other probe predictions and preservation of co-occurring findings. B compares the frozen decoder on the target intervention and a same-direction intervention on the next concept in a fixed cycle. C reports paired probe flip differences against edits to other findings in the same direction. In the bottom row of C, controls are restricted to the other nine withheld names. Bars show 95% percentile intervals from 10,000 paired case or content-group resamples. Intervals smaller than the point symbol may be hidden. The probes and binary language queries measure different conditional effects. They do not establish a change in clinical diagnostic accuracy.
+
+**Denominators.** Unrestricted erasure on held-out names succeeds on 64/81 initially correct positive predictions (79.01%). The restricted comparison includes 32 erasures with eligible alternatives, target 59.38% versus control 45.31%, difference +14.06 pp [+1.67, +30.26]. The corresponding **injection** contrast uses 6,132 decisions, difference +37.32 pp [+36.05, +38.61]. Positive and negative counts are markedly imbalanced.
+
+The audit digest is 285ec52fe3c5a65a79beaa0c702bd3dc29e7a80d2afd04052c5ea4bf8c7143a2. The vector PDF digest is 6cba69385de8ab9f2798c5ef259b7a38a7ba687f66ed8040a791893074a22d0b.
