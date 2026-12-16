@@ -591,3 +591,7 @@ Verified the cvc_no_gate_flip adapter and 4 optimizer and RNG shards on the comm
 ## q9_cvc_no_gate_flip_acl_v3 step=393 elapsed=1.070h · 2026-12-16T15:55:32Z
 
 Verified the cvc_no_gate_flip adapter and 4 optimizer and RNG shards on the common corpus at update 393/600. Peak policy memory reached 42.23 GiB on the reported rank. Elapsed time is 3853.6 seconds. The run has sampled 12,576 prompts and 100,608 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 026edcf6b755ca5aba270cb6266a7d18b32468bebce9a05488e610c358f9fa4a. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
+
+## q9_cvc_no_gate_flip_acl_v3 step=400 elapsed=1.096h · 2026-12-16T15:57:03Z
+
+Verified the cvc_no_gate_flip adapter and 4 optimizer and RNG shards on the common corpus at update 400/600. Peak policy memory reached 42.23 GiB on the reported rank. Elapsed time is 3944.4 seconds. The run has sampled 12,800 prompts and 102,400 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
