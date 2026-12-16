@@ -47,3 +47,7 @@ The frozen qwen3_5_9b decoder crossed the present/absent boundary on 99.65% of i
 ## q9_film_acl_v1 step=600 elapsed=0.127h · 2026-12-16T06:32:20Z
 
 The frozen qwen3_5_9b decoder crossed the present/absent boundary on 99.94% of initially correct **training** queries during steps 401–600. The guide loss averaged 0.0039 and the spatial gate averaged 0.0370. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).
+
+## q9_film_acl_v1 step=800 elapsed=0.167h · 2026-12-16T06:34:44Z
+
+The frozen qwen3_5_9b decoder crossed the present/absent boundary on 99.94% of initially correct **training** queries during steps 601–800. The guide loss averaged 0.0015 and the spatial gate averaged 0.0396. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).
