@@ -177,3 +177,27 @@ I counted the event once per prompt, averaged over prompts from each case and ga
 | q9_cvc_acl_v3 | absent | 0.9249 | 12,330/13,135 | 343/746 | 13 | +0.7203 | +0.0424 |
 
 Local aggregate at /225045038/CausalDDx/outputs/acl_audits/claim_credit/paired_prefix.json. SHA-256 5e748ef4b4a7b650e783cb64a85837a9d0737ec74383df1a4701aba85a684c67. The v2 checkpoint stays closed at 184 steps.
+
+## Training claim replay for q9_cvc3 · 2026-12-16T13:04:11Z
+
+This post-update check uses explicit training annotations. No clinical test labels or development scores participate. The policy, pilot ranking and final adapter selection are unaffected. Positive credit for contradicted claims is a failure mode. A missing label cannot establish falsity. Derm1M supplies only positive annotations. The AUC excludes unknowns and gives half credit for ties. A dash means that only one class or no labels were available. Counts include repeated observations from the same image.
+
+### q9_cvc_acl_v3
+
+Verified all 600 updates on four policy ranks. The replay matched the question sequence, answer accuracy, gate frequency and both polarity means at every update. The verifier was calibrated_consensus_aligned.
+
+| Claims | Count | AUC × 100 | True with bonus | False with bonus | Unknown with bonus |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Occurrences | 251,450 | 85.41 | 135,951/158,743 (85.64%) | 3,433/8,112 (42.32%) | 65,190/84,595 (77.06%) |
+| One per case, concept and polarity | 47,491 | 83.64 | 13,333/17,774 (75.01%) | 198/979 (20.22%) | 17,677/28,738 (61.51%) |
+| present | 159,612 | 79.10 | 56,229/72,362 (77.71%) | 1,027/2,737 (37.52%) | 65,154/84,513 (77.09%) |
+| absent | 91,838 | 91.58 | 79,722/86,381 (92.29%) | 2,406/5,375 (44.76%) | 36/82 (43.90%) |
+| Derm1M | 136,247 | — | 39,451/51,766 (76.21%) | 0/0 | 65,136/84,481 (77.10%) |
+| Derm7pt | 76,803 | 87.83 | 60,904/69,713 (87.36%) | 2,778/6,976 (39.82%) | 54/114 (47.37%) |
+| IU-Xray | 9,600 | 94.43 | 8,827/9,520 (92.72%) | 24/80 (30.00%) | 0/0 |
+| SkinCon | 28,800 | 92.04 | 26,769/27,744 (96.49%) | 631/1,056 (59.75%) | 0/0 |
+| Steps 1 to 200 | 85,006 | 85.10 | 44,975/54,320 (82.80%) | 1,058/3,262 (32.43%) | 18,073/27,424 (65.90%) |
+| Steps 201 to 400 | 86,810 | 84.82 | 46,272/53,546 (86.42%) | 1,229/2,504 (49.08%) | 24,808/30,760 (80.65%) |
+| Steps 401 to 600 | 79,634 | 86.17 | 44,704/50,877 (87.87%) | 1,146/2,346 (48.85%) | 22,309/26,411 (84.47%) |
+
+Local summary at /225045038/CausalDDx/outputs/acl_audits/claims/q9_cvc_acl_v3.json. SHA-256 93ef0b25eb47715f7697d39b76d5c7705c18b538cce2bc914e4f41d67c611d87.
