@@ -259,3 +259,7 @@ The 200-update uniform Outcome run is continuing uninterrupted on four generatio
 ## Only one natural contradiction is labeled in the 410-observation training queue · 2026-12-16T08:30:19Z
 
 Exact matching against retained annotations identifies 116 truthful present, 31 truthful absent, one contradictory, and 262 unannotated observations. The 172 distinct case, concept and polarity claims comprise 30 correct present, four correct absent, one contradiction and 137 unknown. Missing Derm1M concepts cannot be called absent. A natural AUC against a single error is purely descriptive and cannot support a claim of zero reward hacking. [Details](TASK-004_exp2_policies.md).
+
+## q9_outcome_acl_v1 step=200 elapsed=0.464h · 2026-12-16T08:39:21Z
+
+Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 200/200. Peak policy memory reached 31.22 GiB on the reported rank. Elapsed time is 1670.3 seconds. The run has sampled 6,400 prompts and 51,200 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is f7b2074aa9a73f2188782b2981880021d0769b46ed67ec6ebfd665555239271e. [Details](TASK-004_exp2_policies.md).

@@ -186,3 +186,24 @@ Before looking at any verifier scores, we add a training-only control panel. Use
 
 
 Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v1/step_0000003`.
+
+## q9_outcome_acl_v1 step=200 elapsed=0.464h · 2026-12-16T08:39:21Z
+
+Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 200/200. Peak policy memory reached 31.22 GiB on the reported rank. Elapsed time is 1670.3 seconds. The run has sampled 6,400 prompts and 51,200 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is f7b2074aa9a73f2188782b2981880021d0769b46ed67ec6ebfd665555239271e.
+
+These diagnostics are training means.
+
+| Quantity | Mean |
+| --- | ---: |
+| rollout_acc | 0.569004 |
+| valid_fraction | 0.999902 |
+| n_informative | 10.215000 |
+| kl | 0.001940 |
+| clip_fraction | 0.000106 |
+| step_s | 7.245327 |
+| logp_gap | 0.001481 |
+| n_generated | 14295.975000 |
+
+SkinCon development accuracy was 88.85%, positive F1 88.24% and negative specificity 86.86% on 323 prompts with 0 unparsed. The 70-hour guard returned zero and the final step matches the exported state.
+
+Verified local step 200 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v1/step_0000200`.
