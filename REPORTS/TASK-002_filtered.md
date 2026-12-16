@@ -383,3 +383,22 @@ Qwen3.5-9B VGMED structured at 512 tokens · 12574/12574 unparsed, 0 at cap, 125
 Qwen3.5-9B VGMED raw at 512 tokens · 20/12574 unparsed, 0 at cap.
 
 Qwen3.5-9B VGMED structured at 512 tokens · 1573/12574 unparsed, 0 at cap, 12569 format-valid.
+
+## 2026-12-16T03:57:44Z · Outcome-GRPO-Filtered metrics (%)
+
+| Backbone | Benchmark | Prompt | N | Acc | BAcc | Macro-F1 | Mal. Sens. | Neg. Spec. | Pos F1 | Pointing | IoU |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-9B | MedThinkVQA test_Maj@1 | structured | 720 | 0.00 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test_Maj@2 | structured | 720 | 0.00 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test_Maj@4 | structured | 720 | 0.00 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test_Maj@8 | structured | 720 | 0.00 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test_Maj@16 | structured | 720 | 0.00 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test_Maj@1 | raw | 720 | 33.06 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test_Maj@2 | raw | 720 | 34.17 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test_Maj@4 | raw | 720 | 35.28 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test_Maj@8 | raw | 720 | 35.69 | – | – | – | – | – | – | – |
+| Qwen3.5-9B | MedThinkVQA test_Maj@16 | raw | 720 | 35.97 | – | – | – | – | – | – | – |
+
+Qwen3.5-9B MedThinkVQA structured at 512 tokens · 11519/11520 unparsed, 0 at cap.
+
+Qwen3.5-9B MedThinkVQA raw at 512 tokens · 795/11520 unparsed, 0 at cap.
