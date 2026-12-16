@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_pilot_b_acl_v2/step_0000032",
-  "last_updated_utc": "2026-12-16T10:33:19Z",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_pilot_a_acl_v2/step_0000032",
+  "last_updated_utc": "2026-12-16T10:33:36Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1590,7 +1590,7 @@
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
   "last_step": 32,
-  "current_run": "q9_cvc_pilot_b_acl_v2",
+  "current_run": "q9_cvc_pilot_a_acl_v2",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -3086,7 +3086,7 @@
       "q9_cvc_pilot_a_acl_v2": {
         "registered_utc": "2026-12-16T10:11:58Z",
         "revision": "03fd991de53e925ceef0f42599f6abff50b64fb7",
-        "updated_utc": "2026-12-16T10:20:57Z",
+        "updated_utc": "2026-12-16T10:33:36Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_pilot_a_acl_v2/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-16T10:11:56.603220+00:00",
@@ -3385,6 +3385,24 @@
           "q9_cvc_pilot_a_acl_v2@32": "cfdea12c18c649312bbfd34a7dc5e0d2f4290a26ecf3a884d6d8db761f4c5fe3",
           "q9_cvc_pilot_b_acl_v2@32": "c828f61a763bac79f790798734784adedc9802051ddfa7ad9b8b1cd77deed9cd"
         }
+      },
+      "pilot_selection": {
+        "run": "q9_cvc_pilot_a_acl_v2",
+        "winner": "q9_cvc_pilot_a_acl_v2",
+        "params": {
+          "step_beta": 0.25,
+          "tau_t": 1.5,
+          "lambda_flip": 0.25,
+          "kappa": 3.0,
+          "fn_cost": 0.5
+        },
+        "scores": [
+          0.8042004944858643,
+          0.7868985966863326
+        ],
+        "prompt_sequence": "0a92debd99d8b738aa31eca5dbb2199fbacec5f4e83a06090c24fb36e3d08e12",
+        "sha256": "a28d25f668b2d9b4e53a7c1c4d14950fb0e9f3c9ce2d71b0e4143e66ac55b2a5",
+        "pilot_specificity_preserved": true
       }
     },
     "figures": {

@@ -620,3 +620,18 @@ Local development summary digests
 
 - q9_cvc_pilot_a_acl_v2@32 cfdea12c18c649312bbfd34a7dc5e0d2f4290a26ecf3a884d6d8db761f4c5fe3
 - q9_cvc_pilot_b_acl_v2@32 c828f61a763bac79f790798734784adedc9802051ddfa7ad9b8b1cd77deed9cd
+
+## Lock CVC hyperparameters from validation alone · 2026-12-16T10:33:36Z
+
+The prespecified finding score selects q9_cvc_pilot_a_acl_v2. Independent replay checked all 32 training steps, the editor and reference, ordered prompt identities and sealed validation decisions. Each pilot covered 1,024 prompts and 8,192 samples. This table uses the original four-rank findings and the separate eight-rank diagnosis and risk validation panel. The two inference settings may differ on borderline decisions.
+
+| Pilot | FN cost | Skin F1 | Skin spec | D7 F1 | D7 spec | Mean % | D7 BAcc | Risk sens | Risk spec | Risk BAcc |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_cvc_pilot_a_acl_v2 | 0.5 | 87.46 | 84.57 | 64.29 | 85.36 | 80.42 | 54.66 | 85.71 | 77.32 | 81.52 |
+| q9_cvc_pilot_b_acl_v2 | 0.5 | 88.05 | 82.86 | 64.90 | 78.95 | 78.69 | 54.31 | 87.30 | 75.26 | 81.28 |
+
+The final settings are beta 0.25, tau 1.5, lambda flip 0.25, kappa 3.0 and false-negative penalty magnitude 0.5. Apply these settings to CVC, the two surgical removals and MedGemma. No pilot updates are inherited.
+
+Pilot schedule digest 0a92debd99d8b738aa31eca5dbb2199fbacec5f4e83a06090c24fb36e3d08e12. Selection replay digest a28d25f668b2d9b4e53a7c1c4d14950fb0e9f3c9ce2d71b0e4143e66ac55b2a5.
+
+Verified local step 32 at `/225045038/CausalDDx/checkpoints/q9_cvc_pilot_a_acl_v2/step_0000032`.

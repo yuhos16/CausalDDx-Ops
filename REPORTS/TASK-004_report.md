@@ -379,3 +379,7 @@ After within-prompt normalization, 358/465 (76.99%) of contradicted present clai
 ## Score q9 pilots on the fixed development panel · 2026-12-16T10:33:19Z
 
 Each adapter answered 697 retained development cases, 1,274 checklist requests and 182 separate risk questions with the same images. First answers use greedy decoding and no retries. Invalid outputs are errors. No new clinical test predictions were used for this selection. [Details](TASK-004_exp2_policies.md).
+
+## Lock CVC hyperparameters from validation alone · 2026-12-16T10:33:36Z
+
+The prespecified finding score selects q9_cvc_pilot_a_acl_v2. Independent replay checked all 32 training steps, the editor and reference, ordered prompt identities and sealed validation decisions. Each pilot covered 1,024 prompts and 8,192 samples. This table uses the original four-rank findings and the separate eight-rank diagnosis and risk validation panel. The two inference settings may differ on borderline decisions. [Details](TASK-004_exp2_policies.md).
