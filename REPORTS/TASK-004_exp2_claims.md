@@ -113,3 +113,21 @@ The 1A decision midpoint and balanced RMS scale used 54 concepts with both signs
 The two frozen SFT probes exhibit opposite directional failures. I will test a conservative variant of 1B requiring both probe formats to support a claim. The same frozen base pair supplies the causal shift. I will also check an unweighted probability mixture of the same two probes. The same four sign requirements and AUC and error thresholds remain binding. I will use pilot B as an independent trajectory check and explicitly account for overlap in the training cases.
 
 Local summary at /225045038/CausalDDx/outputs/acl_audits/calibration/summary.json. SHA-256 2a4d9425ea5b13382c91e0584fd3707307540ee95ff35009fab5c15abc9a1fab.
+
+## Conservative frozen SFT calibration passes the pilot A replay · 2026-12-16T11:15:08Z
+
+The conservative 1B extension passes all FEEDBACK/003 thresholds on the saved training pilot. Present AUC is 0.79979, absent AUC is 0.94505 and 55 of 378 contradicted present claims receive positive process credit (14.55%, previously 75.40%). The same gate passes when the 20 unlabelled claims without recoverable names keep their old scores.
+
+Both forms of the unedited claim are answered by the identical frozen SFT adapter. One probe uses the direct binary prefix. The other uses the trained XML observation status. Both must agree with the claimed sign, and the target intervention must move the frozen base decoder in the opposite direction, for credit to be positive. We take the minimum of the three signed margins before tanh at temperature 1.5. The localized term is beta 0.25 times that score divided by the within-group population standard deviation plus 0.25, with no subtraction of the mean. A score of zero produces exactly zero process credit. The causal difference uses the original Stage 1 editor and base weights.
+
+The first two individual 1B queries failed on complementary polarities. The conservative rule and a probability mixture were specified in the previous report after that failure. These are further training-fold variants. The replay covers all 1,024 training groups and every labelled claim. The decision is exploratory because pilot A motivated this extension. It is not evidence of held-out clinical accuracy or immunity to reward hacking.
+
+| Frozen SFT sign rule | Present AUC | Absent AUC | False present with bonus | False absent with bonus | True present mean | False present mean | True absent mean | False absent mean | Gate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 1A | 0.53253 | 0.76091 | 258/378 | 119/431 | +0.09522 | +0.06628 | +0.17253 | -0.07138 | Fail |
+| 1B | 0.70889 | 0.94483 | 234/378 | 100/431 | +0.23174 | +0.07165 | +0.54000 | -0.08660 | Fail |
+| 1B_native | 0.80034 | 0.95002 | 55/378 | 273/431 | +0.15290 | -0.11310 | +0.60878 | +0.08496 | Fail |
+| 1B_conservative | 0.79979 | 0.94505 | 55/378 | 100/431 | +0.14886 | -0.13510 | +0.52549 | -0.11617 | Pass |
+| 1B_mixture | 0.76134 | 0.94707 | 135/378 | 179/431 | +0.19947 | -0.02288 | +0.58104 | -0.01033 | Fail |
+
+The original formulations and restored-score sensitivity were also recomputed. The uncalibrated run remains stopped. Before v3 I will verify the deployed code with original prompt groups on GPUs and report both pilot trajectories. Pilot B uses the same training question schedule as A. The 600-step run and ablations will start from the shared SFT adapter. SHA-256 of /225045038/CausalDDx/outputs/acl_audits/calibration/consensus.json is 0ceb359fd61561b4830600a0c5631969ed1cbfa50c8edaa0ecd07257645c4e2d.

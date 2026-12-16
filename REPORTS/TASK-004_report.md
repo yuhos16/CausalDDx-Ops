@@ -423,3 +423,7 @@ Four generation ranks and four ZeRO-2 optimizer ranks started occlusion using qw
 ## FEEDBACK 003 calibration gates remain closed · 2026-12-16T11:13:13Z
 
 The FEEDBACK/003 replay blocks the 600-step CVC launch. The two original formulations did not pass. The SFT-native observation query passed both AUC thresholds and gave 55/378 contradicted present claims positive credit, but its mean process credit on contradicted absent claims is still positive. All three outcomes persist when the 20 unmatched unlabelled occurrences retain their original scores. The matched 600-step Occlusion-VPMI run is using all eight GPUs while the CVC gate is closed. It uses the original shared SFT adapter and schedule on the ACL cohort. No filtered task was resumed. [Details](TASK-004_exp2_claims.md).
+
+## Conservative frozen SFT calibration passes the pilot A replay · 2026-12-16T11:15:08Z
+
+The conservative 1B extension passes all FEEDBACK/003 thresholds on the saved training pilot. Present AUC is 0.79979, absent AUC is 0.94505 and 55 of 378 contradicted present claims receive positive process credit (14.55%, previously 75.40%). The same gate passes when the 20 unlabelled claims without recoverable names keep their old scores. [Details](TASK-004_exp2_claims.md).

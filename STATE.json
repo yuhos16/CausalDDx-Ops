@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T11:13:13Z",
+  "last_updated_utc": "2026-12-16T11:15:08Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,7 +1582,7 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "FEEDBACK/002 matched language policies",
+      "phase": "FEEDBACK/003 deployment check and matched policies",
       "report": "REPORTS/TASK-004_report.md",
       "derm7pt_zero_rows": 18,
       "derm7pt_zero_predictions": 28440
@@ -3523,7 +3523,7 @@
       }
     },
     "feedback003": {
-      "status": "GATE_NOT_MET",
+      "status": "PILOT_A_GATE_PASS",
       "stopped_step": 184,
       "source": "0be6024",
       "replay_sha256": "2a4d9425ea5b13382c91e0584fd3707307540ee95ff35009fab5c15abc9a1fab",
@@ -3532,7 +3532,12 @@
         "1A",
         "1B",
         "1B_native"
-      ]
+      ],
+      "calibration_sha256": "0ceb359fd61561b4830600a0c5631969ed1cbfa50c8edaa0ecd07257645c4e2d",
+      "selected": "1B_conservative",
+      "signal": "calibrated_consensus_aligned",
+      "damping": 0.25,
+      "subtract_mean": false
     }
   }
 }
