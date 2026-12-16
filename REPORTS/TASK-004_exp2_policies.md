@@ -86,3 +86,12 @@ Verified local step 1762 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step
 Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 1,800/2,643. Peak policy memory reached 31.27 GiB on the reported rank. Elapsed time is 1922.9 seconds. On the unchanged 697-case development set the token loss at step 1800 is 0.28646. The minimum is 0.20256. The last training interval processed 61.5 examples/s. The planned comparison uses the same final SFT snapshot for every arm.
 
 Verified local step 1800 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0001800`.
+
+## Restore two auxiliary monitoring processes without stopping training · 2026-12-16T07:43:20Z
+
+Two auxiliary foreground shells exited with status 143 (SIGTERM) between the 1,762 and 1,800 saves. The evaluation wait shell produced no stderr. The checkpoint reporter ended just after the successful 1,762 publication and gave no traceback. The training guard remained RUNNING and all eight training ranks continued processing data. The signal source is unknown.
+
+Restored both the checkpoint reporter and the evaluation wait process. Verified the 1,800 checkpoint contains the eight optimizer and RNG shards. No training step or evaluation was restarted.
+
+
+Verified local step 1800 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0001800`.
