@@ -227,3 +227,7 @@ The original inference process and all eight separate workers are producing pred
 ## Reconcile 48 completed clinical shards on CPU before final scoring · 2026-12-16T08:07:51Z
 
 The six complete panels passed a label-free preflight on all eight ranks. This compares the revision and adapter digest, input hash, exact prompt specification, source identifiers, both answer styles and uniqueness. The same check will run on the complete panel before a model is allocated on recovery. Any missing predictions still require inference. [Details](TASK-004_exp2_clinical.md).
+
+## Start q9_sft_acl_v1 clinical evaluation · 2026-12-16T08:10:51Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 2,643-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-004_exp2_clinical.md).
