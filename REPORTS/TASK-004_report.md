@@ -311,3 +311,7 @@ Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus
 ## Audit eight-card utilization through 2026-12-16T09:55Z · 2026-12-16T09:55:44Z
 
 On all eight cards the latest time-weighted hour spans 88.39–91.21% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.54%. The startup and transition periods are included. Continuous low activity and a low hourly mean are different conditions. [Details](TASK-004_gpu.md).
+
+## q9_outcome_acl_v2 step=600 elapsed=1.236h · 2026-12-16T09:58:57Z
+
+Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 600/600. Peak policy memory reached 42.57 GiB on the reported rank. Elapsed time is 4450.4 seconds. The run has sampled 19,200 prompts and 153,600 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. [Details](TASK-004_exp2_policies.md).
