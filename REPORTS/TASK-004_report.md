@@ -627,3 +627,7 @@ Post hoc training audit for q9_cvc_no_gate_flip_acl_v3. Positive local credit re
 ## Verify q9_cvc_no_gate_flip_acl_v3 clinical endpoints · 2026-12-16T16:39:53Z
 
 The Qwen3.5-9B CVC w/o Faithfulness Gating and r_flip 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_clinical.md).
+
+## Start q9_cvc_no_risk_acl_v3 · 2026-12-16T16:40:07Z
+
+Four generation ranks and four ZeRO-2 optimizer ranks started cvc_no_risk using qwen3_5_9b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 3,968 padded tokens per minibatch. The length cap and optimizer batch are unchanged. The sign of each observation requires agreement between both frozen SFT queries. The base FiLM difference is unchanged. Process credit uses population standard deviation plus 0.25 and no mean subtraction. The frozen verifier is q9_film_acl_v2 with calibrated_consensus_aligned evidence. Beta 0.25, tau 1.5, flip weight 0.25, gating kappa 3.0 and FN cost 0.5 apply subject to the named ablation. [Details](TASK-004_exp2_policies.md).
