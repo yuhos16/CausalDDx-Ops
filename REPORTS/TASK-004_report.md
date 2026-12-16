@@ -519,3 +519,7 @@ Four generation ranks and four ZeRO-2 optimizer ranks started occlusion using qw
 ## q9_occlusion_acl_v2 step=25 elapsed=0.119h · 2026-12-16T13:17:18Z
 
 Verified the occlusion adapter and 4 optimizer and RNG shards on the common corpus at update 25/600. Peak policy memory reached 42.19 GiB on the reported rank. Elapsed time is 428.4 seconds. The run has sampled 800 prompts and 6,400 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 8eabaf9568e2c9478a971a1417698148de51eca38a0bc9b43444101c1be9bd5d. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
+
+## Audit Qwen3.5-9B initial paired comparisons · 2026-12-16T13:17:35Z
+
+Paired contrasts use the first unconstrained structured generation on Qwen3.5-9B. The comparison policy is CausalDDx after 600 updates. Every clinical prompt hash matched. Every reference and comparison point was checked against the original scores. Differences are CVC minus comparator in percentage points. Intervals are unadjusted 95% paired percentiles with 10,000 replicates and seed 2027. [Details](TASK-004_exp2_paired.md).
