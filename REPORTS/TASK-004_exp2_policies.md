@@ -593,3 +593,30 @@ These diagnostics are training means.
 SkinCon development accuracy was 88.24%, positive F1 88.05% and negative specificity 82.86% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 64.90% and negative specificity was 78.95% on 1,274 decisions from 182 cases, with 0 unparsed. The 70-hour guard returned zero and the final step matches the exported state.
 
 Verified local step 32 at `/225045038/CausalDDx/checkpoints/q9_cvc_pilot_b_acl_v2/step_0000032`.
+
+## Score q9 pilots on the fixed development panel · 2026-12-16T10:33:19Z
+
+Each adapter answered 697 retained development cases, 1,274 checklist requests and 182 separate risk questions with the same images. First answers use greedy decoding and no retries. Invalid outputs are errors. No new clinical test predictions were used for this selection.
+
+| Adapter | Dev loss | D7 acc | D7 BAcc | D7 F1 | Mel. recall | Checklist F1 | Spec. | Skin F1 | Spec. | IU F1 | Spec. | Invalid counts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_cvc_pilot_a_acl_v2@32 | – | 71.98 | 54.66 | 47.55 | 73.21 | 64.28 | 85.58 | 86.82 | 84.00 | 90.91 | 98.82 | 0/0/0/0/0 |
+| q9_cvc_pilot_b_acl_v2@32 | – | 71.43 | 54.31 | 47.28 | 71.43 | 64.65 | 78.63 | 88.05 | 82.86 | 90.91 | 98.82 | 0/0/0/0/0 |
+
+Invalid counts follow the order Derm7pt diagnosis, SkinCon, IU-Xray, Derm7pt checklist and direct risk. Diagnostic F1 is macro F1. Finding scores are positive F1 and negative specificity.
+
+### Development risk
+
+| Adapter | Rule | TP | TN | FP | FN | Abstain | Mal. sens. | Benign spec. | BAcc |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_cvc_pilot_a_acl_v2@32 | direct_risk | 54 | 75 | 22 | 9 | 0 | 85.71 | 77.32 | 81.52 |
+| q9_cvc_pilot_a_acl_v2@32 | diagnosis_risk | 49 | 84 | 12 | 13 | 2 | 77.78 | 86.60 | 82.19 |
+| q9_cvc_pilot_b_acl_v2@32 | direct_risk | 55 | 73 | 24 | 8 | 0 | 87.30 | 75.26 | 81.28 |
+| q9_cvc_pilot_b_acl_v2@32 | diagnosis_risk | 48 | 84 | 12 | 15 | 1 | 76.19 | 86.60 | 81.39 |
+
+The binary reference includes 63 melanoma or basal cell carcinoma cases and 97 nevus or seborrheic keratosis cases. The 22 heterogeneous other cases have no forced risk label. Predictions of other for an evaluable target are abstentions and reduce the corresponding class recall. The direct question uses a separate prompt. Diagnosis risk maps the unconstrained five-way decision to the same ontology.
+
+Local development summary digests
+
+- q9_cvc_pilot_a_acl_v2@32 cfdea12c18c649312bbfd34a7dc5e0d2f4290a26ecf3a884d6d8db761f4c5fe3
+- q9_cvc_pilot_b_acl_v2@32 c828f61a763bac79f790798734784adedc9802051ddfa7ad9b8b1cd77deed9cd

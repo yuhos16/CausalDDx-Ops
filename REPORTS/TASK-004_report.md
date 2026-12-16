@@ -375,3 +375,7 @@ This post-update check uses explicit training annotations. No clinical test labe
 ## Isolate the process contribution for q9_pilot_b · 2026-12-16T10:30:55Z
 
 After within-prompt normalization, 358/465 (76.99%) of contradicted present claims and 26/379 (6.86%) of contradicted absent claims in q9_cvc_pilot_b_acl_v2 receive positive process credit. These are local terms on observation spans. The sign of the entire policy update also depends on terminal rewards, gating and the policy objective. [Details](TASK-004_exp2_claims.md).
+
+## Score q9 pilots on the fixed development panel · 2026-12-16T10:33:19Z
+
+Each adapter answered 697 retained development cases, 1,274 checklist requests and 182 separate risk questions with the same images. First answers use greedy decoding and no retries. Invalid outputs are errors. No new clinical test predictions were used for this selection. [Details](TASK-004_exp2_policies.md).

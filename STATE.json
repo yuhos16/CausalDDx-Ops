@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_pilot_b_acl_v2/step_0000032",
-  "last_updated_utc": "2026-12-16T10:30:55Z",
+  "last_updated_utc": "2026-12-16T10:33:19Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3380,6 +3380,10 @@
           "q9_sft_acl_v1@800": "1fda4e49fcbd854030c93e73650ce233fadfac70ff72ccc1e9ad8be6f797d0df",
           "q9_sft_acl_v1@2643": "5358f06e90e1b0f519d1ac0304027696b1d248b7056677e87f23c60d840e4bf8",
           "q9_outcome_acl_v1@200": "a7c2cb8cd09d3c38f9cfe07af0e44d27fc6769f3ddc1ed3c6a4cb59e5adc80d2"
+        },
+        "d7_dev2_q9_pilots": {
+          "q9_cvc_pilot_a_acl_v2@32": "cfdea12c18c649312bbfd34a7dc5e0d2f4290a26ecf3a884d6d8db761f4c5fe3",
+          "q9_cvc_pilot_b_acl_v2@32": "c828f61a763bac79f790798734784adedc9802051ddfa7ad9b8b1cd77deed9cd"
         }
       }
     },
