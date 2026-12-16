@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/step_0000400",
-  "last_updated_utc": "2026-12-16T12:33:42Z",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/step_0000594",
+  "last_updated_utc": "2026-12-16T13:02:22Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1589,7 +1589,7 @@
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
-  "last_step": 400,
+  "last_step": 594,
   "current_run": "q9_cvc_acl_v3",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -3312,12 +3312,12 @@
       "q9_cvc_acl_v3": {
         "registered_utc": "2026-12-16T11:23:48Z",
         "revision": "067e28974ced65ef41f85fde0fc1e795ef5e0c37",
-        "updated_utc": "2026-12-16T12:33:34Z",
+        "updated_utc": "2026-12-16T13:02:22Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/RESUME_STATE.json",
         "status": "RUNNING",
         "started_utc": "2026-12-16T11:23:46.379781+00:00",
-        "last_step": 400,
-        "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/step_0000400",
+        "last_step": 594,
+        "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/step_0000594",
         "mode": "cvc",
         "model": "qwen3_5_9b",
         "depends_on": "q9_film_acl_v2",
@@ -3333,29 +3333,29 @@
         "signal": "calibrated_consensus_aligned",
         "fn_cost": 0.5,
         "total_steps": 600,
-        "state_sha256": "ee7cf68cb58871cfb16363baa54ce662cbc15d5b1d670f714f315f4d3471c6db",
-        "adapter_sha256": "6b032d57ef3a38de9c0bd820cdc96901eea037ddc8d088458b0a084115f8aef5",
+        "state_sha256": "d7cb12aedba87b5d45131df941b5e6c0ed07bc5b76b95b49a5f5f43d7dd9a1ae",
+        "adapter_sha256": "d71387b9ce675655fb789359630d891899dcd9eb2dae021fccb082333272df03",
         "train": "14bcd4a4511e4d4042697cabca1d35baa1cf2507085a38dd0cf8376d1627a84e",
         "val": "81f1152fafbc34a30ab5265ff46ac046bcb9d6555bf1079c31183df5724b69e9",
-        "elapsed_s": 4172.384724350646,
-        "prompt_sequence": "4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7",
+        "elapsed_s": 5902.511718731374,
+        "prompt_sequence": "7d58fa179bfffc89caf1c6caaab7c6804a011618a2ce4fae07f034a9f94e8a91",
         "validation": {
-          "step": 400,
+          "step": 594,
           "n": 323,
           "n_positive": 148,
           "n_negative": 175,
           "invalid": 0,
           "acc": 0.891640866873065,
-          "pos_f1": 0.8837209302325582,
-          "neg_spec": 0.8857142857142857
+          "pos_f1": 0.882943143812709,
+          "neg_spec": 0.8914285714285715
         },
         "reference_editor_sha256": "c0c4a7b9e5b10aeb2d1befb5680437f753fb1f963579ae4890c1241c9db901a2",
         "checklist_validation": {
-          "step": 400,
+          "step": 594,
           "n": 1274,
-          "pos_f1": 0.6289517470881864,
-          "neg_spec": 0.9209401709401709,
-          "acc": 0.8249607535321821,
+          "pos_f1": 0.5874125874125874,
+          "neg_spec": 0.9294871794871795,
+          "acc": 0.814756671899529,
           "invalid": 0
         }
       }
