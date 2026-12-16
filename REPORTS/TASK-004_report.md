@@ -391,3 +391,7 @@ Four generation ranks and four ZeRO-2 optimizer ranks started cvc using qwen3_5_
 ## q9_cvc_acl_v2 step=3 elapsed=0.063h · 2026-12-16T10:37:51Z
 
 Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 3/600. Peak policy memory reached 41.84 GiB on the reported rank. Elapsed time is 228.2 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
+
+## Specify the independent Derm7pt diagnosis trace audit · 2026-12-16T10:40:59Z
+
+The pilot evidence imbalance motivates an exploratory check of whether diagnostic reasoning expresses supported findings. It will run on CPU only after the language endpoints of each family have been frozen. The case index maps 395 diagnoses to 2,765 checklist labels. The guard verified the mapping. All 320 tests passed in each of the four cohort settings. [Details](TASK-004_diagnostic_observations.md).
