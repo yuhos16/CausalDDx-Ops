@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T06:43:22Z",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_film_acl_v2/step_0000003",
+  "last_updated_utc": "2026-12-16T06:46:06Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1589,7 +1589,7 @@
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
-  "last_step": 0,
+  "last_step": 3,
   "current_run": "q9_film_acl_v2",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -2757,12 +2757,12 @@
       "q9_film_acl_v2": {
         "registered_utc": "2026-12-16T06:43:22Z",
         "revision": "d5608f74469e33658306d7b768a743abcde21f64",
-        "updated_utc": "2026-12-16T06:43:22Z",
+        "updated_utc": "2026-12-16T06:46:06Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_film_acl_v2/RESUME_STATE.json",
         "status": "RUNNING",
         "started_utc": "2026-12-16T06:43:07.573455+00:00",
-        "last_step": 0,
-        "resume_checkpoint_path": null,
+        "last_step": 3,
+        "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_film_acl_v2/step_0000003",
         "probes": {
           "SkinCon": {
             "path": "/225045038/CausalDDx/outputs/features/qwen3_5_9b-538fb7d6c68235ec/audit/probe.safetensors",
@@ -2799,7 +2799,11 @@
           "--specificity",
           "0.8"
         ],
-        "model": "qwen3_5_9b"
+        "model": "qwen3_5_9b",
+        "total_steps": 800,
+        "state_sha256": "8736334fc7d21f81f6213e83dc1db26de5cbd117fb004675e3ebb540e930de79",
+        "editor_sha256": "9f678989b4a4f2d4314ee70758c3d0503dd7fee7437424340499ccfd707f0183",
+        "adapter_sha256": "76db27f1f8d6140e289fc24901b5376135ac3bc9470cc87847330f71bcdfb656"
       }
     },
     "legacy_queue_locked": true,

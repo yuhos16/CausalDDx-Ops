@@ -71,3 +71,7 @@ The independent val audit of Qwen3.5-9B covers 16,778 edits. The seen flip rates
 ## Start q9_film_acl_v2 with frozen independent probe banks · 2026-12-16T06:43:22Z
 
 The executor completed all five official zero-shot evaluations. The fixed probe banks cover 38 seen and 10 withheld SkinCon names and all seven Derm7pt criteria. The executor verified the independent coefficients and the combined training manifest before launching the eight-rank editor fit. [Details](TASK-004_exp1_stage1_fix.md).
+
+## Lock control loss and the unseen retrieval protocol before test · 2026-12-16T06:46:06Z
+
+Version 2 pairs the targeted edit with another concept in the same domain and same direction on the same image. The same frozen prompt supervises both. The added loss is 0.8 times the sum of smooth L1 drift of control log odds from baseline and half the signed softplus ranking loss at margin 0.5. Eight GPUs have flushed the first checkpoint. Each of four cohort settings passed 259 tests. [Details](TASK-004_exp1_stage1_fix.md).

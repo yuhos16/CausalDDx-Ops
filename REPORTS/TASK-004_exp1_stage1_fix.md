@@ -230,3 +230,12 @@ The executor completed all five official zero-shot evaluations. The fixed probe 
 The editor uses paired examples from retained training IDs, including explicitly labeled IU-Xray findings. Its smooth support directions were fitted from training annotations with no access to the evaluation classifiers. The held-out columns are excluded. The direction magnitudes for SkinCon, Derm7pt and IU-Xray are 5.5, 5.5, 3.0 training margin units. Calibration used seen validation cases. The operator conditions spatial FiLM layers on frozen text embeddings and direction, and uses a learned patch gate and centered residual. The decoder remains frozen. Opposite-polarity feature pull and actual log-odds supervision use the same unpadded image tokens. The sparse penalty begins after step 300 and reaches 0.015 at 500. See the [training protocol](https://github.com/yuhos16/CausalDDx/blob/main/docs/ACL_STAGE1.md).
 
 The independent probe is a diagnostic of pooled feature motion. The frozen language model receives the actual edits and its log-odds crossings will be reported separately. No test decisions select checkpoints.
+
+## Lock control loss and the unseen retrieval protocol before test · 2026-12-16T06:46:06Z
+
+Version 2 pairs the targeted edit with another concept in the same domain and same direction on the same image. The same frozen prompt supervises both. The added loss is 0.8 times the sum of smooth L1 drift of control log odds from baseline and half the signed softplus ranking loss at margin 0.5. Eight GPUs have flushed the first checkpoint. Each of four cohort settings passed 259 tests.
+
+The new retrieval step removes contributions to the 38 seen training scores. On the first frozen gallery we compared strengths 1, 1.5, 2, 2.5 and 3 on pooled validation representations. We fixed gain 2 by maximizing the weaker of the erasure and injection margins over other unseen edits of equal norm. Estimated margins were +25.86 pp and +30.22 pp. This validation choice is a global calibration, so only the actual independent test measurements will count as evidence. We will report matched controls against other unseen concepts separately from comparisons with all alternatives. The editor receives no held-out labels or diagnostic probe weights.
+
+
+Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_film_acl_v2/step_0000003`.
