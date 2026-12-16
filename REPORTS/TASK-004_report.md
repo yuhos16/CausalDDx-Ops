@@ -767,3 +767,7 @@ On the 171 malignant DDI images, Qwen3.5-9B CVC corrected 8 Outcome-GRPO errors 
 ## Audit Qwen3.5-9B external paired comparisons · 2026-12-16T20:33:29Z
 
 Paired contrasts use the first unconstrained structured generation on Qwen3.5-9B. The comparison policy is CausalDDx after 600 updates. Every clinical prompt hash matched. Every reference and comparison point was checked against the original scores. Differences are CVC minus comparator in percentage points. Intervals are unadjusted 95% paired percentiles with 10,000 replicates and seed 2027. [Details](TASK-004_exp2_paired.md).
+
+## Derm7pt diagnosis trace audit for q9 · 2026-12-16T20:33:33Z
+
+The qwen3_5_9b CVC policy asserted 984 correct distinct findings out of 2,765 possible in the 395 first-pass Derm7pt diagnosis traces. The difference against Outcome-GRPO was +1.81 [+0.69, +2.93] percentage points with a 95% paired interval. The joint diagnosis and three-finding difference was +6.84 [+1.77, +12.15] points. [Details](TASK-004_diagnostic_observations.md).

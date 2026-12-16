@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/step_0000600",
-  "last_updated_utc": "2026-12-16T20:33:29Z",
+  "last_updated_utc": "2026-12-16T20:33:33Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -4210,6 +4210,12 @@
           3,
           5
         ]
+      }
+    },
+    "diagnostic_audits": {
+      "q9": {
+        "summary_sha256": "f621ef90c02a90a483791b260c3e899ebc52c89c6ac5bc0c62234922b8525966",
+        "arms": 8
       }
     }
   }
