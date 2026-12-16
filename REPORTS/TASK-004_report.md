@@ -567,3 +567,7 @@ Four generation ranks and four ZeRO-2 optimizer ranks started cvc_no_gate_flip u
 ## Audit Qwen3.5-9B core paired comparisons · 2026-12-16T14:51:20Z
 
 Paired contrasts use the first unconstrained structured generation on Qwen3.5-9B. The comparison policy is CausalDDx after 600 updates. Every clinical prompt hash matched. Every reference and comparison point was checked against the original scores. Differences are CVC minus comparator in percentage points. Intervals are unadjusted 95% paired percentiles with 10,000 replicates and seed 2027. [Details](TASK-004_exp2_paired.md).
+
+## Verify all four main Qwen policies on identical prompts · 2026-12-16T14:52:38Z
+
+All four main Qwen policies completed. Each structured panel had <1% unparsed first answers. Derm7pt balanced accuracy was 44.28% after SFT, 57.20% for Outcome, 58.30% for Occlusion and 63.22% for CVC. Compared with Outcome, CVC gained +6.02 [+1.75, +10.98] pp. Compared with Occlusion the difference was +4.93 [-1.64, +11.66] pp, with an interval spanning zero. The two ablations, external comparisons and scaling results are separate. [Details](TASK-004_exp2_main.md).

@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T14:51:20Z",
+  "last_updated_utc": "2026-12-16T14:52:38Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3806,6 +3806,23 @@
         "sha256": "3e74c93a25003ae42a47c5a97354547f1ed2b868791891ea9f54d37508d31ab6",
         "jobs": 2,
         "complete": false
+      }
+    },
+    "qwen_main": {
+      "csv": "738126bfce5b010a0ce87cd7e11436380414f82788168b6688b30456ca5ff13f",
+      "artifacts": {
+        "/225045038/CausalDDx/outputs/acl_paper/ledger_q9_core.json": "e5f1e750e77f7b0b8501ce610b626390c156a92a1db19f4bf9245e4cc7114b55",
+        "/225045038/CausalDDx/outputs/acl_paper/q9_core.json": "25533746ab6d27f5c6d3231f825053420e234a90bbe0658a04ca2134c2a21cdd",
+        "/225045038/CausalDDx/outputs/acl_paper/q9_core_manuscript.pdf": "cc057fbb8b870c4416416356d35d943ece0883b882f9ac682c42c34b46a92001",
+        "/225045038/CausalDDx/outputs/acl_paper/q9_core_tables.tex": "d74b539304756f684e24ee4e43704e7e1ce75671c7fad60913bff2383885ae24",
+        "/225045038/CausalDDx/outputs/acl_paper/compute_q9_core.json": "350e30405ef1db951093890843372381423f8e784f4bcc769206ef4ea13b26e7"
+      },
+      "totals": {
+        "rows": 117,
+        "shards": 304,
+        "predictions": 341648,
+        "probe_edits": 33773,
+        "direct_retries": 2
       }
     }
   }
