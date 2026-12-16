@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_film_acl_v1/step_0000800",
-  "last_updated_utc": "2026-12-16T06:34:44Z",
+  "last_updated_utc": "2026-12-16T06:35:15Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -2715,6 +2715,76 @@
         "training_flip": 0.9994103766716858
       }
     },
-    "legacy_queue_locked": true
+    "legacy_queue_locked": true,
+    "format_layer": {
+      "path": "/225045038/CausalDDx/data/corpus_derm7pt_v1/acl_v1",
+      "cohort": "derm7pt_acl_v1",
+      "train": {
+        "formats": {
+          "disease": 29041,
+          "risk": 7093,
+          "choice": 9117,
+          "finding": 11100
+        },
+        "answers": {
+          "choice": {
+            "D": 1925,
+            "E": 1187,
+            "A": 2048,
+            "B": 2049,
+            "C": 1908
+          },
+          "risk": {
+            "benign": 5227,
+            "malignant": 1866
+          },
+          "finding": {
+            "present": 3298,
+            "absent": 7802
+          }
+        },
+        "unique_cases": 47688,
+        "parent": "0425d010d1a4873460a70d5ae218e28ec618e7d07bf934dfbb256e553233a70c",
+        "source_counts": {
+          "Derm1M": 44910,
+          "SkinCon": 7872,
+          "Derm7pt": 2728,
+          "IU-Xray": 841
+        },
+        "count": 56351,
+        "unparsed_targets": 0,
+        "sha256": "eaae2a153d1492d0cc0eae2474eecdb58210b2be6cabb584dc1d29365e0148ea"
+      },
+      "validation": {
+        "count": 697,
+        "sha256": "fa441d1491b7624909fb568425778ca69a0929ffaa023283d06c1fdcc55087ee",
+        "source_counts": {
+          "Derm7pt": 182,
+          "SkinCon": 323,
+          "IU-Xray": 192
+        },
+        "observations": {
+          "absent": 1478,
+          "present": 377
+        }
+      },
+      "cache": {
+        "qwen3_5_9b": {
+          "folder": "/225045038/CausalDDx/outputs/features/qwen3_5_9b-eaae2a153d1492d0",
+          "view_sha256": "1af9580c80c3b391c87dd6ce64f82946b3ed42d46e8145ac869df1c2015085ac",
+          "encoded": "14bcd4a4511e4d4042697cabca1d35baa1cf2507085a38dd0cf8376d1627a84e",
+          "max_length": 515,
+          "max_prefix": 419
+        },
+        "medgemma_4b": {
+          "folder": "/225045038/CausalDDx/outputs/features/medgemma_4b-eaae2a153d1492d0",
+          "view_sha256": "66add776507f04bee10f0ac2a8e7c87d1cda18f722b1ab642f4225533ecd96a6",
+          "encoded": "f002b7dac740a907edeb8070fb59a09d0edc76f09f7938165ca38924480ea455",
+          "max_length": 748,
+          "max_prefix": 637
+        }
+      },
+      "generated_parse_gate": "PENDING"
+    }
   }
 }
