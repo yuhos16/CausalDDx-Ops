@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/step_0000400",
-  "last_updated_utc": "2026-12-16T14:33:55Z",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/step_0000600",
+  "last_updated_utc": "2026-12-16T14:37:42Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1589,7 +1589,7 @@
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
-  "last_step": 400,
+  "last_step": 600,
   "current_run": "q9_occlusion_acl_v2",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -3265,12 +3265,12 @@
       "q9_occlusion_acl_v2": {
         "registered_utc": "2026-12-16T11:12:34Z",
         "revision": "c915b7e720807019e65c009c1242be4120e283bc",
-        "updated_utc": "2026-12-16T14:08:50Z",
+        "updated_utc": "2026-12-16T14:37:42Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/RESUME_STATE.json",
-        "status": "RUNNING",
+        "status": "COMPLETED",
         "started_utc": "2026-12-16T13:17:08.536787+00:00",
-        "last_step": 400,
-        "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/step_0000400",
+        "last_step": 600,
+        "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/step_0000600",
         "mode": "occlusion",
         "model": "qwen3_5_9b",
         "depends_on": "q9_film_acl_v2",
@@ -3280,28 +3280,28 @@
         "command_sha256": "a336c4f471e5321bab428ca74449c53ff7cf36f95bba4f9b8a169616f2c57157",
         "checkpoint_above": 3968,
         "total_steps": 600,
-        "state_sha256": "efc573100691d5b4c929cf0b2196e235c5277c74347807c7889534f3c7148368",
-        "adapter_sha256": "7cb8dbbee5ee10f5b9b7f49cae472920342bcbf88def97c3ecf8fec058601431",
+        "state_sha256": "bd08a7aec70c15d546825b4c9df3c4a0d5a44811623a1d820bc9f71a40f0d2fb",
+        "adapter_sha256": "37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3",
         "train": "14bcd4a4511e4d4042697cabca1d35baa1cf2507085a38dd0cf8376d1627a84e",
         "val": "81f1152fafbc34a30ab5265ff46ac046bcb9d6555bf1079c31183df5724b69e9",
-        "elapsed_s": 3516.3567641824484,
-        "prompt_sequence": "4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7",
+        "elapsed_s": 5244.517974836752,
+        "prompt_sequence": "610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5",
         "validation": {
-          "step": 400,
+          "step": 600,
           "n": 323,
           "n_positive": 148,
           "n_negative": 175,
           "invalid": 0,
-          "acc": 0.8792569659442725,
-          "pos_f1": 0.8737864077669902,
-          "neg_spec": 0.8514285714285714
+          "acc": 0.8761609907120743,
+          "pos_f1": 0.8709677419354839,
+          "neg_spec": 0.8457142857142858
         },
         "checklist_validation": {
-          "step": 400,
+          "step": 600,
           "n": 1274,
-          "pos_f1": 0.6571428571428571,
-          "neg_spec": 0.8087606837606838,
-          "acc": 0.792778649921507,
+          "pos_f1": 0.650730411686587,
+          "neg_spec": 0.8183760683760684,
+          "acc": 0.793563579277865,
           "invalid": 0
         },
         "resume_planned": false,
@@ -3315,6 +3315,18 @@
           "state_sha256": "8cc1c04d6f27c3da06f80eaeebb332f628ae9aecb2cb638a7ef50376a39da207",
           "adapter_sha256": "3577615181094e0edc04f091177271474b5ec1584aa08fb56ba8f6560d676384",
           "command_sha256": "9a963368bc826fce8f9801d155949d6e5476bfcca025d7f7ec48aae4bdab7ed0"
+        },
+        "finished_utc": "2026-12-16T14:37:41.066873+00:00",
+        "exit_code": 0,
+        "train_means": {
+          "rollout_acc": 0.8229622395833334,
+          "valid_fraction": 0.9995182291666667,
+          "n_informative": 20.745,
+          "kl": 0.10159306961845384,
+          "clip_fraction": 0.0005897431237341759,
+          "step_s": 8.041354483452936,
+          "logp_gap": 0.00139180921697213,
+          "n_generated": 15294.473333333333
         }
       },
       "q9_cvc_acl_v3": {
