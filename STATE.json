@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_film_acl_v2/step_0000200",
-  "last_updated_utc": "2026-12-16T06:47:51Z",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_film_acl_v2/step_0000400",
+  "last_updated_utc": "2026-12-16T06:51:50Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1589,7 +1589,7 @@
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
-  "last_step": 200,
+  "last_step": 400,
   "current_run": "q9_film_acl_v2",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -2757,12 +2757,12 @@
       "q9_film_acl_v2": {
         "registered_utc": "2026-12-16T06:43:22Z",
         "revision": "d5608f74469e33658306d7b768a743abcde21f64",
-        "updated_utc": "2026-12-16T06:47:51Z",
+        "updated_utc": "2026-12-16T06:51:50Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_film_acl_v2/RESUME_STATE.json",
         "status": "RUNNING",
         "started_utc": "2026-12-16T06:43:07.573455+00:00",
-        "last_step": 200,
-        "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_film_acl_v2/step_0000200",
+        "last_step": 400,
+        "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_film_acl_v2/step_0000400",
         "probes": {
           "SkinCon": {
             "path": "/225045038/CausalDDx/outputs/features/qwen3_5_9b-538fb7d6c68235ec/audit/probe.safetensors",
@@ -2801,28 +2801,28 @@
         ],
         "model": "qwen3_5_9b",
         "total_steps": 800,
-        "state_sha256": "dc8f02f3ffd0d10b3b57b7ac4e4bb22d73430f91ce6f9fab8d15a1f20720d7b5",
-        "editor_sha256": "23c9c4d9b4e5e281fbc034d208feab30ae3a22c4466a73f39ea5896e1536dd02",
+        "state_sha256": "361b8a1f686983cdc7bd66ee9324c546c069c3daecf4d98005bdee10343fba44",
+        "editor_sha256": "1720d739911ef60ed15300c9541aaeb0d73dcbc641e979fd541cd625f151bc7d",
         "adapter_sha256": "76db27f1f8d6140e289fc24901b5376135ac3bc9470cc87847330f71bcdfb656",
         "configured_base_lr": 0.0002,
         "editor_parameters": 15757314,
         "last_window": {
-          "total": 2.1928966522216795,
-          "pam": 0.2164561864733696,
-          "cf": 0.05530236687511206,
-          "llm": 1.400417116880417,
-          "proto": 1.0072432401776314,
-          "sparse": 0.11585552252829075,
-          "inv": 0.08639560831710696,
-          "cyc": 0.07902607036347035,
-          "gate": 0.29008551679551603,
-          "gain": 1.1463749879598617,
-          "shift": 0.6031640798971057,
-          "rank_loss": 0.8796199974417687,
-          "control_loss": 0.17680420430609955,
-          "control_flip_eligible": 0.08721186248199922
+          "total": 1.2163553872704507,
+          "pam": 0.2007507359236479,
+          "cf": 0.054337108116596936,
+          "llm": 0.5635553424060344,
+          "proto": 0.9978564658761024,
+          "sparse": 0.1810198012366891,
+          "inv": 0.08094889860600234,
+          "cyc": 0.13706747893244028,
+          "gate": 0.18239965736865998,
+          "gain": 1.137945836186409,
+          "shift": 2.7416472193598747,
+          "rank_loss": 0.37628413949161765,
+          "control_loss": 0.25865092769265174,
+          "control_flip_eligible": 0.1551344182494836
         },
-        "training_flip": 0.19806195531200485
+        "training_flip": 0.7747906558424974
       }
     },
     "legacy_queue_locked": true,

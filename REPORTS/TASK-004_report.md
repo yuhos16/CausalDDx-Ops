@@ -79,3 +79,7 @@ Version 2 pairs the targeted edit with another concept in the same domain and sa
 ## q9_film_acl_v2 step=200 elapsed=0.074h · 2026-12-16T06:47:51Z
 
 The frozen qwen3_5_9b decoder crossed the present/absent boundary on 19.81% of initially correct **training** queries during steps 1–200. The guide loss averaged 1.4004 and the spatial gate averaged 0.2901. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).
+
+## q9_film_acl_v2 step=400 elapsed=0.140h · 2026-12-16T06:51:50Z
+
+The frozen qwen3_5_9b decoder crossed the present/absent boundary on 77.48% of initially correct **training** queries during steps 201–400. The guide loss averaged 0.5636 and the spatial gate averaged 0.1824. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).
