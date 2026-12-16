@@ -367,3 +367,7 @@ Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at 
 ## q9_cvc_pilot_b_acl_v2 step=32 elapsed=0.147h · 2026-12-16T10:30:19Z
 
 Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 32/32. Peak policy memory reached 42.22 GiB on the reported rank. Elapsed time is 527.4 seconds. The run has sampled 1,024 prompts and 8,192 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 0a92debd99d8b738aa31eca5dbb2199fbacec5f4e83a06090c24fb36e3d08e12. [Details](TASK-004_exp2_policies.md).
+
+## Training claim replay for q9_pilot_b · 2026-12-16T10:30:38Z
+
+This post-update check uses explicit training annotations. No clinical test labels or development scores participate. The policy, pilot ranking and final adapter selection are unaffected. Positive credit for contradicted claims is a failure mode. A missing label cannot establish falsity. Derm1M supplies only positive annotations. The AUC excludes unknowns and gives half credit for ties. A dash means that only one class or no labels were available. Counts include repeated observations from the same image. [Details](TASK-004_exp2_claims.md).

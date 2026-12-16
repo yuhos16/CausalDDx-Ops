@@ -43,3 +43,24 @@ The step coefficient is 0.25. In 223 prompts with both true and false observatio
 | SkinCon | 47/93 (50.54%) | 39/93 (41.94%) | -0.0270 | 133/1,443 (9.22%) | +0.0017 | — |
 
 Local summary at /225045038/CausalDDx/outputs/acl_audits/claim_credit/q9_cvc_pilot_a_acl_v2.json. SHA-256 2b9e1c65b096f1dd0826a090efdfce536857b7b56ee389548f16bf517053a05c.
+
+## Training claim replay for q9_pilot_b · 2026-12-16T10:30:38Z
+
+This post-update check uses explicit training annotations. No clinical test labels or development scores participate. The policy, pilot ranking and final adapter selection are unaffected. Positive credit for contradicted claims is a failure mode. A missing label cannot establish falsity. Derm1M supplies only positive annotations. The AUC excludes unknowns and gives half credit for ties. A dash means that only one class or no labels were available. Counts include repeated observations from the same image.
+
+### q9_cvc_pilot_b_acl_v2
+
+Verified all 32 updates on four policy ranks. The replay matched the question sequence, answer accuracy, gate frequency and both polarity means at every update. The verifier was domain_aligned.
+
+| Claims | Count | AUC × 100 | True with bonus | False with bonus | Unknown with bonus |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Occurrences | 13,172 | 61.78 | 5,720/8,545 (66.94%) | 421/844 (49.88%) | 2,411/3,783 (63.73%) |
+| One per case, concept and polarity | 4,369 | 59.09 | 1,189/1,874 (63.45%) | 192/381 (50.39%) | 1,237/2,114 (58.51%) |
+| present | 8,853 | 44.30 | 3,546/4,610 (76.92%) | 389/465 (83.66%) | 2,410/3,778 (63.79%) |
+| absent | 4,319 | 83.38 | 2,174/3,935 (55.25%) | 32/379 (8.44%) | 1/5 (20.00%) |
+| Derm1M | 7,029 | — | 2,364/3,252 (72.69%) | 0/0 | 2,409/3,777 (63.78%) |
+| Derm7pt | 4,095 | 57.68 | 1,938/3,355 (57.76%) | 360/734 (49.05%) | 2/6 (33.33%) |
+| IU-Xray | 512 | 86.38 | 437/500 (87.40%) | 8/12 (66.67%) | 0/0 |
+| SkinCon | 1,536 | 61.19 | 981/1,438 (68.22%) | 53/98 (54.08%) | 0/0 |
+
+Local summary at /225045038/CausalDDx/outputs/acl_audits/claims/q9_cvc_pilot_b_acl_v2.json. SHA-256 9dd623fdcf23d86554f1370569414250b2a85375c5d508fcb540cc455ba2aefd.
