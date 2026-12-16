@@ -109,3 +109,9 @@ Verified local step 2400 at `/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/ste
 Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 2,600/2,643. Peak policy memory reached 32.57 GiB on the reported rank. Elapsed time is 3125.4 seconds. On the unchanged 697-case development set the token loss at step 2600 is 0.29016. The minimum is 0.23341. The last training interval processed 63.3 examples/s. All matched arms use the same development-selected SFT snapshot.
 
 Verified local step 2600 at `/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/step_0002600`.
+
+## mg4_sft_acl_v1 step=2643 elapsed=0.884h · 2026-12-16T22:35:13Z
+
+Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 2,643/2,643. Peak policy memory reached 32.57 GiB on the reported rank. Elapsed time is 3184.2 seconds. On the unchanged 697-case development set the token loss at step 2643 is 0.29212. The minimum is 0.23341. The last training interval processed 60.3 examples/s. All matched arms use the same development-selected SFT snapshot. The 70-hour guard returned zero and the final step matches the exported state.
+
+Verified local step 2643 at `/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/step_0002643`.
