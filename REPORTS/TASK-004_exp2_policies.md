@@ -346,3 +346,26 @@ Both 32-step development runs use a malignant false-negative cost magnitude of 0
 The extra development panel measures sensitivity and specificity directly and via the diagnosis mapping. If the selected pilot correctly identifies fewer than 68 of 97 known benign lesions in the direct question, lower the penalty to 0.25. Only in this case repeat the winning configuration from SFT on the same 32 steps to isolate the penalty change. Report the measured effect and retain 0.25 even if the check cannot restore specificity. The 63 malignant cases remain in the sensitivity denominator. All new development panels must have strictly less than 1% invalid first responses.
 
 The revised endpoint replay excluded the 200-update reference. It verified 45 existing public rows, 136 generated shards, 106,742 predictions and 33,773 probe edits. The five-table preview agrees with all 90 printed decimals. Local regeneration and version checks now cover the selected SFT adapter and all 600-step endpoints.
+
+## Quantify uncertainty and false rewards in the locked training audit · 2026-12-16T09:09:50Z
+
+A post-selection check on 384 balanced training pairs estimates an AUC difference of 0.283 [0.228, 0.337] against full-span XML. Derm7pt has the largest false bonus rate at 33.93 [22.22, 46.30] percent. Interpretation is limited to this diagnostic panel. The scoring rule and pilot selection remain fixed.
+
+| Training source | Groups | Pairs | Selected AUC | AUC minus XML | Within-pair ranking % | True bonus % | False bonus % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Overall | 361 | 384 | 0.824 [0.780, 0.864] | 0.283 [0.228, 0.337] | 75.26 [70.95, 79.35] | 72.66 [68.13, 76.98] | 21.88 [17.85, 26.15] |
+| Derm7pt | 51 | 56 | 0.709 [0.572, 0.829] | 0.227 [0.038, 0.407] | 63.39 [51.69, 75.00] | 60.71 [48.21, 72.73] | 33.93 [22.22, 46.30] |
+| IU-Xray | 52 | 54 | 0.851 [0.735, 0.945] | 0.186 [0.070, 0.291] | 80.56 [69.64, 90.38] | 77.78 [66.04, 88.68] | 14.81 [5.66, 25.00] |
+| SkinCon | 258 | 274 | 0.859 [0.814, 0.901] | 0.329 [0.267, 0.390] | 76.64 [71.72, 81.36] | 74.09 [68.89, 79.18] | 20.80 [16.18, 25.74] |
+
+Each pair comprises a truthful finding and the opposite claim for the same image and concept. Within-pair ranking compares these two scores with half credit on ties. AUC compares all known true and false claims. A positive reward counts as a bonus. Each replicate resamples complete SkinCon content groups, Derm7pt paired cases and IU-Xray studies independently within source, preserving all claims and methods together. The 10,000 percentile replicates use seed 2027. The estimates do not adjust for selecting a maximum on this panel or for multiple comparisons.
+
+| Scoring rule | AUC | Selected minus method | False bonus % |
+| --- | ---: | ---: | ---: |
+| xml | 0.541 [0.505, 0.577] | 0.283 [0.228, 0.337] | 49.48 [44.67, 54.33] |
+| direct | 0.523 [0.471, 0.575] | 0.301 [0.229, 0.370] | 74.48 [70.10, 78.76] |
+| aligned | 0.496 [0.440, 0.552] | 0.328 [0.264, 0.392] | 27.86 [23.44, 32.54] |
+| domain | 0.802 [0.772, 0.833] | 0.022 [-0.007, 0.048] | 95.83 [93.92, 97.64] |
+| domain_aligned | 0.824 [0.780, 0.864] | 0.000 [0.000, 0.000] | 21.88 [17.85, 26.15] |
+
+This canonical-pair check cannot replace measurement of errors in natural sampled trajectories, where annotations were often unavailable. No held-out score or clinical label entered this analysis. The aggregate digest is eb8f867c4be57b702b7c231e3f120e52d859064d661c26a39d8a1f6bb495be44.

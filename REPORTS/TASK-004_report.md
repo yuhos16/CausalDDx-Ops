@@ -291,3 +291,7 @@ The vector graphic for q9_film_acl_v2 was rebuilt from the locked test audit. Al
 ## Audit eight-card utilization through 2026-12-16T09:02Z · 2026-12-16T09:02:12Z
 
 On all eight cards the latest time-weighted hour spans 74.69–76.45% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.54%. The startup and transition periods are included. Continuous low activity and a low hourly mean are different conditions. [Details](TASK-004_gpu.md).
+
+## Quantify uncertainty and false rewards in the locked training audit · 2026-12-16T09:09:50Z
+
+A post-selection check on 384 balanced training pairs estimates an AUC difference of 0.283 [0.228, 0.337] against full-span XML. Derm7pt has the largest false bonus rate at 33.93 [22.22, 46.30] percent. Interpretation is limited to this diagnostic panel. The scoring rule and pilot selection remain fixed. [Details](TASK-004_exp2_policies.md).
