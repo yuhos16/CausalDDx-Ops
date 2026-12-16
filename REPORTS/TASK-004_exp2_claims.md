@@ -144,3 +144,9 @@ The deployed CVC verifier and loss pass on original pilot A groups. V3 is ready 
 The four means are local process contributions. Unmatched hashes were verified to be unlabelled. Pilot A governs promotion with both neutral and restored original contributions for those names. The largest discrepancy between split and joint frozen verification at update two was 0 across both pilot replays. All 335 tests passed on each of four cohort configurations. No clinical test prediction or label entered this gate.
 
 Local result at /225045038/CausalDDx/outputs/acl_audits/calibration/deploy.json. SHA-256 208f199e7130e8d42c87719d1f9076ed96c3b36ff01c44596d4e8962459d6a1b. [Implementation](https://github.com/yuhos16/CausalDDx/blob/067e289/docs/ACL_SPRINT2.md#feedback003-calibration-and-signed-local-credit).
+
+## Set the case-level CVC check before the 184-update comparison · 2026-12-16T11:30:32Z
+
+The new policy passed its live four-rank verification at step two with maximum discrepancy 0. The first three-step checkpoint was published. After the v3 step-200 snapshot, I will compare the two jobs through step 184 using their existing audit packets. All cases from the calibration pilot are excluded, including later occurrences. The comparison will count both making a contradicted assertion and crediting it. The jobs share prompt order, while sampled text can differ. The results will have no effect on the locked recipe. The incomplete v2 run will stay checkpointed.
+
+The [protocol](https://github.com/yuhos16/CausalDDx/blob/main/docs/ACL_SPRINT2.md#training-diagnostic-beyond-the-pilot) uses equal case weights after averaging prompts per case and a paired case bootstrap. All 337 tests passed in each of four cohort settings. The new matrix also replayed all 69 existing ACL rows from 185,044 generated outputs and 33,773 independent probe edits with no point discrepancies.
