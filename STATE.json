@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T20:02:35Z",
+  "last_updated_utc": "2026-12-16T20:07:33Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3865,14 +3865,14 @@
     "primary_decoding": "unconstrained first structured response",
     "supplementary_decoding": "direct closed-label decision on malformed responses only",
     "gpu_activity": {
-      "through": "2026-12-16T19:07:52Z",
+      "through": "2026-12-16T20:07:33Z",
       "start": "2026-12-16T06:00:00Z",
       "longest_s": 380.9,
       "lowest_hour_pct": 65.27,
-      "latest_hour_pct": 79.688,
-      "mean_pct": "79.93–82.41",
+      "latest_hour_pct": 78.094,
+      "mean_pct": "79.89–82.10",
       "max_interval_s": 20.798,
-      "sha256": "8567cbf9c86f18124cd2e37990afb816b81626dde1eb81096b6bf542f1cdcd01",
+      "sha256": "212081c39fd46ec686decba339a662c2a71d117dae5384630cf95c0462853776",
       "sample_sources": "fine plus strictly interior independent readings in gaps exceeding 3 s",
       "raw_max_interval_s": 573.926,
       "additional_observations": 489,

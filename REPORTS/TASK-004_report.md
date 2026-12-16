@@ -743,3 +743,7 @@ I compared the 128 images and 128 box files with both the original ZIP contents 
 ## Freeze the COCO128 head ranking for VGRefine · 2026-12-16T20:02:35Z
 
 All 126 matched independent calibration images were processed before clinical scoring. Re-sorting the 128 finite KL scores from the archived file gave the same 20 full-attention heads. Head file SHA-256 is 53bba835fc54037c96ba1a3ce8b17eb15778b0a19d2d7eb996a049492b22e824. Eight workers are evaluating the common Qwen SFT checkpoint with no training updates. [Details](TASK-004_exp2_external.md).
+
+## Audit eight-card utilization through 2026-12-16T20:07Z · 2026-12-16T20:07:33Z
+
+On all eight cards the latest time-weighted hour spans 78.09–81.64% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.27%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 3438.00 s on GPU 0, from 2026-12-16T10:36:54Z through 2026-12-16T11:34:12Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-004_gpu.md).
