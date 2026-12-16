@@ -295,3 +295,7 @@ On all eight cards the latest time-weighted hour spans 74.69–76.45% utilizatio
 ## Quantify uncertainty and false rewards in the locked training audit · 2026-12-16T09:09:50Z
 
 A post-selection check on 384 balanced training pairs estimates an AUC difference of 0.283 [0.228, 0.337] against full-span XML. Derm7pt has the largest false bonus rate at 33.93 [22.22, 46.30] percent. Interpretation is limited to this diagnostic panel. The scoring rule and pilot selection remain fixed. [Details](TASK-004_exp2_policies.md).
+
+## q9_outcome_acl_v2 step=200 elapsed=0.452h · 2026-12-16T09:11:49Z
+
+Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 200/600. Peak policy memory reached 42.20 GiB on the reported rank. Elapsed time is 1628.6 seconds. The run has sampled 6,400 prompts and 51,200 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).

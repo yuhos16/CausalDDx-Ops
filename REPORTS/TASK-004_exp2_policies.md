@@ -369,3 +369,26 @@ Each pair comprises a truthful finding and the opposite claim for the same image
 | domain_aligned | 0.824 [0.780, 0.864] | 0.000 [0.000, 0.000] | 21.88 [17.85, 26.15] |
 
 This canonical-pair check cannot replace measurement of errors in natural sampled trajectories, where annotations were often unavailable. No held-out score or clinical label entered this analysis. The aggregate digest is eb8f867c4be57b702b7c231e3f120e52d859064d661c26a39d8a1f6bb495be44.
+
+## q9_outcome_acl_v2 step=200 elapsed=0.452h · 2026-12-16T09:11:49Z
+
+Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 200/600. Peak policy memory reached 42.20 GiB on the reported rank. Elapsed time is 1628.6 seconds. The run has sampled 6,400 prompts and 51,200 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. All four queued rollouts are saved.
+
+These diagnostics are training means.
+
+| Quantity | Mean |
+| --- | ---: |
+| rollout_acc | 0.811895 |
+| valid_fraction | 0.999961 |
+| n_informative | 7.085000 |
+| kl | 0.001659 |
+| clip_fraction | 0.000071 |
+| step_s | 7.053441 |
+| logp_gap | 0.001052 |
+| n_generated | 15060.000000 |
+
+SkinCon development accuracy was 89.16%, positive F1 88.37% and negative specificity 88.57% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 59.73% and negative specificity was 92.20% on 1,274 decisions from 182 cases, with 0 unparsed.
+
+At the same update count the earlier uniform-sampling reference had SkinCon F1 88.24% and specificity 86.86%, and checklist F1 61.10% and specificity 91.67%. Sampling and microbatch sizes differ. These development diagnostics do not change the 600-update endpoint.
+
+Verified local step 200 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/step_0000200`.
