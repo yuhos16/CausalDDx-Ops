@@ -119,3 +119,7 @@ The independent test audit of Qwen3.5-9B covers 33,773 edits. The seen flip rate
 ## Start q9_sft_acl_v1 · 2026-12-16T07:10:55Z
 
 Eight ZeRO-2 ranks started the three-epoch SFT comparison on qwen3_5_9b. Each rank uses 4 examples per microbatch and eight workers. The global batch is 64 and the initial learning rate is 2e-4. The final adapter will seed every matched RL arm. Training uses 56,351 format-diverse questions over 47,688 source cases. The 697 held-out validation items are unchanged. The first diagnostic save is at step 3. [Details](TASK-004_exp2_policies.md).
+
+## q9_sft_acl_v1 step=3 elapsed=0.012h · 2026-12-16T07:11:45Z
+
+Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 3/2,643. Peak policy memory reached 29.98 GiB on the reported rank. Elapsed time is 43.3 seconds. On the unchanged 697-case development set the token loss at step 3 is 0.35130. The minimum is 0.35130. The last training interval processed 65.2 examples/s. The planned comparison uses the same final SFT snapshot for every arm. [Details](TASK-004_exp2_policies.md).
