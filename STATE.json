@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/step_0000025",
-  "last_updated_utc": "2026-12-16T11:20:17Z",
+  "last_updated_utc": "2026-12-16T11:23:39Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,7 +1582,7 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "Experiment 2: language policies on the format-diverse cohort",
+      "phase": "FEEDBACK/003 calibrated CVC policy",
       "report": "REPORTS/TASK-004_report.md",
       "derm7pt_zero_rows": 18,
       "derm7pt_zero_predictions": 28440
@@ -3552,7 +3552,7 @@
       }
     },
     "feedback003": {
-      "status": "PILOT_A_GATE_PASS",
+      "status": "VERIFIED",
       "stopped_step": 184,
       "source": "0be6024",
       "replay_sha256": "2a4d9425ea5b13382c91e0584fd3707307540ee95ff35009fab5c15abc9a1fab",
@@ -3566,7 +3566,24 @@
       "selected": "1B_conservative",
       "signal": "calibrated_consensus_aligned",
       "damping": 0.25,
-      "subtract_mean": false
+      "subtract_mean": false,
+      "deployed_sha256": "208f199e7130e8d42c87719d1f9076ed96c3b36ff01c44596d4e8962459d6a1b",
+      "deployment": {
+        "q9_cvc_pilot_a_acl_v2": {
+          "present_auc": 0.7998654542998733,
+          "absent_auc": 0.94459041043841,
+          "false_present_credit": 55,
+          "gate": true,
+          "sensitivity": true
+        },
+        "q9_cvc_pilot_b_acl_v2": {
+          "present_auc": 0.8141345368880181,
+          "absent_auc": 0.9494295494396073,
+          "false_present_credit": 58,
+          "gate": true,
+          "sensitivity": true
+        }
+      }
     }
   }
 }

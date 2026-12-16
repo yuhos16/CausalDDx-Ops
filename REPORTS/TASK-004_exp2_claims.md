@@ -131,3 +131,16 @@ The first two individual 1B queries failed on complementary polarities. The cons
 | 1B_mixture | 0.76134 | 0.94707 | 135/378 | 179/431 | +0.19947 | -0.02288 | +0.58104 | -0.01033 | Fail |
 
 The original formulations and restored-score sensitivity were also recomputed. The uncalibrated run remains stopped. Before v3 I will verify the deployed code with original prompt groups on GPUs and report both pilot trajectories. Pilot B uses the same training question schedule as A. The 600-step run and ablations will start from the shared SFT adapter. SHA-256 of /225045038/CausalDDx/outputs/acl_audits/calibration/consensus.json is 0ceb359fd61561b4830600a0c5631969ed1cbfa50c8edaa0ecd07257645c4e2d.
+
+## Deployable CVC verifier replay passes · 2026-12-16T11:23:39Z
+
+The deployed CVC verifier and loss pass on original pilot A groups. V3 is ready for 600 matched updates. The run replays the two training pilots on eight GPUs and calls the same frozen scoring and advantage functions as the optimizer. The additional pilot B replay shares A's training questions. It is a check on other trajectories and has no role in selection.
+
+| Pilot | Recorded | Unresolved | Present AUC | Absent AUC | False present with credit | True present | False present | True absent | False absent | Gate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| q9_cvc_pilot_a_acl_v2 | 13153 | 20 | 0.79987 | 0.94459 | 55/378 | +0.14821 | -0.13449 | +0.52523 | -0.11437 | Pass |
+| q9_cvc_pilot_b_acl_v2 | 13172 | 18 | 0.81413 | 0.94943 | 58/465 | +0.14872 | -0.14763 | +0.52610 | -0.11113 | Pass |
+
+The four means are local process contributions. Unmatched hashes were verified to be unlabelled. Pilot A governs promotion with both neutral and restored original contributions for those names. The largest discrepancy between split and joint frozen verification at update two was 0 across both pilot replays. All 335 tests passed on each of four cohort configurations. No clinical test prediction or label entered this gate.
+
+Local result at /225045038/CausalDDx/outputs/acl_audits/calibration/deploy.json. SHA-256 208f199e7130e8d42c87719d1f9076ed96c3b36ff01c44596d4e8962459d6a1b. [Implementation](https://github.com/yuhos16/CausalDDx/blob/067e289/docs/ACL_SPRINT2.md#feedback003-calibration-and-signed-local-credit).

@@ -439,3 +439,7 @@ Verified the occlusion adapter and 4 optimizer and RNG shards on the common corp
 ## Preserve ACL Occlusion at step 25 for calibrated CVC priority · 2026-12-16T11:20:17Z
 
 The paired Occlusion-VPMI control used the GPUs while the verifier gate was closed. I checkpointed it at step 25 to prioritize deployed verification and CVC v3. It will resume from that exact state on the ACL corpus. The four generation workers and trainer returned zero. All four saved queues have 64 continuations with aligned old-policy and reference scores. The 70-hour guard reports CHECKPOINTED and exit 0. The outer completion gate rejected premature clinical scoring as designed. [Details](TASK-004_exp2_policies.md).
+
+## Deployable CVC verifier replay passes · 2026-12-16T11:23:39Z
+
+The deployed CVC verifier and loss pass on original pilot A groups. V3 is ready for 600 matched updates. The run replays the two training pilots on eight GPUs and calls the same frozen scoring and advantage functions as the optimizer. The additional pilot B replay shares A's training questions. It is a check on other trajectories and has no role in selection. [Details](TASK-004_exp2_claims.md).
