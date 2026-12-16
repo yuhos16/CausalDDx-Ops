@@ -527,3 +527,9 @@ These diagnostics are training means.
 SkinCon development accuracy was 87.93%, positive F1 87.46% and negative specificity 84.57% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 64.29% and negative specificity was 85.36% on 1,274 decisions from 182 cases, with 0 unparsed. The 70-hour guard returned zero and the final step matches the exported state.
 
 Verified local step 32 at `/225045038/CausalDDx/checkpoints/q9_cvc_pilot_a_acl_v2/step_0000032`.
+
+## Start q9_cvc_pilot_b_acl_v2 · 2026-12-16T10:21:13Z
+
+Four generation ranks and four ZeRO-2 optimizer ranks started cvc using qwen3_5_9b SFT update 2643. The development pilot uses 32 updates, 1,024 prompts and 8,192 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 3,968 padded tokens per minibatch. The length cap and optimizer batch are unchanged. The frozen verifier is q9_film_acl_v2 with domain_aligned evidence. Beta 0.5, tau 0.5, flip weight 0.75, gating kappa 6 and FN cost 0.5 apply subject to the named ablation.
+
+Pinned schedule SHA-256 is 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be. Six hundred updates expose 2,400 Derm7pt diagnoses, 2,400 checklist questions, 3,600 SkinCon findings, 3,600 binary risk decisions, 3,600 choices, 2,400 additional open diagnoses and 1,200 explicit radiographic findings. Diagnostic exposures include 931 nevi, 606 melanomas, 279 basal cell carcinomas, 228 seborrheic keratoses and 356 other cases counted with multiplicity.

@@ -343,3 +343,7 @@ Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at 
 ## q9_cvc_pilot_a_acl_v2 step=32 elapsed=0.145h · 2026-12-16T10:20:57Z
 
 Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 32/32. Peak policy memory reached 42.22 GiB on the reported rank. Elapsed time is 522.7 seconds. The run has sampled 1,024 prompts and 8,192 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 0a92debd99d8b738aa31eca5dbb2199fbacec5f4e83a06090c24fb36e3d08e12. [Details](TASK-004_exp2_policies.md).
+
+## Start q9_cvc_pilot_b_acl_v2 · 2026-12-16T10:21:13Z
+
+Four generation ranks and four ZeRO-2 optimizer ranks started cvc using qwen3_5_9b SFT update 2643. The development pilot uses 32 updates, 1,024 prompts and 8,192 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 3,968 padded tokens per minibatch. The length cap and optimizer batch are unchanged. The frozen verifier is q9_film_acl_v2 with domain_aligned evidence. Beta 0.5, tau 0.5, flip weight 0.75, gating kappa 6 and FN cost 0.5 apply subject to the named ablation. [Details](TASK-004_exp2_policies.md).
