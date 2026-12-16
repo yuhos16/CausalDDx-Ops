@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T21:41:47Z",
+  "last_updated_utc": "2026-12-16T21:41:57Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -4230,6 +4230,14 @@
         "png": "084c6b0997a5f262afc2f2bc12fc7fd695cbc2b5d9f40be8ff12d067af581257",
         "sha256": "8a4383fc83235166e365af7b48304db8ff53fec399cd09c8f9f9e93321d94d68",
         "input_sha256": "285ec52fe3c5a65a79beaa0c702bd3dc29e7a80d2afd04052c5ea4bf8c7143a2"
+      },
+      "editor_mg4": {
+        "run": "mg4_film_acl_v2",
+        "local": "/225045038/CausalDDx/outputs/acl_paper/fig3_medgemma.pdf",
+        "pdf": "23a9973062971d2465520c09f58c3548a4cad298e19d82af1297da6a021e1510",
+        "png": "440b1b755db1643f47f66fcf8cd21bf6c64f3b2b5e42206a66dd6f5beb3d3516",
+        "sha256": "672cc1ec8f08343a859bffa64030877b2e6d4bdb8a294449c3c78678a5fcf03e",
+        "input_sha256": "a7047c97d985090bb8e21955a65e216e52eb90cb85a5e241d8bdfdce766b3657"
       }
     },
     "design": {

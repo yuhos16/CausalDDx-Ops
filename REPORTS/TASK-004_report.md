@@ -839,3 +839,7 @@ The independent test audit of MedGemma-4B covers 33,773 edits. The seen flip rat
 ## Start mg4_sft_acl_v1 · 2026-12-16T21:41:47Z
 
 Eight ZeRO-2 ranks started the three-epoch SFT comparison on medgemma_4b. Each rank uses 8 examples per microbatch and eight workers. The global batch is 64 and the initial learning rate is 2e-4. The development-selected adapter will seed every matched RL arm. Training uses 56,351 format-diverse questions over 47,688 source cases. The 697 held-out validation items are unchanged. The first diagnostic save is at step 3. [Details](TASK-004_exp3_medgemma.md).
+
+## Verify the three-panel editor figure for mg4_film_acl_v2 · 2026-12-16T21:41:57Z
+
+The vector graphic for mg4_film_acl_v2 was rebuilt from the locked test audit. All 21 numeric labels match the source after one-decimal rounding. The figure and source data stay local. Reproduce with scripts/plot_acl_editor.py --family mg4 --out /225045038/CausalDDx/outputs/acl_paper/fig3_medgemma. [Details](TASK-004_exp3_medgemma.md).
