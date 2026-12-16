@@ -799,3 +799,7 @@ For Qwen3.5-9B we resampled 10,000 sets of complete questions with all three dec
 ## Start mg4_film_acl_v2 with frozen independent probe banks · 2026-12-16T21:07:47Z
 
 The executor completed all five official zero-shot evaluations. The fixed probe banks cover 38 seen and 10 withheld SkinCon names and all seven Derm7pt criteria. The executor verified the independent coefficients and the combined training manifest before launching the eight-rank editor fit. [Details](TASK-004_exp1_stage1_fix.md).
+
+## Audit eight-card utilization through 2026-12-16T21:08Z · 2026-12-16T21:08:13Z
+
+On all eight cards the latest time-weighted hour spans 81.55–83.36% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.27%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 3438.00 s on GPU 0, from 2026-12-16T10:36:54Z through 2026-12-16T11:34:12Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-004_gpu.md).
