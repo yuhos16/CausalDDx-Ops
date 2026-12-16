@@ -398,3 +398,24 @@ Verified local step 200 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/s
 The code repository now points to the [ACL experiment matrix](https://github.com/yuhos16/CausalDDx/blob/e08c0e6be583e17b5b6039525ebe6f3ed2632d55/configs/experiment_matrix.yaml). The previous matrix is preserved byte for byte as configs/experiment_matrix_miccai.yaml. Only the two active training backbones and the five zero-shot systems enter the new comparison. The 600-update matched study excludes the former uniform 200-update reference. The image archive, raw rollouts, model files and checkpoints remain local.
 
 The ledger now checks the requested dates, 56,351 training questions and their formats, 697 validation cases, training digest, stratified schedule and selected SFT digests against this design. The current replay matched all 45 rows and 106,742 predictions. Code revision e08c0e6be583e17b5b6039525ebe6f3ed2632d55. Matrix SHA-256 50dacb8e47e88109819f0f8e28157bd08e32ff61ecf7ea19e0aba7ddf0b7b9dc.
+
+## q9_outcome_acl_v2 step=400 elapsed=0.846h · 2026-12-16T09:35:28Z
+
+Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 400/600. Peak policy memory reached 42.57 GiB on the reported rank. Elapsed time is 3047.1 seconds. The run has sampled 12,800 prompts and 102,400 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. All four queued rollouts are saved.
+
+These diagnostics are training means.
+
+| Quantity | Mean |
+| --- | ---: |
+| rollout_acc | 0.822861 |
+| valid_fraction | 0.999961 |
+| n_informative | 6.012500 |
+| kl | 0.002632 |
+| clip_fraction | 0.000075 |
+| step_s | 6.998185 |
+| logp_gap | 0.001027 |
+| n_generated | 15073.465000 |
+
+SkinCon development accuracy was 89.16%, positive F1 88.37% and negative specificity 88.57% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 64.66% and negative specificity was 88.03% on 1,274 decisions from 182 cases, with 0 unparsed.
+
+Verified local step 400 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/step_0000400`.

@@ -303,3 +303,7 @@ Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus
 ## Bind the ACL ledger to the current experiment matrix · 2026-12-16T09:16:36Z
 
 The code repository now points to the [ACL experiment matrix](https://github.com/yuhos16/CausalDDx/blob/e08c0e6be583e17b5b6039525ebe6f3ed2632d55/configs/experiment_matrix.yaml). The previous matrix is preserved byte for byte as configs/experiment_matrix_miccai.yaml. Only the two active training backbones and the five zero-shot systems enter the new comparison. The 600-update matched study excludes the former uniform 200-update reference. The image archive, raw rollouts, model files and checkpoints remain local. [Details](TASK-004_exp2_policies.md).
+
+## q9_outcome_acl_v2 step=400 elapsed=0.846h · 2026-12-16T09:35:28Z
+
+Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 400/600. Peak policy memory reached 42.57 GiB on the reported rank. Elapsed time is 3047.1 seconds. The run has sampled 12,800 prompts and 102,400 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
