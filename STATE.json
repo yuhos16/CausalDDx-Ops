@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/step_0000600",
-  "last_updated_utc": "2026-12-16T13:07:27Z",
+  "last_updated_utc": "2026-12-16T13:16:58Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3312,7 +3312,7 @@
       "q9_cvc_acl_v3": {
         "registered_utc": "2026-12-16T11:23:48Z",
         "revision": "067e28974ced65ef41f85fde0fc1e795ef5e0c37",
-        "updated_utc": "2026-12-16T13:04:07Z",
+        "updated_utc": "2026-12-16T13:16:58Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-16T11:23:46.379781+00:00",
@@ -3376,7 +3376,33 @@
           "fn_rate": 0.023190104166666666,
           "parent_rate": 0.007415364583333334
         },
-        "clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_q9_cvc_acl_v3/RESUME_STATE.json"
+        "clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_q9_cvc_acl_v3/RESUME_STATE.json",
+        "clinical": {
+          "rows": 24,
+          "predictions": 78302,
+          "prediction_shards": 56,
+          "direct_retries": 0,
+          "root": "/225045038/CausalDDx/outputs/q9_cvc_acl_v3_eval/qwen3_5_9b",
+          "unparsed": {
+            "Derm7pt": 0,
+            "Derm7pt_findings": 0,
+            "SkinCon": 0,
+            "DDI": 0,
+            "Fitzpatrick17k": 0,
+            "MedThinkVQA": 0,
+            "IU-Xray": 0,
+            "DDI-V-VI": 0
+          },
+          "structured_within_limit": true,
+          "hash": "db0ec0c3c930267eb99b9c23d9b955751bf9699547562e0773299dc70a6a8b93",
+          "method": "CausalDDx (CVC-GRPO) 600",
+          "ddi_malignant": {
+            "all_explicit_fn": 53,
+            "all_invalid": 0,
+            "vvi_explicit_fn": 22,
+            "vvi_invalid": 0
+          }
+        }
       }
     },
     "legacy_queue_locked": true,
@@ -3457,6 +3483,10 @@
         "q9_outcome_acl_v2": {
           "above_or_at_limit": [],
           "highest_fraction": 0.002531645569620253
+        },
+        "q9_cvc_acl_v3": {
+          "above_or_at_limit": [],
+          "highest_fraction": 0.0
         }
       }
     },

@@ -507,3 +507,7 @@ After scaling within each prompt, 1,027/2,737 (37.52%) of contradicted present c
 ## Measure recurrence and scaling of errors in q9_cvc_acl_v3 · 2026-12-16T13:07:27Z
 
 Post hoc training audit for q9_cvc_acl_v3. Positive local credit reached 1,027/2,737 (37.52%) of false present occurrences and 2,406/5,375 (44.76%) of false absent occurrences. After averaging within each distinct case, concept and polarity the counts were 99/472 (20.97%) and 99/507 (19.53%). The promotion test was limited to pilot A. The completed policy sampled a different distribution. No intervention, checkpoint or held-out prediction was changed. [Details](TASK-004_exp2_claims.md).
+
+## Verify q9_cvc_acl_v3 clinical endpoints · 2026-12-16T13:16:58Z
+
+The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_clinical.md).
