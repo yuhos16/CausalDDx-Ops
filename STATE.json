@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_no_risk_acl_v3/step_0000600",
-  "last_updated_utc": "2026-12-16T18:21:52Z",
+  "last_updated_utc": "2026-12-16T18:33:40Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3557,7 +3557,7 @@
       "q9_cvc_no_risk_acl_v3": {
         "registered_utc": "2026-12-16T16:40:07Z",
         "revision": "5e3be66ed3b3a692548ba196904dda3022452c5e",
-        "updated_utc": "2026-12-16T18:20:43Z",
+        "updated_utc": "2026-12-16T18:33:40Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_no_risk_acl_v3/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-16T16:40:05.811339+00:00",
@@ -3621,7 +3621,33 @@
           "fn_rate": 0.0,
           "parent_rate": 0.007415364583333334
         },
-        "clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_q9_cvc_no_risk_acl_v3/RESUME_STATE.json"
+        "clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_q9_cvc_no_risk_acl_v3/RESUME_STATE.json",
+        "clinical": {
+          "rows": 24,
+          "predictions": 78302,
+          "prediction_shards": 56,
+          "direct_retries": 0,
+          "root": "/225045038/CausalDDx/outputs/q9_cvc_no_risk_acl_v3_eval/qwen3_5_9b",
+          "unparsed": {
+            "Derm7pt": 0,
+            "Derm7pt_findings": 0,
+            "SkinCon": 0,
+            "DDI": 0,
+            "Fitzpatrick17k": 0,
+            "MedThinkVQA": 0,
+            "IU-Xray": 0,
+            "DDI-V-VI": 0
+          },
+          "structured_within_limit": true,
+          "hash": "503359108e5371ba17761b7437953af787d54bf58bce3f92681e604753ca2acd",
+          "method": "CVC w/o Clinical Risk Penalty 600",
+          "ddi_malignant": {
+            "all_explicit_fn": 55,
+            "all_invalid": 0,
+            "vvi_explicit_fn": 23,
+            "vvi_invalid": 0
+          }
+        }
       }
     },
     "legacy_queue_locked": true,
@@ -3712,6 +3738,10 @@
           "highest_fraction": 0.002531645569620253
         },
         "q9_cvc_no_gate_flip_acl_v3": {
+          "above_or_at_limit": [],
+          "highest_fraction": 0.0
+        },
+        "q9_cvc_no_risk_acl_v3": {
           "above_or_at_limit": [],
           "highest_fraction": 0.0
         }

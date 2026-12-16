@@ -691,3 +691,7 @@ After scaling within each prompt, 989/2,778 (35.60%) of contradicted present cla
 ## Measure recurrence and scaling of errors in q9_cvc_no_risk_acl_v3 · 2026-12-16T18:21:52Z
 
 Post hoc training audit for q9_cvc_no_risk_acl_v3. Positive local credit reached 989/2,778 (35.60%) of false present occurrences and 2,537/5,548 (45.73%) of false absent occurrences. After averaging within each distinct case, concept and polarity the counts were 98/494 (19.84%) and 101/507 (19.92%). The promotion test was limited to pilot A. The completed policy sampled a different distribution. No intervention, checkpoint or held-out prediction was changed. [Details](TASK-004_exp2_claims.md).
+
+## Verify q9_cvc_no_risk_acl_v3 clinical endpoints · 2026-12-16T18:33:40Z
+
+The Qwen3.5-9B CVC w/o Clinical Risk Penalty 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_clinical.md).
