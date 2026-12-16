@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T06:17:25Z",
+  "last_updated_utc": "2026-12-16T06:21:26Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,15 +1582,15 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "Experiment 1: Derm7pt official 395 zero-shot, five local models",
+      "phase": "Experiment 1: frozen independent probes and Stage 1 FiLM repair",
       "report": "REPORTS/TASK-004_report.md",
-      "derm7pt_zero_rows": 12,
-      "derm7pt_zero_predictions": 18960
+      "derm7pt_zero_rows": 18,
+      "derm7pt_zero_predictions": 28440
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
   "last_step": 0,
-  "current_run": "d7_zs_huatuogpt_vision_2",
+  "current_run": "d7_visual_qwen3_5_9b",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -1637,7 +1637,6 @@
     }
   },
   "next_runs": [
-    "d7_zs_dermlip",
     "stage1_film_q9"
   ],
   "split_integrity": {
@@ -2363,7 +2362,7 @@
     "access": "RESOLVED",
     "active_task": "TASK-004",
     "active_status": "IN_PROGRESS",
-    "last_updated_utc": "2026-12-16T06:17:25Z",
+    "last_updated_utc": "2026-12-16T06:21:26Z",
     "report": "REPORTS/TASK-001_derm7pt.md",
     "started_utc": "2026-12-16T04:47:02Z",
     "review_status": "COMPLETED",
@@ -2450,6 +2449,28 @@
           "sha256": "f10f962850c2a2c3787b7432810d51a7d404e223c7c4ce7902b93237bf477c34"
         },
         "label": "MedGemma-4B"
+      },
+      "huatuogpt_vision_2": {
+        "rows": 4,
+        "predictions": 6320,
+        "prediction_shards": 16,
+        "revision": "451ac32400e36cfd07b41b62cbe63e6894895b38",
+        "review": {
+          "path": "/225045038/CausalDDx/outputs/zero/huatuogpt_vision_2/derm7pt_review.json",
+          "sha256": "250f6860e1fe1db22b87836666e265dc6a90776cecb31209fb84d5249d1931b6"
+        },
+        "label": "HuatuoGPT-Vision-7B-Qwen2.5VL"
+      },
+      "dermlip": {
+        "rows": 2,
+        "predictions": 3160,
+        "prediction_shards": 16,
+        "revision": "b455d4ca3b39a742ae9a8ea7d3246216c6d4bf4f",
+        "review": {
+          "path": "/225045038/CausalDDx/outputs/zero/dermlip/derm7pt_review.json",
+          "sha256": "bec998148a35d65a1b1fb5db0884e21ab694b79877991a2c7f53a397beab396b"
+        },
+        "label": "DermLIP"
       }
     },
     "combined": {
@@ -2512,9 +2533,9 @@
     "reports": {
       "TASK-002_combined": "REPORTS/TASK-002_combined.md"
     },
-    "last_code_revision": "a132cd7dfec7deb2838b8f3a1e47c429382484bf",
+    "last_code_revision": "b5a51ec0f523e93c51b23ca808c5cd3976d0b06b",
     "legacy_replay_cancelled": true,
-    "zero_shot_status": "IN_PROGRESS"
+    "zero_shot_status": "COMPLETED"
   },
   "acl2027": {
     "feedback": "FEEDBACK/001_acl2027_pivot_and_stage1_fix.md",
@@ -2601,6 +2622,28 @@
           "sha256": "f10f962850c2a2c3787b7432810d51a7d404e223c7c4ce7902b93237bf477c34"
         },
         "label": "MedGemma-4B"
+      },
+      "huatuogpt_vision_2": {
+        "rows": 4,
+        "predictions": 6320,
+        "prediction_shards": 16,
+        "revision": "451ac32400e36cfd07b41b62cbe63e6894895b38",
+        "review": {
+          "path": "/225045038/CausalDDx/outputs/zero/huatuogpt_vision_2/derm7pt_review.json",
+          "sha256": "250f6860e1fe1db22b87836666e265dc6a90776cecb31209fb84d5249d1931b6"
+        },
+        "label": "HuatuoGPT-Vision-7B-Qwen2.5VL"
+      },
+      "dermlip": {
+        "rows": 2,
+        "predictions": 3160,
+        "prediction_shards": 16,
+        "revision": "b455d4ca3b39a742ae9a8ea7d3246216c6d4bf4f",
+        "review": {
+          "path": "/225045038/CausalDDx/outputs/zero/dermlip/derm7pt_review.json",
+          "sha256": "bec998148a35d65a1b1fb5db0884e21ab694b79877991a2c7f53a397beab396b"
+        },
+        "label": "DermLIP"
       }
     }
   }

@@ -19,3 +19,7 @@ Reconciled 2 of 5 models, 12,640 predictions and 8 rows, covering the 395-case o
 ## Derm7pt zero-shot · 2026-12-16T06:17:25Z
 
 Reconciled 3 of 5 models, 18,960 predictions and 12 rows, covering the 395-case official split and all seven findings. [Results and parsing diagnostics](TASK-004_derm7pt.md).
+
+## Derm7pt zero-shot · 2026-12-16T06:21:26Z
+
+Reconciled 5 of 5 models, 28,440 predictions and 18 rows, covering the 395-case official split and all seven findings. [Results and parsing diagnostics](TASK-004_derm7pt.md).
