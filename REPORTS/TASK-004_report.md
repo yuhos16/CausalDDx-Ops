@@ -791,3 +791,7 @@ The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 Maj evaluation verified 17,840 generated
 ## Verify Qwen3.5-9B CVC-TTS scaling · 2026-12-16T21:07:23Z
 
 The Qwen3.5-9B verifier scored 34,907 observations from 17,840 draws with the frozen editor and matched domain-specific binary verification prompts. All 1,115 questions contribute to every point. N=1 agrees exactly with majority on the same trace. The terminal reference is the 600-update CVC policy. The two frozen SFT margins and the frozen base FiLM shift use the same checkpoint hashes as training. All sixteen input files and their generation manifests were verified against the original ordered samples. [Details](TASK-004_exp3_votes.md).
+
+## Audit Qwen3.5-9B scaling paired comparisons · 2026-12-16T21:07:38Z
+
+For Qwen3.5-9B we resampled 10,000 sets of complete questions with all three decisions and all five budgets kept together. Percentages are accuracies and differences are in percentage points with paired percentile intervals. The two CVC decisions use identical sampled traces. [Details](TASK-004_exp3_votes.md).
