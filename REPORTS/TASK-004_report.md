@@ -883,3 +883,7 @@ On all eight cards the latest time-weighted hour spans 88.11–88.92% utilizatio
 ## mg4_sft_acl_v1 step=1400 elapsed=0.472h · 2026-12-16T22:10:15Z
 
 Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 1,400/2,643. Peak policy memory reached 32.57 GiB on the reported rank. Elapsed time is 1699.3 seconds. On the unchanged 697-case development set the token loss at step 1400 is 0.29022. The minimum is 0.23341. The last training interval processed 46.3 examples/s. All matched arms use the same development-selected SFT snapshot. [Details](TASK-004_exp3_medgemma.md).
+
+## mg4_sft_acl_v1 step=1600 elapsed=0.537h · 2026-12-16T22:14:12Z
+
+Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 1,600/2,643. Peak policy memory reached 32.57 GiB on the reported rank. Elapsed time is 1933.6 seconds. On the unchanged 697-case development set the token loss at step 1600 is 0.33141. The minimum is 0.23341. The last training interval processed 62.6 examples/s. All matched arms use the same development-selected SFT snapshot. [Details](TASK-004_exp3_medgemma.md).
