@@ -643,3 +643,7 @@ On all eight cards the latest time-weighted hour spans 79.26–81.36% utilizatio
 ## Record a VALOR preflight assertion and correct the expected rank sum · 2026-12-16T17:09:48Z
 
 A supplemental CPU-only check of the upcoming DermLIP comparison failed in my own expected value for the sum of normalized ranks. A group of six normalized ranks has mean 0.5 and sum 3, including ties. I compared the sum with 2.5. That was a mistake in the check. The training implementation, schedule and models are unchanged. The guard for d7_valor_preflight returned exit 1 after verifying the scheduled paths, expert features and finite cosine scores. The corrected check uses the actual group size divided by two and is running under a new guard. The risk ablation continues independently. [Details](TASK-004_exp2_external.md).
+
+## Verify scheduled DermLIP inputs and normalized ranks · 2026-12-16T17:10:16Z
+
+The corrected check passed under d7_valor_preflight_v2. All 12,064 distinct scheduled dermatology image paths were present and nonempty. The frozen local DermLIP loaded on CPU and encoded eight views and six training captions. All 48 cosine scores were finite and the six-way normalized ranks summed to three for each view. All eight-way training groups will continue to use the original implementation. [Details](TASK-004_exp2_external.md).

@@ -36,3 +36,9 @@ Traceback (most recent call last):
     assert all(abs(sum(rank_norm(x.tolist()))-2.5)<1.e-5 for x in cosine)
 AssertionError
 ~~~
+
+## Verify scheduled DermLIP inputs and normalized ranks · 2026-12-16T17:10:16Z
+
+The corrected check passed under d7_valor_preflight_v2. All 12,064 distinct scheduled dermatology image paths were present and nonempty. The frozen local DermLIP loaded on CPU and encoded eight views and six training captions. All 48 cosine scores were finite and the six-way normalized ranks summed to three for each view. All eight-way training groups will continue to use the original implementation.
+
+The four-rank prompt schedule yields 144,000 dermatology continuations eligible for frozen expert reward. These comprise 76,800 Derm1M, 38,400 Derm7pt and 28,800 SkinCon continuations. The 9,600 IU-Xray samples use outcome and format reward alone. No clinical test input entered this check. The expert digest is c01315cc8bda77decb7bfaaafaf4668979d065d0ded33c1cb42108cd8d56fedf. Summary /225045038/CausalDDx/outputs/acl_audits/valor_preflight.json has SHA-256 dc1ac4d8f5f055b86fc6f0d2a1e1dda6bac702c0e4911d33876ecd3b57fde51e.
