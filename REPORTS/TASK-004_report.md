@@ -575,3 +575,7 @@ All four main Qwen policies completed. Each structured panel had <1% unparsed fi
 ## q9_cvc_no_gate_flip_acl_v3 step=3 elapsed=0.065h · 2026-12-16T14:55:10Z
 
 Verified the cvc_no_gate_flip adapter and 4 optimizer and RNG shards on the common corpus at update 3/600. Peak policy memory reached 41.84 GiB on the reported rank. Elapsed time is 233.7 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
+
+## Audit eight-card utilization through 2026-12-16T15:08Z · 2026-12-16T15:08:08Z
+
+On all eight cards the latest time-weighted hour spans 78.52–83.19% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.27%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 3438.00 s on GPU 0, from 2026-12-16T10:36:54Z through 2026-12-16T11:34:12Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-004_gpu.md).
