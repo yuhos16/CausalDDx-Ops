@@ -703,3 +703,7 @@ Four generation ranks and four ZeRO-2 optimizer ranks started valor using qwen3_
 ## Audit Qwen3.5-9B ablations paired comparisons · 2026-12-16T18:34:11Z
 
 Paired contrasts use the first unconstrained structured generation on Qwen3.5-9B. The comparison policy is CausalDDx after 600 updates. Every clinical prompt hash matched. Every reference and comparison point was checked against the original scores. Differences are CVC minus comparator in percentage points. Intervals are unadjusted 95% paired percentiles with 10,000 replicates and seed 2027. [Details](TASK-004_exp2_paired.md).
+
+## q9_valor_acl_v2 step=3 elapsed=0.059h · 2026-12-16T18:37:42Z
+
+Verified the valor adapter and 4 optimizer and RNG shards on the common corpus at update 3/600. Peak policy memory reached 42.53 GiB on the reported rank. Elapsed time is 212.4 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).

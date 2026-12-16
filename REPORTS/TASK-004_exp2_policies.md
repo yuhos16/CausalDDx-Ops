@@ -1454,3 +1454,25 @@ Verified local step 600 at `/225045038/CausalDDx/checkpoints/q9_cvc_no_risk_acl_
 Four generation ranks and four ZeRO-2 optimizer ranks started valor using qwen3_5_9b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 3,968 padded tokens per minibatch. The length cap and optimizer batch are unchanged. This VALOR-style adaptation ranks frozen DermLIP similarities. Each update covers 240 dermatology completions for the visual score, with outcome and format supervision alone on 16 X-ray completions. The expert was rechecked against the local preflight.
 
 Pinned schedule SHA-256 is 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be. Six hundred updates expose 2,400 Derm7pt diagnoses, 2,400 checklist questions, 3,600 SkinCon findings, 3,600 binary risk decisions, 3,600 choices, 2,400 additional open diagnoses and 1,200 explicit radiographic findings. Diagnostic exposures include 931 nevi, 606 melanomas, 279 basal cell carcinomas, 228 seborrheic keratoses and 356 other cases counted with multiplicity.
+
+## q9_valor_acl_v2 step=3 elapsed=0.059h · 2026-12-16T18:37:42Z
+
+Verified the valor adapter and 4 optimizer and RNG shards on the common corpus at update 3/600. Peak policy memory reached 42.53 GiB on the reported rank. Elapsed time is 212.4 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. All four queued rollouts are saved.
+
+These diagnostics are training means.
+
+| Quantity | Mean |
+| --- | ---: |
+| rollout_acc | 0.809896 |
+| valid_fraction | 1.000000 |
+| n_informative | 25.000000 |
+| kl | 0.000049 |
+| clip_fraction | 0.000077 |
+| step_s | 8.424232 |
+| logp_gap | 0.001141 |
+| n_generated | 15473.666667 |
+| valor_mean | 0.263039 |
+
+SkinCon development accuracy was 89.78%, positive F1 88.89% and negative specificity 90.29% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 42.40% and negative specificity was 96.79% on 1,274 decisions from 182 cases, with 0 unparsed.
+
+Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_valor_acl_v2/step_0000003`.
