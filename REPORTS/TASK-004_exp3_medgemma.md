@@ -13,3 +13,9 @@ The vector graphic for mg4_film_acl_v2 was rebuilt from the locked test audit. A
 **Denominators.** Unrestricted erasure on held-out names succeeds on 66/85 initially correct positive predictions (77.65%). The restricted comparison includes 34 erasures with eligible alternatives, target 67.65% versus control 55.88%, difference +11.76 pp [+2.63, +23.08]. The corresponding **injection** contrast uses 6,151 decisions, difference +26.08 pp [+25.05, +27.14]. Positive and negative counts are markedly imbalanced.
 
 The audit digest is a7047c97d985090bb8e21955a65e216e52eb90cb85a5e241d8bdfdce766b3657. The vector PDF digest is 23a9973062971d2465520c09f58c3548a4cad298e19d82af1297da6a021e1510.
+
+## mg4_sft_acl_v1 step=3 elapsed=0.010h · 2026-12-16T21:42:35Z
+
+Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 3/2,643. Peak policy memory reached 30.02 GiB on the reported rank. Elapsed time is 37.1 seconds. On the unchanged 697-case development set the token loss at step 3 is 0.55312. The minimum is 0.55312. The last training interval processed 90.7 examples/s. All matched arms use the same development-selected SFT snapshot.
+
+Verified local step 3 at `/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/step_0000003`.
