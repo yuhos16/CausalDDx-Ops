@@ -231,3 +231,7 @@ The six complete panels passed a label-free preflight on all eight ranks. This c
 ## Start q9_sft_acl_v1 clinical evaluation · 2026-12-16T08:10:51Z
 
 All eight evaluation ranks are launching for qwen3_5_9b at the 2,643-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-004_exp2_clinical.md).
+
+## Verify q9_sft_acl_v1 clinical endpoints · 2026-12-16T08:11:00Z
+
+The Qwen3.5-9B SFT-Only evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_clinical.md).

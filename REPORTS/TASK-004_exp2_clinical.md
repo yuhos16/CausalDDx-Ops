@@ -83,3 +83,66 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 2,643-update endp
 The 70-hour guard is d7_clinical_q9_sft_acl_v1. Adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd.
 
 Verified local step 2643 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0002643`.
+
+## Verify q9_sft_acl_v1 clinical endpoints · 2026-12-16T08:11:00Z
+
+The Qwen3.5-9B SFT-Only evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%.
+
+### Clinical results in percent
+
+| Task | Prompt or budget | Acc | BAcc | Macro F1 | Melanoma or malignant sensitivity | Negative specificity | Positive F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt official_test_diagnosis | raw | 19.24 | 11.81 | 17.08 | 37.62 | – | – |
+| Derm7pt official_test_diagnosis | structured | 70.89 | 44.28 | 44.54 | 53.47 | – | – |
+| Derm7pt official_test_diagnosis | structured-closed-retry | 70.89 | 44.28 | 44.54 | 53.47 | – | – |
+| Derm7pt official_test_checklist | raw | 81.41 | – | 41.79 | – | 96.85 | 49.31 |
+| Derm7pt official_test_checklist | structured | 81.41 | – | 40.58 | – | 97.53 | 47.87 |
+| Derm7pt official_test_checklist | structured-closed-retry | 81.41 | – | 40.58 | – | 97.53 | 47.87 |
+| SkinCon test_content_grouped | raw | 93.30 | – | 33.25 | – | 94.03 | 61.53 |
+| SkinCon test_content_grouped | structured | 93.60 | – | 33.63 | – | 94.42 | 62.30 |
+| SkinCon test_content_grouped | structured-closed-retry | 93.60 | – | 33.63 | – | 94.42 | 62.30 |
+| DDI full_ood_656 | raw | 40.85 | 50.35 | 45.37 | 70.18 | – | – |
+| DDI V-VI | raw | 35.75 | 44.36 | 42.31 | 60.42 | – | – |
+| DDI full_ood_656 | structured | 50.91 | 59.23 | 50.32 | 76.61 | – | – |
+| DDI V-VI | structured | 46.86 | 55.23 | 45.80 | 70.83 | – | – |
+| DDI full_ood_656 | structured-closed-retry | 50.91 | 59.23 | 50.32 | 76.61 | – | – |
+| DDI V-VI | structured-closed-retry | 46.86 | 55.23 | 45.80 | 70.83 | – | – |
+| Fitzpatrick17k ood_3k | raw | 66.43 | 66.43 | 71.43 | 61.07 | – | – |
+| Fitzpatrick17k ood_3k | structured | 74.77 | 74.77 | 74.76 | 73.07 | – | – |
+| Fitzpatrick17k ood_3k | structured-closed-retry | 74.77 | 74.77 | 74.76 | 73.07 | – | – |
+| MedThinkVQA test | raw | 8.89 | – | – | – | – | – |
+| MedThinkVQA test | structured | 42.64 | – | – | – | – | – |
+| MedThinkVQA test | structured-closed-retry | 42.64 | – | – | – | – | – |
+| IU-Xray test_explicit | raw | 97.69 | – | 55.73 | – | 99.46 | 85.11 |
+| IU-Xray test_explicit | structured | 98.02 | – | 57.44 | – | 100.00 | 86.67 |
+| IU-Xray test_explicit | structured-closed-retry | 98.02 | – | 57.44 | – | 100.00 | 86.67 |
+
+### Unconstrained structured decoding
+
+| Dataset | Unparsed | Total | Unparsed % |
+| --- | ---: | ---: | ---: |
+| Derm7pt | 0 | 395 | 0.00 |
+| Derm7pt_findings | 0 | 2765 | 0.00 |
+| SkinCon | 0 | 31008 | 0.00 |
+| DDI | 0 | 656 | 0.00 |
+| Fitzpatrick17k | 0 | 3000 | 0.00 |
+| MedThinkVQA | 0 | 720 | 0.00 |
+| IU-Xray | 0 | 607 | 0.00 |
+| DDI-V-VI | 0 | 207 | 0.00 |
+
+Unparsed responses remain in the denominator. The Derm7pt diagnosis metric uses melanoma as the sensitivity endpoint. Its seven explicit criteria are evaluated separately. IU-Xray includes only explicitly mentioned findings. Shared patient identities are unavailable. The adapter digest is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. The scored data remain under /225045038/CausalDDx/outputs/q9_sft_acl_v1_eval/qwen3_5_9b on the server.
+
+The primary structured result scores the first generated trace with every invalid response counted as an error. In a separate condition the model made 0 additional constrained, image-conditioned label decisions after a failed parse. Answer validity in the latter condition is guaranteed by its vocabulary. No new reasoning trace was credited. The denominator is unchanged.
+
+### DDI first-pass decisions by skin tone
+
+| Group | N | TP | Explicit FN | Invalid positive | FP | TN | Invalid negative | Sensitivity % | Specificity % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | 656 | 131 | 40 | 0 | 282 | 203 | 0 | 76.61 | 41.86 |
+| I–II | 208 | 39 | 10 | 0 | 97 | 62 | 0 | 79.59 | 38.99 |
+| III–IV | 241 | 58 | 16 | 0 | 89 | 78 | 0 | 78.38 | 46.71 |
+| V–VI | 207 | 34 | 14 | 0 | 96 | 63 | 0 | 70.83 | 39.62 |
+
+Invalid responses are recorded separately. They reduce recall in the corresponding class. An explicit false negative is a malignant case assigned the benign label. The 207 V–VI cases form the prespecified subgroup. The two other strata are descriptive.
+
+Verified local step 2643 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0002643`.

@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0002643",
-  "last_updated_utc": "2026-12-16T08:10:51Z",
+  "last_updated_utc": "2026-12-16T08:11:00Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -2909,7 +2909,7 @@
       "q9_sft_acl_v1": {
         "registered_utc": "2026-12-16T07:10:55Z",
         "revision": "6882a19843ba1dbc66ffb9e5e8af8c08ed300e5a",
-        "updated_utc": "2026-12-16T08:10:51Z",
+        "updated_utc": "2026-12-16T08:11:00Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-16T07:10:52.262548+00:00",
@@ -2929,7 +2929,33 @@
         "last_val": 0.2930884673930771,
         "finished_utc": "2026-12-16T07:57:49.121665+00:00",
         "exit_code": 0,
-        "clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_q9_sft_acl_v1/RESUME_STATE.json"
+        "clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_q9_sft_acl_v1/RESUME_STATE.json",
+        "clinical": {
+          "rows": 24,
+          "predictions": 78302,
+          "prediction_shards": 56,
+          "direct_retries": 0,
+          "root": "/225045038/CausalDDx/outputs/q9_sft_acl_v1_eval/qwen3_5_9b",
+          "unparsed": {
+            "Derm7pt": 0,
+            "Derm7pt_findings": 0,
+            "SkinCon": 0,
+            "DDI": 0,
+            "Fitzpatrick17k": 0,
+            "MedThinkVQA": 0,
+            "IU-Xray": 0,
+            "DDI-V-VI": 0
+          },
+          "structured_within_limit": true,
+          "hash": "8e9e56fcadd8b724d9c4cb05bd97065379404fc8d546318121154ea3fe71e13d",
+          "method": "SFT-Only",
+          "ddi_malignant": {
+            "all_explicit_fn": 40,
+            "all_invalid": 0,
+            "vvi_explicit_fn": 14,
+            "vvi_invalid": 0
+          }
+        }
       }
     },
     "legacy_queue_locked": true,
@@ -3001,7 +3027,13 @@
           "max_prefix": 637
         }
       },
-      "generated_parse_gate": "PENDING"
+      "generated_parse_gate": "IN_PROGRESS",
+      "structured_by_run": {
+        "q9_sft_acl_v1": {
+          "above_or_at_limit": [],
+          "highest_fraction": 0.0
+        }
+      }
     },
     "calibration": {
       "manifest": "/225045038/CausalDDx/data/COCO128/manifest.json",
