@@ -95,3 +95,9 @@ Restored both the checkpoint reporter and the evaluation wait process. Verified 
 
 
 Verified local step 1800 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0001800`.
+
+## q9_sft_acl_v1 step=2000 elapsed=0.592h · 2026-12-16T07:46:32Z
+
+Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 2,000/2,643. Peak policy memory reached 31.27 GiB on the reported rank. Elapsed time is 2130.5 seconds. On the unchanged 697-case development set the token loss at step 2000 is 0.27204. The minimum is 0.20256. The last training interval processed 63.9 examples/s. The planned comparison uses the same final SFT snapshot for every arm.
+
+Verified local step 2000 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0002000`.

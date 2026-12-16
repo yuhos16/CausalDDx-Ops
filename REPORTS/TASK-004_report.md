@@ -183,3 +183,7 @@ Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at 
 ## Restore two auxiliary monitoring processes without stopping training · 2026-12-16T07:43:20Z
 
 Two auxiliary foreground shells exited with status 143 (SIGTERM) between the 1,762 and 1,800 saves. The evaluation wait shell produced no stderr. The checkpoint reporter ended just after the successful 1,762 publication and gave no traceback. The training guard remained RUNNING and all eight training ranks continued processing data. The signal source is unknown. [Details](TASK-004_exp2_policies.md).
+
+## q9_sft_acl_v1 step=2000 elapsed=0.592h · 2026-12-16T07:46:32Z
+
+Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 2,000/2,643. Peak policy memory reached 31.27 GiB on the reported rank. Elapsed time is 2130.5 seconds. On the unchanged 697-case development set the token loss at step 2000 is 0.27204. The minimum is 0.20256. The last training interval processed 63.9 examples/s. The planned comparison uses the same final SFT snapshot for every arm. [Details](TASK-004_exp2_policies.md).
