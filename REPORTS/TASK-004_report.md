@@ -135,3 +135,7 @@ Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at 
 ## Keep unconstrained coverage and additional label decisions distinct · 2026-12-16T07:16:18Z
 
 The first structured generation is the primary endpoint. Invalid answers stay in its denominator as errors. We will also report an explicitly separate constrained-decision endpoint for the matched language policies. All settings are fixed before SFT test generation. [Details](TASK-004_exp2_format.md).
+
+## q9_sft_acl_v1 step=400 elapsed=0.127h · 2026-12-16T07:18:37Z
+
+Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 400/2,643. Peak policy memory reached 30.78 GiB on the reported rank. Elapsed time is 455.5 seconds. On the unchanged 697-case development set the token loss at step 400 is 0.24160. The minimum is 0.24083. The last training interval processed 63.8 examples/s. The planned comparison uses the same final SFT snapshot for every arm. [Details](TASK-004_exp2_policies.md).
