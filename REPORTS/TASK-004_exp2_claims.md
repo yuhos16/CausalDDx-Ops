@@ -150,3 +150,30 @@ Local result at /225045038/CausalDDx/outputs/acl_audits/calibration/deploy.json.
 The new policy passed its live four-rank verification at step two with maximum discrepancy 0. The first three-step checkpoint was published. After the v3 step-200 snapshot, I will compare the two jobs through step 184 using their existing audit packets. All cases from the calibration pilot are excluded, including later occurrences. The comparison will count both making a contradicted assertion and crediting it. The jobs share prompt order, while sampled text can differ. The results will have no effect on the locked recipe. The incomplete v2 run will stay checkpointed.
 
 The [protocol](https://github.com/yuhos16/CausalDDx/blob/main/docs/ACL_SPRINT2.md#training-diagnostic-beyond-the-pilot) uses equal case weights after averaging prompts per case and a paired case bootstrap. All 337 tests passed in each of four cohort settings. The new matrix also replayed all 69 existing ACL rows from 185,044 generated outputs and 33,773 independent probe edits with no point discrepancies.
+
+## Compare on-policy evidence beyond pilot A cases · 2026-12-16T12:02:05Z
+
+The chance that a prompt's eight training trajectories included a contradicted present claim with positive local credit changed from 2.16% in v2 to 0.50% in v3. The paired difference was -1.66 [-2.07, -1.26] percentage points. The change in expressing such a claim regardless of credit was -1.47 [-1.79, -1.16] points. The intervals describe across-case variation. The mechanism and the generated observations both changed.
+
+Both jobs have identical initial adapters, all 184 prompt digests and 17 configuration fields in common. I excluded all 950 cases seen in steps 1–32, including later repeats. This leaves 4,097 prompt groups on 3,514 distinct training cases. They remain part of training. The readings are a diagnostic of policy behavior and reward assignment. They are not clinical results or a new test split.
+
+| At least one instance among eight generations | V2 % | V3 % | V3 minus V2, pp [95% interval] |
+| --- | ---: | ---: | ---: |
+| Explicitly false present | 3.39 | 1.92 | -1.47 [-1.79, -1.16] |
+| Explicitly false absent | 1.46 | 1.95 | +0.48 [+0.29, +0.68] |
+| Positive credit for false present | 2.16 | 0.50 | -1.66 [-2.07, -1.26] |
+| Positive credit for false absent | 0.35 | 0.56 | +0.21 [-0.02, +0.43] |
+| Positive credit for true present | 42.95 | 50.57 | +7.62 [+6.11, +9.13] |
+| Positive credit for true absent | 2.66 | 21.74 | +19.08 [+17.82, +20.31] |
+| Positive credit for an unlabelled claim | 53.37 | 60.12 | +6.74 [+5.63, +7.87] |
+
+I counted the event once per prompt, averaged over prompts from each case and gave the same weight to every case. I resampled paired case means 10,000 times with seed 2027. These percentile intervals have no adjustment for multiple comparisons. The following table counts observations with multiplicity. Its denominators differ from the prompt-level rates above.
+
+| Run | Polarity | Raw AUC | True with positive credit | False with positive credit | Unlabelled | True mean | False mean |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_cvc_acl_v2 | present | 0.4467 | 9,580/18,903 | 801/1,209 | 19,498 | +0.0228 | +0.0717 |
+| q9_cvc_acl_v2 | absent | 0.7482 | 2,793/12,397 | 104/333 | 15 | -0.0082 | -0.1473 |
+| q9_cvc_acl_v3 | present | 0.7583 | 13,030/17,764 | 146/459 | 21,331 | +0.2247 | -0.0139 |
+| q9_cvc_acl_v3 | absent | 0.9249 | 12,330/13,135 | 343/746 | 13 | +0.7203 | +0.0424 |
+
+Local aggregate at /225045038/CausalDDx/outputs/acl_audits/claim_credit/paired_prefix.json. SHA-256 5e748ef4b4a7b650e783cb64a85837a9d0737ec74383df1a4701aba85a684c67. The v2 checkpoint stays closed at 184 steps.
