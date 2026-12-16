@@ -947,3 +947,7 @@ On all eight cards the latest time-weighted hour spans 71.93–75.40% utilizatio
 ## Check the input contracts for an engine-matched VGRefine comparison · 2026-12-16T23:11:08Z
 
 The registered VGRefine row uses Transformers. The common SFT row uses vLLM. To quantify the contribution of that difference, the executor will repeat the attention model's 39,151 structured requests on the same adapter and Transformers backend with the intervention disabled. All 56 rank configurations, the original head digest and the SFT revision passed the input checks. This diagnostic was specified after the primary Qwen results. It follows the four core experiments and will remain outside the registered leaderboard. No checkpoint, head ranking or parameter will depend on its results. [Details](TASK-004_exp2_external.md).
+
+## mg4_outcome_acl_v2 step=200 elapsed=0.444h · 2026-12-16T23:20:06Z
+
+Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 200/600. Peak policy memory reached 32.38 GiB on the reported rank. Elapsed time is 1599.1 seconds. The run has sampled 6,400 prompts and 51,200 trajectories. SFT adapter SHA-256 is 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Prompt order SHA-256 is 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. All four queued rollouts are saved. [Details](TASK-004_exp3_medgemma.md).
