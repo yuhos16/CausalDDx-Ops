@@ -471,3 +471,7 @@ Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at 
 ## Compare on-policy evidence beyond pilot A cases · 2026-12-16T12:02:05Z
 
 The chance that a prompt's eight training trajectories included a contradicted present claim with positive local credit changed from 2.16% in v2 to 0.50% in v3. The paired difference was -1.66 [-2.07, -1.26] percentage points. The change in expressing such a claim regardless of credit was -1.47 [-1.79, -1.16] points. The intervals describe across-case variation. The mechanism and the generated observations both changed. [Details](TASK-004_exp2_claims.md).
+
+## q9_cvc_acl_v3 step=384 elapsed=1.110h · 2026-12-16T12:30:37Z
+
+Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 384/600. Peak policy memory reached 42.59 GiB on the reported rank. Elapsed time is 3997.2 seconds. The run has sampled 12,288 prompts and 98,304 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is cc150abf95516c83a7f04ff3580762bf229bae17d864fea627172898ae212d1b. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
