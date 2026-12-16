@@ -461,3 +461,9 @@ Traceback (most recent call last):
   File "<string>", line 1, in <module>
 ModuleNotFoundError: No module named 'scripts.audit_acl_claims'
 ~~~
+
+## Verify the annotation index before the CVC pilots · 2026-12-16T10:06:48Z
+
+The import issue is resolved by using the project's script directory explicitly. The CPU guard completed and verified 56,351 training prompts from 47,688 cases and 10 excluded concepts. All 316 tests passed in each of the four cohort configurations.
+
+The stratified CVC policies will save hashes and scalar scores locally after each optimizer step. [The training-only check](https://github.com/yuhos16/CausalDDx/blob/main/docs/ACL_SPRINT2.md#check-cvc-scores-on-the-actual-training-rollouts) will compare positive credit for explicitly true and false generated observations. It will also count unannotated claims separately. The replay reconstructs prompt order, gate activation, answer accuracy and mean rewards for both polarities. These measurements have no role in training, pilot ranking, cost adjustment or model selection.

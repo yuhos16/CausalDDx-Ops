@@ -323,3 +323,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoi
 ## Local import collision in the supplementary training audit · 2026-12-16T10:05:30Z
 
 The supplementary, training-only CVC claim audit hit an import collision in its local test before the pilots. The environment resolves the package name scripts to /225045038/verl/scripts/__init__.py. The active eight-way Outcome clinical evaluation continues unaffected. I will import the audit module from the explicit project script directory and repeat the checks. [Details](TASK-004_exp2_policies.md).
+
+## Verify the annotation index before the CVC pilots · 2026-12-16T10:06:48Z
+
+The import issue is resolved by using the project's script directory explicitly. The CPU guard completed and verified 56,351 training prompts from 47,688 cases and 10 excluded concepts. All 316 tests passed in each of the four cohort configurations. [Details](TASK-004_exp2_policies.md).
