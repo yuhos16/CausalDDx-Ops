@@ -378,3 +378,32 @@ The step coefficient is 0.25. In 1,778 prompts with both true and false observat
 | SkinCon | 618/1,039 (59.48%) | 618/1,039 (59.48%) | +0.1616 | 26,776/27,761 (96.45%) | +0.8460 | — |
 
 Local summary at /225045038/CausalDDx/outputs/acl_audits/claim_credit/q9_cvc_no_risk_acl_v3.json. SHA-256 1cebd85d73e4347c469f5c83f532215694566c2ff92badbee3995765ab9eecd8.
+
+## Measure recurrence and scaling of errors in q9_cvc_no_risk_acl_v3 · 2026-12-16T18:21:52Z
+
+Post hoc training audit for q9_cvc_no_risk_acl_v3. Positive local credit reached 989/2,778 (35.60%) of false present occurrences and 2,537/5,548 (45.73%) of false absent occurrences. After averaging within each distinct case, concept and polarity the counts were 98/494 (19.84%) and 101/507 (19.92%). The promotion test was limited to pilot A. The completed policy sampled a different distribution. No intervention, checkpoint or held-out prediction was changed.
+
+Among contradicted absent claims, multiplying the raw mean by the mean weight gives -0.0146. Adding the covariance of score and weight, +0.0363, yields the observed +0.0217. The corresponding mean with one vote per distinct claim is -0.1405. A single false absent claim appeared up to 129 times. The local term preserves individual signs but the aggregate sign can change.
+
+We counted every explicit contradiction with a binary annotation. A prompt appears once in its row if any of eight draws expresses this kind of error. The two polarities can occur in the same prompt. The maximum prompt count per 200 steps is 6,400. Unknown labels are included in the standard deviation and excluded from truth claims.
+
+| Contradicted claims | Prompts | Positive per occurrence | Positive per distinct claim | Positive in zero-SD groups | Raw mean | Mean product | Covariance | Process mean | Distinct mean | Repeat shift |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All present | 941 | 989/2,778 (35.60%) | 98/494 (19.84%) | 480 | -0.1063 | -0.0625 | +0.0494 | -0.0130 | -0.1210 | +0.1080 |
+| All absent | 1336 | 2,537/5,548 (45.73%) | 101/507 (19.92%) | 600 | -0.0278 | -0.0146 | +0.0363 | +0.0217 | -0.1405 | +0.1622 |
+| Derm7pt present | 764 | 424/1,937 (21.89%) | 18/319 (5.64%) | 88 | -0.2386 | -0.1198 | +0.0178 | -0.1020 | -0.2116 | +0.1096 |
+| Derm7pt absent | 1240 | 2,460/5,271 (46.67%) | 91/412 (22.09%) | 536 | -0.0185 | -0.0096 | +0.0340 | +0.0245 | -0.1300 | +0.1545 |
+| SkinCon present | 169 | 565/802 (70.45%) | 80/169 (47.34%) | 392 | +0.2515 | +0.1954 | +0.0473 | +0.2427 | +0.0633 | +0.1795 |
+| SkinCon absent | 88 | 53/237 (22.36%) | 8/88 (9.09%) | 40 | -0.3097 | -0.2023 | +0.0893 | -0.1131 | -0.2093 | +0.0962 |
+| IU-Xray present | 8 | 0/39 (0.00%) | 0/6 (0.00%) | 0 | -0.8906 | -0.8364 | -0.0197 | -0.8561 | -0.4954 | -0.3607 |
+| IU-Xray absent | 8 | 24/40 (60.00%) | 2/7 (28.57%) | 24 | +0.4205 | +0.3627 | +0.0997 | +0.4624 | +0.1110 | +0.3514 |
+| Steps 1–200 present | 430 | 283/1,104 (25.63%) | 41/354 (11.58%) | 88 | -0.2047 | -0.1032 | +0.0356 | -0.0676 | -0.1673 | +0.0997 |
+| Steps 1–200 absent | 586 | 766/2,217 (34.55%) | 89/438 (20.32%) | 144 | -0.1462 | -0.0701 | +0.0417 | -0.0284 | -0.1295 | +0.1011 |
+| Steps 201–400 present | 286 | 403/931 (43.29%) | 45/201 (22.39%) | 232 | -0.0296 | -0.0186 | +0.0621 | +0.0435 | -0.0777 | +0.1212 |
+| Steps 201–400 absent | 372 | 867/1,608 (53.92%) | 90/233 (38.63%) | 224 | +0.0484 | +0.0278 | +0.0175 | +0.0452 | -0.0351 | +0.0803 |
+| Steps 401–600 present | 225 | 303/743 (40.78%) | 43/157 (27.39%) | 160 | -0.0561 | -0.0371 | +0.0342 | -0.0029 | -0.0684 | +0.0655 |
+| Steps 401–600 absent | 378 | 904/1,723 (52.47%) | 85/228 (37.28%) | 232 | +0.0535 | +0.0288 | +0.0355 | +0.0644 | -0.0227 | +0.0870 |
+
+Two separate identities hold in each row. The process mean equals mean product plus covariance. It also equals distinct mean plus repeat shift. Never add the two corrections together. Each score is multiplied by 0.25 divided by the population standard deviation in that prompt plus 0.25. The mean product multiplies the two separate averages. Zero-SD groups have standard deviation at most 1e-12 and receive weight one. The distinct mean averages weighted scores within each case, concept and polarity, then gives those keys equal weight. A positive count requires credit above 1e-6. Unknowns and terminal returns cannot establish whether a policy update was correct.
+
+Local replay /225045038/CausalDDx/outputs/acl_audits/credit_concentration/q9_cvc_no_risk_acl_v3.json. SHA-256 51ab7da99caf8c43f1b9c7a9fac4f0ade076bf94984e6b4bcf9a72be40bc6418.
