@@ -427,3 +427,7 @@ The FEEDBACK/003 replay blocks the 600-step CVC launch. The two original formula
 ## Conservative frozen SFT calibration passes the pilot A replay · 2026-12-16T11:15:08Z
 
 The conservative 1B extension passes all FEEDBACK/003 thresholds on the saved training pilot. Present AUC is 0.79979, absent AUC is 0.94505 and 55 of 378 contradicted present claims receive positive process credit (14.55%, previously 75.40%). The same gate passes when the 20 unlabelled claims without recoverable names keep their old scores. [Details](TASK-004_exp2_claims.md).
+
+## q9_occlusion_acl_v2 step=3 elapsed=0.062h · 2026-12-16T11:16:31Z
+
+Verified the occlusion adapter and 4 optimizer and RNG shards on the common corpus at update 3/600. Peak policy memory reached 41.80 GiB on the reported rank. Elapsed time is 222.8 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
