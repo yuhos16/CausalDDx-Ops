@@ -39,3 +39,11 @@ Unparsed responses remain in the denominator. The Derm7pt diagnosis metric uses 
 Nested stochastic draws use the same prefix and temperature 0.8 at each budget. In a tie the first sampled valid answer wins. Invalid votes are omitted, with all-invalid groups scored as failures.
 
 Verified local step 600 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/step_0000600`.
+
+## Start q9_cvc_acl_v3 vote evaluation · 2026-12-16T20:44:08Z
+
+All eight evaluation ranks are launching for qwen3_5_9b with 16 nested stochastic continuations for each of 720 MedThinkVQA and 395 Derm7pt questions. Conditional retries are disabled for the stochastic samples. Prefix IDs and sampled token IDs stay local for independent verification.
+
+The 70-hour guard is d7_vote_q9_cvc_acl_v3. Adapter SHA-256 is 3ebf2671219eebb18104c9629ace0033a275aec22f45b5dcece66c0fd9f132c4.
+
+Verified local step 600 at `/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/step_0000600`.

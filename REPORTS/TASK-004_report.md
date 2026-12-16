@@ -779,3 +779,7 @@ All eight Qwen policies passed the per-panel <1% first-answer parse threshold. T
 ## Verify q9_outcome_acl_v2 vote endpoints · 2026-12-16T20:43:58Z
 
 The Qwen3.5-9B Outcome-GRPO 600 Maj evaluation verified 17,840 generated responses, 16 shards and 10 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp3_votes.md).
+
+## Start q9_cvc_acl_v3 vote evaluation · 2026-12-16T20:44:08Z
+
+All eight evaluation ranks are launching for qwen3_5_9b with 16 nested stochastic continuations for each of 720 MedThinkVQA and 395 Derm7pt questions. Conditional retries are disabled for the stochastic samples. Prefix IDs and sampled token IDs stay local for independent verification. [Details](TASK-004_exp3_votes.md).
