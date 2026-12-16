@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T06:09:43Z",
+  "last_updated_utc": "2026-12-16T06:13:28Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1584,13 +1584,13 @@
       "started_utc": "2026-12-16T06:04:57Z",
       "phase": "Experiment 1: Derm7pt official 395 zero-shot, five local models",
       "report": "REPORTS/TASK-004_report.md",
-      "derm7pt_zero_rows": 4,
-      "derm7pt_zero_predictions": 6320
+      "derm7pt_zero_rows": 8,
+      "derm7pt_zero_predictions": 12640
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
   "last_step": 0,
-  "current_run": "d7_zs_qwen3_5_4b",
+  "current_run": "d7_zs_medgemma_4b",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -1637,7 +1637,6 @@
     }
   },
   "next_runs": [
-    "d7_zs_medgemma_4b",
     "d7_zs_huatuogpt_vision_2",
     "d7_zs_dermlip",
     "stage1_film_q9"
@@ -2365,7 +2364,7 @@
     "access": "RESOLVED",
     "active_task": "TASK-004",
     "active_status": "IN_PROGRESS",
-    "last_updated_utc": "2026-12-16T06:09:43Z",
+    "last_updated_utc": "2026-12-16T06:13:28Z",
     "report": "REPORTS/TASK-001_derm7pt.md",
     "started_utc": "2026-12-16T04:47:02Z",
     "review_status": "COMPLETED",
@@ -2430,6 +2429,17 @@
           "sha256": "fe480c30ce18ac00b43b773611ac0d6fecc01c893a3342a78b64f14d685390a0"
         },
         "label": "Qwen3.5-9B"
+      },
+      "qwen3_5_4b": {
+        "rows": 4,
+        "predictions": 6320,
+        "prediction_shards": 16,
+        "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+        "review": {
+          "path": "/225045038/CausalDDx/outputs/zero/qwen3_5_4b/derm7pt_review.json",
+          "sha256": "4b8976f4e744b2d4991f89f9f1f4ffd739a545af6436e098964948aa77434659"
+        },
+        "label": "Qwen3.5-4B"
       }
     },
     "combined": {
@@ -2559,6 +2569,17 @@
           "sha256": "fe480c30ce18ac00b43b773611ac0d6fecc01c893a3342a78b64f14d685390a0"
         },
         "label": "Qwen3.5-9B"
+      },
+      "qwen3_5_4b": {
+        "rows": 4,
+        "predictions": 6320,
+        "prediction_shards": 16,
+        "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+        "review": {
+          "path": "/225045038/CausalDDx/outputs/zero/qwen3_5_4b/derm7pt_review.json",
+          "sha256": "4b8976f4e744b2d4991f89f9f1f4ffd739a545af6436e098964948aa77434659"
+        },
+        "label": "Qwen3.5-4B"
       }
     }
   }

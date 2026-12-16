@@ -11,3 +11,7 @@ First evaluate all five zero-shot models on 395 official Derm7pt test cases and 
 ## Derm7pt zero-shot · 2026-12-16T06:09:43Z
 
 Reconciled 1 of 5 models, 6,320 predictions and 4 rows, covering the 395-case official split and all seven findings. [Results and parsing diagnostics](TASK-004_derm7pt.md).
+
+## Derm7pt zero-shot · 2026-12-16T06:13:28Z
+
+Reconciled 2 of 5 models, 12,640 predictions and 8 rows, covering the 395-case official split and all seven findings. [Results and parsing diagnostics](TASK-004_derm7pt.md).
