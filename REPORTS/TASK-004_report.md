@@ -163,3 +163,7 @@ Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at 
 ## q9_sft_acl_v1 step=1400 elapsed=0.417h · 2026-12-16T07:36:04Z
 
 Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 1,400/2,643. Peak policy memory reached 31.27 GiB on the reported rank. Elapsed time is 1501.2 seconds. On the unchanged 697-case development set the token loss at step 1400 is 0.24301. The minimum is 0.20256. The last training interval processed 63.3 examples/s. The planned comparison uses the same final SFT snapshot for every arm. [Details](TASK-004_exp2_policies.md).
+
+## Lock paired illustration protocol and verify 3,767 reconstructed requests · 2026-12-16T07:38:01Z
+
+The Qwen tokenizer and native image processor recovered the literal prompt hashes and expanded lengths of all 395 diagnosis, 2,765 checklist and 607 IU-Xray structured prompts. Both image views were retained. A sample of 29 gray references reproduced the native visual grid. All 280 tests passed for each of four cohort settings. The protocol is fixed before any generation with the new SFT or CVC checkpoint. [Details](TASK-004_exp4_examples.md).
