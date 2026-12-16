@@ -307,3 +307,7 @@ Research workloads only through this snapshot. This includes discovery, model in
 ## Paired test differences
 
 The original and test-exclusion differences are available locally in `outputs/figures/skincon_effects.pdf` and as SVG and PNG. The [plotting script](https://github.com/yuhos16/CausalDDx/blob/722b460/scripts/plot_skin_effects.py) checks the two margins of each answer transition table and reconciles the seen and unseen findings with the pooled counts. Each marker subtracts the matched outcome-only policy. Both reward ranges show lower positive F1 and lower negative specificity on the original and retained cohorts. See the separate [training-side analysis](TASK-002_filtered.md) for the refit.
+
+### Lock the combined Derm7pt controls before fitting · 2026-12-16T05:07:59Z
+
+Verified the 47,688 training examples and the 64,000-group prompt sequence for each planned arm. Additional live validation will cover 182 retained Derm7pt cases. The original fits remain unchanged. [Details and denominators](TASK-002_combined.md).

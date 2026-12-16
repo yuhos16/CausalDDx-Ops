@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-16T05:02:49Z",
+  "last_updated_utc": "2026-12-16T05:07:59Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -2348,7 +2348,7 @@
     "access": "RESOLVED",
     "active_task": "TASK-001",
     "active_status": "IN_PROGRESS",
-    "last_updated_utc": "2026-12-16T04:47:02Z",
+    "last_updated_utc": "2026-12-16T05:07:59Z",
     "report": "REPORTS/TASK-001_derm7pt.md",
     "started_utc": "2026-12-16T04:47:02Z",
     "review_status": "COMPLETED",
@@ -2402,6 +2402,50 @@
       "retrospective_validation_snapshots": 52,
       "stage1_operators": 3
     },
-    "results": {}
+    "results": {},
+    "combined": {
+      "cohort": "derm7pt_v1",
+      "active_status": "PENDING",
+      "active_task": "TASK-002",
+      "current_run": null,
+      "last_step": 0,
+      "resume_checkpoint_path": null,
+      "report": "REPORTS/TASK-002_combined.md",
+      "registered_utc": "2026-12-16T05:07:59Z",
+      "code": "e663638ca65c2b32c11f0c88f4eb64732abe353f",
+      "planned_runs": {
+        "q9_sft_derm7pt_v1": 2238,
+        "q9_outcome_derm7pt_v1": 2000,
+        "q9_occlusion_derm7pt_v1": 2000
+      },
+      "runs": {},
+      "training_plan": {
+        "path": "/225045038/CausalDDx/outputs/combined_training_plan.json",
+        "sha256": "d404e511a11058f34775d037d247aa1ea961c647b12d8935a9bb4bcfb3ef3514"
+      },
+      "answer_review": {
+        "path": "/225045038/CausalDDx/outputs/answer_space_derm7pt_v1/summary.json",
+        "sha256": "80f9c8d09089c2bd5695ef68ca42b79a4dd27cef4f9773fd07b00d0bb32e67cb"
+      },
+      "prompts_sha256": "5348a661418496f20b1bb6f293255a4f168e848688f799bceed4bda71d03018d",
+      "coverage": {
+        "Derm1M": 60252,
+        "SkinCon": 2673,
+        "IU-Xray": 624,
+        "Derm7pt": 451
+      },
+      "live_checks": {
+        "derm7pt": 1274,
+        "skincon": 323
+      },
+      "test_cases": {
+        "derm7pt": 395,
+        "skincon": 646
+      }
+    },
+    "reports": {
+      "TASK-002_combined": "REPORTS/TASK-002_combined.md"
+    },
+    "last_code_revision": "e663638ca65c2b32c11f0c88f4eb64732abe353f"
   }
 }
