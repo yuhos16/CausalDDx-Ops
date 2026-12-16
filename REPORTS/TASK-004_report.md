@@ -907,3 +907,7 @@ Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at 
 ## mg4_sft_acl_v1 step=2400 elapsed=0.803h · 2026-12-16T22:30:11Z
 
 Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 2,400/2,643. Peak policy memory reached 32.57 GiB on the reported rank. Elapsed time is 2892.2 seconds. On the unchanged 697-case development set the token loss at step 2400 is 0.36954. The minimum is 0.23341. The last training interval processed 57.7 examples/s. All matched arms use the same development-selected SFT snapshot. [Details](TASK-004_exp3_medgemma.md).
+
+## mg4_sft_acl_v1 step=2600 elapsed=0.868h · 2026-12-16T22:34:02Z
+
+Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 2,600/2,643. Peak policy memory reached 32.57 GiB on the reported rank. Elapsed time is 3125.4 seconds. On the unchanged 697-case development set the token loss at step 2600 is 0.29016. The minimum is 0.23341. The last training interval processed 63.3 examples/s. All matched arms use the same development-selected SFT snapshot. [Details](TASK-004_exp3_medgemma.md).
