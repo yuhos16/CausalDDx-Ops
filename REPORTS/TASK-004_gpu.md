@@ -1,0 +1,20 @@
+# TASK-004 · Audit eight-card utilization through 2026-12-16T07:49Z
+
+## Audit eight-card utilization through 2026-12-16T07:49Z · 2026-12-16T07:49:51Z
+
+On all eight cards the latest time-weighted hour spans 92.47–92.94% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.54%. The startup and transition periods are included. Continuous low activity and a low hourly mean are different conditions.
+
+| GPU | Mean % | Lowest hour % | Latest hour % | Longest below 70% (s) | Memory % | 10 s series latest hour % | 10 s series longest below 70% (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 78.02 | 65.58 | 92.47 | 380.90 | 56.60 | 92.72 | 390.09 |
+| 1 | 78.56 | 66.15 | 92.94 | 377.90 | 56.52 | 92.50 | 390.09 |
+| 2 | 78.23 | 65.77 | 92.57 | 371.42 | 56.94 | 91.76 | 390.09 |
+| 3 | 78.13 | 65.76 | 92.53 | 371.42 | 56.66 | 92.46 | 390.09 |
+| 4 | 77.99 | 65.54 | 92.61 | 375.90 | 56.25 | 91.43 | 380.09 |
+| 5 | 78.18 | 65.75 | 92.77 | 371.42 | 56.45 | 92.22 | 370.08 |
+| 6 | 78.08 | 65.57 | 92.67 | 369.42 | 56.41 | 92.58 | 370.08 |
+| 7 | 78.20 | 65.98 | 92.54 | 332.39 | 56.39 | 92.34 | 380.09 |
+
+The fine series starts at 2026-12-16T06:00:00Z and ends at 2026-12-16T07:49:50Z. Each sample is weighted by the elapsed interval until the next sample. Exclude gaps above 30 seconds from rolling windows. The largest interval between fine readings was 24.02 seconds. The 1 s sampler restarted shortly after 07:45 UTC. The independent 10 s series recorded eight utilization readings in each of the intervening samples at 07:45:05 and 07:45:15 UTC, ranging from 89% to 100%. We retain the two records separately. Hardware activity does not measure model throughput or clinical quality.
+
+The raw counters remain local. The aggregate SHA-256 is 6f77f0a1cad95cf7e130cf31cc1ad3e749a257dd64f0030ceceb2a95f83ae79a.

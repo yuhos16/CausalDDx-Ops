@@ -187,3 +187,7 @@ Two auxiliary foreground shells exited with status 143 (SIGTERM) between the 1,7
 ## q9_sft_acl_v1 step=2000 elapsed=0.592h · 2026-12-16T07:46:32Z
 
 Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 2,000/2,643. Peak policy memory reached 31.27 GiB on the reported rank. Elapsed time is 2130.5 seconds. On the unchanged 697-case development set the token loss at step 2000 is 0.27204. The minimum is 0.20256. The last training interval processed 63.9 examples/s. The planned comparison uses the same final SFT snapshot for every arm. [Details](TASK-004_exp2_policies.md).
+
+## Audit eight-card utilization through 2026-12-16T07:49Z · 2026-12-16T07:49:51Z
+
+On all eight cards the latest time-weighted hour spans 92.47–92.94% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.54%. The startup and transition periods are included. Continuous low activity and a low hourly mean are different conditions. [Details](TASK-004_gpu.md).
