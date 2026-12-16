@@ -279,3 +279,7 @@ Four generation ranks and four ZeRO-2 optimizer ranks started outcome using qwen
 ## q9_outcome_acl_v2 step=3 elapsed=0.060h · 2026-12-16T08:48:16Z
 
 Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 3/600. Peak policy memory reached 41.80 GiB on the reported rank. Elapsed time is 215.4 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
+
+## Fix the development specificity rule before any CVC pilot · 2026-12-16T08:51:21Z
+
+Both 32-step development runs use a malignant false-negative cost magnitude of 0.5. Compare the original four-component mean of positive F1 and negative specificity from SkinCon and the Derm7pt checklist. Keep the higher mean and choose the conservative A on ties. Both use exactly the first 1,024 scheduled training prompts. No clinical test metrics participate in this decision. [Details](TASK-004_exp2_policies.md).

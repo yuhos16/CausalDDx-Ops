@@ -338,3 +338,11 @@ These diagnostics are training means.
 SkinCon development accuracy was 89.78%, positive F1 88.89% and negative specificity 90.29% on 323 prompts with 0 unparsed.
 
 Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/step_0000003`.
+
+## Fix the development specificity rule before any CVC pilot · 2026-12-16T08:51:21Z
+
+Both 32-step development runs use a malignant false-negative cost magnitude of 0.5. Compare the original four-component mean of positive F1 and negative specificity from SkinCon and the Derm7pt checklist. Keep the higher mean and choose the conservative A on ties. Both use exactly the first 1,024 scheduled training prompts. No clinical test metrics participate in this decision.
+
+The extra development panel measures sensitivity and specificity directly and via the diagnosis mapping. If the selected pilot correctly identifies fewer than 68 of 97 known benign lesions in the direct question, lower the penalty to 0.25. Only in this case repeat the winning configuration from SFT on the same 32 steps to isolate the penalty change. Report the measured effect and retain 0.25 even if the check cannot restore specificity. The 63 malignant cases remain in the sensitivity denominator. All new development panels must have strictly less than 1% invalid first responses.
+
+The revised endpoint replay excluded the 200-update reference. It verified 45 existing public rows, 136 generated shards, 106,742 predictions and 33,773 probe edits. The five-table preview agrees with all 90 printed decimals. Local regeneration and version checks now cover the selected SFT adapter and all 600-step endpoints.
