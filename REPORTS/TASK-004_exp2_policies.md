@@ -440,3 +440,24 @@ These diagnostics are training means.
 SkinCon development accuracy was 89.16%, positive F1 88.37% and negative specificity 88.57% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 65.22% and negative specificity was 89.74% on 1,274 decisions from 182 cases, with 0 unparsed. The 70-hour guard returned zero and the final step matches the exported state.
 
 Verified local step 600 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/step_0000600`.
+
+## Local import collision in the supplementary training audit · 2026-12-16T10:05:30Z
+
+The supplementary, training-only CVC claim audit hit an import collision in its local test before the pilots. The environment resolves the package name scripts to /225045038/verl/scripts/__init__.py. The active eight-way Outcome clinical evaluation continues unaffected. I will import the audit module from the explicit project script directory and repeat the checks.
+
+~~~
+
+======================================================= ERRORS ========================================================
+______________________________________ ERROR collecting tests/test_acl_claims.py ______________________________________
+ImportError while importing test module '/225045038/CausalDDx/tests/test_acl_claims.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../miniconda3/envs/verl/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_acl_claims.py:17: in <module>
+    from scripts.audit_acl_claims import summarize, verify_step
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'scripts.audit_acl_claims'
+~~~

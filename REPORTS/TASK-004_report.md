@@ -319,3 +319,7 @@ Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus
 ## Start q9_outcome_acl_v2 clinical evaluation · 2026-12-16T09:59:13Z
 
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-004_exp2_clinical.md).
+
+## Local import collision in the supplementary training audit · 2026-12-16T10:05:30Z
+
+The supplementary, training-only CVC claim audit hit an import collision in its local test before the pilots. The environment resolves the package name scripts to /225045038/verl/scripts/__init__.py. The active eight-way Outcome clinical evaluation continues unaffected. I will import the audit module from the explicit project script directory and repeat the checks. [Details](TASK-004_exp2_policies.md).
