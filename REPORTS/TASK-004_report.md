@@ -935,3 +935,7 @@ The MedGemma-4B SFT-Only evaluation verified 78,302 generated responses, 56 shar
 ## Start mg4_outcome_acl_v2 · 2026-12-16T22:53:08Z
 
 Four generation ranks and four ZeRO-2 optimizer ranks started outcome using medgemma_4b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 4,864 padded tokens per minibatch. The length cap and optimizer batch are unchanged. [Details](TASK-004_exp3_medgemma.md).
+
+## mg4_outcome_acl_v2 step=3 elapsed=0.079h · 2026-12-16T22:58:11Z
+
+Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 3/600. Peak policy memory reached 29.41 GiB on the reported rank. Elapsed time is 285.9 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Prompt order SHA-256 is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. All four queued rollouts are saved. [Details](TASK-004_exp3_medgemma.md).

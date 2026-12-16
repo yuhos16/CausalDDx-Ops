@@ -154,3 +154,24 @@ The evaluation ID mg4_sft_acl_v2 points to mg4_sft_acl_v1 at update 2,643, with 
 Four generation ranks and four ZeRO-2 optimizer ranks started outcome using medgemma_4b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 4,864 padded tokens per minibatch. The length cap and optimizer batch are unchanged.
 
 Pinned schedule SHA-256 is 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be. Six hundred updates expose 2,400 Derm7pt diagnoses, 2,400 checklist questions, 3,600 SkinCon findings, 3,600 binary risk decisions, 3,600 choices, 2,400 additional open diagnoses and 1,200 explicit radiographic findings. Diagnostic exposures include 931 nevi, 606 melanomas, 279 basal cell carcinomas, 228 seborrheic keratoses and 356 other cases counted with multiplicity.
+
+## mg4_outcome_acl_v2 step=3 elapsed=0.079h · 2026-12-16T22:58:11Z
+
+Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 3/600. Peak policy memory reached 29.41 GiB on the reported rank. Elapsed time is 285.9 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Prompt order SHA-256 is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. All four queued rollouts are saved.
+
+These diagnostics are training means.
+
+| Quantity | Mean |
+| --- | ---: |
+| rollout_acc | 0.787760 |
+| valid_fraction | 1.000000 |
+| n_informative | 10.333333 |
+| kl | 0.000041 |
+| clip_fraction | 0.000185 |
+| step_s | 7.697962 |
+| logp_gap | 0.001497 |
+| n_generated | 15537.666667 |
+
+SkinCon development accuracy was 87.31%, positive F1 86.29% and negative specificity 87.43% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 45.61% and negative specificity was 91.99% on 1,274 decisions from 182 cases, with 0 unparsed.
+
+Verified local step 3 at `/225045038/CausalDDx/checkpoints/mg4_outcome_acl_v2/step_0000003`.
