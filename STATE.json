@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T20:32:57Z",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/step_0000600",
+  "last_updated_utc": "2026-12-16T20:33:10Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1589,8 +1589,8 @@
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
-  "last_step": 0,
-  "current_run": "q9_vgrefine_acl_v2",
+  "last_step": 600,
+  "current_run": "q9_outcome_acl_v2",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -3005,7 +3005,7 @@
       "q9_outcome_acl_v2": {
         "registered_utc": "2026-12-16T08:44:28Z",
         "revision": "f82726d590e44000d437c96ab18ef73fec5bddd3",
-        "updated_utc": "2026-12-16T10:11:46Z",
+        "updated_utc": "2026-12-16T20:33:10Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-16T08:44:26.900827+00:00",
@@ -3081,7 +3081,8 @@
             "vvi_explicit_fn": 20,
             "vvi_invalid": 0
           }
-        }
+        },
+        "vote_guard": "/225045038/CausalDDx/checkpoints/d7_vote_q9_outcome_acl_v2/RESUME_STATE.json"
       },
       "q9_cvc_pilot_a_acl_v2": {
         "registered_utc": "2026-12-16T10:11:58Z",

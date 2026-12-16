@@ -755,3 +755,7 @@ All reported training arms used the same ordered 19,200 prompts and 153,600 samp
 ## Verify q9_vgrefine_acl_v2 vg endpoints · 2026-12-16T20:32:57Z
 
 The Qwen3.5-9B VGRefine (SFT) evaluation verified 78,302 generated responses, 56 shards and 16 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_external.md).
+
+## Start q9_outcome_acl_v2 vote evaluation · 2026-12-16T20:33:10Z
+
+All eight evaluation ranks are launching for qwen3_5_9b with 16 nested stochastic continuations for each of 720 MedThinkVQA and 395 Derm7pt questions. Conditional retries are disabled for the stochastic samples. Prefix IDs and sampled token IDs stay local for independent verification. [Details](TASK-004_exp3_votes.md).
