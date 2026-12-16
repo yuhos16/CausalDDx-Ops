@@ -171,3 +171,7 @@ The Qwen tokenizer and native image processor recovered the literal prompt hashe
 ## q9_sft_acl_v1 step=1600 elapsed=0.475h · 2026-12-16T07:39:30Z
 
 Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 1,600/2,643. Peak policy memory reached 31.27 GiB on the reported rank. Elapsed time is 1708.8 seconds. On the unchanged 697-case development set the token loss at step 1600 is 0.29048. The minimum is 0.20256. The last training interval processed 63.3 examples/s. The planned comparison uses the same final SFT snapshot for every arm. [Details](TASK-004_exp2_policies.md).
+
+## q9_sft_acl_v1 step=1762 elapsed=0.522h · 2026-12-16T07:42:21Z
+
+Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 1,762/2,643. Peak policy memory reached 31.27 GiB on the reported rank. Elapsed time is 1878.3 seconds. On the unchanged 697-case development set the token loss at step 1762 is 0.23554. The minimum is 0.20256. The last training interval processed 62.0 examples/s. The planned comparison uses the same final SFT snapshot for every arm. [Details](TASK-004_exp2_policies.md).
