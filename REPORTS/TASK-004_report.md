@@ -63,3 +63,7 @@ The frozen qwen3_5_9b decoder crossed the present/absent boundary on 99.97% of i
 ## Validation exposes a same-direction decoder shortcut · 2026-12-16T06:40:25Z
 
 The frozen validation probes show 98.55% seen flips and 96.84% co-occurring preservation on SkinCon, and 98.57% flips with 98.47% preservation on Derm7pt. Novel SkinCon queries flip 17.06% with positive matched margins. However the Derm7pt decoder flips on 738 of 739 originally correct target queries and 739 of 739 cyclic same-direction controls. This fails to establish concept specificity in the actual decoder. No official test results have been used for selection. [Details](TASK-004_exp1_stage1_fix.md).
+
+## q9_film_acl_v1 val independent probe gate passed · 2026-12-16T06:42:45Z
+
+The independent val audit of Qwen3.5-9B covers 16,778 edits. The seen flip rates are 98.55% on SkinCon and 98.57% on Derm7pt. Held-out SkinCon flip is 17.06%. The independent probe gate passed. This is a validation diagnostic. [Details](TASK-004_exp1_stage1_fix.md).
