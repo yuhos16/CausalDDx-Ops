@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-16T04:06:57Z",
+  "last_updated_utc": "2026-12-16T04:28:29Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -39,7 +39,7 @@
         {
           "source": "Derm7pt",
           "status": "BLOCKED",
-          "reason": "HTTP 401 Unauthorized for official release",
+          "reason": "Release available. Candidate image overlaps require review before evaluation or refitting.",
           "recheck": {
             "utc": "2026-12-15T17:17:39Z",
             "status": "BLOCKED",
@@ -60,7 +60,8 @@
             "page": "curl: (60) SSL certificate problem: unable to get local issuer certificate",
             "archive": "curl: (28) Connection timeout after 12001 ms",
             "details": "REPORTS/TASK-001_report.md"
-          }
+          },
+          "access_resolved_utc": "2026-12-16T04:28:29Z"
         },
         {
           "source": "SkinCon patient identifiers",
@@ -593,7 +594,8 @@
         {
           "source": "Derm7pt",
           "status": "BLOCKED",
-          "reason": "HTTP 401 Unauthorized for official release"
+          "reason": "Release available. Candidate image overlaps require review before evaluation or refitting.",
+          "access_resolved_utc": "2026-12-16T04:28:29Z"
         },
         {
           "source": "SkinCon patient identifiers",
@@ -666,7 +668,8 @@
         {
           "source": "Derm7pt",
           "status": "BLOCKED",
-          "reason": "HTTP 401 Unauthorized for official release"
+          "reason": "Release available. Candidate image overlaps require review before evaluation or refitting.",
+          "access_resolved_utc": "2026-12-16T04:28:29Z"
         },
         {
           "source": "SkinCon patient identifiers",
@@ -2319,5 +2322,31 @@
     "active_status": "COMPLETED",
     "last_updated_utc": "2026-12-15T22:01:48Z",
     "completed_utc": "2026-12-15T22:01:48Z"
+  },
+  "derm7pt_followup": {
+    "source": {
+      "archive_sha256": "e1c92eeef6bc22973dce611ad42ede5d94f39000af6243911d338086550354cf",
+      "archive_bytes": 159200586,
+      "extracted_bytes": 163237832,
+      "files": 2020,
+      "images": 2013,
+      "cases": 1011,
+      "unique_referenced_images": 2013,
+      "same_path_pairs": 9,
+      "splits": {
+        "train": 413,
+        "valid": 203,
+        "test": 395
+      },
+      "location": "/225045038/Dataset/Derm7pt",
+      "link": "/225045038/CausalDDx/data/Derm7pt",
+      "manifest_sha256": "7013008b902d4869a0ab7937b6ad297c9bce4568998f8ac8fc4822fe52012078"
+    },
+    "access": "RESOLVED",
+    "active_task": "TASK-001",
+    "active_status": "BLOCKED",
+    "reason": "ValueError: 299 possible train/holdout matches, reconcile before rebuilding",
+    "last_updated_utc": "2026-12-16T04:28:29Z",
+    "report": "REPORTS/TASK-001_derm7pt.md"
   }
 }

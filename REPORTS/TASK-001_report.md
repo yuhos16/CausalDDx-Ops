@@ -1,5 +1,7 @@
 # TASK-001 · Bootstrap and zero-shot evaluation
 
+**Derm7pt update · 2026-12-16T04:28:29Z** — The authorized release is now on the server. See the [source checks and overlap review](TASK-001_derm7pt.md). Previous portal errors are historical.
+
 ## Cross-split image review · 2026-12-15T08:19:29Z
 
 **The unfiltered cohorts have evidence of image overlap.** The extended local feature search supersedes the first fixed-crop screen. There are 335 distinct pairs with geometric support, involving 274 training and 310 held-out paths. We also retained one unresolved grid candidate. Shared illustrations or templates may account for some matches. No patient identifier was recovered.
