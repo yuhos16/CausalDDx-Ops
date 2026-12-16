@@ -307,3 +307,7 @@ The code repository now points to the [ACL experiment matrix](https://github.com
 ## q9_outcome_acl_v2 step=400 elapsed=0.846h · 2026-12-16T09:35:28Z
 
 Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 400/600. Peak policy memory reached 42.57 GiB on the reported rank. Elapsed time is 3047.1 seconds. The run has sampled 12,800 prompts and 102,400 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
+
+## Audit eight-card utilization through 2026-12-16T09:55Z · 2026-12-16T09:55:44Z
+
+On all eight cards the latest time-weighted hour spans 88.39–91.21% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.54%. The startup and transition periods are included. Continuous low activity and a low hourly mean are different conditions. [Details](TASK-004_gpu.md).
