@@ -331,3 +331,7 @@ The import issue is resolved by using the project's script directory explicitly.
 ## Verify q9_outcome_acl_v2 clinical endpoints · 2026-12-16T10:11:46Z
 
 The Qwen3.5-9B Outcome-GRPO 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_clinical.md).
+
+## Start q9_cvc_pilot_a_acl_v2 · 2026-12-16T10:11:58Z
+
+Four generation ranks and four ZeRO-2 optimizer ranks started cvc using qwen3_5_9b SFT update 2643. The development pilot uses 32 updates, 1,024 prompts and 8,192 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 3,968 padded tokens per minibatch. The length cap and optimizer batch are unchanged. The frozen verifier is q9_film_acl_v2 with domain_aligned evidence. Beta 0.25, tau 1.5, flip weight 0.25, gating kappa 3 and FN cost 0.5 apply subject to the named ablation. [Details](TASK-004_exp2_policies.md).
