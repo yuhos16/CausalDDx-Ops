@@ -615,3 +615,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoi
 ## Training claim replay for q9_nogate3 · 2026-12-16T16:26:59Z
 
 This post-update check uses explicit training annotations. No clinical test labels or development scores participate. The policy, pilot ranking and final adapter selection are unaffected. Positive credit for contradicted claims is a failure mode. A missing label cannot establish falsity. Derm1M supplies only positive annotations. The AUC excludes unknowns and gives half credit for ties. A dash means that only one class or no labels were available. Counts include repeated observations from the same image. [Details](TASK-004_exp2_claims.md).
+
+## Isolate the process contribution for q9_nogate3 · 2026-12-16T16:27:25Z
+
+After scaling within each prompt, 841/2,694 (31.22%) of contradicted present claims and 2,057/4,576 (44.95%) of contradicted absent claims in q9_cvc_no_gate_flip_acl_v3 receive positive process credit. These are local terms on observation spans. The sign of the entire policy update also depends on terminal rewards, gating and the policy objective. [Details](TASK-004_exp2_claims.md).

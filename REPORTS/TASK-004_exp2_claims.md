@@ -279,3 +279,26 @@ Verified all 600 updates on four policy ranks. The replay matched the question s
 | Steps 401 to 600 | 82,688 | 86.84 | 46,635/52,916 (88.13%) | 911/1,984 (45.92%) | 23,841/27,788 (85.80%) |
 
 Local summary at /225045038/CausalDDx/outputs/acl_audits/claims/q9_cvc_no_gate_flip_acl_v3.json. SHA-256 d48c95ed6e2495016b2341f32e2b157f1dee3788bf27711891c482b62f344dee.
+
+## Isolate the process contribution for q9_nogate3 · 2026-12-16T16:27:25Z
+
+After scaling within each prompt, 841/2,694 (31.22%) of contradicted present claims and 2,057/4,576 (44.95%) of contradicted absent claims in q9_cvc_no_gate_flip_acl_v3 receive positive process credit. These are local terms on observation spans. The sign of the entire policy update also depends on terminal rewards, gating and the policy objective.
+
+This descriptive replay follows the first pilot. The v3 runs divide by the group standard deviation plus 0.25 and never subtract the group mean. The earlier pilots used subtraction. It applies the training function with a zero terminal reward to isolate the process contribution, retaining all unlabeled observations in their original groups. Absolute values at most 1e-6 count as ties. No results from this analysis enter the selector.
+
+### q9_cvc_no_gate_flip_acl_v3
+
+The step coefficient is 0.25. In 1,504 prompts with both true and false observations, the average process contribution favored the true claims in 1,292, favored contradicted claims in 198 and tied in 14. The mean within-prompt difference was +0.2236.
+
+| Claims | Positive raw on false | Positive process on false | Mean on false | Positive process on true | Mean on true | Positive process on unknown |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Occurrences | 2,898/7,270 (39.86%) | 2,898/7,270 (39.86%) | +0.0047 | 138,593/161,722 (85.70%) | +0.4847 | 61,873/79,788 (77.55%) |
+| One per case, concept and polarity | 196/961 (20.40%) | 196/961 (20.40%) | -0.1320 | 13,512/18,281 (73.91%) | +0.3497 | 17,483/28,353 (61.66%) |
+| present | 841/2,694 (31.22%) | 841/2,694 (31.22%) | -0.0232 | 57,341/74,858 (76.60%) | +0.2877 | 61,841/79,721 (77.57%) |
+| absent | 2,057/4,576 (44.95%) | 2,057/4,576 (44.95%) | +0.0211 | 81,252/86,864 (93.54%) | +0.6546 | 32/67 (47.76%) |
+| Derm1M | — | — | — | 40,555/53,902 (75.24%) | +0.2321 | 61,829/79,696 (77.58%) |
+| Derm7pt | 2,285/6,190 (36.91%) | 2,285/6,190 (36.91%) | -0.0181 | 62,491/70,500 (88.64%) | +0.4849 | 44/92 (47.83%) |
+| IU-Xray | 24/72 (33.33%) | 24/72 (33.33%) | -0.1069 | 8,795/9,528 (92.31%) | +0.8618 | — |
+| SkinCon | 589/1,008 (58.43%) | 589/1,008 (58.43%) | +0.1528 | 26,752/27,792 (96.26%) | +0.8449 | — |
+
+Local summary at /225045038/CausalDDx/outputs/acl_audits/claim_credit/q9_cvc_no_gate_flip_acl_v3.json. SHA-256 34720930a03b693de8bc1b847116ce91dca8c081807a563dba8405e18122b93a.

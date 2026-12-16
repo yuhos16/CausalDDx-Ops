@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_no_gate_flip_acl_v3/step_0000600",
-  "last_updated_utc": "2026-12-16T16:26:59Z",
+  "last_updated_utc": "2026-12-16T16:27:25Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3804,7 +3804,15 @@
         "claims": 248780,
         "auc": 0.8575389437887255,
         "contradicted": 7270,
-        "rewarded_errors": 2898
+        "rewarded_errors": 2898,
+        "credit_sha256": "34720930a03b693de8bc1b847116ce91dca8c081807a563dba8405e18122b93a",
+        "rewarded_process_errors": 2898,
+        "mixed": {
+          "n": 1504,
+          "correct_higher": 1292,
+          "incorrect_higher": 198,
+          "mean": 0.2236365150754917
+        }
       }
     },
     "feedback003": {
