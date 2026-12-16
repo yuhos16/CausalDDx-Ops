@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T14:51:02Z",
+  "last_updated_utc": "2026-12-16T14:51:20Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3359,7 +3359,7 @@
       "q9_cvc_acl_v3": {
         "registered_utc": "2026-12-16T11:23:48Z",
         "revision": "067e28974ced65ef41f85fde0fc1e795ef5e0c37",
-        "updated_utc": "2026-12-16T13:17:35Z",
+        "updated_utc": "2026-12-16T14:51:20Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-16T11:23:46.379781+00:00",
@@ -3453,6 +3453,10 @@
         "initial_paired": {
           "local": "/225045038/CausalDDx/outputs/acl_paper/q9_initial.json",
           "sha256": "5bd03031b96701e9e47a31dc3804cffbec41ab21d9b93a3d3ac65dee0108764a"
+        },
+        "core_paired": {
+          "local": "/225045038/CausalDDx/outputs/acl_paper/q9_core.json",
+          "sha256": "25533746ab6d27f5c6d3231f825053420e234a90bbe0658a04ca2134c2a21cdd"
         }
       },
       "q9_cvc_no_gate_flip_acl_v3": {

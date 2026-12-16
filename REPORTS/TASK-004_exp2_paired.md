@@ -56,3 +56,137 @@ For Qwen, CVC versus Outcome changed five-way Derm7pt balanced accuracy by +6.02
 | seborrheic keratosis | 19 | 6 | 9 | 2 | 5 | 3 | 0 | +3.16 |
 
 The class breakdown and the interval on macro F1 follow the initial paired comparison. Support counts the true class. Calls count all responses with that label. Each contribution is the paired recall change divided by five. The missing Outcome answer remains an error. The 10,000 paired resamples preserve true strata and keep both predicted labels including invalid responses. The unadjusted 95% intervals omit training variability. Every originally reported metric and interval was unchanged on replay. The complete class report is local at /225045038/CausalDDx/outputs/acl_paper/q9_split.json with SHA-256 886870fca87c0ee7a311e96d1f24e10d367d44cf9a151fd36d79f13986519081.
+
+## Audit Qwen3.5-9B core paired comparisons · 2026-12-16T14:51:20Z
+
+Paired contrasts use the first unconstrained structured generation on Qwen3.5-9B. The comparison policy is CausalDDx after 600 updates. Every clinical prompt hash matched. Every reference and comparison point was checked against the original scores. Differences are CVC minus comparator in percentage points. Intervals are unadjusted 95% paired percentiles with 10,000 replicates and seed 2027.
+
+### SFT-Only
+
+| Dataset | Metric | Queries | Units | Base % | CVC % | Difference [95% CI] |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Accuracy | 395 | 395 | 70.89 | 75.95 | +5.06 [+2.03, +8.10] |
+| Derm7pt | Balanced accuracy | 395 | 395 | 44.28 | 63.22 | +18.94 [+11.45, +26.56] |
+| Derm7pt | Macro F1 | 395 | 395 | 44.54 | 61.41 | +16.87 [+9.32, +24.29] |
+| Derm7pt | Melanoma recall | 395 | 395 | 53.47 | 56.44 | +2.97 [-2.97, +8.91] |
+| Derm7pt_findings | Positive F1 | 2765 | 395 | 47.87 | 57.31 | +9.44 [+6.53, +12.57] |
+| Derm7pt_findings | Negative specificity | 2765 | 395 | 97.53 | 93.71 | -3.82 [-4.77, -2.96] |
+| SkinCon | Positive F1 | 31008 | 644 | 62.30 | 62.18 | -0.12 [-0.74, +0.52] |
+| SkinCon | Negative specificity | 31008 | 644 | 94.42 | 94.08 | -0.35 [-0.48, -0.21] |
+| SkinCon_seen | Positive F1 | 24548 | 644 | 64.52 | 64.69 | +0.17 [-0.42, +0.77] |
+| SkinCon_seen | Negative specificity | 24548 | 644 | 93.42 | 93.20 | -0.22 [-0.37, -0.07] |
+| SkinCon_unseen | Positive F1 | 6460 | 644 | 30.95 | 31.63 | +0.68 [-2.27, +3.83] |
+| SkinCon_unseen | Negative specificity | 6460 | 644 | 98.06 | 97.25 | -0.81 [-1.05, -0.59] |
+| DDI | Accuracy | 656 | 656 | 50.91 | 59.76 | +8.84 [+5.49, +12.35] |
+| DDI | Balanced accuracy | 656 | 656 | 59.23 | 62.75 | +3.52 [-0.00, +7.00] |
+| DDI | Malignant recall | 656 | 656 | 76.61 | 69.01 | -7.60 [-13.61, -1.89] |
+| DDI-V-VI | Accuracy | 207 | 207 | 46.86 | 58.94 | +12.08 [+6.28, +18.36] |
+| DDI-V-VI | Balanced accuracy | 207 | 207 | 55.23 | 57.27 | +2.04 [-4.43, +8.08] |
+| DDI-V-VI | Malignant recall | 207 | 207 | 70.83 | 54.17 | -16.67 [-28.00, -6.89] |
+| Fitzpatrick17k | Accuracy | 3000 | 3000 | 74.77 | 78.93 | +4.17 [+2.77, +5.53] |
+| Fitzpatrick17k | Balanced accuracy | 3000 | 3000 | 74.77 | 78.93 | +4.17 [+2.78, +5.51] |
+| Fitzpatrick17k | Malignant recall | 3000 | 3000 | 73.07 | 72.47 | -0.60 [-2.63, +1.40] |
+| MedThinkVQA | Accuracy | 720 | 720 | 42.64 | 45.14 | +2.50 [+0.83, +4.17] |
+| IU-Xray | Positive F1 | 607 | 338 | 86.67 | 86.02 | -0.65 [-4.48, +2.98] |
+| IU-Xray | Negative specificity | 607 | 338 | 100.00 | 99.64 | -0.36 [-0.91, +0.00] |
+
+| Diagnosis | Support | Base calls | CVC calls | Base correct | CVC correct | Gained | Lost | Recall difference [95% CI] | Contribution to BAcc in pp |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| basal cell carcinoma | 16 | 20 | 30 | 8 | 12 | 5 | 1 | +25.00 [+0.00, +50.00] | +5.00 |
+| nevus | 219 | 287 | 243 | 209 | 199 | 0 | 10 | -4.57 [-7.31, -1.83] | -0.91 |
+| melanoma | 101 | 76 | 73 | 54 | 57 | 6 | 3 | +2.97 [-2.97, +8.91] | +0.59 |
+| other | 40 | 12 | 40 | 9 | 27 | 18 | 0 | +45.00 [+30.00, +60.00] | +9.00 |
+| seborrheic keratosis | 19 | 0 | 9 | 0 | 5 | 5 | 0 | +26.32 [+10.53, +47.37] | +5.26 |
+
+The class breakdown and macro F1 interval were added after the first Outcome comparison. Each contribution is the change in recall divided by five. Gained and lost count paired changes in correctness. Rare diagnoses have small denominators. The macro F1 interval resamples joint predictions within true class, retaining false positives and invalid answers.
+
+### Outcome-GRPO 600
+
+| Dataset | Metric | Queries | Units | Base % | CVC % | Difference [95% CI] |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Accuracy | 395 | 395 | 74.94 | 75.95 | +1.01 [-1.01, +3.04] |
+| Derm7pt | Balanced accuracy | 395 | 395 | 57.20 | 63.22 | +6.02 [+1.75, +10.98] |
+| Derm7pt | Macro F1 | 395 | 395 | 55.76 | 61.41 | +5.66 [+0.98, +10.94] |
+| Derm7pt | Melanoma recall | 395 | 395 | 60.40 | 56.44 | -3.96 [-9.90, +0.99] |
+| Derm7pt_findings | Positive F1 | 2765 | 395 | 61.98 | 57.31 | -4.66 [-7.33, -2.21] |
+| Derm7pt_findings | Negative specificity | 2765 | 395 | 89.21 | 93.71 | +4.50 [+3.44, +5.59] |
+| SkinCon | Positive F1 | 31008 | 644 | 62.85 | 62.18 | -0.67 [-1.16, -0.17] |
+| SkinCon | Negative specificity | 31008 | 644 | 94.42 | 94.08 | -0.34 [-0.45, -0.24] |
+| SkinCon_seen | Positive F1 | 24548 | 644 | 65.59 | 64.69 | -0.90 [-1.38, -0.42] |
+| SkinCon_seen | Negative specificity | 24548 | 644 | 93.58 | 93.20 | -0.38 [-0.51, -0.26] |
+| SkinCon_unseen | Positive F1 | 6460 | 644 | 28.28 | 31.63 | +3.35 [+0.27, +6.78] |
+| SkinCon_unseen | Negative specificity | 6460 | 644 | 97.44 | 97.25 | -0.19 [-0.38, +0.00] |
+| DDI | Accuracy | 656 | 656 | 61.74 | 59.76 | -1.98 [-4.57, +0.61] |
+| DDI | Balanced accuracy | 656 | 656 | 64.85 | 62.75 | -2.10 [-5.16, +0.80] |
+| DDI | Malignant recall | 656 | 656 | 71.35 | 69.01 | -2.34 [-7.55, +2.63] |
+| DDI-V-VI | Accuracy | 207 | 207 | 59.42 | 58.94 | -0.48 [-5.31, +4.35] |
+| DDI-V-VI | Balanced accuracy | 207 | 207 | 59.04 | 57.27 | -1.77 [-8.17, +4.57] |
+| DDI-V-VI | Malignant recall | 207 | 207 | 58.33 | 54.17 | -4.17 [-15.79, +7.41] |
+| Fitzpatrick17k | Accuracy | 3000 | 3000 | 77.67 | 78.93 | +1.27 [+0.30, +2.23] |
+| Fitzpatrick17k | Balanced accuracy | 3000 | 3000 | 77.67 | 78.93 | +1.27 [+0.28, +2.24] |
+| Fitzpatrick17k | Malignant recall | 3000 | 3000 | 70.20 | 72.47 | +2.27 [+0.73, +3.79] |
+| MedThinkVQA | Accuracy | 720 | 720 | 43.33 | 45.14 | +1.81 [+0.42, +3.19] |
+| IU-Xray | Positive F1 | 607 | 338 | 86.02 | 86.02 | +0.00 [+0.00, +0.00] |
+| IU-Xray | Negative specificity | 607 | 338 | 99.64 | 99.64 | +0.00 [+0.00, +0.00] |
+
+| Diagnosis | Support | Base calls | CVC calls | Base correct | CVC correct | Gained | Lost | Recall difference [95% CI] | Contribution to BAcc in pp |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| basal cell carcinoma | 16 | 29 | 30 | 11 | 12 | 1 | 0 | +6.25 [+0.00, +18.75] | +1.25 |
+| nevus | 219 | 247 | 243 | 200 | 199 | 1 | 2 | -0.46 [-2.28, +0.91] | -0.09 |
+| melanoma | 101 | 79 | 73 | 61 | 57 | 2 | 6 | -3.96 [-9.90, +0.99] | -0.79 |
+| other | 40 | 33 | 40 | 22 | 27 | 5 | 0 | +12.50 [+2.50, +22.50] | +2.50 |
+| seborrheic keratosis | 19 | 6 | 9 | 2 | 5 | 3 | 0 | +15.79 [+0.00, +31.58] | +3.16 |
+
+The class breakdown and macro F1 interval were added after the first Outcome comparison. Each contribution is the change in recall divided by five. Gained and lost count paired changes in correctness. Rare diagnoses have small denominators. The macro F1 interval resamples joint predictions within true class, retaining false positives and invalid answers.
+
+### Occlusion-VPMI-GRPO 600
+
+| Dataset | Metric | Queries | Units | Base % | CVC % | Difference [95% CI] |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Accuracy | 395 | 395 | 74.43 | 75.95 | +1.52 [-1.27, +4.30] |
+| Derm7pt | Balanced accuracy | 395 | 395 | 58.30 | 63.22 | +4.93 [-1.64, +11.66] |
+| Derm7pt | Macro F1 | 395 | 395 | 57.49 | 61.41 | +3.92 [-1.26, +9.46] |
+| Derm7pt | Melanoma recall | 395 | 395 | 63.37 | 56.44 | -6.93 [-13.86, -0.99] |
+| Derm7pt_findings | Positive F1 | 2765 | 395 | 64.94 | 57.31 | -7.63 [-11.09, -4.41] |
+| Derm7pt_findings | Negative specificity | 2765 | 395 | 82.09 | 93.71 | +11.62 [+10.05, +13.21] |
+| SkinCon | Positive F1 | 31008 | 644 | 57.85 | 62.18 | +4.33 [+3.64, +5.03] |
+| SkinCon | Negative specificity | 31008 | 644 | 92.08 | 94.08 | +2.00 [+1.82, +2.18] |
+| SkinCon_seen | Positive F1 | 24548 | 644 | 60.83 | 64.69 | +3.86 [+3.17, +4.54] |
+| SkinCon_seen | Negative specificity | 24548 | 644 | 91.23 | 93.20 | +1.97 [+1.78, +2.17] |
+| SkinCon_unseen | Positive F1 | 6460 | 644 | 28.37 | 31.63 | +3.26 [+0.24, +6.12] |
+| SkinCon_unseen | Negative specificity | 6460 | 644 | 95.15 | 97.25 | +2.10 [+1.73, +2.48] |
+| DDI | Accuracy | 656 | 656 | 62.20 | 59.76 | -2.44 [-5.34, +0.46] |
+| DDI | Balanced accuracy | 656 | 656 | 63.26 | 62.75 | -0.51 [-3.65, +2.78] |
+| DDI | Malignant recall | 656 | 656 | 65.50 | 69.01 | +3.51 [-1.80, +8.98] |
+| DDI-V-VI | Accuracy | 207 | 207 | 60.39 | 58.94 | -1.45 [-7.25, +4.35] |
+| DDI-V-VI | Balanced accuracy | 207 | 207 | 56.03 | 57.27 | +1.24 [-5.70, +8.23] |
+| DDI-V-VI | Malignant recall | 207 | 207 | 47.92 | 54.17 | +6.25 [-5.89, +18.87] |
+| Fitzpatrick17k | Accuracy | 3000 | 3000 | 76.70 | 78.93 | +2.23 [+1.13, +3.30] |
+| Fitzpatrick17k | Balanced accuracy | 3000 | 3000 | 76.70 | 78.93 | +2.23 [+1.14, +3.32] |
+| Fitzpatrick17k | Malignant recall | 3000 | 3000 | 68.07 | 72.47 | +4.40 [+2.64, +6.17] |
+| MedThinkVQA | Accuracy | 720 | 720 | 44.03 | 45.14 | +1.11 [-0.14, +2.36] |
+| IU-Xray | Positive F1 | 607 | 338 | 87.23 | 86.02 | -1.21 [-4.25, +0.00] |
+| IU-Xray | Negative specificity | 607 | 338 | 99.64 | 99.64 | +0.00 [+0.00, +0.00] |
+
+| Diagnosis | Support | Base calls | CVC calls | Base correct | CVC correct | Gained | Lost | Recall difference [95% CI] | Contribution to BAcc in pp |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| basal cell carcinoma | 16 | 27 | 30 | 11 | 12 | 3 | 2 | +6.25 [-18.75, +31.25] | +1.25 |
+| nevus | 219 | 239 | 243 | 194 | 199 | 7 | 2 | +2.28 [-0.46, +5.02] | +0.46 |
+| melanoma | 101 | 89 | 73 | 64 | 57 | 2 | 9 | -6.93 [-13.86, -0.99] | -1.39 |
+| other | 40 | 31 | 40 | 22 | 27 | 5 | 0 | +12.50 [+2.50, +22.50] | +2.50 |
+| seborrheic keratosis | 19 | 8 | 9 | 3 | 5 | 2 | 0 | +10.53 [+0.00, +26.32] | +2.11 |
+
+The class breakdown and macro F1 interval were added after the first Outcome comparison. Each contribution is the change in recall divided by five. Gained and lost count paired changes in correctness. Rare diagnoses have small denominators. The macro F1 interval resamples joint predictions within true class, retaining false positives and invalid answers.
+
+### Trace structure
+
+The parser marks a complete trace only when observations, a differential and an answer are present. This test is independent of whether the requested label is recognized.
+
+| Run | D7 % | D7 checklist % | SkinCon % | DDI % | Fitz % | VQA % | IU % | V–VI unparsed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_cvc_acl_v3 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 0/207 |
+| q9_sft_acl_v1 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 0/207 |
+| q9_outcome_acl_v2 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 0/207 |
+| q9_occlusion_acl_v2 | 99.75 | 100.00 | 100.00 | 100.00 | 99.97 | 100.00 | 100.00 | 0/207 |
+
+Derm7pt diagnosis comparisons are stratified by true diagnosis. Each checklist is resampled as one lesion. SkinCon keeps all questions from one of 644 content groups together. IU-Xray preserves its 338 study groups. Other units follow their dataset manifests. Patient linkage and between-seed variation are unavailable. Interval coverage is descriptive and unadjusted for multiple comparisons. The local aggregate digest is 25533746ab6d27f5c6d3231f825053420e234a90bbe0658a04ca2134c2a21cdd.
