@@ -351,3 +351,7 @@ Four generation ranks and four ZeRO-2 optimizer ranks started cvc using qwen3_5_
 ## Training claim replay for q9_pilot_a · 2026-12-16T10:21:28Z
 
 This post-update check uses explicit training annotations. No clinical test labels or development scores participate. The policy, pilot ranking and final adapter selection are unaffected. Positive credit for contradicted claims is a failure mode. A missing label cannot establish falsity. Derm1M supplies only positive annotations. The AUC excludes unknowns and gives half credit for ties. A dash means that only one class or no labels were available. Counts include repeated observations from the same image. [Details](TASK-004_exp2_claims.md).
+
+## CVC pilot A reveals false-positive evidence credit on generated claims · 2026-12-16T10:22:08Z
+
+Pilot A produced 13,153 scored observations. On the generated training claims, 320 of 378 contradicted present claims and 35 of 431 contradicted absent claims received a positive raw verifier score. Raw separation was 0.431 AUC among present claims, 0.825 among absent claims and 0.649 pooled. The earlier 0.824 AUC on a controlled, balanced set does not establish reliable on-policy truth verification. A further 3,782 claims lacked annotations. See [the full audit](TASK-004_exp2_claims.md). [Details](TASK-004_exp2_policies.md).
