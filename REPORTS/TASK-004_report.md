@@ -275,3 +275,7 @@ The selected initialization is **q9_sft_acl_v1 at step 2643**. The earlier check
 ## Start q9_outcome_acl_v2 · 2026-12-16T08:44:28Z
 
 Four generation ranks and four ZeRO-2 optimizer ranks started outcome using qwen3_5_9b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. [Details](TASK-004_exp2_policies.md).
+
+## q9_outcome_acl_v2 step=3 elapsed=0.060h · 2026-12-16T08:48:16Z
+
+Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 3/600. Peak policy memory reached 41.80 GiB on the reported rank. Elapsed time is 215.4 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).

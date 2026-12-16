@@ -317,3 +317,24 @@ Local development summary digests
 Four generation ranks and four ZeRO-2 optimizer ranks started outcome using qwen3_5_9b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation.
 
 Pinned schedule SHA-256 is 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be. Six hundred updates expose 2,400 Derm7pt diagnoses, 2,400 checklist questions, 3,600 SkinCon findings, 3,600 binary risk decisions, 3,600 choices, 2,400 additional open diagnoses and 1,200 explicit radiographic findings. Diagnostic exposures include 931 nevi, 606 melanomas, 279 basal cell carcinomas, 228 seborrheic keratoses and 356 other cases counted with multiplicity.
+
+## q9_outcome_acl_v2 step=3 elapsed=0.060h · 2026-12-16T08:48:16Z
+
+Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 3/600. Peak policy memory reached 41.80 GiB on the reported rank. Elapsed time is 215.4 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. All four queued rollouts are saved.
+
+These diagnostics are training means.
+
+| Quantity | Mean |
+| --- | ---: |
+| rollout_acc | 0.812500 |
+| valid_fraction | 1.000000 |
+| n_informative | 11.666667 |
+| kl | 0.000043 |
+| clip_fraction | 0.000128 |
+| step_s | 9.138406 |
+| logp_gap | 0.001081 |
+| n_generated | 15453.666667 |
+
+SkinCon development accuracy was 89.78%, positive F1 88.89% and negative specificity 90.29% on 323 prompts with 0 unparsed.
+
+Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/step_0000003`.
