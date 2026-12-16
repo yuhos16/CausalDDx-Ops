@@ -635,3 +635,9 @@ The final settings are beta 0.25, tau 1.5, lambda flip 0.25, kappa 3.0 and false
 Pilot schedule digest 0a92debd99d8b738aa31eca5dbb2199fbacec5f4e83a06090c24fb36e3d08e12. Selection replay digest a28d25f668b2d9b4e53a7c1c4d14950fb0e9f3c9ce2d71b0e4143e66ac55b2a5.
 
 Verified local step 32 at `/225045038/CausalDDx/checkpoints/q9_cvc_pilot_a_acl_v2/step_0000032`.
+
+## Start q9_cvc_acl_v2 · 2026-12-16T10:33:48Z
+
+Four generation ranks and four ZeRO-2 optimizer ranks started cvc using qwen3_5_9b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 3,968 padded tokens per minibatch. The length cap and optimizer batch are unchanged. The frozen verifier is q9_film_acl_v2 with domain_aligned evidence. Beta 0.25, tau 1.5, flip weight 0.25, gating kappa 3.0 and FN cost 0.5 apply subject to the named ablation.
+
+Pinned schedule SHA-256 is 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be. Six hundred updates expose 2,400 Derm7pt diagnoses, 2,400 checklist questions, 3,600 SkinCon findings, 3,600 binary risk decisions, 3,600 choices, 2,400 additional open diagnoses and 1,200 explicit radiographic findings. Diagnostic exposures include 931 nevi, 606 melanomas, 279 basal cell carcinomas, 228 seborrheic keratoses and 356 other cases counted with multiplicity.

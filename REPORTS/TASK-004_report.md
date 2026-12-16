@@ -383,3 +383,7 @@ Each adapter answered 697 retained development cases, 1,274 checklist requests a
 ## Lock CVC hyperparameters from validation alone · 2026-12-16T10:33:36Z
 
 The prespecified finding score selects q9_cvc_pilot_a_acl_v2. Independent replay checked all 32 training steps, the editor and reference, ordered prompt identities and sealed validation decisions. Each pilot covered 1,024 prompts and 8,192 samples. This table uses the original four-rank findings and the separate eight-rank diagnosis and risk validation panel. The two inference settings may differ on borderline decisions. [Details](TASK-004_exp2_policies.md).
+
+## Start q9_cvc_acl_v2 · 2026-12-16T10:33:48Z
+
+Four generation ranks and four ZeRO-2 optimizer ranks started cvc using qwen3_5_9b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 3,968 padded tokens per minibatch. The length cap and optimizer batch are unchanged. The frozen verifier is q9_film_acl_v2 with domain_aligned evidence. Beta 0.25, tau 1.5, flip weight 0.25, gating kappa 3.0 and FN cost 0.5 apply subject to the named ablation. [Details](TASK-004_exp2_policies.md).
