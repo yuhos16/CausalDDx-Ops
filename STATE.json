@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-16T04:01:16Z",
+  "last_updated_utc": "2026-12-16T04:06:57Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -53,6 +53,13 @@
               "notAfter=Oct  2 20:26:37 2021 GMT"
             ],
             "http_head_retry": "HTTP/1.1 404 Not Found"
+          },
+          "last_retry": {
+            "utc": "2026-12-16T04:06:29Z",
+            "status": "BLOCKED",
+            "page": "curl: (60) SSL certificate problem: unable to get local issuer certificate",
+            "archive": "curl: (28) Connection timeout after 12001 ms",
+            "details": "REPORTS/TASK-001_report.md"
           }
         },
         {

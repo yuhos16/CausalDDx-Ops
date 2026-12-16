@@ -747,3 +747,17 @@ verify error:num=10:certificate has expired
 notAfter=Oct  2 20:26:37 2021 GMT
 HTTP/1.1 404 Not Found
 ```
+
+### Derm7pt access retry · 2026-12-16T04:06:29Z
+
+The two HTTPS HEAD requests used normal certificate checks and no credentials. The portal and archive errors recur in the same order. There is still no local release. The ongoing filtered training and the leaderboard replay use the other sources.
+
+```text
+curl: (60) SSL certificate problem: unable to get local issuer certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+curl: (28) Connection timeout after 12001 ms
+```
