@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T06:04:57Z",
+  "last_updated_utc": "2026-12-16T06:09:43Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1583,12 +1583,14 @@
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
       "phase": "Experiment 1: Derm7pt official 395 zero-shot, five local models",
-      "report": "REPORTS/TASK-004_report.md"
+      "report": "REPORTS/TASK-004_report.md",
+      "derm7pt_zero_rows": 4,
+      "derm7pt_zero_predictions": 6320
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
   "last_step": 0,
-  "current_run": "d7_zs_qwen3_5_9b",
+  "current_run": "d7_zs_qwen3_5_4b",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -1635,10 +1637,10 @@
     }
   },
   "next_runs": [
-    "d7_zs_qwen3_5_4b",
     "d7_zs_medgemma_4b",
     "d7_zs_huatuogpt_vision_2",
-    "d7_zs_dermlip"
+    "d7_zs_dermlip",
+    "stage1_film_q9"
   ],
   "split_integrity": {
     "checked_utc": "2026-12-15T08:09:38Z",
@@ -2363,7 +2365,7 @@
     "access": "RESOLVED",
     "active_task": "TASK-004",
     "active_status": "IN_PROGRESS",
-    "last_updated_utc": "2026-12-16T06:04:57Z",
+    "last_updated_utc": "2026-12-16T06:09:43Z",
     "report": "REPORTS/TASK-001_derm7pt.md",
     "started_utc": "2026-12-16T04:47:02Z",
     "review_status": "COMPLETED",
@@ -2417,7 +2419,19 @@
       "retrospective_validation_snapshots": 52,
       "stage1_operators": 3
     },
-    "results": {},
+    "results": {
+      "qwen3_5_9b": {
+        "rows": 4,
+        "predictions": 6320,
+        "prediction_shards": 16,
+        "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+        "review": {
+          "path": "/225045038/CausalDDx/outputs/zero/qwen3_5_9b/derm7pt_review.json",
+          "sha256": "fe480c30ce18ac00b43b773611ac0d6fecc01c893a3342a78b64f14d685390a0"
+        },
+        "label": "Qwen3.5-9B"
+      }
+    },
     "combined": {
       "cohort": "derm7pt_v1",
       "active_status": "SUPERSEDED",
@@ -2479,7 +2493,8 @@
       "TASK-002_combined": "REPORTS/TASK-002_combined.md"
     },
     "last_code_revision": "a132cd7dfec7deb2838b8f3a1e47c429382484bf",
-    "legacy_replay_cancelled": true
+    "legacy_replay_cancelled": true,
+    "zero_shot_status": "IN_PROGRESS"
   },
   "acl2027": {
     "feedback": "FEEDBACK/001_acl2027_pivot_and_stage1_fix.md",
@@ -2533,6 +2548,18 @@
       "Qwen3.5-4B full training"
     ],
     "sync": "Pull both main branches and inspect FEEDBACK before every experiment and after milestone pushes.",
-    "zero_shot": {}
+    "zero_shot": {
+      "qwen3_5_9b": {
+        "rows": 4,
+        "predictions": 6320,
+        "prediction_shards": 16,
+        "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+        "review": {
+          "path": "/225045038/CausalDDx/outputs/zero/qwen3_5_9b/derm7pt_review.json",
+          "sha256": "fe480c30ce18ac00b43b773611ac0d6fecc01c893a3342a78b64f14d685390a0"
+        },
+        "label": "Qwen3.5-9B"
+      }
+    }
   }
 }
