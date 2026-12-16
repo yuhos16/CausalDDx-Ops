@@ -271,3 +271,7 @@ The training-only audit selected **domain_aligned** for CVC and its ablations. T
 ## Choose q9_sft_acl_v1 step 2643 for all matched arms · 2026-12-16T08:44:19Z
 
 The selected initialization is **q9_sft_acl_v1 at step 2643**. The earlier checkpoint had to improve five-way development balanced accuracy over step 2,643 and remain below 1% unparsed in every panel. This decision excludes the uniform 200-update reference. [Details](TASK-004_exp2_policies.md).
+
+## Start q9_outcome_acl_v2 · 2026-12-16T08:44:28Z
+
+Four generation ranks and four ZeRO-2 optimizer ranks started outcome using qwen3_5_9b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. [Details](TASK-004_exp2_policies.md).

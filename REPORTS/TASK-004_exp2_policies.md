@@ -311,3 +311,9 @@ Local development summary digests
 - q9_sft_acl_v1@800 1fda4e49fcbd854030c93e73650ce233fadfac70ff72ccc1e9ad8be6f797d0df
 - q9_sft_acl_v1@2643 5358f06e90e1b0f519d1ac0304027696b1d248b7056677e87f23c60d840e4bf8
 - q9_outcome_acl_v1@200 a7c2cb8cd09d3c38f9cfe07af0e44d27fc6769f3ddc1ed3c6a4cb59e5adc80d2
+
+## Start q9_outcome_acl_v2 · 2026-12-16T08:44:28Z
+
+Four generation ranks and four ZeRO-2 optimizer ranks started outcome using qwen3_5_9b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation.
+
+Pinned schedule SHA-256 is 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be. Six hundred updates expose 2,400 Derm7pt diagnoses, 2,400 checklist questions, 3,600 SkinCon findings, 3,600 binary risk decisions, 3,600 choices, 2,400 additional open diagnoses and 1,200 explicit radiographic findings. Diagnostic exposures include 931 nevi, 606 melanomas, 279 basal cell carcinomas, 228 seborrheic keratoses and 356 other cases counted with multiplicity.
