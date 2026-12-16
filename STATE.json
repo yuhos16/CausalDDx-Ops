@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0000003",
-  "last_updated_utc": "2026-12-16T07:12:54Z",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0000200",
+  "last_updated_utc": "2026-12-16T07:15:11Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1589,7 +1589,7 @@
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
-  "last_step": 3,
+  "last_step": 200,
   "current_run": "q9_sft_acl_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -2909,24 +2909,24 @@
       "q9_sft_acl_v1": {
         "registered_utc": "2026-12-16T07:10:55Z",
         "revision": "6882a19843ba1dbc66ffb9e5e8af8c08ed300e5a",
-        "updated_utc": "2026-12-16T07:12:54Z",
+        "updated_utc": "2026-12-16T07:15:11Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/RESUME_STATE.json",
         "status": "RUNNING",
         "started_utc": "2026-12-16T07:10:52.262548+00:00",
-        "last_step": 3,
-        "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0000003",
+        "last_step": 200,
+        "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0000200",
         "mode": "sft",
         "model": "qwen3_5_9b",
         "depends_on": "q9_film_acl_v2",
         "command_sha256": "1101a3c476747153e7aca70cd0e116caeb5f7cef8fbf3d9ea0e621d81e79bfa3",
         "total_steps": 2643,
-        "state_sha256": "c0f4f458994a6c8b0d089d7cd52cf77905bbf2f18f03e8a1d12cd7324976a020",
-        "adapter_sha256": "910742ba9a3439529b59765678710f1443104714146c553ff6bb5ab5123f4b69",
+        "state_sha256": "5a4ed355149a1f31fb2f7f4a198c9b451a88b726b0b9338d141e8a4f2ff164b5",
+        "adapter_sha256": "c3d2cfb7b0bc57e952bba5bc4f7352aff627fc1e20a897463044d438a66ca0e5",
         "train": "14bcd4a4511e4d4042697cabca1d35baa1cf2507085a38dd0cf8376d1627a84e",
         "val": "81f1152fafbc34a30ab5265ff46ac046bcb9d6555bf1079c31183df5724b69e9",
-        "elapsed_s": 43.31141401641071,
-        "best_val": 0.3513022689777848,
-        "last_val": 0.3513022689777848
+        "elapsed_s": 248.36618222109973,
+        "best_val": 0.24083287592020647,
+        "last_val": 0.24083287592020647
       }
     },
     "legacy_queue_locked": true,

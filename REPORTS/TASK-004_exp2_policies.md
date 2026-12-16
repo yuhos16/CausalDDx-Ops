@@ -20,3 +20,9 @@ Eight ZeRO-2 ranks started the three-epoch SFT comparison on qwen3_5_9b. Each ra
 Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 3/2,643. Peak policy memory reached 29.98 GiB on the reported rank. Elapsed time is 43.3 seconds. On the unchanged 697-case development set the token loss at step 3 is 0.35130. The minimum is 0.35130. The last training interval processed 65.2 examples/s. The planned comparison uses the same final SFT snapshot for every arm.
 
 Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0000003`.
+
+## q9_sft_acl_v1 step=200 elapsed=0.069h · 2026-12-16T07:15:11Z
+
+Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 200/2,643. Peak policy memory reached 30.57 GiB on the reported rank. Elapsed time is 248.4 seconds. On the unchanged 697-case development set the token loss at step 200 is 0.24083. The minimum is 0.24083. The last training interval processed 62.4 examples/s. The planned comparison uses the same final SFT snapshot for every arm.
+
+Verified local step 200 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0000200`.

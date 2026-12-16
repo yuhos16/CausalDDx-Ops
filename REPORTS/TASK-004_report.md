@@ -127,3 +127,7 @@ Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at 
 ## Verify both tokenizer mappings and inventory the independent calibration subset · 2026-12-16T07:12:54Z
 
 The ACL training views are in \`/225045038/CausalDDx/data/corpus_derm7pt_v1/acl_v1\`. The 47,688 source cases yield 56,351 questions. These include 29,041 diagnostic, 7,093 explicit benign/malignant, 9,117 choice and 11,100 present/absent responses. All four views use training sources only. The 697 development records retain the parent split. The parent cohort and its sealed manifests are unchanged. [Details](TASK-004_exp2_format.md).
+
+## q9_sft_acl_v1 step=200 elapsed=0.069h · 2026-12-16T07:15:11Z
+
+Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 200/2,643. Peak policy memory reached 30.57 GiB on the reported rank. Elapsed time is 248.4 seconds. On the unchanged 697-case development set the token loss at step 200 is 0.24083. The minimum is 0.24083. The last training interval processed 62.4 examples/s. The planned comparison uses the same final SFT snapshot for every arm. [Details](TASK-004_exp2_policies.md).
