@@ -974,3 +974,24 @@ Four generation ranks and four ZeRO-2 optimizer ranks started occlusion using qw
 Pinned schedule SHA-256 is 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be. Six hundred updates expose 2,400 Derm7pt diagnoses, 2,400 checklist questions, 3,600 SkinCon findings, 3,600 binary risk decisions, 3,600 choices, 2,400 additional open diagnoses and 1,200 explicit radiographic findings. Diagnostic exposures include 931 nevi, 606 melanomas, 279 basal cell carcinomas, 228 seborrheic keratoses and 356 other cases counted with multiplicity.
 
 Verified local step 25 at `/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/step_0000025`.
+
+## q9_occlusion_acl_v2 step=25 elapsed=0.119h · 2026-12-16T13:17:18Z
+
+Verified the occlusion adapter and 4 optimizer and RNG shards on the common corpus at update 25/600. Peak policy memory reached 42.19 GiB on the reported rank. Elapsed time is 428.4 seconds. The run has sampled 800 prompts and 6,400 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 8eabaf9568e2c9478a971a1417698148de51eca38a0bc9b43444101c1be9bd5d. All four queued rollouts are saved.
+
+These diagnostics are training means.
+
+| Quantity | Mean |
+| --- | ---: |
+| rollout_acc | 0.782188 |
+| valid_fraction | 1.000000 |
+| n_informative | 23.320000 |
+| kl | 0.000749 |
+| clip_fraction | 0.000122 |
+| step_s | 8.161403 |
+| logp_gap | 0.001204 |
+| n_generated | 15087.040000 |
+
+SkinCon development accuracy was 88.24%, positive F1 87.97% and negative specificity 83.43% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 64.46% and negative specificity was 81.52% on 1,274 decisions from 182 cases, with 0 unparsed.
+
+Verified local step 25 at `/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/step_0000025`.

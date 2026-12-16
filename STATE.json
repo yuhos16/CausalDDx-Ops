@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/step_0000025",
-  "last_updated_utc": "2026-12-16T13:17:10Z",
+  "last_updated_utc": "2026-12-16T13:17:18Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,7 +1582,7 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "FEEDBACK/002 matched language policies",
+      "phase": "Experiment 2: language policies on the format-diverse cohort",
       "report": "REPORTS/TASK-004_report.md",
       "derm7pt_zero_rows": 18,
       "derm7pt_zero_predictions": 28440
@@ -3265,7 +3265,7 @@
       "q9_occlusion_acl_v2": {
         "registered_utc": "2026-12-16T11:12:34Z",
         "revision": "c915b7e720807019e65c009c1242be4120e283bc",
-        "updated_utc": "2026-12-16T13:17:10Z",
+        "updated_utc": "2026-12-16T13:17:18Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/RESUME_STATE.json",
         "status": "RUNNING",
         "started_utc": "2026-12-16T13:17:08.536787+00:00",
