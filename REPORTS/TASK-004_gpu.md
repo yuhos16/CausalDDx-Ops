@@ -18,3 +18,29 @@ On all eight cards the latest time-weighted hour spans 92.47–92.94% utilizatio
 The fine series starts at 2026-12-16T06:00:00Z and ends at 2026-12-16T07:49:50Z. Each sample is weighted by the elapsed interval until the next sample. Exclude gaps above 30 seconds from rolling windows. The largest interval between fine readings was 24.02 seconds. The 1 s sampler restarted shortly after 07:45 UTC. The independent 10 s series recorded eight utilization readings in each of the intervening samples at 07:45:05 and 07:45:15 UTC, ranging from 89% to 100%. We retain the two records separately. Hardware activity does not measure model throughput or clinical quality.
 
 The raw counters remain local. The aggregate SHA-256 is 6f77f0a1cad95cf7e130cf31cc1ad3e749a257dd64f0030ceceb2a95f83ae79a.
+
+## Audit eight-card utilization through 2026-12-16T08:22Z · 2026-12-16T08:22:40Z
+
+On all eight cards the latest time-weighted hour spans 85.92–87.20% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.54%. The startup and transition periods are included. Continuous low activity and a low hourly mean are different conditions.
+
+| GPU | Mean % | Lowest hour % | Latest hour % | Longest below 70% (s) | Memory % | 10 s series latest hour % | 10 s series longest below 70% (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 78.30 | 65.58 | 86.69 | 380.90 | 61.40 | – | 390.09 |
+| 1 | 78.84 | 66.15 | 87.20 | 377.90 | 61.40 | – | 390.09 |
+| 2 | 78.54 | 65.77 | 87.02 | 371.42 | 61.80 | – | 390.09 |
+| 3 | 78.26 | 65.76 | 86.38 | 371.42 | 61.49 | – | 390.09 |
+| 4 | 77.95 | 65.54 | 85.92 | 375.90 | 59.24 | – | 380.09 |
+| 5 | 78.31 | 65.75 | 86.49 | 371.42 | 59.38 | – | 370.08 |
+| 6 | 78.25 | 65.57 | 86.57 | 369.42 | 59.27 | – | 370.08 |
+| 7 | 78.30 | 65.98 | 86.33 | 332.39 | 59.37 | – | 380.09 |
+
+The fine series starts at 2026-12-16T06:00:00Z and ends at 2026-12-16T08:22:39Z. Each sample is weighted by the elapsed interval until the next sample. Exclude gaps above 30 seconds from rolling windows. The largest interval between fine readings was 24.02 seconds. The 1 s sampler restarted shortly after 07:45 UTC. The independent 10 s series recorded eight utilization readings in each of the intervening samples at 07:45:05 and 07:45:15 UTC, ranging from 89% to 100%. The standard sampler also restarted just after 08:03 UTC. Each series is evaluated independently. An unavailable hour is marked with a dash. The table lists gaps over three seconds in the fine series and over thirty seconds in the standard series, with the number and range of readings across all eight cards in the other series.
+
+| Stream | Last UTC | Next UTC | Gap s | Other stream | Readings | Min–max % |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| fine | 2026-12-16T07:45:02Z | 2026-12-16T07:45:26Z | 23.96 | standard | 24 | 89–100 |
+| standard | 2026-12-16T08:01:55Z | 2026-12-16T08:03:25Z | 89.68 | fine | 720 | 0–100 |
+
+We retain the two records separately. Hardware activity does not measure model throughput or clinical quality.
+
+The raw counters remain local. The aggregate SHA-256 is 6efe923d7d1f107506f1051556e0e7ded6faa97efbf6df0ecf9a731cff258762.

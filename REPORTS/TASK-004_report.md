@@ -247,3 +247,7 @@ Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus
 ## Preflight the frozen CVC editor on a saved 256-trajectory training queue · 2026-12-16T08:19:55Z
 
 While Outcome-GRPO continued, a CPU replay of its step-3 training queue found 410 observations in 256 valid traces. All 410 aligned to token spans. Of these, 274 matched the editor vocabulary exactly and 136 used frozen token embeddings for their concept names. No withheld concept received credit. All 261 distinct prefix pairs changed projected visual features. The generation side owns 136 pairs and the policy side owns 125 under the planned partition. [Details](TASK-004_exp2_policies.md).
+
+## Audit eight-card utilization through 2026-12-16T08:22Z · 2026-12-16T08:22:40Z
+
+On all eight cards the latest time-weighted hour spans 85.92–87.20% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.54%. The startup and transition periods are included. Continuous low activity and a low hourly mean are different conditions. [Details](TASK-004_gpu.md).
