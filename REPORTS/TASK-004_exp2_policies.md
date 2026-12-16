@@ -278,3 +278,36 @@ The XML score uses the original sampled concept, status and body tokens. Direct 
 False bonus is the fraction of known false claims that receive strictly positive step credit. A nonzero value is a direct counterexample to perfect verification. A zero count would still not establish general immunity to reward hacking. AUC ranks known correct over known false claims with half credit on ties. The chosen score maximizes balanced-control AUC with fewer false bonuses and then literal wording as tie-breakers. The observed panel was never used to tune the editor or inspect any clinical test answer.
 
 Local summary SHA-256 is 2ef1321feb7205ba4a745771abe163549f9f340a04e9112090ce927b7e5bde5f.
+
+## Choose q9_sft_acl_v1 step 2643 for all matched arms · 2026-12-16T08:44:19Z
+
+The selected initialization is **q9_sft_acl_v1 at step 2643**. The earlier checkpoint had to improve five-way development balanced accuracy over step 2,643 and remain below 1% unparsed in every panel. This decision excludes the uniform 200-update reference.
+
+Each adapter answered 697 retained development cases, 1,274 checklist requests and 182 separate risk questions with the same images. First answers use greedy decoding and no retries. Invalid outputs are errors. No new clinical test predictions were used for this selection.
+
+| Adapter | Dev loss | D7 acc | D7 BAcc | D7 F1 | Mel. recall | Checklist F1 | Spec. | Skin F1 | Spec. | IU F1 | Spec. | Invalid counts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_sft_acl_v1@800 | 0.20256 | 62.64 | 37.50 | 37.37 | 78.57 | 52.27 | 92.63 | 86.32 | 92.00 | 90.48 | 99.41 | 0/0/0/0/0 |
+| q9_sft_acl_v1@2643 | 0.29309 | 66.48 | 47.80 | 42.82 | 46.43 | 41.65 | 97.12 | 88.51 | 90.29 | 88.37 | 98.82 | 0/0/0/0/0 |
+| q9_outcome_acl_v1@200 | – | 67.03 | 49.24 | 44.69 | 53.57 | 61.10 | 91.67 | 88.52 | 87.43 | 90.91 | 98.82 | 0/0/0/0/0 |
+
+Invalid counts follow the order Derm7pt diagnosis, SkinCon, IU-Xray, Derm7pt checklist and direct risk. Diagnostic F1 is macro F1. Finding scores are positive F1 and negative specificity.
+
+### Development risk
+
+| Adapter | Rule | TP | TN | FP | FN | Abstain | Mal. sens. | Benign spec. | BAcc |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_sft_acl_v1@800 | direct_risk | 50 | 69 | 28 | 13 | 0 | 79.37 | 71.13 | 75.25 |
+| q9_sft_acl_v1@800 | diagnosis_risk | 50 | 66 | 29 | 11 | 4 | 79.37 | 68.04 | 73.70 |
+| q9_sft_acl_v1@2643 | direct_risk | 56 | 68 | 29 | 7 | 0 | 88.89 | 70.10 | 79.50 |
+| q9_sft_acl_v1@2643 | diagnosis_risk | 33 | 91 | 6 | 30 | 0 | 52.38 | 93.81 | 73.10 |
+| q9_outcome_acl_v1@200 | direct_risk | 49 | 80 | 17 | 14 | 0 | 77.78 | 82.47 | 80.13 |
+| q9_outcome_acl_v1@200 | diagnosis_risk | 37 | 86 | 10 | 26 | 1 | 58.73 | 88.66 | 73.69 |
+
+The binary reference includes 63 melanoma or basal cell carcinoma cases and 97 nevus or seborrheic keratosis cases. The 22 heterogeneous other cases have no forced risk label. Predictions of other for an evaluable target are abstentions and reduce the corresponding class recall. The direct question uses a separate prompt. Diagnosis risk maps the unconstrained five-way decision to the same ontology.
+
+Local development summary digests
+
+- q9_sft_acl_v1@800 1fda4e49fcbd854030c93e73650ce233fadfac70ff72ccc1e9ad8be6f797d0df
+- q9_sft_acl_v1@2643 5358f06e90e1b0f519d1ac0304027696b1d248b7056677e87f23c60d840e4bf8
+- q9_outcome_acl_v1@200 a7c2cb8cd09d3c38f9cfe07af0e44d27fc6769f3ddc1ed3c6a4cb59e5adc80d2

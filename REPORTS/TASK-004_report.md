@@ -267,3 +267,7 @@ Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus
 ## Freeze the training-only CVC score comparison under FEEDBACK/002 · 2026-12-16T08:41:09Z
 
 The training-only audit selected **domain_aligned** for CVC and its ablations. The frozen score panel comprises 384 explicitly labeled, polarity-balanced training image and concept pairs. Both true and opposite claims were evaluated on each image. The 410 naturally sampled observations contain just **one** labeled error. The natural AUC is therefore a fragile descriptive statistic. Unknown findings never count as incorrect. [Details](TASK-004_exp2_policies.md).
+
+## Choose q9_sft_acl_v1 step 2643 for all matched arms · 2026-12-16T08:44:19Z
+
+The selected initialization is **q9_sft_acl_v1 at step 2643**. The earlier checkpoint had to improve five-way development balanced accuracy over step 2,643 and remain below 1% unparsed in every panel. This decision excludes the uniform 200-update reference. [Details](TASK-004_exp2_policies.md).

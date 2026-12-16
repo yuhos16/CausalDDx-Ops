@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v1/step_0000200",
-  "last_updated_utc": "2026-12-16T08:41:09Z",
+  "last_updated_utc": "2026-12-16T08:44:19Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3116,7 +3116,7 @@
         400,
         600
       ],
-      "phase": "SFT development selection",
+      "phase": "matched development and training",
       "signal": {
         "selected": "domain_aligned",
         "sha256": "2ef1321feb7205ba4a745771abe163549f9f340a04e9112090ce927b7e5bde5f",
@@ -3139,6 +3139,24 @@
           "true_present": 116,
           "true_absent": 31,
           "incorrect": 1
+        }
+      },
+      "initialization": {
+        "q9": {
+          "run": "q9_sft_acl_v1",
+          "step": 2643,
+          "sha": "58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd",
+          "val": "81f1152fafbc34a30ab5265ff46ac046bcb9d6555bf1079c31183df5724b69e9",
+          "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+          "loss": 0.2930884673930771,
+          "choice_sha256": "de88b37dd1daa9acb55671c9e30a4d7447d876444bff80e454653e66d94ac4c5"
+        }
+      },
+      "dev_checks": {
+        "d7_dev2_q9_sft": {
+          "q9_sft_acl_v1@800": "1fda4e49fcbd854030c93e73650ce233fadfac70ff72ccc1e9ad8be6f797d0df",
+          "q9_sft_acl_v1@2643": "5358f06e90e1b0f519d1ac0304027696b1d248b7056677e87f23c60d840e4bf8",
+          "q9_outcome_acl_v1@200": "a7c2cb8cd09d3c38f9cfe07af0e44d27fc6769f3ddc1ed3c6a4cb59e5adc80d2"
         }
       }
     }
