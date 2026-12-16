@@ -403,3 +403,7 @@ The first attempt to publish the diagnosis audit protocol received an empty resp
 ## Audit eight-card utilization through 2026-12-16T10:54Z · 2026-12-16T10:54:46Z
 
 On all eight cards the latest time-weighted hour spans 66.77–70.11% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.54%. The startup and transition periods are included. Continuous low activity and a low hourly mean are different conditions. [Details](TASK-004_gpu.md).
+
+## q9_cvc_acl_v2 step=184 elapsed=0.519h · 2026-12-16T11:05:11Z
+
+Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 184/600. Peak policy memory reached 42.23 GiB on the reported rank. Elapsed time is 1866.9 seconds. The run has sampled 5,888 prompts and 47,104 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 924f7d6deb95f04fb4403d4d3385e2087246585ce98994b4352972d27d649c87. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
