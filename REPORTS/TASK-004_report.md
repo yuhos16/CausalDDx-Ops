@@ -491,3 +491,7 @@ Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at 
 ## q9_cvc_acl_v3 step=600 elapsed=1.661h · 2026-12-16T13:03:49Z
 
 Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 600/600. Peak policy memory reached 42.59 GiB on the reported rank. Elapsed time is 5980.8 seconds. The run has sampled 19,200 prompts and 153,600 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. [Details](TASK-004_exp2_policies.md).
+
+## Start q9_cvc_acl_v3 clinical evaluation · 2026-12-16T13:04:07Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-004_exp2_clinical.md).
