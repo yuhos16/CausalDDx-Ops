@@ -419,3 +419,7 @@ The first 1B replay, using the frozen SFT adapter on Stage 1's bare binary quest
 ## Start q9_occlusion_acl_v2 · 2026-12-16T11:12:34Z
 
 Four generation ranks and four ZeRO-2 optimizer ranks started occlusion using qwen3_5_9b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 3,968 padded tokens per minibatch. The length cap and optimizer batch are unchanged. [Details](TASK-004_exp2_policies.md).
+
+## FEEDBACK 003 calibration gates remain closed · 2026-12-16T11:13:13Z
+
+The FEEDBACK/003 replay blocks the 600-step CVC launch. The two original formulations did not pass. The SFT-native observation query passed both AUC thresholds and gave 55/378 contradicted present claims positive credit, but its mean process credit on contradicted absent claims is still positive. All three outcomes persist when the 20 unmatched unlabelled occurrences retain their original scores. The matched 600-step Occlusion-VPMI run is using all eight GPUs while the CVC gate is closed. It uses the original shared SFT adapter and schedule on the ACL cohort. No filtered task was resumed. [Details](TASK-004_exp2_claims.md).

@@ -95,3 +95,21 @@ The first 1B replay, using the frozen SFT adapter on Stage 1's bare binary quest
 All 13,153 observations remain in their exact prompt groups. 13,133 map to original queries, including all 9,371 labelled claims. The other 20 have no explicit labels and no matching concept name in the training vocabulary. They receive neutral credit in this replay and are excluded from label-based AUC. I will check sensitivity to retaining their original scores. The saved policy logs have not been altered.
 
 I will also evaluate 1B with the unedited SFT log-odds queried in its actual trained XML format at the observation status position. The native answer uses one present token and two absent tokens in both families. I will score both absent tokens. All candidates keep the identical frozen base FiLM shift. The no-mean process term uses beta 0.25 times raw score divided by the within-group population standard deviation plus 0.25. This denominator bounds the additive process term by one when all claims are identical.
+
+## FEEDBACK 003 calibration gates remain closed · 2026-12-16T11:13:13Z
+
+The FEEDBACK/003 replay blocks the 600-step CVC launch. The two original formulations did not pass. The SFT-native observation query passed both AUC thresholds and gave 55/378 contradicted present claims positive credit, but its mean process credit on contradicted absent claims is still positive. All three outcomes persist when the 20 unmatched unlabelled occurrences retain their original scores. The matched 600-step Occlusion-VPMI run is using all eight GPUs while the CVC gate is closed. It uses the original shared SFT adapter and schedule on the ACL cohort. No filtered task was resumed.
+
+All 13,153 original occurrences were kept in the 1,024 groups of eight trajectories. All 9,371 labelled observations map to the training queries. 20 occurrences of 19 unlabelled, out-of-vocabulary names have only one-way hashes. Their neutral contributions were checked against retaining their previous score. Regrouped bfloat16 frozen replay on 13,133 resolved occurrences reproduced the earlier raw scores to mean absolute error 0.01331, maximum 0.24828. Recomputed pairs were common to every calibration. The eight-worker original logit pass took 378 s, longer than the five-minute estimate, including all 78,012 annotated training slots.
+
+The 1A decision midpoint and balanced RMS scale used 54 concepts with both signs, with the componentwise medians as fallback. The direct 1B query uses the Stage 1 binary prefix. Native 1B uses the actual frozen SFT template up to the observation status and includes the second absent token. The frozen base FiLM causal difference is common to all. Local credit is 0.25 times the bounded score divided by the population standard deviation plus 0.25, without mean subtraction.
+
+| Candidate | Present AUC | Absent AUC | False present with bonus | False absent with bonus | True present mean | False present mean | True absent mean | False absent mean | Gate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 1A | 0.53253 | 0.76091 | 258/378 | 119/431 | +0.09522 | +0.06628 | +0.17253 | -0.07138 | Fail |
+| 1B | 0.70889 | 0.94483 | 234/378 | 100/431 | +0.23174 | +0.07165 | +0.54000 | -0.08660 | Fail |
+| 1B_native | 0.80034 | 0.95002 | 55/378 | 273/431 | +0.15290 | -0.11310 | +0.60878 | +0.08496 | Fail |
+
+The two frozen SFT probes exhibit opposite directional failures. I will test a conservative variant of 1B requiring both probe formats to support a claim. The same frozen base pair supplies the causal shift. I will also check an unweighted probability mixture of the same two probes. The same four sign requirements and AUC and error thresholds remain binding. I will use pilot B as an independent trajectory check and explicitly account for overlap in the training cases.
+
+Local summary at /225045038/CausalDDx/outputs/acl_audits/calibration/summary.json. SHA-256 2a4d9425ea5b13382c91e0584fd3707307540ee95ff35009fab5c15abc9a1fab.

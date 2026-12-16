@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T11:12:34Z",
+  "last_updated_utc": "2026-12-16T11:13:13Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3523,9 +3523,16 @@
       }
     },
     "feedback003": {
-      "status": "TRAINING_REPLAY",
+      "status": "GATE_NOT_MET",
       "stopped_step": 184,
-      "source": "0be6024"
+      "source": "0be6024",
+      "replay_sha256": "2a4d9425ea5b13382c91e0584fd3707307540ee95ff35009fab5c15abc9a1fab",
+      "raw_scope": "all pilot A groups, training annotations only",
+      "diagnostics": [
+        "1A",
+        "1B",
+        "1B_native"
+      ]
     }
   }
 }
