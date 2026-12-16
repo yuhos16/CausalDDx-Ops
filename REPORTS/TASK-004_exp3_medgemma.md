@@ -115,3 +115,32 @@ Verified local step 2600 at `/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/ste
 Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 2,643/2,643. Peak policy memory reached 32.57 GiB on the reported rank. Elapsed time is 3184.2 seconds. On the unchanged 697-case development set the token loss at step 2643 is 0.29212. The minimum is 0.23341. The last training interval processed 60.3 examples/s. All matched arms use the same development-selected SFT snapshot. The 70-hour guard returned zero and the final step matches the exported state.
 
 Verified local step 2643 at `/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/step_0002643`.
+
+## Choose mg4_sft_acl_v1 step 2643 for all matched arms · 2026-12-16T22:38:43Z
+
+The selected initialization is **mg4_sft_acl_v1 at step 2643**. The earlier checkpoint had to improve five-way development balanced accuracy over step 2,643 and remain below 1% unparsed in every panel.
+
+Each adapter answered 697 retained development cases, 1,274 checklist requests and 182 separate risk questions with the same images. First answers use greedy decoding and no retries. Invalid outputs are errors. No new clinical test predictions were used for this selection.
+
+| Adapter | Dev loss | D7 acc | D7 BAcc | D7 F1 | Mel. recall | Checklist F1 | Spec. | Skin F1 | Spec. | IU F1 | Spec. | Invalid counts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_sft_acl_v1@600 | 0.23341 | 50.55 | 27.99 | 23.31 | 0.00 | 0.00 | 100.00 | 71.73 | 97.71 | 84.21 | 100.00 | 0/0/0/0/0 |
+| mg4_sft_acl_v1@2643 | 0.29212 | 57.69 | 46.24 | 35.93 | 10.71 | 45.47 | 91.45 | 86.20 | 88.00 | 95.24 | 100.00 | 0/0/0/0/0 |
+
+Invalid counts follow the order Derm7pt diagnosis, SkinCon, IU-Xray, Derm7pt checklist and direct risk. Diagnostic F1 is macro F1. Finding scores are positive F1 and negative specificity.
+
+### Development risk
+
+| Adapter | Rule | TP | TN | FP | FN | Abstain | Mal. sens. | Benign spec. | BAcc |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_sft_acl_v1@600 | direct_risk | 28 | 87 | 10 | 35 | 0 | 44.44 | 89.69 | 67.07 |
+| mg4_sft_acl_v1@600 | diagnosis_risk | 3 | 92 | 4 | 56 | 5 | 4.76 | 94.85 | 49.80 |
+| mg4_sft_acl_v1@2643 | direct_risk | 39 | 76 | 21 | 24 | 0 | 61.90 | 78.35 | 70.13 |
+| mg4_sft_acl_v1@2643 | diagnosis_risk | 19 | 90 | 5 | 43 | 3 | 30.16 | 92.78 | 61.47 |
+
+The binary reference includes 63 melanoma or basal cell carcinoma cases and 97 nevus or seborrheic keratosis cases. The 22 heterogeneous other cases have no forced risk label. Predictions of other for an evaluable target are abstentions and reduce the corresponding class recall. The direct question uses a separate prompt. Diagnosis risk maps the unconstrained five-way decision to the same ontology.
+
+Local development summary digests
+
+- mg4_sft_acl_v1@600 f03a0d6e9e2127c43af3b8e107a44eccb2cd77234ff8043dfad2eda74625a557
+- mg4_sft_acl_v1@2643 2ca5af1c9103b69e452e462abd61616737d972b69b54a5d67566f0625e6768be

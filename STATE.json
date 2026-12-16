@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/step_0002643",
-  "last_updated_utc": "2026-12-16T22:35:13Z",
+  "last_updated_utc": "2026-12-16T22:38:43Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -4200,6 +4200,15 @@
           "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
           "loss": 0.2930884673930771,
           "choice_sha256": "de88b37dd1daa9acb55671c9e30a4d7447d876444bff80e454653e66d94ac4c5"
+        },
+        "mg4": {
+          "run": "mg4_sft_acl_v1",
+          "step": 2643,
+          "sha": "4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535",
+          "val": "fb42dd90e907d8dad04d0f969a94b785fa049bc9c15094d7034806f82226cee3",
+          "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+          "loss": 0.292121674211695,
+          "choice_sha256": "f7012fa8add84f41c8807a4c018e5274c96552135e0712e11552592569fd178a"
         }
       },
       "dev_checks": {
@@ -4211,6 +4220,10 @@
         "d7_dev2_q9_pilots": {
           "q9_cvc_pilot_a_acl_v2@32": "cfdea12c18c649312bbfd34a7dc5e0d2f4290a26ecf3a884d6d8db761f4c5fe3",
           "q9_cvc_pilot_b_acl_v2@32": "c828f61a763bac79f790798734784adedc9802051ddfa7ad9b8b1cd77deed9cd"
+        },
+        "d7_dev2_mg4_sft": {
+          "mg4_sft_acl_v1@600": "f03a0d6e9e2127c43af3b8e107a44eccb2cd77234ff8043dfad2eda74625a557",
+          "mg4_sft_acl_v1@2643": "2ca5af1c9103b69e452e462abd61616737d972b69b54a5d67566f0625e6768be"
         }
       },
       "pilot_selection": {
