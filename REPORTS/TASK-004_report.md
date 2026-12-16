@@ -931,3 +931,7 @@ All eight evaluation ranks are launching for medgemma_4b at the 2,643-update end
 ## Verify mg4_sft_acl_v2 clinical endpoints · 2026-12-16T22:52:54Z
 
 The MedGemma-4B SFT-Only evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_clinical.md).
+
+## Start mg4_outcome_acl_v2 · 2026-12-16T22:53:08Z
+
+Four generation ranks and four ZeRO-2 optimizer ranks started outcome using medgemma_4b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 4,864 padded tokens per minibatch. The length cap and optimizer batch are unchanged. [Details](TASK-004_exp3_medgemma.md).

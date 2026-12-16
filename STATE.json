@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/step_0002643",
-  "last_updated_utc": "2026-12-16T22:52:54Z",
+  "resume_checkpoint_path": null,
+  "last_updated_utc": "2026-12-16T22:53:08Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,15 +1582,15 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "Experiment 3, MedGemma efficacy and transfer",
+      "phase": "FEEDBACK/002 matched language policies",
       "report": "REPORTS/TASK-004_report.md",
       "derm7pt_zero_rows": 18,
       "derm7pt_zero_predictions": 28440
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
-  "last_step": 2643,
-  "current_run": "mg4_sft_acl_v2",
+  "last_step": 0,
+  "current_run": "mg4_outcome_acl_v2",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -4049,6 +4049,24 @@
             "vvi_invalid": 0
           }
         }
+      },
+      "mg4_outcome_acl_v2": {
+        "registered_utc": "2026-12-16T22:53:08Z",
+        "revision": "5f7feee79735bdb1ab87744a7cdcb58b8d4f0e03",
+        "updated_utc": "2026-12-16T22:53:08Z",
+        "guard": "/225045038/CausalDDx/checkpoints/mg4_outcome_acl_v2/RESUME_STATE.json",
+        "status": "RUNNING",
+        "started_utc": "2026-12-16T22:53:07.084610+00:00",
+        "last_step": 0,
+        "resume_checkpoint_path": null,
+        "mode": "outcome",
+        "model": "medgemma_4b",
+        "depends_on": "mg4_film_acl_v2",
+        "sft_step": 2643,
+        "plan_sha256": "4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be",
+        "initial_adapter": "4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535",
+        "command_sha256": "d0c2518f8937a1a006e951a2e83c0a0d6d0798c0a3688376a13aee76bfdf29ab",
+        "checkpoint_above": 4864
       }
     },
     "legacy_queue_locked": true,

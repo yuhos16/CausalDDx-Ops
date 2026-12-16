@@ -148,3 +148,9 @@ Local development summary digests
 ## Register the selected MedGemma SFT evaluation · 2026-12-16T22:38:49Z
 
 The evaluation ID mg4_sft_acl_v2 points to mg4_sft_acl_v1 at update 2,643, with adapter SHA-256 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. The physical source completed 2,643 updates under its original guard. No extra training or duplicate checkpoint was created. Use the same adapter for SFT-Only and both fresh 600-step GRPO runs. All choices used the retained development cases.
+
+## Start mg4_outcome_acl_v2 · 2026-12-16T22:53:08Z
+
+Four generation ranks and four ZeRO-2 optimizer ranks started outcome using medgemma_4b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 4,864 padded tokens per minibatch. The length cap and optimizer batch are unchanged.
+
+Pinned schedule SHA-256 is 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be. Six hundred updates expose 2,400 Derm7pt diagnoses, 2,400 checklist questions, 3,600 SkinCon findings, 3,600 binary risk decisions, 3,600 choices, 2,400 additional open diagnoses and 1,200 explicit radiographic findings. Diagnostic exposures include 931 nevi, 606 melanomas, 279 basal cell carcinomas, 228 seborrheic keratoses and 356 other cases counted with multiplicity.
