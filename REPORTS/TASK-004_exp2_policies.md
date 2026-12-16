@@ -10,3 +10,7 @@ The CVC implementation scores opposite-polarity edited inputs with the frozen St
 
 
 Verified local step 400 at `/225045038/CausalDDx/checkpoints/q9_film_acl_v2/step_0000400`.
+
+## Start q9_sft_acl_v1 · 2026-12-16T07:10:55Z
+
+Eight ZeRO-2 ranks started the three-epoch SFT comparison on qwen3_5_9b. Each rank uses 4 examples per microbatch and eight workers. The global batch is 64 and the initial learning rate is 2e-4. The final adapter will seed every matched RL arm. Training uses 56,351 format-diverse questions over 47,688 source cases. The 697 held-out validation items are unchanged. The first diagnostic save is at step 3.

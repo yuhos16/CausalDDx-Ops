@@ -115,3 +115,7 @@ The locked Qwen3.5-9B editor passed the specified independent gate on all 646 Sk
 ## q9_film_acl_v2 test independent probe gate passed · 2026-12-16T07:10:47Z
 
 The independent test audit of Qwen3.5-9B covers 33,773 edits. The seen flip rates are 98.69% on SkinCon and 98.84% on Derm7pt. Held-out SkinCon flip is 43.09%. The independent probe gate passed. The evaluation uses the complete official test sets. [Details](TASK-004_exp1_stage1_fix.md).
+
+## Start q9_sft_acl_v1 · 2026-12-16T07:10:55Z
+
+Eight ZeRO-2 ranks started the three-epoch SFT comparison on qwen3_5_9b. Each rank uses 4 examples per microbatch and eight workers. The global batch is 64 and the initial learning rate is 2e-4. The final adapter will seed every matched RL arm. Training uses 56,351 format-diverse questions over 47,688 source cases. The 697 held-out validation items are unchanged. The first diagnostic save is at step 3. [Details](TASK-004_exp2_policies.md).
