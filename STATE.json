@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_no_gate_flip_acl_v3/step_0000600",
-  "last_updated_utc": "2026-12-16T16:26:36Z",
+  "last_updated_utc": "2026-12-16T16:26:55Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3462,7 +3462,7 @@
       "q9_cvc_no_gate_flip_acl_v3": {
         "registered_utc": "2026-12-16T14:51:02Z",
         "revision": "0b8ce856a26791ce6c057f2ce6449f6666421f2c",
-        "updated_utc": "2026-12-16T16:26:36Z",
+        "updated_utc": "2026-12-16T16:26:55Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_no_gate_flip_acl_v3/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-16T14:51:00.445944+00:00",
@@ -3525,7 +3525,8 @@
           "gated_rate": 0.0,
           "fn_rate": 0.022643229166666667,
           "parent_rate": 0.0071419270833333335
-        }
+        },
+        "clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_q9_cvc_no_gate_flip_acl_v3/RESUME_STATE.json"
       }
     },
     "legacy_queue_locked": true,
