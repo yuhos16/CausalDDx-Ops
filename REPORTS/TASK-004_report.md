@@ -339,3 +339,7 @@ Four generation ranks and four ZeRO-2 optimizer ranks started cvc using qwen3_5_
 ## q9_cvc_pilot_a_acl_v2 step=3 elapsed=0.063h · 2026-12-16T10:15:58Z
 
 Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 3/32. Peak policy memory reached 41.84 GiB on the reported rank. Elapsed time is 227.6 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
+
+## q9_cvc_pilot_a_acl_v2 step=32 elapsed=0.145h · 2026-12-16T10:20:57Z
+
+Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 32/32. Peak policy memory reached 42.22 GiB on the reported rank. Elapsed time is 522.7 seconds. The run has sampled 1,024 prompts and 8,192 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 0a92debd99d8b738aa31eca5dbb2199fbacec5f4e83a06090c24fb36e3d08e12. [Details](TASK-004_exp2_policies.md).
