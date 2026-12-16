@@ -87,3 +87,7 @@ The frozen qwen3_5_9b decoder crossed the present/absent boundary on 77.48% of i
 ## Fix the matched policy endpoint and development-only selection rule · 2026-12-16T06:54:31Z
 
 We will compare the final three-epoch SFT adapter with policies at 200 RL updates (6,400 prompts, 51,200 sampled continuations per arm). All ACL arms share the format-diverse training fold, shuffled prompt order, frozen vision and SFT initialization within each family. We will verify the order and initialization by SHA-256. Archived 2,000-step runs on other formats stay separate. The common configuration uses group size 8, temperature 0.8, 512 generated tokens, learning rate 5e-6 and KL coefficient 0.02. Four vLLM GPUs feed four ZeRO-2 ranks. Every scored endpoint uses the final policy at the specified budget. [Details](TASK-004_exp2_policies.md).
+
+## q9_film_acl_v2 step=600 elapsed=0.207h · 2026-12-16T06:55:50Z
+
+The frozen qwen3_5_9b decoder crossed the present/absent boundary on 98.47% of initially correct **training** queries during steps 401–600. The guide loss averaged 0.1157 and the spatial gate averaged 0.1458. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).
