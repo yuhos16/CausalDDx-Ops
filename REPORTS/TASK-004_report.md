@@ -75,3 +75,7 @@ The executor completed all five official zero-shot evaluations. The fixed probe 
 ## Lock control loss and the unseen retrieval protocol before test · 2026-12-16T06:46:06Z
 
 Version 2 pairs the targeted edit with another concept in the same domain and same direction on the same image. The same frozen prompt supervises both. The added loss is 0.8 times the sum of smooth L1 drift of control log odds from baseline and half the signed softplus ranking loss at margin 0.5. Eight GPUs have flushed the first checkpoint. Each of four cohort settings passed 259 tests. [Details](TASK-004_exp1_stage1_fix.md).
+
+## q9_film_acl_v2 step=200 elapsed=0.074h · 2026-12-16T06:47:51Z
+
+The frozen qwen3_5_9b decoder crossed the present/absent boundary on 19.81% of initially correct **training** queries during steps 1–200. The guide loss averaged 1.4004 and the spatial gate averaged 0.2901. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).

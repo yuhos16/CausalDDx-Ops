@@ -239,3 +239,28 @@ The new retrieval step removes contributions to the 38 seen training scores. On 
 
 
 Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_film_acl_v2/step_0000003`.
+
+## q9_film_acl_v2 step=200 elapsed=0.074h · 2026-12-16T06:47:51Z
+
+The frozen qwen3_5_9b decoder crossed the present/absent boundary on 19.81% of initially correct **training** queries during steps 1–200. The guide loss averaged 1.4004 and the spatial gate averaged 0.2901. These are training diagnostics. The independent test gate is separate.
+
+The editor has 15,757,314 trainable parameters. Global batch size is 48 on eight ZeRO-2 ranks. All exported files and eight RNG and optimizer partitions are present. The guard covers 70 hours. Peak memory on rank zero reached 35.98 GiB. The checkpoint records 266.0 seconds since worker initialization.
+
+| Objective or diagnostic | Mean |
+| --- | ---: |
+| total | 2.192897 |
+| pam | 0.216456 |
+| cf | 0.055302 |
+| llm | 1.400417 |
+| proto | 1.007243 |
+| sparse | 0.115856 |
+| inv | 0.086396 |
+| cyc | 0.079026 |
+| gate | 0.290086 |
+| gain | 1.146375 |
+| shift | 0.603164 |
+| rank_loss | 0.879620 |
+| control_loss | 0.176804 |
+| control_flip_eligible | 0.087212 |
+
+Verified local step 200 at `/225045038/CausalDDx/checkpoints/q9_film_acl_v2/step_0000200`.
