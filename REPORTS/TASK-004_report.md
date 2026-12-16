@@ -879,3 +879,7 @@ Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at 
 ## Audit eight-card utilization through 2026-12-16T22:08Z · 2026-12-16T22:08:09Z
 
 On all eight cards the latest time-weighted hour spans 88.11–88.92% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.27%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 3438.00 s on GPU 0, from 2026-12-16T10:36:54Z through 2026-12-16T11:34:12Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-004_gpu.md).
+
+## mg4_sft_acl_v1 step=1400 elapsed=0.472h · 2026-12-16T22:10:15Z
+
+Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 1,400/2,643. Peak policy memory reached 32.57 GiB on the reported rank. Elapsed time is 1699.3 seconds. On the unchanged 697-case development set the token loss at step 1400 is 0.29022. The minimum is 0.23341. The last training interval processed 46.3 examples/s. All matched arms use the same development-selected SFT snapshot. [Details](TASK-004_exp3_medgemma.md).
