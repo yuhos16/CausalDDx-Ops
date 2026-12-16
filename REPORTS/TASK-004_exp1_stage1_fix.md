@@ -57,3 +57,25 @@ The editor has 15,757,314 trainable parameters. Global batch size is 48 on eight
 | shift | 3.864012 |
 
 Verified local step 200 at `/225045038/CausalDDx/checkpoints/q9_film_acl_v1/step_0000200`.
+
+## q9_film_acl_v1 step=400 elapsed=0.088h · 2026-12-16T06:29:58Z
+
+The frozen qwen3_5_9b decoder crossed the present/absent boundary on 99.65% of initially correct **training** queries during steps 201–400. The guide loss averaged 0.0235 and the spatial gate averaged 0.0339. These are training diagnostics. The independent test gate is separate.
+
+The editor has 15,757,314 trainable parameters. Global batch size is 48 on eight ZeRO-2 ranks. All exported files and eight RNG and optimizer partitions are present. The guard covers 70 hours. Peak memory on rank zero reached 27.00 GiB. The checkpoint records 315.2 seconds since worker initialization.
+
+| Objective or diagnostic | Mean |
+| --- | ---: |
+| total | 0.318139 |
+| pam | 0.214225 |
+| cf | 0.056374 |
+| llm | 0.023550 |
+| proto | 0.988029 |
+| sparse | 0.131271 |
+| inv | 0.076165 |
+| cyc | 0.070353 |
+| gate | 0.033853 |
+| gain | 1.124975 |
+| shift | 10.500711 |
+
+Verified local step 400 at `/225045038/CausalDDx/checkpoints/q9_film_acl_v1/step_0000400`.

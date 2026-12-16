@@ -39,3 +39,7 @@ The save collision has been fixed in 88eac3c. The restarted fit wrote a verified
 ## q9_film_acl_v1 step=200 elapsed=0.048h · 2026-12-16T06:27:46Z
 
 The frozen qwen3_5_9b decoder crossed the present/absent boundary on 74.47% of initially correct **training** queries during steps 1–200. The guide loss averaged 0.6356 and the spatial gate averaged 0.0782. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).
+
+## q9_film_acl_v1 step=400 elapsed=0.088h · 2026-12-16T06:29:58Z
+
+The frozen qwen3_5_9b decoder crossed the present/absent boundary on 99.65% of initially correct **training** queries during steps 201–400. The guide loss averaged 0.0235 and the spatial gate averaged 0.0339. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).
