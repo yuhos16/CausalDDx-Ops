@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/step_0000600",
-  "last_updated_utc": "2026-12-16T20:54:55Z",
+  "last_updated_utc": "2026-12-16T21:07:23Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3373,7 +3373,7 @@
       "q9_cvc_acl_v3": {
         "registered_utc": "2026-12-16T11:23:48Z",
         "revision": "067e28974ced65ef41f85fde0fc1e795ef5e0c37",
-        "updated_utc": "2026-12-16T20:54:55Z",
+        "updated_utc": "2026-12-16T21:07:23Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-16T11:23:46.379781+00:00",
@@ -3493,6 +3493,20 @@
           "structured_within_limit": true,
           "hash": "5d2a8f61feed8912f88eacab6e36e72910c6864f60db78ffdf19962af4f61e5d",
           "method": "CausalDDx (CVC-GRPO) 600 Maj"
+        },
+        "tts": {
+          "MedThinkVQA": {
+            "sha256": "7c91911d1adc5f6e06008d07ade48802f79f7f24ff0fbbaeee159f9e2a161358",
+            "invalid": 0,
+            "scored_samples": 11520,
+            "steps": 15947
+          },
+          "Derm7pt": {
+            "sha256": "b83e2f16d538e0f678f5205b8264b5d283bac047cc527e5960b774f4b5a4ab63",
+            "invalid": 2,
+            "scored_samples": 6320,
+            "steps": 18960
+          }
         }
       },
       "q9_cvc_no_gate_flip_acl_v3": {
