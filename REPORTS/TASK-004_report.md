@@ -731,3 +731,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoi
 ## Verify q9_valor_acl_v2 clinical endpoints · 2026-12-16T19:58:54Z
 
 The Qwen3.5-9B VALOR (DermLIP) 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_clinical.md).
+
+## VGRefine calibration FileNotFoundError for two unannotated COCO images · 2026-12-16T20:00:20Z
+
+VGRefine stopped on COCO128 calibration before writing a ranking or generating any clinical predictions. The original archive has two images without a matching box annotation. My earlier inventory counted text files without checking the one-to-one match. I am checking all 128 images against the archive and will use the 126 images with genuine category boxes to score all 128 attention heads. The clinical inputs and the fixed method remain unchanged. [Details](TASK-004_exp2_external.md).

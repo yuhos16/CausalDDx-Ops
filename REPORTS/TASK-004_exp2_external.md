@@ -42,3 +42,144 @@ AssertionError
 The corrected check passed under d7_valor_preflight_v2. All 12,064 distinct scheduled dermatology image paths were present and nonempty. The frozen local DermLIP loaded on CPU and encoded eight views and six training captions. All 48 cosine scores were finite and the six-way normalized ranks summed to three for each view. All eight-way training groups will continue to use the original implementation.
 
 The four-rank prompt schedule yields 144,000 dermatology continuations eligible for frozen expert reward. These comprise 76,800 Derm1M, 38,400 Derm7pt and 28,800 SkinCon continuations. The 9,600 IU-Xray samples use outcome and format reward alone. No clinical test input entered this check. The expert digest is c01315cc8bda77decb7bfaaafaf4668979d065d0ded33c1cb42108cd8d56fedf. Summary /225045038/CausalDDx/outputs/acl_audits/valor_preflight.json has SHA-256 dc1ac4d8f5f055b86fc6f0d2a1e1dda6bac702c0e4911d33876ecd3b57fde51e.
+
+## VGRefine calibration FileNotFoundError for two unannotated COCO images · 2026-12-16T20:00:20Z
+
+VGRefine stopped on COCO128 calibration before writing a ranking or generating any clinical predictions. The original archive has two images without a matching box annotation. My earlier inventory counted text files without checking the one-to-one match. I am checking all 128 images against the archive and will use the 126 images with genuine category boxes to score all 128 attention heads. The clinical inputs and the fixed method remain unchanged.
+
+~~~
+[rank2]: Traceback (most recent call last):
+[rank2]:   File "/225045038/CausalDDx/scripts/eval_vgrefine.py", line 333, in <module>
+[rank2]:     main()
+[rank2]:   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+[rank2]:     return func(*args, **kwargs)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank2]:   File "/225045038/CausalDDx/scripts/eval_vgrefine.py", line 320, in main
+[rank2]:     calibration(args, rank, policy, proc, f, identity)
+[rank2]:   File "/225045038/CausalDDx/scripts/eval_vgrefine.py", line 68, in calibration
+[rank2]:     for items in itertools.batched(natural(args.coco, rank, processor, info), 8):
+[rank2]:   File "/225045038/CausalDDx/scripts/eval_vgrefine.py", line 47, in natural
+[rank2]:     assert all(
+[rank2]:            ^^^^
+[rank2]:   File "/225045038/CausalDDx/scripts/eval_vgrefine.py", line 48, in <genexpr>
+[rank2]:     sha(f) == manifest["files"][str(f.relative_to(folder))]
+[rank2]:     ^^^^^^
+[rank2]:   File "/225045038/CausalDDx/causalddx/data/packed.py", line 61, in sha
+[rank2]:     with path.open("rb") as src:
+[rank2]:          ^^^^^^^^^^^^^^^
+[rank2]:   File "/225045038/miniconda3/envs/verl/lib/python3.12/pathlib.py", line 1014, in open
+[rank2]:     return io.open(self, mode, buffering, encoding, errors, newline)
+[rank2]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank2]: FileNotFoundError: [Errno 2] No such file or directory: '/225045038/Dataset/COCO128/labels/train2017/000000000250.txt'
+[rank4]: Traceback (most recent call last):
+[rank4]:   File "/225045038/CausalDDx/scripts/eval_vgrefine.py", line 333, in <module>
+[rank4]:     main()
+[rank4]:   File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+[rank4]:     return func(*args, **kwargs)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank4]:   File "/225045038/CausalDDx/scripts/eval_vgrefine.py", line 320, in main
+[rank4]:     calibration(args, rank, policy, proc, f, identity)
+[rank4]:   File "/225045038/CausalDDx/scripts/eval_vgrefine.py", line 68, in calibration
+[rank4]:     for items in itertools.batched(natural(args.coco, rank, processor, info), 8):
+[rank4]:   File "/225045038/CausalDDx/scripts/eval_vgrefine.py", line 47, in natural
+[rank4]:     assert all(
+[rank4]:            ^^^^
+[rank4]:   File "/225045038/CausalDDx/scripts/eval_vgrefine.py", line 48, in <genexpr>
+[rank4]:     sha(f) == manifest["files"][str(f.relative_to(folder))]
+[rank4]:     ^^^^^^
+[rank4]:   File "/225045038/CausalDDx/causalddx/data/packed.py", line 61, in sha
+[rank4]:     with path.open("rb") as src:
+[rank4]:          ^^^^^^^^^^^^^^^
+[rank4]:   File "/225045038/miniconda3/envs/verl/lib/python3.12/pathlib.py", line 1014, in open
+[rank4]:     return io.open(self, mode, buffering, encoding, errors, newline)
+[rank4]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank4]: FileNotFoundError: [Errno 2] No such file or directory: '/225045038/Dataset/COCO128/labels/train2017/000000000508.txt'
+W1216 19:59:52.621000 442714 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 442768 closing signal SIGTERM
+W1216 19:59:52.622000 442714 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 442769 closing signal SIGTERM
+W1216 19:59:52.623000 442714 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 442778 closing signal SIGTERM
+W1216 19:59:52.624000 442714 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 442787 closing signal SIGTERM
+W1216 19:59:52.624000 442714 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 442788 closing signal SIGTERM
+W1216 19:59:52.624000 442714 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 442789 closing signal SIGTERM
+W1216 19:59:52.625000 442714 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 442790 closing signal SIGTERM
+E1216 19:59:56.208000 442714 site-packages/torch/distributed/elastic/multiprocessing/api.py:984] failed (exitcode: 1) local_rank: 2 (pid: 442770) of binary: /225045038/miniconda3/envs/verl/bin/python3.12
+Traceback (most recent call last):
+  File "/225045038/miniconda3/envs/verl/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/run.py", line 991, in main
+    run(args)
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/run.py", line 982, in run
+    elastic_launch(
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError:
+============================================================
+scripts/eval_vgrefine.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-16_19:59:56
+  host      : ab9ll68fkp0m0-0
+  rank      : 0 (local_rank: 0)
+  exitcode  : -15 (pid: 442768)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 442768
+[2]:
+  time      : 2026-12-16_19:59:56
+  host      : ab9ll68fkp0m0-0
+  rank      : 1 (local_rank: 1)
+  exitcode  : -15 (pid: 442769)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 442769
+[3]:
+  time      : 2026-12-16_19:59:56
+  host      : ab9ll68fkp0m0-0
+  rank      : 3 (local_rank: 3)
+  exitcode  : -15 (pid: 442778)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 442778
+[4]:
+  time      : 2026-12-16_19:59:56
+  host      : ab9ll68fkp0m0-0
+  rank      : 4 (local_rank: 4)
+  exitcode  : -15 (pid: 442787)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 442787
+[5]:
+  time      : 2026-12-16_19:59:56
+  host      : ab9ll68fkp0m0-0
+  rank      : 5 (local_rank: 5)
+  exitcode  : -15 (pid: 442788)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 442788
+[6]:
+  time      : 2026-12-16_19:59:56
+  host      : ab9ll68fkp0m0-0
+  rank      : 6 (local_rank: 6)
+  exitcode  : -15 (pid: 442789)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 442789
+[7]:
+  time      : 2026-12-16_19:59:56
+  host      : ab9ll68fkp0m0-0
+  rank      : 7 (local_rank: 7)
+  exitcode  : -15 (pid: 442790)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 442790
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-16_19:59:52
+  host      : ab9ll68fkp0m0-0
+  rank      : 2 (local_rank: 2)
+  exitcode  : 1 (pid: 442770)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+~~~
