@@ -87,3 +87,11 @@ The step coefficient is 0.5. In 227 prompts with both true and false observation
 | SkinCon | 53/98 (54.08%) | 45/98 (45.92%) | -0.0492 | 133/1,438 (9.25%) | +0.0034 | — |
 
 Local summary at /225045038/CausalDDx/outputs/acl_audits/claim_credit/q9_cvc_pilot_b_acl_v2.json. SHA-256 fc4b5a5652c34f2dab9de57f23d56ad417a1ef7b02941115df8ffd7759597d25.
+
+## Direct 1B does not pass the present-claim gate · 2026-12-16T11:09:15Z
+
+The first 1B replay, using the frozen SFT adapter on Stage 1's bare binary question and Answer prefix, yields 0.709 present AUC and 0.945 absent AUC. It gives 234/378 contradicted present claims positive process credit. Their mean contribution is +0.072. This version cannot enter training. The 1A prior pass is running on eight GPUs over the entire explicit training annotation set. It extends the estimated five-minute check because the saved pilot receipts contain scores and concept hashes, without the underlying decoder logits.
+
+All 13,153 observations remain in their exact prompt groups. 13,133 map to original queries, including all 9,371 labelled claims. The other 20 have no explicit labels and no matching concept name in the training vocabulary. They receive neutral credit in this replay and are excluded from label-based AUC. I will check sensitivity to retaining their original scores. The saved policy logs have not been altered.
+
+I will also evaluate 1B with the unedited SFT log-odds queried in its actual trained XML format at the observation status position. The native answer uses one present token and two absent tokens in both families. I will score both absent tokens. All candidates keep the identical frozen base FiLM shift. The no-mean process term uses beta 0.25 times raw score divided by the within-group population standard deviation plus 0.25. This denominator bounds the additive process term by one when all claims are identical.

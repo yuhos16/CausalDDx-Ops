@@ -411,3 +411,7 @@ Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at 
 ## FEEDBACK 003 stops the uncalibrated CVC at update 184 · 2026-12-16T11:06:26Z
 
 I read [FEEDBACK/003](../FEEDBACK/003_fix_cvc_present_bias_and_normalization.md) and signaled the Qwen coordinator at step 183. The pending update committed safely at 184/600. The four generation workers and trainer returned [0, 0, 0, 0, 0]. All four optimizer, RNG and pending generation files are saved with 736 local audit packets. The 70-hour guard reports CHECKPOINTED, exit 0. The outer endpoint check correctly prevented a clinical evaluation of this partial run. [Details](TASK-004_exp2_policies.md).
+
+## Direct 1B does not pass the present-claim gate · 2026-12-16T11:09:15Z
+
+The first 1B replay, using the frozen SFT adapter on Stage 1's bare binary question and Answer prefix, yields 0.709 present AUC and 0.945 absent AUC. It gives 234/378 contradicted present claims positive process credit. Their mean contribution is +0.072. This version cannot enter training. The 1A prior pass is running on eight GPUs over the entire explicit training annotation set. It extends the estimated five-minute check because the saved pilot receipts contain scores and concept hashes, without the underlying decoder logits. [Details](TASK-004_exp2_claims.md).
