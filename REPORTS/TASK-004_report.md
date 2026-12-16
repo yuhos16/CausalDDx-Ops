@@ -579,3 +579,7 @@ Verified the cvc_no_gate_flip adapter and 4 optimizer and RNG shards on the comm
 ## Audit eight-card utilization through 2026-12-16T15:08Z · 2026-12-16T15:08:08Z
 
 On all eight cards the latest time-weighted hour spans 78.52–83.19% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.27%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 3438.00 s on GPU 0, from 2026-12-16T10:36:54Z through 2026-12-16T11:34:12Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-004_gpu.md).
+
+## q9_cvc_no_gate_flip_acl_v3 step=187 elapsed=0.548h · 2026-12-16T15:24:11Z
+
+Verified the cvc_no_gate_flip adapter and 4 optimizer and RNG shards on the common corpus at update 187/600. Peak policy memory reached 42.23 GiB on the reported rank. Elapsed time is 1972.7 seconds. The run has sampled 5,984 prompts and 47,872 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is ab610a67418c8a1d647ba0d98de2a006c3c7e8431a03b665b166201e802ef8ff. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
