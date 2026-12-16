@@ -2,7 +2,7 @@
   "project": "CausalDDx",
   "code_repo": "https://github.com/yuhos16/CausalDDx",
   "ops_repo": "https://github.com/yuhos16/CausalDDx-Ops",
-  "target_venue": "MICCAI2027",
+  "target_venue": "ACL 2027 Oral",
   "server": {
     "user_id": "225045038",
     "workspace_root": "/225045038/CausalDDx",
@@ -20,10 +20,10 @@
   "deferred_datasets": [
     "MIMIC-CXR"
   ],
-  "active_task": "TASK-003",
-  "active_status": "COMPLETED",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-16T05:32:13Z",
+  "active_task": "TASK-004",
+  "active_status": "IN_PROGRESS",
+  "resume_checkpoint_path": null,
+  "last_updated_utc": "2026-12-16T06:04:57Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1576,11 +1576,19 @@
       "restricted_localizations": 37713,
       "restricted_gate_pass_backbones": [],
       "code_revision": "1a403f68de261420ecd8c9e30a8043dbafc479dd"
+    },
+    {
+      "id": "TASK-004",
+      "file": "TASKS/004_acl2027_core_sprint.md",
+      "status": "IN_PROGRESS",
+      "started_utc": "2026-12-16T06:04:57Z",
+      "phase": "Experiment 1: Derm7pt official 395 zero-shot, five local models",
+      "report": "REPORTS/TASK-004_report.md"
     }
   ],
-  "notes": "Controller initialized CausalDDx and queued Tasks 001-003. Executor should run Task 001 immediately, verify all 3 backbones, and pipeline into Task 002.",
-  "last_step": 2235,
-  "current_run": "mg4_align_open_v1",
+  "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
+  "last_step": 0,
+  "current_run": "d7_zs_qwen3_5_9b",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -1626,7 +1634,12 @@
       }
     }
   },
-  "next_runs": [],
+  "next_runs": [
+    "d7_zs_qwen3_5_4b",
+    "d7_zs_medgemma_4b",
+    "d7_zs_huatuogpt_vision_2",
+    "d7_zs_dermlip"
+  ],
   "split_integrity": {
     "checked_utc": "2026-12-15T08:09:38Z",
     "screen": "584 crop and orientation comparisons per path pair",
@@ -2071,7 +2084,7 @@
       "followup_lock_sha": "ff84a2dd59f01537ba935f0179ccbf399c31ee47da4c5857bb4551d631e5accd",
       "patient_independence_verified": false,
       "report": "REPORTS/TASK-002_filtered.md",
-      "status": "IN_PROGRESS",
+      "status": "SUPERSEDED",
       "scope": "Separate matched training after the dispatched queue and the predeclared sensitivity run. Keep all earlier results and the original evaluation denominators.",
       "planned_runs": [
         "q9_sft_filtered_v1",
@@ -2288,10 +2301,10 @@
       "started_utc": "2026-12-15T22:06:01Z",
       "active_task": "TASK-002",
       "current_run": "q9_occlusion_filtered_v1",
-      "last_step": 600,
-      "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_filtered_v1/step_0000600",
-      "active_status": "IN_PROGRESS",
-      "last_updated_utc": "2026-12-16T05:32:13Z",
+      "last_step": 799,
+      "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_filtered_v1/step_0000799",
+      "active_status": "SUPERSEDED",
+      "last_updated_utc": "2026-12-16T06:04:57Z",
       "rollout_plan": {
         "file": "/225045038/CausalDDx/outputs/rollout_plan_filtered.json",
         "sha256": "31d43f2ff67d1a530797eb8421c501bdf80e0006fc4591bcfdfa09e55a3ee0c8",
@@ -2313,7 +2326,9 @@
           "max_new_tokens": 512
         },
         "locked_utc": "2026-12-15T22:46:57Z"
-      }
+      },
+      "do_not_resume": true,
+      "stop_reason": "Controller FEEDBACK/001. Saved on SIGTERM, exit 0. No filtered evaluation or restart."
     }
   },
   "supplemental_run": {
@@ -2346,9 +2361,9 @@
       "manifest_sha256": "7013008b902d4869a0ab7937b6ad297c9bce4568998f8ac8fc4822fe52012078"
     },
     "access": "RESOLVED",
-    "active_task": "TASK-001",
+    "active_task": "TASK-004",
     "active_status": "IN_PROGRESS",
-    "last_updated_utc": "2026-12-16T05:24:43Z",
+    "last_updated_utc": "2026-12-16T06:04:57Z",
     "report": "REPORTS/TASK-001_derm7pt.md",
     "started_utc": "2026-12-16T04:47:02Z",
     "review_status": "COMPLETED",
@@ -2405,7 +2420,7 @@
     "results": {},
     "combined": {
       "cohort": "derm7pt_v1",
-      "active_status": "PENDING",
+      "active_status": "SUPERSEDED",
       "active_task": "TASK-002",
       "current_run": null,
       "last_step": 0,
@@ -2455,11 +2470,69 @@
         "outcome_batch_interval": 8,
         "require_exact_replay": true,
         "code_revision": "a132cd7dfec7deb2838b8f3a1e47c429382484bf"
-      }
+      },
+      "do_not_launch": true,
+      "reason": "Old-format baseline refits cancelled by FEEDBACK/001",
+      "last_updated_utc": "2026-12-16T06:04:57Z"
     },
     "reports": {
       "TASK-002_combined": "REPORTS/TASK-002_combined.md"
     },
-    "last_code_revision": "a132cd7dfec7deb2838b8f3a1e47c429382484bf"
+    "last_code_revision": "a132cd7dfec7deb2838b8f3a1e47c429382484bf",
+    "legacy_replay_cancelled": true
+  },
+  "acl2027": {
+    "feedback": "FEEDBACK/001_acl2027_pivot_and_stage1_fix.md",
+    "arr_due_aoe": "2027-01-04",
+    "experiment_freeze": "2026-12-28",
+    "cohort": "corpus_derm7pt_v1",
+    "stopped": {
+      "q9_occlusion_filtered_v1": {
+        "run_name": "q9_occlusion_filtered_v1",
+        "command": [
+          "python",
+          "-u",
+          "scripts/train_grpo.py",
+          "--run",
+          "q9_occlusion_filtered_v1",
+          "--sft",
+          "/225045038/CausalDDx/checkpoints/q9_sft_filtered_v1/step_0002223/adapter",
+          "--mode",
+          "occlusion",
+          "--steps",
+          "2000",
+          "--micro",
+          "4",
+          "--ref-micro",
+          "2",
+          "--split-reference",
+          "--balance-long-rollouts",
+          "--resume"
+        ],
+        "started_at_utc": "2026-12-16T04:01:10.040826+00:00",
+        "max_hours": 70.0,
+        "status": "INTERRUPTED",
+        "environment": {
+          "CAUSALDDX_COHORT": "train_filtered_v1"
+        },
+        "stop_reason": "SIGTERM",
+        "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_filtered_v1/step_0000799",
+        "last_step": 799,
+        "exit_code": 0,
+        "finished_at_utc": "2026-12-16T06:00:38.517551+00:00",
+        "elapsed_hours": 1.99124
+      }
+    },
+    "cancelled": [
+      "q9_sft_derm7pt_v1",
+      "q9_outcome_derm7pt_v1",
+      "q9_occlusion_derm7pt_v1",
+      "filtered reruns",
+      "old adapter replays",
+      "VGMED coordinate tuning",
+      "Qwen3.5-4B full training"
+    ],
+    "sync": "Pull both main branches and inspect FEEDBACK before every experiment and after milestone pushes.",
+    "zero_shot": {}
   }
 }

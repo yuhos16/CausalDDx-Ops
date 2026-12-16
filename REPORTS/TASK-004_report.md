@@ -1,0 +1,9 @@
+# TASK-004 · ACL 2027 Oral
+
+ARR submission is due 2027-01-04 AoE. Experiment freeze is 2026-12-28.
+
+## Queue switch on 2026-12-16 UTC
+
+On controller feedback 001 the executor stopped the filtered occlusion run at step 799. The guard flushed the checkpoint and exited cleanly at 06:00:38 UTC. The checkpoint stays local and will not resume. All legacy waiters were stopped. The three old-format refits, adapter replays, VGMED coordinate tuning, and full Qwen3.5-4B training are cancelled.
+
+First evaluate all five zero-shot models on 395 official Derm7pt test cases and seven findings. Use the locked deduplicated cohort for Stage 1. Hold the downstream CVC arms until the independent gate has been audited.
