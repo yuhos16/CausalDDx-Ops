@@ -803,3 +803,7 @@ The executor completed all five official zero-shot evaluations. The fixed probe 
 ## Audit eight-card utilization through 2026-12-16T21:08Z · 2026-12-16T21:08:13Z
 
 On all eight cards the latest time-weighted hour spans 81.55–83.36% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.27%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 3438.00 s on GPU 0, from 2026-12-16T10:36:54Z through 2026-12-16T11:34:12Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-004_gpu.md).
+
+## Explain matched CVC vote changes for Qwen3.5-9B · 2026-12-16T21:08:19Z
+
+At 16 draws on MedThinkVQA, weighting changed 14/720 predictions, with 2 gains and 5 losses. Of the changes, 3 occurred on a tie for the top count. At 16 draws on Derm7pt, weighting changed 5/395 predictions, with 0 gains and 4 losses. Of the changes, 5 occurred on a tie for the top count. [Details](TASK-004_exp3_votes.md).
