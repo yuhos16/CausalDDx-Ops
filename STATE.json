@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-16T05:07:59Z",
+  "last_updated_utc": "2026-12-16T05:24:43Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -2348,7 +2348,7 @@
     "access": "RESOLVED",
     "active_task": "TASK-001",
     "active_status": "IN_PROGRESS",
-    "last_updated_utc": "2026-12-16T05:07:59Z",
+    "last_updated_utc": "2026-12-16T05:24:43Z",
     "report": "REPORTS/TASK-001_derm7pt.md",
     "started_utc": "2026-12-16T04:47:02Z",
     "review_status": "COMPLETED",
@@ -2441,11 +2441,25 @@
       "test_cases": {
         "derm7pt": 395,
         "skincon": 646
+      },
+      "placement": {
+        "source": "q9_outcome_filtered_v1",
+        "step_s": 7.4422993215927855,
+        "policy_wait_s": 0.6859937442671508,
+        "reference_s": 2.495708841741085,
+        "verified_queues": 40,
+        "unique_sequences": 1829,
+        "proposed_policy_sequences": 240,
+        "policy_micro": 4,
+        "reference_micro": 2,
+        "outcome_batch_interval": 8,
+        "require_exact_replay": true,
+        "code_revision": "a132cd7dfec7deb2838b8f3a1e47c429382484bf"
       }
     },
     "reports": {
       "TASK-002_combined": "REPORTS/TASK-002_combined.md"
     },
-    "last_code_revision": "e663638ca65c2b32c11f0c88f4eb64732abe353f"
+    "last_code_revision": "a132cd7dfec7deb2838b8f3a1e47c429382484bf"
   }
 }

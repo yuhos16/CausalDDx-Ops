@@ -28,3 +28,9 @@ The live SkinCon validation covers 323 findings. The additional Derm7pt time ser
 | Occlusion-VPMI-GRPO-Combined | q9_occlusion_derm7pt_v1 | 2000 |
 
 All model files, case-level predictions and per-rank optimizer states stay on the server. The leaderboard method suffix is `-Combined`. Run status is tracked separately from the finished tasks under `derm7pt_followup.combined`.
+
+## Device placement and verification · 2026-12-16T05:24:43Z
+
+The previous outcome control took 7.442 seconds per update, of which policy workers spent 0.686 seconds waiting for the concurrent generation and reference pass. The mean of the longest frozen pass on each update was 2.496 seconds. The combined outcome arm will assign the fourth reference microbatch in each group of eight to the corresponding policy device. Applied to the 40 saved queues from the earlier training run this would move 240 out of 1,829 unique sequences to the policy devices. Those counts are a scheduling check. They contain no estimate of the new model's performance.
+
+The [implementation](https://github.com/yuhos16/CausalDDx/blob/a132cd7dfec7deb2838b8f3a1e47c429382484bf/docs/DERM7PT.md) preserves batch contents and uses a frozen reference microbatch of two. Each paired worker temporarily installs the original supervised adapter and restores the live parameters before backpropagation. The first update using a changed adapter must reproduce the token log probabilities from a full reference replay exactly. The occlusion arm uses the previous two-condition schedule including its placement checks. The first complete saves at supervised step 50 and reinforcement step 3 will be checked while the workers stay resident. Each of the three cohort configurations passed 244 CPU tests.

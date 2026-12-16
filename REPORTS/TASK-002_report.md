@@ -311,3 +311,7 @@ The original and test-exclusion differences are available locally in `outputs/fi
 ### Lock the combined Derm7pt controls before fitting · 2026-12-16T05:07:59Z
 
 Verified the 47,688 training examples and the 64,000-group prompt sequence for each planned arm. Additional live validation will cover 182 retained Derm7pt cases. The original fits remain unchanged. [Details and denominators](TASK-002_combined.md).
+
+### Record outcome reference placement and early checkpoint protocol · 2026-12-16T05:24:43Z
+
+The combined run will move one whole reference microbatch per eight to paired policy ranks. The comparison requires an exact independent replay of the first split under a changed adapter. [Details and denominators](TASK-002_combined.md).
