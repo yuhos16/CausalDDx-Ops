@@ -243,3 +243,7 @@ Four paired vLLM and four ZeRO-2 ranks started outcome on qwen3_5_9b. This match
 ## q9_outcome_acl_v1 step=3 elapsed=0.060h · 2026-12-16T08:15:01Z
 
 Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 3/200. Peak policy memory reached 29.87 GiB on the reported rank. Elapsed time is 217.2 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is f9c47e5f1e0192faef033e054980c0015a12ed1c74fa9698251d7ededd32cc9f. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
+
+## Preflight the frozen CVC editor on a saved 256-trajectory training queue · 2026-12-16T08:19:55Z
+
+While Outcome-GRPO continued, a CPU replay of its step-3 training queue found 410 observations in 256 valid traces. All 410 aligned to token spans. Of these, 274 matched the editor vocabulary exactly and 136 used frozen token embeddings for their concept names. No withheld concept received credit. All 261 distinct prefix pairs changed projected visual features. The generation side owns 136 pairs and the policy side owns 125 under the planned partition. [Details](TASK-004_exp2_policies.md).

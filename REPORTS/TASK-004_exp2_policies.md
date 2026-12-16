@@ -150,3 +150,14 @@ These diagnostics are training means.
 SkinCon development accuracy was 89.47%, positive F1 88.51% and negative specificity 90.29% on 323 prompts with 0 unparsed.
 
 Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v1/step_0000003`.
+
+## Preflight the frozen CVC editor on a saved 256-trajectory training queue · 2026-12-16T08:19:55Z
+
+While Outcome-GRPO continued, a CPU replay of its step-3 training queue found 410 observations in 256 valid traces. All 410 aligned to token spans. Of these, 274 matched the editor vocabulary exactly and 136 used frozen token embeddings for their concept names. No withheld concept received credit. All 261 distinct prefix pairs changed projected visual features. The generation side owns 136 pairs and the policy side owns 125 under the planned partition.
+
+The independently loaded editor has SHA-256 c0c4a7b9e5b10aeb2d1befb5680437f753fb1f963579ae4890c1241c9db901a2. With microbatch 6 the largest padded pass used 2,544 tokens, including at most 82 scored tokens per pass. The median relative feature change was 0.2183, with a range of 0.1018 to 0.7573. The training-only label lookup identified three explicit malignant misses and two shared-parent matches in this queue. These are execution checks on the frozen training checkpoint. Full model score agreement is still required at the second CVC update.
+
+The clinical recovery independently logged all eight original rank exits and all eight replay exits as zero. The complete 56 prediction shards were read without a second GPU load. Public ledger replay now verifies 45 TASK-004 rows, 106,742 generated responses or feature comparisons and 33,773 probe edits. The two counts exclude conditional re-scoring.
+
+
+Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v1/step_0000003`.
