@@ -435,3 +435,7 @@ Verified the occlusion adapter and 4 optimizer and RNG shards on the common corp
 ## q9_occlusion_acl_v2 step=25 elapsed=0.119h · 2026-12-16T11:19:55Z
 
 Verified the occlusion adapter and 4 optimizer and RNG shards on the common corpus at update 25/600. Peak policy memory reached 42.19 GiB on the reported rank. Elapsed time is 428.4 seconds. The run has sampled 800 prompts and 6,400 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 8eabaf9568e2c9478a971a1417698148de51eca38a0bc9b43444101c1be9bd5d. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
+
+## Preserve ACL Occlusion at step 25 for calibrated CVC priority · 2026-12-16T11:20:17Z
+
+The paired Occlusion-VPMI control used the GPUs while the verifier gate was closed. I checkpointed it at step 25 to prioritize deployed verification and CVC v3. It will resume from that exact state on the ACL corpus. The four generation workers and trainer returned zero. All four saved queues have 64 continuations with aligned old-policy and reference scores. The 70-hour guard reports CHECKPOINTED and exit 0. The outer completion gate rejected premature clinical scoring as designed. [Details](TASK-004_exp2_policies.md).

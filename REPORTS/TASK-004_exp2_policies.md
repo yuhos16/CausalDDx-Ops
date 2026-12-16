@@ -757,3 +757,17 @@ These diagnostics are training means.
 SkinCon development accuracy was 88.24%, positive F1 87.97% and negative specificity 83.43% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 64.46% and negative specificity was 81.52% on 1,274 decisions from 182 cases, with 0 unparsed.
 
 Verified local step 25 at `/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/step_0000025`.
+
+## Preserve ACL Occlusion at step 25 for calibrated CVC priority · 2026-12-16T11:20:17Z
+
+The paired Occlusion-VPMI control used the GPUs while the verifier gate was closed. I checkpointed it at step 25 to prioritize deployed verification and CVC v3. It will resume from that exact state on the ACL corpus. The four generation workers and trainer returned zero. All four saved queues have 64 continuations with aligned old-policy and reference scores. The 70-hour guard reports CHECKPOINTED and exit 0. The outer completion gate rejected premature clinical scoring as designed.
+
+~~~
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+RuntimeError: CHECKPOINTED
+~~~
+
+This is a new format-diverse matched arm. The old filtered sensitivity run remains retired. The eight-rank verifier replay is now running.
+
+Verified local step 25 at `/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/step_0000025`.

@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/step_0000025",
-  "last_updated_utc": "2026-12-16T11:19:55Z",
+  "last_updated_utc": "2026-12-16T11:20:17Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3265,9 +3265,9 @@
       "q9_occlusion_acl_v2": {
         "registered_utc": "2026-12-16T11:12:34Z",
         "revision": "c915b7e720807019e65c009c1242be4120e283bc",
-        "updated_utc": "2026-12-16T11:19:55Z",
+        "updated_utc": "2026-12-16T11:20:17Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/RESUME_STATE.json",
-        "status": "RUNNING",
+        "status": "CHECKPOINTED",
         "started_utc": "2026-12-16T11:12:32.876782+00:00",
         "last_step": 25,
         "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_occlusion_acl_v2/step_0000025",
@@ -3303,7 +3303,11 @@
           "neg_spec": 0.8151709401709402,
           "acc": 0.7896389324960753,
           "invalid": 0
-        }
+        },
+        "finished_utc": "2026-12-16T11:20:00.080294+00:00",
+        "exit_code": 0,
+        "resume_planned": true,
+        "paused_step": 25
       }
     },
     "legacy_queue_locked": true,
