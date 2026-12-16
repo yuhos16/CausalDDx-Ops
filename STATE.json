@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T20:07:33Z",
+  "last_updated_utc": "2026-12-16T20:13:24Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -4133,6 +4133,12 @@
         "local": "/225045038/CausalDDx/outputs/acl_paper/compute_q9_main.json",
         "sha256": "3e74c93a25003ae42a47c5a97354547f1ed2b868791891ea9f54d37508d31ab6",
         "jobs": 2,
+        "complete": false
+      },
+      "q9_matched": {
+        "local": "/225045038/CausalDDx/outputs/acl_paper/compute_q9_matched.json",
+        "sha256": "a94393ee3ffd111b05649fe8dcff247c2a76d0ecd5eec7d646e34458c856aa9b",
+        "jobs": 6,
         "complete": false
       }
     },
