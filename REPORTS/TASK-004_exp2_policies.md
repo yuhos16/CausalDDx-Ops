@@ -129,3 +129,24 @@ Verified local step 2643 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step
 ## Start q9_outcome_acl_v1 · 2026-12-16T08:11:11Z
 
 Four paired vLLM and four ZeRO-2 ranks started outcome on qwen3_5_9b. This matched endpoint uses 200 updates, 6,400 prompts and 51,200 trajectories. The initial adapter matches the final SFT checkpoint.
+
+## q9_outcome_acl_v1 step=3 elapsed=0.060h · 2026-12-16T08:15:01Z
+
+Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 3/200. Peak policy memory reached 29.87 GiB on the reported rank. Elapsed time is 217.2 seconds. The run has sampled 96 prompts and 768 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is f9c47e5f1e0192faef033e054980c0015a12ed1c74fa9698251d7ededd32cc9f. All four queued rollouts are saved.
+
+These diagnostics are training means.
+
+| Quantity | Mean |
+| --- | ---: |
+| rollout_acc | 0.498698 |
+| valid_fraction | 1.000000 |
+| n_informative | 14.000000 |
+| kl | 0.000060 |
+| clip_fraction | 0.000000 |
+| step_s | 8.756958 |
+| logp_gap | 0.001605 |
+| n_generated | 14639.666667 |
+
+SkinCon development accuracy was 89.47%, positive F1 88.51% and negative specificity 90.29% on 323 prompts with 0 unparsed.
+
+Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v1/step_0000003`.
