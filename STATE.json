@@ -23,7 +23,7 @@
   "active_task": "TASK-003",
   "active_status": "COMPLETED",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_align_open_v1/step_0002235",
-  "last_updated_utc": "2026-12-16T04:33:10Z",
+  "last_updated_utc": "2026-12-16T04:47:02Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -38,8 +38,8 @@
       "partial_blockers": [
         {
           "source": "Derm7pt",
-          "status": "BLOCKED",
-          "reason": "Release available. Candidate image overlaps require review before evaluation or refitting.",
+          "status": "RESOLVED",
+          "reason": "Access and image review complete. Historical runs excluded this source. See derm7pt_followup for the additional evaluations.",
           "recheck": {
             "utc": "2026-12-15T17:17:39Z",
             "status": "BLOCKED",
@@ -61,7 +61,8 @@
             "archive": "curl: (28) Connection timeout after 12001 ms",
             "details": "REPORTS/TASK-001_report.md"
           },
-          "access_resolved_utc": "2026-12-16T04:28:29Z"
+          "access_resolved_utc": "2026-12-16T04:28:29Z",
+          "reviewed_utc": "2026-12-16T04:47:02Z"
         },
         {
           "source": "SkinCon patient identifiers",
@@ -593,9 +594,10 @@
       "partial_blockers": [
         {
           "source": "Derm7pt",
-          "status": "BLOCKED",
-          "reason": "Release available. Candidate image overlaps require review before evaluation or refitting.",
-          "access_resolved_utc": "2026-12-16T04:28:29Z"
+          "status": "RESOLVED",
+          "reason": "Access and image review complete. Historical runs excluded this source. See derm7pt_followup for the additional evaluations.",
+          "access_resolved_utc": "2026-12-16T04:28:29Z",
+          "reviewed_utc": "2026-12-16T04:47:02Z"
         },
         {
           "source": "SkinCon patient identifiers",
@@ -667,9 +669,10 @@
       "partial_blockers": [
         {
           "source": "Derm7pt",
-          "status": "BLOCKED",
-          "reason": "Release available. Candidate image overlaps require review before evaluation or refitting.",
-          "access_resolved_utc": "2026-12-16T04:28:29Z"
+          "status": "RESOLVED",
+          "reason": "Access and image review complete. Historical runs excluded this source. See derm7pt_followup for the additional evaluations.",
+          "access_resolved_utc": "2026-12-16T04:28:29Z",
+          "reviewed_utc": "2026-12-16T04:47:02Z"
         },
         {
           "source": "SkinCon patient identifiers",
@@ -2344,9 +2347,61 @@
     },
     "access": "RESOLVED",
     "active_task": "TASK-001",
-    "active_status": "BLOCKED",
-    "reason": "ValueError: 299 possible train/holdout matches, reconcile before rebuilding",
-    "last_updated_utc": "2026-12-16T04:28:29Z",
-    "report": "REPORTS/TASK-001_derm7pt.md"
+    "active_status": "IN_PROGRESS",
+    "last_updated_utc": "2026-12-16T04:47:02Z",
+    "report": "REPORTS/TASK-001_derm7pt.md",
+    "started_utc": "2026-12-16T04:47:02Z",
+    "review_status": "COMPLETED",
+    "review_version": "c4653b92cf7dc6800ccca3da4133a05c0845f9ca",
+    "manifest": "/225045038/CausalDDx/data/preflight/derm7pt_v1/lock.json",
+    "manifest_sha256": "46c9ba6aed5a7687dd6da1b9a492feae9fdfedc15403d4c4fd00567e5a03f189",
+    "test_cases": {
+      "frozen_train": 386,
+      "official_train": 361,
+      "validation": 374,
+      "other_held": 381,
+      "single_view": 393,
+      "conservative": 342
+    },
+    "official_test": 395,
+    "cohort": "derm7pt_v1",
+    "combined_manifest": "/225045038/CausalDDx/data/corpus_derm7pt_v1/manifest.json",
+    "combined_manifest_sha256": "0425d010d1a4873460a70d5ae218e28ec618e7d07bf934dfbb256e553233a70c",
+    "combined_train": {
+      "count": 47688,
+      "sha256": "c2616afad172ed30aea457ee45e3353ab4f1d805c3f09fef4eff8f01558656a1",
+      "source_counts": {
+        "Derm1M": 44910,
+        "IU-Xray": 469,
+        "Derm7pt": 341,
+        "SkinCon": 1968
+      },
+      "observations": {
+        "present": 83132,
+        "absent": 6215
+      }
+    },
+    "combined_val": {
+      "count": 697,
+      "sha256": "fa441d1491b7624909fb568425778ca69a0929ffaa023283d06c1fdcc55087ee",
+      "source_counts": {
+        "Derm7pt": 182,
+        "SkinCon": 323,
+        "IU-Xray": 192
+      },
+      "observations": {
+        "absent": 1478,
+        "present": 377
+      }
+    },
+    "patient_independence_verified": false,
+    "planned_frozen_diagnostics": {
+      "zero_shot_backbones": 5,
+      "existing_adapters": 7,
+      "majority_voting_adapters": 2,
+      "retrospective_validation_snapshots": 52,
+      "stage1_operators": 3
+    },
+    "results": {}
   }
 }

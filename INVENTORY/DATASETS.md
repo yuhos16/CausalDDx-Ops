@@ -96,3 +96,7 @@ The fixed training-side subset removes 65 Derm1M, 213 SkinCon and one IU-Xray ca
 After removing candidate matches and their connected views, the first replacement search found three more supported pairs. One affected an additional Fitzpatrick17k test image. The second replacement search found no additional supported pair among 18,629 candidate orientations. CPU replay reproduced both candidate sets and geometric checks. Every one of the seven validation and test comparisons has zero shared training paths, file hashes, decoded-pixel hashes or pHash neighbors within eight bits. The minimum Hamming distance is 10. A repeated pair of decoded views belongs to a single training study. These are image checks. Patient independence remains unverified.
 
 See the [training-side analysis](../REPORTS/TASK-002_filtered.md), the [earlier comparisons](../REPORTS/TASK-002_overlap.md) and the [runbook](https://github.com/yuhos16/CausalDDx/blob/bc47ac2/docs/TRAINING_FILTER.md).
+
+### Authorized Derm7pt release · 2026-12-16T04:47:02Z
+
+Access is resolved. The [image review](../REPORTS/TASK-001_derm7pt.md) supersedes prior availability notes. The input and target splits are under `/225045038/CausalDDx/data/preflight/derm7pt_v1`. Official evaluation uses 395 cases and seven questions each. The combined training cohort is a new immutable version in `/225045038/CausalDDx/data/corpus_derm7pt_v1`. It has 47,688 training cases and 697 validation cases after image review. Existing training manifests stay frozen.

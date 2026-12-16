@@ -1,5 +1,7 @@
 # TASK-003 · Stage 1 alignment and independent probe audit
 
+**Derm7pt follow-up** · The [authorized release](TASK-001_derm7pt.md) arrived after the original training cohorts were locked. Historic references to unavailable data describe those runs. The additional evaluation is reported separately.
+
 ## Final audit on the available data
 
 All three models completed the 50-step checkpoint and restart, 2,235 optimizer updates, and independent eight-rank validation replay on 515 cases. Each audit tested 31,008 individual edits across 646 SkinCon images and 12,574 positive VGMED queries. The thresholds use the original point estimates. Completion records the measurements, including failures.

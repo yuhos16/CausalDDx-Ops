@@ -1,5 +1,7 @@
 # TASK-002 · Supervised and reinforcement learning baselines
 
+**Derm7pt follow-up** · The [authorized release](TASK-001_derm7pt.md) arrived after the original training cohorts were locked. Historic references to unavailable data describe those runs. The additional evaluation is reported separately.
+
 ## Cross-split image review · 2026-12-15T08:19:29Z
 
 **The unfiltered cohorts have evidence of image overlap.** The extended local feature search supersedes the first fixed-crop screen. There are 335 distinct pairs with geometric support, involving 274 training and 310 held-out paths. We also retained one unresolved grid candidate. Shared illustrations or templates may account for some matches. No patient identifier was recovered.
