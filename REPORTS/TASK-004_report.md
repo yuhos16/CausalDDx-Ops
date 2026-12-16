@@ -67,3 +67,7 @@ The frozen validation probes show 98.55% seen flips and 96.84% co-occurring pres
 ## q9_film_acl_v1 val independent probe gate passed · 2026-12-16T06:42:45Z
 
 The independent val audit of Qwen3.5-9B covers 16,778 edits. The seen flip rates are 98.55% on SkinCon and 98.57% on Derm7pt. Held-out SkinCon flip is 17.06%. The independent probe gate passed. This is a validation diagnostic. [Details](TASK-004_exp1_stage1_fix.md).
+
+## Start q9_film_acl_v2 with frozen independent probe banks · 2026-12-16T06:43:22Z
+
+The executor completed all five official zero-shot evaluations. The fixed probe banks cover 38 seen and 10 withheld SkinCon names and all seven Derm7pt criteria. The executor verified the independent coefficients and the combined training manifest before launching the eight-rank editor fit. [Details](TASK-004_exp1_stage1_fix.md).
