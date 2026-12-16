@@ -407,3 +407,7 @@ On all eight cards the latest time-weighted hour spans 66.77–70.11% utilizatio
 ## q9_cvc_acl_v2 step=184 elapsed=0.519h · 2026-12-16T11:05:11Z
 
 Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 184/600. Peak policy memory reached 42.23 GiB on the reported rank. Elapsed time is 1866.9 seconds. The run has sampled 5,888 prompts and 47,104 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 924f7d6deb95f04fb4403d4d3385e2087246585ce98994b4352972d27d649c87. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
+
+## FEEDBACK 003 stops the uncalibrated CVC at update 184 · 2026-12-16T11:06:26Z
+
+I read [FEEDBACK/003](../FEEDBACK/003_fix_cvc_present_bias_and_normalization.md) and signaled the Qwen coordinator at step 183. The pending update committed safely at 184/600. The four generation workers and trainer returned [0, 0, 0, 0, 0]. All four optimizer, RNG and pending generation files are saved with 736 local audit packets. The 70-hour guard reports CHECKPOINTED, exit 0. The outer endpoint check correctly prevented a clinical evaluation of this partial run. [Details](TASK-004_exp2_policies.md).

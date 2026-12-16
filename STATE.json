@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v2/step_0000184",
-  "last_updated_utc": "2026-12-16T11:05:11Z",
+  "last_updated_utc": "2026-12-16T11:06:26Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,7 +1582,7 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "Experiment 2: language policies on the format-diverse cohort",
+      "phase": "FEEDBACK/003 verifier calibration and process credit",
       "report": "REPORTS/TASK-004_report.md",
       "derm7pt_zero_rows": 18,
       "derm7pt_zero_predictions": 28440
@@ -3214,9 +3214,9 @@
       "q9_cvc_acl_v2": {
         "registered_utc": "2026-12-16T10:33:48Z",
         "revision": "17d424b5985db0417446e5b9d82f00054c3188c3",
-        "updated_utc": "2026-12-16T11:05:11Z",
+        "updated_utc": "2026-12-16T11:06:26Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v2/RESUME_STATE.json",
-        "status": "RUNNING",
+        "status": "CHECKPOINTED",
         "started_utc": "2026-12-16T10:33:47.272679+00:00",
         "last_step": 184,
         "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v2/step_0000184",
@@ -3255,7 +3255,12 @@
           "neg_spec": 0.8162393162393162,
           "acc": 0.7904238618524333,
           "invalid": 0
-        }
+        },
+        "finished_utc": "2026-12-16T11:05:14.246340+00:00",
+        "exit_code": 0,
+        "diagnostic_only": true,
+        "resume_planned": false,
+        "stopped_by": "FEEDBACK/003"
       }
     },
     "legacy_queue_locked": true,
@@ -3498,6 +3503,11 @@
           "mean": 0.10999423523240687
         }
       }
+    },
+    "feedback003": {
+      "status": "TRAINING_REPLAY",
+      "stopped_step": 184,
+      "source": "0be6024"
     }
   }
 }

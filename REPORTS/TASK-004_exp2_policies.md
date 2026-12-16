@@ -695,3 +695,17 @@ These diagnostics are training means.
 SkinCon development accuracy was 88.54%, positive F1 88.03% and negative specificity 85.71% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 64.54% and negative specificity was 81.62% on 1,274 decisions from 182 cases, with 0 unparsed.
 
 Verified local step 184 at `/225045038/CausalDDx/checkpoints/q9_cvc_acl_v2/step_0000184`.
+
+## FEEDBACK 003 stops the uncalibrated CVC at update 184 · 2026-12-16T11:06:26Z
+
+I read [FEEDBACK/003](../FEEDBACK/003_fix_cvc_present_bias_and_normalization.md) and signaled the Qwen coordinator at step 183. The pending update committed safely at 184/600. The four generation workers and trainer returned [0, 0, 0, 0, 0]. All four optimizer, RNG and pending generation files are saved with 736 local audit packets. The 70-hour guard reports CHECKPOINTED, exit 0. The outer endpoint check correctly prevented a clinical evaluation of this partial run.
+
+~~~
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+RuntimeError: CHECKPOINTED
+~~~
+
+This uncalibrated run is diagnostic only. It will receive no further optimization or clinical leaderboard row. Eight shards are computing training-only concept priors, original frozen SFT log-odds and the frozen base FiLM intervention pairs. I will evaluate both calibrations on the pilot A receipts with sign-preserving normalization. The model and editor weights remain unchanged.
+
+Verified local step 184 at `/225045038/CausalDDx/checkpoints/q9_cvc_acl_v2/step_0000184`.
