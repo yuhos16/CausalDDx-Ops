@@ -691,3 +691,64 @@ The cyclic control edits the next name in a fixed order with the same sign, then
 Local summary SHA-256 is 39f673bae3956a83e540d82190eea6eaab0f3c85ec4f892ca1d343966b62e899. The controller receives only aggregate scores.
 
 Verified local step 800 at `/225045038/CausalDDx/checkpoints/mg4_film_acl_v2/step_0000800`.
+
+## mg4_film_acl_v2 test independent probe gate passed · 2026-12-16T21:41:37Z
+
+The independent test audit of MedGemma-4B covers 33,773 edits. The seen flip rates are 99.61% on SkinCon and 99.72% on Derm7pt. Held-out SkinCon flip is 34.12%. The independent probe gate passed. The evaluation uses the complete official test sets.
+
+### Independent probe results
+
+| Subset | Flip % (n/N) | Erase % | Inject % | All peers preserved % | Positive peers preserved % | Positive peers on success % | Probe BAcc % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SkinCon seen | 99.61 (23,163/23,253) | 100.00 | 99.59 | 98.90 | 96.99 | 96.91 | 65.90 |
+| SkinCon unseen | 34.12 (2,128/6,236) | 77.65 | 33.52 | 97.50 | 94.54 | 94.20 | 71.82 |
+| Derm7pt seen | 99.72 (2,130/2,136) | 100.00 | 99.66 | 98.50 | 98.26 | 98.06 | 66.25 |
+
+Flips require an initially correct readout. Positive peers are annotated co-occurring findings. The diagnostic BAcc is the average over findings with both classes represented. The trained editor never reads the diagnostic coefficients. Training and diagnostic readouts use the same eligible seen labels and the same representation, so crossing this gate cannot by itself demonstrate causal diagnostic validity.
+
+### Same-direction controls
+
+| Subset | Direction | Eligible | Target % | Other % | Difference pp [95% CI] |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SkinCon seen | erase | 1297 | 100.00 | 1.33 | 98.67 [98.21, 99.10] |
+| SkinCon seen | inject | 21948 | 99.59 | 0.36 | 99.23 [99.13, 99.32] |
+| SkinCon unseen | erase | 85 | 77.65 | 17.24 | 60.41 [51.00, 70.04] |
+| SkinCon unseen | inject | 6151 | 33.52 | 3.64 | 29.88 [28.69, 31.10] |
+| SkinCon unseen vs unseen | erase | 34 | 67.65 | 55.88 | 11.76 [2.63, 23.08] |
+| SkinCon unseen vs unseen | inject | 6151 | 33.52 | 7.45 | 26.08 [25.05, 27.14] |
+| Derm7pt seen | erase | 327 | 100.00 | 1.81 | 98.19 [96.82, 99.35] |
+| Derm7pt seen | inject | 1765 | 99.66 | 1.63 | 98.03 [97.45, 98.58] |
+
+The control averages over every other finding with matching direction, with equal weight per target. The last restriction for unseen transfer uses other withheld names as alternatives. Intervals resample content groups or official paired cases 10,000 times. The ten unseen directions use inference-time retrieval from unlabeled training images with frozen present/absent log odds, temperature 0.5 and relative gain 2.0 and training-score projection True. No withheld training label enters the editor.
+
+### Actual decoder crossings
+
+| Subset | Edit | Flip % (n/N) | Erase % | Inject % | Mean requested log-odds change | Moved in direction % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| SkinCon seen | target | 78.89 (12,409/15,729) | 70.84 | 79.63 | 6.458 | 96.86 |
+| SkinCon seen | cyclic_control | 16.37 (2,575/15,729) | 10.40 | 16.92 | 0.992 | 63.76 |
+| SkinCon unseen | target | 85.02 (3,060/3,599) | 31.29 | 87.31 | 6.830 | 96.25 |
+| SkinCon unseen | cyclic_control | 26.65 (959/3,599) | 10.20 | 27.35 | 1.567 | 67.91 |
+| Derm7pt seen | target | 88.62 (911/1,028) | 82.69 | 96.77 | 5.652 | 88.82 |
+| Derm7pt seen | cyclic_control | 5.35 (55/1,028) | 1.01 | 11.32 | 0.276 | 60.69 |
+
+The cyclic control edits the next name in a fixed order with the same sign, then asks about the original target. Comparable control rates indicate that the decoder may be responding to direction alone. These binary decisions are distinct from subsequent diagnosis generation.
+
+### Per-concept transfer
+
+| SkinCon withheld | Flip % (n/N) | Erase % (n/N) | Inject % (n/N) | Positive peers preserved % | BAcc % |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Atrophy | 0.00 (0/624) | 0.00 (0/5) | 0.00 (0/619) | 95.28 | 68.12 |
+| Bulla | 50.40 (317/629) | 100.00 (6/6) | 49.92 (311/623) | 95.38 | 69.37 |
+| Exudate | 16.83 (104/618) | 58.82 (10/17) | 15.64 (94/601) | 93.32 | 78.01 |
+| Fissure | 45.84 (292/637) | 100.00 (4/4) | 45.50 (288/633) | 93.95 | 78.10 |
+| Pustule | 39.55 (246/622) | 100.00 (13/13) | 38.26 (233/609) | 93.45 | 79.67 |
+| Scar | 52.77 (324/614) | 100.00 (10/10) | 51.99 (314/604) | 94.41 | 72.13 |
+| Telangiectasia | 4.85 (30/619) | 50.00 (4/8) | 4.26 (26/611) | 94.31 | 67.93 |
+| Ulcer | 56.15 (347/618) | 82.35 (14/17) | 55.41 (333/601) | 95.05 | 78.98 |
+| Umbilicated | 18.21 (114/626) | 100.00 (3/3) | 17.82 (111/623) | 96.19 | 65.57 |
+| Vesicle | 56.28 (354/629) | 100.00 (2/2) | 56.14 (352/627) | 94.09 | 60.33 |
+
+Local summary SHA-256 is a7047c97d985090bb8e21955a65e216e52eb90cb85a5e241d8bdfdce766b3657. The controller receives only aggregate scores.
+
+Verified local step 800 at `/225045038/CausalDDx/checkpoints/mg4_film_acl_v2/step_0000800`.

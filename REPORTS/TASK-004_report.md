@@ -831,3 +831,7 @@ The frozen medgemma_4b decoder crossed the present/absent boundary on 84.97% of 
 ## mg4_film_acl_v2 val independent probe gate passed · 2026-12-16T21:35:02Z
 
 The independent val audit of MedGemma-4B covers 16,778 edits. The seen flip rates are 99.55% on SkinCon and 99.47% on Derm7pt. Held-out SkinCon flip is 33.22%. The independent probe gate passed. This is a validation diagnostic. [Details](TASK-004_exp1_stage1_fix.md).
+
+## mg4_film_acl_v2 test independent probe gate passed · 2026-12-16T21:41:37Z
+
+The independent test audit of MedGemma-4B covers 33,773 edits. The seen flip rates are 99.61% on SkinCon and 99.72% on Derm7pt. Held-out SkinCon flip is 34.12%. The independent probe gate passed. The evaluation uses the complete official test sets. [Details](TASK-004_exp1_stage1_fix.md).
