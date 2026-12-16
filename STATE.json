@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T06:21:26Z",
+  "last_updated_utc": "2026-12-16T06:22:47Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,7 +1582,7 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "Experiment 1: frozen independent probes and Stage 1 FiLM repair",
+      "phase": "Experiment 1: frozen LLM FiLM training and independent gate",
       "report": "REPORTS/TASK-004_report.md",
       "derm7pt_zero_rows": 18,
       "derm7pt_zero_predictions": 28440
@@ -1590,7 +1590,7 @@
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
   "last_step": 0,
-  "current_run": "d7_visual_qwen3_5_9b",
+  "current_run": "q9_film_acl_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -2645,6 +2645,54 @@
         },
         "label": "DermLIP"
       }
-    }
+    },
+    "runs": {
+      "q9_film_acl_v1": {
+        "registered_utc": "2026-12-16T06:22:47Z",
+        "revision": "b5a51ec0f523e93c51b23ca808c5cd3976d0b06b",
+        "updated_utc": "2026-12-16T06:22:47Z",
+        "guard": "/225045038/CausalDDx/checkpoints/q9_film_acl_v1/RESUME_STATE.json",
+        "status": "RUNNING",
+        "started_utc": "2026-12-16T06:22:44.302475+00:00",
+        "last_step": 0,
+        "resume_checkpoint_path": null,
+        "probes": {
+          "SkinCon": {
+            "path": "/225045038/CausalDDx/outputs/features/qwen3_5_9b-538fb7d6c68235ec/audit/probe.safetensors",
+            "sha256": "c1e10e7fdaf4d4107c87482a7cfa4ad5f82f984a2bc7e05ccfc57b5156d56efa",
+            "n_train": 1968,
+            "n_val": 323
+          },
+          "Derm7pt": {
+            "path": "/225045038/CausalDDx/outputs/q9_align_open_v1_audit/derm7pt/probe.safetensors",
+            "sha256": "dd45c73b97830b94670f79e2ba8a2a4d272ed4a52c7cc9a6d6d5d8102343ffd6",
+            "n_train": 341,
+            "n_val": 182
+          }
+        },
+        "axes_sha256": "cf9b25ee1e6e647d450b0b697cb1a54b6387d14c2ceb2049e5b30520fd2c91fc",
+        "command": [
+          "torchrun",
+          "--standalone",
+          "--nproc_per_node",
+          "8",
+          "scripts/train_film.py",
+          "--experiment",
+          "q9_film_acl_v1",
+          "--model",
+          "qwen3_5_9b",
+          "--steps",
+          "1000",
+          "--micro",
+          "6",
+          "--scales",
+          "5.5",
+          "5.5",
+          "3.0"
+        ],
+        "model": "qwen3_5_9b"
+      }
+    },
+    "legacy_queue_locked": true
   }
 }

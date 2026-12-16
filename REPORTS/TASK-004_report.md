@@ -23,3 +23,7 @@ Reconciled 3 of 5 models, 18,960 predictions and 12 rows, covering the 395-case 
 ## Derm7pt zero-shot · 2026-12-16T06:21:26Z
 
 Reconciled 5 of 5 models, 28,440 predictions and 18 rows, covering the 395-case official split and all seven findings. [Results and parsing diagnostics](TASK-004_derm7pt.md).
+
+## Start q9_film_acl_v1 with frozen independent probe banks · 2026-12-16T06:22:47Z
+
+The executor completed all five official zero-shot evaluations. The fixed probe banks cover 38 seen and 10 withheld SkinCon names and all seven Derm7pt criteria. The executor verified the independent coefficients and the combined training manifest before launching the eight-rank editor fit. [Details](TASK-004_exp1_stage1_fix.md).
