@@ -299,3 +299,7 @@ A post-selection check on 384 balanced training pairs estimates an AUC differenc
 ## q9_outcome_acl_v2 step=200 elapsed=0.452h · 2026-12-16T09:11:49Z
 
 Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 200/600. Peak policy memory reached 42.20 GiB on the reported rank. Elapsed time is 1628.6 seconds. The run has sampled 6,400 prompts and 51,200 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
+
+## Bind the ACL ledger to the current experiment matrix · 2026-12-16T09:16:36Z
+
+The code repository now points to the [ACL experiment matrix](https://github.com/yuhos16/CausalDDx/blob/e08c0e6be583e17b5b6039525ebe6f3ed2632d55/configs/experiment_matrix.yaml). The previous matrix is preserved byte for byte as configs/experiment_matrix_miccai.yaml. Only the two active training backbones and the five zero-shot systems enter the new comparison. The 600-update matched study excludes the former uniform 200-update reference. The image archive, raw rollouts, model files and checkpoints remain local. [Details](TASK-004_exp2_policies.md).

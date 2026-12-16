@@ -392,3 +392,9 @@ SkinCon development accuracy was 89.16%, positive F1 88.37% and negative specifi
 At the same update count the earlier uniform-sampling reference had SkinCon F1 88.24% and specificity 86.86%, and checklist F1 61.10% and specificity 91.67%. Sampling and microbatch sizes differ. These development diagnostics do not change the 600-update endpoint.
 
 Verified local step 200 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/step_0000200`.
+
+## Bind the ACL ledger to the current experiment matrix · 2026-12-16T09:16:36Z
+
+The code repository now points to the [ACL experiment matrix](https://github.com/yuhos16/CausalDDx/blob/e08c0e6be583e17b5b6039525ebe6f3ed2632d55/configs/experiment_matrix.yaml). The previous matrix is preserved byte for byte as configs/experiment_matrix_miccai.yaml. Only the two active training backbones and the five zero-shot systems enter the new comparison. The 600-update matched study excludes the former uniform 200-update reference. The image archive, raw rollouts, model files and checkpoints remain local.
+
+The ledger now checks the requested dates, 56,351 training questions and their formats, 697 validation cases, training digest, stratified schedule and selected SFT digests against this design. The current replay matched all 45 rows and 106,742 predictions. Code revision e08c0e6be583e17b5b6039525ebe6f3ed2632d55. Matrix SHA-256 50dacb8e47e88109819f0f8e28157bd08e32ff61ecf7ea19e0aba7ddf0b7b9dc.
