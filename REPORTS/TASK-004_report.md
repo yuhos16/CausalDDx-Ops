@@ -751,3 +751,7 @@ On all eight cards the latest time-weighted hour spans 78.09–81.64% utilizatio
 ## Measure matched training and voting costs for q9_matched · 2026-12-16T20:13:24Z
 
 All reported training arms used the same ordered 19,200 prompts and 153,600 samples in 600 updates. The eight-card timer includes model loading, validation, checkpoint writing and shutdown. The Occlusion timer adds both segments and excludes the suspension between them. Shared Stage 1, SFT, verifier development, pilots and clinical evaluation are outside this incremental comparison. [Details](TASK-004_compute.md).
+
+## Verify q9_vgrefine_acl_v2 vg endpoints · 2026-12-16T20:32:57Z
+
+The Qwen3.5-9B VGRefine (SFT) evaluation verified 78,302 generated responses, 56 shards and 16 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_external.md).

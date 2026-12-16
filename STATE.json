@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T20:13:24Z",
+  "last_updated_utc": "2026-12-16T20:32:57Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3742,8 +3742,8 @@
       "q9_vgrefine_acl_v2": {
         "registered_utc": "2026-12-16T20:02:35Z",
         "revision": "d2cd64a97675b5448df10d7a806915402b2bb76b",
-        "updated_utc": "2026-12-16T20:02:35Z",
-        "status": "RUNNING",
+        "updated_utc": "2026-12-16T20:32:57Z",
+        "status": "COMPLETED",
         "started_utc": "2026-12-16T20:01:46.706365+00:00",
         "guard": "/225045038/CausalDDx/checkpoints/d7_vgrefine_q9/RESUME_STATE.json",
         "depends_on": "q9_sft_acl_v1",
@@ -3752,7 +3752,32 @@
         "model": "qwen3_5_9b",
         "mode": "vgrefine",
         "last_step": 0,
-        "resume_checkpoint_path": null
+        "resume_checkpoint_path": null,
+        "vg": {
+          "rows": 16,
+          "predictions": 78302,
+          "prediction_shards": 56,
+          "root": "/225045038/CausalDDx/outputs/q9_vgrefine_acl_v2_eval/qwen3_5_9b",
+          "unparsed": {
+            "Derm7pt": 0,
+            "Derm7pt_findings": 0,
+            "SkinCon": 0,
+            "DDI": 0,
+            "Fitzpatrick17k": 0,
+            "MedThinkVQA": 0,
+            "IU-Xray": 0,
+            "DDI-V-VI": 0
+          },
+          "structured_within_limit": true,
+          "hash": "e7813781e632c7bbba18f09950ac610739ded4bbb34c84c2697a326047b48eaf",
+          "method": "VGRefine (SFT)",
+          "ddi_malignant": {
+            "all_explicit_fn": 39,
+            "all_invalid": 0,
+            "vvi_explicit_fn": 14,
+            "vvi_invalid": 0
+          }
+        }
       }
     },
     "legacy_queue_locked": true,
@@ -3853,6 +3878,10 @@
         "q9_valor_acl_v2": {
           "above_or_at_limit": [],
           "highest_fraction": 0.002531645569620253
+        },
+        "q9_vgrefine_acl_v2": {
+          "above_or_at_limit": [],
+          "highest_fraction": 0.0
         }
       }
     },

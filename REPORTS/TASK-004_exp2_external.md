@@ -193,3 +193,58 @@ I compared the 128 images and 128 box files with both the original ZIP contents 
 All 126 matched independent calibration images were processed before clinical scoring. Re-sorting the 128 finite KL scores from the archived file gave the same 20 full-attention heads. Head file SHA-256 is 53bba835fc54037c96ba1a3ce8b17eb15778b0a19d2d7eb996a049492b22e824. Eight workers are evaluating the common Qwen SFT checkpoint with no training updates.
 
 A CPU preflight reconstructed the user text exactly for every distinct dataset, view count, question and style across 78,302 prompts. A separate check used actual image grids on the first case of every split in both styles. The question mask excludes visual markers, user-end and assistant tokens. The runtime checks that the mask has a user query, finite attention weights, the expected eight full-attention layers and half of the visual keys selected for suppression. No medical labels inform the head ordering.
+
+## Verify q9_vgrefine_acl_v2 vg endpoints · 2026-12-16T20:32:57Z
+
+The Qwen3.5-9B VGRefine (SFT) evaluation verified 78,302 generated responses, 56 shards and 16 score rows. All structured unparsed rates are below 1%.
+
+### Clinical results in percent
+
+| Task | Prompt or budget | Acc | BAcc | Macro F1 | Melanoma or malignant sensitivity | Negative specificity | Positive F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt official_test_diagnosis | raw | 19.49 | 12.22 | 17.00 | 40.59 | – | – |
+| Derm7pt official_test_diagnosis | structured | 71.39 | 45.62 | 46.02 | 53.47 | – | – |
+| Derm7pt official_test_checklist | raw | 81.23 | – | 42.89 | – | 95.98 | 50.33 |
+| Derm7pt official_test_checklist | structured | 81.41 | – | 40.52 | – | 97.43 | 48.08 |
+| SkinCon test_content_grouped | raw | 93.05 | – | 33.43 | – | 93.68 | 60.96 |
+| SkinCon test_content_grouped | structured | 93.49 | – | 33.54 | – | 94.22 | 62.21 |
+| DDI full_ood_656 | raw | 42.38 | 51.75 | 46.97 | 71.35 | – | – |
+| DDI V-VI | raw | 37.20 | 45.30 | 44.23 | 60.42 | – | – |
+| DDI full_ood_656 | structured | 51.98 | 60.14 | 51.31 | 77.19 | – | – |
+| DDI V-VI | structured | 48.31 | 56.17 | 47.04 | 70.83 | – | – |
+| Fitzpatrick17k ood_3k | raw | 66.40 | 66.40 | 71.31 | 60.80 | – | – |
+| Fitzpatrick17k ood_3k | structured | 75.60 | 75.60 | 75.60 | 74.27 | – | – |
+| MedThinkVQA test | raw | 8.47 | – | – | – | – | – |
+| MedThinkVQA test | structured | 42.92 | – | – | – | – | – |
+| IU-Xray test_explicit | raw | 97.69 | – | 55.73 | – | 99.46 | 85.11 |
+| IU-Xray test_explicit | structured | 98.02 | – | 57.44 | – | 100.00 | 86.67 |
+
+### Unconstrained structured decoding
+
+| Dataset | Unparsed | Total | Unparsed % |
+| --- | ---: | ---: | ---: |
+| Derm7pt | 0 | 395 | 0.00 |
+| Derm7pt_findings | 0 | 2765 | 0.00 |
+| SkinCon | 0 | 31008 | 0.00 |
+| DDI | 0 | 656 | 0.00 |
+| Fitzpatrick17k | 0 | 3000 | 0.00 |
+| MedThinkVQA | 0 | 720 | 0.00 |
+| IU-Xray | 0 | 607 | 0.00 |
+| DDI-V-VI | 0 | 207 | 0.00 |
+
+Unparsed responses remain in the denominator. The Derm7pt diagnosis metric uses melanoma as the sensitivity endpoint. Its seven explicit criteria are evaluated separately. IU-Xray includes only explicitly mentioned findings. Shared patient identities are unavailable. The adapter digest is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. The scored data remain under /225045038/CausalDDx/outputs/q9_vgrefine_acl_v2_eval/qwen3_5_9b on the server.
+
+### DDI first-pass decisions by skin tone
+
+| Group | N | TP | Explicit FN | Invalid positive | FP | TN | Invalid negative | Sensitivity % | Specificity % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | 656 | 132 | 39 | 0 | 276 | 209 | 0 | 77.19 | 43.09 |
+| I–II | 208 | 39 | 10 | 0 | 96 | 63 | 0 | 79.59 | 39.62 |
+| III–IV | 241 | 59 | 15 | 0 | 87 | 80 | 0 | 79.73 | 47.90 |
+| V–VI | 207 | 34 | 14 | 0 | 93 | 66 | 0 | 70.83 | 41.51 |
+
+Invalid responses are recorded separately. They reduce recall in the corresponding class. An explicit false negative is a malignant case assigned the benign label. The 207 V–VI cases form the prespecified subgroup. The two other strata are descriptive.
+
+This training-free adaptation estimates the top 20 of 128 attention heads by mean KL against labeled objects on 126 matched COCO128 images (two image stems have no annotation and two annotation stems have no image). The bottom half of the visual keys for the selected aggregate are suppressed only for question queries at block 16 in a second prefill. Both styles use native Transformers with the same terminal SFT adapter, all original views, greedy generation, and a 512-token cap. Unparsed answers are errors without any second decision. The terminal SFT row uses vLLM, so implementation differences can affect the comparison.
+
+Head ranking SHA-256 is 53bba835fc54037c96ba1a3ce8b17eb15778b0a19d2d7eb996a049492b22e824. The full ranked scores are archived locally. Selected zero-based (block, head) indices are (3, 14), (19, 13), (27, 7), (19, 8), (3, 12), (27, 2), (27, 9), (31, 7), (31, 13), (23, 3), (11, 15), (11, 3), (15, 0), (15, 5), (31, 10), (3, 15), (11, 12), (31, 4), (19, 2), (11, 9).
