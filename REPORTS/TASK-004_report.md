@@ -287,3 +287,7 @@ Both 32-step development runs use a malignant false-negative cost magnitude of 0
 ## Verify the three-panel editor figure for q9_film_acl_v2 · 2026-12-16T08:57:34Z
 
 The vector graphic for q9_film_acl_v2 was rebuilt from the locked test audit. All 21 numeric labels match the source after one-decimal rounding. The figure and source data stay local. Reproduce with scripts/plot_acl_editor.py --family q9 --out /225045038/CausalDDx/outputs/acl_paper/fig3_qwen. [Details](TASK-004_exp1_stage1_fix.md).
+
+## Audit eight-card utilization through 2026-12-16T09:02Z · 2026-12-16T09:02:12Z
+
+On all eight cards the latest time-weighted hour spans 74.69–76.45% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.54%. The startup and transition periods are included. Continuous low activity and a low hourly mean are different conditions. [Details](TASK-004_gpu.md).
