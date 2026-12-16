@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_outcome_acl_v2/step_0000003",
-  "last_updated_utc": "2026-12-16T22:58:11Z",
+  "last_updated_utc": "2026-12-16T23:07:48Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -4212,14 +4212,14 @@
     "primary_decoding": "unconstrained first structured response",
     "supplementary_decoding": "direct closed-label decision on malformed responses only",
     "gpu_activity": {
-      "through": "2026-12-16T22:08:11Z",
+      "through": "2026-12-16T23:07:50Z",
       "start": "2026-12-16T06:00:00Z",
       "longest_s": 380.9,
       "lowest_hour_pct": 65.27,
-      "latest_hour_pct": 88.11,
-      "mean_pct": "80.61–82.47",
+      "latest_hour_pct": 71.931,
+      "mean_pct": "80.09–82.04",
       "max_interval_s": 20.798,
-      "sha256": "ff83cad0ef5abf72f338c5597fcad0baaa5291aae3dfd3f4c4ba34bd50e88f5f",
+      "sha256": "4acd15379bcfe1595d40b7ec9e7e4812e22a3e2f6a28073da74a948493e98c1e",
       "sample_sources": "fine plus strictly interior independent readings in gaps exceeding 3 s",
       "raw_max_interval_s": 573.926,
       "additional_observations": 489,
