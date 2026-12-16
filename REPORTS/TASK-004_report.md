@@ -651,3 +651,7 @@ The corrected check passed under d7_valor_preflight_v2. All 12,064 distinct sche
 ## q9_cvc_no_risk_acl_v3 step=171 elapsed=0.548h · 2026-12-16T17:13:17Z
 
 Verified the cvc_no_risk adapter and 4 optimizer and RNG shards on the common corpus at update 171/600. Peak policy memory reached 42.23 GiB on the reported rank. Elapsed time is 1972.7 seconds. The run has sampled 5,472 prompts and 43,776 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 1fcf979897af72c3ebdff7b0b6633de9a8507aa185148ce168b638f12b74ecfc. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
+
+## q9_cvc_no_risk_acl_v3 step=200 elapsed=0.633h · 2026-12-16T17:18:23Z
+
+Verified the cvc_no_risk adapter and 4 optimizer and RNG shards on the common corpus at update 200/600. Peak policy memory reached 42.23 GiB on the reported rank. Elapsed time is 2279.4 seconds. The run has sampled 6,400 prompts and 51,200 trajectories. SFT adapter SHA-256 is 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Prompt order SHA-256 is 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. All four queued rollouts are saved. [Details](TASK-004_exp2_policies.md).
