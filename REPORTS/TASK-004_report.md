@@ -511,3 +511,7 @@ Post hoc training audit for q9_cvc_acl_v3. Positive local credit reached 1,027/2
 ## Verify q9_cvc_acl_v3 clinical endpoints · 2026-12-16T13:16:58Z
 
 The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_clinical.md).
+
+## Start q9_occlusion_acl_v2 · 2026-12-16T13:17:10Z
+
+Four generation ranks and four ZeRO-2 optimizer ranks started occlusion using qwen3_5_9b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 3,968 padded tokens per minibatch. The length cap and optimizer batch are unchanged. This continues the verified optimizer and queue checkpoint. [Details](TASK-004_exp2_policies.md).
