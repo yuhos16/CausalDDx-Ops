@@ -99,3 +99,7 @@ The frozen qwen3_5_9b decoder crossed the present/absent boundary on 99.68% of i
 ## q9_film_acl_v2 val independent probe gate passed · 2026-12-16T07:03:50Z
 
 The independent val audit of Qwen3.5-9B covers 16,778 edits. The seen flip rates are 98.51% on SkinCon and 98.57% on Derm7pt. Held-out SkinCon flip is 42.51%. The independent probe gate passed. This is a validation diagnostic. [Details](TASK-004_exp1_stage1_fix.md).
+
+## COCO128 image mode assertion in VGRefine preparation · 2026-12-16T07:05:14Z
+
+The optional independent COCO128 calibration file check assumed all JPEGs were RGB. Pillow identified 127 RGB and one valid grayscale file in the CRC-verified archive. Preparing to decode grayscale and RGB inputs as RGB in memory. The eight-rank Stage 1 official test remains active. [Details](TASK-004_exp2_external.md).
