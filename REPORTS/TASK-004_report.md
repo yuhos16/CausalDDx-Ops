@@ -95,3 +95,7 @@ The frozen qwen3_5_9b decoder crossed the present/absent boundary on 98.47% of i
 ## q9_film_acl_v2 step=800 elapsed=0.273h · 2026-12-16T06:59:53Z
 
 The frozen qwen3_5_9b decoder crossed the present/absent boundary on 99.68% of initially correct **training** queries during steps 601–800. The guide loss averaged 0.0363 and the spatial gate averaged 0.1392. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).
+
+## q9_film_acl_v2 val independent probe gate passed · 2026-12-16T07:03:50Z
+
+The independent val audit of Qwen3.5-9B covers 16,778 edits. The seen flip rates are 98.51% on SkinCon and 98.57% on Derm7pt. Held-out SkinCon flip is 42.51%. The independent probe gate passed. This is a validation diagnostic. [Details](TASK-004_exp1_stage1_fix.md).
