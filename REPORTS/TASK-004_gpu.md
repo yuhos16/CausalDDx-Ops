@@ -96,3 +96,29 @@ The fine series starts at 2026-12-16T06:00:00Z and ends at 2026-12-16T09:55:44Z.
 We retain the two records separately. Hardware activity does not measure model throughput or clinical quality.
 
 The raw counters remain local. The aggregate SHA-256 is 7ea207c08eb3fe3756139d9996b3b2f134a695b7fcd40462180b0fd38621ec45.
+
+## Audit eight-card utilization through 2026-12-16T10:54Z · 2026-12-16T10:54:46Z
+
+On all eight cards the latest time-weighted hour spans 66.77–70.11% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.54%. The startup and transition periods are included. Continuous low activity and a low hourly mean are different conditions.
+
+| GPU | Mean % | Lowest hour % | Latest hour % | Longest below 70% (s) | Memory % | 10 s series latest hour % | 10 s series longest below 70% (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 77.15 | 65.58 | 66.77 | 380.90 | 73.07 | 66.19 | 390.09 |
+| 1 | 78.31 | 66.15 | 67.82 | 377.90 | 73.07 | 67.05 | 390.09 |
+| 2 | 77.64 | 65.77 | 66.80 | 371.42 | 73.26 | 65.23 | 390.09 |
+| 3 | 77.86 | 65.76 | 68.03 | 371.42 | 73.22 | 66.74 | 390.09 |
+| 4 | 77.46 | 65.54 | 67.61 | 375.90 | 70.24 | 65.82 | 380.09 |
+| 5 | 78.26 | 65.75 | 69.41 | 371.42 | 69.91 | 69.39 | 370.08 |
+| 6 | 78.52 | 65.57 | 70.11 | 369.42 | 69.77 | 68.70 | 370.08 |
+| 7 | 78.20 | 65.98 | 68.52 | 332.39 | 70.06 | 68.98 | 380.09 |
+
+The fine series starts at 2026-12-16T06:00:00Z and ends at 2026-12-16T10:54:46Z. Each sample is weighted by the elapsed interval until the next sample. Exclude gaps above 30 seconds from rolling windows. The largest interval between fine readings was 24.02 seconds. The 1 s sampler restarted shortly after 07:45 UTC. The independent 10 s series recorded eight utilization readings in each of the intervening samples at 07:45:05 and 07:45:15 UTC, ranging from 89% to 100%. The standard sampler also restarted just after 08:03 UTC. Each series is evaluated independently. An unavailable hour is marked with a dash. The table lists gaps over three seconds in the fine series and over thirty seconds in the standard series, with the number and range of readings across all eight cards in the other series.
+
+| Stream | Last UTC | Next UTC | Gap s | Other stream | Readings | Min–max % |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| fine | 2026-12-16T07:45:02Z | 2026-12-16T07:45:26Z | 23.96 | standard | 24 | 89–100 |
+| standard | 2026-12-16T08:01:55Z | 2026-12-16T08:03:25Z | 89.68 | fine | 720 | 0–100 |
+
+We retain the two records separately. Hardware activity does not measure model throughput or clinical quality.
+
+The raw counters remain local. The aggregate SHA-256 is 92b8e2e8ce5ad159b8f80d4dfc8a714559e8cfc7f15b73bc27c127b2ab6e4f7d.

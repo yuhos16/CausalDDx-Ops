@@ -399,3 +399,7 @@ The pilot evidence imbalance motivates an exploratory check of whether diagnosti
 ## Recovered the diagnosis audit publication after a transient GitHub error · 2026-12-16T10:41:17Z
 
 The first attempt to publish the diagnosis audit protocol received an empty response from GitHub. The retry used a fresh rebase and push. I verified the committed protocol on origin/main and resynchronized both repositories. The active CVC run continued without interruption. [Details](TASK-004_diagnostic_observations.md).
+
+## Audit eight-card utilization through 2026-12-16T10:54Z · 2026-12-16T10:54:46Z
+
+On all eight cards the latest time-weighted hour spans 66.77–70.11% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 65.54%. The startup and transition periods are included. Continuous low activity and a low hourly mean are different conditions. [Details](TASK-004_gpu.md).
