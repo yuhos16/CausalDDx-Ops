@@ -847,3 +847,7 @@ The vector graphic for mg4_film_acl_v2 was rebuilt from the locked test audit. A
 ## mg4_sft_acl_v1 step=3 elapsed=0.010h · 2026-12-16T21:42:35Z
 
 Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 3/2,643. Peak policy memory reached 30.02 GiB on the reported rank. Elapsed time is 37.1 seconds. On the unchanged 697-case development set the token loss at step 3 is 0.55312. The minimum is 0.55312. The last training interval processed 90.7 examples/s. All matched arms use the same development-selected SFT snapshot. [Details](TASK-004_exp3_medgemma.md).
+
+## mg4_sft_acl_v1 step=200 elapsed=0.076h · 2026-12-16T21:46:28Z
+
+Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 200/2,643. Peak policy memory reached 31.42 GiB on the reported rank. Elapsed time is 272.2 seconds. On the unchanged 697-case development set the token loss at step 200 is 0.25736. The minimum is 0.25736. The last training interval processed 61.5 examples/s. All matched arms use the same development-selected SFT snapshot. [Details](TASK-004_exp3_medgemma.md).

@@ -19,3 +19,9 @@ The audit digest is a7047c97d985090bb8e21955a65e216e52eb90cb85a5e241d8bdfdce766b
 Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 3/2,643. Peak policy memory reached 30.02 GiB on the reported rank. Elapsed time is 37.1 seconds. On the unchanged 697-case development set the token loss at step 3 is 0.55312. The minimum is 0.55312. The last training interval processed 90.7 examples/s. All matched arms use the same development-selected SFT snapshot.
 
 Verified local step 3 at `/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/step_0000003`.
+
+## mg4_sft_acl_v1 step=200 elapsed=0.076h · 2026-12-16T21:46:28Z
+
+Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 200/2,643. Peak policy memory reached 31.42 GiB on the reported rank. Elapsed time is 272.2 seconds. On the unchanged 697-case development set the token loss at step 200 is 0.25736. The minimum is 0.25736. The last training interval processed 61.5 examples/s. All matched arms use the same development-selected SFT snapshot.
+
+Verified local step 200 at `/225045038/CausalDDx/checkpoints/mg4_sft_acl_v1/step_0000200`.
