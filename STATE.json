@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T10:22:08Z",
+  "last_updated_utc": "2026-12-16T10:24:00Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3361,7 +3361,15 @@
         "claims": 13153,
         "auc": 0.6493059134722691,
         "contradicted": 809,
-        "rewarded_errors": 355
+        "rewarded_errors": 355,
+        "credit_sha256": "2b9e1c65b096f1dd0826a090efdfce536857b7b56ee389548f16bf517053a05c",
+        "rewarded_process_errors": 313,
+        "mixed": {
+          "n": 223,
+          "correct_higher": 131,
+          "incorrect_higher": 87,
+          "mean": 0.0744750290357769
+        }
       }
     }
   }

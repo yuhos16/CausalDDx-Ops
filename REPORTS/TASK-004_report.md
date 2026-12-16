@@ -355,3 +355,7 @@ This post-update check uses explicit training annotations. No clinical test labe
 ## CVC pilot A reveals false-positive evidence credit on generated claims · 2026-12-16T10:22:08Z
 
 Pilot A produced 13,153 scored observations. On the generated training claims, 320 of 378 contradicted present claims and 35 of 431 contradicted absent claims received a positive raw verifier score. Raw separation was 0.431 AUC among present claims, 0.825 among absent claims and 0.649 pooled. The earlier 0.824 AUC on a controlled, balanced set does not establish reliable on-policy truth verification. A further 3,782 claims lacked annotations. See [the full audit](TASK-004_exp2_claims.md). [Details](TASK-004_exp2_policies.md).
+
+## Isolate the process contribution for q9_pilot_a · 2026-12-16T10:24:00Z
+
+After within-prompt normalization, 285/378 (75.40%) of contradicted present claims and 28/431 (6.50%) of contradicted absent claims in q9_cvc_pilot_a_acl_v2 receive positive process credit. These are local terms on observation spans. The sign of the entire policy update also depends on terminal rewards, gating and the policy objective. [Details](TASK-004_exp2_claims.md).
