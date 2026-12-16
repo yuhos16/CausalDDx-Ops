@@ -50,3 +50,28 @@ The replacement checks the original process identity and absolute deadline using
 
 
 Verified local step 2643 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0002643`.
+
+## Reconcile 48 completed clinical shards on CPU before final scoring · 2026-12-16T08:07:51Z
+
+The six complete panels passed a label-free preflight on all eight ranks. This compares the revision and adapter digest, input hash, exact prompt specification, source identifiers, both answer styles and uniqueness. The same check will run on the complete panel before a model is allocated on recovery. Any missing predictions still require inference.
+
+Two helper imports initially resolved an unrelated installed package with the same name. Their complete errors were as follows.
+
+```text
+Traceback:
+../miniconda3/envs/verl/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_acl_resume.py:6: in <module>
+    from scripts import eval_zeroshot as runner
+E   ImportError: cannot import name 'eval_zeroshot' from 'scripts' (/225045038/verl/scripts/__init__.py)
+
+Traceback (most recent call last):
+  File "/225045038/.causalddx-local/session/acl/check_clinical.py", line 5, in <module>
+    from scripts.eval_zeroshot import clinical_complete
+ModuleNotFoundError: No module named 'scripts.eval_zeroshot'
+```
+
+The corrected helpers prepend the specific repository scripts directory. The original-cohort test suite now passes 291 checks. The six-panel replay returned zero in the ACL environment. No production inference code, prompt, prediction or dataset was changed by the errors.
+
+
+Verified local step 2643 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0002643`.

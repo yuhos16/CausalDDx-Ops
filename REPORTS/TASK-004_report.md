@@ -223,3 +223,7 @@ The terminal reported exit 143 for the clinical evaluation shell without any ass
 ## Eight active workers verified and original deadline monitor restored · 2026-12-16T08:04:59Z
 
 The original inference process and all eight separate workers are producing predictions. At 08:04:25 UTC all 16,286 responses outside SkinCon were present, with zero unconstrained structured parse errors. A monitoring helper initially failed before attaching. [Details](TASK-004_exp2_clinical.md).
+
+## Reconcile 48 completed clinical shards on CPU before final scoring · 2026-12-16T08:07:51Z
+
+The six complete panels passed a label-free preflight on all eight ranks. This compares the revision and adapter digest, input hash, exact prompt specification, source identifiers, both answer styles and uniqueness. The same check will run on the complete panel before a model is allocated on recovery. Any missing predictions still require inference. [Details](TASK-004_exp2_clinical.md).
