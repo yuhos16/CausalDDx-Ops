@@ -347,3 +347,7 @@ Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at 
 ## Start q9_cvc_pilot_b_acl_v2 · 2026-12-16T10:21:13Z
 
 Four generation ranks and four ZeRO-2 optimizer ranks started cvc using qwen3_5_9b SFT update 2643. The development pilot uses 32 updates, 1,024 prompts and 8,192 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 3,968 padded tokens per minibatch. The length cap and optimizer batch are unchanged. The frozen verifier is q9_film_acl_v2 with domain_aligned evidence. Beta 0.5, tau 0.5, flip weight 0.75, gating kappa 6 and FN cost 0.5 apply subject to the named ablation. [Details](TASK-004_exp2_policies.md).
+
+## Training claim replay for q9_pilot_a · 2026-12-16T10:21:28Z
+
+This post-update check uses explicit training annotations. No clinical test labels or development scores participate. The policy, pilot ranking and final adapter selection are unaffected. Positive credit for contradicted claims is a failure mode. A missing label cannot establish falsity. Derm1M supplies only positive annotations. The AUC excludes unknowns and gives half credit for ties. A dash means that only one class or no labels were available. Counts include repeated observations from the same image. [Details](TASK-004_exp2_claims.md).
