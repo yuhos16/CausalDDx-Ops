@@ -42,3 +42,17 @@ The parser marks a complete trace only when observations, a differential and an 
 | q9_outcome_acl_v2 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 0/207 |
 
 Derm7pt diagnosis comparisons are stratified by true diagnosis. Each checklist is resampled as one lesion. SkinCon keeps all questions from one of 644 content groups together. IU-Xray preserves its 338 study groups. Other units follow their dataset manifests. Patient linkage and between-seed variation are unavailable. Interval coverage is descriptive and unadjusted for multiple comparisons. The local aggregate digest is 5bd03031b96701e9e47a31dc3804cffbec41ab21d9b93a3d3ac65dee0108764a.
+
+## Explain the Qwen balanced accuracy difference by diagnosis · 2026-12-16T13:20:25Z
+
+For Qwen, CVC versus Outcome changed five-way Derm7pt balanced accuracy by +6.02 [+1.75, +10.98] pp, macro F1 by +5.66 [+0.98, +10.94] pp and accuracy by +1.01 [-1.01, +3.04] pp. The net change was four correct answers in 395. Three additional correct decisions in 19 seborrheic keratoses accounted for 3.16 pp of balanced accuracy and five additional correct Other answers for 2.50 pp. The five-class average hides a net loss of four correct melanoma decisions. Among 101 melanomas, CVC recovered two and lost six. These decisions do not support a general melanoma safety benefit.
+
+| Diagnosis | Support | Outcome calls | CVC calls | Outcome correct | CVC correct | Gained | Lost | BAcc contribution in pp |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| basal cell carcinoma | 16 | 29 | 30 | 11 | 12 | 1 | 0 | +1.25 |
+| nevus | 219 | 247 | 243 | 200 | 199 | 1 | 2 | -0.09 |
+| melanoma | 101 | 79 | 73 | 61 | 57 | 2 | 6 | -0.79 |
+| other | 40 | 33 | 40 | 22 | 27 | 5 | 0 | +2.50 |
+| seborrheic keratosis | 19 | 6 | 9 | 2 | 5 | 3 | 0 | +3.16 |
+
+The class breakdown and the interval on macro F1 follow the initial paired comparison. Support counts the true class. Calls count all responses with that label. Each contribution is the paired recall change divided by five. The missing Outcome answer remains an error. The 10,000 paired resamples preserve true strata and keep both predicted labels including invalid responses. The unadjusted 95% intervals omit training variability. Every originally reported metric and interval was unchanged on replay. The complete class report is local at /225045038/CausalDDx/outputs/acl_paper/q9_split.json with SHA-256 886870fca87c0ee7a311e96d1f24e10d367d44cf9a151fd36d79f13986519081.

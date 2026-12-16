@@ -523,3 +523,7 @@ Verified the occlusion adapter and 4 optimizer and RNG shards on the common corp
 ## Audit Qwen3.5-9B initial paired comparisons · 2026-12-16T13:17:35Z
 
 Paired contrasts use the first unconstrained structured generation on Qwen3.5-9B. The comparison policy is CausalDDx after 600 updates. Every clinical prompt hash matched. Every reference and comparison point was checked against the original scores. Differences are CVC minus comparator in percentage points. Intervals are unadjusted 95% paired percentiles with 10,000 replicates and seed 2027. [Details](TASK-004_exp2_paired.md).
+
+## Explain the Qwen balanced accuracy difference by diagnosis · 2026-12-16T13:20:25Z
+
+For Qwen, CVC versus Outcome changed five-way Derm7pt balanced accuracy by +6.02 [+1.75, +10.98] pp, macro F1 by +5.66 [+0.98, +10.94] pp and accuracy by +1.01 [-1.01, +3.04] pp. The net change was four correct answers in 395. Three additional correct decisions in 19 seborrheic keratoses accounted for 3.16 pp of balanced accuracy and five additional correct Other answers for 2.50 pp. The five-class average hides a net loss of four correct melanoma decisions. Among 101 melanomas, CVC recovered two and lost six. These decisions do not support a general melanoma safety benefit. [Details](TASK-004_exp2_paired.md).
