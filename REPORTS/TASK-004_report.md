@@ -235,3 +235,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 2,643-update endp
 ## Verify q9_sft_acl_v1 clinical endpoints · 2026-12-16T08:11:00Z
 
 The Qwen3.5-9B SFT-Only evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_clinical.md).
+
+## Start q9_outcome_acl_v1 · 2026-12-16T08:11:11Z
+
+Four paired vLLM and four ZeRO-2 ranks started outcome on qwen3_5_9b. This matched endpoint uses 200 updates, 6,400 prompts and 51,200 trajectories. The initial adapter matches the final SFT checkpoint. [Details](TASK-004_exp2_policies.md).

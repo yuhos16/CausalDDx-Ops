@@ -125,3 +125,7 @@ Verified local step 2600 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step
 Verified the sft adapter and 8 optimizer and RNG shards on the common corpus at update 2,643/2,643. Peak policy memory reached 31.30 GiB on the reported rank. Elapsed time is 2804.1 seconds. On the unchanged 697-case development set the token loss at step 2643 is 0.29309. The minimum is 0.20256. The last training interval processed 66.5 examples/s. The planned comparison uses the same final SFT snapshot for every arm. The 70-hour guard returned zero and the final step matches the exported state.
 
 Verified local step 2643 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0002643`.
+
+## Start q9_outcome_acl_v1 · 2026-12-16T08:11:11Z
+
+Four paired vLLM and four ZeRO-2 ranks started outcome on qwen3_5_9b. This matched endpoint uses 200 updates, 6,400 prompts and 51,200 trajectories. The initial adapter matches the final SFT checkpoint.

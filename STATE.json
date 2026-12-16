@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0002643",
-  "last_updated_utc": "2026-12-16T08:11:00Z",
+  "resume_checkpoint_path": null,
+  "last_updated_utc": "2026-12-16T08:11:11Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,15 +1582,15 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "Experiment 2: language policies on the format-diverse cohort",
+      "phase": "Experiment 2: controlled Qwen3.5-9B language policies",
       "report": "REPORTS/TASK-004_report.md",
       "derm7pt_zero_rows": 18,
       "derm7pt_zero_predictions": 28440
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
-  "last_step": 2643,
-  "current_run": "q9_sft_acl_v1",
+  "last_step": 0,
+  "current_run": "q9_outcome_acl_v1",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -2956,6 +2956,20 @@
             "vvi_invalid": 0
           }
         }
+      },
+      "q9_outcome_acl_v1": {
+        "registered_utc": "2026-12-16T08:11:11Z",
+        "revision": "d3ffb3ed46addf64682ddda13cb8e59583cb1d87",
+        "updated_utc": "2026-12-16T08:11:11Z",
+        "guard": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v1/RESUME_STATE.json",
+        "status": "RUNNING",
+        "started_utc": "2026-12-16T08:11:09.776644+00:00",
+        "last_step": 0,
+        "resume_checkpoint_path": null,
+        "mode": "outcome",
+        "model": "qwen3_5_9b",
+        "depends_on": "q9_film_acl_v2",
+        "command_sha256": "1460dd8f59108d74ae16437198ed0f128fadab1214e67179a49a5012197f7331"
       }
     },
     "legacy_queue_locked": true,
