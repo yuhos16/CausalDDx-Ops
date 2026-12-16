@@ -91,3 +91,7 @@ We will compare the final three-epoch SFT adapter with policies at 200 RL update
 ## q9_film_acl_v2 step=600 elapsed=0.207h · 2026-12-16T06:55:50Z
 
 The frozen qwen3_5_9b decoder crossed the present/absent boundary on 98.47% of initially correct **training** queries during steps 401–600. The guide loss averaged 0.1157 and the spatial gate averaged 0.1458. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).
+
+## q9_film_acl_v2 step=800 elapsed=0.273h · 2026-12-16T06:59:53Z
+
+The frozen qwen3_5_9b decoder crossed the present/absent boundary on 99.68% of initially correct **training** queries during steps 601–800. The guide loss averaged 0.0363 and the spatial gate averaged 0.1392. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).
