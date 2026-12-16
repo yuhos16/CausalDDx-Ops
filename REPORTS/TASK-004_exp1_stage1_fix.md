@@ -553,3 +553,28 @@ The editor has 11,031,042 trainable parameters. Global batch size is 48 on eight
 | control_flip_eligible | 0.052274 |
 
 Verified local step 200 at `/225045038/CausalDDx/checkpoints/mg4_film_acl_v2/step_0000200`.
+
+## mg4_film_acl_v2 step=400 elapsed=0.192h · 2026-12-16T21:19:30Z
+
+The frozen medgemma_4b decoder crossed the present/absent boundary on 51.85% of initially correct **training** queries during steps 201–400. The guide loss averaged 1.7844 and the spatial gate averaged 0.0698. These are training diagnostics. The independent test gate is separate.
+
+The editor has 11,031,042 trainable parameters. Global batch size is 48 on eight ZeRO-2 ranks. All exported files and eight RNG and optimizer partitions are present. The guard covers 70 hours. Peak memory on rank zero reached 37.15 GiB. The checkpoint records 690.1 seconds since worker initialization.
+
+| Objective or diagnostic | Mean |
+| --- | ---: |
+| total | 3.200875 |
+| pam | 0.216557 |
+| cf | 0.058693 |
+| llm | 1.784427 |
+| proto | 0.983758 |
+| sparse | 0.137889 |
+| inv | 0.090268 |
+| cyc | 0.177316 |
+| gate | 0.069799 |
+| gain | 1.107830 |
+| shift | 4.747630 |
+| rank_loss | 0.561912 |
+| control_loss | 1.104978 |
+| control_flip_eligible | 0.081068 |
+
+Verified local step 400 at `/225045038/CausalDDx/checkpoints/mg4_film_acl_v2/step_0000400`.
