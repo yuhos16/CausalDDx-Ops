@@ -503,3 +503,28 @@ The editor uses paired examples from retained training IDs, including explicitly
 The independent probe is a diagnostic of pooled feature motion. The frozen language model receives the actual edits and its log-odds crossings will be reported separately. No test decisions select checkpoints.
 
 This run pairs each target edit with a different concept from the same domain in the same direction on the same image, holding the question fixed. Weight .8 multiplies smooth L1 drift from unedited log odds plus half the softplus ranking loss at margin 0.5. The purpose is to reduce nonspecific decoder crossings observed on validation. The official test split remains locked during selection.
+
+## mg4_film_acl_v2 step=3 elapsed=0.012h · 2026-12-16T21:08:42Z
+
+The frozen medgemma_4b decoder crossed the present/absent boundary on 2.06% of initially correct **training** queries during steps 1–3. The guide loss averaged 4.8238 and the spatial gate averaged 0.5252. These are training diagnostics. The independent test gate is separate.
+
+The editor has 11,031,042 trainable parameters. Global batch size is 48 on eight ZeRO-2 ranks. All exported files and eight RNG and optimizer partitions are present. The guard covers 70 hours. Peak memory on rank zero reached 37.15 GiB. The checkpoint records 42.8 seconds since worker initialization.
+
+| Objective or diagnostic | Mean |
+| --- | ---: |
+| total | 5.824889 |
+| pam | 0.241433 |
+| cf | 0.097229 |
+| llm | 4.823791 |
+| proto | 0.988244 |
+| sparse | 0.133317 |
+| inv | 0.089265 |
+| cyc | 0.000050 |
+| gate | 0.525186 |
+| gain | 0.996284 |
+| shift | 0.121528 |
+| rank_loss | 1.083832 |
+| control_loss | 0.306912 |
+| control_flip_eligible | 0.010309 |
+
+Verified local step 3 at `/225045038/CausalDDx/checkpoints/mg4_film_acl_v2/step_0000003`.

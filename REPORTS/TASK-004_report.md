@@ -807,3 +807,7 @@ On all eight cards the latest time-weighted hour spans 81.55–83.36% utilizatio
 ## Explain matched CVC vote changes for Qwen3.5-9B · 2026-12-16T21:08:19Z
 
 At 16 draws on MedThinkVQA, weighting changed 14/720 predictions, with 2 gains and 5 losses. Of the changes, 3 occurred on a tie for the top count. At 16 draws on Derm7pt, weighting changed 5/395 predictions, with 0 gains and 4 losses. Of the changes, 5 occurred on a tie for the top count. [Details](TASK-004_exp3_votes.md).
+
+## mg4_film_acl_v2 step=3 elapsed=0.012h · 2026-12-16T21:08:42Z
+
+The frozen medgemma_4b decoder crossed the present/absent boundary on 2.06% of initially correct **training** queries during steps 1–3. The guide loss averaged 4.8238 and the spatial gate averaged 0.5252. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).
