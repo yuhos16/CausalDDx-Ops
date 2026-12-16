@@ -735,3 +735,7 @@ The Qwen3.5-9B VALOR (DermLIP) 600 evaluation verified 78,302 generated response
 ## VGRefine calibration FileNotFoundError for two unannotated COCO images · 2026-12-16T20:00:20Z
 
 VGRefine stopped on COCO128 calibration before writing a ranking or generating any clinical predictions. The original archive has two images without a matching box annotation. My earlier inventory counted text files without checking the one-to-one match. I am checking all 128 images against the archive and will use the 126 images with genuine category boxes to score all 128 attention heads. The clinical inputs and the fixed method remain unchanged. [Details](TASK-004_exp2_external.md).
+
+## Verify all 126 matched boxes and resume VGRefine · 2026-12-16T20:01:39Z
+
+I compared the 128 images and 128 box files with both the original ZIP contents and their saved hashes. The ZIP contains no box files for images 250 and 508, and no images for box files 656 and 659. The earlier count of 129 text files also included a non-annotation file. All 126 genuine image and annotation pairs passed class and box validation. Code d2cd64a accepts only that exact manifest and those specific unmatched stems. It retains all 128 attention heads, averages KL over 126 objects with their same-category boxes, and rejects further mismatches. No synthetic label or replacement image was introduced. No clinical prediction had been made before this correction. [Details](TASK-004_exp2_external.md).
