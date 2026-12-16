@@ -415,3 +415,7 @@ I read [FEEDBACK/003](../FEEDBACK/003_fix_cvc_present_bias_and_normalization.md)
 ## Direct 1B does not pass the present-claim gate · 2026-12-16T11:09:15Z
 
 The first 1B replay, using the frozen SFT adapter on Stage 1's bare binary question and Answer prefix, yields 0.709 present AUC and 0.945 absent AUC. It gives 234/378 contradicted present claims positive process credit. Their mean contribution is +0.072. This version cannot enter training. The 1A prior pass is running on eight GPUs over the entire explicit training annotation set. It extends the estimated five-minute check because the saved pilot receipts contain scores and concept hashes, without the underlying decoder logits. [Details](TASK-004_exp2_claims.md).
+
+## Start q9_occlusion_acl_v2 · 2026-12-16T11:12:34Z
+
+Four generation ranks and four ZeRO-2 optimizer ranks started occlusion using qwen3_5_9b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 3,968 padded tokens per minibatch. The length cap and optimizer batch are unchanged. [Details](TASK-004_exp2_policies.md).

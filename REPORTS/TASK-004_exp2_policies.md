@@ -709,3 +709,9 @@ RuntimeError: CHECKPOINTED
 This uncalibrated run is diagnostic only. It will receive no further optimization or clinical leaderboard row. Eight shards are computing training-only concept priors, original frozen SFT log-odds and the frozen base FiLM intervention pairs. I will evaluate both calibrations on the pilot A receipts with sign-preserving normalization. The model and editor weights remain unchanged.
 
 Verified local step 184 at `/225045038/CausalDDx/checkpoints/q9_cvc_acl_v2/step_0000184`.
+
+## Start q9_occlusion_acl_v2 · 2026-12-16T11:12:34Z
+
+Four generation ranks and four ZeRO-2 optimizer ranks started occlusion using qwen3_5_9b SFT update 2643. The matched comparison uses 600 updates, 19,200 prompts and 153,600 trajectories. The matched order was checked across both backbones. The global prompt batch contains 32 distinct cases, with eight draws per prompt. Microbatches are 8 for updates and 4 for the KL computation. Decoder activation recomputation is enabled above 3,968 padded tokens per minibatch. The length cap and optimizer batch are unchanged.
+
+Pinned schedule SHA-256 is 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be. Six hundred updates expose 2,400 Derm7pt diagnoses, 2,400 checklist questions, 3,600 SkinCon findings, 3,600 binary risk decisions, 3,600 choices, 2,400 additional open diagnoses and 1,200 explicit radiographic findings. Diagnostic exposures include 931 nevi, 606 melanomas, 279 basal cell carcinomas, 228 seborrheic keratoses and 356 other cases counted with multiplicity.
