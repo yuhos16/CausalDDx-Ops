@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_film_acl_v2/step_0000800",
-  "last_updated_utc": "2026-12-16T21:30:27Z",
+  "last_updated_utc": "2026-12-16T21:35:02Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -3834,7 +3834,7 @@
       "mg4_film_acl_v2": {
         "registered_utc": "2026-12-16T21:07:47Z",
         "revision": "5f7feee79735bdb1ab87744a7cdcb58b8d4f0e03",
-        "updated_utc": "2026-12-16T21:30:27Z",
+        "updated_utc": "2026-12-16T21:35:02Z",
         "guard": "/225045038/CausalDDx/checkpoints/mg4_film_acl_v2/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-16T21:07:45.675603+00:00",
@@ -3901,7 +3901,47 @@
         },
         "training_flip": 0.8497232128528156,
         "finished_utc": "2026-12-16T21:30:26.056440+00:00",
-        "exit_code": 0
+        "exit_code": 0,
+        "primary_val": {
+          "gate": true,
+          "file": "/225045038/CausalDDx/outputs/mg4_film_acl_v2_audit/primary/val/summary.json",
+          "digest": "39f673bae3956a83e540d82190eea6eaab0f3c85ec4f892ca1d343966b62e899",
+          "metrics": {
+            "SkinCon seen": {
+              "flip": 0.9955168549012846,
+              "non_target": 0.9889040663710524,
+              "cooccurring": 0.9691361491799596,
+              "erase": 1.0,
+              "inject": 0.9952718676122931,
+              "erase_margin": 0.9891207568169171,
+              "inject_margin": 0.9914321013958062,
+              "lm_target": 0.784180790960452,
+              "lm_cyclic_control": 0.165473948524796
+            },
+            "SkinCon unseen": {
+              "flip": 0.3321554770318021,
+              "non_target": 0.9742507081219945,
+              "cooccurring": 0.9383936080740117,
+              "erase": 0.803921568627451,
+              "inject": 0.3242978445460483,
+              "erase_margin": 0.6022875816993465,
+              "inject_margin": 0.28916261229141155,
+              "lm_target": 0.8364411294619073,
+              "lm_cyclic_control": 0.2503995737879595
+            },
+            "Derm7pt seen": {
+              "flip": 0.9947478991596639,
+              "non_target": 0.9827315541601256,
+              "cooccurring": 0.9797830374753451,
+              "erase": 1.0,
+              "inject": 0.993581514762516,
+              "erase_margin": 0.9756728778467909,
+              "inject_margin": 0.97617823479006,
+              "lm_target": 0.8628691983122363,
+              "lm_cyclic_control": 0.05907172995780591
+            }
+          }
+        }
       }
     },
     "legacy_queue_locked": true,

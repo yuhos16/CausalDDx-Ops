@@ -827,3 +827,7 @@ The frozen medgemma_4b decoder crossed the present/absent boundary on 73.64% of 
 ## mg4_film_acl_v2 step=800 elapsed=0.373h · 2026-12-16T21:30:27Z
 
 The frozen medgemma_4b decoder crossed the present/absent boundary on 84.97% of initially correct **training** queries during steps 601–800. The guide loss averaged 0.4890 and the spatial gate averaged 0.0493. These are training diagnostics. The independent test gate is separate. [Details](TASK-004_exp1_stage1_fix.md).
+
+## mg4_film_acl_v2 val independent probe gate passed · 2026-12-16T21:35:02Z
+
+The independent val audit of MedGemma-4B covers 16,778 edits. The seen flip rates are 99.55% on SkinCon and 99.47% on Derm7pt. Held-out SkinCon flip is 33.22%. The independent probe gate passed. This is a validation diagnostic. [Details](TASK-004_exp1_stage1_fix.md).
