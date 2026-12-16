@@ -759,3 +759,7 @@ The Qwen3.5-9B VGRefine (SFT) evaluation verified 78,302 generated responses, 56
 ## Start q9_outcome_acl_v2 vote evaluation · 2026-12-16T20:33:10Z
 
 All eight evaluation ranks are launching for qwen3_5_9b with 16 nested stochastic continuations for each of 720 MedThinkVQA and 395 Derm7pt questions. Conditional retries are disabled for the stochastic samples. Prefix IDs and sampled token IDs stay local for independent verification. [Details](TASK-004_exp3_votes.md).
+
+## Paired DDI errors for Qwen3.5-9B · 2026-12-16T20:33:24Z
+
+On the 171 malignant DDI images, Qwen3.5-9B CVC corrected 8 Outcome-GRPO errors and lost 12 previously correct decisions. The corresponding counts in V–VI were 3 and 5 of 48. The difference in recall changes between V–VI and I–IV was -2.54 [-15.50, +9.86] percentage points. [Details](TASK-004_ddi_pairs.md).
