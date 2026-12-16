@@ -255,3 +255,7 @@ On all eight cards the latest time-weighted hour spans 85.92–87.20% utilizatio
 ## Adopt FEEDBACK/002 and reserve final comparisons for the stratified cohort · 2026-12-16T08:27:06Z
 
 The 200-update uniform Outcome run is continuing uninterrupted on four generation and four optimizer ranks. Keep the three-epoch SFT scores and the unstratified Outcome training and validation results as development references. Keep the verified Stage 1 operator frozen. The first SFT comparison will use its saved 800 and 2,643 updates on the 697 retained validation cases and seven checklist questions per retained Derm7pt validation case. Selection requires a strict gain in five-way Derm7pt validation balanced accuracy and less than 1% invalid answers in each validation panel. We will track both malignant and benign recall before choosing the false-negative penalty. [Details](TASK-004_exp2_policies.md).
+
+## Only one natural contradiction is labeled in the 410-observation training queue · 2026-12-16T08:30:19Z
+
+Exact matching against retained annotations identifies 116 truthful present, 31 truthful absent, one contradictory, and 262 unannotated observations. The 172 distinct case, concept and polarity claims comprise 30 correct present, four correct absent, one contradiction and 137 unknown. Missing Derm1M concepts cannot be called absent. A natural AUC against a single error is purely descriptive and cannot support a claim of zero reward hacking. [Details](TASK-004_exp2_policies.md).

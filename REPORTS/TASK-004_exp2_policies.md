@@ -177,3 +177,12 @@ fatal: unable to access 'https://github.com/yuhos16/CausalDDx-Ops.git/': Empty r
 ```
 
 Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v1/step_0000003`.
+
+## Only one natural contradiction is labeled in the 410-observation training queue · 2026-12-16T08:30:19Z
+
+Exact matching against retained annotations identifies 116 truthful present, 31 truthful absent, one contradictory, and 262 unannotated observations. The 172 distinct case, concept and polarity claims comprise 30 correct present, four correct absent, one contradiction and 137 unknown. Missing Derm1M concepts cannot be called absent. A natural AUC against a single error is purely descriptive and cannot support a claim of zero reward hacking.
+
+Before looking at any verifier scores, we add a training-only control panel. Use the same annotated image and concept with both polarity claims, canonical language and identical underlying question. Select positives and negatives deterministically from explicit labels, covering the three training domains of the operator and omitting all ten withheld findings. Report error bonus rates, class-specific means and AUC separately for real observations, deduplicated claims, canonical sign reversals and the broader control. Compare XML span drop, the requested direct binary query, and the original Stage 1 wording. For each binary query also measure a conservative score using the smaller of initial signed support and signed intervention shift to prevent a positive bonus when the original decoder contradicts the claim. Select on the balanced controls by AUC, breaking ties by lower false bonus and then literal wording. Keep natural label scarcity visible.
+
+
+Verified local step 3 at `/225045038/CausalDDx/checkpoints/q9_outcome_acl_v1/step_0000003`.
