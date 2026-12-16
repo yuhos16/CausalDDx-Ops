@@ -196,3 +196,24 @@ These diagnostics are training means.
 SkinCon development accuracy was 87.93%, positive F1 87.04% and negative specificity 87.43% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 44.66% and negative specificity was 92.63% on 1,274 decisions from 182 cases, with 0 unparsed.
 
 Verified local step 200 at `/225045038/CausalDDx/checkpoints/mg4_outcome_acl_v2/step_0000200`.
+
+## mg4_outcome_acl_v2 step=400 elapsed=0.806h · 2026-12-16T23:41:50Z
+
+Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 400/600. Peak policy memory reached 32.63 GiB on the reported rank. Elapsed time is 2902.8 seconds. The run has sampled 12,800 prompts and 102,400 trajectories. SFT adapter SHA-256 is 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Prompt order SHA-256 is 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. All four queued rollouts are saved.
+
+These diagnostics are training means.
+
+| Quantity | Mean |
+| --- | ---: |
+| rollout_acc | 0.779902 |
+| valid_fraction | 0.999932 |
+| n_informative | 6.977500 |
+| kl | 0.003074 |
+| clip_fraction | 0.000280 |
+| step_s | 6.390671 |
+| logp_gap | 0.001424 |
+| n_generated | 15269.122500 |
+
+SkinCon development accuracy was 87.93%, positive F1 86.87% and negative specificity 88.57% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 50.68% and negative specificity was 89.21% on 1,274 decisions from 182 cases, with 0 unparsed.
+
+Verified local step 400 at `/225045038/CausalDDx/checkpoints/mg4_outcome_acl_v2/step_0000400`.

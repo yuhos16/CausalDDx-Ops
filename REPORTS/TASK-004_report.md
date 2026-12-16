@@ -951,3 +951,7 @@ The registered VGRefine row uses Transformers. The common SFT row uses vLLM. To 
 ## mg4_outcome_acl_v2 step=200 elapsed=0.444h · 2026-12-16T23:20:06Z
 
 Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 200/600. Peak policy memory reached 32.38 GiB on the reported rank. Elapsed time is 1599.1 seconds. The run has sampled 6,400 prompts and 51,200 trajectories. SFT adapter SHA-256 is 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Prompt order SHA-256 is 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. All four queued rollouts are saved. [Details](TASK-004_exp3_medgemma.md).
+
+## mg4_outcome_acl_v2 step=400 elapsed=0.806h · 2026-12-16T23:41:50Z
+
+Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 400/600. Peak policy memory reached 32.63 GiB on the reported rank. Elapsed time is 2902.8 seconds. The run has sampled 12,800 prompts and 102,400 trajectories. SFT adapter SHA-256 is 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Prompt order SHA-256 is 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. All four queued rollouts are saved. [Details](TASK-004_exp3_medgemma.md).
