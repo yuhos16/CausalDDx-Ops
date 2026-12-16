@@ -430,3 +430,11 @@ The primary structured result scores the first generated trace with every invali
 Invalid responses are recorded separately. They reduce recall in the corresponding class. An explicit false negative is a malignant case assigned the benign label. The 207 V–VI cases form the prespecified subgroup. The two other strata are descriptive.
 
 Verified local step 600 at `/225045038/CausalDDx/checkpoints/q9_cvc_no_gate_flip_acl_v3/step_0000600`.
+
+## Start q9_cvc_no_risk_acl_v3 clinical evaluation · 2026-12-16T18:20:43Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately.
+
+The 70-hour guard is d7_clinical_q9_cvc_no_risk_acl_v3. Adapter SHA-256 is d677a9e931d391bffb22e58915475e947b73dc4fc89f938674fcbed4e256dec8.
+
+Verified local step 600 at `/225045038/CausalDDx/checkpoints/q9_cvc_no_risk_acl_v3/step_0000600`.
