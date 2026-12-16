@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": null,
-  "last_updated_utc": "2026-12-16T16:40:07Z",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_no_risk_acl_v3/step_0000003",
+  "last_updated_utc": "2026-12-16T16:44:22Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,14 +1582,14 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "FEEDBACK/003 matched language policies",
+      "phase": "Experiment 2: language policies on the format-diverse cohort",
       "report": "REPORTS/TASK-004_report.md",
       "derm7pt_zero_rows": 18,
       "derm7pt_zero_predictions": 28440
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
-  "last_step": 0,
+  "last_step": 3,
   "current_run": "q9_cvc_no_risk_acl_v3",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -3557,12 +3557,12 @@
       "q9_cvc_no_risk_acl_v3": {
         "registered_utc": "2026-12-16T16:40:07Z",
         "revision": "5e3be66ed3b3a692548ba196904dda3022452c5e",
-        "updated_utc": "2026-12-16T16:40:07Z",
+        "updated_utc": "2026-12-16T16:44:22Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_no_risk_acl_v3/RESUME_STATE.json",
         "status": "RUNNING",
         "started_utc": "2026-12-16T16:40:05.811339+00:00",
-        "last_step": 0,
-        "resume_checkpoint_path": null,
+        "last_step": 3,
+        "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_no_risk_acl_v3/step_0000003",
         "mode": "cvc_no_risk",
         "model": "qwen3_5_9b",
         "depends_on": "q9_film_acl_v2",
@@ -3576,7 +3576,33 @@
         "process_damping": 0.25,
         "center_steps": false,
         "signal": "calibrated_consensus_aligned",
-        "fn_cost": 0.5
+        "fn_cost": 0.5,
+        "total_steps": 600,
+        "state_sha256": "447e6f606187f1abe35b9aca8723c0d19200bb242403cf074f431a7fd1be1713",
+        "adapter_sha256": "b95b1995bafa1a716e9d91a4edfedc70a45f9ef1a356971a782a8ecfd0e3e041",
+        "train": "14bcd4a4511e4d4042697cabca1d35baa1cf2507085a38dd0cf8376d1627a84e",
+        "val": "81f1152fafbc34a30ab5265ff46ac046bcb9d6555bf1079c31183df5724b69e9",
+        "elapsed_s": 239.09675814770162,
+        "prompt_sequence": "b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35",
+        "validation": {
+          "step": 3,
+          "n": 323,
+          "n_positive": 148,
+          "n_negative": 175,
+          "invalid": 0,
+          "acc": 0.8978328173374613,
+          "pos_f1": 0.8888888888888888,
+          "neg_spec": 0.9028571428571428
+        },
+        "reference_editor_sha256": "c0c4a7b9e5b10aeb2d1befb5680437f753fb1f963579ae4890c1241c9db901a2",
+        "checklist_validation": {
+          "step": 3,
+          "n": 1274,
+          "pos_f1": 0.41630901287553645,
+          "neg_spec": 0.9668803418803419,
+          "acc": 0.7864992150706437,
+          "invalid": 0
+        }
       }
     },
     "legacy_queue_locked": true,
