@@ -771,3 +771,7 @@ Paired contrasts use the first unconstrained structured generation on Qwen3.5-9B
 ## Derm7pt diagnosis trace audit for q9 · 2026-12-16T20:33:33Z
 
 The qwen3_5_9b CVC policy asserted 984 correct distinct findings out of 2,765 possible in the 395 first-pass Derm7pt diagnosis traces. The difference against Outcome-GRPO was +1.81 [+0.69, +2.93] percentage points with a 95% paired interval. The joint diagnosis and three-finding difference was +6.84 [+1.77, +12.15] points. [Details](TASK-004_diagnostic_observations.md).
+
+## Complete the eight Qwen clinical evaluations and lock their predictions · 2026-12-16T20:34:49Z
+
+All eight Qwen policies passed the per-panel <1% first-answer parse threshold. There were three invalid structured answers in 313,208 requests across the eight evaluations. Six matched GRPO arms shared all 19,200 prompt positions and each generated 153,600 responses. The external baselines are adaptations. The changes in Derm7pt balanced accuracy for CVC versus VALOR and VGRefine were -0.59 [-5.38, +4.14] and +17.60 [+10.34, +24.94] percentage points respectively. The first interval spans zero. [Details](TASK-004_exp2_main.md).

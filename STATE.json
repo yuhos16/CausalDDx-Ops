@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v2/step_0000600",
-  "last_updated_utc": "2026-12-16T20:33:33Z",
+  "last_updated_utc": "2026-12-16T20:34:49Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,7 +1582,7 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "Frozen VGRefine evaluation",
+      "phase": "Experiment 3, Qwen nested voting and CVC-TTS",
       "report": "REPORTS/TASK-004_report.md",
       "derm7pt_zero_rows": 18,
       "derm7pt_zero_predictions": 28440
@@ -4217,6 +4217,18 @@
         "summary_sha256": "f621ef90c02a90a483791b260c3e899ebc52c89c6ac5bc0c62234922b8525966",
         "arms": 8
       }
+    },
+    "qwen_complete": {
+      "ledger": "6377589e02cfaaaea0db75030e35501ccd8a4418ce34a5137dda8f0c2eb70035",
+      "source": "b3e3de41989f15033d82508b1dc0797fb7703371556047a15050bcc9b4bc7942",
+      "totals": {
+        "rows": 205,
+        "shards": 528,
+        "predictions": 654856,
+        "probe_edits": 33773,
+        "direct_retries": 3
+      },
+      "preview": "5e1ffd3f5e28187affd22291eefa6ae0fb157a835ebe982c13b2cd11b04df227"
     }
   }
 }
