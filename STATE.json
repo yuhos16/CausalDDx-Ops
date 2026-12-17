@@ -23,7 +23,7 @@
 "active_task": "TASK-007",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/step_0000600",
-"last_updated_utc": "2026-12-17T23:59:18Z",
+"last_updated_utc": "2026-12-17T23:59:30Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1619,13 +1619,13 @@
 "status": "IN_PROGRESS",
 "file": "TASKS/007_v5_domain_adaptive_fallback_single_seed.md",
 "report": "REPORTS/TASK-007_report.md",
-"phase": "Matched GRPO training",
+"phase": "Full clinical evaluation",
 "started_utc": "2026-12-17T20:21:21Z"
 }
 ],
 "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
 "last_step": 600,
-"current_run": "mg4_cvc_acl_v5",
+"current_run": "d7_clinical_mg4_cvc_acl_v5",
 "gpu_audit": {
 "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
 "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -6134,7 +6134,8 @@
 }
 },
 "finished_utc": "2026-12-17T23:58:57.867432+00:00",
-"train_sha256": "a1ac00634cc6db56255ac86d0878cd0204af22ad4bab64d1e7bd3948afa6c7ed"
+"train_sha256": "a1ac00634cc6db56255ac86d0878cd0204af22ad4bab64d1e7bd3948afa6c7ed",
+"clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_mg4_cvc_acl_v5/RESUME_STATE.json"
 }
 },
 "rows": 25,
