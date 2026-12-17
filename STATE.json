@@ -22,8 +22,8 @@
  ],
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
- "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v4_s2028/step_0000596",
- "last_updated_utc": "2026-12-17T12:32:36Z",
+ "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v4_s2028/step_0000600",
+ "last_updated_utc": "2026-12-17T12:33:45Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1613,7 +1613,7 @@
   }
  ],
  "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
- "last_step": 596,
+ "last_step": 600,
  "current_run": "q9_cvc_acl_v4_s2028",
  "gpu_audit": {
   "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -5316,18 +5316,18 @@
     "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v4_s2028/RESUME_STATE.json",
     "started_utc": "2026-12-17T10:53:47.396753+00:00",
     "revision": "cc95280bbb9ad2b25003036e0b015420619691a2",
-    "status": "RUNNING",
+    "status": "COMPLETED",
     "mode": "cvc",
     "model": "qwen3_5_9b",
     "seed": 2028,
     "initial_adapter": "58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd",
-    "last_step": 596,
-    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v4_s2028/step_0000596",
+    "last_step": 600,
+    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v4_s2028/step_0000600",
     "calibration": "de2a08278787e1d6b53b79d4fa2306b96ec6c5c8f8b715c14dea256bb3c3b844",
-    "adapter_sha256": "45652e34ea274593316d30f5ef2698c8f2e3a528ed1885b69db39a281104a0c3",
-    "state_sha256": "e66a80015266e7c0777a08eaa6ce53790e29cab55a40ebee6d6043ee38d14625",
-    "prompt_sequence": "be682535522b1fd98a7b1182167586d0828d5488d1d2b8184693533c8a89591c",
-    "elapsed_s": 5915.357749877498,
+    "adapter_sha256": "504129e21bf68ee649e77845be2e4dfbb859eacaf15d25e5fb3b7498942dd5bf",
+    "state_sha256": "aed15d81ec9ba45c72a0e8cbf1562d704febaba233e78a8557945a79f212472a",
+    "prompt_sequence": "610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5",
+    "elapsed_s": 5977.792027330026,
     "on_policy": {
      "200": {
       "sha256": "0843030543245e8bbbbaaa3db3a8f6953d6a106a781048f7e10d6aeb68ae6f37",
@@ -5343,7 +5343,9 @@
       "correct_gap": 0.02500418165692453,
       "duplicates": 47
      }
-    }
+    },
+    "finished_utc": "2026-12-17T12:33:42.612037+00:00",
+    "train_sha256": "74aac9ebced01f17c5fda38c4116c50d06746873b76ef3e4bee7cec698ba9a16"
    }
   },
   "calibration": {
