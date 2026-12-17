@@ -199,3 +199,7 @@ The mg4_cvc_acl_v4 first answer audit measured Joint 102/395 and true present 15
 ## Freeze the development vote for q9_cvc_acl_v4 · 2026-12-17T08:06:59Z
 
 The q9_cvc_acl_v4 fit used only development responses, with all 11,152 candidate completions verified. Chosen eta 4.0, gamma_min 0.25 and gamma_flip 4.0. Development macro accuracy across domains and budgets 2, 4, 8 and 16 was 85.76% compared with 84.61% for majority. This score is in-sample. [Details](TASK-005_tts_dev.md).
+
+## Start development draws for mg4_cvc_acl_v4 · 2026-12-17T08:07:08Z
+
+Both cached development sets passed the 697-question, 1,071-view, 11,152-unique-draw preflight on eight ranks. We now draw 16 completions per question for mg4_cvc_acl_v4. The verification pass uses the locked SFT reference for calibrated evidence and a separate copy of the 600-update adapter for direct answer drops. No test data enter the fit. The corresponding training and clinical summaries are already recorded. [Details](TASK-005_tts_dev.md).

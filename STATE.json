@@ -23,7 +23,7 @@
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000600",
- "last_updated_utc": "2026-12-17T08:06:59Z",
+ "last_updated_utc": "2026-12-17T08:07:08Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1612,7 +1612,7 @@
  ],
  "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
  "last_step": 600,
- "current_run": "d7_v4_draw_q9_cvc_acl_v4",
+ "current_run": "d7_v4_draw_mg4_cvc_acl_v4",
  "gpu_audit": {
   "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
   "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",

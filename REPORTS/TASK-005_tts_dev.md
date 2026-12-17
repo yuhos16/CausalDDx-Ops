@@ -31,3 +31,7 @@ The q9_cvc_acl_v4 fit used only development responses, with all 11,152 candidate
 | IU-Xray | selected | 97.40 | 97.92 | 97.92 | 97.92 | 97.92 |
 
 Dev file SHA-256 b8d03b301ee6caa3f8b83677c4337912997541fe037711557dce72b528eaf8f1. This exact selection applies to both test panels without another search. The cached prefix digest 81f1152fafbc34a30ab5265ff46ac046bcb9d6555bf1079c31183df5724b69e9 and all eight input and score shards bind the fit to the chosen endpoint. Selection used neither MedThinkVQA cases nor test outcomes. All tied configurations were resolved by the fixed order in the protocol.
+
+## Start development draws for mg4_cvc_acl_v4 · 2026-12-17T08:07:08Z
+
+Both cached development sets passed the 697-question, 1,071-view, 11,152-unique-draw preflight on eight ranks. We now draw 16 completions per question for mg4_cvc_acl_v4. The verification pass uses the locked SFT reference for calibrated evidence and a separate copy of the 600-update adapter for direct answer drops. No test data enter the fit. The corresponding training and clinical summaries are already recorded.
