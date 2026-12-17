@@ -265,3 +265,7 @@ The audit of both frozen votes reproduces all twenty same-policy accuracy change
 ## Verify the four Fig. 2 scaling panels · 2026-12-17T09:14:46Z
 
 Both models and both test tasks are in the local Fig. 2. The accuracy panels show all three methods for the same 1,115 questions at each budget. The lower strips use the paired change against Outcome majority with pointwise 95% intervals. Differences from majority on the same CVC draws are available separately in the voting report. [Details](TASK-005_tts.md).
+
+## Measure primary compute and the cost of nested vote verification · 2026-12-17T09:15:00Z
+
+The primary compute review covers 2 completed policies. The eight-card guarded jobs spanned 4.978 node-hours or 39.825 allocated GPU-hours. The time between those jobs was 151.12 s. The least covered card and stage had 100.000% measurement coverage. [Details](TASK-005_resources.md).

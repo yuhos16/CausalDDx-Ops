@@ -23,7 +23,7 @@
  "active_task": "TASK-006",
  "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": null,
- "last_updated_utc": "2026-12-17T09:14:46Z",
+ "last_updated_utc": "2026-12-17T09:15:00Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -5344,6 +5344,13 @@
   "figure2": {
    "path": "/225045038/CausalDDx/outputs/v4/fig2_scaling.json",
    "sha256": "89c60281536f866fb08770f602e4456465fdc242cb44ef19de76b9d2a06e0d50"
+  },
+  "resources": {
+   "primary": {
+    "sha256": "65a7d446ea20d9c7ddc42882ffe8a56aed6c85ba64554c1b32239981224c0f09",
+    "hours": 39.82468733522627,
+    "coverage": 1.0
+   }
   }
  },
  "v5": {
