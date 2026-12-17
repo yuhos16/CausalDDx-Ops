@@ -175,3 +175,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Start mg4_cvc_acl_v4 clinical evaluation · 2026-12-17T07:47:21Z
 
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-005_clinical.md).
+
+## Audit mg4_cvc_acl_v4 training through step 600 · 2026-12-17T07:47:38Z
+
+Across 153,600 training responses all 204 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.3004 and +0.3299, a gap of 0.0295. These on-policy responses met all three original training checks at step 600. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
