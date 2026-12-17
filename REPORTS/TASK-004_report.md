@@ -1149,3 +1149,7 @@ The additional full control sweep failed in the first batch while consuming a ge
 ## Retry the supplementary comparison with three-field generation records · 2026-12-17T03:16:21Z
 
 The generator returns text, finish reason and length. The supplement now reads all three fields. The original run wrote zero complete groups on any rank. The four targeted regression tests passed for each of four cohorts, including a full structured mock generation. Retrying the same experiment on all eight cards with unchanged selection hashes. [Details](TASK-004_exp4_examples.md).
+
+## Check the recovered panel generation on all eight ranks · 2026-12-17T03:23:32Z
+
+The repaired all-axis comparison has written 245 complete lesion panels across all eight ranks. The first invocation failed before writing any complete panel. Its original log is retained. The updated full suite passes 374 tests in each of four configurations. The engine control and all matched training and clinical endpoints are complete. The remaining work is the control comparison and final freeze. [Details](TASK-004_exp4_examples.md).
