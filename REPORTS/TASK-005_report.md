@@ -389,3 +389,7 @@ The 70-hour guard registered q9_outcome_acl_v4_s2029 at 2026-12-17T12:47:15.1111
 ## Pair first answers and diagnostic evidence for q9_cvc_acl_v4_s2028 · 2026-12-17T12:47:24Z
 
 The q9_cvc_acl_v4_s2028 first answer audit measured Joint 213/395 and true present 71/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-005_matched.md).
+
+## Flag the reversal in 2028 Derm7pt accuracy and recurring V–VI misses · 2026-12-17T12:49:46Z
+
+The 2028 pair changes the interpretation of the 2027 diagnostic gain. Derm7pt balanced accuracy increased by 3.53 points for 2027 but fell by 2.66 for 2028. The increase in checklist specificity, decline in checklist F1 and decline in DDI V–VI malignant sensitivity have repeated in both pairs observed so far. The third pair is in progress. No aggregate claim is locked from these two streams. [Details](TASK-005_decision.md).

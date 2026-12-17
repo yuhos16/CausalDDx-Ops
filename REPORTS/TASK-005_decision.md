@@ -41,3 +41,21 @@ Reviewed [FEEDBACK/006](../FEEDBACK/006_confirm_v4_lock_3seed_and_ablations.md) 
 The check for unread guidance returned code 44 after all 78,302 responses had been generated for Outcome 2028. The completed guard was reused. Scoring and paired evidence checks succeeded and the next policy started. No rollout or clinical answer was regenerated. This review pause remains in the GPU trace.
 
 After the full ledger and cost checks, a CPU-only analysis of saved responses will summarize evidence contrasts, DDI V–VI missed malignancies and MedGemma unseen false positives in aggregate. Annotated findings and generated explanations have different evidentiary status. A reference answer on MedThinkVQA alone cannot establish the correctness of a claimed visual finding.
+
+## Flag the reversal in 2028 Derm7pt accuracy and recurring V–VI misses · 2026-12-17T12:49:46Z
+
+The 2028 pair changes the interpretation of the 2027 diagnostic gain. Derm7pt balanced accuracy increased by 3.53 points for 2027 but fell by 2.66 for 2028. The increase in checklist specificity, decline in checklist F1 and decline in DDI V–VI malignant sensitivity have repeated in both pairs observed so far. The third pair is in progress. No aggregate claim is locked from these two streams.
+
+| Seed | Derm7pt BAcc | Melanoma recall | Checklist F1 | Checklist specificity | SkinCon F1 | DDI BAcc | V–VI malignant recall | Fitz BAcc | MedThink accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2027 | +3.53 | +1.98 | -4.22 | +4.21 | +0.01 | +0.10 | -8.33 | +0.60 | +1.81 |
+| 2028 | -2.66 | -3.96 | -4.60 | +4.07 | -0.52 | +0.19 | -14.58 | +0.60 | +0.56 |
+
+These are paired percentage point differences from the same-seed Outcome comparison. In 2028 the number of Joint responses rose from 156 to 213 while positive criteria covered in free diagnostic traces fell from 207 to 71 of 699. The two endpoints measure different properties.
+
+| Seed | TP Outcome / 48 | TP v4 / 48 | New FN | Recovered FN | I–IV recall change in pp | Change in V–VI minus I–IV gap in pp |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2027 | 28 | 24 | 6 | 2 | -1.63 | -6.71 |
+| 2028 | 30 | 23 | 8 | 1 | -3.25 | -11.33 |
+
+All of these misses were explicit benign predictions. The same 48 malignant V–VI cases occur in both streams. They cannot be counted as 96 independent examples. The complete three-pair report will include recurring versus seed-specific transitions and paired intervals. See the [per-pair replays](TASK-005_matched.md). The calibration and schedule remain fixed.
