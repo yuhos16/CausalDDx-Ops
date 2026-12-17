@@ -1,0 +1,15 @@
+# TASK-007 · Domain-specific calibration with a pooled fallback
+
+## Start · 2026-12-17T20:21:21Z
+
+FEEDBACK/007 authorizes two 600-update runs at seed 2027. The archive contains 818 rows with SHA-256 b09dfa98b861bffeb80004b12a69642d29f2cc5739aeced0efff655f80e3ef7e. TASK-006 retains its failed all-domains decision. TASK-005 retains its three paired seeds. No further seeds are scheduled.
+
+### Plan fixed before v5 training
+
+Reproduce eligibility on the original v3 training receipts with the original grid and all three views. A cell with no strict solution uses that model's pooled training fit. The pooled certificate applies to its source population. The target domain may still fail the local inequalities. Replay v4 training receipts for diagnostics only. Keep SFT, editor, training split, prompt order, reward coefficients, checkpoint schedule and clinical evaluation fixed. Log rejected cells, include the failure denominators and report parse failures separately. Never use clinical test predictions to adjust any fitted rule, training setting or checkpoint.
+
+The [input-only split audit](TASK-005_development_screen.md) removed 124 development cases from selection. Mask SHA-256 27f8c8ca95f3a8151ab672a879a270001a0e5bf7202448b1a3fa13e564c773be. Use the retained 181 Derm7pt, 301 SkinCon and 91 IU-Xray cases for any new voting decision. Validation monitoring uses those SkinCon and Derm7pt rows. The saved supervised candidate pairs, the CVC pilot and the risk cost give the same choices after the additional exclusions. This does not certify patient independence.
+
+At updates 0, 3, 200, 400 and 600 compare the saved validation decisions on those fixed masks. Pair 10,000 case draws at the terminal step for positive F1, negative specificity and accuracy against the initial greedy decisions, Outcome, v3 and v4, plus VALOR and occlusion for Qwen. Keep each seven-question checklist together. Report step 0 disagreement explicitly. The preflight on prior training runs found some disagreements even with the same initialized adapter. For follow-up removals compare against the full v5 run and Outcome. No adjustment to the training schedule follows from these descriptive checks.
+
+For Qwen and MedGemma report all first-answer endpoints, explicit evidence measures, DDI strata and 10,000 paired resamples. The extra compute requested in FEEDBACK/007 requires strict Qwen improvements over v4 in each of checklist positive F1, true-positive coverage and joint diagnoses with true-positive evidence, plus Derm7pt balanced accuracy at least 0.605 and DDI V–VI malignant sensitivity at least 0.52. Compare unrounded estimates on identical units. This condition allocates follow-up work only. Both 600-step endpoints must be reported regardless. The shared benchmarks have been inspected across historical studies. Version comparisons are exploratory. TTS settings, if requested by this rule, will use only development data.

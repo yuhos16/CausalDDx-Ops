@@ -20,10 +20,10 @@
 "deferred_datasets": [
 "MIMIC-CXR"
 ],
-"active_task": "TASK-005",
-"active_status": "COMPLETED",
-"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_norisk_acl_v4/step_0000600",
-"last_updated_utc": "2026-12-17T20:21:10Z",
+"active_task": "TASK-007",
+"active_status": "IN_PROGRESS",
+"resume_checkpoint_path": null,
+"last_updated_utc": "2026-12-17T20:21:21Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1616,14 +1616,15 @@
 },
 {
 "id": "TASK-007",
-"status": "PENDING",
+"status": "IN_PROGRESS",
 "file": "TASKS/007_v5_domain_adaptive_fallback_single_seed.md",
 "report": "REPORTS/TASK-007_report.md",
-"phase": "After TASK-005 removal reconciliation. Strict domain fallback, seed 2027 only"
+"phase": "Recompute strict training-only feasibility and pin the fallback",
+"started_utc": "2026-12-17T20:21:21Z"
 }
 ],
 "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
-"last_step": 600,
+"last_step": 0,
 "current_run": null,
 "gpu_audit": {
 "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -1671,6 +1672,8 @@
 }
 },
 "next_runs": [
+"d7_v5_calibration_fallback",
+"d7_v5_diagnostics_fallback",
 "q9_cvc_acl_v5",
 "mg4_cvc_acl_v5"
 ],
@@ -5988,5 +5991,38 @@
 "completion_utc": "2026-12-17T18:12:56.927612+00:00",
 "final_predictions": 78302,
 "post_restart_guard_sha256": "6bed48074016bf0d3b4f09a7f98a5a723be8bb7f0944ea1a5323fdbf26bb0ffa"
+},
+"v5_fallback": {
+"started_utc": "2026-12-17T20:21:21Z",
+"status": "IN_PROGRESS",
+"seeds": [
+2027
+],
+"runs": {},
+"rows": 0,
+"base_rows": 818,
+"ledger_prefix_sha256": "b09dfa98b861bffeb80004b12a69642d29f2cc5739aeced0efff655f80e3ef7e",
+"ledger_sha256": "b09dfa98b861bffeb80004b12a69642d29f2cc5739aeced0efff655f80e3ef7e",
+"plan_sha256": "4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be",
+"feedback_sha256": "e4cbe48c31c60ac44b9da0f13094a9d7e46b49e8be5411ace5da924800b6ad09",
+"gate": {
+"q9_vs_v4": [
+"checklist_pos_f1",
+"true_present_count",
+"joint_with_true_present_count"
+],
+"minimum_derm7pt_bacc": 0.605,
+"minimum_ddi_v_vi_mal_sens": 0.52,
+"action": "Workload only. No fitting, threshold or checkpoint selection from test."
+},
+"development_screen": {
+"mask": "27f8c8ca95f3a8151ab672a879a270001a0e5bf7202448b1a3fa13e564c773be",
+"counts": {
+"Derm7pt": 181,
+"IU-Xray": 91,
+"SkinCon": 301
+},
+"kept_sha256": "bcdb48e28d0d8c7e865fdeaf8bff83de2701e260abf1fd1d784a758d1826678c"
+}
 }
 }
