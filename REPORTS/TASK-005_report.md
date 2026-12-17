@@ -285,3 +285,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## q9_outcome_acl_v4_s2028 step=200 elapsed=0.451h · 2026-12-17T09:43:08Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 200/600 updates. Elapsed time is 1622.7 seconds. Training accuracy averaged 81.04%, validity 100.00% and update time 7.03 seconds. Peak policy allocation was 42.20 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## Audit eight-card utilization through 2026-12-17T09:44Z · 2026-12-17T09:44:03Z
+
+On all eight cards the latest time-weighted hour spans 73.11–77.06% utilization. The longest sampled interval continuously below 70% on any card was 323.89 s. The lowest complete rolling hour since v4 training began was 60.84%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 5970.92 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-005_gpu.md).
