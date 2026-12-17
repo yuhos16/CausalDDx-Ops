@@ -159,3 +159,11 @@ Development F1 and specificity are 88.67% and 89.14% on 323 SkinCon decisions an
 ## Start q9_cvc_acl_v4_s2028 · 2026-12-17T10:53:49Z
 
 The 70-hour guard registered q9_cvc_acl_v4_s2028 at 2026-12-17T10:53:47.396753+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2028. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3.
+
+## q9_cvc_acl_v4_s2028 step=3 elapsed=0.067h · 2026-12-17T10:58:01Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 239.4 seconds. Training accuracy averaged 82.94%, validity 100.00% and update time 14.06 seconds. Peak policy allocation was 41.46 GiB. Status RUNNING.
+
+The order digest is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. The adapter digest is 2a7026cbf128e84a5fae637dc5b5e7d2c104b3c8da3cef5873ae671eb6421104. Local checkpoint /225045038/CausalDDx/checkpoints/q9_cvc_acl_v4_s2028/step_0000003.
+
+Development F1 and specificity are 88.89% and 90.29% on 323 SkinCon decisions and 41.56% and 97.01% on 1,274 checklist decisions. The terminal step is fixed.

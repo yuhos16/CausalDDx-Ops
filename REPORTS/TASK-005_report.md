@@ -329,3 +329,7 @@ Reviewed [FEEDBACK/006](../FEEDBACK/006_confirm_v4_lock_3seed_and_ablations.md) 
 ## Audit eight-card utilization through 2026-12-17T10:55Z · 2026-12-17T10:55:26Z
 
 On all eight cards the latest time-weighted hour spans 68.07–70.29% utilization. The longest sampled interval continuously below 70% on any card was 538.40 s. The lowest complete rolling hour since v4 training began was 60.84%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 5970.92 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-005_gpu.md).
+
+## q9_cvc_acl_v4_s2028 step=3 elapsed=0.067h · 2026-12-17T10:58:01Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 239.4 seconds. Training accuracy averaged 82.94%, validity 100.00% and update time 14.06 seconds. Peak policy allocation was 41.46 GiB. Status RUNNING. [Details](TASK-005_training.md).
