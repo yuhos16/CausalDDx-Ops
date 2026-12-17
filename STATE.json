@@ -23,7 +23,7 @@
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000600",
- "last_updated_utc": "2026-12-17T08:46:25Z",
+ "last_updated_utc": "2026-12-17T08:46:37Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1598,7 +1598,7 @@
    "id": "TASK-005",
    "status": "IN_PROGRESS",
    "started_utc": "2026-12-17T04:00:30Z",
-   "phase": "Nested voting curves",
+   "phase": "Nested test draws",
    "file": "TASKS/005_v4_balanced_credit_and_tts_fix.md",
    "report": "REPORTS/TASK-005_report.md"
   },
@@ -1612,7 +1612,7 @@
  ],
  "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
  "last_step": 600,
- "current_run": "d7_vote_q9_cvc_acl_v4",
+ "current_run": "d7_vote_mg4_cvc_acl_v4",
  "gpu_audit": {
   "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
   "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -5238,7 +5238,8 @@
      },
      "majority": 0.8502901413601878,
      "score": 0.8522378840200048
-    }
+    },
+    "vote_guard": "/225045038/CausalDDx/checkpoints/d7_vote_mg4_cvc_acl_v4/RESUME_STATE.json"
    }
   },
   "calibration": {

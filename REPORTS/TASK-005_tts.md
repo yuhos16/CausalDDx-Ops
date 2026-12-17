@@ -61,3 +61,9 @@ At N=16, q9_cvc_acl_v4 with CVC-TTS scored Derm7pt 75.19% vs 75.44% for CVC majo
 The fitted weights were eta 4.0, gamma_min 0.25 and gamma_flip 4.0. The source of all test decisions is the frozen selection b8d03b301ee6caa3f8b83677c4337912997541fe037711557dce72b528eaf8f1. The majority baseline uses the original Outcome seed 2027 draws. In both panels all-invalid groups are errors and retained. The intervals are descriptive paired percentile intervals. Individual sampled completions are never treated as independent questions. Negative verifier scores can occur on true claims. A nonzero sensitivity to a latent edit does not establish a causal clinical explanation.
 
 Aggregate SHA-256 4ae647c4670234c29fed8fa83358854fe6e00c864dd030b8cf6a871a1815b2e0.
+
+## Start mg4_cvc_acl_v4 vote evaluation · 2026-12-17T08:46:37Z
+
+All eight evaluation ranks are launching for medgemma_4b with 16 nested stochastic continuations for each of 720 MedThinkVQA and 395 Derm7pt questions. Conditional retries are disabled for the stochastic samples. Prefix IDs and sampled token IDs stay local for independent verification.
+
+The 70-hour guard is d7_vote_mg4_cvc_acl_v4. Adapter SHA-256 is 25b624cc2f29b9fc57da8cdf0e6150b2f877fa4164d4f28bebd520c319be43ad.

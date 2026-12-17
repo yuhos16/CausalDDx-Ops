@@ -239,3 +239,7 @@ On all eight cards the latest time-weighted hour spans 70.14–73.34% utilizatio
 ## Verify nested voting and test-time interventions for q9_cvc_acl_v4 · 2026-12-17T08:46:25Z
 
 At N=16, q9_cvc_acl_v4 with CVC-TTS scored Derm7pt 75.19% vs 75.44% for CVC majority and 74.68% for Outcome majority. MedThinkVQA 44.86% vs 44.86% for CVC majority and 43.47% for Outcome majority. The two same-policy methods used the same 17,840 sampled traces. All paired changes below use 10,000 question bootstrap replicates. [Details](TASK-005_tts.md).
+
+## Start mg4_cvc_acl_v4 vote evaluation · 2026-12-17T08:46:37Z
+
+All eight evaluation ranks are launching for medgemma_4b with 16 nested stochastic continuations for each of 720 MedThinkVQA and 395 Derm7pt questions. Conditional retries are disabled for the stochastic samples. Prefix IDs and sampled token IDs stay local for independent verification. [Details](TASK-005_tts.md).
