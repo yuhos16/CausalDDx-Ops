@@ -21,9 +21,9 @@
 "MIMIC-CXR"
 ],
 "active_task": "TASK-005",
-"active_status": "IN_PROGRESS",
+"active_status": "COMPLETED",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_norisk_acl_v4/step_0000600",
-"last_updated_utc": "2026-12-17T20:20:45Z",
+"last_updated_utc": "2026-12-17T20:21:10Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1596,11 +1596,14 @@
 },
 {
 "id": "TASK-005",
-"status": "IN_PROGRESS",
+"status": "COMPLETED",
 "started_utc": "2026-12-17T04:00:30Z",
-"phase": "Final v4 reconciliation",
+"phase": "Final v4 audit and reporting complete",
 "file": "TASKS/005_v4_balanced_credit_and_tts_fix.md",
-"report": "REPORTS/TASK-005_report.md"
+"report": "REPORTS/TASK-005_report.md",
+"completed_utc": "2026-12-17T20:21:10Z",
+"summary": "REPORTS/TASK-005_final_tables.md",
+"ledger_rows": 240
 },
 {
 "id": "TASK-006",
@@ -1621,7 +1624,7 @@
 ],
 "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
 "last_step": 600,
-"current_run": "d7_clinical_q9_cvc_norisk_acl_v4",
+"current_run": null,
 "gpu_audit": {
 "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
 "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -1667,7 +1670,10 @@
 }
 }
 },
-"next_runs": [],
+"next_runs": [
+"q9_cvc_acl_v5",
+"mg4_cvc_acl_v5"
+],
 "split_integrity": {
 "checked_utc": "2026-12-15T08:09:38Z",
 "screen": "584 crop and orientation comparisons per path pair",
@@ -5908,7 +5914,22 @@
 "files": 818,
 "bytes": 56170366363,
 "sha256": "0d9303bba3454737db8304f912dd5e0ea365bc91ef8af10cd4c84f884ae2b707"
-}
+},
+"status": "COMPLETED",
+"completed_utc": "2026-12-17T20:21:10Z",
+"reconciliation": {
+"ledger": "eabb35cc8703b7e0c1f48852d2bbc6a30df5c5c69ef18042afd81089ad601fc8",
+"packet": "a5254973e9bef306664887d6a51dcf5fb8fff47007eae8eb83f94699c16106b9",
+"pdf": "b094849f1dec627b407c037ece0fc4e57a5f6b9016a6d585b21294bf2b5c8a9b",
+"zip": "dc44a59e05549a5ee6b6091bcfa05eab4d2ccba5c10b224a5514201ac30a1f37",
+"training": 1228800,
+"responses_checked": 921600,
+"repetitions": 561,
+"structured": 313208,
+"unparsed": 0,
+"raw_retries": 0
+},
+"code": "97ebcf00052d77d6fd1ab1924a333bd055913c5e"
 },
 "v5": {
 "feedback": "ca00062",
