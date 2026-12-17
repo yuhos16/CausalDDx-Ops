@@ -42,3 +42,13 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 FileNotFoundError: [Errno 2] No such file or directory: '/225045038/CausalDDx/outputs/v4/train/mg4_cvc_acl_v4_400.json'
 ~~~
+
+## PDF validator counted the TeX row-spacing setting · 2026-12-17T08:11:13Z
+
+The PDF check counted the LaTeX row-spacing factor 1.08 among the 162 clinical values. The separate numeric validation therefore stopped with one extra decimal. Both models and all evaluation jobs remain unaffected.
+
+~~~text
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+AssertionError: 163
+~~~

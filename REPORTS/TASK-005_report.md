@@ -207,3 +207,7 @@ Both cached development sets passed the 697-question, 1,071-view, 11,152-unique-
 ## Separate positive and absence-only Joint successes for mg4 · 2026-12-17T08:10:58Z
 
 Of 102 Joint successes for mg4_cvc_acl_v4, 57 included a supported positive criterion. The remaining 45 cases cited only supported absences. Of those, 13 had at least one annotated positive criterion. Relative to v3 the count changes were +57 with positives and +45 with absences alone. Relative to Outcome they were +30 and -72 respectively. [Details](TASK-005_joint.md).
+
+## PDF validator counted the TeX row-spacing setting · 2026-12-17T08:11:13Z
+
+The PDF check counted the LaTeX row-spacing factor 1.08 among the 162 clinical values. The separate numeric validation therefore stopped with one extra decimal. Both models and all evaluation jobs remain unaffected. [Details](TASK-005_environment.md).
