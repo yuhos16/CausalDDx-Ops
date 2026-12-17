@@ -325,3 +325,7 @@ The q9_outcome_acl_v4_s2028 first answer audit measured Joint 156/395 and true p
 ## Confirm v4 and both removals after controller review · 2026-12-17T10:55:13Z
 
 Reviewed [FEEDBACK/006](../FEEDBACK/006_confirm_v4_lock_3seed_and_ablations.md) at 7d0494a. The controller confirmed Branch 2 and explicitly authorized both matched 2027 Qwen removals immediately after the three paired streams. The domain gate, v4 coefficients, test-time weights and training endpoints remain frozen. We will report sensitivity and exact changes on the 48 malignant DDI V–VI cases for each seed. [Details](TASK-005_decision.md).
+
+## Audit eight-card utilization through 2026-12-17T10:55Z · 2026-12-17T10:55:26Z
+
+On all eight cards the latest time-weighted hour spans 68.07–70.29% utilization. The longest sampled interval continuously below 70% on any card was 538.40 s. The lowest complete rolling hour since v4 training began was 60.84%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 5970.92 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-005_gpu.md).

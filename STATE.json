@@ -23,7 +23,7 @@
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": null,
- "last_updated_utc": "2026-12-17T10:55:13Z",
+ "last_updated_utc": "2026-12-17T10:55:26Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -5370,14 +5370,14 @@
   ],
   "tts_protocol": "balanced-first-polarity-min-flip-v1",
   "gpu_activity": {
-   "through": "2026-12-17T09:44:03Z",
+   "through": "2026-12-17T10:55:26Z",
    "start": "2026-12-17T04:12:52Z",
-   "longest_s": 323.89,
+   "longest_s": 538.4,
    "lowest_hour_pct": 60.835,
-   "latest_hour_pct": 73.106,
-   "mean_pct": "74.62–79.98",
+   "latest_hour_pct": 68.073,
+   "mean_pct": "74.01–78.79",
    "max_interval_s": 1.463,
-   "sha256": "3fb05bac1196f0ad79e3cceb9e0ff153ce606542ba3364c5ded0698eab35d430",
+   "sha256": "ca92cb3a683287004f2adfc9d9496b762d75140baf7902616b47cac34087c5cb",
    "sample_sources": "fine plus strictly interior independent readings in gaps exceeding 3 s",
    "raw_max_interval_s": 1.463,
    "additional_observations": 0,
