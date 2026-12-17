@@ -85,3 +85,7 @@ The q9_cvc_acl_v5 first answer audit measured Joint 209/395 and true present 68/
 ## Start mg4_cvc_acl_v5 · 2026-12-17T22:17:48Z
 
 The 70-hour guard registered mg4_cvc_acl_v5 at 2026-12-17T22:17:45.958754+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3. [Details](TASK-007_training.md).
+
+## mg4_cvc_acl_v5 step=3 elapsed=0.104h · 2026-12-17T22:24:37Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 375.0 seconds. Training accuracy averaged 78.78%, validity 100.00% and update time 14.85 seconds. Peak policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-007_training.md).

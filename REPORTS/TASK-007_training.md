@@ -63,3 +63,11 @@ After whole-case exclusions, development positive F1 and specificity are 88.32% 
 ## Start mg4_cvc_acl_v5 · 2026-12-17T22:17:48Z
 
 The 70-hour guard registered mg4_cvc_acl_v5 at 2026-12-17T22:17:45.958754+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3.
+
+## mg4_cvc_acl_v5 step=3 elapsed=0.104h · 2026-12-17T22:24:37Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 375.0 seconds. Training accuracy averaged 78.78%, validity 100.00% and update time 14.85 seconds. Peak policy allocation was 29.43 GiB. Status RUNNING.
+
+The order digest is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. The adapter digest is 560c1a4234198c95a9fcfeb909fac97e81e1000dc14180c1aee8a5a4a46ea68e. Full checkpoint SHA-256 83baf800b3b430311f0dc068f1997ea3f14116c105d0338ae6eb0adbc40c4f92 across 17 files and 2,297,661,420 bytes. Local checkpoint /225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/step_0000003.
+
+After whole-case exclusions, development positive F1 and specificity are 87.14% and 87.73% on 301 SkinCon decisions and 45.98% and 92.03% on 1,267 checklist decisions. The terminal step is fixed.
