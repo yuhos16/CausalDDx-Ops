@@ -1137,3 +1137,7 @@ On all eight cards the latest time-weighted hour spans 66.94–70.03% utilizatio
 ## Fix the alternative-axis check for the two existing illustrations · 2026-12-17T03:03:19Z
 
 The selected lesion and chest illustrations, model parameters, prompts and primary tables are fixed. The first comparison used the next concept alphabetically. A post-hoc check will replace that concept with every alternative under the same direction. Evaluate all 2,765 eligible lesion requests and 583 eligible radiographic requests. Keep the 1,323 and 570 previously coherent requests in their original denominators. Report the target flip minus the mean over other axes and count flips where every other axis preserves the original. No example will be changed after this check. [Details](TASK-004_exp4_examples.md).
+
+## Separate engine and attention differences for VGRefine · 2026-12-17T03:05:56Z
+
+Switching the SFT evaluation from vLLM to Transformers changed 229 of 39,151 decisions. Enabling the VGRefine attention intervention under Transformers changed 269. The corresponding changes in Derm7pt balanced accuracy were +0.49 [+0.00, +1.17] and +0.85 [-0.79, +3.55] percentage points. This supplementary replay uses the selected Qwen adapter. It leaves the primary results unchanged. [Details](TASK-004_exp2_external.md).

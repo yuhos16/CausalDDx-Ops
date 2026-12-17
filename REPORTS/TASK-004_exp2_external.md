@@ -254,3 +254,48 @@ Head ranking SHA-256 is 53bba835fc54037c96ba1a3ce8b17eb15778b0a19d2d7eb996a04949
 The registered VGRefine row uses Transformers. The common SFT row uses vLLM. To quantify the contribution of that difference, the executor will repeat the attention model's 39,151 structured requests on the same adapter and Transformers backend with the intervention disabled. All 56 rank configurations, the original head digest and the SFT revision passed the input checks. This diagnostic was specified after the primary Qwen results. It follows the four core experiments and will remain outside the registered leaderboard. No checkpoint, head ranking or parameter will depend on its results.
 
 [Protocol and replay commands](https://github.com/yuhos16/CausalDDx/blob/main/docs/ACL_POLICY.md#separating-the-vgrefine-intervention-from-inference-engine-differences). The audit keeps every original image, prompt, batch bound, token budget and order. Changes from vLLM to Transformers and from unmodified Transformers to VGRefine will be paired separately.
+
+## Separate engine and attention differences for VGRefine · 2026-12-17T03:05:56Z
+
+Switching the SFT evaluation from vLLM to Transformers changed 229 of 39,151 decisions. Enabling the VGRefine attention intervention under Transformers changed 269. The corresponding changes in Derm7pt balanced accuracy were +0.49 [+0.00, +1.17] and +0.85 [-0.79, +3.55] percentage points. This supplementary replay uses the selected Qwen adapter. It leaves the primary results unchanged.
+
+Both contrasts use the first structured response, retain invalid answers as errors and match original prompt hashes. The two Transformers runs share identical case order, input lengths and batch settings. The engine contrast also includes numerical and batching differences. Switches count changes of label even when both labels are wrong. All scores are percentages. The differences are percentage points with 95% paired intervals from 10,000 draws under the main protocol.
+
+| Set | Questions | Transformers SFT invalid | Engine switches | Attention switches |
+| --- | ---: | ---: | ---: | ---: |
+| Derm7pt | 395 | 0 | 4 | 3 |
+| Derm7pt_findings | 2765 | 0 | 22 | 34 |
+| SkinCon | 31008 | 0 | 92 | 154 |
+| DDI | 656 | 0 | 20 | 13 |
+| Fitzpatrick17k | 3000 | 0 | 76 | 45 |
+| MedThinkVQA | 720 | 0 | 15 | 20 |
+| IU-Xray | 607 | 0 | 0 | 0 |
+
+| Set | Metric | vLLM SFT | Transformers SFT | VGRefine | Engine change | Attention change |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Accuracy | 70.89 | 71.65 | 71.39 | +0.76 [+0.00, +1.77] | -0.25 [-1.01, +0.51] |
+| Derm7pt | Balanced accuracy | 44.28 | 44.77 | 45.62 | +0.49 [+0.00, +1.17] | +0.85 [-0.79, +3.55] |
+| Derm7pt | Macro F1 | 44.54 | 45.45 | 46.02 | +0.91 [+0.11, +2.06] | +0.57 [-0.78, +2.93] |
+| Derm7pt | Melanoma recall | 53.47 | 55.45 | 53.47 | +1.98 [+0.00, +4.95] | -1.98 [-4.95, +0.00] |
+| Derm7pt_findings | Positive F1 | 47.87 | 47.14 | 48.08 | -0.73 [-1.94, +0.40] | +0.94 [-0.43, +2.36] |
+| Derm7pt_findings | Negative specificity | 97.53 | 97.58 | 97.43 | +0.05 [-0.19, +0.29] | -0.15 [-0.48, +0.15] |
+| SkinCon | Positive F1 | 62.30 | 62.50 | 62.21 | +0.20 [-0.09, +0.49] | -0.28 [-0.66, +0.09] |
+| SkinCon | Negative specificity | 94.42 | 94.41 | 94.22 | -0.01 [-0.07, +0.04] | -0.20 [-0.27, -0.12] |
+| DDI | Accuracy | 50.91 | 51.52 | 51.98 | +0.61 [-0.76, +1.98] | +0.46 [-0.61, +1.52] |
+| DDI | Balanced accuracy | 59.23 | 59.83 | 60.14 | +0.60 [-0.90, +2.13] | +0.31 [-1.01, +1.62] |
+| DDI | Malignant recall | 76.61 | 77.19 | 77.19 | +0.58 [-1.96, +3.18] | +0.00 [-2.35, +2.31] |
+| Fitzpatrick17k | Accuracy | 74.77 | 75.23 | 75.60 | +0.47 [-0.10, +1.03] | +0.37 [-0.07, +0.80] |
+| Fitzpatrick17k | Balanced accuracy | 74.77 | 75.23 | 75.60 | +0.47 [-0.10, +1.03] | +0.37 [-0.07, +0.80] |
+| Fitzpatrick17k | Malignant recall | 73.07 | 73.80 | 74.27 | +0.73 [-0.07, +1.57] | +0.47 [-0.13, +1.08] |
+| MedThinkVQA | Accuracy | 42.64 | 42.78 | 42.92 | +0.14 [-0.42, +0.83] | +0.14 [-0.83, +1.11] |
+| IU-Xray | Positive F1 | 86.67 | 86.67 | 86.67 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| IU-Xray | Negative specificity | 100.00 | 100.00 | 100.00 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| SkinCon_seen | Positive F1 | 64.52 | 64.69 | 64.48 | +0.17 [-0.12, +0.46] | -0.21 [-0.57, +0.16] |
+| SkinCon_seen | Negative specificity | 93.42 | 93.41 | 93.22 | -0.01 [-0.07, +0.06] | -0.19 [-0.27, -0.11] |
+| SkinCon_unseen | Positive F1 | 30.95 | 31.82 | 31.52 | +0.87 [-0.92, +2.84] | -0.30 [-2.31, +1.87] |
+| SkinCon_unseen | Negative specificity | 98.06 | 98.04 | 97.82 | -0.02 [-0.13, +0.10] | -0.22 [-0.38, -0.08] |
+| DDI-V-VI | Accuracy | 46.86 | 47.83 | 48.31 | +0.97 [-1.45, +3.86] | +0.48 [-1.45, +2.42] |
+| DDI-V-VI | Balanced accuracy | 55.23 | 55.13 | 56.17 | -0.10 [-3.02, +2.24] | +1.04 [-0.94, +3.75] |
+| DDI-V-VI | Malignant recall | 70.83 | 68.75 | 70.83 | -2.08 [-7.14, +0.00] | +2.08 [+0.00, +6.98] |
+
+The local report is /225045038/CausalDDx/outputs/acl_audits/vg_control/summary.json with SHA-256 f2506675e08189530dde96600c382c545acc9691b2d24f77f92ce2bfdc7bbe78. It includes the raw aggregate hashes and both paired analyses. This control was designed after the original comparisons. No extra clinical data entered training.
