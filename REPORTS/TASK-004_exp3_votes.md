@@ -144,3 +144,19 @@ Both decisions use identical CVC samples in the same order. The first valid answ
 Mixed questions have both correct and incorrect valid draws. For each such question we compared every correct trace's mean verification score to every incorrect trace's. Concordance is the question-averaged fraction of wins, with a tie counting as one half. No evidence gives a neutral score. A dash indicates zero eligible questions. This conditional measure applies only to mixed samples and does not independently verify the claims in a trace.
 
 [Replay method](https://github.com/yuhos16/CausalDDx/blob/main/docs/ACL_SPRINT2.md#explaining-changes-in-cvc-tts-votes). Local aggregate /225045038/CausalDDx/outputs/acl_paper/vote_details_q9.json has SHA-256 c0d7062d3952749ab42e61f0572fb15ef48b99a9c4b84b04ac12b111a23d72fa.
+
+## Rebuild Qwen plots from numerical summaries · 2026-12-17T00:43:53Z
+
+The offline reader reproduced the Qwen scaling plot and the frozen operator panel from aggregate values with identical PNG digests. The additional first-response plot includes all 24 paired clinical changes against Outcome. It shows improvements as well as declines, with descriptive 95% intervals. The provisional numeric digest is 400f0769eff2ad5892e439983a40502d2beaa1848abc0316d51cd83b2734b86e. The final report will include both backbones and a public block of measured values. The private images in Fig. 4 are excluded.
+
+A draft with a single model failed its page bounds check. I shortened the footnote and verified the new layout and all limits. This was a rendering check. There was no change to scoring, prompts or training.
+
+~~~
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/225045038/CausalDDx/scripts/plot_acl_effects.py", line 160, in draw
+    raise ValueError("Off-page or overlapping label "+cells[i].get_text())
+ValueError: Off-page or overlapping label Units are resampling groups. MedThinkVQA has 720 questions. DDI V–VI includes 48 malignant cases.
+~~~
+
+The new plot and table readers are in [the code checkout](https://github.com/yuhos16/CausalDDx/blob/d6e29ad/docs/ACL_SPRINT2.md#rebuild-aggregate-plots-on-a-machine-without-the-models). Each of the four cohort settings passed 363 tests. A scan through code d6e29ad and Ops d950780 checked both remote revisions and their reachable history. It found no credentials, weights, raw images or checkpoints.

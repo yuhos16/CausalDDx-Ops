@@ -1003,3 +1003,7 @@ Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at 
 ## Verify exact MedGemma scoring after moving one frozen microbatch · 2026-12-17T00:36:18Z
 
 All four ranks checked 476 adapter tensors on restoration. Step 38 consumed the four saved queues with the original placement. Step 39 replayed the newly distributed verifier scores on all four optimizer ranks. Maximum absolute error was exactly zero. The first 64 prompt batches, SFT digest and snapshot indices all match the Outcome schedule. [Details](TASK-004_exp3_medgemma.md).
+
+## Rebuild Qwen plots from numerical summaries · 2026-12-17T00:43:53Z
+
+The offline reader reproduced the Qwen scaling plot and the frozen operator panel from aggregate values with identical PNG digests. The additional first-response plot includes all 24 paired clinical changes against Outcome. It shows improvements as well as declines, with descriptive 95% intervals. The provisional numeric digest is 400f0769eff2ad5892e439983a40502d2beaa1848abc0316d51cd83b2734b86e. The final report will include both backbones and a public block of measured values. The private images in Fig. 4 are excluded. [Details](TASK-004_exp3_votes.md).
