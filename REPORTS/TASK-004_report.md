@@ -1011,3 +1011,7 @@ The offline reader reproduced the Qwen scaling plot and the frozen operator pane
 ## mg4_cvc_acl_v3 step=200 elapsed=0.644h · 2026-12-17T00:57:36Z
 
 Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 200/600. Peak policy memory reached 33.62 GiB on the reported rank. Elapsed time is 2319.0 seconds. The run has sampled 6,400 prompts and 51,200 trajectories. SFT adapter SHA-256 is 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Prompt order SHA-256 is 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. All four queued rollouts are saved. [Details](TASK-004_exp3_medgemma.md).
+
+## Audit eight-card utilization through 2026-12-17T00:58Z · 2026-12-17T00:58:28Z
+
+On all eight cards the latest time-weighted hour spans 61.46–70.68% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 61.42%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 3438.00 s on GPU 0, from 2026-12-16T10:36:54Z through 2026-12-16T11:34:12Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-004_gpu.md).
