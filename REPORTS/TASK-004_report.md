@@ -1049,3 +1049,7 @@ This post-update check uses explicit training annotations. No clinical test labe
 ## Isolate the process contribution for mg4_cvc3c · 2026-12-17T01:54:40Z
 
 After scaling within each prompt, 3,241/4,547 (71.28%) of contradicted present claims and 5,084/7,175 (70.86%) of contradicted absent claims in mg4_cvc_acl_v3 receive positive process credit. These are local terms on observation spans. The sign of the entire policy update also depends on terminal rewards, gating and the policy objective. [Details](TASK-004_exp2_claims.md).
+
+## Measure recurrence and scaling of errors in mg4_cvc_acl_v3 · 2026-12-17T01:58:09Z
+
+Post hoc training audit for mg4_cvc_acl_v3. Positive local credit reached 3,241/4,547 (71.28%) of false present occurrences and 5,084/7,175 (70.86%) of false absent occurrences. After averaging within each distinct case, concept and polarity the counts were 230/628 (36.62%) and 230/540 (42.59%). The promotion test was limited to pilot A. The completed policy sampled a different distribution. No intervention, checkpoint or held-out prediction was changed. [Details](TASK-004_exp2_claims.md).
