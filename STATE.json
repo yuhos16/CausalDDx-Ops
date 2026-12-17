@@ -22,8 +22,8 @@
 ],
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
-"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_nogate_acl_v4/step_0000003",
-"last_updated_utc": "2026-12-17T16:29:09Z",
+"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_nogate_acl_v4/step_0000186",
+"last_updated_utc": "2026-12-17T16:46:16Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1613,7 +1613,7 @@
 }
 ],
 "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
-"last_step": 3,
+"last_step": 186,
 "current_run": "q9_cvc_nogate_acl_v4",
 "gpu_audit": {
 "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -5516,19 +5516,19 @@
 "training_code": "cc95280bbb9ad2b25003036e0b015420619691a2",
 "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_nogate_acl_v4/RESUME_STATE.json",
 "started_utc": "2026-12-17T16:13:07.938740+00:00",
-"revision": "cc95280bbb9ad2b25003036e0b015420619691a2",
+"revision": "ab51749d06ac16abbd73e4935610ee5afaa68e8d",
 "status": "RUNNING",
 "mode": "cvc_no_gate_flip",
 "model": "qwen3_5_9b",
 "seed": 2027,
 "initial_adapter": "58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd",
-"last_step": 3,
-"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_nogate_acl_v4/step_0000003",
+"last_step": 186,
+"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_nogate_acl_v4/step_0000186",
 "calibration": "de2a08278787e1d6b53b79d4fa2306b96ec6c5c8f8b715c14dea256bb3c3b844",
-"adapter_sha256": "3c3dbfe147767f60d3b131cbbdbc336ebe06648b7917012de89a965e2cc02a47",
-"state_sha256": "c0469ef43a82f9dec5b856f93b097977360d338b4888c2f983e27526c021996e",
-"prompt_sequence": "b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35",
-"elapsed_s": 240.40885624289513
+"adapter_sha256": "eb92c31f3b0a097d07fc086ebc04fbe45b76513131396264b3732dcc31f8a2a4",
+"state_sha256": "9cc72df7b81106c5f32ce312420a7b9c51f25e8d254e2bbf54a60f7a1964c692",
+"prompt_sequence": "d20ee85fe97e910f3a3f4367fbfd2e54406d53ce39999c3049c0476f38e5ad1d",
+"elapsed_s": 1973.15506926924
 }
 },
 "calibration": {

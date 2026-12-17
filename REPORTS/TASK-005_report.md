@@ -521,3 +521,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Distinguish absence-only success from positive support across all three pairs · 2026-12-17T16:29:09Z
 
 The mean 14.18-point increase in Joint consists of a gain of 18.48 points on absence-only evidence and a loss of 4.30 points on traces containing a true positive. This direction held in all three paired comparisons. Joint alone would overstate the recovery of positive visual evidence. [Details](TASK-005_three_seeds.md).
+
+## q9_cvc_nogate_acl_v4 step=186 elapsed=0.548h · 2026-12-17T16:46:16Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 186/600 updates. Elapsed time is 1973.2 seconds. Training accuracy averaged 81.00%, validity 100.00% and update time 9.37 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-005_training.md).
