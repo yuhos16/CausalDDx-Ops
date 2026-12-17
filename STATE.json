@@ -22,8 +22,8 @@
  ],
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
- "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v4/step_0000594",
- "last_updated_utc": "2026-12-17T05:52:28Z",
+ "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v4/step_0000600",
+ "last_updated_utc": "2026-12-17T05:53:58Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1604,7 +1604,7 @@
   }
  ],
  "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
- "last_step": 594,
+ "last_step": 600,
  "current_run": "q9_cvc_acl_v4",
  "gpu_audit": {
   "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -5021,18 +5021,18 @@
     "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v4/RESUME_STATE.json",
     "started_utc": "2026-12-17T04:12:56.294465+00:00",
     "revision": "e1367136e24c504cec355c7a31ff09d76c63ebe4",
-    "status": "RUNNING",
+    "status": "COMPLETED",
     "mode": "cvc",
     "model": "qwen3_5_9b",
     "seed": 2027,
     "initial_adapter": "58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd",
-    "last_step": 594,
-    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v4/step_0000594",
+    "last_step": 600,
+    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v4/step_0000600",
     "calibration": "de2a08278787e1d6b53b79d4fa2306b96ec6c5c8f8b715c14dea256bb3c3b844",
-    "adapter_sha256": "19fc56cf28acd350e84a1109314b5fc319782398ef2a688f922b69f01d0bbc59",
-    "state_sha256": "210155a10f5b038e7a8789cb65c15a0709127f9cecd0e32cfebfb161aa5085fb",
-    "prompt_sequence": "7d58fa179bfffc89caf1c6caaab7c6804a011618a2ce4fae07f034a9f94e8a91",
-    "elapsed_s": 5958.191582184285,
+    "adapter_sha256": "e290149202bef876ae3f750a2c97426c5431fcf111f178c4c5dd7b0a098d7f77",
+    "state_sha256": "ba41116920d40200ee6a830eda2ef47e72c2d17d241f4c634a00896322bd0d63",
+    "prompt_sequence": "610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5",
+    "elapsed_s": 6040.207763476297,
     "on_policy": {
      "32": {
       "sha256": "a4fbd74945957af0909a42b79ac89074bf8a203674161cbb06e45232b7f54256",
@@ -5058,7 +5058,9 @@
     },
     "drift": {
      "400": "c21540df8487849fad47b76eb13477dc99cdabaeba443240a9477ab1b8d23a2c"
-    }
+    },
+    "finished_utc": "2026-12-17T05:53:54.511084+00:00",
+    "train_sha256": "936ab7daf4b2d75e701814ccef835725ec3e93ee690dafe47d22daa850c4c836"
    }
   },
   "calibration": {

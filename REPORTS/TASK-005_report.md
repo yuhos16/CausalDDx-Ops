@@ -63,3 +63,7 @@ Across the first 400 matched updates of q9_cvc_acl_v4, the frozen v4 rule reward
 ## q9_cvc_acl_v4 step=594 elapsed=1.655h · 2026-12-17T05:52:28Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 594/600 updates. Elapsed time is 5958.2 seconds. Training accuracy averaged 82.32%, validity 99.99% and update time 9.32 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## q9_cvc_acl_v4 step=600 elapsed=1.678h · 2026-12-17T05:53:58Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 600/600 updates. Elapsed time is 6040.2 seconds. Training accuracy averaged 82.35%, validity 99.99% and update time 9.32 seconds. Peak policy allocation was 42.23 GiB. Status COMPLETED. [Details](TASK-005_training.md).
