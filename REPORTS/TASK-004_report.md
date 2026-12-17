@@ -999,3 +999,7 @@ Four generation ranks and four ZeRO-2 optimizer ranks started cvc using medgemma
 ## mg4_cvc_acl_v3 step=37 elapsed=0.176h · 2026-12-17T00:29:21Z
 
 Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 37/600. Peak policy memory reached 32.40 GiB on the reported rank. Elapsed time is 632.9 seconds. The run has sampled 1,184 prompts and 9,472 trajectories. SFT adapter SHA-256 is 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Prompt order SHA-256 is 3c9fd27d23ce1cc50754afba652a1931993f07cbb437cf474bee1e7c02528402. All four queued rollouts are saved. [Details](TASK-004_exp3_medgemma.md).
+
+## Verify exact MedGemma scoring after moving one frozen microbatch · 2026-12-17T00:36:18Z
+
+All four ranks checked 476 adapter tensors on restoration. Step 38 consumed the four saved queues with the original placement. Step 39 replayed the newly distributed verifier scores on all four optimizer ranks. Maximum absolute error was exactly zero. The first 64 prompt batches, SFT digest and snapshot indices all match the Outcome schedule. [Details](TASK-004_exp3_medgemma.md).

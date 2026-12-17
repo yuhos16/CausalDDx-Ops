@@ -352,3 +352,14 @@ These diagnostics are training means.
 SkinCon development accuracy was 87.62%, positive F1 86.67% and negative specificity 87.43% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 45.98% and negative specificity was 92.09% on 1,274 decisions from 182 cases, with 0 unparsed.
 
 Verified local step 37 at `/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000037`.
+
+## Verify exact MedGemma scoring after moving one frozen microbatch · 2026-12-17T00:36:18Z
+
+All four ranks checked 476 adapter tensors on restoration. Step 38 consumed the four saved queues with the original placement. Step 39 replayed the newly distributed verifier scores on all four optimizer ranks. Maximum absolute error was exactly zero. The first 64 prompt batches, SFT digest and snapshot indices all match the Outcome schedule.
+
+| Steps | Mean step (s) | Wait (s) | Generated tokens per step | Policy scoring (s) | Rollout scoring (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 5–37 | 10.304 | 0.034 | 15732 | 3.904 | 2.966 |
+| 40–64 | 9.529 | 0.287 | 15855 | 2.949 | 3.262 |
+
+These are disjoint training windows with different prompt contents. Measured step time excludes initialization, transition replay, evaluation and checkpoint saves. The full allocation will include both guard intervals. Code 37b26898e826d22b4a757c795a92c40fd78f9892 implements the placement change. Four cohort settings each passed 359 tests. The guarded clinical evaluation remains scheduled only at the 600-update endpoint.
