@@ -545,3 +545,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## q9_cvc_nogate_acl_v4 step=598 elapsed=1.583h · 2026-12-17T17:48:23Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 598/600 updates. Elapsed time is 5697.7 seconds. Training accuracy averaged 82.91%, validity 100.00% and update time 8.94 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## q9_cvc_nogate_acl_v4 step=600 elapsed=1.595h · 2026-12-17T17:49:15Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 600/600 updates. Elapsed time is 5743.2 seconds. Training accuracy averaged 82.92%, validity 100.00% and update time 8.94 seconds. Peak policy allocation was 42.23 GiB. Status COMPLETED. [Details](TASK-005_training.md).
