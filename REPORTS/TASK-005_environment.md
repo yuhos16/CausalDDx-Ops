@@ -79,3 +79,9 @@ AssertionError
 ## Reconcile one unaligned training tag before publishing the seed appendix · 2026-12-17T16:11:24Z
 
 The 2029 run logged 263,189 observed tags and 263,188 aligned receipt scores. The 2027 and 2028 totals agree exactly within each stream. The reporting check now applies the same observed ≥ aligned invariant as scripts/audit_v4_training.py and additionally verifies equality to the summed paid entries. Both counts are printed. No reward, prediction or calibration was changed. The original seed summary is reused.
+
+## Confirm all saved prediction prefixes after restart · 2026-12-17T18:13:21Z
+
+The guarded nogate evaluation finished successfully. All 50,462 rows present at restart are byte-identical across 56 shard prefixes. Exactly 27,840 additional responses were appended, all to SkinCon, for 78,302 overall. The original and resumed commands are identical. We preserved both local manifests and the per-file prefix hashes to audit the two intervals without charging for the restart gap.
+
+The expanded CPU inspection verified the exact exported adapter against the saved training module, all four ZeRO-2 partitions including optimizer steps and finite moments, all per-rank Python, NumPy, CPU and CUDA RNG records, and the queued update at step 200. It also passed at step 600. The guard now records atomic live checkpoint changes in the local resume manifest. Training uses the original 200-step cadence plus periodic and terminal saves.

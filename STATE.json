@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": null,
-"last_updated_utc": "2026-12-17T18:13:18Z",
+"last_updated_utc": "2026-12-17T18:13:21Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -5731,6 +5731,26 @@
 "future_seeds": [
 2027
 ]
+},
+"restart": {
+"utc": "2026-12-17T18:05:31Z",
+"prior_update_utc": "2026-12-17T17:49:40Z",
+"session_start_utc": "2026-12-17T17:59:33Z",
+"task": "TASK-005",
+"feedback": "FEEDBACK/007_single_seed_focus_and_v5_domain_fallback.md",
+"run": "d7_clinical_q9_cvc_nogate_acl_v4",
+"snapshot_step": 600,
+"guard_count_before_recovery": 406,
+"verified_predictions": 50462,
+"expected_predictions": 78302,
+"prefix_index_sha256": "953f63e4dae3a676d59dd4d50f740495319a6edffbee76b90884385409608a8a",
+"old_guard_sha256": "7ce16be6f1a641441eb36d846edbb53e2203dd85e1f8d45ff8c7e3d340c2e311",
+"last_pre_restart_gpu_sample": "2026-12-17T17:59:22.640Z",
+"action": "Resume incomplete clinical shards. No retraining",
+"prefix_reverified": 50462,
+"completion_utc": "2026-12-17T18:12:56.927612+00:00",
+"final_predictions": 78302,
+"post_restart_guard_sha256": "6bed48074016bf0d3b4f09a7f98a5a723be8bb7f0944ea1a5323fdbf26bb0ffa"
 }
 },
 "v5": {
@@ -5785,6 +5805,10 @@
 "prefix_index_sha256": "953f63e4dae3a676d59dd4d50f740495319a6edffbee76b90884385409608a8a",
 "old_guard_sha256": "7ce16be6f1a641441eb36d846edbb53e2203dd85e1f8d45ff8c7e3d340c2e311",
 "last_pre_restart_gpu_sample": "2026-12-17T17:59:22.640Z",
-"action": "Resume incomplete clinical shards. No retraining"
+"action": "Resume incomplete clinical shards. No retraining",
+"prefix_reverified": 50462,
+"completion_utc": "2026-12-17T18:12:56.927612+00:00",
+"final_predictions": 78302,
+"post_restart_guard_sha256": "6bed48074016bf0d3b4f09a7f98a5a723be8bb7f0944ea1a5323fdbf26bb0ffa"
 }
 }
