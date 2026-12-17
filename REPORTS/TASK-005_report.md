@@ -123,3 +123,7 @@ The aggregate-only plots now render under the installed system Python 3.10 and M
 ## mg4_cvc_acl_v4 step=178 elapsed=0.554h · 2026-12-17T06:40:57Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 178/600 updates. Elapsed time is 1994.2 seconds. Training accuracy averaged 75.68%, validity 100.00% and update time 9.83 seconds. Peak policy allocation was 32.90 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## mg4_cvc_acl_v4 step=200 elapsed=0.623h · 2026-12-17T06:45:06Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 200/600 updates. Elapsed time is 2244.1 seconds. Training accuracy averaged 75.86%, validity 100.00% and update time 9.79 seconds. Peak policy allocation was 32.90 GiB. Status RUNNING. [Details](TASK-005_training.md).
