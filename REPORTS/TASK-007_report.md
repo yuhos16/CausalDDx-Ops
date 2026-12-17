@@ -105,3 +105,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Audit mg4_cvc_acl_v5 training through step 200 · 2026-12-17T22:58:14Z
 
 Across 51,200 training responses all 189 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.2064 and +0.2340, a gap of 0.0276. At step 200 the pooled paid view met the historical balance and error checks. The original training-only eligibility decision remains fixed. [Details](TASK-007_on_policy.md).
+
+## mg4_cvc_acl_v5 step=390 elapsed=1.143h · 2026-12-17T23:26:54Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 390/600 updates. Elapsed time is 4114.2 seconds. Training accuracy averaged 77.27%, validity 100.00% and update time 9.37 seconds. Peak policy allocation was 33.62 GiB. Status RUNNING. [Details](TASK-007_training.md).
