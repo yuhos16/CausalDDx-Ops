@@ -160,3 +160,11 @@ ValueError: Off-page or overlapping label Units are resampling groups. MedThinkV
 ~~~
 
 The new plot and table readers are in [the code checkout](https://github.com/yuhos16/CausalDDx/blob/d6e29ad/docs/ACL_SPRINT2.md#rebuild-aggregate-plots-on-a-machine-without-the-models). Each of the four cohort settings passed 363 tests. A scan through code d6e29ad and Ops d950780 checked both remote revisions and their reachable history. It found no credentials, weights, raw images or checkpoints.
+
+## Start mg4_outcome_acl_v2 vote evaluation · 2026-12-17T02:08:41Z
+
+All eight evaluation ranks are launching for medgemma_4b with 16 nested stochastic continuations for each of 720 MedThinkVQA and 395 Derm7pt questions. Conditional retries are disabled for the stochastic samples. Prefix IDs and sampled token IDs stay local for independent verification.
+
+The 70-hour guard is d7_vote_mg4_outcome_acl_v2. Adapter SHA-256 is 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2.
+
+Verified local step 600 at `/225045038/CausalDDx/checkpoints/mg4_outcome_acl_v2/step_0000600`.

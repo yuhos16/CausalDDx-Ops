@@ -1073,3 +1073,7 @@ The medgemma_4b CVC policy asserted 706 correct distinct findings out of 2,765 p
 ## Audit MedGemma-4B core paired comparisons · 2026-12-17T02:08:38Z
 
 Paired contrasts use the first unconstrained structured generation on MedGemma-4B. The comparison policy is CausalDDx after 600 updates. Every clinical prompt hash matched. Every reference and comparison point was checked against the original scores. Differences are CVC minus comparator in percentage points. Intervals are unadjusted 95% paired percentiles with 10,000 replicates and seed 2027. [Details](TASK-004_exp3_medgemma.md).
+
+## Start mg4_outcome_acl_v2 vote evaluation · 2026-12-17T02:08:41Z
+
+All eight evaluation ranks are launching for medgemma_4b with 16 nested stochastic continuations for each of 720 MedThinkVQA and 395 Derm7pt questions. Conditional retries are disabled for the stochastic samples. Prefix IDs and sampled token IDs stay local for independent verification. [Details](TASK-004_exp3_votes.md).
