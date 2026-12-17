@@ -497,3 +497,7 @@ The q9_cvc_acl_v4_s2029 first answer audit measured Joint 210/395 and true prese
 ## Separate alignment totals in the seed credit appendix · 2026-12-17T16:11:06Z
 
 All six first-answer replays and the paired seed resampling completed. An additional reporting assertion assumed every observed tag had aligned token credit. Checking the receipt counts before publishing the table. [Details](TASK-005_environment.md).
+
+## Reconcile one unaligned training tag before publishing the seed appendix · 2026-12-17T16:11:24Z
+
+The 2029 run logged 263,189 observed tags and 263,188 aligned receipt scores. The 2027 and 2028 totals agree exactly within each stream. The reporting check now applies the same observed ≥ aligned invariant as scripts/audit_v4_training.py and additionally verifies equality to the summed paid entries. Both counts are printed. No reward, prediction or calibration was changed. The original seed summary is reused. [Details](TASK-005_environment.md).

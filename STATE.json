@@ -21,9 +21,9 @@
 "MIMIC-CXR"
 ],
 "active_task": "TASK-005",
-"active_status": "BLOCKED",
+"active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v4_s2029/step_0000600",
-"last_updated_utc": "2026-12-17T16:11:06Z",
+"last_updated_utc": "2026-12-17T16:11:24Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1596,7 +1596,7 @@
 },
 {
 "id": "TASK-005",
-"status": "BLOCKED",
+"status": "IN_PROGRESS",
 "started_utc": "2026-12-17T04:00:30Z",
 "phase": "Full clinical evaluation",
 "file": "TASKS/005_v4_balanced_credit_and_tts_fix.md",

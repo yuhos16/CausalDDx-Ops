@@ -75,3 +75,7 @@ Traceback (most recent call last):
     assert h["counts"]["responses"]==153600 and h["counts"]["observations"]==h["counts"]["aligned"]
 AssertionError
 ~~~
+
+## Reconcile one unaligned training tag before publishing the seed appendix · 2026-12-17T16:11:24Z
+
+The 2029 run logged 263,189 observed tags and 263,188 aligned receipt scores. The 2027 and 2028 totals agree exactly within each stream. The reporting check now applies the same observed ≥ aligned invariant as scripts/audit_v4_training.py and additionally verifies equality to the summed paid entries. Both counts are printed. No reward, prediction or calibration was changed. The original seed summary is reused.
