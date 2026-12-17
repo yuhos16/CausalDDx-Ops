@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_norisk_acl_v4/step_0000400",
-"last_updated_utc": "2026-12-17T19:34:35Z",
+"last_updated_utc": "2026-12-17T19:34:47Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -5615,6 +5615,13 @@
 "first": false,
 "correct_gap": 0.08575119778880214,
 "duplicates": 19
+},
+"400": {
+"sha256": "bfd94652679251df7277ad45b1807bc32c5ef4238aabc9f6fee42c5b101d35cb",
+"paid": true,
+"first": true,
+"correct_gap": 0.029257897585508508,
+"duplicates": 47
 }
 }
 }
