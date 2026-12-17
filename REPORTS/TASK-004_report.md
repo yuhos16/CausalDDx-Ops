@@ -987,3 +987,7 @@ Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at 
 ## Record the local pause wrapper error after step 37 · 2026-12-17T00:29:00Z
 
 The local orchestration wrapper failed its optional hold branch after a successful checkpoint. The four generation ranks and trainer returned zero. The guard and synchronized training state both show CHECKPOINTED at update 37. The local indentation is corrected. Verification of the queued rollout precedes resumption. [Details](TASK-004_exp3_medgemma.md).
+
+## Save MedGemma CVC queues before rebalancing frozen scoring · 2026-12-17T00:29:06Z
+
+I held MedGemma CVC at update 37 to rebalance frozen verification across the four generation and four policy ranks. All five worker processes returned zero. All four queued groups of 64 continuations, policy and reference scores, verification partitions and optimizer states are present. The checkpoint guard reports CHECKPOINTED. No update will be discarded or repeated. [Details](TASK-004_exp3_medgemma.md).

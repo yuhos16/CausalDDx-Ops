@@ -309,3 +309,11 @@ The local orchestration wrapper failed its optional hold branch after a successf
     ^
 IndentationError: expected an indented block after 'if' statement on line 9
 ~~~
+
+## Save MedGemma CVC queues before rebalancing frozen scoring · 2026-12-17T00:29:06Z
+
+I held MedGemma CVC at update 37 to rebalance frozen verification across the four generation and four policy ranks. All five worker processes returned zero. All four queued groups of 64 continuations, policy and reference scores, verification partitions and optimizer states are present. The checkpoint guard reports CHECKPOINTED. No update will be discarded or repeated.
+
+Across updates 5 to 37, one step averaged 10.304 s, with 0.034 s waiting on generation. Over the 220 seconds ending at 00:26:33 UTC, generation boards averaged 65.4–67.2% utilization and policy boards averaged 84.2–88.6%. The new allocation moves only the sixth complete verifier microbatch, when available, to the generating worker. The saved rollouts retain their original placement. The first new queue will be fully rescored against an unsplit reference, with an exact match required. The prompt schedule, seeds, frozen adapter, FiLM editor, optimization and all evaluation settings are fixed. Both guard intervals count in the resource audit.
+
+Verified local step 37 at `/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000037`.

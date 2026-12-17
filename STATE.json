@@ -21,9 +21,9 @@
     "MIMIC-CXR"
   ],
   "active_task": "TASK-004",
-  "active_status": "BLOCKED",
+  "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000037",
-  "last_updated_utc": "2026-12-17T00:29:00Z",
+  "last_updated_utc": "2026-12-17T00:29:06Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1580,7 +1580,7 @@
     {
       "id": "TASK-004",
       "file": "TASKS/004_acl2027_core_sprint.md",
-      "status": "BLOCKED",
+      "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
       "phase": "Experiment 3: cross-family language policies",
       "report": "REPORTS/TASK-004_report.md",
@@ -4135,9 +4135,9 @@
       "mg4_cvc_acl_v3": {
         "registered_utc": "2026-12-17T00:17:46Z",
         "revision": "62281736f314d608c5322a8214f4ed3b5ed2b950",
-        "updated_utc": "2026-12-17T00:28:37Z",
+        "updated_utc": "2026-12-17T00:29:06Z",
         "guard": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/RESUME_STATE.json",
-        "status": "RUNNING",
+        "status": "CHECKPOINTED",
         "started_utc": "2026-12-17T00:17:44.756966+00:00",
         "last_step": 37,
         "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000037",
@@ -4180,7 +4180,21 @@
           "neg_spec": 0.9209401709401709,
           "acc": 0.7731554160125589,
           "invalid": 0
-        }
+        },
+        "finished_utc": "2026-12-17T00:28:41.527196+00:00",
+        "exit_code": 0,
+        "resume_planned": true,
+        "paused_step": 37,
+        "pause_snapshot": {
+          "started_utc": "2026-12-17T00:17:44.756966+00:00",
+          "finished_utc": "2026-12-17T00:28:41.527196+00:00",
+          "paused_step": 37,
+          "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000037",
+          "state_sha256": "b444d26727bd16590af4e359419059b8511226140308c5f8211878a4566e5663",
+          "adapter_sha256": "94bea6fa8a5704e6ac1f6b7c51ea424e8d4bdc4594ed3ab3aec546d1c04bb10c",
+          "command_sha256": "a8b9c9c7b8f651b1b3115b47c53c4f86b2f3cf5ced70cd8c4f912a8001069824"
+        },
+        "placement": "alternating plus sixth group for newly generated queues"
       }
     },
     "legacy_queue_locked": true,
