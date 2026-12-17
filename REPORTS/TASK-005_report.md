@@ -143,3 +143,7 @@ Controller update ca00062 arrived during MedGemma v4 training. The model, clinic
 ## mg4_cvc_acl_v4 step=386 elapsed=1.108h · 2026-12-17T07:14:13Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 386/600 updates. Elapsed time is 3990.0 seconds. Training accuracy averaged 77.12%, validity 100.00% and update time 9.48 seconds. Peak policy allocation was 32.90 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## Audit eight-card utilization through 2026-12-17T07:15Z · 2026-12-17T07:15:58Z
+
+On all eight cards the latest time-weighted hour spans 69.60–83.73% utilization. The longest sampled interval continuously below 70% on any card was 205.21 s. The lowest complete rolling hour since v4 training began was 66.42%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 1044.53 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-005_gpu.md).
