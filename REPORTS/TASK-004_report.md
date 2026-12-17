@@ -1113,3 +1113,7 @@ All reported training arms used the same ordered 19,200 prompts and 153,600 samp
 ## Release numerical plot inputs for offline reproduction · 2026-12-17T02:40:50Z
 
 Figures 2, 3 and S1 can be regenerated from the two repositories with Python, Matplotlib and NumPy. The inputs contain aggregate values only. This export produced the same PNG digests for both editor panels and for the combined scaling plot as the original server renders. Figure S1 gives all 48 paired first-pass clinical changes, including adverse and null differences. [Details](TASK-004_plot_data.md).
+
+## Reconcile the original and calibrated experiment matrix references · 2026-12-17T02:43:11Z
+
+The ledger audit passed on the current matrix. The final report preview then caught an outdated pointer in STATE. It still named the design before Feedback 003. The preview stopped at the following assertion. [Details](TASK-004_exp2_policies.md).

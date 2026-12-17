@@ -1542,3 +1542,16 @@ These diagnostics are training means.
 SkinCon development accuracy was 88.85%, positive F1 88.08% and negative specificity 88.00% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 64.26% and negative specificity was 89.85% on 1,274 decisions from 182 cases, with 0 unparsed. The 70-hour guard returned zero and the final step matches the exported state.
 
 Verified local step 600 at `/225045038/CausalDDx/checkpoints/q9_valor_acl_v2/step_0000600`.
+
+## Reconcile the original and calibrated experiment matrix references · 2026-12-17T02:43:11Z
+
+The ledger audit passed on the current matrix. The final report preview then caught an outdated pointer in STATE. It still named the design before Feedback 003. The preview stopped at the following assertion.
+
+~~~text
+Traceback (most recent call last):
+  File "/225045038/.causalddx-local/session/acl/final_note.py", line 151, in <module>
+    assert proof["matrix_sha256"]==acl["design"]["sha256"]==sha(ROOT/"configs/experiment_matrix.yaml")
+AssertionError
+~~~
+
+Both Git objects were re-read and verified. The initial matrix at e08c0e6be583e17b5b6039525ebe6f3ed2632d55 hashed to 50dacb8e47e88109819f0f8e28157bd08e32ff61ecf7ea19e0aba7ddf0b7b9dc. The revised matrix at 067e28974ced65ef41f85fde0fc1e795ef5e0c37 hashes to b3184b9121c31c6bedce8a8a06fec567a59277ec225d6d8dbc0c7c7fa322f850. Its only changes are inside language.cvc. They retain the pilot signal and specify the two-sign SFT check, frozen shift, damping, removal of mean subtraction and exclusion of the stopped uncalibrated run. The latest matrix exactly matches the policy implemented for the full CVC arms. The STATE pointer now identifies this revision and preserves the original registration inside design.initial. No protocol, training, predictions or leaderboard data changed.

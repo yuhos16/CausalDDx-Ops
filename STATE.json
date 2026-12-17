@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000600",
-  "last_updated_utc": "2026-12-17T02:40:50Z",
+  "last_updated_utc": "2026-12-17T02:43:11Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -4578,9 +4578,15 @@
     },
     "design": {
       "file": "configs/experiment_matrix.yaml",
-      "revision": "e08c0e6be583e17b5b6039525ebe6f3ed2632d55",
-      "sha256": "50dacb8e47e88109819f0f8e28157bd08e32ff61ecf7ea19e0aba7ddf0b7b9dc",
-      "ledger_sha256": "59de3ce029de726e01608760e6bb0c43a05708ff384458396bf623f5044bad84"
+      "revision": "067e28974ced65ef41f85fde0fc1e795ef5e0c37",
+      "sha256": "b3184b9121c31c6bedce8a8a06fec567a59277ec225d6d8dbc0c7c7fa322f850",
+      "ledger_sha256": "c20eef76da55e8a042470c73c645b9819897435bfac6b344b12ad8538fd3dacf",
+      "initial": {
+        "file": "configs/experiment_matrix.yaml",
+        "revision": "e08c0e6be583e17b5b6039525ebe6f3ed2632d55",
+        "sha256": "50dacb8e47e88109819f0f8e28157bd08e32ff61ecf7ea19e0aba7ddf0b7b9dc",
+        "ledger_sha256": "59de3ce029de726e01608760e6bb0c43a05708ff384458396bf623f5044bad84"
+      }
     },
     "claim_audits": {
       "q9_cvc_pilot_a_acl_v2": {
