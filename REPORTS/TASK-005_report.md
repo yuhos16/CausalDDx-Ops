@@ -119,3 +119,7 @@ The optional aggregate panel renderer stopped in the Python 3.12 training enviro
 ## Restore aggregate plotting with the existing system interpreter · 2026-12-17T06:26:25Z
 
 The aggregate-only plots now render under the installed system Python 3.10 and Matplotlib 3.9. A SHA-256 function compatible with that interpreter verifies the local summaries and rendered files. The rerun exited successfully with two PDF and two PNG files. All eight training ranks continued during plot recovery. No training package, parameter, input or score changed. [Details](TASK-005_environment.md).
+
+## mg4_cvc_acl_v4 step=178 elapsed=0.554h · 2026-12-17T06:40:57Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 178/600 updates. Elapsed time is 1994.2 seconds. Training accuracy averaged 75.68%, validity 100.00% and update time 9.83 seconds. Peak policy allocation was 32.90 GiB. Status RUNNING. [Details](TASK-005_training.md).
