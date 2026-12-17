@@ -115,3 +115,7 @@ Across 8,192 training responses all 12 identifiable repeated mentions received �
 ## Aggregate plot preflight failed in the training interpreter · 2026-12-17T06:26:06Z
 
 The optional aggregate panel renderer stopped in the Python 3.12 training environment, which lacks Matplotlib. MedGemma training remains active on all eight cards. The local system Python 3.10 has Matplotlib 3.9 and will run the plotting job separately. [Details](TASK-005_environment.md).
+
+## Restore aggregate plotting with the existing system interpreter · 2026-12-17T06:26:25Z
+
+The aggregate-only plots now render under the installed system Python 3.10 and Matplotlib 3.9. A SHA-256 function compatible with that interpreter verifies the local summaries and rendered files. The rerun exited successfully with two PDF and two PNG files. All eight training ranks continued during plot recovery. No training package, parameter, input or score changed. [Details](TASK-005_environment.md).

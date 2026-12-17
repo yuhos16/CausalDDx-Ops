@@ -21,9 +21,9 @@
   "MIMIC-CXR"
  ],
  "active_task": "TASK-005",
- "active_status": "BLOCKED",
+ "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000003",
- "last_updated_utc": "2026-12-17T06:26:06Z",
+ "last_updated_utc": "2026-12-17T06:26:25Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1596,7 +1596,7 @@
   },
   {
    "id": "TASK-005",
-   "status": "BLOCKED",
+   "status": "IN_PROGRESS",
    "started_utc": "2026-12-17T04:00:30Z",
    "phase": "Matched GRPO training",
    "file": "TASKS/005_v4_balanced_credit_and_tts_fix.md",
