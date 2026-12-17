@@ -655,3 +655,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoi
 ## Audit q9_cvc_norisk_acl_v4 training through step 600 · 2026-12-17T20:06:14Z
 
 Across 153,600 training responses all 75 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.4315 and +0.4248, a gap of 0.0067. These on-policy responses did not meet all three original training checks at step 600. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
+
+## Verify every retained v4 training snapshot and archive the digests · 2026-12-17T20:07:30Z
+
+All eight v4 training runs have complete local states at updates 3, 200, 400 and 600, with additional time-based snapshots. We reopened 50 snapshots containing 818 files and 56,170,366,363 bytes. All 200 optimizer partitions, 200 RNG archives and 168 pending rank queues passed inspection. [Details](TASK-005_environment.md).

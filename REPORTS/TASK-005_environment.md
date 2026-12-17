@@ -151,3 +151,22 @@ Before using any new development labels for selection, apply the existing [whole
 One development image and 15 evaluation images had no local descriptors. All were covered by the file, pixel and perceptual checks. The feature search uses a finite number of locations per image and a single closest match per query location. Neither this screen nor the earlier training split audit can verify patient independence.
 
 The local aggregate `outputs/acl_audits/dev_image_screen.json` has SHA-256 c998c03b6fe646d5f2eb30d3196a6ad541074f195136ba1e93b78073bcd126bd. The complete ordered geometry digest is a767e464de70c5865692c84ae055473469d64e633bb60df3b4faec854e096a0d. The frozen development SHA-256 is fa441d1491b7624909fb568425778ca69a0929ffaa023283d06c1fdcc55087ee. The replay script digest is c62a69c5c2c884bb2430e552d22a092a245786a4d2ce038bdca2d6fb6a1f83d1.
+
+## Verify every retained v4 training snapshot and archive the digests · 2026-12-17T20:07:30Z
+
+All eight v4 training runs have complete local states at updates 3, 200, 400 and 600, with additional time-based snapshots. We reopened 50 snapshots containing 818 files and 56,170,366,363 bytes. All 200 optimizer partitions, 200 RNG archives and 168 pending rank queues passed inspection.
+
+| Run | Stored updates | Files | GB | Step 600 snapshot SHA-256 |
+| --- | --- | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | 3, 178, 200, 386, 400, 598, 600 | 115 | 16.083 | 4db9c519ae35c3156d8f30d2df47a75266229ec632f18333bc69e76954220fc0 |
+| q9_cvc_acl_v4 | 3, 173, 200, 386, 400, 594, 600 | 115 | 6.526 | a1405d0acf049934fdd5d0e4e70a6d5b67b5c9e0c80120332895e1af5e71028b |
+| q9_cvc_acl_v4_s2028 | 3, 172, 200, 384, 400, 596, 600 | 115 | 6.526 | e601caa92a6f191f2697bb7a91e7cfd283ab319cc7f6a8474ce7cff246282426 |
+| q9_cvc_acl_v4_s2029 | 3, 171, 200, 385, 400, 597, 600 | 115 | 6.526 | 5fdf105bef34917189ff9665c1a76d4c399fe2294419038af38564fc61973d49 |
+| q9_cvc_nogate_acl_v4 | 3, 186, 200, 392, 400, 598, 600 | 115 | 6.526 | ba5cb507a98214946a18a42e31f701ac86677b358ffcc307998759bd21eb50fd |
+| q9_cvc_norisk_acl_v4 | 3, 171, 200, 384, 400, 588, 600 | 115 | 6.526 | 9539fbc3b1564f3f19877d4e18b64b1ff27480d6896677b559868ea3562c4120 |
+| q9_outcome_acl_v4_s2028 | 3, 200, 400, 600 | 64 | 3.729 | ac4e663ddf5da18394414ba5d0ff2d796ca517ad8e6e5cc0adba3d6b3d1e4cf7 |
+| q9_outcome_acl_v4_s2029 | 3, 200, 400, 600 | 64 | 3.729 | b003827e0c58d87753e5259bc55c1d48df5b65c9f93e8e2cd6bf13167d5a19e2 |
+
+We checked Torch archive CRCs, optimizer group lengths and padding, Adam steps and moments, independent RNG state, live queue metadata and every exported adapter tensor against its trainer copy. The full snapshot digest covers relative filenames, lengths and SHA-256 digests. Terminal updates have no pending queue. These are read-only integrity checks. They do not exercise a full process restart on each stored policy. Digests computed retrospectively for the older snapshots establish a reference for future comparisons.
+
+The local inventory `outputs/v4/checkpoint_inventory.json` has SHA-256 0d9303bba3454737db8304f912dd5e0ea365bc91ef8af10cd4c84f884ae2b707. The inspector digest is b72950b8b7549827b8ffea21a6cb9322a78ed569c54f359225c86b8a059ca80e. No model or checkpoint files were committed.
