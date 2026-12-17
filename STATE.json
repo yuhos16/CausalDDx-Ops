@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/step_0000600",
-  "last_updated_utc": "2026-12-17T02:59:05Z",
+  "last_updated_utc": "2026-12-17T03:03:19Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1590,7 +1590,7 @@
   ],
   "notes": "ACL sprint under FEEDBACK 001, 002 and 003. The filtered campaign is archived. Only TASK-004 is active. Use the selected SFT adapters and calibrated CVC v3 endpoints.",
   "last_step": 600,
-  "current_run": "q9_cvc_acl_v3",
+  "current_run": "d7_vg_control_infer",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",

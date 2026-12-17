@@ -42,3 +42,9 @@ This is post-hoc selection. It does not demonstrate a causal effect on patients.
 Local Fig. 4 PDF SHA-256 is 2cbad277f4d836a5fdd87601c2e050caf8977276f612abb43f50760ab89c4ca7. Local PNG SHA-256 is a362e8f7c6d4004527195d66d1abff702aa30875f8e9bcf28b055bc3a585debb. Files stay in /225045038/CausalDDx/outputs/acl_paper/private. No individual case records are included in Git.
 
 Verified local step 600 at `/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/step_0000600`.
+
+## Fix the alternative-axis check for the two existing illustrations · 2026-12-17T03:03:19Z
+
+The selected lesion and chest illustrations, model parameters, prompts and primary tables are fixed. The first comparison used the next concept alphabetically. A post-hoc check will replace that concept with every alternative under the same direction. Evaluate all 2,765 eligible lesion requests and 583 eligible radiographic requests. Keep the 1,323 and 570 previously coherent requests in their original denominators. Report the target flip minus the mean over other axes and count flips where every other axis preserves the original. No example will be changed after this check.
+
+The [analysis plan](https://github.com/yuhos16/CausalDDx/blob/main/docs/ACL_EXAMPLES.md#sensitivity-to-the-choice-of-control) includes paired intervals and the original-versus-replay comparison. The supplementary experiment follows the matched engine check.
