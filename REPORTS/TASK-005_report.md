@@ -75,3 +75,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoi
 ## Audit q9_cvc_acl_v4 training through step 600 · 2026-12-17T05:54:25Z
 
 Across 153,600 training responses all 65 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.4372 and +0.4258, a gap of 0.0114. These on-policy responses did not meet all three original training checks at step 600. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
+
+## Compare training claim mix for q9 through step 600 · 2026-12-17T05:54:47Z
+
+Across the first 600 matched updates of q9_cvc_acl_v4, the frozen v4 rule rewarded 647/2,737 (23.64%) of contradicted present claims in archived v3 responses and 565/2,019 (27.98%) in the new responses. SkinCon contributed 428 of the 565 rewarded v4 errors, with 428/720 (59.44%) within its own stratum. [Details](TASK-005_drift.md).
