@@ -579,3 +579,7 @@ The 70-hour guard registered q9_cvc_norisk_acl_v4 at 2026-12-17T18:13:15.303394+
 ## Confirm all saved prediction prefixes after restart · 2026-12-17T18:13:21Z
 
 The guarded nogate evaluation finished successfully. All 50,462 rows present at restart are byte-identical across 56 shard prefixes. Exactly 27,840 additional responses were appended, all to SkinCon, for 78,302 overall. The original and resumed commands are identical. We preserved both local manifests and the per-file prefix hashes to audit the two intervals without charging for the restart gap. [Details](TASK-005_environment.md).
+
+## Pair first answers and diagnostic evidence for q9_cvc_nogate_acl_v4 · 2026-12-17T18:13:29Z
+
+The q9_cvc_nogate_acl_v4 first answer audit measured Joint 209/395 and true present 70/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-005_matched.md).

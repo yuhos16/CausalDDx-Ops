@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": null,
-"last_updated_utc": "2026-12-17T18:13:21Z",
+"last_updated_utc": "2026-12-17T18:13:29Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -5571,6 +5571,12 @@
 "vvi_explicit_fn": 22,
 "vvi_invalid": 0
 }
+},
+"paired": {
+"joint": 209,
+"true_present": 70,
+"repeat": 0,
+"sha256": "7b0b54071ed408db67ed3c855ffab588c97d05877f2c8376c007f1e3d198c816"
 }
 },
 "q9_cvc_norisk_acl_v4": {
@@ -5648,8 +5654,8 @@
 "from_utc": "2026-12-17T06:58:34Z",
 "to_utc": "2026-12-17T08:38:04Z"
 },
-"ledger_sha256": "cb60b6f05ee1f8b3ae417606ec39d1d145f99e5a9f1ad2d837133f6a7f297382",
-"rows": 214,
+"ledger_sha256": "fca859698bbb9fe391a209a8558ed3a236258fe03e8a912f8fe9498fe7ba982d",
+"rows": 215,
 "ablations": {
 "status": "IN_PROGRESS",
 "evidence": "a1d1d7bc8e812ed3de33afc61f612d6cf18e38f30f4ae8f50871771fa0d9b911",
