@@ -22,8 +22,8 @@
 ],
 "active_task": "TASK-007",
 "active_status": "IN_PROGRESS",
-"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/step_0000178",
-"last_updated_utc": "2026-12-17T22:53:40Z",
+"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/step_0000200",
+"last_updated_utc": "2026-12-17T22:57:50Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1624,7 +1624,7 @@
 }
 ],
 "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
-"last_step": 178,
+"last_step": 200,
 "current_run": "mg4_cvc_acl_v5",
 "gpu_audit": {
 "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -6098,17 +6098,18 @@
 "model": "medgemma_4b",
 "seed": 2027,
 "initial_adapter": "4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535",
-"last_step": 178,
-"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/step_0000178",
+"last_step": 200,
+"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/step_0000200",
 "calibration": "9c0117ef46b81ef81a9d46b69665b2337d01d33ce7eef848d9b00d99190f84a4",
-"last_snapshot_audit": "ab50f703f5e0b0a7ca547cc0c4c744ec89b3510b2d80f7a2a483dbc81e4a4cde",
-"adapter_sha256": "fa1da894cfd2192d5f7422275658ab60cb8889cbe3db54ffa882638a32aa7b88",
-"state_sha256": "0aeb35353e0bc7a9b42641c2e8e2e37491dece348edd1335045d73be8e25b6a6",
-"prompt_sequence": "9b3e2efd7ee5d007b687323a6bf75e865bae2d2af7bd00b8c6a589d9485a3458",
-"elapsed_s": 2121.1115267686546,
+"last_snapshot_audit": "35527eca234321b6262f345e2d9afcdcd3577398ac894f98dc221d3fbb3f7935",
+"adapter_sha256": "09cbc803034556ae35a6e4a7cfa3111f0b34b2950e03fa7128452c3474adad47",
+"state_sha256": "8ea777891c1273a06fd49f323bcc207df8bf309d4c63cea1e83aa2eb9a2d9de8",
+"prompt_sequence": "7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768",
+"elapsed_s": 2369.927618620917,
 "snapshot_sha256": {
 "3": "83baf800b3b430311f0dc068f1997ea3f14116c105d0338ae6eb0adbc40c4f92",
-"178": "4608add1398d763749b81951d5ee38017836b89a676a86e02665c9f67a3bbcbb"
+"178": "4608add1398d763749b81951d5ee38017836b89a676a86e02665c9f67a3bbcbb",
+"200": "91555148dae4dc29c7bf62b1989cc7caf0926cfa08ba7148b63f9974ea65996b"
 }
 }
 },

@@ -97,3 +97,7 @@ Independent review reproduced the first 25 TASK-007 rows from 56 Qwen output sha
 ## mg4_cvc_acl_v5 step=178 elapsed=0.589h · 2026-12-17T22:53:40Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 178/600 updates. Elapsed time is 2121.1 seconds. Training accuracy averaged 75.77%, validity 99.99% and update time 9.81 seconds. Peak policy allocation was 33.62 GiB. Status RUNNING. [Details](TASK-007_training.md).
+
+## mg4_cvc_acl_v5 step=200 elapsed=0.658h · 2026-12-17T22:57:50Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 200/600 updates. Elapsed time is 2369.9 seconds. Training accuracy averaged 75.92%, validity 99.99% and update time 9.77 seconds. Peak policy allocation was 33.62 GiB. Status RUNNING. [Details](TASK-007_training.md).
