@@ -215,3 +215,7 @@ The PDF check counted the LaTeX row-spacing factor 1.08 among the 162 clinical v
 ## Freeze the development vote for mg4_cvc_acl_v4 · 2026-12-17T08:12:49Z
 
 The mg4_cvc_acl_v4 fit used only development responses, with all 11,152 candidate completions verified. Chosen eta 0.5, gamma_min 0.25 and gamma_flip 0.5. Development macro accuracy across domains and budgets 2, 4, 8 and 16 was 85.22% compared with 85.03% for majority. This score is in-sample. [Details](TASK-005_tts_dev.md).
+
+## Start q9_cvc_acl_v4 vote evaluation · 2026-12-17T08:13:01Z
+
+All eight evaluation ranks are launching for qwen3_5_9b with 16 nested stochastic continuations for each of 720 MedThinkVQA and 395 Derm7pt questions. Conditional retries are disabled for the stochastic samples. Prefix IDs and sampled token IDs stay local for independent verification. [Details](TASK-005_tts.md).
