@@ -635,3 +635,7 @@ The 697 development questions used to fit voting weights refer to 1,066 distinct
 ## Lock development exclusions and check prior model and voting choices · 2026-12-17T19:53:57Z
 
 After the additional input screen, both supervised starting points remain at update 2,643. Pilot A and the false-negative cost of 0.5 also survive. The Qwen vote stays fixed. On MedGemma, at least two settings tie on the retained development data and the original tie rule now prefers zero flip weight. Only this voting choice changes. No held-out labels or clinical outcomes entered these calculations. [Details](TASK-005_development_screen.md).
+
+## Check both fixed development voting rules on identical saved draws · 2026-12-17T19:55:31Z
+
+The two development selections were registered in [d20767b](https://github.com/yuhos16/CausalDDx-Ops/commit/d20767b) before this replay. The Qwen decisions agree at all five budgets. With 16 MedGemma draws, one Derm7pt decision switched between two incorrect diagnoses and one MedThinkVQA answer changed from incorrect to correct. The latter gives a gain of 1/720, or 0.14 percentage points. With eight draws MedThinkVQA instead lost one correct answer. [Details](TASK-005_development_screen.md).

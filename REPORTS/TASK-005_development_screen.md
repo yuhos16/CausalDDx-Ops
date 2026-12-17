@@ -31,3 +31,34 @@ The triples are eta, minimum penalty and flip weight. The same 80 settings use t
 For a supplementary sensitivity check, apply exactly these two screened triples to the original saved v4 draws on both Derm7pt and MedThinkVQA for each of 1, 2, 4, 8 and 16 draws. Report every change against the archived vote without modifying its selection file or the leaderboard. No score can trigger reselection. The source and evaluation cohorts have been examined previously. This is retrospective evidence.
 
 All new v5 monitoring and any conditional voting fit use only retained cases. Keep the official 600-update terminal policy and training schedule fixed. The ordered retained identity SHA-256 is bcdb48e28d0d8c7e865fdeaf8bff83de2701e260abf1fd1d784a758d1826678c. The exclusion record SHA-256 is 27f8c8ca95f3a8151ab672a879a270001a0e5bf7202448b1a3fa13e564c773be. The development replay SHA-256 is 5dfd590e49aff0e1309b3e4082658d8a546463b16c7f85177122e1e6bec2e38f.
+
+## Check both fixed development voting rules on identical saved draws · 2026-12-17T19:55:31Z
+
+The two development selections were registered in [d20767b](https://github.com/yuhos16/CausalDDx-Ops/commit/d20767b) before this replay. The Qwen decisions agree at all five budgets. With 16 MedGemma draws, one Derm7pt decision switched between two incorrect diagnoses and one MedThinkVQA answer changed from incorrect to correct. The latter gives a gain of 1/720, or 0.14 percentage points. With eight draws MedThinkVQA instead lost one correct answer.
+
+| Model | Dataset | Draws | Archived Acc % | Screened Acc % | Change pp | 95% interval pp | Switched | Gains | Losses |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | Derm7pt | 1 | 73.16 | 73.16 | +0.00 | [0.00, 0.00] | 0 | 0 | 0 |
+| Qwen3.5-9B | Derm7pt | 2 | 74.18 | 74.18 | +0.00 | [0.00, 0.00] | 0 | 0 | 0 |
+| Qwen3.5-9B | Derm7pt | 4 | 75.44 | 75.44 | +0.00 | [0.00, 0.00] | 0 | 0 | 0 |
+| Qwen3.5-9B | Derm7pt | 8 | 74.94 | 74.94 | +0.00 | [0.00, 0.00] | 0 | 0 | 0 |
+| Qwen3.5-9B | Derm7pt | 16 | 75.19 | 75.19 | +0.00 | [0.00, 0.00] | 0 | 0 | 0 |
+| Qwen3.5-9B | MedThinkVQA | 1 | 44.58 | 44.58 | +0.00 | [0.00, 0.00] | 0 | 0 | 0 |
+| Qwen3.5-9B | MedThinkVQA | 2 | 44.17 | 44.17 | +0.00 | [0.00, 0.00] | 0 | 0 | 0 |
+| Qwen3.5-9B | MedThinkVQA | 4 | 45.42 | 45.42 | +0.00 | [0.00, 0.00] | 0 | 0 | 0 |
+| Qwen3.5-9B | MedThinkVQA | 8 | 45.00 | 45.00 | +0.00 | [0.00, 0.00] | 0 | 0 | 0 |
+| Qwen3.5-9B | MedThinkVQA | 16 | 44.86 | 44.86 | +0.00 | [0.00, 0.00] | 0 | 0 | 0 |
+| MedGemma-4B | Derm7pt | 1 | 69.37 | 69.37 | +0.00 | [0.00, 0.00] | 0 | 0 | 0 |
+| MedGemma-4B | Derm7pt | 2 | 68.35 | 68.61 | +0.25 | [0.00, 0.76] | 2 | 1 | 0 |
+| MedGemma-4B | Derm7pt | 4 | 68.86 | 69.37 | +0.51 | [0.00, 1.27] | 3 | 2 | 0 |
+| MedGemma-4B | Derm7pt | 8 | 69.62 | 69.62 | +0.00 | [0.00, 0.00] | 0 | 0 | 0 |
+| MedGemma-4B | Derm7pt | 16 | 69.87 | 69.87 | +0.00 | [0.00, 0.00] | 1 | 0 | 0 |
+| MedGemma-4B | MedThinkVQA | 1 | 44.72 | 44.72 | +0.00 | [0.00, 0.00] | 0 | 0 | 0 |
+| MedGemma-4B | MedThinkVQA | 2 | 44.58 | 44.72 | +0.14 | [-0.42, 0.69] | 10 | 3 | 2 |
+| MedGemma-4B | MedThinkVQA | 4 | 44.86 | 44.86 | +0.00 | [-0.56, 0.56] | 5 | 2 | 2 |
+| MedGemma-4B | MedThinkVQA | 8 | 44.86 | 44.72 | -0.14 | [-0.42, 0.00] | 4 | 0 | 1 |
+| MedGemma-4B | MedThinkVQA | 16 | 44.72 | 44.86 | +0.14 | [0.00, 0.42] | 1 | 1 | 0 |
+
+The two voting rules share the original 35,680 draws. Each panel uses 10,000 paired bootstrap resamples over the 395 Derm7pt cases or 720 MedThinkVQA questions, with the same indices across budgets. Switched includes exchanges between two wrong answers. Percentile intervals with few or no changes can be degenerate and do not establish equivalence. The two rules were evaluated as fixed policies. The archived vote files and primary leaderboard remain unchanged.
+
+Local replay SHA-256 d64ee2e159a7cfc46275a9417eff083abe61f939ecc2f2a7d7fc790d521a9d97. Development decision SHA-256 5dfd590e49aff0e1309b3e4082658d8a546463b16c7f85177122e1e6bec2e38f. Eligibility SHA-256 27f8c8ca95f3a8151ab672a879a270001a0e5bf7202448b1a3fa13e564c773be.
