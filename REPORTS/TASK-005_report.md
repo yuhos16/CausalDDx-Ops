@@ -211,3 +211,7 @@ Of 102 Joint successes for mg4_cvc_acl_v4, 57 included a supported positive crit
 ## PDF validator counted the TeX row-spacing setting · 2026-12-17T08:11:13Z
 
 The PDF check counted the LaTeX row-spacing factor 1.08 among the 162 clinical values. The separate numeric validation therefore stopped with one extra decimal. Both models and all evaluation jobs remain unaffected. [Details](TASK-005_environment.md).
+
+## Freeze the development vote for mg4_cvc_acl_v4 · 2026-12-17T08:12:49Z
+
+The mg4_cvc_acl_v4 fit used only development responses, with all 11,152 candidate completions verified. Chosen eta 0.5, gamma_min 0.25 and gamma_flip 0.5. Development macro accuracy across domains and budgets 2, 4, 8 and 16 was 85.22% compared with 85.03% for majority. This score is in-sample. [Details](TASK-005_tts_dev.md).

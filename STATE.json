@@ -21,9 +21,9 @@
   "MIMIC-CXR"
  ],
  "active_task": "TASK-005",
- "active_status": "BLOCKED",
+ "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000600",
- "last_updated_utc": "2026-12-17T08:11:13Z",
+ "last_updated_utc": "2026-12-17T08:12:49Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1596,7 +1596,7 @@
   },
   {
    "id": "TASK-005",
-   "status": "BLOCKED",
+   "status": "IN_PROGRESS",
    "started_utc": "2026-12-17T04:00:30Z",
    "phase": "Development-only CVC-TTS calibration",
    "file": "TASKS/005_v4_balanced_credit_and_tts_fix.md",
@@ -5209,7 +5209,17 @@
      "repeat": 1,
      "sha256": "b4527a5d868b970970795232cb7665b78209ad2bdfa2af6af312814bb4c48cf6"
     },
-    "joint_detail": "0f38c4f611cd530a89f68457f270393bdcefbf97b31ab6ca01b77e25e5d16221"
+    "joint_detail": "0f38c4f611cd530a89f68457f270393bdcefbf97b31ab6ca01b77e25e5d16221",
+    "tts_dev": {
+     "sha256": "7cfbfa2f8db6a99cb3f9fa649f849219f61bc0528ae33162a9a4f8f41eb7dcbb",
+     "weights": {
+      "eta": 0.5,
+      "gamma_min": 0.25,
+      "gamma_flip": 0.5
+     },
+     "majority": 0.8502901413601878,
+     "score": 0.8522378840200048
+    }
    }
   },
   "calibration": {
