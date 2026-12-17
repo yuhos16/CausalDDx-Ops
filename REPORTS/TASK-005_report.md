@@ -55,3 +55,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Audit q9_cvc_acl_v4 training through step 400 · 2026-12-17T05:25:20Z
 
 Across 102,400 training responses all 46 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.3960 and +0.4218, a gap of 0.0258. These on-policy responses did not meet all three original training checks at step 400. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
+
+## Compare training claim mix for q9 through step 400 · 2026-12-17T05:27:56Z
+
+Across the first 400 matched updates of q9_cvc_acl_v4, the frozen v4 rule rewarded 419/1,993 (21.02%) of contradicted present claims in archived v3 responses and 388/1,540 (25.19%) in the new responses. SkinCon contributed 299 of the 388 rewarded v4 errors, with 299/559 (53.49%) within its own stratum. [Details](TASK-005_drift.md).
