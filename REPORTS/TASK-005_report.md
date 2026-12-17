@@ -163,3 +163,7 @@ The optional MedGemma training comparison at step 400 reached its dependency bef
 ## Compare training claim mix for mg4 through step 400 · 2026-12-17T07:19:33Z
 
 Recovered the step 400 comparison by awaiting the completed receipt audit. All 400 prompt batches match and the current stream agrees with its recorded digest. Across the first 400 matched updates of mg4_cvc_acl_v4, the frozen v4 rule rewarded 594/3,167 (18.76%) of contradicted present claims in archived v3 responses and 618/3,078 (20.08%) in the new responses. SkinCon contributed 298 of the 618 rewarded v4 errors, with 298/651 (45.78%) within its own stratum. [Details](TASK-005_drift.md).
+
+## mg4_cvc_acl_v4 step=598 elapsed=1.641h · 2026-12-17T07:46:08Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 598/600 updates. Elapsed time is 5905.9 seconds. Training accuracy averaged 78.05%, validity 99.99% and update time 9.18 seconds. Peak policy allocation was 32.90 GiB. Status RUNNING. [Details](TASK-005_training.md).
