@@ -41,3 +41,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Audit q9_cvc_acl_v5 training through step 200 · 2026-12-17T21:01:20Z
 
 Across 51,200 training responses all 23 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.3261 and +0.4426, a gap of 0.1166. At step 200 the pooled paid view did not meet the historical balance and error checks. The original training-only eligibility decision remains fixed. [Details](TASK-007_on_policy.md).
+
+## q9_cvc_acl_v5 step=386 elapsed=1.109h · 2026-12-17T21:29:53Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 386/600 updates. Elapsed time is 3991.9 seconds. Training accuracy averaged 81.63%, validity 99.99% and update time 9.60 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-007_training.md).
