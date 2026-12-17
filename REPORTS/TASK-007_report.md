@@ -89,3 +89,7 @@ The 70-hour guard registered mg4_cvc_acl_v5 at 2026-12-17T22:17:45.958754+00:00.
 ## mg4_cvc_acl_v5 step=3 elapsed=0.104h · 2026-12-17T22:24:37Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 375.0 seconds. Training accuracy averaged 78.78%, validity 100.00% and update time 14.85 seconds. Peak policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-007_training.md).
+
+## Verify 25 Qwen rows and document the screened denominator · 2026-12-17T22:29:54Z
+
+Independent review reproduced the first 25 TASK-007 rows from 56 Qwen output shards. All 818 previous rows remain byte-identical. The report now defines the averaging units for F1. If voting is authorized, the renderer checks and prints the screened development count from the frozen mask and both fit records. [Details](TASK-007_reconciliation.md).
