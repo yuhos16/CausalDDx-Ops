@@ -1033,3 +1033,7 @@ Only file metadata and hashes were read. No filtered training, model replay or e
 ## mg4_cvc_acl_v3 step=400 elapsed=1.128h · 2026-12-17T01:26:38Z
 
 Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 400/600. Peak policy memory reached 33.62 GiB on the reported rank. Elapsed time is 4061.1 seconds. The run has sampled 12,800 prompts and 102,400 trajectories. SFT adapter SHA-256 is 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Prompt order SHA-256 is 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. All four queued rollouts are saved. [Details](TASK-004_exp3_medgemma.md).
+
+## mg4_cvc_acl_v3 step=600 elapsed=1.580h · 2026-12-17T01:53:51Z
+
+Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 600/600. Peak policy memory reached 33.62 GiB on the reported rank. Elapsed time is 5689.5 seconds. The run has sampled 19,200 prompts and 153,600 trajectories. SFT adapter SHA-256 is 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Prompt order SHA-256 is 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. [Details](TASK-004_exp3_medgemma.md).
