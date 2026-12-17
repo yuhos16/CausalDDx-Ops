@@ -567,3 +567,7 @@ FEEDBACK/007 takes precedence. Finish nogate, run norisk, reconcile v4 and then 
 ## Start q9_cvc_nogate_acl_v4 clinical evaluation · 2026-12-17T18:05:47Z
 
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-005_clinical.md).
+
+## Verify q9_cvc_nogate_acl_v4 clinical endpoints · 2026-12-17T18:13:02Z
+
+The Qwen3.5-9B CVC w/o Faithfulness Gating and r_flip 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-005_clinical.md).
