@@ -159,3 +159,7 @@ Across 102,400 training responses all 144 identifiable repeated mentions receive
 ## MedGemma step 400 comparison reached a pending receipt summary · 2026-12-17T07:18:52Z
 
 The optional MedGemma training comparison at step 400 reached its dependency before the matching receipt audit had committed the JSON file. The receipt audit has since completed. GPU training and checkpoints were unaffected. The comparison will be replayed from the same 400-step prefix. [Details](TASK-005_environment.md).
+
+## Compare training claim mix for mg4 through step 400 · 2026-12-17T07:19:33Z
+
+Recovered the step 400 comparison by awaiting the completed receipt audit. All 400 prompt batches match and the current stream agrees with its recorded digest. Across the first 400 matched updates of mg4_cvc_acl_v4, the frozen v4 rule rewarded 594/3,167 (18.76%) of contradicted present claims in archived v3 responses and 618/3,078 (20.08%) in the new responses. SkinCon contributed 298 of the 618 rewarded v4 errors, with 298/651 (45.78%) within its own stratum. [Details](TASK-005_drift.md).
