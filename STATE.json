@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_outcome_acl_v2/step_0000600",
-  "last_updated_utc": "2026-12-17T02:08:41Z",
+  "last_updated_utc": "2026-12-17T02:16:47Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -4806,6 +4806,34 @@
           }
         }
       }
+    },
+    "multiplicity": {
+      "sha256": "1ce4acd544507b3611e8d964ee65078099d043e2e0f822c3afbf82c1b2cb6e03",
+      "rows": 48,
+      "panels": {
+        "q9": {
+          "exact_panels": 6,
+          "derm_bacc": {
+            "base": 0.5719931126133522,
+            "comparison": 0.6322380258934328,
+            "delta": 0.060244913280080636,
+            "p": 0.01247,
+            "holm": 0.42398
+          }
+        },
+        "mg4": {
+          "exact_panels": 5,
+          "derm_bacc": {
+            "base": 0.556237445301848,
+            "comparison": 0.600264216760537,
+            "delta": 0.04402677145868894,
+            "p": 0.153365,
+            "holm": 1.0
+          }
+        }
+      },
+      "positive": 1,
+      "negative": 10
     }
   }
 }

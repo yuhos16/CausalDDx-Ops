@@ -1077,3 +1077,7 @@ Paired contrasts use the first unconstrained structured generation on MedGemma-4
 ## Start mg4_outcome_acl_v2 vote evaluation · 2026-12-17T02:08:41Z
 
 All eight evaluation ranks are launching for medgemma_4b with 16 nested stochastic continuations for each of 720 MedThinkVQA and 395 Derm7pt questions. Conditional retries are disabled for the stochastic samples. Prefix IDs and sampled token IDs stay local for independent verification. [Details](TASK-004_exp3_votes.md).
+
+## Account for all 48 paired first-answer comparisons · 2026-12-17T02:16:47Z
+
+At a joint Holm threshold of 0.05 across 48 measures, 1 differences favored CVC and 10 favored Outcome. For Derm7pt balanced accuracy, Qwen and MedGemma had adjusted p values of 0.423980 and 1.000000. The complete analysis recovered every Qwen preflight value and every original clinical point estimate. This is an exploratory analysis of the frozen policies. [Details](TASK-004_uncertainty.md).
