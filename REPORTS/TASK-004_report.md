@@ -1145,3 +1145,7 @@ Switching the SFT evaluation from vLLM to Transformers changed 229 of 39,151 dec
 ## Stop the supplementary control sweep at its first response unpacking error · 2026-12-17T03:09:14Z
 
 The additional full control sweep failed in the first batch while consuming a generation record. No accepted result has changed. The completed single-control examples and VGRefine comparison remain intact. [Details](TASK-004_exp4_examples.md).
+
+## Retry the supplementary comparison with three-field generation records · 2026-12-17T03:16:21Z
+
+The generator returns text, finish reason and length. The supplement now reads all three fields. The original run wrote zero complete groups on any rank. The four targeted regression tests passed for each of four cohorts, including a full structured mock generation. Retrying the same experiment on all eight cards with unchanged selection hashes. [Details](TASK-004_exp4_examples.md).
