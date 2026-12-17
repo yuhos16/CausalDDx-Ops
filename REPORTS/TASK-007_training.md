@@ -59,3 +59,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 The order digest is 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. The adapter digest is 2ae6dab5e8ddd9354e9449f7b4bc860435831c2db348dd14290f60b604142599. Full checkpoint SHA-256 703442f60d47d43a17e0da363b5bf27091df6970937cd30516347bbbcce41074 across 13 files and 931,583,406 bytes. Local checkpoint /225045038/CausalDDx/checkpoints/q9_cvc_acl_v5/step_0000600.
 
 After whole-case exclusions, development positive F1 and specificity are 88.32% and 90.80% on 301 SkinCon decisions and 55.02% and 94.40% on 1,267 checklist decisions. The terminal step is fixed.
+
+## Start mg4_cvc_acl_v5 · 2026-12-17T22:17:48Z
+
+The 70-hour guard registered mg4_cvc_acl_v5 at 2026-12-17T22:17:45.958754+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3.

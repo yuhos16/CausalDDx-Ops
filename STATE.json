@@ -22,8 +22,8 @@
 ],
 "active_task": "TASK-007",
 "active_status": "IN_PROGRESS",
-"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v5/step_0000600",
-"last_updated_utc": "2026-12-17T22:17:27Z",
+"resume_checkpoint_path": null,
+"last_updated_utc": "2026-12-17T22:17:48Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1619,13 +1619,13 @@
 "status": "IN_PROGRESS",
 "file": "TASKS/007_v5_domain_adaptive_fallback_single_seed.md",
 "report": "REPORTS/TASK-007_report.md",
-"phase": "Full clinical evaluation",
+"phase": "Matched GRPO training",
 "started_utc": "2026-12-17T20:21:21Z"
 }
 ],
 "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
-"last_step": 600,
-"current_run": "d7_clinical_q9_cvc_acl_v5",
+"last_step": 0,
+"current_run": "mg4_cvc_acl_v5",
 "gpu_audit": {
 "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
 "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -1671,9 +1671,7 @@
 }
 }
 },
-"next_runs": [
-"mg4_cvc_acl_v5"
-],
+"next_runs": [],
 "split_integrity": {
 "checked_utc": "2026-12-15T08:09:38Z",
 "screen": "584 crop and orientation comparisons per path pair",
@@ -6089,6 +6087,20 @@
 "repeat": 0,
 "sha256": "45805cafe7a457961f413a9d0d1e14f9206ee249323a6626a31f90732a310b21"
 }
+},
+"mg4_cvc_acl_v5": {
+"training_code": "007b270074ca4642742587628cb2f256ca53404e",
+"guard": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/RESUME_STATE.json",
+"started_utc": "2026-12-17T22:17:45.958754+00:00",
+"revision": "007b270074ca4642742587628cb2f256ca53404e",
+"status": "RUNNING",
+"mode": "cvc",
+"model": "medgemma_4b",
+"seed": 2027,
+"initial_adapter": "4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535",
+"last_step": 0,
+"resume_checkpoint_path": null,
+"calibration": "9c0117ef46b81ef81a9d46b69665b2337d01d33ce7eef848d9b00d99190f84a4"
 }
 },
 "rows": 25,

@@ -81,3 +81,7 @@ The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated res
 ## Pair first answers and diagnostic evidence for q9_cvc_acl_v5 · 2026-12-17T22:17:27Z
 
 The q9_cvc_acl_v5 first answer audit measured Joint 209/395 and true present 68/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-007_matched.md).
+
+## Start mg4_cvc_acl_v5 · 2026-12-17T22:17:48Z
+
+The 70-hour guard registered mg4_cvc_acl_v5 at 2026-12-17T22:17:45.958754+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3. [Details](TASK-007_training.md).
