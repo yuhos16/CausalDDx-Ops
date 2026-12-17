@@ -437,3 +437,7 @@ The q9_outcome_acl_v4_s2029 first answer audit measured Joint 155/395 and true p
 ## q9_cvc_acl_v4_s2029 step=3 elapsed=0.068h · 2026-12-17T14:19:31Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 244.3 seconds. Training accuracy averaged 83.46%, validity 100.00% and update time 14.94 seconds. Peak policy allocation was 41.46 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## q9_cvc_acl_v4_s2029 step=171 elapsed=0.551h · 2026-12-17T14:48:26Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 171/600 updates. Elapsed time is 1981.9 seconds. Training accuracy averaged 80.51%, validity 99.99% and update time 10.25 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-005_training.md).
