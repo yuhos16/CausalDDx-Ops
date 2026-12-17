@@ -48,3 +48,143 @@ Verified local step 600 at `/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/step_
 The selected lesion and chest illustrations, model parameters, prompts and primary tables are fixed. The first comparison used the next concept alphabetically. A post-hoc check will replace that concept with every alternative under the same direction. Evaluate all 2,765 eligible lesion requests and 583 eligible radiographic requests. Keep the 1,323 and 570 previously coherent requests in their original denominators. Report the target flip minus the mean over other axes and count flips where every other axis preserves the original. No example will be changed after this check.
 
 The [analysis plan](https://github.com/yuhos16/CausalDDx/blob/main/docs/ACL_EXAMPLES.md#sensitivity-to-the-choice-of-control) includes paired intervals and the original-versus-replay comparison. The supplementary experiment follows the matched engine check.
+
+## Stop the supplementary control sweep at its first response unpacking error · 2026-12-17T03:09:14Z
+
+The additional full control sweep failed in the first batch while consuming a generation record. No accepted result has changed. The completed single-control examples and VGRefine comparison remain intact.
+
+~~~text
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/audit_acl_controls.py", line 372, in <module>
+    main()
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/audit_acl_controls.py", line 357, in main
+    execute(root, meta, models, domain, rank)
+  File "/225045038/CausalDDx/scripts/audit_acl_controls.py", line 196, in execute
+    answers = classify(models, group, domain)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/audit_acl_controls.py", line 101, in classify
+    free = [extract(domain, text, "structured") for text, _ in outputs]
+                                                    ^^^^^^^
+ValueError: too many values to unpack (expected 2)
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/audit_acl_controls.py", line 372, in <module>
+    main()
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/audit_acl_controls.py", line 357, in main
+    execute(root, meta, models, domain, rank)
+  File "/225045038/CausalDDx/scripts/audit_acl_controls.py", line 196, in execute
+    answers = classify(models, group, domain)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/audit_acl_controls.py", line 101, in classify
+    free = [extract(domain, text, "structured") for text, _ in outputs]
+                                                    ^^^^^^^
+ValueError: too many values to unpack (expected 2)
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/audit_acl_controls.py", line 372, in <module>
+    main()
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/audit_acl_controls.py", line 357, in main
+    execute(root, meta, models, domain, rank)
+  File "/225045038/CausalDDx/scripts/audit_acl_controls.py", line 196, in execute
+    answers = classify(models, group, domain)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/audit_acl_controls.py", line 101, in classify
+    free = [extract(domain, text, "structured") for text, _ in outputs]
+                                                    ^^^^^^^
+ValueError: too many values to unpack (expected 2)
+W1217 03:06:52.051000 541845 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 541851 closing signal SIGTERM
+W1217 03:06:52.052000 541845 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 541852 closing signal SIGTERM
+W1217 03:06:52.053000 541845 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 541853 closing signal SIGTERM
+W1217 03:06:52.054000 541845 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 541854 closing signal SIGTERM
+W1217 03:06:52.054000 541845 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 541855 closing signal SIGTERM
+W1217 03:06:52.054000 541845 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 541856 closing signal SIGTERM
+W1217 03:06:52.055000 541845 site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 541857 closing signal SIGTERM
+E1217 03:06:55.838000 541845 site-packages/torch/distributed/elastic/multiprocessing/api.py:984] failed (exitcode: 1) local_rank: 0 (pid: 541850) of binary: /225045038/miniconda3/envs/verl/bin/python3.12
+Traceback (most recent call last):
+  File "/225045038/miniconda3/envs/verl/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/run.py", line 991, in main
+    run(args)
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/run.py", line 982, in run
+    elastic_launch(
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError:
+============================================================
+scripts/audit_acl_controls.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-17_03:06:55
+  host      : ab9ll68fkp0m0-0
+  rank      : 1 (local_rank: 1)
+  exitcode  : -15 (pid: 541851)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 541851
+[2]:
+  time      : 2026-12-17_03:06:55
+  host      : ab9ll68fkp0m0-0
+  rank      : 2 (local_rank: 2)
+  exitcode  : -15 (pid: 541852)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 541852
+[3]:
+  time      : 2026-12-17_03:06:55
+  host      : ab9ll68fkp0m0-0
+  rank      : 3 (local_rank: 3)
+  exitcode  : -15 (pid: 541853)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 541853
+[4]:
+  time      : 2026-12-17_03:06:55
+  host      : ab9ll68fkp0m0-0
+  rank      : 4 (local_rank: 4)
+  exitcode  : -15 (pid: 541854)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 541854
+[5]:
+  time      : 2026-12-17_03:06:55
+  host      : ab9ll68fkp0m0-0
+  rank      : 5 (local_rank: 5)
+  exitcode  : 1 (pid: 541855)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+[6]:
+  time      : 2026-12-17_03:06:55
+  host      : ab9ll68fkp0m0-0
+  rank      : 6 (local_rank: 6)
+  exitcode  : -15 (pid: 541856)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 541856
+[7]:
+  time      : 2026-12-17_03:06:55
+  host      : ab9ll68fkp0m0-0
+  rank      : 7 (local_rank: 7)
+  exitcode  : -15 (pid: 541857)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 541857
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-17_03:06:52
+  host      : ab9ll68fkp0m0-0
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 541850)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+~~~

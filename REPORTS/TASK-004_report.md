@@ -1141,3 +1141,7 @@ The selected lesion and chest illustrations, model parameters, prompts and prima
 ## Separate engine and attention differences for VGRefine · 2026-12-17T03:05:56Z
 
 Switching the SFT evaluation from vLLM to Transformers changed 229 of 39,151 decisions. Enabling the VGRefine attention intervention under Transformers changed 269. The corresponding changes in Derm7pt balanced accuracy were +0.49 [+0.00, +1.17] and +0.85 [-0.79, +3.55] percentage points. This supplementary replay uses the selected Qwen adapter. It leaves the primary results unchanged. [Details](TASK-004_exp2_external.md).
+
+## Stop the supplementary control sweep at its first response unpacking error · 2026-12-17T03:09:14Z
+
+The additional full control sweep failed in the first batch while consuming a generation record. No accepted result has changed. The completed single-control examples and VGRefine comparison remain intact. [Details](TASK-004_exp4_examples.md).

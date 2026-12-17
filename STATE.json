@@ -21,9 +21,9 @@
   "MIMIC-CXR"
  ],
  "active_task": "TASK-004",
- "active_status": "IN_PROGRESS",
+ "active_status": "BLOCKED",
  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/step_0000600",
- "last_updated_utc": "2026-12-17T03:05:56Z",
+ "last_updated_utc": "2026-12-17T03:09:14Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1580,7 +1580,7 @@
   {
    "id": "TASK-004",
    "file": "TASKS/004_acl2027_core_sprint.md",
-   "status": "IN_PROGRESS",
+   "status": "BLOCKED",
    "started_utc": "2026-12-16T06:04:57Z",
    "phase": "Experiment 4, qualitative examples and final verification",
    "report": "REPORTS/TASK-004_report.md",
