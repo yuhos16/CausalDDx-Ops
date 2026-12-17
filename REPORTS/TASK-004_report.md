@@ -1105,3 +1105,7 @@ For MedGemma-4B we resampled 10,000 sets of complete questions with all three de
 ## Explain matched CVC vote changes for MedGemma-4B · 2026-12-17T02:37:31Z
 
 At 16 draws on MedThinkVQA, weighting changed 17/720 predictions, with 2 gains and 6 losses. Of the changes, 6 occurred on a tie for the top count. At 16 draws on Derm7pt, weighting changed 0/395 predictions, with 0 gains and 0 losses. Of the changes, 0 occurred on a tie for the top count. [Details](TASK-004_exp3_votes.md).
+
+## Measure matched training and voting costs for acl · 2026-12-17T02:40:46Z
+
+All reported training arms used the same ordered 19,200 prompts and 153,600 samples in 600 updates. The eight-card timer includes model loading, validation, checkpoint writing and shutdown. The Occlusion and MedGemma CVC timers each add both guard intervals and exclude the intervening pause. The latter includes the second load and the verifier placement replay. Shared Stage 1, SFT, verifier development, pilots and clinical evaluation are outside this incremental comparison. [Details](TASK-004_compute.md).
