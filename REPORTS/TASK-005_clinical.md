@@ -350,3 +350,9 @@ The clinical matrix scores seven Derm7pt criteria separately from diagnosis. IU-
 | V–VI | 207 | 27 | 21 | 0 | 70 | 89 | 0 | 56.25 | 55.97 |
 
 Invalid responses are recorded separately. They reduce recall in the corresponding class. An explicit false negative is a malignant case assigned the benign label. The 207 V–VI cases form the prespecified subgroup. The two other strata are descriptive.
+
+## Start q9_cvc_acl_v4_s2029 clinical evaluation · 2026-12-17T15:55:09Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately.
+
+The 70-hour guard is d7_clinical_q9_cvc_acl_v4_s2029. Adapter SHA-256 is e0659c5aa4dce43fa67fe09377e47ffc05030e26bf41cf4ad2afbe347eeef1ed.
