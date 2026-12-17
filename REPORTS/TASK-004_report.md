@@ -1019,3 +1019,7 @@ On all eight cards the latest time-weighted hour spans 61.46–70.68% utilizatio
 ## Check the inference protocol across every Qwen endpoint before adding MedGemma · 2026-12-17T01:12:49Z
 
 The 24 Qwen clinical comparisons all reproduce their original first-answer estimates. The exploratory probability for the Derm7pt balanced accuracy change is 0.012470 before adjustment. The final analysis applies a single Holm correction across all 48 Qwen and MedGemma comparisons. The Qwen preflight contains no corrected decisions. This sensitivity analysis was designed after seeing the Qwen clinical results. No predictions, checkpoints or endpoints will change. [Details](TASK-004_uncertainty.md).
+
+## Audit eight-card utilization through 2026-12-17T01:17Z · 2026-12-17T01:17:48Z
+
+On all eight cards the latest time-weighted hour spans 63.29–76.73% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 61.19%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 3614.65 s on GPU 0, from 2026-12-17T00:17:35Z through 2026-12-17T01:17:49Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-004_gpu.md).
