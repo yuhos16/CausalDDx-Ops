@@ -19,3 +19,7 @@ The 70-hour guard registered q9_cvc_acl_v4 at 2026-12-17T04:12:56.294465+00:00. 
 ## q9_cvc_acl_v4 step=3 elapsed=0.088h · 2026-12-17T04:18:25Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 315.3 seconds. Training accuracy averaged 81.25%, validity 100.00% and update time 14.99 seconds. Peak policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## Audit q9_cvc_acl_v4 training through step 32 · 2026-12-17T04:25:50Z
+
+Across 8,192 training responses all 2 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.2153 and +0.3428, a gap of 0.1275. These on-policy responses did not meet all three original training checks at step 32. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
