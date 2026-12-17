@@ -631,3 +631,7 @@ Across 102,400 training responses all 47 identifiable repeated mentions received
 ## Check development image identity against the evaluation inputs · 2026-12-17T19:44:25Z
 
 The 697 development questions used to fit voting weights refer to 1,066 distinct images. None share a path, file digest or decoded pixel digest with the 23,863 evaluation inputs screened. Of 780 candidate image pairs, 26 met the geometric support rule. This separate development check used no held-out answer labels. No model, threshold, voting weight or evaluation row was changed in this retrospective audit. The original split alone does not justify an unqualified leakage-free claim. [Details](TASK-005_environment.md).
+
+## Lock development exclusions and check prior model and voting choices · 2026-12-17T19:53:57Z
+
+After the additional input screen, both supervised starting points remain at update 2,643. Pilot A and the false-negative cost of 0.5 also survive. The Qwen vote stays fixed. On MedGemma, at least two settings tie on the retained development data and the original tie rule now prefers zero flip weight. Only this voting choice changes. No held-out labels or clinical outcomes entered these calculations. [Details](TASK-005_development_screen.md).

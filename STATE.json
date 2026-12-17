@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_norisk_acl_v4/step_0000400",
-"last_updated_utc": "2026-12-17T19:44:25Z",
+"last_updated_utc": "2026-12-17T19:53:57Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -5813,6 +5813,35 @@
 "evaluation": 23863,
 "supported_pairs": 26,
 "patient_independence_verified": false
+},
+"selection_replay": {
+"sha256": "5dfd590e49aff0e1309b3e4082658d8a546463b16c7f85177122e1e6bec2e38f",
+"mask": "27f8c8ca95f3a8151ab672a879a270001a0e5bf7202448b1a3fa13e564c773be",
+"kept_sha256": "bcdb48e28d0d8c7e865fdeaf8bff83de2701e260abf1fd1d784a758d1826678c",
+"counts": {
+"Derm7pt": 181,
+"IU-Xray": 91,
+"SkinCon": 301
+},
+"unchanged": [
+"q9_sft",
+"mg4_sft",
+"q9_pilot",
+"fn_cost",
+"q9_vote"
+],
+"sensitivity": {
+"q9": {
+"eta": 4.0,
+"gamma_min": 0.25,
+"gamma_flip": 4.0
+},
+"mg4": {
+"eta": 0.5,
+"gamma_min": 0.25,
+"gamma_flip": 0.0
+}
+}
 }
 },
 "v5": {
