@@ -23,7 +23,7 @@
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000600",
- "last_updated_utc": "2026-12-17T08:01:37Z",
+ "last_updated_utc": "2026-12-17T08:06:59Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -5110,7 +5110,17 @@
      "repeat": 0,
      "sha256": "a1d1d7bc8e812ed3de33afc61f612d6cf18e38f30f4ae8f50871771fa0d9b911"
     },
-    "joint_detail": "82c38135e16b40867a65677f973049b522fdc3c41167015f95198618ab239249"
+    "joint_detail": "82c38135e16b40867a65677f973049b522fdc3c41167015f95198618ab239249",
+    "tts_dev": {
+     "sha256": "b8d03b301ee6caa3f8b83677c4337912997541fe037711557dce72b528eaf8f1",
+     "weights": {
+      "eta": 4.0,
+      "gamma_min": 0.25,
+      "gamma_flip": 4.0
+     },
+     "majority": 0.8460510131853011,
+     "score": 0.857634990568427
+    }
    },
    "mg4_cvc_acl_v4": {
     "training_code": "e1367136e24c504cec355c7a31ff09d76c63ebe4",
