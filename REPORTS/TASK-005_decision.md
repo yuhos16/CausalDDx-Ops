@@ -33,3 +33,11 @@ Controller update ca00062 arrived during MedGemma v4 training. The model, clinic
 The Stage A fit will use only archived v3 training receipts. Each stratum will be evaluated on v3 and v4 training responses with the selected values fixed. An infeasible hard gate locks v4 without further tuning. A passing gate permits one controlled 2027 Qwen check before the final choice. The historical CSV prefix, editors, SFT and Outcome endpoints remain fixed.
 
 For clarity, the matched first 200 steps on MedGemma contained 281 repeated mentions in the archived v3 stream and 60 in v4. The former is the matched-prefix count. The larger historical total refers to a longer training horizon. For TTS the supplementary audit at code bf87297 distinguishes changes among tied leaders from those choosing a lower-count label. It does not change any selected weight.
+
+## Confirm v4 and both removals after controller review · 2026-12-17T10:55:13Z
+
+Reviewed [FEEDBACK/006](../FEEDBACK/006_confirm_v4_lock_3seed_and_ablations.md) at 7d0494a. The controller confirmed Branch 2 and explicitly authorized both matched 2027 Qwen removals immediately after the three paired streams. The domain gate, v4 coefficients, test-time weights and training endpoints remain frozen. We will report sensitivity and exact changes on the 48 malignant DDI V–VI cases for each seed.
+
+The check for unread guidance returned code 44 after all 78,302 responses had been generated for Outcome 2028. The completed guard was reused. Scoring and paired evidence checks succeeded and the next policy started. No rollout or clinical answer was regenerated. This review pause remains in the GPU trace.
+
+After the full ledger and cost checks, a CPU-only analysis of saved responses will summarize evidence contrasts, DDI V–VI missed malignancies and MedGemma unseen false positives in aggregate. Annotated findings and generated explanations have different evidentiary status. A reference answer on MedThinkVQA alone cannot establish the correctness of a claimed visual finding.

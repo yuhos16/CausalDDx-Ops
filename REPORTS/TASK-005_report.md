@@ -321,3 +321,7 @@ The 70-hour guard registered q9_cvc_acl_v4_s2028 at 2026-12-17T10:53:47.396753+0
 ## Pair first answers and diagnostic evidence for q9_outcome_acl_v4_s2028 · 2026-12-17T10:53:55Z
 
 The q9_outcome_acl_v4_s2028 first answer audit measured Joint 156/395 and true present 207/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-005_matched.md).
+
+## Confirm v4 and both removals after controller review · 2026-12-17T10:55:13Z
+
+Reviewed [FEEDBACK/006](../FEEDBACK/006_confirm_v4_lock_3seed_and_ablations.md) at 7d0494a. The controller confirmed Branch 2 and explicitly authorized both matched 2027 Qwen removals immediately after the three paired streams. The domain gate, v4 coefficients, test-time weights and training endpoints remain frozen. We will report sensitivity and exact changes on the 48 malignant DDI V–VI cases for each seed. [Details](TASK-005_decision.md).
