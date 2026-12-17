@@ -22,8 +22,8 @@
  ],
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
- "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v4_s2028/step_0000003",
- "last_updated_utc": "2026-12-17T09:19:37Z",
+ "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v4_s2028/step_0000200",
+ "last_updated_utc": "2026-12-17T09:43:08Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1613,7 +1613,7 @@
   }
  ],
  "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
- "last_step": 3,
+ "last_step": 200,
  "current_run": "q9_outcome_acl_v4_s2028",
  "gpu_audit": {
   "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -1661,7 +1661,6 @@
   }
  },
  "next_runs": [
-  "q9_outcome_acl_v4_s2028",
   "q9_cvc_acl_v4_s2028",
   "q9_outcome_acl_v4_s2029",
   "q9_cvc_acl_v4_s2029",
@@ -5265,18 +5264,18 @@
     "training_code": "2fe77bf45b8cb122df10019c4e86af46200457ce",
     "guard": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v4_s2028/RESUME_STATE.json",
     "started_utc": "2026-12-17T09:15:51.045383+00:00",
-    "revision": "2fe77bf45b8cb122df10019c4e86af46200457ce",
+    "revision": "1d4856910225b50e9ec6f2ada8df88d3b1bafacc",
     "status": "RUNNING",
     "mode": "outcome",
     "model": "qwen3_5_9b",
     "seed": 2028,
     "initial_adapter": "58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd",
-    "last_step": 3,
-    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v4_s2028/step_0000003",
-    "adapter_sha256": "e237f9195b93809b1d0c3f0703b785758f21cfc6ab869900a25911dc7df70ea8",
-    "state_sha256": "a5f0dfac6e8848729f972e9f506dbeb3f8af34cc925e0af3dafd340f4986e68d",
-    "prompt_sequence": "b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35",
-    "elapsed_s": 209.892342582345
+    "last_step": 200,
+    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v4_s2028/step_0000200",
+    "adapter_sha256": "c1ebeedafcbdd844fb3bdf4c60eb84c8a3f843bcc73fee3793aaf01e77106410",
+    "state_sha256": "7df310b6285c969c406782daf854f4d14ae5f11cc15b6a37d81394d7f332fd08",
+    "prompt_sequence": "7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768",
+    "elapsed_s": 1622.6598770041019
    }
   },
   "calibration": {

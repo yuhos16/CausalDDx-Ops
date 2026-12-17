@@ -281,3 +281,7 @@ The 70-hour guard registered q9_outcome_acl_v4_s2028 at 2026-12-17T09:15:51.0453
 ## q9_outcome_acl_v4_s2028 step=3 elapsed=0.058h · 2026-12-17T09:19:37Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 209.9 seconds. Training accuracy averaged 82.29%, validity 100.00% and update time 8.14 seconds. Peak policy allocation was 41.43 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## q9_outcome_acl_v4_s2028 step=200 elapsed=0.451h · 2026-12-17T09:43:08Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 200/600 updates. Elapsed time is 1622.7 seconds. Training accuracy averaged 81.04%, validity 100.00% and update time 7.03 seconds. Peak policy allocation was 42.20 GiB. Status RUNNING. [Details](TASK-005_training.md).
