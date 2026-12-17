@@ -417,3 +417,7 @@ On all eight cards the latest time-weighted hour spans 88.09–91.37% utilizatio
 ## q9_outcome_acl_v4_s2029 step=600 elapsed=1.238h · 2026-12-17T14:01:56Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 600/600 updates. Elapsed time is 4457.2 seconds. Training accuracy averaged 83.08%, validity 100.00% and update time 6.96 seconds. Peak policy allocation was 42.57 GiB. Status COMPLETED. [Details](TASK-005_training.md).
+
+## Start q9_outcome_acl_v4_s2029 clinical evaluation · 2026-12-17T14:02:06Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-005_clinical.md).
