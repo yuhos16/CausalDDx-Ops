@@ -1153,3 +1153,7 @@ The generator returns text, finish reason and length. The supplement now reads a
 ## Check the recovered panel generation on all eight ranks · 2026-12-17T03:23:32Z
 
 The repaired all-axis comparison has written 245 complete lesion panels across all eight ranks. The first invocation failed before writing any complete panel. Its original log is retained. The updated full suite passes 374 tests in each of four configurations. The engine control and all matched training and clinical endpoints are complete. The remaining work is the control comparison and final freeze. [Details](TASK-004_exp4_examples.md).
+
+## Compare the two fixed illustrations with every other trained axis in each domain · 2026-12-17T03:31:43Z
+
+On Derm7pt the free-answer flip rate minus the mean across alternative concepts was +0.63 [+0.11, +1.20] points. 12 of 1323 requests changed in the intended direction while retaining the original answer under every other intervention. On IU-Xray the free-answer flip rate minus the mean across alternative concepts was +48.18 [+44.58, +51.79] points. 252 of 570 requests changed in the intended direction while retaining the original answer under every other intervention. [Details](TASK-004_exp4_examples.md).

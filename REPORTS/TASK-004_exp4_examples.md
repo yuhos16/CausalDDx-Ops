@@ -196,3 +196,40 @@ The generator returns text, finish reason and length. The supplement now reads a
 ## Check the recovered panel generation on all eight ranks · 2026-12-17T03:23:32Z
 
 The repaired all-axis comparison has written 245 complete lesion panels across all eight ranks. The first invocation failed before writing any complete panel. Its original log is retained. The updated full suite passes 374 tests in each of four configurations. The engine control and all matched training and clinical endpoints are complete. The remaining work is the control comparison and final freeze.
+
+## Compare the two fixed illustrations with every other trained axis in each domain · 2026-12-17T03:31:43Z
+
+On Derm7pt the free-answer flip rate minus the mean across alternative concepts was +0.63 [+0.11, +1.20] points. 12 of 1323 requests changed in the intended direction while retaining the original answer under every other intervention. On IU-Xray the free-answer flip rate minus the mean across alternative concepts was +48.18 [+44.58, +51.79] points. 252 of 570 requests changed in the intended direction while retaining the original answer under every other intervention.
+
+This additional check uses the original Qwen CVC adapter. The two illustrative cases were fixed before the new generations. Requests are the unit of measurement. We generated each original and all same-direction edits in a shared panel. Identical lesion prompts reused the corresponding signed edit across questions. The alternative axes retain their native editor strengths and may carry diagnostic information of their own. No labels entered intervention selection.
+
+| Set | Eligible | Matched | Other axes | All branches, cyclic | All branches, every control | Free replay | Answer replay | Finding replay |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | 2765 | 1323 | 6 | 9 | 2 | 2713 | 2735 | 2733 |
+| IU-Xray | 583 | 570 | 8 | 268 | 242 | 583 | 580 | 580 |
+
+The matched denominator preserves the original coherent source and finding criteria. The two all-branch columns require a flip of all three decisions and retention for the stated controls in the new panel. The final three columns compare the complete original, edited and cyclic decisions in the new batch with the first sweep over all eligible requests. Numerical differences between batch shapes can change outputs. All counts remain in the report. The two direct questions coincide on IU-Xray.
+
+| Set | Decision | Matched | Groups | Original kept | Target flips | Target % | Other mean % | Change in pp [95% CI] | Cyclic stable | All stable | Invalid outputs |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Free answer | 1323 | 255 | 1323 | 42 | 3.17 | 2.54 | +0.63 [+0.11, +1.20] | 30 | 12 | 0 |
+| Derm7pt | Direct answer | 1323 | 255 | 1236 | 62 | 4.69 | 4.07 | +0.62 [+0.05, +1.23] | 37 | 7 | 0 |
+| Derm7pt | Direct finding | 1323 | 255 | 1317 | 332 | 25.09 | 1.97 | +23.13 [+20.73, +25.56] | 312 | 287 | 0 |
+| IU-Xray | Free answer | 570 | 325 | 570 | 282 | 49.47 | 1.29 | +48.18 [+44.58, +51.79] | 278 | 252 | 0 |
+| IU-Xray | Direct answer | 570 | 325 | 570 | 272 | 47.72 | 1.36 | +46.36 [+42.72, +50.04] | 268 | 242 | 0 |
+| IU-Xray | Direct finding | 570 | 325 | 570 | 272 | 47.72 | 1.36 | +46.36 [+42.72, +50.04] | 268 | 242 | 0 |
+
+The indicators require the intended source answer in the new panel and a change to the desired destination. The alternative rate averages the same indicator across all other trained axes in this domain. Paired percentile intervals use 10,000 draws with seed 2027, clustered by lesion or study. The last two stability counts require the target flip plus retention by the cyclic control or by every control. A third diagnosis fails retention. Invalid outputs count all conditions for the matched requests.
+
+### Original illustrations under the complete panel
+
+| Set | Decision | Target flipped | Cyclic stable flip | Other answers retained | Alternatives | Stable flip against all |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Free answer | 1 | 1 | 6 | 6 | 1 |
+| Derm7pt | Direct answer | 1 | 1 | 3 | 6 | 0 |
+| Derm7pt | Direct finding | 1 | 1 | 6 | 6 | 1 |
+| IU-Xray | Free answer | 1 | 1 | 8 | 8 | 1 |
+| IU-Xray | Direct answer | 1 | 1 | 8 | 8 | 1 |
+| IU-Xray | Direct finding | 1 | 1 | 8 | 8 | 1 |
+
+These examples were selected post hoc in an earlier single-control sweep. This secondary check retains them regardless of robustness. It cannot identify a patient intervention. The original PDF digest remains 2cbad277f4d836a5fdd87601c2e050caf8977276f612abb43f50760ab89c4ca7. [Protocol and commands](https://github.com/yuhos16/CausalDDx/blob/56c7467/docs/ACL_EXAMPLES.md#sensitivity-to-the-choice-of-control). The aggregate report digest is 05f12cbc89b59021e7bbd2a168c34df6cb39169dcadd38579f10bdc52c12666c.
