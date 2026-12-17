@@ -139,3 +139,7 @@ Across the first 200 matched updates of mg4_cvc_acl_v4, the frozen v4 rule rewar
 ## Hold the two additional seed pairs for the domain gate · 2026-12-17T07:10:14Z
 
 Controller update ca00062 arrived during MedGemma v4 training. The model, clinical evaluation and both development and test TTS jobs will finish as scheduled. I stopped only the waiting shell for the extra seeds at 07:06 UTC. It had not launched a model or written predictions. The requested matched 2028 and 2029 pairs are now held until TASK-006 selects the policy. [Details](TASK-005_decision.md).
+
+## mg4_cvc_acl_v4 step=386 elapsed=1.108h · 2026-12-17T07:14:13Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 386/600 updates. Elapsed time is 3990.0 seconds. Training accuracy averaged 77.12%, validity 100.00% and update time 9.48 seconds. Peak policy allocation was 32.90 GiB. Status RUNNING. [Details](TASK-005_training.md).

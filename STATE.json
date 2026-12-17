@@ -22,8 +22,8 @@
  ],
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
- "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000200",
- "last_updated_utc": "2026-12-17T07:10:14Z",
+ "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000386",
+ "last_updated_utc": "2026-12-17T07:14:13Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1611,7 +1611,7 @@
   }
  ],
  "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
- "last_step": 200,
+ "last_step": 386,
  "current_run": "mg4_cvc_acl_v4",
  "gpu_audit": {
   "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -5116,19 +5116,19 @@
     "training_code": "e1367136e24c504cec355c7a31ff09d76c63ebe4",
     "guard": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/RESUME_STATE.json",
     "started_utc": "2026-12-17T06:07:23.390254+00:00",
-    "revision": "96209ffa2e34f07036e9e9632665f25d1cc6a853",
+    "revision": "bf8729706074e6f0682081168bc5a451e0db73d0",
     "status": "RUNNING",
     "mode": "cvc",
     "model": "medgemma_4b",
     "seed": 2027,
     "initial_adapter": "4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535",
-    "last_step": 200,
-    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000200",
+    "last_step": 386,
+    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000386",
     "calibration": "6fb926d126d0a3d24f4785af20d3dff520d6d11e28b9c5f52dba199068534b74",
-    "adapter_sha256": "9261ecd465c169a7a2af60dc6e32fbe7dd216036edb4c9e334decac3f6da31c5",
-    "state_sha256": "93875ce5938a691ee9dc4f38849aaa4e47f0658ec1eac8c92182a83f0e11801b",
-    "prompt_sequence": "7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768",
-    "elapsed_s": 2244.0680081602186,
+    "adapter_sha256": "deb0e6ba46e1260e635fb5fc815f61076da4b0123c9986f382ce2abca9c9b06d",
+    "state_sha256": "d48cbbdd5bd2d58a433fcbafbb0fa8bdafa23394a725b13c3d1181b9cd25e718",
+    "prompt_sequence": "65e4a41fafbae45c453fbbe06cb33376611712ee6d04079135dc3a448f599b35",
+    "elapsed_s": 3989.95906563662,
     "on_policy": {
      "32": {
       "sha256": "1dfa79599875d726980d697613c9f7d8648efd161a67befe531da75103184097",
