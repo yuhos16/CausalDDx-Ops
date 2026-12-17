@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_outcome_acl_v2/step_0000600",
-  "last_updated_utc": "2026-12-17T00:17:35Z",
+  "resume_checkpoint_path": null,
+  "last_updated_utc": "2026-12-17T00:17:46Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,15 +1582,15 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "Experiment 3: cross-family language policies",
+      "phase": "FEEDBACK/003 matched language policies",
       "report": "REPORTS/TASK-004_report.md",
       "derm7pt_zero_rows": 18,
       "derm7pt_zero_predictions": 28440
     }
   ],
   "notes": "ACL sprint per FEEDBACK/001. First run Derm7pt zero-shot, then repair and independently gate Stage 1 on the deduplicated cohort.",
-  "last_step": 600,
-  "current_run": "mg4_outcome_acl_v2",
+  "last_step": 0,
+  "current_run": "mg4_cvc_acl_v3",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -4131,6 +4131,30 @@
             "vvi_invalid": 0
           }
         }
+      },
+      "mg4_cvc_acl_v3": {
+        "registered_utc": "2026-12-17T00:17:46Z",
+        "revision": "62281736f314d608c5322a8214f4ed3b5ed2b950",
+        "updated_utc": "2026-12-17T00:17:46Z",
+        "guard": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/RESUME_STATE.json",
+        "status": "RUNNING",
+        "started_utc": "2026-12-17T00:17:44.756966+00:00",
+        "last_step": 0,
+        "resume_checkpoint_path": null,
+        "mode": "cvc",
+        "model": "medgemma_4b",
+        "depends_on": "mg4_film_acl_v2",
+        "sft_step": 2643,
+        "plan_sha256": "4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be",
+        "initial_adapter": "4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535",
+        "command_sha256": "a8b9c9c7b8f651b1b3115b47c53c4f86b2f3cf5ced70cd8c4f912a8001069824",
+        "checkpoint_above": 4864,
+        "calibration_sha256": "0ceb359fd61561b4830600a0c5631969ed1cbfa50c8edaa0ecd07257645c4e2d",
+        "deployed_sha256": "208f199e7130e8d42c87719d1f9076ed96c3b36ff01c44596d4e8962459d6a1b",
+        "process_damping": 0.25,
+        "center_steps": false,
+        "signal": "calibrated_consensus_aligned",
+        "fn_cost": 0.5
       }
     },
     "legacy_queue_locked": true,
