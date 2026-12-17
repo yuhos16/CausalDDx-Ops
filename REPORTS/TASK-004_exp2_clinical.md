@@ -710,3 +710,11 @@ The primary structured result scores the first generated trace with every invali
 Invalid responses are recorded separately. They reduce recall in the corresponding class. An explicit false negative is a malignant case assigned the benign label. The 207 V–VI cases form the prespecified subgroup. The two other strata are descriptive.
 
 Verified local step 600 at `/225045038/CausalDDx/checkpoints/mg4_outcome_acl_v2/step_0000600`.
+
+## Start mg4_cvc_acl_v3 clinical evaluation · 2026-12-17T01:54:11Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately.
+
+The 70-hour guard is d7_clinical_mg4_cvc_acl_v3. Adapter SHA-256 is 1dcb5fd4efd595091dcf646702f2bdb675cdcc6b0d9a403e270c9c69b9a3bfaa.
+
+Verified local step 600 at `/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000600`.
