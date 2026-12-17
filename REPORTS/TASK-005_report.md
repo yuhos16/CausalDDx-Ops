@@ -607,3 +607,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Audit q9_cvc_norisk_acl_v4 training through step 200 · 2026-12-17T19:02:34Z
 
 Across 51,200 training responses all 19 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.3247 and +0.4105, a gap of 0.0858. These on-policy responses did not meet all three original training checks at step 200. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
+
+## q9_cvc_norisk_acl_v4 step=200 elapsed=0.659h · 2026-12-17T19:02:38Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 200/600 updates. Elapsed time is 2371.0 seconds. Training accuracy averaged 80.76%, validity 100.00% and update time 10.09 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-005_training.md).
