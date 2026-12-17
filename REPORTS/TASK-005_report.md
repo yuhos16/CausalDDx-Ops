@@ -301,3 +301,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Checkpoint reporter exited after publishing Outcome seed 2028 · 2026-12-17T10:33:51Z
 
 The 600-step training guard completed with exit code 0. The checkpoint and the final state were already published in d894437. The separate local progress shell reported a parse error after its last push and the enclosing wrapper exited with 5, pausing the launch of the evaluation. [Details](TASK-005_environment.md).
+
+## Resume the paired comparison from its completed adapter · 2026-12-17T10:33:57Z
+
+The current on-disk progress script and all dependent runners pass bash syntax checks. The reporter had been edited during the run. Its earlier shell retained a stale file offset after executing the here-document. The guard has exit code zero and the published final checkpoint remains intact. Resuming directly at the 2028 first-answer evaluation without repeating training. Future edits to live runners will use atomic file replacement. [Details](TASK-005_environment.md).

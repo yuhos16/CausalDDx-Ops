@@ -60,3 +60,7 @@ The 600-step training guard completed with exit code 0. The checkpoint and the f
 ~~~text
 /225045038/.causalddx-local/session/v4/progress: line 25: unexpected EOF while looking for matching `''
 ~~~
+
+## Resume the paired comparison from its completed adapter · 2026-12-17T10:33:57Z
+
+The current on-disk progress script and all dependent runners pass bash syntax checks. The reporter had been edited during the run. Its earlier shell retained a stale file offset after executing the here-document. The guard has exit code zero and the published final checkpoint remains intact. Resuming directly at the 2028 first-answer evaluation without repeating training. Future edits to live runners will use atomic file replacement.
