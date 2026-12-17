@@ -243,3 +243,7 @@ At N=16, q9_cvc_acl_v4 with CVC-TTS scored Derm7pt 75.19% vs 75.44% for CVC majo
 ## Start mg4_cvc_acl_v4 vote evaluation · 2026-12-17T08:46:37Z
 
 All eight evaluation ranks are launching for medgemma_4b with 16 nested stochastic continuations for each of 720 MedThinkVQA and 395 Derm7pt questions. Conditional retries are disabled for the stochastic samples. Prefix IDs and sampled token IDs stay local for independent verification. [Details](TASK-005_tts.md).
+
+## Verify mg4_cvc_acl_v4 vote endpoints · 2026-12-17T08:55:40Z
+
+The MedGemma-4B CausalDDx (CVC-GRPO) 600 Maj evaluation verified 17,840 generated responses, 16 shards and 10 score rows. All structured unparsed rates are below 1%. [Details](TASK-005_tts.md).

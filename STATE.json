@@ -23,7 +23,7 @@
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000600",
- "last_updated_utc": "2026-12-17T08:46:37Z",
+ "last_updated_utc": "2026-12-17T08:55:40Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -5239,7 +5239,20 @@
      "majority": 0.8502901413601878,
      "score": 0.8522378840200048
     },
-    "vote_guard": "/225045038/CausalDDx/checkpoints/d7_vote_mg4_cvc_acl_v4/RESUME_STATE.json"
+    "vote_guard": "/225045038/CausalDDx/checkpoints/d7_vote_mg4_cvc_acl_v4/RESUME_STATE.json",
+    "vote": {
+     "rows": 10,
+     "predictions": 17840,
+     "prediction_shards": 16,
+     "root": "/225045038/CausalDDx/outputs/mg4_cvc_acl_v4_eval/medgemma_4b",
+     "unparsed": {
+      "Derm7pt_maj": 4,
+      "MedThinkVQA_maj": 1
+     },
+     "structured_within_limit": true,
+     "hash": "4dfe12e4e3576bbefaa8c113265f2dd419a4330ac1253532fa62a60ee5f78246",
+     "method": "CausalDDx (CVC-GRPO) 600 Maj"
+    }
    }
   },
   "calibration": {
@@ -5302,8 +5315,8 @@
    "from_utc": "2026-12-17T06:58:34Z",
    "to_utc": "2026-12-17T08:38:04Z"
   },
-  "ledger_sha256": "bad36b0d195467b2676e86b3a800f0f0fd6923a6a15aed06aada0ede5f1fb042",
-  "rows": 70,
+  "ledger_sha256": "cec2cf5888777009b7cfc19102913a427533d01a0b45487f10e68d8fa4c0f514",
+  "rows": 80,
   "ablations": {
    "status": "CONDITION_NOT_MET",
    "evidence": "a1d1d7bc8e812ed3de33afc61f612d6cf18e38f30f4ae8f50871771fa0d9b911",

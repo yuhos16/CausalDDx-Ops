@@ -67,3 +67,33 @@ Aggregate SHA-256 4ae647c4670234c29fed8fa83358854fe6e00c864dd030b8cf6a871a1815b2
 All eight evaluation ranks are launching for medgemma_4b with 16 nested stochastic continuations for each of 720 MedThinkVQA and 395 Derm7pt questions. Conditional retries are disabled for the stochastic samples. Prefix IDs and sampled token IDs stay local for independent verification.
 
 The 70-hour guard is d7_vote_mg4_cvc_acl_v4. Adapter SHA-256 is 25b624cc2f29b9fc57da8cdf0e6150b2f877fa4164d4f28bebd520c319be43ad.
+
+## Verify mg4_cvc_acl_v4 vote endpoints · 2026-12-17T08:55:40Z
+
+The MedGemma-4B CausalDDx (CVC-GRPO) 600 Maj evaluation verified 17,840 generated responses, 16 shards and 10 score rows. All structured unparsed rates are below 1%.
+
+### Clinical results in percent
+
+| Task | Prompt or budget | Acc | BAcc | Macro F1 | Melanoma or malignant sensitivity | Negative specificity | Positive F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt official_test_diagnosis_Maj@1 | structured | 69.37 | 58.69 | 56.21 | 56.44 | – | – |
+| Derm7pt official_test_diagnosis_Maj@2 | structured | 69.37 | 58.69 | 56.21 | 56.44 | – | – |
+| Derm7pt official_test_diagnosis_Maj@4 | structured | 69.37 | 57.83 | 55.40 | 57.43 | – | – |
+| Derm7pt official_test_diagnosis_Maj@8 | structured | 70.13 | 59.47 | 57.20 | 57.43 | – | – |
+| Derm7pt official_test_diagnosis_Maj@16 | structured | 69.62 | 58.88 | 56.52 | 57.43 | – | – |
+| MedThinkVQA test_Maj@1 | structured | 44.72 | – | – | – | – | – |
+| MedThinkVQA test_Maj@2 | structured | 44.72 | – | – | – | – | – |
+| MedThinkVQA test_Maj@4 | structured | 44.58 | – | – | – | – | – |
+| MedThinkVQA test_Maj@8 | structured | 44.44 | – | – | – | – | – |
+| MedThinkVQA test_Maj@16 | structured | 44.58 | – | – | – | – | – |
+
+### Unconstrained structured decoding
+
+| Dataset | Unparsed | Total | Unparsed % |
+| --- | ---: | ---: | ---: |
+| Derm7pt_maj | 4 | 6320 | 0.06 |
+| MedThinkVQA_maj | 1 | 11520 | 0.01 |
+
+Unparsed first responses or all-invalid vote groups remain in the denominator. The Derm7pt diagnosis metric uses melanoma as the sensitivity endpoint. The adapter digest is 25b624cc2f29b9fc57da8cdf0e6150b2f877fa4164d4f28bebd520c319be43ad. The scored data remain under /225045038/CausalDDx/outputs/mg4_cvc_acl_v4_eval/medgemma_4b on the server.
+
+Nested stochastic draws use the same prefix and temperature 0.8 at each budget. In a tie the first sampled valid answer wins. Invalid votes are omitted, with all-invalid groups scored as failures.
