@@ -22,8 +22,8 @@
 ],
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
-"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_nogate_acl_v4/step_0000400",
-"last_updated_utc": "2026-12-17T17:19:28Z",
+"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_nogate_acl_v4/step_0000598",
+"last_updated_utc": "2026-12-17T17:48:23Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1613,7 +1613,7 @@
 }
 ],
 "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
-"last_step": 400,
+"last_step": 598,
 "current_run": "q9_cvc_nogate_acl_v4",
 "gpu_audit": {
 "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -5522,13 +5522,13 @@
 "model": "qwen3_5_9b",
 "seed": 2027,
 "initial_adapter": "58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd",
-"last_step": 400,
-"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_nogate_acl_v4/step_0000400",
+"last_step": 598,
+"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_nogate_acl_v4/step_0000598",
 "calibration": "de2a08278787e1d6b53b79d4fa2306b96ec6c5c8f8b715c14dea256bb3c3b844",
-"adapter_sha256": "7abb8a7f1b29e67d39c562e8650ed678bc7c67a780d37a4afd1a85a1563a9667",
-"state_sha256": "6eb0cf525f299e2c1b683d9330b94a046588b4894b7c1cf5fd6e012f084fe72b",
-"prompt_sequence": "4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7",
-"elapsed_s": 3964.1502664759755
+"adapter_sha256": "473fc9fe1cda4f9967fc51e3d37efcbae63997edefe9b226b474049e155376ad",
+"state_sha256": "daaca5fb4b9edd7d54541e5c965dc4d6c4cda9b1ec8e61d99e1dd43ccbfe24e2",
+"prompt_sequence": "b75798aff49dda6eb396fa1a0e3c8a2408332e00c8a0cd203d2f74a39d045636",
+"elapsed_s": 5697.682580552995
 }
 },
 "calibration": {
