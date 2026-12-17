@@ -59,3 +59,9 @@ These are paired percentage point differences from the same-seed Outcome compari
 | 2028 | 30 | 23 | 8 | 1 | -3.25 | -11.33 |
 
 All of these misses were explicit benign predictions. The same 48 malignant V–VI cases occur in both streams. They cannot be counted as 96 independent examples. The complete three-pair report will include recurring versus seed-specific transitions and paired intervals. See the [per-pair replays](TASK-005_matched.md). The calibration and schedule remain fixed.
+
+## Open the two v4 removals after freezing all three seed pairs · 2026-12-17T16:12:55Z
+
+The three paired streams are frozen. Following explicit authorization in FEEDBACK/006, we are starting the two removals on the locked v4 method. Both use the matched prompts, seed 2027, 600 updates, the locked SFT adapter and editor, and the same pooled coefficients and repeat rule.
+
+The first removal disables both the faithfulness gate and the direct-answer flip reward. It cannot identify separate effects for those two components. The second removes the clinical risk penalty only. Neither removal enters the three-seed comparison or changes the decision on calibration.

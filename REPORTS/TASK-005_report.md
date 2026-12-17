@@ -505,3 +505,7 @@ The 2029 run logged 263,189 observed tags and 263,188 aligned receipt scores. Th
 ## Verify three paired 600-step Qwen comparisons · 2026-12-17T16:11:43Z
 
 Across the three Qwen streams the mean Derm7pt balanced accuracy was 58.14 ± 0.82% under Outcome and 57.23 ± 3.07% under v4, a paired change of -0.91 ± 3.87 percentage points. The mean paired changes were -4.03 ± 0.69 points on checklist F1 and -0.07 ± 0.42 on SkinCon F1. All six policy runs shared the same SFT initialization and prompt order. [Details](TASK-005_three_seeds.md).
+
+## Open the two v4 removals after freezing all three seed pairs · 2026-12-17T16:12:55Z
+
+The three paired streams are frozen. Following explicit authorization in FEEDBACK/006, we are starting the two removals on the locked v4 method. Both use the matched prompts, seed 2027, 600 updates, the locked SFT adapter and editor, and the same pooled coefficients and repeat rule. [Details](TASK-005_decision.md).
