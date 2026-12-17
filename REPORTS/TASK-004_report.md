@@ -1081,3 +1081,7 @@ All eight evaluation ranks are launching for medgemma_4b with 16 nested stochast
 ## Account for all 48 paired first-answer comparisons · 2026-12-17T02:16:47Z
 
 At a joint Holm threshold of 0.05 across 48 measures, 1 differences favored CVC and 10 favored Outcome. For Derm7pt balanced accuracy, Qwen and MedGemma had adjusted p values of 0.423980 and 1.000000. The complete analysis recovered every Qwen preflight value and every original clinical point estimate. This is an exploratory analysis of the frozen policies. [Details](TASK-004_uncertainty.md).
+
+## Verify mg4_outcome_acl_v2 vote endpoints · 2026-12-17T02:17:33Z
+
+The MedGemma-4B Outcome-GRPO 600 Maj evaluation verified 17,840 generated responses, 16 shards and 10 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp3_votes.md).

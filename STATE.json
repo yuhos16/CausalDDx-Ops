@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_outcome_acl_v2/step_0000600",
-  "last_updated_utc": "2026-12-17T02:16:47Z",
+  "last_updated_utc": "2026-12-17T02:17:33Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -4068,7 +4068,7 @@
       "mg4_outcome_acl_v2": {
         "registered_utc": "2026-12-16T22:53:08Z",
         "revision": "5f7feee79735bdb1ab87744a7cdcb58b8d4f0e03",
-        "updated_utc": "2026-12-17T02:08:41Z",
+        "updated_utc": "2026-12-17T02:17:33Z",
         "guard": "/225045038/CausalDDx/checkpoints/mg4_outcome_acl_v2/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-16T22:53:07.084610+00:00",
@@ -4146,7 +4146,20 @@
             "vvi_invalid": 0
           }
         },
-        "vote_guard": "/225045038/CausalDDx/checkpoints/d7_vote_mg4_outcome_acl_v2/RESUME_STATE.json"
+        "vote_guard": "/225045038/CausalDDx/checkpoints/d7_vote_mg4_outcome_acl_v2/RESUME_STATE.json",
+        "vote": {
+          "rows": 10,
+          "predictions": 17840,
+          "prediction_shards": 16,
+          "root": "/225045038/CausalDDx/outputs/mg4_outcome_acl_v2_eval/medgemma_4b",
+          "unparsed": {
+            "Derm7pt_maj": 1,
+            "MedThinkVQA_maj": 1
+          },
+          "structured_within_limit": true,
+          "hash": "d56623be6528eda3aa46ed6c27b1b1108b42733c4961b9504143d6e7e89d617c",
+          "method": "Outcome-GRPO 600 Maj"
+        }
       },
       "mg4_cvc_acl_v3": {
         "registered_utc": "2026-12-17T00:17:46Z",
