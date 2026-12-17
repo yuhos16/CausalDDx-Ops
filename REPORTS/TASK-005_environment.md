@@ -85,3 +85,11 @@ The 2029 run logged 263,189 observed tags and 263,188 aligned receipt scores. Th
 The guarded nogate evaluation finished successfully. All 50,462 rows present at restart are byte-identical across 56 shard prefixes. Exactly 27,840 additional responses were appended, all to SkinCon, for 78,302 overall. The original and resumed commands are identical. We preserved both local manifests and the per-file prefix hashes to audit the two intervals without charging for the restart gap.
 
 The expanded CPU inspection verified the exact exported adapter against the saved training module, all four ZeRO-2 partitions including optimizer steps and finite moments, all per-rank Python, NumPy, CPU and CUDA RNG records, and the queued update at step 200. It also passed at step 600. The guard now records atomic live checkpoint changes in the local resume manifest. Training uses the original 200-step cadence plus periodic and terminal saves.
+
+## Preserve failed numerical replay before the first norisk snapshot · 2026-12-17T18:23:11Z
+
+At update 2 the cross-device checks rejected the first attempt. The maximum paired score difference on rank 0 was 0.25. One rank had a mean token log-probability difference of 0.001097823. The outcome reference requires exact equality. No threshold or experimental parameter was changed.
+
+The guard recorded 344.227 seconds, or 0.7649 allocated GPU-hours. One update was discarded. No restartable checkpoint or first-answer evaluation existed. A rank that outlived the launcher was identified from its job environment and redirected log, then removed before verifying all cards free. The guarded cost will be included in the resource total. The sampler also records the inter-job interval.
+
+The archived failed guard has SHA-256 a9f47d9ae7f2b2dd261b72484ee0385c202ec311c0720d878d6b60e07b558dcc. The next 70-hour guard uses the identical argument vector, locked SFT and seed 2027 with the populated local kernel cache. Successful replay and the first saved state must be checked before treating the run as valid.

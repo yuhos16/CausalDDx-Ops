@@ -587,3 +587,7 @@ The q9_cvc_nogate_acl_v4 first answer audit measured Joint 209/395 and true pres
 ## Start q9_cvc_norisk_acl_v4 · 2026-12-17T18:22:50Z
 
 The 70-hour guard registered q9_cvc_norisk_acl_v4 at 2026-12-17T18:22:48.939878+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3. [Details](TASK-005_training.md).
+
+## Preserve failed numerical replay before the first norisk snapshot · 2026-12-17T18:23:11Z
+
+At update 2 the cross-device checks rejected the first attempt. The maximum paired score difference on rank 0 was 0.25. One rank had a mean token log-probability difference of 0.001097823. The outcome reference requires exact equality. No threshold or experimental parameter was changed. [Details](TASK-005_environment.md).

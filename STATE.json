@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": null,
-"last_updated_utc": "2026-12-17T18:22:50Z",
+"last_updated_utc": "2026-12-17T18:23:11Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -5591,7 +5591,19 @@
 "initial_adapter": "58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd",
 "last_step": 0,
 "resume_checkpoint_path": null,
-"calibration": "de2a08278787e1d6b53b79d4fa2306b96ec6c5c8f8b715c14dea256bb3c3b844"
+"calibration": "de2a08278787e1d6b53b79d4fa2306b96ec6c5c8f8b715c14dea256bb3c3b844",
+"failed_attempts": [
+{
+"file": "restart_audit_1759/norisk_pre_t3/RESUME_STATE.json",
+"sha256": "a9f47d9ae7f2b2dd261b72484ee0385c202ec311c0720d878d6b60e07b558dcc",
+"started": "2026-12-17T18:13:15.303394+00:00",
+"finished": "2026-12-17T18:18:59.530419+00:00",
+"updates_discarded": 1,
+"reason": "split_replay",
+"log_sha256": "4c43b19ad4c66326041486731ea38afb2cd4f77c0bc81cb133d368596cd0bfa0",
+"train_sha256": "d5adc60176af921fab736c50e415af364aee02f9832501a4f4bf672f5c98095c"
+}
+]
 }
 },
 "calibration": {
