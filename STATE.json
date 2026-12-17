@@ -23,7 +23,7 @@
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": null,
- "last_updated_utc": "2026-12-17T04:12:06Z",
+ "last_updated_utc": "2026-12-17T04:12:58Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1598,14 +1598,14 @@
    "id": "TASK-005",
    "status": "IN_PROGRESS",
    "started_utc": "2026-12-17T04:00:30Z",
-   "phase": "Matched GRPO with first-mention polarity calibration",
+   "phase": "Matched GRPO training",
    "file": "TASKS/005_v4_balanced_credit_and_tts_fix.md",
    "report": "REPORTS/TASK-005_report.md"
   }
  ],
  "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
  "last_step": 0,
- "current_run": "calibrate_v4",
+ "current_run": "q9_cvc_acl_v4",
  "gpu_audit": {
   "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
   "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -5015,7 +5015,22 @@
   "base_rows": 578,
   "ledger_prefix_sha256": "c20eef76da55e8a042470c73c645b9819897435bfac6b344b12ad8538fd3dacf",
   "base_code": "5b4a6d116c244e7c0595cfa7396a9ff9b9a7a7c8",
-  "runs": {},
+  "runs": {
+   "q9_cvc_acl_v4": {
+    "training_code": "0736686db8295aa77724d509764fd0b249dda82b",
+    "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v4/RESUME_STATE.json",
+    "started_utc": "2026-12-17T04:12:56.294465+00:00",
+    "revision": "0736686db8295aa77724d509764fd0b249dda82b",
+    "status": "RUNNING",
+    "mode": "cvc",
+    "model": "qwen3_5_9b",
+    "seed": 2027,
+    "initial_adapter": "58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd",
+    "last_step": 0,
+    "resume_checkpoint_path": null,
+    "calibration": "de2a08278787e1d6b53b79d4fa2306b96ec6c5c8f8b715c14dea256bb3c3b844"
+   }
+  },
   "calibration": {
    "q9": {
     "file": "/225045038/CausalDDx/outputs/v4/calibration/q9.json",

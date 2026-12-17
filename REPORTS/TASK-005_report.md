@@ -11,3 +11,7 @@ The receipt profiler verified both v3 training hashes. The environment wrapper h
 ## Pass both polarity gates on the two v3 training streams · 2026-12-17T04:12:06Z
 
 Both backbones passed. Under the actual repeated-concept penalty, truthful present and absent means were +0.39983 and +0.40015 for Qwen and +0.28474 and +0.27122 for MedGemma. The ground truth comes only from the 56,351-prompt training split. All 4,800 rank receipts matched their archived hashes and training orders. No clinical evaluation or development scores entered the fit. [Details](TASK-005_v4_calibration.md).
+
+## Start q9_cvc_acl_v4 · 2026-12-17T04:12:58Z
+
+The 70-hour guard registered q9_cvc_acl_v4 at 2026-12-17T04:12:56.294465+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3. [Details](TASK-005_training.md).
