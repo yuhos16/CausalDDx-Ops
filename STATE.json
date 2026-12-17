@@ -23,7 +23,7 @@
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v4/step_0000600",
- "last_updated_utc": "2026-12-17T05:54:09Z",
+ "last_updated_utc": "2026-12-17T05:54:25Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -5054,6 +5054,13 @@
       "first": false,
       "correct_gap": 0.025801182454002647,
       "duplicates": 46
+     },
+     "600": {
+      "sha256": "26c99634d7825ba989d48c6805def07f910a9e8f650a35f7c224ee4bc81c0fdc",
+      "paid": false,
+      "first": false,
+      "correct_gap": 0.011406079796227542,
+      "duplicates": 65
      }
     },
     "drift": {
