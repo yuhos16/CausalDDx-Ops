@@ -639,3 +639,7 @@ After the additional input screen, both supervised starting points remain at upd
 ## Check both fixed development voting rules on identical saved draws · 2026-12-17T19:55:31Z
 
 The two development selections were registered in [d20767b](https://github.com/yuhos16/CausalDDx-Ops/commit/d20767b) before this replay. The Qwen decisions agree at all five budgets. With 16 MedGemma draws, one Derm7pt decision switched between two incorrect diagnoses and one MedThinkVQA answer changed from incorrect to correct. The latter gives a gain of 1/720, or 0.14 percentage points. With eight draws MedThinkVQA instead lost one correct answer. [Details](TASK-005_development_screen.md).
+
+## q9_cvc_norisk_acl_v4 step=588 elapsed=1.671h · 2026-12-17T20:03:24Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 588/600 updates. Elapsed time is 6017.2 seconds. Training accuracy averaged 82.38%, validity 99.99% and update time 9.48 seconds. Peak policy allocation was 42.60 GiB. Status RUNNING. [Details](TASK-005_training.md).
