@@ -619,3 +619,7 @@ All 56,351 training prompts map to their original 47,688 source records with the
 ## q9_cvc_norisk_acl_v4 step=384 elapsed=1.141h · 2026-12-17T19:31:36Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 384/600 updates. Elapsed time is 4108.7 seconds. Training accuracy averaged 81.66%, validity 99.99% and update time 9.70 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## q9_cvc_norisk_acl_v4 step=400 elapsed=1.190h · 2026-12-17T19:34:35Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 400/600 updates. Elapsed time is 4284.5 seconds. Training accuracy averaged 81.75%, validity 99.99% and update time 9.68 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-005_training.md).
