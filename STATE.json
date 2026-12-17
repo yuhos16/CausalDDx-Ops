@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_nogate_acl_v4/step_0000003",
-"last_updated_utc": "2026-12-17T16:17:24Z",
+"last_updated_utc": "2026-12-17T16:29:09Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -5661,7 +5661,10 @@
 ],
 "replicates": 10000,
 "stability": "a4da934c85f41a04a649d259ac38fa37d82796fa01fad244b26efa076e5ce25f",
-"table": "0e798845f7d468ce197488ac8dd13ed2e9ebaeb0692bc0d8f7a04d2645c51cc8"
+"table": "0e798845f7d468ce197488ac8dd13ed2e9ebaeb0692bc0d8f7a04d2645c51cc8",
+"ledger": "7ae4549d29fc26dfe7f72656b4559015766fdbad44166226661517a41084642f",
+"printed_values": 216,
+"plotted": 13
 }
 },
 "v5": {

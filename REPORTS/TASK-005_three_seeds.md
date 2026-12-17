@@ -157,3 +157,29 @@ We additionally compared the change in V–VI sensitivity against the change in 
 | 2029 | 263189 | 263188 | 95 | +0.4349 | +0.4279 | -0.2742 | -0.2095 | 612/2156 (28.39%) | 629/5821 (10.81%) | False |
 
 Each row uses 153,600 on-policy training responses from the fixed 600-update endpoint. One observation in the 2029 stream did not align. All credit statistics use only aligned receipt entries. Every repeated receipt concept receives −0.5. The four signed columns are mean credits. Paid errors count contradicted claims with positive rewards. Unlabelled observations do not enter any correctness statistic. The original thresholds were fitted only on archived v3 training receipts. Applying the same thresholds to new trajectories measures drift and does not trigger reselection. The [training diagnostics](TASK-005_on_policy.md) also separate initial claims and token-level process contributions.
+
+## Distinguish absence-only success from positive support across all three pairs · 2026-12-17T16:29:09Z
+
+The mean 14.18-point increase in Joint consists of a gain of 18.48 points on absence-only evidence and a loss of 4.30 points on traces containing a true positive. This direction held in all three paired comparisons. Joint alone would overstate the recovery of positive visual evidence.
+
+| Diagnostic event | Outcome | CVC v4 | Change in count | Mean change in pp |
+| --- | ---: | ---: | ---: | ---: |
+| joint | 473 | 641 | 168 | +14.18 |
+| joint_with_positive | 145 | 94 | -51 | -4.30 |
+| joint_all_absent | 328 | 547 | 219 | +18.48 |
+| joint_absent_despite_positive | 71 | 254 | 183 | +15.44 |
+
+Counts sum three streams of 395 questions. Each stream reuses the same cases, so the totals do not represent 1,185 independent observations. The last row is a subset of absence-only traces. The prespecified success criterion still applies unchanged. These are secondary counts.
+
+The 190-row replay matched all first answers, nested voting and training evidence available for those rows. It validated 368 generation shards, 469,812 first responses across both prompt styles and 35,680 test draws. None of the six policies newly added to TASK-005 required a constrained retry. In the separate three-pair analysis the archived 2027 Outcome comparator contributed one invalid first Derm7pt answer. That error stays in the denominator.
+
+We traced the sole discrepancy between observed and aligned training counts to update 533 of the 2029 CVC run. It recorded 420 parsed tags and 419 aligned entries. All receipt counts agree with the training history. The stored counts alone cannot identify the exact reason for the unaligned tag. The report does not impute a reward.
+
+The 27-row LaTeX table matched all 216 printed numbers in order. The figure shows 13 paired changes with matching case and stream intervals. Rendered files remain on the server.
+
+| Local artifact | SHA-256 |
+| --- | ---: |
+| /225045038/CausalDDx/outputs/v4/tables/seeds.tex | bf7c9bf95d60ba15b9b6ebac3baeec7e862c61d75eed9d3f4e89b5dd5e850243 |
+| /225045038/CausalDDx/outputs/v4/tables/tab_seeds.pdf | 0e798845f7d468ce197488ac8dd13ed2e9ebaeb0692bc0d8f7a04d2645c51cc8 |
+| /225045038/CausalDDx/outputs/v4/figures/stability.pdf | a4da934c85f41a04a649d259ac38fa37d82796fa01fad244b26efa076e5ce25f |
+| /225045038/CausalDDx/outputs/v4/ledger_seeds.json | 7ae4549d29fc26dfe7f72656b4559015766fdbad44166226661517a41084642f |

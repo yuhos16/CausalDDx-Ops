@@ -517,3 +517,7 @@ The 70-hour guard registered q9_cvc_nogate_acl_v4 at 2026-12-17T16:13:07.938740+
 ## q9_cvc_nogate_acl_v4 step=3 elapsed=0.067h · 2026-12-17T16:17:24Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 240.4 seconds. Training accuracy averaged 80.86%, validity 100.00% and update time 13.40 seconds. Peak policy allocation was 41.83 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## Distinguish absence-only success from positive support across all three pairs · 2026-12-17T16:29:09Z
+
+The mean 14.18-point increase in Joint consists of a gain of 18.48 points on absence-only evidence and a loss of 4.30 points on traces containing a true positive. This direction held in all three paired comparisons. Joint alone would overstate the recovery of positive visual evidence. [Details](TASK-005_three_seeds.md).
