@@ -379,3 +379,53 @@ The saved exact-answer bit and the binary gold determine TP and TN. Every non-ma
 | --- | ---: |
 | q9_cvc_acl_v4 | ccd77d231c7b889ed4ca7d8615058de0f01ae0841236d92a1d84399026192b73 |
 | q9_cvc_acl_v5 | 9f38ded8a410f0aca20f0ae9ae9b88f526936f066e99ea15c021c98e4a54b7fd |
+
+## Audit mg4_cvc_acl_v5 training through step 200 · 2026-12-17T22:58:14Z
+
+Across 51,200 training responses all 189 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.2064 and +0.2340, a gap of 0.0276. At step 200 the pooled paid view met the historical balance and error checks. The original training-only eligibility decision remains fixed.
+
+| View | Polarity | Correct | Mean | Contradicted | Mean | Rewarded errors | Errors rewarded % | Unlabeled |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| paid | present | 24395 | +0.20639 | 1343 | -0.43052 | 277 | 20.625 | 35169 |
+| paid | absent | 27824 | +0.23402 | 3309 | -0.34201 | 498 | 15.050 | 427 |
+| first | present | 24368 | +0.20717 | 1341 | -0.43042 | 277 | 20.656 | 35138 |
+| first | absent | 27707 | +0.23712 | 3297 | -0.34143 | 498 | 15.105 | 427 |
+| process | present | 24395 | +0.08395 | 1343 | -0.17987 | 277 | 20.625 | 35169 |
+| process | absent | 27824 | +0.16291 | 3309 | -0.18199 | 498 | 15.050 | 427 |
+
+The stream contained 92,467 observations and 92,467 aligned scores. 189 responses repeated at least one receipt concept. 4 extra mentions differed in sign from the first. The receipt identifier uses the historical entity-decoded, trimmed and case-folded concept. The trainer additionally collapses internal whitespace and normalizes Unicode before deciding whether to penalize a repeat.
+
+Paid includes penalties and first keeps the initial occurrence. Process isolates the additive token advantage using the actual group standard deviation, smoothing of 0.25 and scale of 0.25. Outcome credit is separate. Unlabeled entries never count as correct or contradicted. First-only check True. Receipt digest 7a31aba6932819ab30cbb29ab6cc08edcdb46b51e8fb96d5d6ee8bd09f5ca95a. Training prefix digest 61403a55eaa61e2ce2b365314f4f3a26029369772e07f057ce2c26ccc0cfd1ac. Local aggregate digest f21015860b1d8a261035219fd8993b06ad6d6e3fc3e31d0f58cb6338d132b10d.
+
+This is an early training diagnostic. The predefined final checkpoint and clinical evaluation schedule are unchanged.
+
+### Signed reward and process credit by training format
+
+| Stream | Format | Claims | Labelled | Repeats | True + | True − | Rewarded false + | Rewarded false − | Reward true + | Reward true − | Process true + | Process true − |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| v5 global | diagnosis | 19200 | 18705 | 134 | 1374 | 14502 | 132/732 (18.03%) | 394/2097 (18.79%) | +0.11367 | +0.22059 | +0.02793 | +0.07644 |
+| v5 global | checklist | 6400 | 6396 | 0 | 729 | 4422 | 36/289 (12.46%) | 80/956 (8.37%) | +0.19450 | -0.02332 | +0.19109 | -0.00589 |
+| v5 SkinCon | skin | 9603 | 9600 | 0 | 2907 | 6175 | 109/303 (35.97%) | 24/215 (11.16%) | +0.41612 | +0.37455 | +0.42571 | +0.37951 |
+| v5 global | risk | 20440 | 6290 | 17 | 6290 | 0 | — | — | +0.09344 | — | -0.00611 | — |
+| v5 global | choice | 20746 | 8382 | 24 | 8382 | 0 | — | — | +0.17202 | — | +0.02754 | — |
+| v5 global | disease | 12871 | 4302 | 14 | 4302 | 0 | — | — | +0.31270 | — | +0.06746 | — |
+| v5 IU-Xray | xray | 3207 | 3196 | 0 | 411 | 2725 | 0/19 (0.00%) | 0/41 (0.00%) | +0.37074 | +0.40462 | +0.36494 | +0.40615 |
+
+### Training drift under the strict bounds
+
+| Source | View | Responses | Labelled | Gap | Rewarded false + | Rewarded false − | Failed | Missing |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | first | 12800 | 24967 | +0.02511 | 168/1019 (16.49%) | 474/3041 (15.59%) | present_true, absent_true | — |
+| Derm7pt | paid | 12800 | 25101 | +0.02190 | 168/1021 (16.45%) | 474/3053 (15.53%) | present_true, absent_true | — |
+| SkinCon | first | 9600 | 9600 | +0.04157 | 109/303 (35.97%) | 24/215 (11.16%) | present_error | — |
+| SkinCon | paid | 9600 | 9600 | +0.04157 | 109/303 (35.97%) | 24/215 (11.16%) | present_error | — |
+| IU-Xray | first | 3200 | 3196 | +0.03388 | 0/19 (0.00%) | 0/41 (0.00%) | — | — |
+| IU-Xray | paid | 3200 | 3196 | +0.03388 | 0/19 (0.00%) | 0/41 (0.00%) | — | — |
+| Derm1M | first | 25600 | 18950 | — | — | — | present_true | balanced, present_false, present_error, absent_true, absent_false, absent_error |
+| Derm1M | paid | 25600 | 18974 | — | — | — | present_true | balanced, present_false, present_error, absent_true, absent_false, absent_error |
+| all | first | 51200 | 56713 | +0.02995 | 277/1341 (20.66%) | 498/3297 (15.10%) | — | — |
+| all | paid | 51200 | 56871 | +0.02763 | 277/1343 (20.63%) | 498/3309 (15.05%) | — | — |
+
+In this table the correct mean must exceed 0.20, unlike the earlier pooled check that required it to exceed zero. The balance gap must be at most 0.05, both contradicted means below −0.15 and both rewarded-error shares below 25%. Missing conditions are left unassessed. The pooled row describes the actual combination of routes. Live receipts retain the paid penalty on repeats, so only paid and first occurrences can be checked here. The pre-penalty condition was checked on the original v3 training archive. These diagnostics never select parameters.
+
+The run replayed 8 verifier partitions. The sum of maximum absolute score differences was 0. The maximum absolute reference gap was 0. Peak policy allocation was 33.62 GiB.
