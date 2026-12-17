@@ -10,3 +10,11 @@ This is a protocol and input verification milestone. There are no claimable clin
 
 
 Verified local step 1400 at `/225045038/CausalDDx/checkpoints/q9_sft_acl_v1/step_0001400`.
+
+## Verify every registered numerical result and round-trip aggregate figures · 2026-12-17T02:47:58Z
+
+The final numerical audit passed on the calibrated matrix. It reconciled 340 new rows with 760 prediction shards and 961,122 predictions. It separately checked 67,546 edited readouts, 35,680 verified draws and three direct retries. These are overlapping stages, not independent sample counts. First structured answers remain the primary clinical comparison. Only three of 430,661 were unparsed.
+
+The four [aggregate panels](TASK-004_plot_data.md) were rebuilt from both Git checkouts with the original model and data inputs excluded. All four PNG hashes matched the exported figures byte for byte. Each of the 348 printed decimal values in the ten compiled tables matched its LaTeX source in order. The report preview rechecked the FEEDBACK 003 revision, CVC reference digests, adapters and matched plan.
+
+Local table files are /225045038/CausalDDx/outputs/acl_paper/acl_tables.tex and /225045038/CausalDDx/outputs/acl_paper/acl_manuscript.pdf. Their hashes are 04d903b9460eace980b8ea1e6aa3316a93f39466c0a879469ee3d21c9cd18167 and 68814b643025c5baf6a2a2cd179b590e9fa7c27be250196720ad3e4f599e8402. The ledger digest is c20eef76da55e8a042470c73c645b9819897435bfac6b344b12ad8538fd3dacf. The independent count summary is 00252dd071afb370255c8cc24e1c82e79f197cea44dca13c4e1967bb92069577. The Qwen controlled illustration sweep is the current GPU stage. The engine-matched VGRefine check follows without replacing any registered clinical row.

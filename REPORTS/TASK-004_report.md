@@ -1121,3 +1121,7 @@ The ledger audit passed on the current matrix. The final report preview then cau
 ## Measure duplicate process credit within diagnostic answers · 2026-12-17T02:45:21Z
 
 Each of 395 MedGemma CVC answers repeated one signed finding and had fewer than three distinct signed claims. None of the 395 Outcome answers did. This explains why the three-finding joint measure is zero for MedGemma CVC. During training 7,945 of 8,182 extra occurrences received positive process credit. Of 540 extra occurrences contradicted by training annotations, 434 received positive process credit. These figures describe an association. They cannot identify the cause of repetition. [Details](TASK-004_diagnostic_observations.md).
+
+## Verify every registered numerical result and round-trip aggregate figures · 2026-12-17T02:47:58Z
+
+The final numerical audit passed on the calibrated matrix. It reconciled 340 new rows with 760 prediction shards and 961,122 predictions. It separately checked 67,546 edited readouts, 35,680 verified draws and three direct retries. These are overlapping stages, not independent sample counts. First structured answers remain the primary clinical comparison. Only three of 430,661 were unparsed. [Details](TASK-004_exp4_examples.md).
