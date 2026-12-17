@@ -22,8 +22,8 @@
 ],
 "active_task": "TASK-007",
 "active_status": "IN_PROGRESS",
-"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/step_0000390",
-"last_updated_utc": "2026-12-17T23:26:54Z",
+"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/step_0000400",
+"last_updated_utc": "2026-12-17T23:29:01Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1624,7 +1624,7 @@
 }
 ],
 "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
-"last_step": 390,
+"last_step": 400,
 "current_run": "mg4_cvc_acl_v5",
 "gpu_audit": {
 "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -6098,19 +6098,20 @@
 "model": "medgemma_4b",
 "seed": 2027,
 "initial_adapter": "4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535",
-"last_step": 390,
-"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/step_0000390",
+"last_step": 400,
+"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/step_0000400",
 "calibration": "9c0117ef46b81ef81a9d46b69665b2337d01d33ce7eef848d9b00d99190f84a4",
-"last_snapshot_audit": "0056262f4e258d0d380bdece79d5ecca73cf96b122865bc075ada09508b273d4",
-"adapter_sha256": "d3ecd78b5cbbd51fe4ff61548693b69d97118ec17cd577acf17d1ba8804f986b",
-"state_sha256": "22f9cdd0355965b6019627a8ae7362a5c9e923f8044453fe47c1a41207499acf",
-"prompt_sequence": "53161398171a3f11ab50eb3773aa4cf6dac0d686eb94836f31df4059548028d6",
-"elapsed_s": 4114.199367078021,
+"last_snapshot_audit": "c2ab7e2138358a19d1c2701220ea09313dd8a8205c5148d5664eab1217308996",
+"adapter_sha256": "46d7a031626d578648724ed3847efd565bb80024fb758ddf2d596cba117cc1b0",
+"state_sha256": "8d66f41b4370e9d47356ba96e917fa0286db13033cb040557002702e663396c9",
+"prompt_sequence": "4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7",
+"elapsed_s": 4242.470844719559,
 "snapshot_sha256": {
 "3": "83baf800b3b430311f0dc068f1997ea3f14116c105d0338ae6eb0adbc40c4f92",
 "178": "4608add1398d763749b81951d5ee38017836b89a676a86e02665c9f67a3bbcbb",
 "200": "91555148dae4dc29c7bf62b1989cc7caf0926cfa08ba7148b63f9974ea65996b",
-"390": "5c098822f2b69742eac64bccb150aa8a6dcfab7b2fe49ea30565636394456296"
+"390": "5c098822f2b69742eac64bccb150aa8a6dcfab7b2fe49ea30565636394456296",
+"400": "49c65048ae3a3ce8d0fa7e847eb3838a7740cc01e9fe6508d48b4e0489b776aa"
 },
 "on_policy": {
 "200": {

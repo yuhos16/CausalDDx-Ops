@@ -109,3 +109,7 @@ Across 51,200 training responses all 189 identifiable repeated mentions received
 ## mg4_cvc_acl_v5 step=390 elapsed=1.143h · 2026-12-17T23:26:54Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 390/600 updates. Elapsed time is 4114.2 seconds. Training accuracy averaged 77.27%, validity 100.00% and update time 9.37 seconds. Peak policy allocation was 33.62 GiB. Status RUNNING. [Details](TASK-007_training.md).
+
+## mg4_cvc_acl_v5 step=400 elapsed=1.178h · 2026-12-17T23:29:01Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 400/600 updates. Elapsed time is 4242.5 seconds. Training accuracy averaged 77.32%, validity 100.00% and update time 9.35 seconds. Peak policy allocation was 33.62 GiB. Status RUNNING. [Details](TASK-007_training.md).
