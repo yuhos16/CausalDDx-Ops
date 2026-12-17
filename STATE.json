@@ -23,7 +23,7 @@
 "active_task": "TASK-007",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v5/step_0000003",
-"last_updated_utc": "2026-12-17T20:27:22Z",
+"last_updated_utc": "2026-12-17T20:37:16Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -6084,6 +6084,22 @@
 "file": "/225045038/CausalDDx/outputs/v5/calibration/diagnostics_fallback.json",
 "sha256": "917aefc269036b114e71f287638c33e274fb230d2dc621b7b757f7f312678917",
 "passed": true
+},
+"training_mentions": {
+"baselines": {
+"q9_cvc_acl_v4": "ccd77d231c7b889ed4ca7d8615058de0f01ae0841236d92a1d84399026192b73",
+"mg4_cvc_acl_v4": "233b39a4d4ff95cf3ce8ec1ab4e7d05402153759b3083690a3f534334bd16499"
+},
+"source": {
+"cases": 341,
+"criteria": 2387,
+"positive": 578,
+"cited": 1023,
+"cited_positive": 246,
+"cases_with_positive": 234,
+"positive_cases_without_example_positive": 64
+},
+"code": "925b760f97c84e56718f34c4b673ca1478bedb4b"
 }
 }
 }
