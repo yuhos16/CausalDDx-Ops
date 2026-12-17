@@ -375,3 +375,7 @@ Development F1 and specificity are 88.22% and 89.71% on 323 SkinCon decisions an
 ## Start q9_cvc_norisk_acl_v4 · 2026-12-17T18:13:18Z
 
 The 70-hour guard registered q9_cvc_norisk_acl_v4 at 2026-12-17T18:13:15.303394+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3.
+
+## Start q9_cvc_norisk_acl_v4 · 2026-12-17T18:22:50Z
+
+The 70-hour guard registered q9_cvc_norisk_acl_v4 at 2026-12-17T18:22:48.939878+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3.

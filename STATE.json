@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": null,
-"last_updated_utc": "2026-12-17T18:13:29Z",
+"last_updated_utc": "2026-12-17T18:22:50Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -5582,7 +5582,7 @@
 "q9_cvc_norisk_acl_v4": {
 "training_code": "d0cd035ed11e65aa4c1ff8aaf4213a611d5b35a0",
 "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_norisk_acl_v4/RESUME_STATE.json",
-"started_utc": "2026-12-17T18:13:15.303394+00:00",
+"started_utc": "2026-12-17T18:22:48.939878+00:00",
 "revision": "d0cd035ed11e65aa4c1ff8aaf4213a611d5b35a0",
 "status": "RUNNING",
 "mode": "cvc_no_risk",

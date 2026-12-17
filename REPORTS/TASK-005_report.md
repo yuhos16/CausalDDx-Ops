@@ -583,3 +583,7 @@ The guarded nogate evaluation finished successfully. All 50,462 rows present at 
 ## Pair first answers and diagnostic evidence for q9_cvc_nogate_acl_v4 · 2026-12-17T18:13:29Z
 
 The q9_cvc_nogate_acl_v4 first answer audit measured Joint 209/395 and true present 70/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-005_matched.md).
+
+## Start q9_cvc_norisk_acl_v4 · 2026-12-17T18:22:50Z
+
+The 70-hour guard registered q9_cvc_norisk_acl_v4 at 2026-12-17T18:22:48.939878+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3. [Details](TASK-005_training.md).
