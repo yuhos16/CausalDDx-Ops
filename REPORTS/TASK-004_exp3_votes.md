@@ -208,3 +208,35 @@ All eight evaluation ranks are launching for medgemma_4b with 16 nested stochast
 The 70-hour guard is d7_vote_mg4_cvc_acl_v3. Adapter SHA-256 is 1dcb5fd4efd595091dcf646702f2bdb675cdcc6b0d9a403e270c9c69b9a3bfaa.
 
 Verified local step 600 at `/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000600`.
+
+## Verify mg4_cvc_acl_v3 vote endpoints · 2026-12-17T02:26:48Z
+
+The MedGemma-4B CausalDDx (CVC-GRPO) 600 Maj evaluation verified 17,840 generated responses, 16 shards and 10 score rows. All structured unparsed rates are below 1%.
+
+### Clinical results in percent
+
+| Task | Prompt or budget | Acc | BAcc | Macro F1 | Melanoma or malignant sensitivity | Negative specificity | Positive F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt official_test_diagnosis_Maj@1 | structured | 68.35 | 59.54 | 55.54 | 54.46 | – | – |
+| Derm7pt official_test_diagnosis_Maj@2 | structured | 68.35 | 59.54 | 55.54 | 54.46 | – | – |
+| Derm7pt official_test_diagnosis_Maj@4 | structured | 67.85 | 59.94 | 55.52 | 51.49 | – | – |
+| Derm7pt official_test_diagnosis_Maj@8 | structured | 69.37 | 61.92 | 57.67 | 53.47 | – | – |
+| Derm7pt official_test_diagnosis_Maj@16 | structured | 68.61 | 61.13 | 56.95 | 52.48 | – | – |
+| MedThinkVQA test_Maj@1 | structured | 44.58 | – | – | – | – | – |
+| MedThinkVQA test_Maj@2 | structured | 44.58 | – | – | – | – | – |
+| MedThinkVQA test_Maj@4 | structured | 44.58 | – | – | – | – | – |
+| MedThinkVQA test_Maj@8 | structured | 44.86 | – | – | – | – | – |
+| MedThinkVQA test_Maj@16 | structured | 45.00 | – | – | – | – | – |
+
+### Unconstrained structured decoding
+
+| Dataset | Unparsed | Total | Unparsed % |
+| --- | ---: | ---: | ---: |
+| Derm7pt_maj | 0 | 6320 | 0.00 |
+| MedThinkVQA_maj | 0 | 11520 | 0.00 |
+
+Unparsed responses remain in the denominator. The Derm7pt diagnosis metric uses melanoma as the sensitivity endpoint. Its seven explicit criteria are evaluated separately. IU-Xray includes only explicitly mentioned findings. Shared patient identities are unavailable. The adapter digest is 1dcb5fd4efd595091dcf646702f2bdb675cdcc6b0d9a403e270c9c69b9a3bfaa. The scored data remain under /225045038/CausalDDx/outputs/mg4_cvc_acl_v3_eval/medgemma_4b on the server.
+
+Nested stochastic draws use the same prefix and temperature 0.8 at each budget. In a tie the first sampled valid answer wins. Invalid votes are omitted, with all-invalid groups scored as failures.
+
+Verified local step 600 at `/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000600`.
