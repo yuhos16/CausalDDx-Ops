@@ -22,8 +22,8 @@
 ],
 "active_task": "TASK-007",
 "active_status": "IN_PROGRESS",
-"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v5/step_0000003",
-"last_updated_utc": "2026-12-17T20:37:16Z",
+"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v5/step_0000173",
+"last_updated_utc": "2026-12-17T20:56:20Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1624,7 +1624,7 @@
 }
 ],
 "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
-"last_step": 3,
+"last_step": 173,
 "current_run": "q9_cvc_acl_v5",
 "gpu_audit": {
 "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -6000,22 +6000,23 @@
 "training_code": "b4d88efe9fe45619cc4fe629c499d1f4f21adb0e",
 "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v5/RESUME_STATE.json",
 "started_utc": "2026-12-17T20:22:56.138616+00:00",
-"revision": "b4d88efe9fe45619cc4fe629c499d1f4f21adb0e",
+"revision": "925b760f97c84e56718f34c4b673ca1478bedb4b",
 "status": "RUNNING",
 "mode": "cvc",
 "model": "qwen3_5_9b",
 "seed": 2027,
 "initial_adapter": "58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd",
-"last_step": 3,
-"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v5/step_0000003",
+"last_step": 173,
+"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v5/step_0000173",
 "calibration": "e9d6b06f2668f3c05a74826f1cc57993b438d083ee0c5cca2d931ce3ed345dcb",
-"last_snapshot_audit": "7fadddc1c2be43f7d93c73a3ef2d5e493396f1de9b1a10da9ec55ffbde865658",
-"adapter_sha256": "714c813402db5aa6a83025f7bfc95efc12c3ef60c937348d665d1ee56483206f",
-"state_sha256": "ec8f2a7270a26d9316a25e38d44bbcbeaf892fafb235a9b3f7ff42ea551ef13e",
-"prompt_sequence": "b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35",
-"elapsed_s": 240.25569911673665,
+"last_snapshot_audit": "6b0f69e71da2f0ceadc607b025b6a9078d4f4f038d93e31361030b41a332632e",
+"adapter_sha256": "c0c153d2150d3de21cbca080a496a71687576e05553be658e95afe698d85eb87",
+"state_sha256": "ec986a1db0f32a1c1158761113fe7c085b16a44b9706560a03c134fdd7489eb2",
+"prompt_sequence": "d4bd509d63e111f46958704878b73e4a97375fc72308af35a86a9a7414c8a7d7",
+"elapsed_s": 1979.3312648478895,
 "snapshot_sha256": {
-"3": "def33fa6b8890a8783b1402e614d9621ded583ad96a5c45ec9de6be5369071e7"
+"3": "def33fa6b8890a8783b1402e614d9621ded583ad96a5c45ec9de6be5369071e7",
+"173": "463db0c166f09c5ffdf30d97d6f232d6076b103ad5ce89eed5d044685aa5b601"
 }
 }
 },

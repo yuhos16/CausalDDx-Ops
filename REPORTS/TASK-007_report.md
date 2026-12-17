@@ -29,3 +29,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Count omissions and contradictions among the same labelled training findings · 2026-12-17T20:37:16Z
 
 The v4 training receipts show how often a correct positive finding entered the process reward. For cases with exactly one positive annotation, we found a supported aligned mention in 227 of 3,968 Qwen diagnosis responses and 370 of 3,968 MedGemma responses. The local process reward cannot directly reward a finding with no aligned mention. The numbers of generated responses do not represent numbers of patients. [Details](TASK-007_training_mentions.md).
+
+## q9_cvc_acl_v5 step=173 elapsed=0.550h · 2026-12-17T20:56:20Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 173/600 updates. Elapsed time is 1979.3 seconds. Training accuracy averaged 80.46%, validity 100.00% and update time 10.14 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-007_training.md).
