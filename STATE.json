@@ -23,7 +23,7 @@
 "active_task": "TASK-007",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v5/step_0000600",
-"last_updated_utc": "2026-12-17T22:16:23Z",
+"last_updated_utc": "2026-12-17T22:17:27Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -6079,13 +6079,22 @@
 "vvi_explicit_fn": 21,
 "vvi_invalid": 0
 }
+},
+"joint_detail": "b88e264724df2b8c03df3c8e3df332b09b4d39f1dcbbe1c7290b1ef455a3bf57",
+"joint_with_positive": 27,
+"joint_all_absent": 182,
+"paired": {
+"joint": 209,
+"true_present": 68,
+"repeat": 0,
+"sha256": "45805cafe7a457961f413a9d0d1e14f9206ee249323a6626a31f90732a310b21"
 }
 }
 },
-"rows": 24,
+"rows": 25,
 "base_rows": 818,
 "ledger_prefix_sha256": "b09dfa98b861bffeb80004b12a69642d29f2cc5739aeced0efff655f80e3ef7e",
-"ledger_sha256": "202eb2b21782e82522bc300cc63e2f11d0bc0f1b937d4149d6b0a96ba44a59bf",
+"ledger_sha256": "c371ab799518548fadcb77bcbcd09b324b70feb1b72dd7acdb2cc7c9e6af4987",
 "plan_sha256": "4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be",
 "feedback_sha256": "e4cbe48c31c60ac44b9da0f13094a9d7e46b49e8be5411ace5da924800b6ad09",
 "gate": {

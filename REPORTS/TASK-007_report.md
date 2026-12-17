@@ -77,3 +77,7 @@ On Qwen3.5-9B, 388 of 496 v5 diagnosis groups with exactly one positive criterio
 ## Verify q9_cvc_acl_v5 clinical endpoints · 2026-12-17T22:16:23Z
 
 The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-007_clinical.md).
+
+## Pair first answers and diagnostic evidence for q9_cvc_acl_v5 · 2026-12-17T22:17:27Z
+
+The q9_cvc_acl_v5 first answer audit measured Joint 209/395 and true present 68/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-007_matched.md).
