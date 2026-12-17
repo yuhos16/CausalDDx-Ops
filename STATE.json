@@ -23,7 +23,7 @@
 "active_task": "TASK-007",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v5/step_0000600",
-"last_updated_utc": "2026-12-17T22:03:20Z",
+"last_updated_utc": "2026-12-17T22:03:57Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -6039,11 +6039,21 @@
 "first": false,
 "correct_gap": 0.0726313598181677,
 "duplicates": 46
+},
+"600": {
+"sha256": "e4dcc95ec55a2a5d38dd708fa4cae2bf2554187cd2b90748573a8f217fe4d82c",
+"receipts_sha256": "6d9171167027d55cb4b8bae9fc08ce046bc7c4fab843528f0f76c2d925d6e791",
+"paid": true,
+"first": true,
+"correct_gap": 0.04144619360516161,
+"duplicates": 73
 }
 },
 "finished_utc": "2026-12-17T22:02:53.509007+00:00",
 "train_sha256": "b890876b177b7e6ec6c5c0951d118780524564dbde6af81c970ff394146614d2",
-"clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_q9_cvc_acl_v5/RESUME_STATE.json"
+"clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_q9_cvc_acl_v5/RESUME_STATE.json",
+"mentions": "9f38ded8a410f0aca20f0ae9ae9b88f526936f066e99ea15c021c98e4a54b7fd",
+"development_replay": "887be74a12669e498d8a02583f4c6e0efedfe58453b279ebc29ac32e0c1ec742"
 }
 },
 "rows": 0,
