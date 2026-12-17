@@ -659,3 +659,7 @@ Across 153,600 training responses all 75 identifiable repeated mentions received
 ## Verify every retained v4 training snapshot and archive the digests · 2026-12-17T20:07:30Z
 
 All eight v4 training runs have complete local states at updates 3, 200, 400 and 600, with additional time-based snapshots. We reopened 50 snapshots containing 818 files and 56,170,366,363 bytes. All 200 optimizer partitions, 200 RNG archives and 168 pending rank queues passed inspection. [Details](TASK-005_environment.md).
+
+## Verify q9_cvc_norisk_acl_v4 clinical endpoints · 2026-12-17T20:19:11Z
+
+The Qwen3.5-9B CVC w/o Clinical Risk Penalty 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-005_clinical.md).
