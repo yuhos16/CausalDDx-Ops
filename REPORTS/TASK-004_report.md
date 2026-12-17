@@ -1029,3 +1029,7 @@ On all eight cards the latest time-weighted hour spans 63.29–76.73% utilizatio
 The top-level stop record and the filtered campaign have marked the old sensitivity run as retired since the pivot. One nested training summary still displayed its previous in-progress snapshot from step 600. I moved that audit under earlier_audit and recorded the actual final files from step 799. The training guard confirms SIGTERM, zero trainer exit, four queued shards, four RNG files and four optimizer shards. Both the parent campaign and the nested run prohibit resumption. The next-run list now follows the remaining ACL stages.
 
 Only file metadata and hashes were read. No filtered training, model replay or evaluation was started. The calibrated MedGemma run continues independently.
+
+## mg4_cvc_acl_v3 step=400 elapsed=1.128h · 2026-12-17T01:26:38Z
+
+Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 400/600. Peak policy memory reached 33.62 GiB on the reported rank. Elapsed time is 4061.1 seconds. The run has sampled 12,800 prompts and 102,400 trajectories. SFT adapter SHA-256 is 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Prompt order SHA-256 is 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. All four queued rollouts are saved. [Details](TASK-004_exp3_medgemma.md).
