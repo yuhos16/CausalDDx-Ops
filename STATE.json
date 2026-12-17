@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000600",
-  "last_updated_utc": "2026-12-17T02:37:18Z",
+  "last_updated_utc": "2026-12-17T02:37:31Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -4828,6 +4828,10 @@
       "q9": {
         "sha256": "c0d7062d3952749ab42e61f0572fb15ef48b99a9c4b84b04ac12b111a23d72fa",
         "local": "/225045038/CausalDDx/outputs/acl_paper/vote_details_q9.json"
+      },
+      "mg4": {
+        "sha256": "856afefee3fe4fec352d1e8e005cdd6fcd9e467e7b5c4974eec36f7f6cb8e66a",
+        "local": "/225045038/CausalDDx/outputs/acl_paper/vote_details_mg4.json"
       }
     },
     "medgemma_placement": {

@@ -1101,3 +1101,7 @@ The MedGemma-4B verifier scored 42,535 observations from 17,840 draws with the f
 ## Audit MedGemma-4B scaling paired comparisons · 2026-12-17T02:37:18Z
 
 For MedGemma-4B we resampled 10,000 sets of complete questions with all three decisions and all five budgets kept together. Percentages are accuracies and differences are in percentage points with paired percentile intervals. The two CVC decisions use identical sampled traces. [Details](TASK-004_exp3_votes.md).
+
+## Explain matched CVC vote changes for MedGemma-4B · 2026-12-17T02:37:31Z
+
+At 16 draws on MedThinkVQA, weighting changed 17/720 predictions, with 2 gains and 6 losses. Of the changes, 6 occurred on a tie for the top count. At 16 draws on Derm7pt, weighting changed 0/395 predictions, with 0 gains and 0 losses. Of the changes, 0 occurred on a tie for the top count. [Details](TASK-004_exp3_votes.md).

@@ -282,3 +282,26 @@ For MedGemma-4B we resampled 10,000 sets of complete questions with all three de
 Every point uses the first N of the same sixteen draws. No invalid answer receives a vote and each all-invalid group counts as wrong. The second difference isolates the effect of changing vote weights. The first difference also includes a change of policy. Neither comparison measures variability across training seeds.
 
 Local plot /225045038/CausalDDx/outputs/acl_paper/fig2_scaling.pdf has SHA-256 6f0627838644f91d06834a2f3941dbd63773cdd8b8eb22ccd5594f69447f160d. The numerical summary has SHA-256 499c0d07a9b5479e4c1078bb8eeb5ef0158411f01ffdfd8da71a2fa957c365b7.
+
+## Explain matched CVC vote changes for MedGemma-4B · 2026-12-17T02:37:31Z
+
+At 16 draws on MedThinkVQA, weighting changed 17/720 predictions, with 2 gains and 6 losses. Of the changes, 6 occurred on a tie for the top count. At 16 draws on Derm7pt, weighting changed 0/395 predictions, with 0 gains and 0 losses. Of the changes, 0 occurred on a tie for the top count.
+
+Both decisions use identical CVC samples in the same order. The first valid answer among tied leaders wins the ordinary vote. Weighting uses the frozen prespecified rule at every budget. All-invalid prompts are scored as errors. Multiple labels means at least two distinct valid answers. The tie and strict columns split changed decisions according to whether the original top vote count was shared. Gains and losses compare the weighted decision with the original CVC vote. The remaining changed decisions switch between two errors.
+
+| Dataset | N | Questions | All invalid | Multiple labels | Ties | Changed | Tie | Strict | Gains | Losses | Both wrong | Mixed | Concordance % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedThinkVQA | 1 | 720 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| MedThinkVQA | 2 | 720 | 0 | 63 | 63 | 31 | 31 | 0 | 9 | 9 | 13 | 42 | 52.38 |
+| MedThinkVQA | 4 | 720 | 0 | 135 | 33 | 25 | 12 | 13 | 7 | 9 | 9 | 86 | 48.21 |
+| MedThinkVQA | 8 | 720 | 0 | 183 | 20 | 22 | 10 | 12 | 9 | 7 | 6 | 112 | 49.07 |
+| MedThinkVQA | 16 | 720 | 0 | 230 | 9 | 17 | 6 | 11 | 2 | 6 | 9 | 149 | 49.82 |
+| Derm7pt | 1 | 395 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| Derm7pt | 2 | 395 | 0 | 32 | 32 | 8 | 8 | 0 | 4 | 3 | 1 | 27 | 53.70 |
+| Derm7pt | 4 | 395 | 0 | 55 | 11 | 4 | 4 | 0 | 2 | 1 | 1 | 44 | 46.78 |
+| Derm7pt | 8 | 395 | 0 | 79 | 4 | 1 | 0 | 1 | 0 | 1 | 0 | 62 | 44.75 |
+| Derm7pt | 16 | 395 | 0 | 92 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 75 | 47.11 |
+
+Mixed questions have both correct and incorrect valid draws. For each such question we compared every correct trace's mean verification score to every incorrect trace's. Concordance is the question-averaged fraction of wins, with a tie counting as one half. No evidence gives a neutral score. A dash indicates zero eligible questions. This conditional measure applies only to mixed samples and does not independently verify the claims in a trace.
+
+[Replay method](https://github.com/yuhos16/CausalDDx/blob/main/docs/ACL_SPRINT2.md#explaining-changes-in-cvc-tts-votes). Local aggregate /225045038/CausalDDx/outputs/acl_paper/vote_details_mg4.json has SHA-256 856afefee3fe4fec352d1e8e005cdd6fcd9e467e7b5c4974eec36f7f6cb8e66a.
