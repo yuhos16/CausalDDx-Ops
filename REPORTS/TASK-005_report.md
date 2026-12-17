@@ -269,3 +269,7 @@ Both models and both test tasks are in the local Fig. 2. The accuracy panels sho
 ## Measure primary compute and the cost of nested vote verification · 2026-12-17T09:15:00Z
 
 The primary compute review covers 2 completed policies. The eight-card guarded jobs spanned 4.978 node-hours or 39.825 allocated GPU-hours. The time between those jobs was 151.12 s. The least covered card and stage had 100.000% measurement coverage. [Details](TASK-005_resources.md).
+
+## Lock v4 and release the paired seed jobs · 2026-12-17T09:15:34Z
+
+The mandatory training gate failed for q9/IU-Xray, mg4/Derm7pt. I locked v4 without further tuning. No v5 model, test evaluation or new Stage 1 run was launched. The 2028 and 2029 matched Qwen pairs are released for the pooled v4 comparison. [Calibration audit](TASK-006_v5_calibration.md). [Domain decision](TASK-006_report.md).

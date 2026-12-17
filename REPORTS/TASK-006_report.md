@@ -9,3 +9,7 @@ Stage A searches each sign over 193 nonnegative offsets and 48 temperatures on t
 ## Pin both domain searches before rescoring v4 responses · 2026-12-17T09:15:06Z
 
 Both sets of calibration parameters are fixed. The domain searches used only v3 training receipts. An infeasible domain has a descriptive fallback for the requested replay and cannot be deployed. [Calibration audit](TASK-006_v5_calibration.md).
+
+## Lock v4 and release the paired seed jobs · 2026-12-17T09:15:34Z
+
+The mandatory training gate failed for q9/IU-Xray, mg4/Derm7pt. I locked v4 without further tuning. No v5 model, test evaluation or new Stage 1 run was launched. The 2028 and 2029 matched Qwen pairs are released for the pooled v4 comparison. [Calibration audit](TASK-006_v5_calibration.md).

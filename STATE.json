@@ -20,10 +20,10 @@
  "deferred_datasets": [
   "MIMIC-CXR"
  ],
- "active_task": "TASK-006",
+ "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": null,
- "last_updated_utc": "2026-12-17T09:15:06Z",
+ "last_updated_utc": "2026-12-17T09:15:34Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1598,22 +1598,23 @@
    "id": "TASK-005",
    "status": "IN_PROGRESS",
    "started_utc": "2026-12-17T04:00:30Z",
-   "phase": "Both v4 curves archived. Additional training seeds held pending TASK-006",
+   "phase": "Final v4 paired seed replication and removals",
    "file": "TASKS/005_v4_balanced_credit_and_tts_fix.md",
    "report": "REPORTS/TASK-005_report.md"
   },
   {
    "id": "TASK-006",
-   "status": "IN_PROGRESS",
+   "status": "COMPLETED",
    "file": "TASKS/006_v5_domain_stratified_calibration.md",
    "report": "REPORTS/TASK-006_report.md",
-   "phase": "A. Exhaustive domain calibration on training receipts",
-   "started_utc": "2026-12-17T09:14:35Z"
+   "phase": "Stage A failed. Branch 2 locks v4 and returns remaining runs to TASK-005",
+   "started_utc": "2026-12-17T09:14:35Z",
+   "completed_utc": "2026-12-17T09:15:34Z"
   }
  ],
  "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
  "last_step": 0,
- "current_run": "d7_v5_diagnostics",
+ "current_run": null,
  "gpu_audit": {
   "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
   "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -1660,7 +1661,12 @@
   }
  },
  "next_runs": [
-  "TASK-006 branch decision"
+  "q9_outcome_acl_v4_s2028",
+  "q9_cvc_acl_v4_s2028",
+  "q9_outcome_acl_v4_s2029",
+  "q9_cvc_acl_v4_s2029",
+  "q9_cvc_nogate_acl_v4",
+  "q9_cvc_norisk_acl_v4"
  ],
  "split_integrity": {
   "checked_utc": "2026-12-15T08:09:38Z",
@@ -5319,17 +5325,20 @@
   "ledger_sha256": "bd398cc5bc5468ac2dbfbcd7ce9d8d0ce0e19fb3b6db1749f0528486b5de900c",
   "rows": 90,
   "ablations": {
-   "status": "CONDITION_NOT_MET",
+   "status": "QUEUED_AFTER_SEEDS",
    "evidence": "a1d1d7bc8e812ed3de33afc61f612d6cf18e38f30f4ae8f50871771fa0d9b911",
-   "reason": "Qwen first-seed BAcc falls vs v3, checklist F1 and V–VI sensitivity fall vs Outcome"
+   "reason": "Qwen first-seed BAcc falls vs v3, checklist F1 and V–VI sensitivity fall vs Outcome",
+   "instruction": "FEEDBACK/005 Stage C fallback"
   },
   "requested_seed_check": true,
   "seed_gate": {
-   "status": "HELD",
+   "status": "RELEASED",
    "until": "TASK-006 branch selection",
    "controller": "ca00062",
    "feedback_sha256": "0725e4af6133c3e1a18aab0a26e9fe3a041da1837ec0b47308c8b830f72d9d3c",
-   "task_sha256": "4c28ab29c8d31b4615a52dc143acadbe25f547098c356917c1538b80e650884d"
+   "task_sha256": "4c28ab29c8d31b4615a52dc143acadbe25f547098c356917c1538b80e650884d",
+   "version": "v4",
+   "evidence": "f08b6ab73538bb7980f8b80560fd0edc5714b1d556e4099a46ee47c189881e15"
   },
   "primary_outputs": {
    "ledger": "97c0ffabe17530b1a815dda209e57bc879ab4a5e7016d576759d2738351b661a",
@@ -5378,6 +5387,16 @@
     "receipts": "905c39512f1898894d89453b7c0d067f5a3fd12e854a34b665876a0bdf4ff69c",
     "file": "/225045038/CausalDDx/outputs/v5/calibration/mg4.json"
    }
-  }
+  },
+  "verification": {
+   "passed": false,
+   "failed": [
+    "q9/IU-Xray",
+    "mg4/Derm7pt"
+   ],
+   "sha256": "f08b6ab73538bb7980f8b80560fd0edc5714b1d556e4099a46ee47c189881e15"
+  },
+  "selected": "v4",
+  "branch": 2
  }
 }
