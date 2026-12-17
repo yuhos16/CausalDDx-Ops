@@ -51,3 +51,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## q9_cvc_acl_v4 step=400 elapsed=1.173h · 2026-12-17T05:23:31Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 400/600 updates. Elapsed time is 4222.3 seconds. Training accuracy averaged 81.67%, validity 100.00% and update time 9.58 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## Audit q9_cvc_acl_v4 training through step 400 · 2026-12-17T05:25:20Z
+
+Across 102,400 training responses all 46 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.3960 and +0.4218, a gap of 0.0258. These on-policy responses did not meet all three original training checks at step 400. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
