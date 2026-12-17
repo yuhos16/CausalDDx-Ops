@@ -611,3 +611,7 @@ Across 51,200 training responses all 19 identifiable repeated mentions received 
 ## q9_cvc_norisk_acl_v4 step=200 elapsed=0.659h · 2026-12-17T19:02:38Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 200/600 updates. Elapsed time is 2371.0 seconds. Training accuracy averaged 80.76%, validity 100.00% and update time 10.09 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## Reproduce the six locked training streams and verify split provenance · 2026-12-17T19:12:56Z
+
+All 56,351 training prompts map to their original 47,688 source records with the same dataset and ordered image paths. The 697 development records match the sealed parent fold. We found no shared question IDs, case IDs or normalized image paths across these two folds. Patient-level independence remains unverified. [Details](TASK-005_environment.md).

@@ -106,3 +106,22 @@ The norisk retry passed the original replay checks on all four pairs. Both maxim
 | Subset after first saved state | 1167.00 | 2.5933 | 100.00 | 87.72 | 81.1 | 81.1 | 80.7 | 81.0 | 93.1 | 95.0 | 95.1 | 94.8 |
 
 The subset is nested inside the retry. The values are provisional, with the endpoint clipped to the training timestamp in UTC. The final accounting will use nonoverlapping full-guard intervals. The monitor launcher returned 143 while its two child samplers kept recording. Archived the original manifest, marked the monitor interruption and moved sampling to a separate guarded session. The 1 s series ends the earlier segment at 18:48:20.287 and starts the next at 18:48:22.346 UTC. The training guard stayed live throughout. The 116-step prefix has SHA-256 6f343490265e4e50a256c78c78400f2d1733cb2036c8829bf38d8287e30461eb. The last durable step remains the value from the checkpoint publisher.
+
+## Reproduce the six locked training streams and verify split provenance · 2026-12-17T19:12:56Z
+
+All 56,351 training prompts map to their original 47,688 source records with the same dataset and ordered image paths. The 697 development records match the sealed parent fold. We found no shared question IDs, case IDs or normalized image paths across these two folds. Patient-level independence remains unverified.
+
+After excluding 279 source cases from the earlier candidate pool, the locked training and development folds have 48,496 and 1,066 distinct normalized paths. This check used only the parent and ACL training and validation manifests, the corresponding data and caches, and training histories. It does not address near-duplicate images or patient linkage. See [dataset inventory](../INVENTORY/DATASETS.md) for the separate image checks and exclusions. Both model caches match their own source fold in order.
+
+A fresh reconstruction of the 600-step schedule exactly reproduced the locked file. Each update draws 32 distinct training cases. The 19,200 draws cover 16,731 distinct prompts and 12,194 distinct cases. Repeated exposure across updates is intentional. The four policy ranks and eight continuations per prompt yield 153,600 responses per run. The reconstructed per-update hashes match all six archived seed 2027 histories for Outcome, v3 and v4 on Qwen and MedGemma.
+
+| Source | Draws | Percent of prompts |
+| --- | ---: | ---: |
+| Derm1M | 9600 | 50.00 |
+| Derm7pt | 4800 | 25.00 |
+| IU-Xray | 1200 | 6.25 |
+| SkinCon | 3600 | 18.75 |
+
+The schedule hash is 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be. The complete prompt order hash is 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Local source audit SHA-256 9ec9faa17453ee90cf5a03712d4d972b977411536212fd4903c29f75fda62003.
+
+We separately verified the previous 793 leaderboard rows, the two historical prefixes, seven archived final adapters and 1,075,200 training responses across completed v4 runs. There were no invalid structured first answers among the 274,057 clinical questions in these seven runs. The eighth run remains in progress. At step 200 its adapter, all four optimizer, RNG and pending queue shards, and prompt prefix were verified. The first-answer ledger is unchanged until its clinical evaluation.
