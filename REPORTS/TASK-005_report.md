@@ -261,3 +261,7 @@ Stage A searches each sign over 193 nonnegative offsets and 48 temperatures on t
 ## Reconcile vote shifts, ties and polarity shares · 2026-12-17T09:14:43Z
 
 The audit of both frozen votes reproduces all twenty same-policy accuracy changes. A tie change requires the selected label to have shared first place in the count. A lower-count change selects a label behind at least one other label. The latter group includes changes from a multiway tie to a less frequent label. [Details](TASK-005_vote_shifts.md).
+
+## Verify the four Fig. 2 scaling panels · 2026-12-17T09:14:46Z
+
+Both models and both test tasks are in the local Fig. 2. The accuracy panels show all three methods for the same 1,115 questions at each budget. The lower strips use the paired change against Outcome majority with pointwise 95% intervals. Differences from majority on the same CVC draws are available separately in the voting report. [Details](TASK-005_tts.md).

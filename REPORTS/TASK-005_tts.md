@@ -123,3 +123,26 @@ At N=16, mg4_cvc_acl_v4 with CVC-TTS scored Derm7pt 69.87% vs 69.62% for CVC maj
 The fitted weights were eta 0.5, gamma_min 0.25 and gamma_flip 0.5. The source of all test decisions is the frozen selection 7cfbfa2f8db6a99cb3f9fa649f849219f61bc0528ae33162a9a4f8f41eb7dcbb. The majority baseline uses the original Outcome seed 2027 draws. In both panels all-invalid groups are errors and retained. The intervals are descriptive paired percentile intervals. Individual sampled completions are never treated as independent questions. Negative verifier scores can occur on true claims. A nonzero sensitivity to a latent edit does not establish a causal clinical explanation.
 
 Aggregate SHA-256 2c4e47e680bc33e10cbd90ad31675985eaab7ab43bf5972b91df0b1afffa160e.
+
+## Verify the four Fig. 2 scaling panels · 2026-12-17T09:14:46Z
+
+Both models and both test tasks are in the local Fig. 2. The accuracy panels show all three methods for the same 1,115 questions at each budget. The lower strips use the paired change against Outcome majority with pointwise 95% intervals. Differences from majority on the same CVC draws are available separately in the voting report.
+
+| Model | Dataset | Method | N=1 | N=2 | N=4 | N=8 | N=16 | 16 minus 1 pp |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| qwen3_5_9b | Derm7pt | Outcome Maj | 73.42 | 73.42 | 74.43 | 75.19 | 74.68 | +1.27 |
+| qwen3_5_9b | Derm7pt | CVC Maj | 73.16 | 73.16 | 74.94 | 74.43 | 75.44 | +2.28 |
+| qwen3_5_9b | Derm7pt | CVC-TTS v4 | 73.16 | 74.18 | 75.44 | 74.94 | 75.19 | +2.03 |
+| qwen3_5_9b | MedThinkVQA | Outcome Maj | 42.92 | 42.92 | 43.61 | 43.89 | 43.47 | +0.56 |
+| qwen3_5_9b | MedThinkVQA | CVC Maj | 44.58 | 44.58 | 45.28 | 45.00 | 44.86 | +0.28 |
+| qwen3_5_9b | MedThinkVQA | CVC-TTS v4 | 44.58 | 44.17 | 45.42 | 45.00 | 44.86 | +0.28 |
+| medgemma_4b | Derm7pt | Outcome Maj | 69.11 | 69.11 | 70.38 | 70.13 | 69.62 | +0.51 |
+| medgemma_4b | Derm7pt | CVC Maj | 69.37 | 69.37 | 69.37 | 70.13 | 69.62 | +0.25 |
+| medgemma_4b | Derm7pt | CVC-TTS v4 | 69.37 | 68.35 | 68.86 | 69.62 | 69.87 | +0.51 |
+| medgemma_4b | MedThinkVQA | Outcome Maj | 43.33 | 43.33 | 45.00 | 45.14 | 44.31 | +0.97 |
+| medgemma_4b | MedThinkVQA | CVC Maj | 44.72 | 44.72 | 44.58 | 44.44 | 44.58 | -0.14 |
+| medgemma_4b | MedThinkVQA | CVC-TTS v4 | 44.72 | 44.58 | 44.86 | 44.86 | 44.72 | +0.00 |
+
+Local PDF /225045038/CausalDDx/outputs/v4/fig2_scaling.pdf with SHA-256 71a59c9b49c18fd8c47d02351f9c4e1e2b52c4ea48d34929dd94ec969504d109.
+
+Local PNG /225045038/CausalDDx/outputs/v4/fig2_scaling.png with SHA-256 6682450be22fc3b8364a2bc5803c7e3e0f4a8eaeb525a2ab253e9eade1bfda2f.
