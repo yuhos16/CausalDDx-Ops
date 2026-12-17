@@ -131,3 +131,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Audit mg4_cvc_acl_v4 training through step 200 · 2026-12-17T06:46:01Z
 
 Across 51,200 training responses all 60 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.2215 and +0.2854, a gap of 0.0639. These on-policy responses did not meet all three original training checks at step 200. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
+
+## Compare training claim mix for mg4 through step 200 · 2026-12-17T06:57:32Z
+
+Across the first 200 matched updates of mg4_cvc_acl_v4, the frozen v4 rule rewarded 315/1,740 (18.10%) of contradicted present claims in archived v3 responses and 318/1,542 (20.62%) in the new responses. SkinCon contributed 158 of the 318 rewarded v4 errors, with 158/336 (47.02%) within its own stratum. [Details](TASK-005_drift.md).
