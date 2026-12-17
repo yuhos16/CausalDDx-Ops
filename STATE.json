@@ -23,7 +23,7 @@
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": null,
- "last_updated_utc": "2026-12-17T06:07:40Z",
+ "last_updated_utc": "2026-12-17T06:10:56Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1652,11 +1652,15 @@
   }
  },
  "next_runs": [
-  "q9_cvc_acl_v4",
-  "mg4_cvc_acl_v4",
-  "conditional surgical removals",
-  "CVC-TTS v4",
-  "matched Qwen seeds 2028 and 2029"
+  "d7_clinical_mg4_cvc_acl_v4",
+  "d7_v4_draw_q9_cvc_acl_v4",
+  "d7_v4_draw_mg4_cvc_acl_v4",
+  "d7_vote_q9_cvc_acl_v4",
+  "d7_vote_mg4_cvc_acl_v4",
+  "q9_outcome_acl_v4_s2028",
+  "q9_cvc_acl_v4_s2028",
+  "q9_outcome_acl_v4_s2029",
+  "q9_cvc_acl_v4_s2029"
  ],
  "split_integrity": {
   "checked_utc": "2026-12-15T08:09:38Z",
@@ -5179,6 +5183,12 @@
    "to_utc": null
   },
   "ledger_sha256": "6b4fa6c09546685a629eca85146833fa118bce4f340fab183cbf939c691ea292",
-  "rows": 25
+  "rows": 25,
+  "ablations": {
+   "status": "CONDITION_NOT_MET",
+   "evidence": "a1d1d7bc8e812ed3de33afc61f612d6cf18e38f30f4ae8f50871771fa0d9b911",
+   "reason": "Qwen first-seed BAcc falls vs v3, checklist F1 and V–VI sensitivity fall vs Outcome"
+  },
+  "requested_seed_check": true
  }
 }

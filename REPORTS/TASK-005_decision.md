@@ -1,0 +1,27 @@
+# TASK-005 · Qwen meets the parsing target and improves Joint with mixed clinical results
+
+## Qwen meets the parsing target and improves Joint with mixed clinical results · 2026-12-17T06:10:56Z
+
+The 2027 Qwen comparison is mixed. Joint improved from 162 with Outcome and 189 with v3 to 218 of 395. Melanoma recall increased to 62.38%. Balanced accuracy rose 3.53 points against Outcome and fell 2.49 against v3. Checklist F1 fell 4.22 points against Outcome. True-present coverage remains 70/699, against 222 and 63. The TASK-005 condition of clean gains over both controls is unmet. Hold the two removal experiments. Continue MedGemma, both development-calibrated TTS curves and the explicitly requested paired seeds.
+
+| Panel | Measure | Outcome % | v3 % | v4 % | vs Outcome pp | vs v3 pp |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | bacc | 57.20 | 63.22 | 60.73 | +3.53 | -2.49 |
+| Derm7pt | macro_f1 | 55.76 | 61.41 | 58.18 | +2.43 | -3.23 |
+| Derm7pt | mal_sens | 60.40 | 56.44 | 62.38 | +1.98 | +5.94 |
+| Derm7pt_findings | pos_f1 | 61.98 | 57.31 | 57.75 | -4.22 | +0.44 |
+| Derm7pt_findings | neg_spec | 89.21 | 93.71 | 93.42 | +4.21 | -0.29 |
+| SkinCon | pos_f1 | 62.85 | 62.18 | 62.85 | +0.01 | +0.67 |
+| SkinCon_unseen | pos_f1 | 28.28 | 31.63 | 29.01 | +0.73 | -2.62 |
+| DDI | bacc | 64.85 | 62.75 | 64.95 | +0.10 | +2.20 |
+| DDI | mal_sens | 71.35 | 69.01 | 67.84 | -3.51 | -1.17 |
+| DDI-V-VI | mal_sens | 58.33 | 54.17 | 50.00 | -8.33 | -4.17 |
+| Fitzpatrick17k | bacc | 77.67 | 78.93 | 78.27 | +0.60 | -0.67 |
+| MedThinkVQA | acc | 43.33 | 45.14 | 45.14 | +1.81 | +0.00 |
+| IU-Xray | pos_f1 | 86.02 | 86.02 | 86.02 | +0.00 | +0.00 |
+
+The 24 missed malignant V–VI lesions among 48 compare with 20 for Outcome and 22 for v3. The change in V–VI sensitivity versus Outcome was −8.33 points with a paired 95% interval of [−20.00, +2.50]. All 39,151 first structured questions parsed. No closed retries were necessary. Confidence intervals for other measures appear in the [matched report](TASK-005_matched.md). These are descriptive benchmark comparisons.
+
+The charged reward balanced on the v4 training stream (0.0114 truthful mean gap). However, 565/2,019 contradicted positive claims earned a positive reward versus 647/2,737 after rescoring v3. SkinCon accounted for 428 of these 565 errors. The reward threshold was fitted only on v3 receipts and remains unchanged. The controller's assumption of complete recovery does not hold on this seed.
+
+Independent replay verified the 56 generated shards, 78,302 primary responses, 395 diagnosis traces and all 25 new rows. The original 578 rows remain byte-identical. The current CSV SHA-256 is 6b4fa6c09546685a629eca85146833fa118bce4f340fab183cbf939c691ea292.

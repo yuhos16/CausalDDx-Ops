@@ -91,3 +91,7 @@ The 70-hour guard registered mg4_cvc_acl_v4 at 2026-12-17T06:07:23.390254+00:00.
 ## Pair first answers and diagnostic evidence for q9_cvc_acl_v4 · 2026-12-17T06:07:40Z
 
 The q9_cvc_acl_v4 first answer audit measured Joint 218/395 and true present 70/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-005_matched.md).
+
+## Qwen meets the parsing target and improves Joint with mixed clinical results · 2026-12-17T06:10:56Z
+
+The 2027 Qwen comparison is mixed. Joint improved from 162 with Outcome and 189 with v3 to 218 of 395. Melanoma recall increased to 62.38%. Balanced accuracy rose 3.53 points against Outcome and fell 2.49 against v3. Checklist F1 fell 4.22 points against Outcome. True-present coverage remains 70/699, against 222 and 63. The TASK-005 condition of clean gains over both controls is unmet. Hold the two removal experiments. Continue MedGemma, both development-calibrated TTS curves and the explicitly requested paired seeds. [Details](TASK-005_decision.md).
