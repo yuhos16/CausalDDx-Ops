@@ -219,3 +219,7 @@ The mg4_cvc_acl_v4 fit used only development responses, with all 11,152 candidat
 ## Start q9_cvc_acl_v4 vote evaluation · 2026-12-17T08:13:01Z
 
 All eight evaluation ranks are launching for qwen3_5_9b with 16 nested stochastic continuations for each of 720 MedThinkVQA and 395 Derm7pt questions. Conditional retries are disabled for the stochastic samples. Prefix IDs and sampled token IDs stay local for independent verification. [Details](TASK-005_tts.md).
+
+## Verify primary table, figures and both 2027 ledgers · 2026-12-17T08:13:19Z
+
+Repaired the PDF check by parsing table rows alone. All 162 printed metric values now match the source in order. Both 2027 primary policies passed a separate replay of 50 new rows, 112 generation shards, 156,604 first responses across two styles and 790 diagnostic traces. The 578 earlier rows retained their exact bytes. [Details](TASK-005_clinical.md).

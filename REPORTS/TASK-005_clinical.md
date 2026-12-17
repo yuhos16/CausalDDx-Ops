@@ -133,3 +133,19 @@ The clinical matrix scores seven Derm7pt criteria separately from diagnosis. IU-
 | V–VI | 207 | 16 | 32 | 0 | 36 | 123 | 0 | 33.33 | 77.36 |
 
 Invalid responses are recorded separately. They reduce recall in the corresponding class. An explicit false negative is a malignant case assigned the benign label. The 207 V–VI cases form the prespecified subgroup. The two other strata are descriptive.
+
+## Verify primary table, figures and both 2027 ledgers · 2026-12-17T08:13:19Z
+
+Repaired the PDF check by parsing table rows alone. All 162 printed metric values now match the source in order. Both 2027 primary policies passed a separate replay of 50 new rows, 112 generation shards, 156,604 first responses across two styles and 790 diagnostic traces. The 578 earlier rows retained their exact bytes.
+
+The MedGemma repetition collapse reversed on the fixed 395 diagnostic cases. Repeated responses dropped from 395 to one. Joint increased from zero to 102, including 57 with positive support. This remained below the 144 total for Outcome. The positive subset increased from 27 for Outcome to 57 for v4. Free-response positive coverage increased from 47 to 150 of 699 relative to v3. SkinCon F1 declined to 49.82% from 52.90% for v3 and 59.97% for Outcome. Unseen F1 fell to 10.61%. DDI V–VI malignant recall declined from 37.50% to 33.33%. The decline in positive detection outside the diagnostic trace is an important limitation.
+
+The primary table and charts are local, with no weights, images, case records or PDFs in Git.
+
+| Local artifact | SHA-256 |
+| --- | ---: |
+| /225045038/CausalDDx/outputs/v4/tables/primary.tex | 13ada292f1c47fb4be9a485e894b87214ea8ad3e503df4dbd533163356e9980e |
+| /225045038/CausalDDx/outputs/v4/tables/tab_primary.pdf | 15c56f901f3e32eb0d7f3a0820845358df6335af828a43afe5683244434d2d52 |
+| /225045038/CausalDDx/outputs/v4/figures/clinical.pdf | ac1aa1065bada4dc63cf0c1c0dec931f69ab8c6552cff97bd27c6c75a2d6eb02 |
+| /225045038/CausalDDx/outputs/v4/figures/joint.pdf | 3bbe531540b5eda4adb88eb565bfd336c1ad5c2f68ae618857f4d18ddcd822fb |
+| /225045038/CausalDDx/outputs/v4/ledger_primary.json | 97c0ffabe17530b1a815dda209e57bc879ab4a5e7016d576759d2738351b661a |
