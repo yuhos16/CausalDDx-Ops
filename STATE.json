@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_nogate_acl_v4/step_0000600",
-"last_updated_utc": "2026-12-17T18:05:31Z",
+"last_updated_utc": "2026-12-17T18:05:47Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1598,7 +1598,7 @@
 "id": "TASK-005",
 "status": "IN_PROGRESS",
 "started_utc": "2026-12-17T04:00:30Z",
-"phase": "Resume incomplete clinical evaluation",
+"phase": "Full clinical evaluation",
 "file": "TASKS/005_v4_balanced_credit_and_tts_fix.md",
 "report": "REPORTS/TASK-005_report.md"
 },

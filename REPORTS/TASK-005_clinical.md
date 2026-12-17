@@ -423,3 +423,9 @@ Invalid responses are recorded separately. They reduce recall in the correspondi
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately.
 
 The 70-hour guard is d7_clinical_q9_cvc_nogate_acl_v4. Adapter SHA-256 is e75b3478dddc78934ac7b040e3e68573ebc63b3db18e191125f6fead14aff388.
+
+## Start q9_cvc_nogate_acl_v4 clinical evaluation · 2026-12-17T18:05:47Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately.
+
+The 70-hour guard is d7_clinical_q9_cvc_nogate_acl_v4. Adapter SHA-256 is e75b3478dddc78934ac7b040e3e68573ebc63b3db18e191125f6fead14aff388.
