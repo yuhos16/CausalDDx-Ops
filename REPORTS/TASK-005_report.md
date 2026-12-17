@@ -7,3 +7,7 @@ The executor has read Feedback 004 and Task 005 at 2dc481b. The first step repla
 ## Verify the training-only input path and both v3 receipt streams · 2026-12-17T04:07:01Z
 
 The receipt profiler verified both v3 training hashes. The environment wrapper had reset the Python path and corpus selection. Passing the environment after the guard fixed both errors. No optimizer or evaluation was started before validation. [Details](TASK-005_v4_calibration.md).
+
+## Pass both polarity gates on the two v3 training streams · 2026-12-17T04:12:06Z
+
+Both backbones passed. Under the actual repeated-concept penalty, truthful present and absent means were +0.39983 and +0.40015 for Qwen and +0.28474 and +0.27122 for MedGemma. The ground truth comes only from the 56,351-prompt training split. All 4,800 rank receipts matched their archived hashes and training orders. No clinical evaluation or development scores entered the fit. [Details](TASK-005_v4_calibration.md).

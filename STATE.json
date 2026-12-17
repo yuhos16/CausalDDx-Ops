@@ -23,7 +23,7 @@
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": null,
- "last_updated_utc": "2026-12-17T04:07:01Z",
+ "last_updated_utc": "2026-12-17T04:12:06Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1598,7 +1598,7 @@
    "id": "TASK-005",
    "status": "IN_PROGRESS",
    "started_utc": "2026-12-17T04:00:30Z",
-   "phase": "Training-only calibration and duplicate penalties",
+   "phase": "Matched GRPO with first-mention polarity calibration",
    "file": "TASKS/005_v4_balanced_credit_and_tts_fix.md",
    "report": "REPORTS/TASK-005_report.md"
   }
@@ -5015,6 +5015,48 @@
   "base_rows": 578,
   "ledger_prefix_sha256": "c20eef76da55e8a042470c73c645b9819897435bfac6b344b12ad8538fd3dacf",
   "base_code": "5b4a6d116c244e7c0595cfa7396a9ff9b9a7a7c8",
-  "runs": {}
+  "runs": {},
+  "calibration": {
+   "q9": {
+    "file": "/225045038/CausalDDx/outputs/v4/calibration/q9.json",
+    "sha256": "de2a08278787e1d6b53b79d4fa2306b96ec6c5c8f8b715c14dea256bb3c3b844",
+    "run": "q9_cvc_acl_v3",
+    "params": {
+     "present": {
+      "delta": 0.328125,
+      "tau": 1.0
+     },
+     "absent": {
+      "delta": 0.890625,
+      "tau": 5.0
+     }
+    },
+    "receipts": "df744cc4abcd728fe433dfd4f88d86eaefdc6ba18f62d929b8ecc0a6a4c4ef91",
+    "passed": true
+   },
+   "mg4": {
+    "file": "/225045038/CausalDDx/outputs/v4/calibration/mg4.json",
+    "sha256": "6fb926d126d0a3d24f4785af20d3dff520d6d11e28b9c5f52dba199068534b74",
+    "run": "mg4_cvc_acl_v3",
+    "params": {
+     "present": {
+      "delta": 0.765625,
+      "tau": 0.5
+     },
+     "absent": {
+      "delta": 1.546875,
+      "tau": 1.875
+     }
+    },
+    "receipts": "905c39512f1898894d89453b7c0d067f5a3fd12e854a34b665876a0bdf4ff69c",
+    "passed": true
+   }
+  },
+  "plan_sha256": "4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be",
+  "seeds": [
+   2027,
+   2028,
+   2029
+  ]
  }
 }
