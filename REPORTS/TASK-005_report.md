@@ -381,3 +381,7 @@ Across 153,600 training responses all 70 identifiable repeated mentions received
 ## Verify q9_cvc_acl_v4_s2028 clinical endpoints · 2026-12-17T12:47:01Z
 
 The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 seed=2028 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-005_clinical.md).
+
+## Start q9_outcome_acl_v4_s2029 · 2026-12-17T12:47:17Z
+
+The 70-hour guard registered q9_outcome_acl_v4_s2029 at 2026-12-17T12:47:15.111169+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2029. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3. [Details](TASK-005_training.md).
