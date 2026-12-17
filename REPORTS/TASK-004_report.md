@@ -1129,3 +1129,7 @@ The final numerical audit passed on the calibrated matrix. It reconciled 340 new
 ## Reproduce controlled qualitative flips and verify local Fig. 4 · 2026-12-17T02:53:13Z
 
 The blind sweep evaluated all eligible controls before the independent label join. Both selected illustrations reproduced in a batch of three. The masks and original images stay on the host. [Details](TASK-004_exp4_examples.md).
+
+## Audit eight-card utilization through 2026-12-17T02:59Z · 2026-12-17T02:59:05Z
+
+On all eight cards the latest time-weighted hour spans 66.94–70.03% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 61.19%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 4528.55 s on GPU 0, from 2026-12-17T00:17:35Z through 2026-12-17T01:33:03Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-004_gpu.md).
