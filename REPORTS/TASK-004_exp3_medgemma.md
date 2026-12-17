@@ -298,3 +298,14 @@ These diagnostics are training means.
 SkinCon development accuracy was 87.62%, positive F1 86.67% and negative specificity 87.43% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 45.98% and negative specificity was 92.09% on 1,274 decisions from 182 cases, with 0 unparsed.
 
 Verified local step 37 at `/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000037`.
+
+## Record the local pause wrapper error after step 37 · 2026-12-17T00:29:00Z
+
+The local orchestration wrapper failed its optional hold branch after a successful checkpoint. The four generation ranks and trainer returned zero. The guard and synchronized training state both show CHECKPOINTED at update 37. The local indentation is corrected. Verification of the queued rollout precedes resumption.
+
+~~~
+  File "<stdin>", line 10
+    print('Planned MedGemma pause before changing placement. End the initial segment before scoring.')
+    ^
+IndentationError: expected an indented block after 'if' statement on line 9
+~~~

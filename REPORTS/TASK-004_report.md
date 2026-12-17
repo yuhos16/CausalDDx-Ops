@@ -983,3 +983,7 @@ Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at 
 ## mg4_cvc_acl_v3 step=37 elapsed=0.176h · 2026-12-17T00:28:37Z
 
 Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 37/600. Peak policy memory reached 32.40 GiB on the reported rank. Elapsed time is 632.9 seconds. The run has sampled 1,184 prompts and 9,472 trajectories. SFT adapter SHA-256 is 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Prompt order SHA-256 is 3c9fd27d23ce1cc50754afba652a1931993f07cbb437cf474bee1e7c02528402. All four queued rollouts are saved. [Details](TASK-004_exp3_medgemma.md).
+
+## Record the local pause wrapper error after step 37 · 2026-12-17T00:29:00Z
+
+The local orchestration wrapper failed its optional hold branch after a successful checkpoint. The four generation ranks and trainer returned zero. The guard and synchronized training state both show CHECKPOINTED at update 37. The local indentation is corrected. Verification of the queued rollout precedes resumption. [Details](TASK-004_exp3_medgemma.md).
