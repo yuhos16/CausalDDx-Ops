@@ -1023,3 +1023,9 @@ The 24 Qwen clinical comparisons all reproduce their original first-answer estim
 ## Audit eight-card utilization through 2026-12-17T01:17Z · 2026-12-17T01:17:48Z
 
 On all eight cards the latest time-weighted hour spans 63.29–76.73% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 61.19%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 3614.65 s on GPU 0, from 2026-12-17T00:17:35Z through 2026-12-17T01:17:49Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-004_gpu.md).
+
+## Reconcile the archived filtered run with its stop record · 2026-12-17T01:25:58Z
+
+The top-level stop record and the filtered campaign have marked the old sensitivity run as retired since the pivot. One nested training summary still displayed its previous in-progress snapshot from step 600. I moved that audit under earlier_audit and recorded the actual final files from step 799. The training guard confirms SIGTERM, zero trainer exit, four queued shards, four RNG files and four optimizer shards. Both the parent campaign and the nested run prohibit resumption. The next-run list now follows the remaining ACL stages.
+
+Only file metadata and hashes were read. No filtered training, model replay or evaluation was started. The calibrated MedGemma run continues independently.
