@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000600",
-  "last_updated_utc": "2026-12-17T02:43:11Z",
+  "last_updated_utc": "2026-12-17T02:45:21Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -4908,6 +4908,13 @@
         "fig3_medgemma": "440b1b755db1643f47f66fcf8cd21bf6c64f3b2b5e42206a66dd6f5beb3d3516",
         "figs1_clinical": "86c3e577e40fb16103d9388b52d308b0d3bc227a2e1dc331122651b6c47052a1"
       }
+    },
+    "repetition": {
+      "local": "/225045038/CausalDDx/outputs/acl_paper/repetition.json",
+      "sha256": "9b8a75cb716dd96ecd087ff509d27cf0ce6a2d27e847595f6531fcf671a00348",
+      "medgemma_repeated": 395,
+      "medgemma_extra_positive": 7945,
+      "medgemma_extra_count": 8182
     }
   }
 }

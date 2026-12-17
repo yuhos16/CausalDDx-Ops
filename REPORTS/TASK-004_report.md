@@ -1117,3 +1117,7 @@ Figures 2, 3 and S1 can be regenerated from the two repositories with Python, Ma
 ## Reconcile the original and calibrated experiment matrix references · 2026-12-17T02:43:11Z
 
 The ledger audit passed on the current matrix. The final report preview then caught an outdated pointer in STATE. It still named the design before Feedback 003. The preview stopped at the following assertion. [Details](TASK-004_exp2_policies.md).
+
+## Measure duplicate process credit within diagnostic answers · 2026-12-17T02:45:21Z
+
+Each of 395 MedGemma CVC answers repeated one signed finding and had fewer than three distinct signed claims. None of the 395 Outcome answers did. This explains why the three-finding joint measure is zero for MedGemma CVC. During training 7,945 of 8,182 extra occurrences received positive process credit. Of 540 extra occurrences contradicted by training annotations, 434 received positive process credit. These figures describe an association. They cannot identify the cause of repetition. [Details](TASK-004_diagnostic_observations.md).
