@@ -1065,3 +1065,7 @@ The MedGemma-4B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated re
 ## Paired DDI errors for MedGemma-4B · 2026-12-17T02:08:24Z
 
 On the 171 malignant DDI images, MedGemma-4B CVC corrected 16 Outcome-GRPO errors and lost 9 previously correct decisions. The corresponding counts in V–VI were 4 and 4 of 48. The difference in recall changes between V–VI and I–IV was -5.69 [-18.90, +7.27] percentage points. [Details](TASK-004_ddi_pairs.md).
+
+## Derm7pt diagnosis trace audit for mg4 · 2026-12-17T02:08:29Z
+
+The medgemma_4b CVC policy asserted 706 correct distinct findings out of 2,765 possible in the 395 first-pass Derm7pt diagnosis traces. The difference against Outcome-GRPO was -8.57 [-9.55, -7.59] percentage points with a 95% paired interval. The joint diagnosis and three-finding difference was -36.46 [-41.01, -31.90] points. [Details](TASK-004_diagnostic_observations.md).
