@@ -22,8 +22,8 @@
  ],
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
- "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v4_s2028/step_0000200",
- "last_updated_utc": "2026-12-17T09:44:03Z",
+ "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v4_s2028/step_0000400",
+ "last_updated_utc": "2026-12-17T10:06:51Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1613,7 +1613,7 @@
   }
  ],
  "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
- "last_step": 200,
+ "last_step": 400,
  "current_run": "q9_outcome_acl_v4_s2028",
  "gpu_audit": {
   "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -5264,18 +5264,18 @@
     "training_code": "2fe77bf45b8cb122df10019c4e86af46200457ce",
     "guard": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v4_s2028/RESUME_STATE.json",
     "started_utc": "2026-12-17T09:15:51.045383+00:00",
-    "revision": "1d4856910225b50e9ec6f2ada8df88d3b1bafacc",
+    "revision": "75031856186c1c2a32cb629bc6a56b8b2bb53cd1",
     "status": "RUNNING",
     "mode": "outcome",
     "model": "qwen3_5_9b",
     "seed": 2028,
     "initial_adapter": "58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd",
-    "last_step": 200,
-    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v4_s2028/step_0000200",
-    "adapter_sha256": "c1ebeedafcbdd844fb3bdf4c60eb84c8a3f843bcc73fee3793aaf01e77106410",
-    "state_sha256": "7df310b6285c969c406782daf854f4d14ae5f11cc15b6a37d81394d7f332fd08",
-    "prompt_sequence": "7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768",
-    "elapsed_s": 1622.6598770041019
+    "last_step": 400,
+    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v4_s2028/step_0000400",
+    "adapter_sha256": "bfda93378e8a30da716f814a7104278cc067699ba7e3312d2624e5c65f92d1f6",
+    "state_sha256": "f39cffeec67d628c859b666eaa709948004ce99f3f9d0980f88aec199486b49b",
+    "prompt_sequence": "4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7",
+    "elapsed_s": 3042.8958036061376
    }
   },
   "calibration": {
