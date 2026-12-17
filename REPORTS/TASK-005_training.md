@@ -371,3 +371,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 The order digest is 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. The adapter digest is e75b3478dddc78934ac7b040e3e68573ebc63b3db18e191125f6fead14aff388. Local checkpoint /225045038/CausalDDx/checkpoints/q9_cvc_nogate_acl_v4/step_0000600.
 
 Development F1 and specificity are 88.22% and 89.71% on 323 SkinCon decisions and 59.44% and 93.16% on 1,274 checklist decisions. The terminal step is fixed.
+
+## Start q9_cvc_norisk_acl_v4 · 2026-12-17T18:13:18Z
+
+The 70-hour guard registered q9_cvc_norisk_acl_v4 at 2026-12-17T18:13:15.303394+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3.
