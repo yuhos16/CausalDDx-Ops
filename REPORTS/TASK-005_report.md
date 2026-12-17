@@ -309,3 +309,7 @@ The current on-disk progress script and all dependent runners pass bash syntax c
 ## Start q9_outcome_acl_v4_s2028 clinical evaluation · 2026-12-17T10:34:11Z
 
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-005_clinical.md).
+
+## Verify q9_outcome_acl_v4_s2028 clinical endpoints · 2026-12-17T10:53:33Z
+
+The Qwen3.5-9B Outcome-GRPO 600 seed=2028 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-005_clinical.md).
