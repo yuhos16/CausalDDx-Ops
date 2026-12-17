@@ -183,3 +183,7 @@ Across 153,600 training responses all 204 identifiable repeated mentions receive
 ## Compare training claim mix for mg4 through step 600 · 2026-12-17T07:48:00Z
 
 Across the first 600 matched updates of mg4_cvc_acl_v4, the frozen v4 rule rewarded 992/4,547 (21.82%) of contradicted present claims in archived v3 responses and 1,033/4,697 (21.99%) in the new responses. SkinCon contributed 515 of the 1,033 rewarded v4 errors, with 515/1,036 (49.71%) within its own stratum. [Details](TASK-005_drift.md).
+
+## Verify mg4_cvc_acl_v4 clinical endpoints · 2026-12-17T08:01:12Z
+
+The MedGemma-4B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-005_clinical.md).

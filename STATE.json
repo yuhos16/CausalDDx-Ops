@@ -23,7 +23,7 @@
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000600",
- "last_updated_utc": "2026-12-17T07:48:00Z",
+ "last_updated_utc": "2026-12-17T08:01:12Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -5166,7 +5166,33 @@
     },
     "finished_utc": "2026-12-17T07:47:10.124299+00:00",
     "train_sha256": "5697d0200b603eb6e25fbc2ca735f8b128aefaf94df07ff6a82aec8b838ba09b",
-    "clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_mg4_cvc_acl_v4/RESUME_STATE.json"
+    "clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_mg4_cvc_acl_v4/RESUME_STATE.json",
+    "clinical": {
+     "rows": 24,
+     "predictions": 78302,
+     "prediction_shards": 56,
+     "direct_retries": 0,
+     "root": "/225045038/CausalDDx/outputs/mg4_cvc_acl_v4_eval/medgemma_4b",
+     "unparsed": {
+      "Derm7pt": 0,
+      "Derm7pt_findings": 0,
+      "SkinCon": 0,
+      "DDI": 0,
+      "Fitzpatrick17k": 0,
+      "MedThinkVQA": 0,
+      "IU-Xray": 0,
+      "DDI-V-VI": 0
+     },
+     "structured_within_limit": true,
+     "hash": "ed102825389db748bfcc0c48e553fa8c60dc6035646412400f675ac43c638a08",
+     "method": "CausalDDx (CVC-GRPO) 600",
+     "ddi_malignant": {
+      "all_explicit_fn": 77,
+      "all_invalid": 0,
+      "vvi_explicit_fn": 32,
+      "vvi_invalid": 0
+     }
+    }
    }
   },
   "calibration": {
@@ -5229,8 +5255,8 @@
    "from_utc": "2026-12-17T06:58:34Z",
    "to_utc": "2026-12-17T07:15:58Z"
   },
-  "ledger_sha256": "6b4fa6c09546685a629eca85146833fa118bce4f340fab183cbf939c691ea292",
-  "rows": 25,
+  "ledger_sha256": "04dfe2a742ff00b58666c4c0b811b6133b218d027931806f928cab7bd3b249dc",
+  "rows": 49,
   "ablations": {
    "status": "CONDITION_NOT_MET",
    "evidence": "a1d1d7bc8e812ed3de33afc61f612d6cf18e38f30f4ae8f50871771fa0d9b911",
