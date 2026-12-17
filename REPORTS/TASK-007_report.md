@@ -17,3 +17,7 @@ For Qwen and MedGemma report all first-answer endpoints, explicit evidence measu
 ## Pin six eligible fits and two pooled fallbacks · 2026-12-17T20:22:39Z
 
 The strict grid reproduced all six eligible sources and both zero-pair cells. Qwen uses its pooled training fit for IU-Xray. MedGemma uses its pooled fit for Derm7pt. Both use the pooled fit for Derm1M and unseen domains. We selected parameters exclusively on the archived v3 training labels. The v4 replay below did not change them. [Details](TASK-007_calibration.md).
+
+## Start q9_cvc_acl_v5 · 2026-12-17T20:22:58Z
+
+The 70-hour guard registered q9_cvc_acl_v5 at 2026-12-17T20:22:56.138616+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3. [Details](TASK-007_training.md).

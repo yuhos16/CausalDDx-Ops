@@ -23,7 +23,7 @@
 "active_task": "TASK-007",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": null,
-"last_updated_utc": "2026-12-17T20:22:39Z",
+"last_updated_utc": "2026-12-17T20:22:58Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1619,13 +1619,13 @@
 "status": "IN_PROGRESS",
 "file": "TASKS/007_v5_domain_adaptive_fallback_single_seed.md",
 "report": "REPORTS/TASK-007_report.md",
-"phase": "Verified strict training-only deployment",
+"phase": "Matched GRPO training",
 "started_utc": "2026-12-17T20:21:21Z"
 }
 ],
 "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
 "last_step": 0,
-"current_run": null,
+"current_run": "q9_cvc_acl_v5",
 "gpu_audit": {
 "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
 "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -1672,7 +1672,6 @@
 }
 },
 "next_runs": [
-"q9_cvc_acl_v5",
 "mg4_cvc_acl_v5"
 ],
 "split_integrity": {
@@ -5996,7 +5995,22 @@
 "seeds": [
 2027
 ],
-"runs": {},
+"runs": {
+"q9_cvc_acl_v5": {
+"training_code": "b4d88efe9fe45619cc4fe629c499d1f4f21adb0e",
+"guard": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v5/RESUME_STATE.json",
+"started_utc": "2026-12-17T20:22:56.138616+00:00",
+"revision": "b4d88efe9fe45619cc4fe629c499d1f4f21adb0e",
+"status": "RUNNING",
+"mode": "cvc",
+"model": "qwen3_5_9b",
+"seed": 2027,
+"initial_adapter": "58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd",
+"last_step": 0,
+"resume_checkpoint_path": null,
+"calibration": "e9d6b06f2668f3c05a74826f1cc57993b438d083ee0c5cca2d931ce3ed345dcb"
+}
+},
 "rows": 0,
 "base_rows": 818,
 "ledger_prefix_sha256": "b09dfa98b861bffeb80004b12a69642d29f2cc5739aeced0efff655f80e3ef7e",
