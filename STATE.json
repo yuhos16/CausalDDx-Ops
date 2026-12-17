@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_nogate_acl_v4/step_0000200",
-"last_updated_utc": "2026-12-17T16:48:52Z",
+"last_updated_utc": "2026-12-17T16:58:10Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -5575,14 +5575,14 @@
 ],
 "tts_protocol": "balanced-first-polarity-min-flip-v1",
 "gpu_activity": {
-"through": "2026-12-17T15:58:17Z",
+"through": "2026-12-17T16:58:11Z",
 "start": "2026-12-17T04:12:52Z",
 "longest_s": 566.46,
 "lowest_hour_pct": 60.835,
-"latest_hour_pct": 82.126,
-"mean_pct": "77.55–82.11",
+"latest_hour_pct": 75.946,
+"mean_pct": "77.54–81.72",
 "max_interval_s": 1.524,
-"sha256": "7ef74980ab89b8407fd5a81d086dc1e4db43abc2bf40cdf394093530a47dba40",
+"sha256": "52ff0f237cd8a63357aea1033372728021e70e2390a4f9fbe1be8e37527961b5",
 "sample_sources": "fine plus strictly interior independent readings in gaps exceeding 3 s",
 "raw_max_interval_s": 1.524,
 "additional_observations": 0,
