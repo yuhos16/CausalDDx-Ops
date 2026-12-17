@@ -393,3 +393,7 @@ The q9_cvc_acl_v4_s2028 first answer audit measured Joint 213/395 and true prese
 ## Flag the reversal in 2028 Derm7pt accuracy and recurring V–VI misses · 2026-12-17T12:49:46Z
 
 The 2028 pair changes the interpretation of the 2027 diagnostic gain. Derm7pt balanced accuracy increased by 3.53 points for 2027 but fell by 2.66 for 2028. The increase in checklist specificity, decline in checklist F1 and decline in DDI V–VI malignant sensitivity have repeated in both pairs observed so far. The third pair is in progress. No aggregate claim is locked from these two streams. [Details](TASK-005_decision.md).
+
+## q9_outcome_acl_v4_s2029 step=3 elapsed=0.061h · 2026-12-17T12:51:10Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 218.6 seconds. Training accuracy averaged 83.20%, validity 100.00% and update time 8.37 seconds. Peak policy allocation was 41.43 GiB. Status RUNNING. [Details](TASK-005_training.md).
