@@ -83,3 +83,7 @@ Across the first 600 matched updates of q9_cvc_acl_v4, the frozen v4 rule reward
 ## Verify q9_cvc_acl_v4 clinical endpoints · 2026-12-17T06:07:12Z
 
 The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-005_clinical.md).
+
+## Start mg4_cvc_acl_v4 · 2026-12-17T06:07:26Z
+
+The 70-hour guard registered mg4_cvc_acl_v4 at 2026-12-17T06:07:23.390254+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3. [Details](TASK-005_training.md).
