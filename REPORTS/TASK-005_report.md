@@ -453,3 +453,7 @@ On all eight cards the latest time-weighted hour spans 77.44–83.68% utilizatio
 ## Audit q9_cvc_acl_v4_s2029 training through step 200 · 2026-12-17T14:59:16Z
 
 Across 51,200 training responses all 22 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.3310 and +0.4108, a gap of 0.0798. These on-policy responses did not meet all three original training checks at step 200. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
+
+## q9_cvc_acl_v4_s2029 step=385 elapsed=1.117h · 2026-12-17T15:22:24Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 385/600 updates. Elapsed time is 4019.8 seconds. Training accuracy averaged 81.74%, validity 99.99% and update time 9.68 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-005_training.md).
