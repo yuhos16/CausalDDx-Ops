@@ -179,3 +179,7 @@ All eight evaluation ranks are launching for medgemma_4b at the 600-update endpo
 ## Audit mg4_cvc_acl_v4 training through step 600 · 2026-12-17T07:47:38Z
 
 Across 153,600 training responses all 204 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.3004 and +0.3299, a gap of 0.0295. These on-policy responses met all three original training checks at step 600. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
+
+## Compare training claim mix for mg4 through step 600 · 2026-12-17T07:48:00Z
+
+Across the first 600 matched updates of mg4_cvc_acl_v4, the frozen v4 rule rewarded 992/4,547 (21.82%) of contradicted present claims in archived v3 responses and 1,033/4,697 (21.99%) in the new responses. SkinCon contributed 515 of the 1,033 rewarded v4 errors, with 515/1,036 (49.71%) within its own stratum. [Details](TASK-005_drift.md).

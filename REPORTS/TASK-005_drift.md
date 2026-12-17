@@ -135,3 +135,37 @@ The two columns for rewarded errors display counts over contradicted claims of t
 | absent error | 690 | -0.5662 | -0.5660 | +0.0066 |
 
 Overlap uses one mean per shared training case, prompt format, concept, polarity and correctness stratum with first mentions only. Each key has equal weight. This changes the estimand from the overall occurrence-weighted fit. The comparison distinguishes changes in the set and frequency of generated claims from changes in scores for the same claims. No label from a development or test partition was used, and this analysis does not modify the fit. Matched schedule digest 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. Aggregate SHA-256 ef2797ef3e13829d85a4e444ce6fcd4b16730ba9f503c2b795f0f603a1b8e418.
+
+## Compare training claim mix for mg4 through step 600 · 2026-12-17T07:48:00Z
+
+Across the first 600 matched updates of mg4_cvc_acl_v4, the frozen v4 rule rewarded 992/4,547 (21.82%) of contradicted present claims in archived v3 responses and 1,033/4,697 (21.99%) in the new responses. SkinCon contributed 515 of the 1,033 rewarded v4 errors, with 515/1,036 (49.71%) within its own stratum.
+
+| Policy | Training prompt | Claims | Labeled | Extra | True + | True − | Rewarded + errors | Rewarded − errors | Mean true + | Mean true − | Process true + | Process true − |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| v3 rescored | diagnosis | 57600 | 55428 | 8203 | 4042 | 44712 | 362/2,271 (15.94%) | 970/4,403 (22.03%) | -0.0321 | +0.1943 | -0.0279 | +0.0529 |
+| v3 rescored | checklist | 19198 | 19198 | 0 | 2350 | 13448 | 119/1,119 (10.63%) | 240/2,281 (10.52%) | -0.0538 | -0.0647 | -0.0323 | -0.0546 |
+| v3 rescored | skin | 28804 | 28800 | 0 | 9118 | 18203 | 511/1,101 (46.41%) | 80/378 (21.16%) | +0.6084 | +0.4099 | +0.6065 | +0.4138 |
+| v3 rescored | risk | 60103 | 17781 | 1108 | 17781 | 0 | — | — | +0.1964 | — | +0.0474 | — |
+| v3 rescored | choice | 60695 | 23952 | 1434 | 23952 | 0 | — | — | +0.2427 | — | +0.0678 | — |
+| v3 rescored | disease | 37252 | 12632 | 1056 | 12632 | 0 | — | — | +0.4075 | — | +0.1394 | — |
+| v3 rescored | xray | 9600 | 9600 | 0 | 1223 | 8208 | 0/56 (0.00%) | 72/113 (63.72%) | +0.4099 | +0.9330 | +0.4057 | +0.9322 |
+| v3 rescored | All | 273252 | 167391 | 11801 | 71098 | 84571 | 992/4,547 (21.82%) | 1,362/7,175 (18.98%) | +0.2847 | +0.2712 | +0.1416 | +0.1989 |
+| v4 | diagnosis | 57598 | 51476 | 58 | 5172 | 39327 | 400/2,539 (15.75%) | 1,047/4,438 (23.59%) | -0.0149 | +0.3058 | -0.0143 | +0.0998 |
+| v4 | checklist | 19199 | 19194 | 0 | 2275 | 13498 | 118/1,067 (11.06%) | 232/2,354 (9.86%) | -0.0423 | -0.0675 | -0.0216 | -0.0569 |
+| v4 | skin | 28812 | 28805 | 0 | 9081 | 18271 | 515/1,036 (49.71%) | 80/417 (19.18%) | +0.6141 | +0.4044 | +0.6105 | +0.4081 |
+| v4 | risk | 61956 | 17780 | 65 | 17780 | 0 | — | — | +0.2192 | — | +0.0681 | — |
+| v4 | choice | 62303 | 23882 | 33 | 23882 | 0 | — | — | +0.2652 | — | +0.0890 | — |
+| v4 | disease | 38449 | 12496 | 48 | 12496 | 0 | — | — | +0.4365 | — | +0.1627 | — |
+| v4 | xray | 9602 | 9599 | 0 | 1210 | 8209 | 0/55 (0.00%) | 64/125 (51.20%) | +0.4216 | +0.9328 | +0.4176 | +0.9321 |
+| v4 | All | 277919 | 163232 | 204 | 71896 | 79305 | 1,033/4,697 (21.99%) | 1,423/7,334 (19.40%) | +0.3004 | +0.3299 | +0.1571 | +0.2303 |
+
+The two columns for rewarded errors display counts over contradicted claims of the respective sign. All claims come from the training stream on identical prompts and in the same order. Both columns use the same frozen v4 coefficients and charge every identifiable repeat −0.5. The older stream was rescored without changing its historical training. The last two columns isolate the additive process advantage per observation token after the group scaling. Cells with no annotated examples are undefined. Unlabeled claims do not become negatives.
+
+| Restricted overlap | Shared keys | v3 rescored | v4 | Mean absolute difference |
+| --- | ---: | ---: | ---: | ---: |
+| present correct | 13215 | +0.1066 | +0.1068 | +0.0063 |
+| present error | 685 | -0.6119 | -0.6126 | +0.0101 |
+| absent correct | 6261 | +0.2104 | +0.2102 | +0.0088 |
+| absent error | 800 | -0.5586 | -0.5584 | +0.0073 |
+
+Overlap uses one mean per shared training case, prompt format, concept, polarity and correctness stratum with first mentions only. Each key has equal weight. This changes the estimand from the overall occurrence-weighted fit. The comparison distinguishes changes in the set and frequency of generated claims from changes in scores for the same claims. No label from a development or test partition was used, and this analysis does not modify the fit. Matched schedule digest 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Aggregate SHA-256 840da1f22bebc2648a4de9466c758a70533967d3e177de7000f58fc999341527.
