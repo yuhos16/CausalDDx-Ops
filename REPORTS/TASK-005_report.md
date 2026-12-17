@@ -627,3 +627,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Audit q9_cvc_norisk_acl_v4 training through step 400 · 2026-12-17T19:34:47Z
 
 Across 102,400 training responses all 47 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.3916 and +0.4209, a gap of 0.0293. These on-policy responses met all three original training checks at step 400. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
+
+## Check development image identity against the evaluation inputs · 2026-12-17T19:44:25Z
+
+The 697 development questions used to fit voting weights refer to 1,066 distinct images. None share a path, file digest or decoded pixel digest with the 23,863 evaluation inputs screened. Of 780 candidate image pairs, 26 met the geometric support rule. This separate development check used no held-out answer labels. No model, threshold, voting weight or evaluation row was changed in this retrospective audit. The original split alone does not justify an unqualified leakage-free claim. [Details](TASK-005_environment.md).

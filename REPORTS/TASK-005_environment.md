@@ -125,3 +125,29 @@ A fresh reconstruction of the 600-step schedule exactly reproduced the locked fi
 The schedule hash is 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be. The complete prompt order hash is 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Local source audit SHA-256 9ec9faa17453ee90cf5a03712d4d972b977411536212fd4903c29f75fda62003.
 
 We separately verified the previous 793 leaderboard rows, the two historical prefixes, seven archived final adapters and 1,075,200 training responses across completed v4 runs. There were no invalid structured first answers among the 274,057 clinical questions in these seven runs. The eighth run remains in progress. At step 200 its adapter, all four optimizer, RNG and pending queue shards, and prompt prefix were verified. The first-answer ledger is unchanged until its clinical evaluation.
+
+## Check development image identity against the evaluation inputs · 2026-12-17T19:44:25Z
+
+The 697 development questions used to fit voting weights refer to 1,066 distinct images. None share a path, file digest or decoded pixel digest with the 23,863 evaluation inputs screened. Of 780 candidate image pairs, 26 met the geometric support rule. This separate development check used no held-out answer labels. No model, threshold, voting weight or evaluation row was changed in this retrospective audit. The original split alone does not justify an unqualified leakage-free claim.
+
+| Input source | Evaluation images | Min. distance | Dev images ≤8 | Hash pairs | Local pairs | Unique pairs | Orientations | Supported pairs | Supported dev images |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| DDI | 656 | 10 | 0 | 0 | 25 | 25 | 35 | 0 | 0 |
+| Derm7pt | 788 | 10 | 0 | 0 | 364 | 364 | 494 | 1 | 1 |
+| Fitzpatrick17k | 3000 | 10 | 0 | 0 | 60 | 60 | 64 | 20 | 18 |
+| IU-Xray | 676 | 4 | 72 | 123 | 18 | 141 | 264 | 0 | 0 |
+| MedThinkVQA | 5845 | 6 | 6 | 6 | 6 | 12 | 21 | 0 | 0 |
+| SkinCon | 646 | 12 | 0 | 0 | 14 | 14 | 16 | 5 | 4 |
+| VGMED_Box | 12252 | 6 | 69 | 162 | 2 | 164 | 326 | 0 | 0 |
+
+Distances are Hamming distances on 64-bit perceptual hashes. Columns count images or pairs, never patients. The checklist and diagnosis prompts use the same Derm7pt images. The MedThinkVQA inventory includes every image in the indexed input collection. VGMED_Box and Fitzpatrick17k are additional source inventories. The six MedThinkVQA hash candidates all involved IU-Xray development views. None of the 291 hash candidates across sources had geometric support when checked in their original and mirrored orientations.
+
+An independent search compared 200,328 query descriptors from original and reflected development images against 2,425,791 evaluation descriptors. We reused the thresholds of the prior [Derm7pt screen](TASK-001_derm7pt.md). Each query location voted for its closest image when RootSIFT similarity reached 0.85. Five votes on one orientation triggered a full check. All hash pairs at distance eight or less went to this check regardless of votes. We took the union before counting. The geometric check required at least eight mutually matched inliers covering at least 5% of one image. Two CPU replays agreed on the complete candidate geometry digest.
+
+The geometry flags involve Derm7pt (1 pair), SkinCon (5 pairs) and the separate Fitzpatrick17k inventory (20 pairs). The development image sets can overlap across panels. The additional search queries from development to evaluation. The previous Derm7pt validation check used the reverse direction and a different reference pool. Nearest-feature voting is directional. The unchanged historical record and this additional result can coexist.
+
+Before using any new development labels for selection, apply the existing [whole-case exclusion rule](https://github.com/yuhos16/CausalDDx/blob/97ebcf0/docs/DERM7PT.md) to the union of hash and geometric flags over all seven input inventories, including images reached through either view. Retain the official evaluation cases. Recheck the frozen starting-point decision and earlier development voting rules without the flagged development cases. This procedure uses only image identity and fixed similarity criteria to construct the exclusion set.
+
+One development image and 15 evaluation images had no local descriptors. All were covered by the file, pixel and perceptual checks. The feature search uses a finite number of locations per image and a single closest match per query location. Neither this screen nor the earlier training split audit can verify patient independence.
+
+The local aggregate `outputs/acl_audits/dev_image_screen.json` has SHA-256 c998c03b6fe646d5f2eb30d3196a6ad541074f195136ba1e93b78073bcd126bd. The complete ordered geometry digest is a767e464de70c5865692c84ae055473469d64e633bb60df3b4faec854e096a0d. The frozen development SHA-256 is fa441d1491b7624909fb568425778ca69a0929ffaa023283d06c1fdcc55087ee. The replay script digest is c62a69c5c2c884bb2430e552d22a092a245786a4d2ce038bdca2d6fb6a1f83d1.
