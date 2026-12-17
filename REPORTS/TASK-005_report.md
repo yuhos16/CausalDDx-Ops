@@ -591,3 +591,7 @@ The 70-hour guard registered q9_cvc_norisk_acl_v4 at 2026-12-17T18:22:48.939878+
 ## Preserve failed numerical replay before the first norisk snapshot · 2026-12-17T18:23:11Z
 
 At update 2 the cross-device checks rejected the first attempt. The maximum paired score difference on rank 0 was 0.25. One rank had a mean token log-probability difference of 0.001097823. The outcome reference requires exact equality. No threshold or experimental parameter was changed. [Details](TASK-005_environment.md).
+
+## q9_cvc_norisk_acl_v4 step=3 elapsed=0.087h · 2026-12-17T18:28:20Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 314.7 seconds. Training accuracy averaged 80.86%, validity 100.00% and update time 14.59 seconds. Peak policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-005_training.md).
