@@ -92,3 +92,22 @@ The stream contained 14,049 observations and 14,049 aligned scores. 12 responses
 Paid includes penalties and first keeps the initial occurrence. Process isolates the additive token advantage using the actual group standard deviation, smoothing of 0.25 and scale of 0.25. Outcome credit is separate. Unlabeled entries never count as correct or contradicted. First-only check False. Receipt digest dfb9a9b6bd5e0f7b1febdfa5e0acea0cadd8b0b97f4372b9d26e496f7c953105. Training prefix digest fa6a06a8ea646d564ae560a492e532018986b1a1c3dc128a9777129069430bc5. Local aggregate digest 1dfa79599875d726980d697613c9f7d8648efd161a67befe531da75103184097.
 
 This is an early training diagnostic. The predefined final checkpoint and clinical evaluation schedule are unchanged.
+
+## Audit mg4_cvc_acl_v4 training through step 200 · 2026-12-17T06:46:01Z
+
+Across 51,200 training responses all 60 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.2215 and +0.2854, a gap of 0.0639. These on-policy responses did not meet all three original training checks at step 200. The training-fold v3 fit remains frozen.
+
+| View | Polarity | Correct | Mean | Contradicted | Mean | Rewarded errors | Errors rewarded % | Unlabeled |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| paid | present | 24653 | +0.22149 | 1542 | -0.42581 | 318 | 20.623 | 34984 |
+| paid | absent | 27027 | +0.28537 | 3114 | -0.47142 | 452 | 14.515 | 1025 |
+| first | present | 24633 | +0.22208 | 1539 | -0.42567 | 318 | 20.663 | 34968 |
+| first | absent | 27011 | +0.28584 | 3111 | -0.47139 | 452 | 14.529 | 1023 |
+| process | present | 24653 | +0.10090 | 1542 | -0.18042 | 318 | 20.623 | 34984 |
+| process | absent | 27027 | +0.20671 | 3114 | -0.25211 | 452 | 14.515 | 1025 |
+
+The stream contained 92,345 observations and 92,345 aligned scores. 60 responses repeated at least one receipt concept. 3 extra mentions differed in sign from the first. The receipt identifier uses the historical entity-decoded, trimmed and case-folded concept. The trainer additionally collapses internal whitespace and normalizes Unicode before deciding whether to penalize a repeat.
+
+Paid includes penalties and first keeps the initial occurrence. Process isolates the additive token advantage using the actual group standard deviation, smoothing of 0.25 and scale of 0.25. Outcome credit is separate. Unlabeled entries never count as correct or contradicted. First-only check False. Receipt digest f343897ce86bb3f7413473b05526ced3a860e74ad5235ea342fe09eecbff5912. Training prefix digest 96cb295f43c1c1f22f232709488aca3bd53c5efca25e403ebb6006069d09b660. Local aggregate digest 4c4010ae67d8c08dbe419d02f027191cd0f40b1e89b7562719fd3b2f06e00db1.
+
+This is an early training diagnostic. The predefined final checkpoint and clinical evaluation schedule are unchanged.
