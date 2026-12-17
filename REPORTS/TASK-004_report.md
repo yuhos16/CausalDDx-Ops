@@ -1061,3 +1061,7 @@ On all eight cards the latest time-weighted hour spans 69.51–80.57% utilizatio
 ## Verify mg4_cvc_acl_v3 clinical endpoints · 2026-12-17T02:08:08Z
 
 The MedGemma-4B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_clinical.md).
+
+## Paired DDI errors for MedGemma-4B · 2026-12-17T02:08:24Z
+
+On the 171 malignant DDI images, MedGemma-4B CVC corrected 16 Outcome-GRPO errors and lost 9 previously correct decisions. The corresponding counts in V–VI were 4 and 4 of 48. The difference in recall changes between V–VI and I–IV was -5.69 [-18.90, +7.27] percentage points. [Details](TASK-004_ddi_pairs.md).

@@ -52,3 +52,41 @@ The skin-tone groups in this contrast are disjoint. For each metric the estimate
 These exploratory estimates use the original structured predictions and no conditional retries. Every row uses the same cases and prompt digests in both arms. Differences are percentage points with 95% percentile intervals from 10,000 paired draws within the six skin tone and diagnosis strata, seed 2027. The primary paired report resamples all included cases without this stratification. Interval endpoints can therefore differ. No adjustment was made for multiple comparisons or training randomness. The data lack shared patient identifiers. The small number of V–VI malignancies limits interpretation. No clinical safety conclusion follows from the subgroup analysis.
 
 Source [audit method](https://github.com/yuhos16/CausalDDx/blob/main/docs/ACL_SPRINT2.md#secondary-paired-ddi-errors). Aggregate SHA-256 cf96821dbfdc371c050f5d7bf258b4c31fb4df8d82cc72afe36f296a5395b9b4. Local file /225045038/CausalDDx/outputs/acl_paper/ddi_q9.json.
+
+## Paired DDI errors for MedGemma-4B · 2026-12-17T02:08:24Z
+
+On the 171 malignant DDI images, MedGemma-4B CVC corrected 16 Outcome-GRPO errors and lost 9 previously correct decisions. The corresponding counts in V–VI were 4 and 4 of 48. The difference in recall changes between V–VI and I–IV was -5.69 [-18.90, +7.27] percentage points.
+
+### Paired decisions
+
+The reference column identifies the starting arm. The ending arm is always CVC. Gained / lost counts include failed parses as errors. Explicit counts restrict transitions to those between a correct answer and the opposite label. Invalid counts are before / after. An incorrect-to-incorrect transition is never a gain.
+
+| Reference | DDI subset | Malignant | Gained / lost | Explicit | Invalid | Benign | Gained / lost | Explicit | Invalid |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SFT-Only | DDI | 171 | 27 / 23 | 27 / 23 | 0 / 0 | 485 | 71 / 39 | 71 / 39 | 0 / 0 |
+| SFT-Only | V–VI | 48 | 4 / 12 | 4 / 12 | 0 / 0 | 159 | 30 / 9 | 30 / 9 | 0 / 0 |
+| Outcome-GRPO | DDI | 171 | 16 / 9 | 16 / 9 | 0 / 0 | 485 | 31 / 34 | 31 / 34 | 0 / 0 |
+| Outcome-GRPO | V–VI | 48 | 4 / 4 | 4 / 4 | 0 / 0 | 159 | 12 / 8 | 12 / 8 | 0 / 0 |
+
+### Changes from Outcome-GRPO to CVC
+
+| Subset | Malignant | Gained / lost | Recall change | Benign | Gained / lost | Specificity change | BAcc change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| all | 171 | 16 / 9 | +4.09 [-1.17, +9.94] | 485 | 31 / 34 | -0.62 [-3.92, +2.68] | +1.74 [-1.43, +5.00] |
+| I-II | 49 | 4 / 3 | +2.04 [-8.16, +12.24] | 159 | 9 / 14 | -3.14 [-8.82, +2.52] | -0.55 [-6.60, +5.49] |
+| III-IV | 74 | 8 / 2 | +8.11 [+0.00, +16.22] | 167 | 10 / 12 | -1.20 [-6.59, +4.19] | +3.46 [-1.27, +8.33] |
+| I-IV | 123 | 12 / 5 | +5.69 [-0.81, +12.20] | 326 | 19 / 26 | -2.15 [-6.13, +1.84] | +1.77 [-1.95, +5.64] |
+| V-VI | 48 | 4 / 4 | +0.00 [-12.50, +10.42] | 159 | 12 / 8 | +2.52 [-3.14, +8.18] | +1.26 [-5.09, +7.75] |
+
+### Change in the V–VI minus I–IV gap
+
+The skin-tone groups in this contrast are disjoint. For each metric the estimate is the CVC change in V–VI minus the CVC change in I–IV. A positive sign indicates a more favorable change in V–VI. It can arise from deterioration in I–IV.
+
+| Reference | Recall | Specificity | BAcc |
+| --- | ---: | ---: | ---: |
+| SFT-Only | -26.42 [-44.61, -8.43] | +9.83 [+1.06, +18.85] | -8.29 [-18.47, +1.77] |
+| Outcome-GRPO | -5.69 [-18.90, +7.27] | +4.66 [-2.19, +11.58] | -0.51 [-7.90, +6.97] |
+
+These exploratory estimates use the original structured predictions and no conditional retries. Every row uses the same cases and prompt digests in both arms. Differences are percentage points with 95% percentile intervals from 10,000 paired draws within the six skin tone and diagnosis strata, seed 2027. The primary paired report resamples all included cases without this stratification. Interval endpoints can therefore differ. No adjustment was made for multiple comparisons or training randomness. The data lack shared patient identifiers. The small number of V–VI malignancies limits interpretation. No clinical safety conclusion follows from the subgroup analysis.
+
+Source [audit method](https://github.com/yuhos16/CausalDDx/blob/main/docs/ACL_SPRINT2.md#secondary-paired-ddi-errors). Aggregate SHA-256 66e066854bc5884d95c83fae07cbe6e9be9ac0a316dc3df9911469216746d90e. Local file /225045038/CausalDDx/outputs/acl_paper/ddi_mg4.json.
