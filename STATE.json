@@ -22,8 +22,8 @@
  ],
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
- "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000598",
- "last_updated_utc": "2026-12-17T07:46:08Z",
+ "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000600",
+ "last_updated_utc": "2026-12-17T07:47:11Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1611,7 +1611,7 @@
   }
  ],
  "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
- "last_step": 598,
+ "last_step": 600,
  "current_run": "mg4_cvc_acl_v4",
  "gpu_audit": {
   "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -5117,18 +5117,18 @@
     "guard": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/RESUME_STATE.json",
     "started_utc": "2026-12-17T06:07:23.390254+00:00",
     "revision": "c09fecc0b54b0743b60f3c14e2cb9c43be9a518e",
-    "status": "RUNNING",
+    "status": "COMPLETED",
     "mode": "cvc",
     "model": "medgemma_4b",
     "seed": 2027,
     "initial_adapter": "4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535",
-    "last_step": 598,
-    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000598",
+    "last_step": 600,
+    "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000600",
     "calibration": "6fb926d126d0a3d24f4785af20d3dff520d6d11e28b9c5f52dba199068534b74",
-    "adapter_sha256": "fd13a7bb385af137ce38d84d6bf5e8f1be3c1f15b4ade574e7bb74ffabddc4df",
-    "state_sha256": "35337e9663978beb3ce095867063801bf264038ec93e6427acfc336ca1162e24",
-    "prompt_sequence": "b75798aff49dda6eb396fa1a0e3c8a2408332e00c8a0cd203d2f74a39d045636",
-    "elapsed_s": 5905.9269033987075,
+    "adapter_sha256": "25b624cc2f29b9fc57da8cdf0e6150b2f877fa4164d4f28bebd520c319be43ad",
+    "state_sha256": "210b479ac49345425a24132b8332aedb0611b008086f8c685cd2a5791e2796ef",
+    "prompt_sequence": "610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5",
+    "elapsed_s": 5963.584133720025,
     "on_policy": {
      "32": {
       "sha256": "1dfa79599875d726980d697613c9f7d8648efd161a67befe531da75103184097",
@@ -5155,7 +5155,9 @@
     "drift": {
      "200": "22d59d123ed8536723a52328f9ad415089f801eb2a2e155a3dafb37b4b057030",
      "400": "ef2797ef3e13829d85a4e444ce6fcd4b16730ba9f503c2b795f0f603a1b8e418"
-    }
+    },
+    "finished_utc": "2026-12-17T07:47:10.124299+00:00",
+    "train_sha256": "5697d0200b603eb6e25fbc2ca735f8b128aefaf94df07ff6a82aec8b838ba09b"
    }
   },
   "calibration": {

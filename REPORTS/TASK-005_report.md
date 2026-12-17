@@ -167,3 +167,7 @@ Recovered the step 400 comparison by awaiting the completed receipt audit. All 4
 ## mg4_cvc_acl_v4 step=598 elapsed=1.641h · 2026-12-17T07:46:08Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 598/600 updates. Elapsed time is 5905.9 seconds. Training accuracy averaged 78.05%, validity 99.99% and update time 9.18 seconds. Peak policy allocation was 32.90 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## mg4_cvc_acl_v4 step=600 elapsed=1.657h · 2026-12-17T07:47:11Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 600/600 updates. Elapsed time is 5963.6 seconds. Training accuracy averaged 78.06%, validity 99.99% and update time 9.18 seconds. Peak policy allocation was 32.90 GiB. Status COMPLETED. [Details](TASK-005_training.md).
