@@ -509,3 +509,7 @@ Across the three Qwen streams the mean Derm7pt balanced accuracy was 58.14 ± 0.
 ## Open the two v4 removals after freezing all three seed pairs · 2026-12-17T16:12:55Z
 
 The three paired streams are frozen. Following explicit authorization in FEEDBACK/006, we are starting the two removals on the locked v4 method. Both use the matched prompts, seed 2027, 600 updates, the locked SFT adapter and editor, and the same pooled coefficients and repeat rule. [Details](TASK-005_decision.md).
+
+## Start q9_cvc_nogate_acl_v4 · 2026-12-17T16:13:09Z
+
+The 70-hour guard registered q9_cvc_nogate_acl_v4 at 2026-12-17T16:13:07.938740+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3. [Details](TASK-005_training.md).
