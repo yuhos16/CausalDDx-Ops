@@ -429,3 +429,53 @@ This is an early training diagnostic. The predefined final checkpoint and clinic
 In this table the correct mean must exceed 0.20, unlike the earlier pooled check that required it to exceed zero. The balance gap must be at most 0.05, both contradicted means below −0.15 and both rewarded-error shares below 25%. Missing conditions are left unassessed. The pooled row describes the actual combination of routes. Live receipts retain the paid penalty on repeats, so only paid and first occurrences can be checked here. The pre-penalty condition was checked on the original v3 training archive. These diagnostics never select parameters.
 
 The run replayed 8 verifier partitions. The sum of maximum absolute score differences was 0. The maximum absolute reference gap was 0. Peak policy allocation was 33.62 GiB.
+
+## Audit mg4_cvc_acl_v5 training through step 400 · 2026-12-17T23:29:27Z
+
+Across 102,400 training responses all 255 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.2573 and +0.2574, a gap of 0.0001. At step 400 the pooled paid view met the historical balance and error checks. The original training-only eligibility decision remains fixed.
+
+| View | Polarity | Correct | Mean | Contradicted | Mean | Rewarded errors | Errors rewarded % | Unlabeled |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| paid | present | 48586 | +0.25728 | 2797 | -0.44286 | 521 | 18.627 | 72606 |
+| paid | absent | 55081 | +0.25736 | 5946 | -0.30037 | 1106 | 18.601 | 866 |
+| first | present | 48545 | +0.25792 | 2793 | -0.44277 | 521 | 18.654 | 72565 |
+| first | absent | 54928 | +0.25947 | 5930 | -0.29983 | 1106 | 18.651 | 866 |
+| process | present | 48586 | +0.11777 | 2797 | -0.21611 | 521 | 18.627 | 72606 |
+| process | absent | 55081 | +0.17403 | 5946 | -0.16002 | 1106 | 18.601 | 866 |
+
+The stream contained 185,882 observations and 185,882 aligned scores. 255 responses repeated at least one receipt concept. 5 extra mentions differed in sign from the first. The receipt identifier uses the historical entity-decoded, trimmed and case-folded concept. The trainer additionally collapses internal whitespace and normalizes Unicode before deciding whether to penalize a repeat.
+
+Paid includes penalties and first keeps the initial occurrence. Process isolates the additive token advantage using the actual group standard deviation, smoothing of 0.25 and scale of 0.25. Outcome credit is separate. Unlabeled entries never count as correct or contradicted. First-only check True. Receipt digest 3b0a2f41535afc2cd45e5a4d0ddfb7d39b72e0bcb1f9210865797353d1c86814. Training prefix digest c9d518aa713ff9ffde9200cff2a27181a2608532ccebe91d7d734c82ecc70e6f. Local aggregate digest 7ed2e17a588b10d359a91d872f4cf084a64788a6100c915c997ae375b91fc66f.
+
+This is an early training diagnostic. The predefined final checkpoint and clinical evaluation schedule are unchanged.
+
+### Signed reward and process credit by training format
+
+| Stream | Format | Claims | Labelled | Repeats | True + | True − | Rewarded false + | Rewarded false − | Reward true + | Reward true − | Process true + | Process true − |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| v5 global | diagnosis | 38400 | 37373 | 176 | 3663 | 28361 | 286/1574 (18.17%) | 835/3775 (22.12%) | +0.04863 | +0.26037 | +0.00949 | +0.09325 |
+| v5 global | checklist | 12800 | 12796 | 0 | 1433 | 9040 | 60/599 (10.02%) | 183/1724 (10.61%) | +0.00010 | -0.00558 | +0.02507 | +0.00549 |
+| v5 SkinCon | skin | 19208 | 19204 | 0 | 5983 | 12259 | 175/597 (29.31%) | 72/365 (19.73%) | +0.42327 | +0.38049 | +0.43664 | +0.38421 |
+| v5 global | risk | 41508 | 12063 | 29 | 12063 | 0 | — | — | +0.19286 | — | +0.04793 | — |
+| v5 global | choice | 41816 | 16283 | 30 | 16283 | 0 | — | — | +0.24092 | — | +0.06772 | — |
+| v5 global | disease | 25743 | 8295 | 20 | 8295 | 0 | — | — | +0.38627 | — | +0.12353 | — |
+| v5 IU-Xray | xray | 6407 | 6396 | 0 | 866 | 5421 | 0/27 (0.00%) | 16/82 (19.51%) | +0.38808 | +0.40163 | +0.38521 | +0.40240 |
+
+### Training drift under the strict bounds
+
+| Source | View | Responses | Labelled | Gap | Rewarded false + | Rewarded false − | Failed | Missing |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | first | 25600 | 49993 | +0.16365 | 346/2169 (15.95%) | 1018/5483 (18.57%) | balanced, present_true, absent_true | — |
+| Derm7pt | paid | 25600 | 50169 | +0.16111 | 346/2173 (15.92%) | 1018/5499 (18.51%) | balanced, present_true, absent_true | — |
+| SkinCon | first | 19200 | 19204 | +0.04278 | 175/597 (29.31%) | 72/365 (19.73%) | present_error | — |
+| SkinCon | paid | 19200 | 19204 | +0.04278 | 175/597 (29.31%) | 72/365 (19.73%) | present_error | — |
+| IU-Xray | first | 6400 | 6396 | +0.01355 | 0/27 (0.00%) | 16/82 (19.51%) | — | — |
+| IU-Xray | paid | 6400 | 6396 | +0.01355 | 0/27 (0.00%) | 16/82 (19.51%) | — | — |
+| Derm1M | first | 51200 | 36603 | — | — | — | — | balanced, present_false, present_error, absent_true, absent_false, absent_error |
+| Derm1M | paid | 51200 | 36641 | — | — | — | — | balanced, present_false, present_error, absent_true, absent_false, absent_error |
+| all | first | 102400 | 112196 | +0.00155 | 521/2793 (18.65%) | 1106/5930 (18.65%) | — | — |
+| all | paid | 102400 | 112410 | +0.00008 | 521/2797 (18.63%) | 1106/5946 (18.60%) | — | — |
+
+In this table the correct mean must exceed 0.20, unlike the earlier pooled check that required it to exceed zero. The balance gap must be at most 0.05, both contradicted means below −0.15 and both rewarded-error shares below 25%. Missing conditions are left unassessed. The pooled row describes the actual combination of routes. Live receipts retain the paid penalty on repeats, so only paid and first occurrences can be checked here. The pre-penalty condition was checked on the original v3 training archive. These diagnostics never select parameters.
+
+The run replayed 8 verifier partitions. The sum of maximum absolute score differences was 0. The maximum absolute reference gap was 0. Peak policy allocation was 33.62 GiB.
