@@ -501,3 +501,7 @@ All six first-answer replays and the paired seed resampling completed. An additi
 ## Reconcile one unaligned training tag before publishing the seed appendix · 2026-12-17T16:11:24Z
 
 The 2029 run logged 263,189 observed tags and 263,188 aligned receipt scores. The 2027 and 2028 totals agree exactly within each stream. The reporting check now applies the same observed ≥ aligned invariant as scripts/audit_v4_training.py and additionally verifies equality to the summed paid entries. Both counts are printed. No reward, prediction or calibration was changed. The original seed summary is reused. [Details](TASK-005_environment.md).
+
+## Verify three paired 600-step Qwen comparisons · 2026-12-17T16:11:43Z
+
+Across the three Qwen streams the mean Derm7pt balanced accuracy was 58.14 ± 0.82% under Outcome and 57.23 ± 3.07% under v4, a paired change of -0.91 ± 3.87 percentage points. The mean paired changes were -4.03 ± 0.69 points on checklist F1 and -0.07 ± 0.42 on SkinCon F1. All six policy runs shared the same SFT initialization and prompt order. [Details](TASK-005_three_seeds.md).

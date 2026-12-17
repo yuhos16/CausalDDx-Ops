@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v4_s2029/step_0000600",
-"last_updated_utc": "2026-12-17T16:11:24Z",
+"last_updated_utc": "2026-12-17T16:11:43Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -5619,6 +5619,29 @@
 "sha256": "1c73e3c6756bd372984c162e7da76a8c194ec0765ae87474df3a065296ab15d5",
 "qualitative": "AFTER_RECONCILIATION",
 "v5_report_sha256": "3f312398e90d6da36d172b49e75b36756b015807a53c744d2e24aec440653deb"
+},
+"replication": {
+"sha256": "828c1e82c000c5cc088f237d4448fc343e323bd36f438ee39f181314460fb924",
+"seeds": [
+2027,
+2028,
+2029
+],
+"pairs": [
+[
+"q9_outcome_acl_v2",
+"q9_cvc_acl_v4"
+],
+[
+"q9_outcome_acl_v4_s2028",
+"q9_cvc_acl_v4_s2028"
+],
+[
+"q9_outcome_acl_v4_s2029",
+"q9_cvc_acl_v4_s2029"
+]
+],
+"replicates": 10000
 }
 },
 "v5": {
