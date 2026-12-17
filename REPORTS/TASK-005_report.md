@@ -667,3 +667,7 @@ The Qwen3.5-9B CVC w/o Clinical Risk Penalty 600 evaluation verified 78,302 gene
 ## Pair first answers and diagnostic evidence for q9_cvc_norisk_acl_v4 · 2026-12-17T20:19:35Z
 
 The q9_cvc_norisk_acl_v4 first answer audit measured Joint 211/395 and true present 65/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-005_matched.md).
+
+## Audit eight-card utilization through 2026-12-17T20:19Z · 2026-12-17T20:20:08Z
+
+On all eight cards the latest time-weighted hour spans 82.29–86.01% utilization. The longest sampled interval continuously below 70% on any card was 566.46 s. The lowest complete rolling hour since v4 training began was 59.84%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 5970.92 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-005_gpu.md).
