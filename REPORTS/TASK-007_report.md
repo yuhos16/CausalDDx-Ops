@@ -73,3 +73,7 @@ Across 153,600 training responses all 73 identifiable repeated mentions received
 ## Qwen3.5-9B intervention targets in matched training groups · 2026-12-17T22:12:09Z
 
 On Qwen3.5-9B, 388 of 496 v5 diagnosis groups with exactly one positive criterion yielded no supported mention of that criterion across eight responses. The answer-flip check targeted the positive in 47/220 correct responses that mentioned it, compared with 9/204 for v4. Across repeated exposures, 13 of 76 training cases had at least one such v5 intervention. [Details](TASK-007_intervention_targets.md).
+
+## Verify q9_cvc_acl_v5 clinical endpoints · 2026-12-17T22:16:23Z
+
+The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-007_clinical.md).
