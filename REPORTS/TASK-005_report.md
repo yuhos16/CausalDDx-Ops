@@ -293,3 +293,7 @@ On all eight cards the latest time-weighted hour spans 73.11–77.06% utilizatio
 ## q9_outcome_acl_v4_s2028 step=400 elapsed=0.845h · 2026-12-17T10:06:51Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 400/600 updates. Elapsed time is 3042.9 seconds. Training accuracy averaged 82.32%, validity 100.00% and update time 6.99 seconds. Peak policy allocation was 42.20 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## q9_outcome_acl_v4_s2028 step=600 elapsed=1.238h · 2026-12-17T10:30:31Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 600/600 updates. Elapsed time is 4457.8 seconds. Training accuracy averaged 83.12%, validity 100.00% and update time 6.97 seconds. Peak policy allocation was 42.57 GiB. Status COMPLETED. [Details](TASK-005_training.md).
