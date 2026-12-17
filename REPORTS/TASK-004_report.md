@@ -1057,3 +1057,7 @@ Post hoc training audit for mg4_cvc_acl_v3. Positive local credit reached 3,241/
 ## Audit eight-card utilization through 2026-12-17T01:58Z · 2026-12-17T01:58:12Z
 
 On all eight cards the latest time-weighted hour spans 69.51–80.57% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 61.19%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 4528.55 s on GPU 0, from 2026-12-17T00:17:35Z through 2026-12-17T01:33:03Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-004_gpu.md).
+
+## Verify mg4_cvc_acl_v3 clinical endpoints · 2026-12-17T02:08:08Z
+
+The MedGemma-4B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp2_clinical.md).
