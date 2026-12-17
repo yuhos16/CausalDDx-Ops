@@ -79,3 +79,7 @@ Across 153,600 training responses all 65 identifiable repeated mentions received
 ## Compare training claim mix for q9 through step 600 · 2026-12-17T05:54:47Z
 
 Across the first 600 matched updates of q9_cvc_acl_v4, the frozen v4 rule rewarded 647/2,737 (23.64%) of contradicted present claims in archived v3 responses and 565/2,019 (27.98%) in the new responses. SkinCon contributed 428 of the 565 rewarded v4 errors, with 428/720 (59.44%) within its own stratum. [Details](TASK-005_drift.md).
+
+## Verify q9_cvc_acl_v4 clinical endpoints · 2026-12-17T06:07:12Z
+
+The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-005_clinical.md).
