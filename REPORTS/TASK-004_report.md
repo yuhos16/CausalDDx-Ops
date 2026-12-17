@@ -959,3 +959,7 @@ Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus
 ## mg4_outcome_acl_v2 step=600 elapsed=1.163h · 2026-12-17T00:03:20Z
 
 Verified the outcome adapter and 4 optimizer and RNG shards on the common corpus at update 600/600. Peak policy memory reached 32.63 GiB on the reported rank. Elapsed time is 4186.9 seconds. The run has sampled 19,200 prompts and 153,600 trajectories. SFT adapter SHA-256 is 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Prompt order SHA-256 is 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. [Details](TASK-004_exp3_medgemma.md).
+
+## Start mg4_outcome_acl_v2 clinical evaluation · 2026-12-17T00:03:37Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-004_exp2_clinical.md).
