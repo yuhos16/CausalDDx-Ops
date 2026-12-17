@@ -93,3 +93,16 @@ At update 2 the cross-device checks rejected the first attempt. The maximum pair
 The guard recorded 344.227 seconds, or 0.7649 allocated GPU-hours. One update was discarded. No restartable checkpoint or first-answer evaluation existed. A rank that outlived the launcher was identified from its job environment and redirected log, then removed before verifying all cards free. The guarded cost will be included in the resource total. The sampler also records the inter-job interval.
 
 The archived failed guard has SHA-256 a9f47d9ae7f2b2dd261b72484ee0385c202ec311c0720d878d6b60e07b558dcc. The next 70-hour guard uses the identical argument vector, locked SFT and seed 2027 with the populated local kernel cache. Successful replay and the first saved state must be checked before treating the run as valid.
+
+## Confirm exact norisk replay and measure live GPU utilization · 2026-12-17T18:48:59Z
+
+The norisk retry passed the original replay checks on all four pairs. Both maximum reference error and paired verifier error were zero at update 2. An independent CPU check verified 256 adapter tensors, four optimizer partitions, four RNG archives and all four queues at step 3. Through step 116 all three comparators have identical prompt sequences, SFT weights, schedule and seed. The risk term alone is disabled. 29,696 of 29,696 training responses parsed successfully.
+
+| Interval | Seconds | GPU h | Coverage % | Mean % | GPU 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nogate evaluation, two intervals | 1028.23 | 2.2850 | 100.00 | 65.11 | 64.5 | 65.5 | 65.8 | 65.3 | 65.5 | 65.1 | 64.0 | 65.2 |
+| Discarded norisk attempt | 344.23 | 0.7649 | 100.00 | 16.68 | 23.3 | 23.8 | 22.2 | 24.8 | 9.6 | 9.0 | 14.5 | 6.2 |
+| Norisk retry through update 116 | 1494.06 | 3.3201 | 100.00 | 73.26 | 69.8 | 69.9 | 68.8 | 70.3 | 75.5 | 77.2 | 77.8 | 76.8 |
+| Subset after first saved state | 1167.00 | 2.5933 | 100.00 | 87.72 | 81.1 | 81.1 | 80.7 | 81.0 | 93.1 | 95.0 | 95.1 | 94.8 |
+
+The subset is nested inside the retry. The values are provisional, with the endpoint clipped to the training timestamp in UTC. The final accounting will use nonoverlapping full-guard intervals. The monitor launcher returned 143 while its two child samplers kept recording. Archived the original manifest, marked the monitor interruption and moved sampling to a separate guarded session. The 1 s series ends the earlier segment at 18:48:20.287 and starts the next at 18:48:22.346 UTC. The training guard stayed live throughout. The 116-step prefix has SHA-256 6f343490265e4e50a256c78c78400f2d1733cb2036c8829bf38d8287e30461eb. The last durable step remains the value from the checkpoint publisher.

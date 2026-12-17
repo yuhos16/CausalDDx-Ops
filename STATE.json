@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_norisk_acl_v4/step_0000003",
-"last_updated_utc": "2026-12-17T18:28:20Z",
+"last_updated_utc": "2026-12-17T18:48:59Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -5772,7 +5772,15 @@
 "prefix_reverified": 50462,
 "completion_utc": "2026-12-17T18:12:56.927612+00:00",
 "final_predictions": 78302,
-"post_restart_guard_sha256": "6bed48074016bf0d3b4f09a7f98a5a723be8bb7f0944ea1a5323fdbf26bb0ffa"
+"post_restart_guard_sha256": "6bed48074016bf0d3b4f09a7f98a5a723be8bb7f0944ea1a5323fdbf26bb0ffa",
+"sampler_handoff": {
+"utc": "2026-12-17T18:48:59Z",
+"old": "26febc49ab2c3b6fe776785b27e031fadfb06b75c18227f2959e89c63414c0f8",
+"reconciled": "24a3fd6012851f214e07d6d251f3e387c1654152909d4db4d6a9338ff1bdc2c9",
+"current": "d7_v4_gpu_live_1848",
+"first_second_gap": 2.059,
+"prefix_sha256": "6f343490265e4e50a256c78c78400f2d1733cb2036c8829bf38d8287e30461eb"
+}
 }
 },
 "v5": {
