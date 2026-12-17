@@ -553,3 +553,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Start q9_cvc_nogate_acl_v4 clinical evaluation · 2026-12-17T17:49:26Z
 
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-005_clinical.md).
+
+## Audit q9_cvc_nogate_acl_v4 training through step 600 · 2026-12-17T17:49:40Z
+
+Across 153,600 training responses all 52 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.4004 and +0.4293, a gap of 0.0289. These on-policy responses met all three original training checks at step 600. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).

@@ -257,3 +257,20 @@ Across 153,600 training responses all 95 identifiable repeated mentions received
 The stream contained 263,189 observations and 263,188 aligned scores. 95 responses repeated at least one receipt concept. 1 extra mentions differed in sign from the first. The receipt identifier uses the historical entity-decoded, trimmed and case-folded concept. The trainer additionally collapses internal whitespace and normalizes Unicode before deciding whether to penalize a repeat.
 
 Paid includes penalties and first keeps the initial occurrence. Process isolates the additive token advantage using the actual group standard deviation, smoothing of 0.25 and scale of 0.25. Outcome credit is separate. Unlabeled entries never count as correct or contradicted. First-only check False. Receipt digest 4b5e3e5823248fc68c9f4ae22b828f33b79dccc95ef0269080694ac9fbe43fd0. Training prefix digest dcbe39a344eda2cbae49abe74ec191d09469918714ae9b5ecf59aee2f005ed4d. Local aggregate digest 7d441dd825f317e6556e492cb5d57687d26ef103c7bd90fcd74bf424240e2f68.
+
+## Audit q9_cvc_nogate_acl_v4 training through step 600 · 2026-12-17T17:49:40Z
+
+Across 153,600 training responses all 52 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.4004 and +0.4293, a gap of 0.0289. These on-policy responses met all three original training checks at step 600. The training-fold v3 fit remains frozen.
+
+| View | Polarity | Correct | Mean | Contradicted | Mean | Rewarded errors | Errors rewarded % | Unlabeled |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| paid | present | 73013 | +0.40036 | 2315 | -0.33181 | 565 | 24.406 | 79708 |
+| paid | absent | 87027 | +0.42928 | 5170 | -0.20832 | 598 | 11.567 | 111 |
+| first | present | 73002 | +0.40050 | 2315 | -0.33181 | 565 | 24.406 | 79688 |
+| first | absent | 87010 | +0.42946 | 5166 | -0.20810 | 598 | 11.576 | 111 |
+| process | present | 73013 | +0.25802 | 2315 | -0.13163 | 565 | 24.406 | 79708 |
+| process | absent | 87027 | +0.32463 | 5170 | -0.10597 | 598 | 11.567 | 111 |
+
+The stream contained 247,345 observations and 247,344 aligned scores. 52 responses repeated at least one receipt concept. 3 extra mentions differed in sign from the first. The receipt identifier uses the historical entity-decoded, trimmed and case-folded concept. The trainer additionally collapses internal whitespace and normalizes Unicode before deciding whether to penalize a repeat.
+
+Paid includes penalties and first keeps the initial occurrence. Process isolates the additive token advantage using the actual group standard deviation, smoothing of 0.25 and scale of 0.25. Outcome credit is separate. Unlabeled entries never count as correct or contradicted. First-only check True. Receipt digest 9971a341f6ec1be94d98d6b53f5bf7974d279c4182d89d8872fca5ba6fff3aa8. Training prefix digest e900d347581d7051d0c90cb098d8fcfb0f97e56bcfd97bd8a5556ca7f65a9b0f. Local aggregate digest 1673e9bdc89e5325169897596597b28e350d35b04c46b62f5ebf5f28ae27c55b.

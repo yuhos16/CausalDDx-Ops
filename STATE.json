@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_nogate_acl_v4/step_0000600",
-"last_updated_utc": "2026-12-17T17:49:26Z",
+"last_updated_utc": "2026-12-17T17:49:40Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -5531,7 +5531,16 @@
 "elapsed_s": 5743.174207173288,
 "finished_utc": "2026-12-17T17:49:12.084931+00:00",
 "train_sha256": "e900d347581d7051d0c90cb098d8fcfb0f97e56bcfd97bd8a5556ca7f65a9b0f",
-"clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_q9_cvc_nogate_acl_v4/RESUME_STATE.json"
+"clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_q9_cvc_nogate_acl_v4/RESUME_STATE.json",
+"on_policy": {
+"600": {
+"sha256": "1673e9bdc89e5325169897596597b28e350d35b04c46b62f5ebf5f28ae27c55b",
+"paid": true,
+"first": true,
+"correct_gap": 0.028917994145183257,
+"duplicates": 52
+}
+}
 }
 },
 "calibration": {
