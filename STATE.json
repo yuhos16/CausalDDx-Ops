@@ -23,7 +23,7 @@
  "active_task": "TASK-006",
  "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": null,
- "last_updated_utc": "2026-12-17T09:15:00Z",
+ "last_updated_utc": "2026-12-17T09:15:06Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1613,7 +1613,7 @@
  ],
  "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
  "last_step": 0,
- "current_run": "d7_v5_calibration",
+ "current_run": "d7_v5_diagnostics",
  "gpu_audit": {
   "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
   "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -1660,7 +1660,6 @@
   }
  },
  "next_runs": [
-  "d7_v5_diagnostics",
   "TASK-006 branch decision"
  ],
  "split_integrity": {
@@ -5365,6 +5364,20 @@
    2027,
    2028,
    2029
-  ]
+  ],
+  "calibration": {
+   "q9": {
+    "sha256": "33328f52867169206bbe29b77454a20e7e03488c8fc45f7d6c907a7490b733a9",
+    "passed": false,
+    "receipts": "df744cc4abcd728fe433dfd4f88d86eaefdc6ba18f62d929b8ecc0a6a4c4ef91",
+    "file": "/225045038/CausalDDx/outputs/v5/calibration/q9.json"
+   },
+   "mg4": {
+    "sha256": "4e5dbe2a22cb0e628963ccc127d8cd9cb36fe68f5c8e604459b6fff7b3462e99",
+    "passed": false,
+    "receipts": "905c39512f1898894d89453b7c0d067f5a3fd12e854a34b665876a0bdf4ff69c",
+    "file": "/225045038/CausalDDx/outputs/v5/calibration/mg4.json"
+   }
+  }
  }
 }
