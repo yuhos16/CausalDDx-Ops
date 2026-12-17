@@ -93,3 +93,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Verify 25 Qwen rows and document the screened denominator · 2026-12-17T22:29:54Z
 
 Independent review reproduced the first 25 TASK-007 rows from 56 Qwen output shards. All 818 previous rows remain byte-identical. The report now defines the averaging units for F1. If voting is authorized, the renderer checks and prints the screened development count from the frozen mask and both fit records. [Details](TASK-007_reconciliation.md).
+
+## mg4_cvc_acl_v5 step=178 elapsed=0.589h · 2026-12-17T22:53:40Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 178/600 updates. Elapsed time is 2121.1 seconds. Training accuracy averaged 75.77%, validity 99.99% and update time 9.81 seconds. Peak policy allocation was 33.62 GiB. Status RUNNING. [Details](TASK-007_training.md).
