@@ -599,3 +599,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Confirm exact norisk replay and measure live GPU utilization · 2026-12-17T18:48:59Z
 
 The norisk retry passed the original replay checks on all four pairs. Both maximum reference error and paired verifier error were zero at update 2. An independent CPU check verified 256 adapter tensors, four optimizer partitions, four RNG archives and all four queues at step 3. Through step 116 all three comparators have identical prompt sequences, SFT weights, schedule and seed. The risk term alone is disabled. 29,696 of 29,696 training responses parsed successfully. [Details](TASK-005_environment.md).
+
+## q9_cvc_norisk_acl_v4 step=171 elapsed=0.569h · 2026-12-17T18:57:12Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 171/600 updates. Elapsed time is 2047.2 seconds. Training accuracy averaged 80.45%, validity 100.00% and update time 10.21 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-005_training.md).
