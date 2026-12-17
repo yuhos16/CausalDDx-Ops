@@ -643,3 +643,7 @@ The two development selections were registered in [d20767b](https://github.com/y
 ## q9_cvc_norisk_acl_v4 step=588 elapsed=1.671h · 2026-12-17T20:03:24Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 588/600 updates. Elapsed time is 6017.2 seconds. Training accuracy averaged 82.38%, validity 99.99% and update time 9.48 seconds. Peak policy allocation was 42.60 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## q9_cvc_norisk_acl_v4 step=600 elapsed=1.709h · 2026-12-17T20:05:45Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 600/600 updates. Elapsed time is 6152.2 seconds. Training accuracy averaged 82.47%, validity 99.99% and update time 9.46 seconds. Peak policy allocation was 42.60 GiB. Status COMPLETED. [Details](TASK-005_training.md).
