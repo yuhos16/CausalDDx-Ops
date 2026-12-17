@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_nogate_acl_v4/step_0000600",
-"last_updated_utc": "2026-12-17T17:49:40Z",
+"last_updated_utc": "2026-12-17T18:05:31Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1598,7 +1598,7 @@
 "id": "TASK-005",
 "status": "IN_PROGRESS",
 "started_utc": "2026-12-17T04:00:30Z",
-"phase": "Full clinical evaluation",
+"phase": "Resume incomplete clinical evaluation",
 "file": "TASKS/005_v4_balanced_credit_and_tts_fix.md",
 "report": "REPORTS/TASK-005_report.md"
 },
@@ -1610,6 +1610,13 @@
 "phase": "Stage A failed. Branch 2 locks v4 and returns remaining runs to TASK-005",
 "started_utc": "2026-12-17T09:14:35Z",
 "completed_utc": "2026-12-17T09:15:34Z"
+},
+{
+"id": "TASK-007",
+"status": "PENDING",
+"file": "TASKS/007_v5_domain_adaptive_fallback_single_seed.md",
+"report": "REPORTS/TASK-007_report.md",
+"phase": "After TASK-005 removal reconciliation. Strict domain fallback, seed 2027 only"
 }
 ],
 "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
@@ -5677,6 +5684,15 @@
 "ledger": "7ae4549d29fc26dfe7f72656b4559015766fdbad44166226661517a41084642f",
 "printed_values": 216,
 "plotted": 13
+},
+"feedback007": {
+"reviewed": "2026-12-17T18:05:31Z",
+"sha256": "e4cbe48c31c60ac44b9da0f13094a9d7e46b49e8be5411ace5da924800b6ad09",
+"task_sha256": "b0dfae899688825373da75662f8ed532864d185cb4b46a04bb7a1f0b97a9be36",
+"qualitative": "DEFER_UNTIL_AFTER_TASK_007",
+"future_seeds": [
+2027
+]
 }
 },
 "v5": {
@@ -5716,5 +5732,21 @@
 },
 "selected": "v4",
 "branch": 2
+},
+"restart_takeover": {
+"utc": "2026-12-17T18:05:31Z",
+"prior_update_utc": "2026-12-17T17:49:40Z",
+"session_start_utc": "2026-12-17T17:59:33Z",
+"task": "TASK-005",
+"feedback": "FEEDBACK/007_single_seed_focus_and_v5_domain_fallback.md",
+"run": "d7_clinical_q9_cvc_nogate_acl_v4",
+"snapshot_step": 600,
+"guard_count_before_recovery": 406,
+"verified_predictions": 50462,
+"expected_predictions": 78302,
+"prefix_index_sha256": "953f63e4dae3a676d59dd4d50f740495319a6edffbee76b90884385409608a8a",
+"old_guard_sha256": "7ce16be6f1a641441eb36d846edbb53e2203dd85e1f8d45ff8c7e3d340c2e311",
+"last_pre_restart_gpu_sample": "2026-12-17T17:59:22.640Z",
+"action": "Resume incomplete clinical shards. No retraining"
 }
 }

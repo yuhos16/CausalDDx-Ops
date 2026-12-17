@@ -557,3 +557,9 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoi
 ## Audit q9_cvc_nogate_acl_v4 training through step 600 · 2026-12-17T17:49:40Z
 
 Across 153,600 training responses all 52 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.4004 and +0.4293, a gap of 0.0289. These on-policy responses met all three original training checks at step 600. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
+
+## Resume interrupted nogate evaluation after session restart · 2026-12-17T18:05:31Z
+
+The new session found eight free 49,140 MiB boards and no surviving evaluator. Of 406 guard manifests only the clinical generation job still said RUNNING. Its prior manifest is saved locally. The v4 nogate adapter and state SHA-256 match the relay at step 600. The model, four ZeRO partitions and four RNG archives passed CRC checks. The 56 prediction files contained 50,462 distinct per-shard responses of 78,302 with the expected model revision. Resume the remaining 27,840 responses using the same inputs, styles and 70-hour guard. Check saved prefixes again after generation.
+
+FEEDBACK/007 takes precedence. Finish nogate, run norisk, reconcile v4 and then start TASK-007 with seed 2027 only. The stopped v2 and filtered runs remain untouched. The 768 archived rows are unchanged. The gap in the two GPU logs across restart will be reported as unobserved. Qualitative review moves after TASK-007.
