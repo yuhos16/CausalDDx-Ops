@@ -59,3 +59,7 @@ Across 102,400 training responses all 46 identifiable repeated mentions received
 ## Compare training claim mix for q9 through step 400 · 2026-12-17T05:27:56Z
 
 Across the first 400 matched updates of q9_cvc_acl_v4, the frozen v4 rule rewarded 419/1,993 (21.02%) of contradicted present claims in archived v3 responses and 388/1,540 (25.19%) in the new responses. SkinCon contributed 299 of the 388 rewarded v4 errors, with 299/559 (53.49%) within its own stratum. [Details](TASK-005_drift.md).
+
+## q9_cvc_acl_v4 step=594 elapsed=1.655h · 2026-12-17T05:52:28Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 594/600 updates. Elapsed time is 5958.2 seconds. Training accuracy averaged 82.32%, validity 99.99% and update time 9.32 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-005_training.md).
