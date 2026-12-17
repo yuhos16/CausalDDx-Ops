@@ -1053,3 +1053,7 @@ After scaling within each prompt, 3,241/4,547 (71.28%) of contradicted present c
 ## Measure recurrence and scaling of errors in mg4_cvc_acl_v3 · 2026-12-17T01:58:09Z
 
 Post hoc training audit for mg4_cvc_acl_v3. Positive local credit reached 3,241/4,547 (71.28%) of false present occurrences and 5,084/7,175 (70.86%) of false absent occurrences. After averaging within each distinct case, concept and polarity the counts were 230/628 (36.62%) and 230/540 (42.59%). The promotion test was limited to pilot A. The completed policy sampled a different distribution. No intervention, checkpoint or held-out prediction was changed. [Details](TASK-004_exp2_claims.md).
+
+## Audit eight-card utilization through 2026-12-17T01:58Z · 2026-12-17T01:58:12Z
+
+On all eight cards the latest time-weighted hour spans 69.51–80.57% utilization. The longest sampled interval continuously below 70% on any card was 380.90 s. The lowest complete rolling hour since the pivot was 61.19%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 4528.55 s on GPU 0, from 2026-12-17T00:17:35Z through 2026-12-17T01:33:03Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-004_gpu.md).
