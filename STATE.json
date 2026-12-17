@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_nogate_acl_v4/step_0000600",
-"last_updated_utc": "2026-12-17T17:49:15Z",
+"last_updated_utc": "2026-12-17T17:49:26Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1598,7 +1598,7 @@
 "id": "TASK-005",
 "status": "IN_PROGRESS",
 "started_utc": "2026-12-17T04:00:30Z",
-"phase": "Matched GRPO training",
+"phase": "Full clinical evaluation",
 "file": "TASKS/005_v4_balanced_credit_and_tts_fix.md",
 "report": "REPORTS/TASK-005_report.md"
 },
@@ -1614,7 +1614,7 @@
 ],
 "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
 "last_step": 600,
-"current_run": "q9_cvc_nogate_acl_v4",
+"current_run": "d7_clinical_q9_cvc_nogate_acl_v4",
 "gpu_audit": {
 "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
 "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -5530,7 +5530,8 @@
 "prompt_sequence": "610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5",
 "elapsed_s": 5743.174207173288,
 "finished_utc": "2026-12-17T17:49:12.084931+00:00",
-"train_sha256": "e900d347581d7051d0c90cb098d8fcfb0f97e56bcfd97bd8a5556ca7f65a9b0f"
+"train_sha256": "e900d347581d7051d0c90cb098d8fcfb0f97e56bcfd97bd8a5556ca7f65a9b0f",
+"clinical_guard": "/225045038/CausalDDx/checkpoints/d7_clinical_q9_cvc_nogate_acl_v4/RESUME_STATE.json"
 }
 },
 "calibration": {
