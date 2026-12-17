@@ -377,3 +377,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoi
 ## Audit q9_cvc_acl_v4_s2028 training through step 600 · 2026-12-17T12:34:10Z
 
 Across 153,600 training responses all 70 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.4365 and +0.4252, a gap of 0.0113. These on-policy responses did not meet all three original training checks at step 600. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
+
+## Verify q9_cvc_acl_v4_s2028 clinical endpoints · 2026-12-17T12:47:01Z
+
+The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 seed=2028 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-005_clinical.md).
