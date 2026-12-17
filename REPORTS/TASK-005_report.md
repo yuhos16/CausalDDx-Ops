@@ -247,3 +247,7 @@ All eight evaluation ranks are launching for medgemma_4b with 16 nested stochast
 ## Verify mg4_cvc_acl_v4 vote endpoints · 2026-12-17T08:55:40Z
 
 The MedGemma-4B CausalDDx (CVC-GRPO) 600 Maj evaluation verified 17,840 generated responses, 16 shards and 10 score rows. All structured unparsed rates are below 1%. [Details](TASK-005_tts.md).
+
+## Verify nested voting and test-time interventions for mg4_cvc_acl_v4 · 2026-12-17T09:14:17Z
+
+At N=16, mg4_cvc_acl_v4 with CVC-TTS scored Derm7pt 69.87% vs 69.62% for CVC majority and 69.62% for Outcome majority. MedThinkVQA 44.72% vs 44.58% for CVC majority and 44.31% for Outcome majority. The two same-policy methods used the same 17,840 sampled traces. All paired changes below use 10,000 question bootstrap replicates. [Details](TASK-005_tts.md).
