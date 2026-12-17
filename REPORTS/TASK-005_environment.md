@@ -64,3 +64,14 @@ The 600-step training guard completed with exit code 0. The checkpoint and the f
 ## Resume the paired comparison from its completed adapter · 2026-12-17T10:33:57Z
 
 The current on-disk progress script and all dependent runners pass bash syntax checks. The reporter had been edited during the run. Its earlier shell retained a stale file offset after executing the here-document. The guard has exit code zero and the published final checkpoint remains intact. Resuming directly at the 2028 first-answer evaluation without repeating training. Future edits to live runners will use atomic file replacement.
+
+## Separate alignment totals in the seed credit appendix · 2026-12-17T16:11:06Z
+
+All six first-answer replays and the paired seed resampling completed. An additional reporting assertion assumed every observed tag had aligned token credit. Checking the receipt counts before publishing the table.
+
+~~~text
+Traceback (most recent call last):
+  File "/225045038/.causalddx-local/session/v4/seeds_note.py", line 129, in <module>
+    assert h["counts"]["responses"]==153600 and h["counts"]["observations"]==h["counts"]["aligned"]
+AssertionError
+~~~

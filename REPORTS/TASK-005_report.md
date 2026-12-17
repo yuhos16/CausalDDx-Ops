@@ -493,3 +493,7 @@ The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 seed=2029 evaluation verified 78,302 gen
 ## Pair first answers and diagnostic evidence for q9_cvc_acl_v4_s2029 · 2026-12-17T16:08:33Z
 
 The q9_cvc_acl_v4_s2029 first answer audit measured Joint 210/395 and true present 74/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-005_matched.md).
+
+## Separate alignment totals in the seed credit appendix · 2026-12-17T16:11:06Z
+
+All six first-answer replays and the paired seed resampling completed. An additional reporting assertion assumed every observed tag had aligned token credit. Checking the receipt counts before publishing the table. [Details](TASK-005_environment.md).
