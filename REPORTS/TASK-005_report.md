@@ -23,3 +23,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Audit q9_cvc_acl_v4 training through step 32 · 2026-12-17T04:25:50Z
 
 Across 8,192 training responses all 2 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.2153 and +0.3428, a gap of 0.1275. These on-policy responses did not meet all three original training checks at step 32. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
+
+## Verify archived trace counts and specify the development vote · 2026-12-17T04:44:36Z
+
+An independent CPU replay on the prior four arms matched all archived Joint and true-positive counts. The paired runner keeps every structured first answer and the original splits. The upgraded vote will select one rule per backbone using only 697 development questions before sampling the new test curves. [Details](TASK-005_protocol.md).
