@@ -103,3 +103,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Separate positive and absence-only Joint successes for q9 · 2026-12-17T06:14:45Z
 
 Of 218 Joint successes for q9_cvc_acl_v4, 31 included a supported positive criterion. The remaining 187 cases cited only supported absences. Of those, 86 had at least one annotated positive criterion. Relative to v3 the count changes were +16 with positives and +13 with absences alone. Relative to Outcome they were -25 and +81 respectively. [Details](TASK-005_joint.md).
+
+## Audit eight-card utilization through 2026-12-17T06:16Z · 2026-12-17T06:16:11Z
+
+On all eight cards the latest time-weighted hour spans 78.58–81.02% utilization. The longest sampled interval continuously below 70% on any card was 205.21 s. The lowest complete rolling hour since v4 training began was 78.02%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 0.00 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-005_gpu.md).
