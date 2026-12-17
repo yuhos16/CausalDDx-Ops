@@ -489,3 +489,7 @@ On all eight cards the latest time-weighted hour spans 82.13–86.78% utilizatio
 ## Verify q9_cvc_acl_v4_s2029 clinical endpoints · 2026-12-17T16:08:12Z
 
 The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 seed=2029 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-005_clinical.md).
+
+## Pair first answers and diagnostic evidence for q9_cvc_acl_v4_s2029 · 2026-12-17T16:08:33Z
+
+The q9_cvc_acl_v4_s2029 first answer audit measured Joint 210/395 and true present 74/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-005_matched.md).

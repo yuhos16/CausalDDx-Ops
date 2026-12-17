@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v4_s2029/step_0000600",
-"last_updated_utc": "2026-12-17T16:08:12Z",
+"last_updated_utc": "2026-12-17T16:08:33Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -5505,6 +5505,12 @@
 "vvi_explicit_fn": 24,
 "vvi_invalid": 0
 }
+},
+"paired": {
+"joint": 210,
+"true_present": 74,
+"repeat": 0,
+"sha256": "3bb8efa7a43f24f72b7552465b883a8860077d58442fe0d23900f304906fd605"
 }
 }
 },
@@ -5568,8 +5574,8 @@
 "from_utc": "2026-12-17T06:58:34Z",
 "to_utc": "2026-12-17T08:38:04Z"
 },
-"ledger_sha256": "dca62151f7593852f09ecbaacdb53031856dd06a2be0079cf396a4095216c781",
-"rows": 189,
+"ledger_sha256": "2d4e392c875446e409a143f9a1e53843f127885ac410425698f34bc67ae2c3df",
+"rows": 190,
 "ablations": {
 "status": "QUEUED_AFTER_SEEDS",
 "evidence": "a1d1d7bc8e812ed3de33afc61f612d6cf18e38f30f4ae8f50871771fa0d9b911",
