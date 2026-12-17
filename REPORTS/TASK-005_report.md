@@ -31,3 +31,7 @@ An independent CPU replay on the prior four arms matched all archived Joint and 
 ## q9_cvc_acl_v4 step=173 elapsed=0.570h · 2026-12-17T04:47:20Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 173/600 updates. Elapsed time is 2051.0 seconds. Training accuracy averaged 80.52%, validity 100.00% and update time 10.12 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## q9_cvc_acl_v4 step=200 elapsed=0.648h · 2026-12-17T04:52:02Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 200/600 updates. Elapsed time is 2331.6 seconds. Training accuracy averaged 80.81%, validity 100.00% and update time 10.01 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-005_training.md).
