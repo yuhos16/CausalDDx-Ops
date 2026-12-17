@@ -107,3 +107,7 @@ Of 218 Joint successes for q9_cvc_acl_v4, 31 included a supported positive crite
 ## Audit eight-card utilization through 2026-12-17T06:16Z · 2026-12-17T06:16:11Z
 
 On all eight cards the latest time-weighted hour spans 78.58–81.02% utilization. The longest sampled interval continuously below 70% on any card was 205.21 s. The lowest complete rolling hour since v4 training began was 78.02%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 0.00 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-005_gpu.md).
+
+## Audit mg4_cvc_acl_v4 training through step 32 · 2026-12-17T06:17:09Z
+
+Across 8,192 training responses all 12 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.1106 and +0.1885, a gap of 0.0780. These on-policy responses did not meet all three original training checks at step 32. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
