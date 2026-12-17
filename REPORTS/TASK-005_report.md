@@ -663,3 +663,7 @@ All eight v4 training runs have complete local states at updates 3, 200, 400 and
 ## Verify q9_cvc_norisk_acl_v4 clinical endpoints · 2026-12-17T20:19:11Z
 
 The Qwen3.5-9B CVC w/o Clinical Risk Penalty 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-005_clinical.md).
+
+## Pair first answers and diagnostic evidence for q9_cvc_norisk_acl_v4 · 2026-12-17T20:19:35Z
+
+The q9_cvc_norisk_acl_v4 first answer audit measured Joint 211/395 and true present 65/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-005_matched.md).

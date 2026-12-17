@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_norisk_acl_v4/step_0000600",
-"last_updated_utc": "2026-12-17T20:19:11Z",
+"last_updated_utc": "2026-12-17T20:19:35Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -5659,6 +5659,12 @@
 "vvi_explicit_fn": 23,
 "vvi_invalid": 0
 }
+},
+"paired": {
+"joint": 211,
+"true_present": 65,
+"repeat": 0,
+"sha256": "00c358c684347532bfed8e347830ccbd5dccec6ff5339e4b160d2e68b7955fb3"
 }
 }
 },
@@ -5722,8 +5728,8 @@
 "from_utc": "2026-12-17T06:58:34Z",
 "to_utc": "2026-12-17T08:38:04Z"
 },
-"ledger_sha256": "4965a3371619c560f33a83d98191b68f0807a250b1ac4c0f01c26fce07e625da",
-"rows": 239,
+"ledger_sha256": "b09dfa98b861bffeb80004b12a69642d29f2cc5739aeced0efff655f80e3ef7e",
+"rows": 240,
 "ablations": {
 "status": "IN_PROGRESS",
 "evidence": "a1d1d7bc8e812ed3de33afc61f612d6cf18e38f30f4ae8f50871771fa0d9b911",
