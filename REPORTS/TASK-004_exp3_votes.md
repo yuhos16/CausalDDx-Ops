@@ -240,3 +240,24 @@ Unparsed responses remain in the denominator. The Derm7pt diagnosis metric uses 
 Nested stochastic draws use the same prefix and temperature 0.8 at each budget. In a tie the first sampled valid answer wins. Invalid votes are omitted, with all-invalid groups scored as failures.
 
 Verified local step 600 at `/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000600`.
+
+## Verify MedGemma-4B CVC-TTS scaling · 2026-12-17T02:37:02Z
+
+The MedGemma-4B verifier scored 42,535 observations from 17,840 draws with the frozen editor and matched domain-specific binary verification prompts. All 1,115 questions contribute to every point. N=1 agrees exactly with majority on the same trace. The terminal reference is the 600-update CVC policy. The two frozen SFT margins and the frozen base FiLM shift use the same checkpoint hashes as training. All sixteen input files and their generation manifests were verified against the original ordered samples.
+
+| Data | N | Acc % | BAcc % | Macro F1 % | Melanoma sensitivity % | Same-policy Maj Acc % | Wins/losses vs Maj | Change from one draw pp [95% CI] |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedThinkVQA | 1 | 44.58 | – | – | – | 44.58 | 0/0 | +0.00 [+0.00, +0.00] |
+| MedThinkVQA | 2 | 44.58 | – | – | – | 44.58 | 9/9 | +0.00 [-1.11, +1.11] |
+| MedThinkVQA | 4 | 44.31 | – | – | – | 44.58 | 7/9 | -0.28 [-1.67, +1.25] |
+| MedThinkVQA | 8 | 45.14 | – | – | – | 44.86 | 9/7 | +0.56 [-0.97, +2.08] |
+| MedThinkVQA | 16 | 44.44 | – | – | – | 45.00 | 2/6 | -0.14 [-1.81, +1.53] |
+| Derm7pt | 1 | 68.35 | 59.54 | 55.54 | 54.46 | 68.35 | 0/0 | +0.00 [+0.00, +0.00] |
+| Derm7pt | 2 | 68.61 | 61.20 | 56.87 | 52.48 | 68.35 | 4/3 | +0.25 [-1.01, +1.52] |
+| Derm7pt | 4 | 68.10 | 60.54 | 55.94 | 52.48 | 67.85 | 2/1 | -0.25 [-2.03, +1.52] |
+| Derm7pt | 8 | 69.11 | 61.83 | 57.36 | 53.47 | 69.37 | 0/1 | +0.76 [-1.27, +2.78] |
+| Derm7pt | 16 | 68.61 | 61.13 | 56.95 | 52.48 | 68.61 | 0/0 | +0.25 [-1.77, +2.28] |
+
+Candidate evidence weights use the exponential of twice the mean step score. Scores use parsed observation polarities with original support and directed change under the frozen intervention. Exact sampled token IDs and prefixes stay local for replay. Omit invalid labels from voting, retain all-invalid groups as errors and prefer the first sampled valid label for exact ties. The 10,000 paired resamples use complete questions across all budgets.
+
+Verified local step 600 at `/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000600`.

@@ -1093,3 +1093,7 @@ All eight evaluation ranks are launching for medgemma_4b with 16 nested stochast
 ## Verify mg4_cvc_acl_v3 vote endpoints · 2026-12-17T02:26:48Z
 
 The MedGemma-4B CausalDDx (CVC-GRPO) 600 Maj evaluation verified 17,840 generated responses, 16 shards and 10 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp3_votes.md).
+
+## Verify MedGemma-4B CVC-TTS scaling · 2026-12-17T02:37:02Z
+
+The MedGemma-4B verifier scored 42,535 observations from 17,840 draws with the frozen editor and matched domain-specific binary verification prompts. All 1,115 questions contribute to every point. N=1 agrees exactly with majority on the same trace. The terminal reference is the 600-update CVC policy. The two frozen SFT margins and the frozen base FiLM shift use the same checkpoint hashes as training. All sixteen input files and their generation manifests were verified against the original ordered samples. [Details](TASK-004_exp3_votes.md).
