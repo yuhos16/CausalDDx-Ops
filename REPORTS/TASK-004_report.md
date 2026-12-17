@@ -1125,3 +1125,7 @@ Each of 395 MedGemma CVC answers repeated one signed finding and had fewer than 
 ## Verify every registered numerical result and round-trip aggregate figures · 2026-12-17T02:47:58Z
 
 The final numerical audit passed on the calibrated matrix. It reconciled 340 new rows with 760 prediction shards and 961,122 predictions. It separately checked 67,546 edited readouts, 35,680 verified draws and three direct retries. These are overlapping stages, not independent sample counts. First structured answers remain the primary clinical comparison. Only three of 430,661 were unparsed. [Details](TASK-004_exp4_examples.md).
+
+## Reproduce controlled qualitative flips and verify local Fig. 4 · 2026-12-17T02:53:13Z
+
+The blind sweep evaluated all eligible controls before the independent label join. Both selected illustrations reproduced in a batch of three. The masks and original images stay on the host. [Details](TASK-004_exp4_examples.md).

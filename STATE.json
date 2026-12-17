@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000600",
-  "last_updated_utc": "2026-12-17T02:47:58Z",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/step_0000600",
+  "last_updated_utc": "2026-12-17T02:53:13Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1590,7 +1590,7 @@
   ],
   "notes": "ACL sprint under FEEDBACK 001, 002 and 003. The filtered campaign is archived. Only TASK-004 is active. Use the selected SFT adapters and calibrated CVC v3 endpoints.",
   "last_step": 600,
-  "current_run": "d7_sweep_q9",
+  "current_run": "q9_cvc_acl_v3",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -3388,7 +3388,7 @@
       "q9_cvc_acl_v3": {
         "registered_utc": "2026-12-16T11:23:48Z",
         "revision": "067e28974ced65ef41f85fde0fc1e795ef5e0c37",
-        "updated_utc": "2026-12-16T21:07:38Z",
+        "updated_utc": "2026-12-17T02:53:13Z",
         "guard": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-16T11:23:46.379781+00:00",
@@ -4924,6 +4924,32 @@
       "audit": "00252dd071afb370255c8cc24e1c82e79f197cea44dca13c4e1967bb92069577",
       "tex": "04d903b9460eace980b8ea1e6aa3316a93f39466c0a879469ee3d21c9cd18167",
       "pdf": "68814b643025c5baf6a2a2cd179b590e9fa7c27be250196720ad3e4f599e8402"
+    },
+    "qualitative": {
+      "runs": {
+        "Derm7pt": {
+          "eligible": 2765,
+          "matched": 1323,
+          "greedy": 31,
+          "branch": 39,
+          "reproduced": true,
+          "free": true,
+          "direct": true,
+          "blocks": 768
+        },
+        "IU-Xray": {
+          "eligible": 583,
+          "matched": 570,
+          "greedy": 278,
+          "branch": 270,
+          "reproduced": true,
+          "free": true,
+          "direct": true,
+          "blocks": 528
+        }
+      },
+      "fig4": "2cbad277f4d836a5fdd87601c2e050caf8977276f612abb43f50760ab89c4ca7",
+      "local": "/225045038/CausalDDx/outputs/acl_paper/private"
     }
   }
 }
