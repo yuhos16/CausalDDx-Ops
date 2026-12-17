@@ -52,3 +52,11 @@ Traceback (most recent call last):
   File "<stdin>", line 14, in <module>
 AssertionError: 163
 ~~~
+
+## Checkpoint reporter exited after publishing Outcome seed 2028 · 2026-12-17T10:33:51Z
+
+The 600-step training guard completed with exit code 0. The checkpoint and the final state were already published in d894437. The separate local progress shell reported a parse error after its last push and the enclosing wrapper exited with 5, pausing the launch of the evaluation.
+
+~~~text
+/225045038/.causalddx-local/session/v4/progress: line 25: unexpected EOF while looking for matching `''
+~~~

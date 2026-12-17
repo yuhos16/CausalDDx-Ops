@@ -297,3 +297,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## q9_outcome_acl_v4_s2028 step=600 elapsed=1.238h · 2026-12-17T10:30:31Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 600/600 updates. Elapsed time is 4457.8 seconds. Training accuracy averaged 83.12%, validity 100.00% and update time 6.97 seconds. Peak policy allocation was 42.57 GiB. Status COMPLETED. [Details](TASK-005_training.md).
+
+## Checkpoint reporter exited after publishing Outcome seed 2028 · 2026-12-17T10:33:51Z
+
+The 600-step training guard completed with exit code 0. The checkpoint and the final state were already published in d894437. The separate local progress shell reported a parse error after its last push and the enclosing wrapper exited with 5, pausing the launch of the evaluation. [Details](TASK-005_environment.md).
