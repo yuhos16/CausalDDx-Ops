@@ -23,7 +23,7 @@
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": null,
- "last_updated_utc": "2026-12-17T09:15:34Z",
+ "last_updated_utc": "2026-12-17T09:15:53Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1598,7 +1598,7 @@
    "id": "TASK-005",
    "status": "IN_PROGRESS",
    "started_utc": "2026-12-17T04:00:30Z",
-   "phase": "Final v4 paired seed replication and removals",
+   "phase": "Matched GRPO training",
    "file": "TASKS/005_v4_balanced_credit_and_tts_fix.md",
    "report": "REPORTS/TASK-005_report.md"
   },
@@ -1614,7 +1614,7 @@
  ],
  "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
  "last_step": 0,
- "current_run": null,
+ "current_run": "q9_outcome_acl_v4_s2028",
  "gpu_audit": {
   "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
   "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -5260,6 +5260,19 @@
      "draws": 17840,
      "rows": 10
     }
+   },
+   "q9_outcome_acl_v4_s2028": {
+    "training_code": "2fe77bf45b8cb122df10019c4e86af46200457ce",
+    "guard": "/225045038/CausalDDx/checkpoints/q9_outcome_acl_v4_s2028/RESUME_STATE.json",
+    "started_utc": "2026-12-17T09:15:51.045383+00:00",
+    "revision": "2fe77bf45b8cb122df10019c4e86af46200457ce",
+    "status": "RUNNING",
+    "mode": "outcome",
+    "model": "qwen3_5_9b",
+    "seed": 2028,
+    "initial_adapter": "58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd",
+    "last_step": 0,
+    "resume_checkpoint_path": null
    }
   },
   "calibration": {

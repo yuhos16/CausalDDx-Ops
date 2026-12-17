@@ -273,3 +273,7 @@ The primary compute review covers 2 completed policies. The eight-card guarded j
 ## Lock v4 and release the paired seed jobs · 2026-12-17T09:15:34Z
 
 The mandatory training gate failed for q9/IU-Xray, mg4/Derm7pt. I locked v4 without further tuning. No v5 model, test evaluation or new Stage 1 run was launched. The 2028 and 2029 matched Qwen pairs are released for the pooled v4 comparison. [Calibration audit](TASK-006_v5_calibration.md). [Domain decision](TASK-006_report.md).
+
+## Start q9_outcome_acl_v4_s2028 · 2026-12-17T09:15:53Z
+
+The 70-hour guard registered q9_outcome_acl_v4_s2028 at 2026-12-17T09:15:51.045383+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2028. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3. [Details](TASK-005_training.md).
