@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000600",
-  "last_updated_utc": "2026-12-17T02:37:02Z",
+  "last_updated_utc": "2026-12-17T02:37:18Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -4164,7 +4164,7 @@
       "mg4_cvc_acl_v3": {
         "registered_utc": "2026-12-17T00:17:46Z",
         "revision": "62281736f314d608c5322a8214f4ed3b5ed2b950",
-        "updated_utc": "2026-12-17T02:37:02Z",
+        "updated_utc": "2026-12-17T02:37:18Z",
         "guard": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-17T00:29:13.805517+00:00",
@@ -4300,6 +4300,12 @@
             "scored_samples": 6320,
             "steps": 18960
           }
+        },
+        "scaling_paired": {
+          "local": "/225045038/CausalDDx/outputs/acl_paper/mg4_scaling.json",
+          "sha256": "499c0d07a9b5479e4c1078bb8eeb5ef0158411f01ffdfd8da71a2fa957c365b7",
+          "pdf_sha": "6f0627838644f91d06834a2f3941dbd63773cdd8b8eb22ccd5594f69447f160d",
+          "figure": "/225045038/CausalDDx/outputs/acl_paper/fig2_scaling.pdf"
         }
       }
     },

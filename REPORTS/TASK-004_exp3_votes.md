@@ -261,3 +261,24 @@ The MedGemma-4B verifier scored 42,535 observations from 17,840 draws with the f
 Candidate evidence weights use the exponential of twice the mean step score. Scores use parsed observation polarities with original support and directed change under the frozen intervention. Exact sampled token IDs and prefixes stay local for replay. Omit invalid labels from voting, retain all-invalid groups as errors and prefer the first sampled valid label for exact ties. The 10,000 paired resamples use complete questions across all budgets.
 
 Verified local step 600 at `/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000600`.
+
+## Audit MedGemma-4B scaling paired comparisons · 2026-12-17T02:37:18Z
+
+For MedGemma-4B we resampled 10,000 sets of complete questions with all three decisions and all five budgets kept together. Percentages are accuracies and differences are in percentage points with paired percentile intervals. The two CVC decisions use identical sampled traces.
+
+| Dataset | N | Outcome Maj % | CVC Maj % | CVC-TTS % | vs Outcome Maj [95% CI] | vs CVC Maj [95% CI] |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| MedThinkVQA | 1 | 43.33 | 44.58 | 44.58 | +1.25 [-0.83, +3.33] | +0.00 [+0.00, +0.00] |
+| MedThinkVQA | 2 | 43.33 | 44.58 | 44.58 | +1.25 [-0.97, +3.47] | +0.00 [-1.11, +1.11] |
+| MedThinkVQA | 4 | 45.00 | 44.58 | 44.31 | -0.69 [-2.50, +1.25] | -0.28 [-1.39, +0.83] |
+| MedThinkVQA | 8 | 45.14 | 44.86 | 45.14 | +0.00 [-1.94, +1.81] | +0.28 [-0.83, +1.39] |
+| MedThinkVQA | 16 | 44.31 | 45.00 | 44.44 | +0.14 [-1.39, +1.67] | -0.56 [-1.39, +0.14] |
+| Derm7pt | 1 | 69.11 | 68.35 | 68.35 | -0.76 [-4.05, +2.53] | +0.00 [+0.00, +0.00] |
+| Derm7pt | 2 | 69.11 | 68.35 | 68.61 | -0.51 [-3.80, +2.78] | +0.25 [-1.01, +1.52] |
+| Derm7pt | 4 | 70.38 | 67.85 | 68.10 | -2.28 [-5.32, +0.76] | +0.25 [-0.51, +1.27] |
+| Derm7pt | 8 | 70.13 | 69.37 | 69.11 | -1.01 [-4.05, +2.03] | -0.25 [-0.76, +0.00] |
+| Derm7pt | 16 | 69.62 | 68.61 | 68.61 | -1.01 [-3.80, +1.77] | +0.00 [+0.00, +0.00] |
+
+Every point uses the first N of the same sixteen draws. No invalid answer receives a vote and each all-invalid group counts as wrong. The second difference isolates the effect of changing vote weights. The first difference also includes a change of policy. Neither comparison measures variability across training seeds.
+
+Local plot /225045038/CausalDDx/outputs/acl_paper/fig2_scaling.pdf has SHA-256 6f0627838644f91d06834a2f3941dbd63773cdd8b8eb22ccd5594f69447f160d. The numerical summary has SHA-256 499c0d07a9b5479e4c1078bb8eeb5ef0158411f01ffdfd8da71a2fa957c365b7.
