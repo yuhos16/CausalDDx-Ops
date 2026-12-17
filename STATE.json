@@ -21,9 +21,9 @@
   "MIMIC-CXR"
  ],
  "active_task": "TASK-004",
- "active_status": "IN_PROGRESS",
- "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v3/step_0000600",
- "last_updated_utc": "2026-12-17T03:33:16Z",
+ "active_status": "COMPLETED",
+ "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000600",
+ "last_updated_utc": "2026-12-17T03:40:38Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1580,17 +1580,24 @@
   {
    "id": "TASK-004",
    "file": "TASKS/004_acl2027_core_sprint.md",
-   "status": "IN_PROGRESS",
+   "status": "COMPLETED",
    "started_utc": "2026-12-16T06:04:57Z",
-   "phase": "Experiment 4, complete control sweep and freeze",
+   "phase": "Four core experiments complete, results frozen",
    "report": "REPORTS/TASK-004_report.md",
    "derm7pt_zero_rows": 18,
-   "derm7pt_zero_predictions": 28440
+   "derm7pt_zero_predictions": 28440,
+   "completed_utc": "2026-12-17T03:40:38Z",
+   "code_revision": "5b4a6d116c244e7c0595cfa7396a9ff9b9a7a7c8",
+   "final_tables": "REPORTS/TASK-004_final_tables.md",
+   "metric_rows": 340,
+   "verified_editors": 2,
+   "clinical_arms": 11,
+   "paired_illustrations": 2
   }
  ],
- "notes": "ACL sprint under FEEDBACK 001, 002 and 003. The filtered campaign is archived. Only TASK-004 is active. Use the selected SFT adapters and calibrated CVC v3 endpoints.",
+ "notes": "ACL TASK-004 complete. All registered rows and the two fixed illustrations are frozen. The previous queue stays retired. See REPORTS/TASK-004_final_tables.md for results, limitations, controls and reproduction. No further runs scheduled.",
  "last_step": 600,
- "current_run": "d7_all_axes_join",
+ "current_run": null,
  "gpu_audit": {
   "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
   "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -1636,10 +1643,7 @@
    }
   }
  },
- "next_runs": [
-  "d7_all_axes_join",
-  "TASK-004 freeze"
- ],
+ "next_runs": [],
  "split_integrity": {
   "checked_utc": "2026-12-15T08:09:38Z",
   "screen": "584 crop and orientation comparisons per path pair",
@@ -2372,8 +2376,8 @@
   },
   "access": "RESOLVED",
   "active_task": "TASK-004",
-  "active_status": "IN_PROGRESS",
-  "last_updated_utc": "2026-12-16T06:21:26Z",
+  "active_status": "COMPLETED",
+  "last_updated_utc": "2026-12-17T03:40:38Z",
   "report": "REPORTS/TASK-001_derm7pt.md",
   "started_utc": "2026-12-16T04:47:02Z",
   "review_status": "COMPLETED",
@@ -2544,9 +2548,10 @@
   "reports": {
    "TASK-002_combined": "REPORTS/TASK-002_combined.md"
   },
-  "last_code_revision": "b5a51ec0f523e93c51b23ca808c5cd3976d0b06b",
+  "last_code_revision": "5b4a6d116c244e7c0595cfa7396a9ff9b9a7a7c8",
   "legacy_replay_cancelled": true,
-  "zero_shot_status": "COMPLETED"
+  "zero_shot_status": "COMPLETED",
+  "final_report": "REPORTS/TASK-004_final_tables.md"
  },
  "acl2027": {
   "feedback": "FEEDBACK/001_acl2027_pivot_and_stage1_fix.md",
@@ -4974,6 +4979,20 @@
      "alternative_count": 8
     }
    }
+  },
+  "freeze": {
+   "utc": "2026-12-17T03:40:38Z",
+   "code_revision": "5b4a6d116c244e7c0595cfa7396a9ff9b9a7a7c8",
+   "metrics_revision": "738e1fd8250b9fe55f9c769d9ca0d953a38ca19d",
+   "ledger_sha256": "c20eef76da55e8a042470c73c645b9819897435bfac6b344b12ad8538fd3dacf",
+   "rows": 340,
+   "report": "REPORTS/TASK-004_final_tables.md",
+   "matrix_sha256": "b3184b9121c31c6bedce8a8a06fec567a59277ec225d6d8dbc0c7c7fa322f850",
+   "root": "/225045038/CausalDDx/outputs/acl_paper",
+   "brief_zh_sha256": "6b586c13516d713ea52c275d7ad2ce1e4889aa489f06a928f926de755d74b21e",
+   "plot_sha256": "8df24ce58a42685a6efeb44d8328a696ac0d3bb650cea377aec3f31d5494d97b",
+   "previous_rows": 238,
+   "previous_sha256": "007e04ec6dcc8a1e694f7d22299336bb3af035642fc3ed0cb40ae786b3bd4d55"
   }
  }
 }
