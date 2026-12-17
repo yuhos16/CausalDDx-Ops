@@ -614,3 +614,31 @@ The fine series starts at 2026-12-16T06:00:00Z and ends at 2026-12-17T02:59:06Z.
 The one-second sampler exited with code zero after the 14:56:14 UTC sample on December 16. The sampler restarted at 15:05:46 UTC and produced the next complete sample at 15:05:48 UTC. Each GPU has 58 intervening readings in the ten-second log. Training continued. We retain both raw records separately and use no invented observations. Hardware activity does not measure model throughput or clinical quality.
 
 The raw counters remain local. The aggregate SHA-256 is 8ad700ff0f9354ff263b50a86804bea104358eb54e8692f50aa4980a4dfb464d.
+
+## Audit eight-card utilization through 2026-12-17T03:33Z · 2026-12-17T03:33:16Z
+
+On all eight cards the latest time-weighted hour spans 57.13–58.89% utilization. The longest sampled interval continuously below 70% on any card was 618.37 s. The lowest complete rolling hour since the pivot was 55.04%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 5076.91 s on GPU 1, from 2026-12-17T02:08:40Z through 2026-12-17T03:33:17Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention.
+
+| GPU | Mean % | Lowest hour % | Latest hour % | Longest below 70% (s) | Memory % | 1 s only latest hour % | 10 s only latest hour % | 10 s only longest below 70% (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 77.17 | 57.63 | 58.36 | 616.33 | 77.32 | 58.36 | 56.49 | 740.43 |
+| 1 | 78.31 | 55.96 | 58.06 | 614.33 | 77.23 | 58.06 | 59.43 | 620.07 |
+| 2 | 77.88 | 56.26 | 58.89 | 618.37 | 77.25 | 58.89 | 59.50 | 620.07 |
+| 3 | 78.12 | 56.20 | 58.11 | 617.37 | 77.22 | 58.11 | 59.29 | 690.08 |
+| 4 | 79.20 | 55.15 | 57.13 | 612.30 | 75.08 | 57.13 | 58.67 | 620.07 |
+| 5 | 80.00 | 55.04 | 57.42 | 610.50 | 74.54 | 57.42 | 58.08 | 700.11 |
+| 6 | 80.23 | 55.51 | 57.57 | 617.37 | 74.64 | 57.57 | 57.68 | 700.08 |
+| 7 | 79.97 | 55.42 | 57.41 | 618.37 | 74.80 | 57.41 | 59.08 | 620.07 |
+
+The fine series starts at 2026-12-16T06:00:00Z and ends at 2026-12-17T03:33:17Z. Each sample is weighted by the elapsed interval until the next sample. Exclude gaps above 30 seconds from rolling windows. The largest raw fine interval was 573.93 seconds. After including 489 actual readings across eight boards from the second stream, the largest interval was 20.80 seconds. The independent one-second and ten-second estimates are also shown without substitution. An unavailable hour is marked with a dash. The table lists gaps over three seconds in the fine series and over thirty seconds in the standard series, with the number and range of readings across all eight cards in the other series.
+
+| Stream | Last UTC | Next UTC | Gap s | Other stream | Readings | Min–max % |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| fine | 2026-12-16T07:45:02Z | 2026-12-16T07:45:26Z | 23.96 | standard | 24 | 89–100 |
+| fine | 2026-12-16T14:56:14Z | 2026-12-16T15:05:48Z | 573.87 | standard | 464 | 0–100 |
+| fine | 2026-12-16T19:00:26Z | 2026-12-16T19:00:47Z | 20.80 | standard | 8 | 0–100 |
+| standard | 2026-12-16T08:01:55Z | 2026-12-16T08:03:25Z | 89.68 | fine | 720 | 0–100 |
+
+The one-second sampler exited with code zero after the 14:56:14 UTC sample on December 16. The sampler restarted at 15:05:46 UTC and produced the next complete sample at 15:05:48 UTC. Each GPU has 58 intervening readings in the ten-second log. Training continued. We retain both raw records separately and use no invented observations. Hardware activity does not measure model throughput or clinical quality.
+
+The raw counters remain local. The aggregate SHA-256 is 61efeedba371a77224fc59be2444516c6c86bb0a93d38aad002db270f9ecfbd8.

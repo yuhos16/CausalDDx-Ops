@@ -1157,3 +1157,7 @@ The repaired all-axis comparison has written 245 complete lesion panels across a
 ## Compare the two fixed illustrations with every other trained axis in each domain · 2026-12-17T03:31:43Z
 
 On Derm7pt the free-answer flip rate minus the mean across alternative concepts was +0.63 [+0.11, +1.20] points. 12 of 1323 requests changed in the intended direction while retaining the original answer under every other intervention. On IU-Xray the free-answer flip rate minus the mean across alternative concepts was +48.18 [+44.58, +51.79] points. 252 of 570 requests changed in the intended direction while retaining the original answer under every other intervention. [Details](TASK-004_exp4_examples.md).
+
+## Audit eight-card utilization through 2026-12-17T03:33Z · 2026-12-17T03:33:16Z
+
+On all eight cards the latest time-weighted hour spans 57.13–58.89% utilization. The longest sampled interval continuously below 70% on any card was 618.37 s. The lowest complete rolling hour since the pivot was 55.04%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 5076.91 s on GPU 1, from 2026-12-17T02:08:40Z through 2026-12-17T03:33:17Z. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-004_gpu.md).
