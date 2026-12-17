@@ -111,3 +111,7 @@ On all eight cards the latest time-weighted hour spans 78.58–81.02% utilizatio
 ## Audit mg4_cvc_acl_v4 training through step 32 · 2026-12-17T06:17:09Z
 
 Across 8,192 training responses all 12 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.1106 and +0.1885, a gap of 0.0780. These on-policy responses did not meet all three original training checks at step 32. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
+
+## Aggregate plot preflight failed in the training interpreter · 2026-12-17T06:26:06Z
+
+The optional aggregate panel renderer stopped in the Python 3.12 training environment, which lacks Matplotlib. MedGemma training remains active on all eight cards. The local system Python 3.10 has Matplotlib 3.9 and will run the plotting job separately. [Details](TASK-005_environment.md).
