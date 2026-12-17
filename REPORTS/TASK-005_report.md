@@ -227,3 +227,7 @@ Repaired the PDF check by parsing table rows alone. All 162 printed metric value
 ## Audit eight-card utilization through 2026-12-17T08:13Z · 2026-12-17T08:13:44Z
 
 On all eight cards the latest time-weighted hour spans 61.79–69.23% utilization. The longest sampled interval continuously below 70% on any card was 205.21 s. The lowest complete rolling hour since v4 training began was 61.79%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 4510.18 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-005_gpu.md).
+
+## Verify q9_cvc_acl_v4 vote endpoints · 2026-12-17T08:23:55Z
+
+The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 Maj evaluation verified 17,840 generated responses, 16 shards and 10 score rows. All structured unparsed rates are below 1%. [Details](TASK-005_tts.md).
