@@ -23,7 +23,7 @@
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000200",
- "last_updated_utc": "2026-12-17T06:57:32Z",
+ "last_updated_utc": "2026-12-17T07:10:14Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1601,6 +1601,13 @@
    "phase": "Matched GRPO training",
    "file": "TASKS/005_v4_balanced_credit_and_tts_fix.md",
    "report": "REPORTS/TASK-005_report.md"
+  },
+  {
+   "id": "TASK-006",
+   "status": "PENDING",
+   "file": "TASKS/006_v5_domain_stratified_calibration.md",
+   "report": "REPORTS/TASK-006_report.md",
+   "phase": "Await both frozen v4 TTS curves"
   }
  ],
  "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
@@ -1657,10 +1664,7 @@
   "d7_v4_draw_mg4_cvc_acl_v4",
   "d7_vote_q9_cvc_acl_v4",
   "d7_vote_mg4_cvc_acl_v4",
-  "q9_outcome_acl_v4_s2028",
-  "q9_cvc_acl_v4_s2028",
-  "q9_outcome_acl_v4_s2029",
-  "q9_cvc_acl_v4_s2029"
+  "TASK-006 Stage A"
  ],
  "split_integrity": {
   "checked_utc": "2026-12-15T08:09:38Z",
@@ -5213,6 +5217,13 @@
    "evidence": "a1d1d7bc8e812ed3de33afc61f612d6cf18e38f30f4ae8f50871771fa0d9b911",
    "reason": "Qwen first-seed BAcc falls vs v3, checklist F1 and V–VI sensitivity fall vs Outcome"
   },
-  "requested_seed_check": true
+  "requested_seed_check": true,
+  "seed_gate": {
+   "status": "HELD",
+   "until": "TASK-006 branch selection",
+   "controller": "ca00062",
+   "feedback_sha256": "0725e4af6133c3e1a18aab0a26e9fe3a041da1837ec0b47308c8b830f72d9d3c",
+   "task_sha256": "4c28ab29c8d31b4615a52dc143acadbe25f547098c356917c1538b80e650884d"
+  }
  }
 }

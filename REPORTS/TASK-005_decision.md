@@ -25,3 +25,11 @@ The 24 missed malignant V–VI lesions among 48 compare with 20 for Outcome and 
 The charged reward balanced on the v4 training stream (0.0114 truthful mean gap). However, 565/2,019 contradicted positive claims earned a positive reward versus 647/2,737 after rescoring v3. SkinCon accounted for 428 of these 565 errors. The reward threshold was fitted only on v3 receipts and remains unchanged. The controller's assumption of complete recovery does not hold on this seed.
 
 Independent replay verified the 56 generated shards, 78,302 primary responses, 395 diagnosis traces and all 25 new rows. The original 578 rows remain byte-identical. The current CSV SHA-256 is 6b4fa6c09546685a629eca85146833fa118bce4f340fab183cbf939c691ea292.
+
+## Hold the two additional seed pairs for the domain gate · 2026-12-17T07:10:14Z
+
+Controller update ca00062 arrived during MedGemma v4 training. The model, clinical evaluation and both development and test TTS jobs will finish as scheduled. I stopped only the waiting shell for the extra seeds at 07:06 UTC. It had not launched a model or written predictions. The requested matched 2028 and 2029 pairs are now held until TASK-006 selects the policy.
+
+The Stage A fit will use only archived v3 training receipts. Each stratum will be evaluated on v3 and v4 training responses with the selected values fixed. An infeasible hard gate locks v4 without further tuning. A passing gate permits one controlled 2027 Qwen check before the final choice. The historical CSV prefix, editors, SFT and Outcome endpoints remain fixed.
+
+For clarity, the matched first 200 steps on MedGemma contained 281 repeated mentions in the archived v3 stream and 60 in v4. The former is the matched-prefix count. The larger historical total refers to a longer training horizon. For TTS the supplementary audit at code bf87297 distinguishes changes among tied leaders from those choosing a lower-count label. It does not change any selected weight.

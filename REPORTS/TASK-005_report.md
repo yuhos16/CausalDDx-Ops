@@ -135,3 +135,7 @@ Across 51,200 training responses all 60 identifiable repeated mentions received 
 ## Compare training claim mix for mg4 through step 200 · 2026-12-17T06:57:32Z
 
 Across the first 200 matched updates of mg4_cvc_acl_v4, the frozen v4 rule rewarded 315/1,740 (18.10%) of contradicted present claims in archived v3 responses and 318/1,542 (20.62%) in the new responses. SkinCon contributed 158 of the 318 rewarded v4 errors, with 158/336 (47.02%) within its own stratum. [Details](TASK-005_drift.md).
+
+## Hold the two additional seed pairs for the domain gate · 2026-12-17T07:10:14Z
+
+Controller update ca00062 arrived during MedGemma v4 training. The model, clinical evaluation and both development and test TTS jobs will finish as scheduled. I stopped only the waiting shell for the extra seeds at 07:06 UTC. It had not launched a model or written predictions. The requested matched 2028 and 2029 pairs are now held until TASK-006 selects the policy. [Details](TASK-005_decision.md).
