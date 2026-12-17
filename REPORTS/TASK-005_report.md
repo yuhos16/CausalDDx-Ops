@@ -203,3 +203,7 @@ The q9_cvc_acl_v4 fit used only development responses, with all 11,152 candidate
 ## Start development draws for mg4_cvc_acl_v4 · 2026-12-17T08:07:08Z
 
 Both cached development sets passed the 697-question, 1,071-view, 11,152-unique-draw preflight on eight ranks. We now draw 16 completions per question for mg4_cvc_acl_v4. The verification pass uses the locked SFT reference for calibrated evidence and a separate copy of the 600-update adapter for direct answer drops. No test data enter the fit. The corresponding training and clinical summaries are already recorded. [Details](TASK-005_tts_dev.md).
+
+## Separate positive and absence-only Joint successes for mg4 · 2026-12-17T08:10:58Z
+
+Of 102 Joint successes for mg4_cvc_acl_v4, 57 included a supported positive criterion. The remaining 45 cases cited only supported absences. Of those, 13 had at least one annotated positive criterion. Relative to v3 the count changes were +57 with positives and +45 with absences alone. Relative to Outcome they were +30 and -72 respectively. [Details](TASK-005_joint.md).
