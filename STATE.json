@@ -23,7 +23,7 @@
 "active_task": "TASK-005",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_norisk_acl_v4/step_0000600",
-"last_updated_utc": "2026-12-17T20:20:08Z",
+"last_updated_utc": "2026-12-17T20:20:36Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1598,7 +1598,7 @@
 "id": "TASK-005",
 "status": "IN_PROGRESS",
 "started_utc": "2026-12-17T04:00:30Z",
-"phase": "Full clinical evaluation",
+"phase": "Final v4 reconciliation",
 "file": "TASKS/005_v4_balanced_credit_and_tts_fix.md",
 "report": "REPORTS/TASK-005_report.md"
 },
@@ -5577,7 +5577,8 @@
 "true_present": 70,
 "repeat": 0,
 "sha256": "7b0b54071ed408db67ed3c855ffab588c97d05877f2c8376c007f1e3d198c816"
-}
+},
+"joint_detail": "3c25e884f34955baa5ec45995aadaa8a92174cb20e8cfd904b4557f66af2a824"
 },
 "q9_cvc_norisk_acl_v4": {
 "training_code": "d0cd035ed11e65aa4c1ff8aaf4213a611d5b35a0",
@@ -5665,7 +5666,8 @@
 "true_present": 65,
 "repeat": 0,
 "sha256": "00c358c684347532bfed8e347830ccbd5dccec6ff5339e4b160d2e68b7955fb3"
-}
+},
+"joint_detail": "29c99b8198a3de9c5da7102cdd3047aefe49cf0ee1947f53e0c35ad8dd1959d7"
 }
 },
 "calibration": {
@@ -5731,13 +5733,23 @@
 "ledger_sha256": "b09dfa98b861bffeb80004b12a69642d29f2cc5739aeced0efff655f80e3ef7e",
 "rows": 240,
 "ablations": {
-"status": "IN_PROGRESS",
+"status": "COMPLETED",
 "evidence": "a1d1d7bc8e812ed3de33afc61f612d6cf18e38f30f4ae8f50871771fa0d9b911",
 "reason": "Qwen first-seed BAcc falls vs v3, checklist F1 and V–VI sensitivity fall vs Outcome",
 "instruction": "FEEDBACK/005 Stage C fallback",
 "clearance": "FEEDBACK/006",
 "clearance_sha256": "1c73e3c6756bd372984c162e7da76a8c194ec0765ae87474df3a065296ab15d5",
-"started_utc": "2026-12-17T16:12:55Z"
+"started_utc": "2026-12-17T16:12:55Z",
+"training_contrasts": {
+"200": "e162d0395bfd57fdd24092e364d9113d45f535570aabb9ea56f16eecc051f806",
+"400": "41d1ee4ce675d149d03fce98cdf247ebe98d61688c0b9b7d2f3f87bb0081c273",
+"600": "4676e8fc8b52698b59a1a46b0d132bb2a09ed4af3cb098edcb69f285f49aa7a2"
+},
+"completed_utc": "2026-12-17T20:20:36Z",
+"runs": [
+"q9_cvc_nogate_acl_v4",
+"q9_cvc_norisk_acl_v4"
+]
 },
 "requested_seed_check": true,
 "seed_gate": {

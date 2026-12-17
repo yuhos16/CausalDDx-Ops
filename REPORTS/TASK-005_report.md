@@ -671,3 +671,7 @@ The q9_cvc_norisk_acl_v4 first answer audit measured Joint 211/395 and true pres
 ## Audit eight-card utilization through 2026-12-17T20:19Z · 2026-12-17T20:20:08Z
 
 On all eight cards the latest time-weighted hour spans 82.29–86.01% utilization. The longest sampled interval continuously below 70% on any card was 566.46 s. The lowest complete rolling hour since v4 training began was 59.84%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 5970.92 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-005_gpu.md).
+
+## Reconcile both matched component removals on 27 endpoints · 2026-12-17T20:20:36Z
+
+Removing the gate and flip reward together changed Derm7pt balanced accuracy by -3.97 points. Removing the risk penalty changed it by +1.04 points. In the same order, checklist F1 changed by -1.54 and -1.24 points, and DDI V–VI malignant recall changed by +4.17 and +2.08 points. [Details](TASK-005_ablations.md).
