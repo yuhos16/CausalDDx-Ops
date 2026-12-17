@@ -257,3 +257,7 @@ At N=16, mg4_cvc_acl_v4 with CVC-TTS scored Derm7pt 69.87% vs 69.62% for CVC maj
 Both primary v4 runs have completed all 600 steps, first-answer evaluation, trace audits, development selection and test curves. The first 668 ledger rows are frozen at bd398cc5bc5468ac2dbfbcd7ce9d8d0ce0e19fb3b6db1749f0528486b5de900c. No 2028 or 2029 model has been started.
 
 Stage A searches each sign over 193 nonnegative offsets and 48 temperatures on the v3 training receipts alone. Both family fits will be hashed before a separate audit reads v4 responses. Use the v4 fallback immediately if a required domain is infeasible. The held-out evaluations play no part in this calibration. [Domain decision](TASK-006_report.md).
+
+## Reconcile vote shifts, ties and polarity shares · 2026-12-17T09:14:43Z
+
+The audit of both frozen votes reproduces all twenty same-policy accuracy changes. A tie change requires the selected label to have shared first place in the count. A lower-count change selects a label behind at least one other label. The latter group includes changes from a multiway tie to a less frequent label. [Details](TASK-005_vote_shifts.md).
