@@ -149,3 +149,9 @@ The primary table and charts are local, with no weights, images, case records or
 | /225045038/CausalDDx/outputs/v4/figures/clinical.pdf | ac1aa1065bada4dc63cf0c1c0dec931f69ab8c6552cff97bd27c6c75a2d6eb02 |
 | /225045038/CausalDDx/outputs/v4/figures/joint.pdf | 3bbe531540b5eda4adb88eb565bfd336c1ad5c2f68ae618857f4d18ddcd822fb |
 | /225045038/CausalDDx/outputs/v4/ledger_primary.json | 97c0ffabe17530b1a815dda209e57bc879ab4a5e7016d576759d2738351b661a |
+
+## Start q9_outcome_acl_v4_s2028 clinical evaluation · 2026-12-17T10:34:11Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately.
+
+The 70-hour guard is d7_clinical_q9_outcome_acl_v4_s2028. Adapter SHA-256 is c25991db18cdede9eb08315d22f0ad60a62c4c29593a283392ab948533bfbaa7.

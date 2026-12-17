@@ -305,3 +305,7 @@ The 600-step training guard completed with exit code 0. The checkpoint and the f
 ## Resume the paired comparison from its completed adapter · 2026-12-17T10:33:57Z
 
 The current on-disk progress script and all dependent runners pass bash syntax checks. The reporter had been edited during the run. Its earlier shell retained a stale file offset after executing the here-document. The guard has exit code zero and the published final checkpoint remains intact. Resuming directly at the 2028 first-answer evaluation without repeating training. Future edits to live runners will use atomic file replacement. [Details](TASK-005_environment.md).
+
+## Start q9_outcome_acl_v4_s2028 clinical evaluation · 2026-12-17T10:34:11Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-005_clinical.md).
