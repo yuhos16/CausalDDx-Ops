@@ -1007,3 +1007,7 @@ All four ranks checked 476 adapter tensors on restoration. Step 38 consumed the 
 ## Rebuild Qwen plots from numerical summaries · 2026-12-17T00:43:53Z
 
 The offline reader reproduced the Qwen scaling plot and the frozen operator panel from aggregate values with identical PNG digests. The additional first-response plot includes all 24 paired clinical changes against Outcome. It shows improvements as well as declines, with descriptive 95% intervals. The provisional numeric digest is 400f0769eff2ad5892e439983a40502d2beaa1848abc0316d51cd83b2734b86e. The final report will include both backbones and a public block of measured values. The private images in Fig. 4 are excluded. [Details](TASK-004_exp3_votes.md).
+
+## mg4_cvc_acl_v3 step=200 elapsed=0.644h · 2026-12-17T00:57:36Z
+
+Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 200/600. Peak policy memory reached 33.62 GiB on the reported rank. Elapsed time is 2319.0 seconds. The run has sampled 6,400 prompts and 51,200 trajectories. SFT adapter SHA-256 is 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Prompt order SHA-256 is 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. All four queued rollouts are saved. [Details](TASK-004_exp3_medgemma.md).

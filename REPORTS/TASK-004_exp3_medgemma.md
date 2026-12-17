@@ -363,3 +363,30 @@ All four ranks checked 476 adapter tensors on restoration. Step 38 consumed the 
 | 40–64 | 9.529 | 0.287 | 15855 | 2.949 | 3.262 |
 
 These are disjoint training windows with different prompt contents. Measured step time excludes initialization, transition replay, evaluation and checkpoint saves. The full allocation will include both guard intervals. Code 37b26898e826d22b4a757c795a92c40fd78f9892 implements the placement change. Four cohort settings each passed 359 tests. The guarded clinical evaluation remains scheduled only at the 600-update endpoint.
+
+## mg4_cvc_acl_v3 step=200 elapsed=0.644h · 2026-12-17T00:57:36Z
+
+Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 200/600. Peak policy memory reached 33.62 GiB on the reported rank. Elapsed time is 2319.0 seconds. The run has sampled 6,400 prompts and 51,200 trajectories. SFT adapter SHA-256 is 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Prompt order SHA-256 is 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. All four queued rollouts are saved.
+
+These diagnostics are training means.
+
+| Quantity | Mean |
+| --- | ---: |
+| rollout_acc | 0.761406 |
+| valid_fraction | 0.999961 |
+| n_informative | 31.840000 |
+| kl | 0.010479 |
+| clip_fraction | 0.000236 |
+| step_s | 9.700402 |
+| logp_gap | 0.001352 |
+| n_generated | 16175.205000 |
+| cvc_coverage | 1.000000 |
+| mean_cvc | 0.411372 |
+| mean_flip | 0.119585 |
+| gated_rate | 0.059766 |
+| fn_rate | 0.034746 |
+| parent_rate | 0.007852 |
+
+SkinCon development accuracy was 88.24%, positive F1 87.42% and negative specificity 87.43% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 47.17% and negative specificity was 91.45% on 1,274 decisions from 182 cases, with 1 unparsed.
+
+Verified local step 200 at `/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000200`.
