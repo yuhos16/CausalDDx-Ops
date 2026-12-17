@@ -27,3 +27,7 @@ Across 8,192 training responses all 2 identifiable repeated mentions received �
 ## Verify archived trace counts and specify the development vote · 2026-12-17T04:44:36Z
 
 An independent CPU replay on the prior four arms matched all archived Joint and true-positive counts. The paired runner keeps every structured first answer and the original splits. The upgraded vote will select one rule per backbone using only 697 development questions before sampling the new test curves. [Details](TASK-005_protocol.md).
+
+## q9_cvc_acl_v4 step=173 elapsed=0.570h · 2026-12-17T04:47:20Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 173/600 updates. Elapsed time is 2051.0 seconds. Training accuracy averaged 80.52%, validity 100.00% and update time 10.12 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-005_training.md).
