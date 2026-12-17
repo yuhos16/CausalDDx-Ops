@@ -151,3 +151,7 @@ On all eight cards the latest time-weighted hour spans 69.60–83.73% utilizatio
 ## mg4_cvc_acl_v4 step=400 elapsed=1.155h · 2026-12-17T07:16:59Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 400/600 updates. Elapsed time is 4156.7 seconds. Training accuracy averaged 77.20%, validity 100.00% and update time 9.46 seconds. Peak policy allocation was 32.90 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## Audit mg4_cvc_acl_v4 training through step 400 · 2026-12-17T07:18:36Z
+
+Across 102,400 training responses all 144 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.2711 and +0.3159, a gap of 0.0448. These on-policy responses met all three original training checks at step 400. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
