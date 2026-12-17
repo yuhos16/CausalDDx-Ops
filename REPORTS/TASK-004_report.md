@@ -1109,3 +1109,7 @@ At 16 draws on MedThinkVQA, weighting changed 17/720 predictions, with 2 gains a
 ## Measure matched training and voting costs for acl · 2026-12-17T02:40:46Z
 
 All reported training arms used the same ordered 19,200 prompts and 153,600 samples in 600 updates. The eight-card timer includes model loading, validation, checkpoint writing and shutdown. The Occlusion and MedGemma CVC timers each add both guard intervals and exclude the intervening pause. The latter includes the second load and the verifier placement replay. Shared Stage 1, SFT, verifier development, pilots and clinical evaluation are outside this incremental comparison. [Details](TASK-004_compute.md).
+
+## Release numerical plot inputs for offline reproduction · 2026-12-17T02:40:50Z
+
+Figures 2, 3 and S1 can be regenerated from the two repositories with Python, Matplotlib and NumPy. The inputs contain aggregate values only. This export produced the same PNG digests for both editor panels and for the combined scaling plot as the original server renders. Figure S1 gives all 48 paired first-pass clinical changes, including adverse and null differences. [Details](TASK-004_plot_data.md).
