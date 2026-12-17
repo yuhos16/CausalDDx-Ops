@@ -23,7 +23,7 @@
  "active_task": "TASK-005",
  "active_status": "IN_PROGRESS",
  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v4/step_0000600",
- "last_updated_utc": "2026-12-17T08:45:51Z",
+ "last_updated_utc": "2026-12-17T08:46:25Z",
  "last_updated_by": "executor",
  "task_queue": [
   {
@@ -1598,7 +1598,7 @@
    "id": "TASK-005",
    "status": "IN_PROGRESS",
    "started_utc": "2026-12-17T04:00:30Z",
-   "phase": "Nested test draws",
+   "phase": "Nested voting curves",
    "file": "TASKS/005_v4_balanced_credit_and_tts_fix.md",
    "report": "REPORTS/TASK-005_report.md"
   },
@@ -5134,6 +5134,11 @@
      "structured_within_limit": true,
      "hash": "c9ff4d8958b6fd53278666e7b96994d087e7954c8930a2ae1386e9530b162bf4",
      "method": "CausalDDx (CVC-GRPO) 600 Maj"
+    },
+    "tts": {
+     "sha256": "4ae647c4670234c29fed8fa83358854fe6e00c864dd030b8cf6a871a1815b2e0",
+     "draws": 17840,
+     "rows": 10
     }
    },
    "mg4_cvc_acl_v4": {
@@ -5296,8 +5301,8 @@
    "from_utc": "2026-12-17T06:58:34Z",
    "to_utc": "2026-12-17T08:38:04Z"
   },
-  "ledger_sha256": "8cb22b7214a455dd90617c19e96e04f6a7d72e70c4623a0e8f2296ec83b5784f",
-  "rows": 60,
+  "ledger_sha256": "bad36b0d195467b2676e86b3a800f0f0fd6923a6a15aed06aada0ede5f1fb042",
+  "rows": 70,
   "ablations": {
    "status": "CONDITION_NOT_MET",
    "evidence": "a1d1d7bc8e812ed3de33afc61f612d6cf18e38f30f4ae8f50871771fa0d9b911",

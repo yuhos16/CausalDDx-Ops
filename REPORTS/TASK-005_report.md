@@ -235,3 +235,7 @@ The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 Maj evaluation verified 17,840 generated
 ## Audit eight-card utilization through 2026-12-17T08:45Z · 2026-12-17T08:45:51Z
 
 On all eight cards the latest time-weighted hour spans 70.14–73.34% utilization. The longest sampled interval continuously below 70% on any card was 205.21 s. The lowest complete rolling hour since v4 training began was 60.84%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 5970.92 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-005_gpu.md).
+
+## Verify nested voting and test-time interventions for q9_cvc_acl_v4 · 2026-12-17T08:46:25Z
+
+At N=16, q9_cvc_acl_v4 with CVC-TTS scored Derm7pt 75.19% vs 75.44% for CVC majority and 74.68% for Outcome majority. MedThinkVQA 44.86% vs 44.86% for CVC majority and 43.47% for Outcome majority. The two same-policy methods used the same 17,840 sampled traces. All paired changes below use 10,000 question bootstrap replicates. [Details](TASK-005_tts.md).

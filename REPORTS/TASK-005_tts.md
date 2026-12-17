@@ -35,3 +35,29 @@ The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 Maj evaluation verified 17,840 generated
 Unparsed first responses or all-invalid vote groups remain in the denominator. The Derm7pt diagnosis metric uses melanoma as the sensitivity endpoint. The adapter digest is e290149202bef876ae3f750a2c97426c5431fcf111f178c4c5dd7b0a098d7f77. The scored data remain under /225045038/CausalDDx/outputs/q9_cvc_acl_v4_eval/qwen3_5_9b on the server.
 
 Nested stochastic draws use the same prefix and temperature 0.8 at each budget. In a tie the first sampled valid answer wins. Invalid votes are omitted, with all-invalid groups scored as failures.
+
+## Verify nested voting and test-time interventions for q9_cvc_acl_v4 · 2026-12-17T08:46:25Z
+
+At N=16, q9_cvc_acl_v4 with CVC-TTS scored Derm7pt 75.19% vs 75.44% for CVC majority and 74.68% for Outcome majority. MedThinkVQA 44.86% vs 44.86% for CVC majority and 43.47% for Outcome majority. The two same-policy methods used the same 17,840 sampled traces. All paired changes below use 10,000 question bootstrap replicates.
+
+| Task | N | Outcome Maj % | CVC Maj % | TTS % | vs Outcome pp | vs CVC Maj pp | vs CVC gains/losses | vs N=1 pp | TTS BAcc % | Macro F1 % | Melanoma sensitivity % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | 1 | 73.42 | 73.16 | 73.16 | -0.25 [-3.04, +2.53] | +0.00 [+0.00, +0.00] | 0/0 | +0.00 [+0.00, +0.00] | 56.52 | 54.88 | 59.41 |
+| Derm7pt | 2 | 73.42 | 73.16 | 74.18 | +0.76 [-2.28, +3.80] | +1.01 [-0.76, +2.78] | 8/4 | +1.01 [-0.76, +2.78] | 59.78 | 58.16 | 58.42 |
+| Derm7pt | 4 | 74.43 | 74.94 | 75.44 | +1.01 [-1.77, +3.80] | +0.51 [-1.01, +2.03] | 6/4 | +2.28 [+0.25, +4.30] | 61.61 | 59.44 | 60.40 |
+| Derm7pt | 8 | 75.19 | 74.43 | 74.94 | -0.25 [-2.78, +2.28] | +0.51 [-1.01, +2.03] | 6/4 | +1.77 [-0.25, +4.05] | 60.16 | 58.24 | 59.41 |
+| Derm7pt | 16 | 74.68 | 75.44 | 75.19 | +0.51 [-2.03, +3.04] | -0.25 [-1.27, +0.76] | 2/3 | +2.03 [+0.00, +4.05] | 58.26 | 57.29 | 62.38 |
+| MedThinkVQA | 1 | 42.92 | 44.58 | 44.58 | +1.67 [+0.14, +3.19] | +0.00 [+0.00, +0.00] | 0/0 | +0.00 [+0.00, +0.00] | – | – | – |
+| MedThinkVQA | 2 | 42.92 | 44.58 | 44.17 | +1.25 [-0.28, +2.78] | -0.42 [-1.25, +0.42] | 3/6 | -0.42 [-1.25, +0.42] | – | – | – |
+| MedThinkVQA | 4 | 43.61 | 45.28 | 45.42 | +1.81 [+0.28, +3.33] | +0.14 [-0.83, +1.11] | 6/5 | +0.83 [-0.42, +2.08] | – | – | – |
+| MedThinkVQA | 8 | 43.89 | 45.00 | 45.00 | +1.11 [-0.28, +2.50] | +0.00 [-0.83, +0.83] | 5/5 | +0.42 [-0.69, +1.53] | – | – | – |
+| MedThinkVQA | 16 | 43.47 | 44.86 | 44.86 | +1.39 [+0.00, +2.78] | +0.00 [-0.97, +0.97] | 6/6 | +0.28 [-0.83, +1.39] | – | – | – |
+
+| Task | Draws | Invalid | With evidence | Unique claims | Extra claims | Draws with repeats | With negative score | With positive drop |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | 6320 | 5 | 6320 | 18957 | 3 | 3 | 3709 | 5999 |
+| MedThinkVQA | 11520 | 0 | 11520 | 21800 | 1 | 1 | 10304 | 8832 |
+
+The fitted weights were eta 4.0, gamma_min 0.25 and gamma_flip 4.0. The source of all test decisions is the frozen selection b8d03b301ee6caa3f8b83677c4337912997541fe037711557dce72b528eaf8f1. The majority baseline uses the original Outcome seed 2027 draws. In both panels all-invalid groups are errors and retained. The intervals are descriptive paired percentile intervals. Individual sampled completions are never treated as independent questions. Negative verifier scores can occur on true claims. A nonzero sensitivity to a latent edit does not establish a causal clinical explanation.
+
+Aggregate SHA-256 4ae647c4670234c29fed8fa83358854fe6e00c864dd030b8cf6a871a1815b2e0.
