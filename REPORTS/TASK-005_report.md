@@ -223,3 +223,7 @@ All eight evaluation ranks are launching for qwen3_5_9b with 16 nested stochasti
 ## Verify primary table, figures and both 2027 ledgers · 2026-12-17T08:13:19Z
 
 Repaired the PDF check by parsing table rows alone. All 162 printed metric values now match the source in order. Both 2027 primary policies passed a separate replay of 50 new rows, 112 generation shards, 156,604 first responses across two styles and 790 diagnostic traces. The 578 earlier rows retained their exact bytes. [Details](TASK-005_clinical.md).
+
+## Audit eight-card utilization through 2026-12-17T08:13Z · 2026-12-17T08:13:44Z
+
+On all eight cards the latest time-weighted hour spans 61.79–69.23% utilization. The longest sampled interval continuously below 70% on any card was 205.21 s. The lowest complete rolling hour since v4 training began was 61.79%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 4510.18 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-005_gpu.md).
