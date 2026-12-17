@@ -1085,3 +1085,7 @@ At a joint Holm threshold of 0.05 across 48 measures, 1 differences favored CVC 
 ## Verify mg4_outcome_acl_v2 vote endpoints · 2026-12-17T02:17:33Z
 
 The MedGemma-4B Outcome-GRPO 600 Maj evaluation verified 17,840 generated responses, 16 shards and 10 score rows. All structured unparsed rates are below 1%. [Details](TASK-004_exp3_votes.md).
+
+## Start mg4_cvc_acl_v3 vote evaluation · 2026-12-17T02:17:43Z
+
+All eight evaluation ranks are launching for medgemma_4b with 16 nested stochastic continuations for each of 720 MedThinkVQA and 395 Derm7pt questions. Conditional retries are disabled for the stochastic samples. Prefix IDs and sampled token IDs stay local for independent verification. [Details](TASK-004_exp3_votes.md).

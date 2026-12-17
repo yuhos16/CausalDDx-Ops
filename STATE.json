@@ -22,8 +22,8 @@
   ],
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
-  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_outcome_acl_v2/step_0000600",
-  "last_updated_utc": "2026-12-17T02:17:33Z",
+  "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000600",
+  "last_updated_utc": "2026-12-17T02:17:43Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1590,7 +1590,7 @@
   ],
   "notes": "ACL sprint under FEEDBACK 001, 002 and 003. The filtered campaign is archived. Only TASK-004 is active. Use the selected SFT adapters and calibrated CVC v3 endpoints.",
   "last_step": 600,
-  "current_run": "mg4_outcome_acl_v2",
+  "current_run": "mg4_cvc_acl_v3",
   "gpu_audit": {
     "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
     "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -4164,7 +4164,7 @@
       "mg4_cvc_acl_v3": {
         "registered_utc": "2026-12-17T00:17:46Z",
         "revision": "62281736f314d608c5322a8214f4ed3b5ed2b950",
-        "updated_utc": "2026-12-17T02:08:38Z",
+        "updated_utc": "2026-12-17T02:17:43Z",
         "guard": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/RESUME_STATE.json",
         "status": "COMPLETED",
         "started_utc": "2026-12-17T00:29:13.805517+00:00",
@@ -4272,7 +4272,8 @@
         "core_paired": {
           "local": "/225045038/CausalDDx/outputs/acl_paper/mg4_core.json",
           "sha256": "2d1ce5f57a9b98b2b6697a28a2990336f89baf6a2426b460bffc5e173d05b095"
-        }
+        },
+        "vote_guard": "/225045038/CausalDDx/checkpoints/d7_vote_mg4_cvc_acl_v3/RESUME_STATE.json"
       }
     },
     "legacy_queue_locked": true,
