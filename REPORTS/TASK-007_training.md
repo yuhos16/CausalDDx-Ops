@@ -3,3 +3,11 @@
 ## Start q9_cvc_acl_v5 · 2026-12-17T20:22:58Z
 
 The 70-hour guard registered q9_cvc_acl_v5 at 2026-12-17T20:22:56.138616+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3.
+
+## q9_cvc_acl_v5 step=3 elapsed=0.067h · 2026-12-17T20:27:22Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 240.3 seconds. Training accuracy averaged 81.12%, validity 100.00% and update time 14.94 seconds. Peak policy allocation was 41.84 GiB. Status RUNNING.
+
+The order digest is b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. The adapter digest is 714c813402db5aa6a83025f7bfc95efc12c3ef60c937348d665d1ee56483206f. Full checkpoint SHA-256 def33fa6b8890a8783b1402e614d9621ded583ad96a5c45ec9de6be5369071e7 across 17 files and 932,378,833 bytes. Local checkpoint /225045038/CausalDDx/checkpoints/q9_cvc_acl_v5/step_0000003.
+
+After whole-case exclusions, development positive F1 and specificity are 89.13% and 90.80% on 301 SkinCon decisions and 43.07% and 96.77% on 1,267 checklist decisions. The terminal step is fixed.
