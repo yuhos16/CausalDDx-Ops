@@ -325,3 +325,30 @@ Four generation ranks and four ZeRO-2 optimizer ranks started cvc using medgemma
 Pinned schedule SHA-256 is 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be. Six hundred updates expose 2,400 Derm7pt diagnoses, 2,400 checklist questions, 3,600 SkinCon findings, 3,600 binary risk decisions, 3,600 choices, 2,400 additional open diagnoses and 1,200 explicit radiographic findings. Diagnostic exposures include 931 nevi, 606 melanomas, 279 basal cell carcinomas, 228 seborrheic keratoses and 356 other cases counted with multiplicity.
 
 Verified local step 37 at `/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000037`.
+
+## mg4_cvc_acl_v3 step=37 elapsed=0.176h · 2026-12-17T00:29:21Z
+
+Verified the cvc adapter and 4 optimizer and RNG shards on the common corpus at update 37/600. Peak policy memory reached 32.40 GiB on the reported rank. Elapsed time is 632.9 seconds. The run has sampled 1,184 prompts and 9,472 trajectories. SFT adapter SHA-256 is 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Prompt order SHA-256 is 3c9fd27d23ce1cc50754afba652a1931993f07cbb437cf474bee1e7c02528402. All four queued rollouts are saved.
+
+These diagnostics are training means.
+
+| Quantity | Mean |
+| --- | ---: |
+| rollout_acc | 0.738387 |
+| valid_fraction | 0.999894 |
+| n_informative | 31.891892 |
+| kl | 0.000939 |
+| clip_fraction | 0.000200 |
+| step_s | 10.574202 |
+| logp_gap | 0.001521 |
+| n_generated | 15707.459459 |
+| cvc_coverage | 1.000000 |
+| mean_cvc | 0.275736 |
+| mean_flip | 0.110963 |
+| gated_rate | 0.093117 |
+| fn_rate | 0.033045 |
+| parent_rate | 0.008552 |
+
+SkinCon development accuracy was 87.62%, positive F1 86.67% and negative specificity 87.43% on 323 prompts with 0 unparsed. Derm7pt development checklist positive F1 was 45.98% and negative specificity was 92.09% on 1,274 decisions from 182 cases, with 0 unparsed.
+
+Verified local step 37 at `/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000037`.

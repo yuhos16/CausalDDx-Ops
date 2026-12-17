@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000037",
-  "last_updated_utc": "2026-12-17T00:29:15Z",
+  "last_updated_utc": "2026-12-17T00:29:21Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,7 +1582,7 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "FEEDBACK/003 matched language policies",
+      "phase": "Experiment 3: cross-family language policies",
       "report": "REPORTS/TASK-004_report.md",
       "derm7pt_zero_rows": 18,
       "derm7pt_zero_predictions": 28440
@@ -4135,7 +4135,7 @@
       "mg4_cvc_acl_v3": {
         "registered_utc": "2026-12-17T00:17:46Z",
         "revision": "62281736f314d608c5322a8214f4ed3b5ed2b950",
-        "updated_utc": "2026-12-17T00:29:15Z",
+        "updated_utc": "2026-12-17T00:29:21Z",
         "guard": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/RESUME_STATE.json",
         "status": "RUNNING",
         "started_utc": "2026-12-17T00:29:13.805517+00:00",
