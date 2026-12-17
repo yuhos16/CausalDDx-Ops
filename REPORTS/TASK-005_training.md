@@ -303,3 +303,11 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 The order digest is 94859b17978811359f806522f96154c67078919f370fbc8def3b4f4908f9fdf9. The adapter digest is 4527ca36ee7f4c73ab06707d02b346cb928e8b1a86803bd52783532e30a809cc. Local checkpoint /225045038/CausalDDx/checkpoints/q9_cvc_acl_v4_s2029/step_0000597.
 
 Development F1 and specificity are 87.71% and 88.00% on 323 SkinCon decisions and 59.69% and 93.16% on 1,274 checklist decisions. The terminal step is fixed.
+
+## q9_cvc_acl_v4_s2029 step=600 elapsed=1.657h · 2026-12-17T15:54:58Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 600/600 updates. Elapsed time is 5966.8 seconds. Training accuracy averaged 82.54%, validity 100.00% and update time 9.31 seconds. Peak policy allocation was 42.23 GiB. Status COMPLETED.
+
+The order digest is 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. The adapter digest is e0659c5aa4dce43fa67fe09377e47ffc05030e26bf41cf4ad2afbe347eeef1ed. Local checkpoint /225045038/CausalDDx/checkpoints/q9_cvc_acl_v4_s2029/step_0000600.
+
+Development F1 and specificity are 87.71% and 88.00% on 323 SkinCon decisions and 60.28% and 93.27% on 1,274 checklist decisions. The terminal step is fixed.

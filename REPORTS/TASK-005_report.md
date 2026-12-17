@@ -469,3 +469,7 @@ Across 102,400 training responses all 57 identifiable repeated mentions received
 ## q9_cvc_acl_v4_s2029 step=597 elapsed=1.643h · 2026-12-17T15:53:58Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 597/600 updates. Elapsed time is 5913.2 seconds. Training accuracy averaged 82.55%, validity 100.00% and update time 9.32 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## q9_cvc_acl_v4_s2029 step=600 elapsed=1.657h · 2026-12-17T15:54:58Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 600/600 updates. Elapsed time is 5966.8 seconds. Training accuracy averaged 82.54%, validity 100.00% and update time 9.31 seconds. Peak policy allocation was 42.23 GiB. Status COMPLETED. [Details](TASK-005_training.md).
