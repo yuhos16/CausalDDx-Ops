@@ -23,7 +23,7 @@
 "active_task": "TASK-007",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/q9_cvc_acl_v5/step_0000600",
-"last_updated_utc": "2026-12-17T22:03:57Z",
+"last_updated_utc": "2026-12-17T22:12:09Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -6137,6 +6137,15 @@
 "positive_cases_without_example_positive": 64
 },
 "code": "925b760f97c84e56718f34c4b673ca1478bedb4b"
+},
+"intervention_targets": {
+"q9": {
+"aggregates": {
+"q9_cvc_acl_v4": "b13d3b0a9b74fff038dd3ebbd62ca05c87ba8aebefa0b09e684b29a6aaa1c7bd",
+"q9_cvc_acl_v5": "ffefe4436e06be9c540b6fe4d27210335fc0f6f41f246fab8d161c42b62fbe8b"
+},
+"code": "007b270074ca4642742587628cb2f256ca53404e"
+}
 }
 }
 }

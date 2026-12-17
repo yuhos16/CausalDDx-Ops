@@ -69,3 +69,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoi
 ## Audit q9_cvc_acl_v5 training through step 600 · 2026-12-17T22:03:57Z
 
 Across 153,600 training responses all 73 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.4202 and +0.4616, a gap of 0.0414. At step 600 the pooled paid view met the historical balance and error checks. The original training-only eligibility decision remains fixed. [Details](TASK-007_on_policy.md).
+
+## Qwen3.5-9B intervention targets in matched training groups · 2026-12-17T22:12:09Z
+
+On Qwen3.5-9B, 388 of 496 v5 diagnosis groups with exactly one positive criterion yielded no supported mention of that criterion across eight responses. The answer-flip check targeted the positive in 47/220 correct responses that mentioned it, compared with 9/204 for v4. Across repeated exposures, 13 of 76 training cases had at least one such v5 intervention. [Details](TASK-007_intervention_targets.md).
