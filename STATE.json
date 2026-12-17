@@ -23,7 +23,7 @@
   "active_task": "TASK-004",
   "active_status": "IN_PROGRESS",
   "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000037",
-  "last_updated_utc": "2026-12-17T00:29:06Z",
+  "last_updated_utc": "2026-12-17T00:29:15Z",
   "last_updated_by": "executor",
   "task_queue": [
     {
@@ -1582,7 +1582,7 @@
       "file": "TASKS/004_acl2027_core_sprint.md",
       "status": "IN_PROGRESS",
       "started_utc": "2026-12-16T06:04:57Z",
-      "phase": "Experiment 3: cross-family language policies",
+      "phase": "FEEDBACK/003 matched language policies",
       "report": "REPORTS/TASK-004_report.md",
       "derm7pt_zero_rows": 18,
       "derm7pt_zero_predictions": 28440
@@ -4135,10 +4135,10 @@
       "mg4_cvc_acl_v3": {
         "registered_utc": "2026-12-17T00:17:46Z",
         "revision": "62281736f314d608c5322a8214f4ed3b5ed2b950",
-        "updated_utc": "2026-12-17T00:29:06Z",
+        "updated_utc": "2026-12-17T00:29:15Z",
         "guard": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/RESUME_STATE.json",
-        "status": "CHECKPOINTED",
-        "started_utc": "2026-12-17T00:17:44.756966+00:00",
+        "status": "RUNNING",
+        "started_utc": "2026-12-17T00:29:13.805517+00:00",
         "last_step": 37,
         "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v3/step_0000037",
         "mode": "cvc",
@@ -4147,7 +4147,7 @@
         "sft_step": 2643,
         "plan_sha256": "4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be",
         "initial_adapter": "4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535",
-        "command_sha256": "a8b9c9c7b8f651b1b3115b47c53c4f86b2f3cf5ced70cd8c4f912a8001069824",
+        "command_sha256": "9c0aa03385ecc39ada4090e985393f97e067af89ba933323353acd61eaadb86f",
         "checkpoint_above": 4864,
         "calibration_sha256": "0ceb359fd61561b4830600a0c5631969ed1cbfa50c8edaa0ecd07257645c4e2d",
         "deployed_sha256": "208f199e7130e8d42c87719d1f9076ed96c3b36ff01c44596d4e8962459d6a1b",
@@ -4181,9 +4181,7 @@
           "acc": 0.7731554160125589,
           "invalid": 0
         },
-        "finished_utc": "2026-12-17T00:28:41.527196+00:00",
-        "exit_code": 0,
-        "resume_planned": true,
+        "resume_planned": false,
         "paused_step": 37,
         "pause_snapshot": {
           "started_utc": "2026-12-17T00:17:44.756966+00:00",
@@ -4194,7 +4192,9 @@
           "adapter_sha256": "94bea6fa8a5704e6ac1f6b7c51ea424e8d4bdc4594ed3ab3aec546d1c04bb10c",
           "command_sha256": "a8b9c9c7b8f651b1b3115b47c53c4f86b2f3cf5ced70cd8c4f912a8001069824"
         },
-        "placement": "alternating plus sixth group for newly generated queues"
+        "placement": "alternating plus sixth group for newly generated queues",
+        "resumed_utc": "2026-12-17T00:29:15Z",
+        "placement_revision": "37b26898e826d22b4a757c795a92c40fd78f9892"
       }
     },
     "legacy_queue_locked": true,
