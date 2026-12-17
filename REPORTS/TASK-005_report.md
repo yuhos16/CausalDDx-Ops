@@ -675,3 +675,7 @@ On all eight cards the latest time-weighted hour spans 82.29–86.01% utilizatio
 ## Reconcile both matched component removals on 27 endpoints · 2026-12-17T20:20:36Z
 
 Removing the gate and flip reward together changed Derm7pt balanced accuracy by -3.97 points. Removing the risk penalty changed it by +1.04 points. In the same order, checklist F1 changed by -1.54 and -1.24 points, and DDI V–VI malignant recall changed by +4.17 and +2.08 points. [Details](TASK-005_ablations.md).
+
+## Measure final compute and the cost of nested vote verification · 2026-12-17T20:20:45Z
+
+The final compute review covers 8 completed policies. The eight-card guarded jobs spanned 15.567 node-hours or 124.534 allocated GPU-hours. The time between those jobs was 1929.76 s. The least covered card and stage had 100.000% measurement coverage. [Details](TASK-005_resources.md).
