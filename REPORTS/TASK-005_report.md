@@ -155,3 +155,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Audit mg4_cvc_acl_v4 training through step 400 · 2026-12-17T07:18:36Z
 
 Across 102,400 training responses all 144 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.2711 and +0.3159, a gap of 0.0448. These on-policy responses met all three original training checks at step 400. The training-fold v3 fit remains frozen. [Details](TASK-005_on_policy.md).
+
+## MedGemma step 400 comparison reached a pending receipt summary · 2026-12-17T07:18:52Z
+
+The optional MedGemma training comparison at step 400 reached its dependency before the matching receipt audit had committed the JSON file. The receipt audit has since completed. GPU training and checkpoints were unaffected. The comparison will be replayed from the same 400-step prefix. [Details](TASK-005_environment.md).

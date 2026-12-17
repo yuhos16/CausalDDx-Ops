@@ -16,3 +16,29 @@ ModuleNotFoundError: No module named 'matplotlib'
 ## Restore aggregate plotting with the existing system interpreter · 2026-12-17T06:26:25Z
 
 The aggregate-only plots now render under the installed system Python 3.10 and Matplotlib 3.9. A SHA-256 function compatible with that interpreter verifies the local summaries and rendered files. The rerun exited successfully with two PDF and two PNG files. All eight training ranks continued during plot recovery. No training package, parameter, input or score changed.
+
+## MedGemma step 400 comparison reached a pending receipt summary · 2026-12-17T07:18:52Z
+
+The optional MedGemma training comparison at step 400 reached its dependency before the matching receipt audit had committed the JSON file. The receipt audit has since completed. GPU training and checkpoints were unaffected. The comparison will be replayed from the same 400-step prefix.
+
+~~~text
+Traceback (most recent call last):
+  File "/225045038/CausalDDx/scripts/audit_v4_drift.py", line 230, in <module>
+    main()
+  File "/225045038/CausalDDx/scripts/audit_v4_drift.py", line 209, in main
+    new, b = collect(v4_run(args.tag, "cvc"), fit, data, formats, args.steps, False)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/scripts/audit_v4_drift.py", line 161, in collect
+    report = read(BASE / "train" / f"{run}_{steps}.json")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/CausalDDx/causalddx/data/acl.py", line 47, in read
+    return json.loads(path.read_text())
+                      ^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/pathlib.py", line 1028, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/225045038/miniconda3/envs/verl/lib/python3.12/pathlib.py", line 1014, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/225045038/CausalDDx/outputs/v4/train/mg4_cvc_acl_v4_400.json'
+~~~
