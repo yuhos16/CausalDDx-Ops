@@ -99,3 +99,7 @@ The 2027 Qwen comparison is mixed. Joint improved from 162 with Outcome and 189 
 ## mg4_cvc_acl_v4 step=3 elapsed=0.068h · 2026-12-17T06:11:47Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 246.0 seconds. Training accuracy averaged 78.91%, validity 100.00% and update time 15.06 seconds. Peak policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-005_training.md).
+
+## Separate positive and absence-only Joint successes for q9 · 2026-12-17T06:14:45Z
+
+Of 218 Joint successes for q9_cvc_acl_v4, 31 included a supported positive criterion. The remaining 187 cases cited only supported absences. Of those, 86 had at least one annotated positive criterion. Relative to v3 the count changes were +16 with positives and +13 with absences alone. Relative to Outcome they were -25 and +81 respectively. [Details](TASK-005_joint.md).
