@@ -155,3 +155,7 @@ All 7 saved continuation checkpoints of mg4_outcome_acl_1800 were reopened. The 
 ## mg4_cvc_acl_1800 step=603 additional=768 responses · 2026-12-18T19:54:21Z
 
 The new prefix matches the planned order through update 603. In the last 3 updates, mean training accuracy was 81.250%, valid generations 100.000% and step time 11.020 s. On screened development the direct checklist measured positive F1 48.850% and negative specificity 90.420%. SkinCon measured 87.943% and 87.730%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
+
+## mg4_cvc_acl_1800 step=800 additional=51200 responses · 2026-12-18T20:23:29Z
+
+The new prefix matches the planned order through update 800. In the last 100 updates, mean training accuracy was 80.938%, valid generations 100.000% and step time 8.713 s. On screened development the direct checklist measured positive F1 43.359% and negative specificity 93.219%. SkinCon measured 87.500% and 90.798%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
