@@ -37,3 +37,7 @@ On all eight cards the latest time-weighted hour spans 82.29–85.98% utilizatio
 ## q9_cvc_noflip_acl_v4 step=391 elapsed=1.073h · 2026-12-18T11:25:51Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 391/600 updates. Elapsed time is 3864.2 seconds. Training accuracy averaged 81.98%, validity 99.99500% (5 invalid of 100,096) and update time 9.15 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-010_ablation_noflip.md).
+
+## q9_cvc_noflip_acl_v4 step=400 elapsed=1.104h · 2026-12-18T11:27:40Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 400/600 updates. Elapsed time is 3974.6 seconds. Training accuracy averaged 82.01%, validity 99.99512% (5 invalid of 102,400) and update time 9.14 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-010_ablation_noflip.md).
