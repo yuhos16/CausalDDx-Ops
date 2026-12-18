@@ -21,3 +21,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Count 3217 gates that disappear under tied terminal credit on fixed draws · 2026-12-18T10:35:47Z
 
 At least 3,217 of 7,555 logged gate events (42.58%) in full Qwen training disappear when the flip term alone is set to zero on those same draws. The gate remains enabled in this calculation. The two prior runs are complete. The new arm is shown only through its first three verified updates. This exploratory lower bound uses training receipts only. [Details](TASK-010_flip_gating.md).
+
+## q9_cvc_noflip_acl_v4 step=186 elapsed=0.548h · 2026-12-18T10:54:18Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 186/600 updates. Elapsed time is 1971.2 seconds. Training accuracy averaged 80.92%, validity 99.99790% (1 invalid of 47,616) and update time 9.38 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-010_ablation_noflip.md).
