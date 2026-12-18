@@ -141,3 +141,7 @@ On MedGemma-4B, 381 of 496 v5 diagnosis groups with exactly one positive criteri
 ## Recover the MedGemma evaluation worker after a local port collision · 2026-12-18T00:03:20Z
 
 The first MedGemma worker for rank 1 exited during vLLM initialization at 00:00:17 UTC on December 18. It had created no prediction shard. The other seven workers continued. The separate 70-hour guard d7_mg4_v5_rank1_retry restarted only rank 1 on the original device at 2026-12-18T00:02:15.215564+00:00. Its distributed initialization proceeded on a new local port. The adapter, question assignment, prompt styles and decoding settings are unchanged. [Details](TASK-007_reconciliation.md).
+
+## Archive the partial launcher and verify all 56 MedGemma prediction files · 2026-12-18T00:16:15Z
+
+All seven unaffected ranks finished normally. The original launcher recorded exit codes [0, 1, 0, 0, 0, 0, 0, 0]. The replacement worker completed 9,790 answers on rank 1. The eight ranks cover 78,302 unique question and style pairs. Each of the seven panels contains exactly one raw and one structured answer per expected input. [Details](TASK-007_reconciliation.md).

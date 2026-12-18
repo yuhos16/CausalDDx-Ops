@@ -19,3 +19,11 @@ torch.distributed.DistNetworkError: The server socket has failed to listen on an
 ```
 
 The failure log stays local with SHA-256 ae1a886511dd816e6242ab550bd3c59186c3d333e51daeda978b613050110420. The original eight-rank launcher will retain its failure exit code. Before scoring, archive that guard, verify that all eight sets of inputs are complete, and confirm that the verification pass leaves every prediction file unchanged. Account for the union of overlapping wall times and all eight device traces. Do not add the retry time twice.
+
+## Archive the partial launcher and verify all 56 MedGemma prediction files · 2026-12-18T00:16:15Z
+
+All seven unaffected ranks finished normally. The original launcher recorded exit codes [0, 1, 0, 0, 0, 0, 0, 0]. The replacement worker completed 9,790 answers on rank 1. The eight ranks cover 78,302 unique question and style pairs. Each of the seven panels contains exactly one raw and one structured answer per expected input.
+
+Checked the adapter and base revision, the exact input and prompt specifications, and the identifiers within each rank. Recorded all 56 prediction and 56 metadata file digests before the verification pass. The manifest digest is 86723c993ce1670eaa4d7aaa73579c366480a3d0677821738ecfd5fe13a28333. Archived launcher SHA-256 8cf031a049cf903d93f8c1aac147a98f17d588d420f2f209d0048c3c10a850a6. Replacement guard SHA-256 9b882891559a89b4749b8381e120651ef507322cda813cae1d1b071e8c13fa5b.
+
+The [compute audit](https://github.com/yuhos16/CausalDDx/commit/32a8236da779793912109507af519612e41d1332) checks both commands, the device and rank, statuses, source digests and start and stop times. It includes each second of overlapping work once. The evaluation and model code are unchanged. Each of the four data configurations passed 492 tests with five warnings.

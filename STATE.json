@@ -23,7 +23,7 @@
 "active_task": "TASK-007",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/step_0000600",
-"last_updated_utc": "2026-12-18T00:03:20Z",
+"last_updated_utc": "2026-12-18T00:16:15Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -6262,7 +6262,28 @@
 "retry": "d7_mg4_v5_rank1_retry",
 "retry_started": "2026-12-18T00:02:15.215564+00:00",
 "failure_log_sha256": "ae1a886511dd816e6242ab550bd3c59186c3d333e51daeda978b613050110420",
-"rows_before_retry": 0
+"rows_before_retry": 0,
+"original": {
+"file": "d7_clinical_mg4_cvc_acl_v5/before_rank_retry/RESUME_STATE.json",
+"sha256": "8cf031a049cf903d93f8c1aac147a98f17d588d420f2f209d0048c3c10a850a6"
+},
+"worker": {
+"file": "d7_mg4_v5_rank1_retry/RESUME_STATE.json",
+"sha256": "9b882891559a89b4749b8381e120651ef507322cda813cae1d1b071e8c13fa5b"
+},
+"rows": {
+"0": 9788,
+"1": 9790,
+"2": 9790,
+"3": 9790,
+"4": 9788,
+"5": 9786,
+"6": 9786,
+"7": 9784
+},
+"evaluator": "a1fc0befc6264ca6b8d7f42dff12f8afaf9dc88c44dd04c9c6614482c74dcb5a",
+"proof": "86723c993ce1670eaa4d7aaa73579c366480a3d0677821738ecfd5fe13a28333",
+"accounting_code": "32a8236da779793912109507af519612e41d1332"
 }
 }
 }
