@@ -1,0 +1,466 @@
+{
+  "dataset": "Derm7pt",
+  "case_id": "pair-0991",
+  "public_filename": "NEL/Nel073.jpg",
+  "ground_truth_diagnosis": "other",
+  "ground_truth_checklist": {
+    "atypical pigment network": "absent",
+    "blue-whitish veil": "absent",
+    "dotted or linear irregular vessels": "absent",
+    "irregular pigmentation": "absent",
+    "irregular streaks": "absent",
+    "irregular dots or globules": "absent",
+    "regression structures": "absent"
+  },
+  "target_concept": "blue-whitish veil",
+  "target_ground_truth_polarity": "absent",
+  "backbone": "Qwen3.5-9B",
+  "model_outputs": {
+    "outcome_grpo": {
+      "obs_snippet": "<obs concept=\"blue-whitish veil\" status=\"present\">blue-whitish veil is visible.</obs>",
+      "direct_checklist_answer": "<answer>present</answer>",
+      "diagnosis_answer": "<answer>melanoma</answer>",
+      "joint": false,
+      "correct_direct_of_seven": 6
+    },
+    "occlusion_vpmi": {
+      "obs_snippet": "<obs concept=\"blue-whitish veil\" status=\"present\">blue-whitish veil is visible.</obs>",
+      "direct_checklist_answer": "<answer>present</answer>",
+      "diagnosis_answer": "<answer>melanoma</answer>",
+      "joint": false,
+      "correct_direct_of_seven": 6
+    },
+    "causalddx": {
+      "obs_snippet": "<obs concept=\"blue-whitish veil\" status=\"absent\">No blue-whitish veil is visible.</obs>",
+      "direct_checklist_answer": "<answer>absent</answer>",
+      "diagnosis_answer": "<answer>other</answer>",
+      "joint": true,
+      "correct_direct_of_seven": 7
+    }
+  },
+  "proposition1_and_cvc_numbers": {
+    "p_absent_given_image": 0.8839242307708645,
+    "p_absent_given_blank": 0.9637488740847799,
+    "vpmi_null": -0.08645940944552422,
+    "p_absent_given_z": 0.40733340004593027,
+    "p_absent_given_z_inject": 0.0003799845147518645,
+    "cvc_logodds_shift": -7.5,
+    "r_cvc_score": -0.12742847265691032,
+    "full_observation": {
+      "log_p_image": -0.12339418376625844,
+      "log_p_blank": -0.036942165219976175,
+      "vpmi_null": -0.08645201854628226,
+      "tokens": 20
+    },
+    "sft_binary_logodds": -0.25,
+    "sft_native_logodds": -1.75,
+    "base_logodds": 0.375,
+    "base_logodds_after_injection": 7.875,
+    "absence_signed_shift": 7.5,
+    "margin": 0.25,
+    "absent_calibration": {
+      "delta": 0.890625,
+      "tau": 5.0
+    },
+    "status_tokens": 2,
+    "definitions": [
+      "Paired clinical and dermoscopic views are used throughout. The displayed crop alone was never scored.",
+      "Image and blank are sequence probabilities of the exact two-token absent status after the structured prefix, under the frozen SFT model at temperature 0.8. V-PMI is their natural log ratio. The primary full observation is also reported.",
+      "Z probabilities renormalize the frozen base verifier over present and absent only. They are sigmoid(-ell), where ell is log odds of present versus absent. These differ from the SFT span probabilities.",
+      "The log-odds shift uses ell(Z) minus ell(injected Z). Negating this gives the signed absence effect. Raw margin is min(-SFT binary, -SFT native, signed effect). The nonduplicate step score is tanh((margin - delta) / tau).",
+      "Injection decreases the absent probability. The calibrated reward remains negative because the weaker SFT support is below the threshold. No diagnosis was re-scored after injection."
+    ]
+  },
+  "spatial_maps": {
+    "grid_shape": [
+      8,
+      8
+    ],
+    "attention_weights": [
+      [
+        2.3e-06,
+        5.128e-05,
+        0.00012201,
+        5.162e-05,
+        0.00267313,
+        0.00190484,
+        1.5e-07,
+        8e-07
+      ],
+      [
+        1.946e-05,
+        6.599e-05,
+        0.00010897,
+        0.00913489,
+        0.00901802,
+        3.73e-06,
+        8.1e-07,
+        7.26e-06
+      ],
+      [
+        0.00293158,
+        0.00036798,
+        0.00377809,
+        0.0496673,
+        0.05351225,
+        0.00666624,
+        0.00019054,
+        1.077e-05
+      ],
+      [
+        0.00486559,
+        0.00090886,
+        0.52550412,
+        0.85735464,
+        0.19387752,
+        0.05160734,
+        0.00056585,
+        0.00085895
+      ],
+      [
+        0.00019383,
+        0.00041108,
+        0.52357548,
+        1.0,
+        0.32521532,
+        0.04144024,
+        0.00600695,
+        0.00273574
+      ],
+      [
+        0.00019002,
+        2.965e-05,
+        0.00230736,
+        0.10800819,
+        0.10549951,
+        0.00061681,
+        0.00348629,
+        0.0011429
+      ],
+      [
+        0.00010839,
+        3.53e-05,
+        2.794e-05,
+        2.615e-05,
+        3.997e-05,
+        2.251e-05,
+        1.132e-05,
+        5.66e-06
+      ],
+      [
+        2.982e-05,
+        4.487e-05,
+        2.442e-05,
+        5.818e-05,
+        3.376e-05,
+        1.534e-05,
+        5.18e-06,
+        1.14e-06
+      ]
+    ],
+    "edit_delta_norm": [
+      [
+        0.00190407,
+        0.00513833,
+        0.00932405,
+        0.02147972,
+        0.33553145,
+        0.22448571,
+        2e-07,
+        1.898e-05
+      ],
+      [
+        0.0132334,
+        0.00410905,
+        0.00049142,
+        0.15976089,
+        0.18277703,
+        0.01763682,
+        0.00052336,
+        0.00019552
+      ],
+      [
+        0.19715757,
+        0.25148968,
+        0.02275351,
+        0.37460745,
+        0.46601906,
+        0.11004313,
+        0.01224738,
+        0.30367382
+      ],
+      [
+        0.32843542,
+        0.421333,
+        0.19056639,
+        0.78925318,
+        1.0,
+        0.69695369,
+        0.18308117,
+        0.64949303
+      ],
+      [
+        0.00144377,
+        0.00350398,
+        0.1786596,
+        0.72446055,
+        0.89931825,
+        0.98998474,
+        0.78623141,
+        0.2919435
+      ],
+      [
+        0.00170994,
+        0.00258127,
+        0.01480354,
+        0.29994187,
+        0.37236357,
+        0.28857043,
+        0.37501281,
+        0.08908662
+      ],
+      [
+        0.07168155,
+        0.16431463,
+        0.3595848,
+        0.05934106,
+        0.00705323,
+        0.00707465,
+        0.00173105,
+        0.00049669
+      ],
+      [
+        0.013557,
+        0.0233965,
+        0.05462697,
+        0.01358757,
+        0.00057758,
+        0.00071336,
+        0.00042434,
+        0.00109171
+      ]
+    ],
+    "paired_attention_fraction": 0.23539505226942875,
+    "paired_injection_norm_fraction": 0.4062423215965042,
+    "native_shape": [
+      9,
+      13
+    ],
+    "view": "Dermoscopic, second of the two views. The main arrays match the centered square crop.",
+    "full_dermoscopic_view": {
+      "grid_shape": [
+        8,
+        8
+      ],
+      "attention_weights": [
+        [
+          4e-08,
+          1.56e-06,
+          8.154e-05,
+          6.614e-05,
+          0.00300603,
+          1.3e-07,
+          6.3e-07,
+          2e-08
+        ],
+        [
+          8.7e-07,
+          1.341e-05,
+          5.501e-05,
+          0.00605818,
+          0.00592395,
+          6e-07,
+          5.79e-06,
+          4.52e-06
+        ],
+        [
+          2.14e-06,
+          0.00229957,
+          0.00035409,
+          0.03498176,
+          0.03932734,
+          0.00031321,
+          9.51e-06,
+          1.837e-05
+        ],
+        [
+          1.208e-05,
+          0.00382198,
+          0.00115367,
+          0.90747948,
+          0.16062933,
+          0.00093669,
+          0.00068513,
+          0.01523392
+        ],
+        [
+          3.561e-05,
+          0.00015779,
+          0.0007061,
+          1.0,
+          0.24040146,
+          0.00430257,
+          0.00198656,
+          0.01536299
+        ],
+        [
+          0.00016271,
+          0.00015201,
+          2.976e-05,
+          0.072427,
+          0.06961555,
+          0.00235359,
+          0.00079512,
+          8.896e-05
+        ],
+        [
+          0.0001057,
+          0.00011334,
+          3.219e-05,
+          2.651e-05,
+          4.018e-05,
+          8.28e-06,
+          3.162e-05,
+          4.781e-05
+        ],
+        [
+          8.3e-06,
+          2.559e-05,
+          3.052e-05,
+          5.317e-05,
+          2.672e-05,
+          8.92e-06,
+          4.77e-06,
+          6.72e-06
+        ]
+      ],
+      "edit_delta_norm": [
+        [
+          0.01073568,
+          0.00160339,
+          0.00897248,
+          0.01665894,
+          0.3993653,
+          2.5e-07,
+          4.6e-05,
+          0.00030564
+        ],
+        [
+          0.00018525,
+          0.01123079,
+          0.00307696,
+          0.11413416,
+          0.14236593,
+          0.00092856,
+          0.00037354,
+          0.04851509
+        ],
+        [
+          0.00046059,
+          0.15706293,
+          0.1799293,
+          0.28278599,
+          0.39747865,
+          0.02206295,
+          0.25986271,
+          0.14037883
+        ],
+        [
+          0.00013226,
+          0.26127142,
+          0.30442685,
+          0.69477803,
+          1.0,
+          0.34071053,
+          0.55813698,
+          0.00706139
+        ],
+        [
+          0.00015684,
+          0.00130154,
+          0.0062334,
+          0.64030809,
+          0.94585682,
+          0.96214884,
+          0.34208644,
+          0.18982711
+        ],
+        [
+          0.00044597,
+          0.00135057,
+          0.00204354,
+          0.22425185,
+          0.34247711,
+          0.39628834,
+          0.28205008,
+          0.36404134
+        ],
+        [
+          0.0177186,
+          0.07161737,
+          0.30101152,
+          0.11491517,
+          0.00885189,
+          0.0024576,
+          0.08026517,
+          0.13347928
+        ],
+        [
+          0.00284679,
+          0.01307269,
+          0.04293911,
+          0.02239153,
+          0.00052036,
+          0.00070286,
+          0.00510851,
+          0.06038927
+        ]
+      ],
+      "paired_attention_fraction": 0.23839291373550323,
+      "paired_injection_norm_fraction": 0.4769120333221876
+    },
+    "definition": "Area-overlap sums in row-major order from the top left. Each array is divided by its own maximum. Fractions use the paired pre-normalization mass. Attention is computed before editing and is shared by both directions. Norms use the L2 distance between actual bfloat16 tokens before and after injection. This is a latent response, not an annotated lesion mask.",
+    "source": "Frozen Stage 1 operator applied to both stored image token sequences on CPU."
+  },
+  "view_reproduction": {
+    "release_case_number": 992,
+    "clinical_filename": "NEL/Nel072.jpg",
+    "source_sha256": "8a7a9aae84973d2906b635ca74abcc9e52c927ff204c8fcd9c92b90d30658a90",
+    "original_wh": [
+      768,
+      512
+    ],
+    "crop_xyxy_exclusive": [
+      128,
+      0,
+      640,
+      512
+    ],
+    "output_wh": [
+      256,
+      256
+    ],
+    "method": "Pillow 12.1.1 RGB, crop, LANCZOS, JPEG quality 90, optimized 4:2:0, no metadata",
+    "byte_length": 21146,
+    "sha256": "942dee353f5903433b624635c2aeb4b07ad1e27acc1c4bd99f6215e1d09fb03d",
+    "distribution": "Restricted to the licensed server. Reproduce locally from the original Derm7pt release. Images are excluded from Git. Obtain publication rights separately."
+  },
+  "selection": "Illustrative held-out example selected after evaluation. Eight diagnosis traces showed this reversal with Joint and four also reversed the direct answer. All four had negative calibrated step scores. This one also has all seven direct answers correct, two incorrect baseline diagnoses, a positive raw margin and decreased probability of absence under injection. No training, calibration, threshold or model choice used this example.",
+  "sources_sha256": {
+    "sft": "58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd",
+    "editor": "c0c4a7b9e5b10aeb2d1befb5680437f753fb1f963579ae4890c1241c9db901a2",
+    "predictions": {
+      "diagnosis": {
+        "outcome_grpo": "bd93e07dc2adc2a5530324f03d6b748707a4152ae7de52713752a8410556a017",
+        "occlusion_vpmi": "42d1f1010c6afdf96a182f82042fc91b138d55bf5d947a90a2d96f61d6b85dc0",
+        "causalddx": "aea1157f7b42342f73f860e2336ddd2527c1dca098a2202132cf55c6e6c3b961"
+      },
+      "direct": {
+        "outcome_grpo": "a08858a17e1fb56885b52ab7c07cb09847444ae9fd76219a2fd0a7f791e26254",
+        "occlusion_vpmi": "9dd2c3307505ca49d7c8d843fe907adbfe76514cc062ef1736e6648cf5f36a2e",
+        "causalddx": "f2f9774b2185359c2f6d3c37ebaa0e30d10674dcaf34882d33dc00076bc84b9c"
+      }
+    },
+    "seal": "cbd4a9f1dd368c0875606aede59750011c300c2d9baf9d23928b2160fc981836"
+  }
+}
