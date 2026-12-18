@@ -201,3 +201,7 @@ The new prefix matches the planned order through update 1800. In the last 100 up
 Four restored AdamW clocks, FP32 master partitions, first and second moments and four RNG records matched exactly. All four ranks reran the full reference at update 601. The first post-boundary absolute reference discrepancy was 0.0000000. The rollout and policy log-probability gap was 0.0008273. The checkpoint contains 13 files and 931,582,880 bytes, with 0 queue shards. Checkpoint digest 9f17ca962d912a35af375f81d4322816f641f7c74c0bf420b27a71d8a8bf81df. Adapter e9feca1dfe561659dde177263711a704bc148ef8f71504ebdb08406b7f9cbd82. Prompt order e4f5d08bc53b0ecd7f79f5187286de839a1145736c393a8815a143e398ce8ad3. Local audit e1269b15e938c29652a2821e57901cbba09290687f8c9d3a6f08fcfc0664ea7a.
 
 The independent split verifier replay matched all ranks. Answer-flip eligibility reached 261639 responses in the new segment. The causal training diagnostics are separate from first-answer evaluation.
+
+## Start mg4_outcome_acl_1800 from the independent terminal copy · 2026-12-18T17:38:04Z
+
+Registered the four-plus-four guard for mg4_outcome_acl_1800. All 13 checkpoint files were copied without shared inodes and compared to mg4_outcome_acl_v2. The optimizer partitions and RNG archives were checked separately. The guard limits the job to 70 hours. The first post-boundary checkpoint at 603 must verify live optimizer, RNG and reference replays before the continuation is credited. Seed receipt b3524b5f2e55b9d518b84e069a04ed3f23dd8821eaa841d407cb3c6e4bae75f5.
