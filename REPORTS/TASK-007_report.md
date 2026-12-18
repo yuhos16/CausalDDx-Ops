@@ -157,3 +157,7 @@ The MedGemma-4B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated re
 ## Pair first answers and diagnostic evidence for mg4_cvc_acl_v5 · 2026-12-18T00:17:19Z
 
 The mg4_cvc_acl_v5 first answer audit measured Joint 151/395 and true present 112/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-007_matched.md).
+
+## Check the five registered Qwen conditions after both backbones · 2026-12-18T00:17:29Z
+
+The prespecified follow-up condition failed. Conditions missed on Qwen include Checklist positive F1, True positive criteria, Joint with a true positive, Derm7pt BAcc. Stop GPU launches after both fixed policies. Publish the audits and await further controller guidance. MedGemma improved 3/3 SkinCon recovery measures and held or improved 1/4 diagnosis, melanoma, DDI and positive Joint measures relative to v4. [Details](TASK-007_decision.md).

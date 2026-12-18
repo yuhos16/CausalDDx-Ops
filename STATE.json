@@ -23,7 +23,7 @@
 "active_task": "TASK-007",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/step_0000600",
-"last_updated_utc": "2026-12-18T00:17:19Z",
+"last_updated_utc": "2026-12-18T00:17:29Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1619,13 +1619,13 @@
 "status": "IN_PROGRESS",
 "file": "TASKS/007_v5_domain_adaptive_fallback_single_seed.md",
 "report": "REPORTS/TASK-007_report.md",
-"phase": "Full clinical evaluation",
+"phase": "GPU work paused. Reconcile complete primary results",
 "started_utc": "2026-12-17T20:21:21Z"
 }
 ],
 "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
 "last_step": 600,
-"current_run": "d7_clinical_mg4_cvc_acl_v5",
+"current_run": null,
 "gpu_audit": {
 "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
 "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -6321,6 +6321,18 @@
 "proof": "86723c993ce1670eaa4d7aaa73579c366480a3d0677821738ecfd5fe13a28333",
 "accounting_code": "32a8236da779793912109507af519612e41d1332"
 }
+},
+"workload": {
+"sha256": "1e489874f6fdb98a221db56dc55c238ebdf5c38a8a3280287e079b71baa9df12",
+"follow_up": false,
+"checks": {
+"positive_f1": false,
+"true_present": false,
+"joint_with_positive": false,
+"diagnosis_bacc": false,
+"dark_malignant_sensitivity": true
+},
+"utc": "2026-12-18T00:17:29Z"
 }
 }
 }
