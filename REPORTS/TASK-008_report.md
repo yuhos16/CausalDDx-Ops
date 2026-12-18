@@ -135,3 +135,7 @@ In 19,200 free diagnosis replies through update 600, v6 rewarded 1170 false posi
 ## Verify q9_cvc_acl_v6 clinical endpoints · 2026-12-18T05:51:13Z
 
 The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-008_clinical.md).
+
+## Pair first answers and diagnostic evidence for q9_cvc_acl_v6 · 2026-12-18T05:52:06Z
+
+The q9_cvc_acl_v6 first answer audit measured Joint 166/395 and true present 110/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-008_matched.md).
