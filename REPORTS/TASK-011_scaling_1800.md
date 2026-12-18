@@ -417,3 +417,9 @@ The following paired percentile ranges compare each fixed alternative with the r
 | q9 | 600 | 82.61 | 8076 | +0.000 | +0.000 | +0.000 |
 | q9 | 1200 | 82.12 | 1540 | -0.493 | -1.528 | +0.527 |
 | q9 | 1800 | 81.69 | 384 | -0.919 | -2.152 | +0.249 |
+
+## Start q9_outcome_acl_1800_s1200 clinical evaluation · 2026-12-18T22:48:11Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 1,200-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately.
+
+The 70-hour guard is d7_clinical_q9_outcome_acl_1800_s1200. Adapter SHA-256 is a78e98280817a57a9ae740a2b7c6d534d9f54f8b313efe3f0d4697b807c99eab.

@@ -207,3 +207,7 @@ Locked the supplementary inference budgets before new clinical generation. Qwen3
 ## Assess stability of the supplementary development budget · 2026-12-18T22:47:56Z
 
 Across policies, 68.12% to 80.76% of the 10,000 paired development resamples recovered the original choice after applying its tie rule. Every production decision was already frozen. The full diagnostic SHA-256 is b84efb6ffcb12d9bd6a32020373a0967cc01bbfba718a9cb99a0d8a0f92dec87. [Details](TASK-011_scaling_1800.md).
+
+## Start q9_outcome_acl_1800_s1200 clinical evaluation · 2026-12-18T22:48:11Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 1,200-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-011_scaling_1800.md).
