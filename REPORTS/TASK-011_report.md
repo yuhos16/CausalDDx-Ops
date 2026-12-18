@@ -135,3 +135,7 @@ On all eight cards the latest time-weighted hour spans 71.69–89.57% utilizatio
 ## Correct the device attribution in the GPU sampling gap table · 2026-12-18T19:28:09Z
 
 The 19:26 UTC gap table counted all eight fallback readings inside the interval for GPU 0. Only the reading on GPU 0 fell strictly inside the gap of its own device. The other seven shared an endpoint with the primary stream. The utilization calculation already used each device's timestamps separately. The reported utilization estimates stand. The table below corrects the event count by device. It preserves all raw measurements. [Details](TASK-011_gpu.md).
+
+## mg4_outcome_acl_1800 step=1600 additional=256000 responses · 2026-12-18T19:28:43Z
+
+The new prefix matches the planned order through update 1600. In the last 100 updates, mean training accuracy was 83.184%, valid generations 100.000% and step time 6.146 s. On screened development the direct checklist measured positive F1 46.067% and negative specificity 92.142%. SkinCon measured 88.727% and 90.798%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
