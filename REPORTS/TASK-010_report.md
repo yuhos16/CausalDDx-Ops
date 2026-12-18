@@ -61,3 +61,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoi
 ## Audit training and development decisions for q9_cvc_noflip_acl_v4 · 2026-12-18T11:58:27Z
 
 Reconstructed the training schedule for q9_cvc_noflip_acl_v4. All 600 batches match the full CausalDDx training schedule by prompt digest. The run produced 153,600 responses to 19,200 prompts, with 9,427,484 generated tokens and 0 capped responses. The initial adapter SHA-256 was 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Peak policy allocation was 42.23 GiB. Reference replay maximum absolute error was 0. Mean update time was 9.01 s. [Details](TASK-010_ablation_noflip.md).
+
+## Reconcile all three policy histories · 2026-12-18T11:58:42Z
+
+At least 3,217 of 7,555 logged gate events (42.58%) in full Qwen training disappear when the flip term alone is set to zero on those same draws. The gate remains enabled in this calculation. All three runs have now been checked for all 600 updates. This exploratory lower bound uses training receipts only. [Details](TASK-010_flip_gating.md).
