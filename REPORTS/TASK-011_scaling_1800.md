@@ -145,3 +145,11 @@ All 7 saved continuation checkpoints of q9_outcome_acl_1800 were reopened. The e
 | 1400 | 17 | 932352297 | 4 | 0c7635b526c4cb90c4f9f462a240f84f70857f84900933628647ed47e8d340e5 | b2ea547832fee756cba4236fcb9017af02a2b30a4ae2752d3ea6b44f13de7754 |
 | 1600 | 17 | 932360059 | 4 | b56ecd80fbe8f47eacbe17b76121d7b76535daf24c024083a72f0764180543ef | 4dac65d0ec64593109a97180ecd9ba6d9ae0cebc20daf3fbd3a37f979344db4d |
 | 1800 | 13 | 931579840 | 0 | 6b8d770e8735276fb4b870e7ab000c1332a8fc335ac1d1d88b8eb8a4c86db6fb | e1c4441b2709fa8f79a19f56009c4cac1529bc969d2f96ede7dd725247d1c4bb |
+
+## q9_cvc_acl_1800 step=603 additional=768 responses · 2026-12-18T14:47:38Z
+
+The new prefix matches the planned order through update 603. In the last 3 updates, mean training accuracy was 82.552%, valid generations 100.000% and step time 12.527 s. On screened development the direct checklist measured positive F1 59.686% and negative specificity 93.111%. SkinCon measured 88.087% and 89.571%. Both were recomputed from the saved rank decisions.
+
+Four restored AdamW clocks, FP32 master partitions, first and second moments and four RNG records matched exactly. All four ranks reran the full reference at update 601. The first post-boundary absolute reference discrepancy was 0.0000000. The rollout and policy log-probability gap was 0.0008273. The checkpoint contains 17 files and 932,388,556 bytes, with 4 queue shards. Checkpoint digest f86578978b54baed8514170c3b826555ae5cbbd3522cc8e69d85a608c70e1094. Adapter ad480667e61917401d1d05ff98f618b46d82308e315d6fde1049565563306c2b. Prompt order a86620b30a7fc8f05539e05cc2bbe5ae8f8678e82ad5e6eeebd8361196b7efe4. Local audit 9f74f1b70a5b2c378f58d8e2c2f844848e7ae80d94e0ac29a75b91b933060720.
+
+The independent split verifier replay matched all ranks. Answer-flip eligibility reached 634 responses in the new segment. The causal training diagnostics are separate from first-answer evaluation.

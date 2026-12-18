@@ -55,3 +55,7 @@ Registered the four-plus-four guard for q9_cvc_acl_1800. All 13 checkpoint files
 ## Reopen the entire training sequence for q9_outcome_acl_1800 · 2026-12-18T14:44:45Z
 
 All 7 saved continuation checkpoints of q9_outcome_acl_1800 were reopened. The exact first 600 training records remain byte-identical to q9_outcome_acl_v2. An additional 307,200 responses generated 17,888,247 tokens, with 0 responses reaching the length cap. Verification repeated on the original parent and its separate copy. All 256 BF16 factors were reconstructed from the FP32 partitions at every checkpoint. The exported bits, AdamW moments and step clocks passed independent checks. Partition checker SHA-256 f523becd132240880372fb32b26881faa663eaaaea43594cd75e563d92637605. Training audit SHA-256 49a4c9e8b575a6c62c996fcd73e7ab5aadfb633a9fa04bc1e2b7a677fd9fd122. [Details](TASK-011_scaling_1800.md).
+
+## q9_cvc_acl_1800 step=603 additional=768 responses · 2026-12-18T14:47:38Z
+
+The new prefix matches the planned order through update 603. In the last 3 updates, mean training accuracy was 82.552%, valid generations 100.000% and step time 12.527 s. On screened development the direct checklist measured positive F1 59.686% and negative specificity 93.111%. SkinCon measured 88.087% and 89.571%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
