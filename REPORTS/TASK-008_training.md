@@ -35,3 +35,11 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 The order digest is 5f3165655820c35a0fa256a0410125f3fd33d06a0b0d13359dce469f104028c3. The adapter digest is 7e8e7854336b932559fe063958910a1cdaf5d7ff2cd298bee3af86dd6b86e106. Full checkpoint SHA-256 8acd0b728c646335d94f39a36ccdd747a65f037015868e5cff033a1d6d24b9ec across 17 files and 932,459,961 bytes. Local checkpoint /225045038/CausalDDx/checkpoints/q9_cvc_acl_v6/step_0000376.
 
 After whole-case exclusions, development positive F1 and specificity are 88.89% and 89.57% on 301 SkinCon decisions and 60.17% and 92.36% on 1,267 checklist decisions. The terminal step is fixed.
+
+## q9_cvc_acl_v6 step=400 elapsed=1.217h · 2026-12-18T05:04:39Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 400/600 updates. Elapsed time is 4381.9 seconds. Training accuracy averaged 81.60%, validity 99.99414% (6 invalid of 102,400) and update time 9.96 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING.
+
+The order digest is 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. The adapter digest is 7836ec6f6864de0c43cf31653c732f0da53f59b38294f346f70a4a2ec3138c00. Full checkpoint SHA-256 56a505ff7481139c3ef97ce8d865b50e0c8ad3e2cbf77c786a3942336b8b6e7e across 17 files and 932,476,104 bytes. Local checkpoint /225045038/CausalDDx/checkpoints/q9_cvc_acl_v6/step_0000400.
+
+After whole-case exclusions, development positive F1 and specificity are 88.89% and 89.57% on 301 SkinCon decisions and 60.71% and 91.93% on 1,267 checklist decisions. The terminal step is fixed.
