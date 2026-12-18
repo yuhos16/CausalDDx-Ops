@@ -161,3 +161,7 @@ Strict terminology is a material limitation of Joint. Occlusion supplied three d
 ## mg4_valor_acl_v2 step=200 elapsed=0.418h · 2026-12-18T09:16:57Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 200/600 updates. Elapsed time is 1504.0 seconds. Training accuracy averaged 76.36%, validity 99.99414% (3 invalid of 51,200) and update time 6.34 seconds. Peak policy allocation was 33.36 GiB. Status RUNNING. [Details](TASK-009_mg4_baselines.md).
+
+## Match the saved adapters to the underlying optimizer partitions · 2026-12-18T09:17:19Z
+
+We reconstructed 354,811,904 FP32 master values across 2,416 LoRA factors from 24 ZeRO-2 partitions. All rounded BF16 bits matched the six exported adapters. All 24 AdamW states reloaded on CPU at their stored steps. We read only completed snapshots, including step 200 from the active control, and left training unchanged. [Details](TASK-009_partition_replay.md).
