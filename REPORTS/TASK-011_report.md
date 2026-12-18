@@ -19,3 +19,7 @@ The fixed 600, 1,200 and 1,800 step evaluations allow us to ask whether longer t
 ## q9_outcome_acl_1800 step=800 additional=51200 responses · 2026-12-18T12:47:18Z
 
 The new prefix matches the planned order through update 800. In the last 100 updates, mean training accuracy was 85.398%, valid generations 99.996% and step time 6.769 s. On screened development the direct checklist measured positive F1 64.662% and negative specificity 87.944%. SkinCon measured 88.172% and 88.957%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
+
+## q9_outcome_acl_1800 step=1000 additional=102400 responses · 2026-12-18T13:10:32Z
+
+The new prefix matches the planned order through update 1000. In the last 100 updates, mean training accuracy was 85.406%, valid generations 99.996% and step time 6.844 s. On screened development the direct checklist measured positive F1 66.082% and negative specificity 87.083%. SkinCon measured 88.809% and 90.184%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
