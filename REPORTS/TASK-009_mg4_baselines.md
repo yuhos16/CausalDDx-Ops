@@ -49,3 +49,30 @@ The direct development checklist reached at least one percent invalid first answ
 | 400 | 25 | 21 | 7 | 18 | 7 | 4 | 5 | 7/4/4/10 | 2 | 7168 | 18 | 10 |
 
 The recurrence columns refer to the immediately preceding saved development assessment. Each of the last three counts covers only the training segment since that assessment. Hitting the training length cap and failing to parse on development are separate events. Only decisions were retained for validation. The output text responsible for each validation failure cannot be recovered from that record.
+
+## Check the sampled KL peak and gradient clipping for mg4_occlusion_acl_v2 · 2026-12-18T07:54:39Z
+
+The highest sampled KL term in updates 1–420 occurred at 413. Its value was 6279423.5, compared with the median of 0.232341 and empirical 99th percentile of 0.758108. 1 updates exceeded one, 1 exceeded ten. All logged statistics checked were finite. No step was removed or repeated. A large estimate can dominate the mean even when median values stay small.
+
+The ZeRO-2 shards at 400 record a clipping threshold of 1.0. The log reports the global gradient norm before clipping. The optimizer checked at each listed checkpoint contains four consistent steps, finite master weights and finite AdamW moments. Across these updates 7 norms exceeded 1. The PPO clip fraction is a separate token-ratio statistic. The KL statistic averages exp(reference log probability − policy log probability) minus one minus that difference over tokens, then over responses. The objective multiplies this term by 0.02. The aggregates cannot identify which tokens caused the peak or establish that clipping eliminated its effect.
+
+The first five rows are ranked by KL. The next 7 rows follow its peak in time. They can overlap the first five rows.
+
+| Step | KL estimate | Loss | Global norm | PPO clip fraction | Mean abs log probability gap | Valid fraction | Length cap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 413 | 6279423.5 | 125588.453 | 376192960 | 0.00762894284 | 0.0067516109 | 0.9921875 | 2 |
+| 240 | 0.866197288 | 0.00275094155 | 1.7491014 | 0.00261505344 | 0.00336314039 | 1 | 0 |
+| 411 | 0.833482742 | -0.00652697356 | 3.80488086 | 0.00789737981 | 0.0063128043 | 1 | 0 |
+| 406 | 0.777476668 | -0.00893225521 | 2.17238736 | 0.00814340264 | 0.00682396675 | 0.9921875 | 1 |
+| 419 | 0.761774063 | -0.0159814153 | 1.31137347 | 0.00714353286 | 0.00643461896 | 0.99609375 | 1 |
+| 414 | 0.644760549 | -0.0135530261 | 0.321089536 | 0.00792251527 | 0.00634572282 | 1 | 0 |
+| 415 | 0.673609197 | -0.0216019992 | 0.502089024 | 0.0080313636 | 0.00724484492 | 0.99609375 | 1 |
+| 416 | 0.683550477 | -0.0261352658 | 0.372956544 | 0.00959692243 | 0.00762721011 | 0.99609375 | 0 |
+| 417 | 0.640468776 | -0.0190895423 | 0.394026965 | 0.00771590183 | 0.00668641226 | 0.984375 | 2 |
+| 418 | 0.658919871 | -0.0122581543 | 0.386574596 | 0.00873223413 | 0.00719605479 | 0.9921875 | 2 |
+| 419 | 0.761774063 | -0.0159814153 | 1.31137347 | 0.00714353286 | 0.00643461896 | 0.99609375 | 1 |
+| 420 | 0.742477417 | -0.0133950654 | 0.331013322 | 0.00808188319 | 0.00643139239 | 1 | 0 |
+
+The split reference check replays selected placements against the full scorer. Replay steps were 1, 248, 329, 354, 374, 399. A carried reference error in another step's log does not mean the step was independently replayed.
+
+The immutable training prefix SHA-256 is 42406b2b0548bd46d06c0d9263fe740296432843485f8bce32785079785609b0. Clipping implementation SHA-256 is e6c4be8e272c4cb6aa23c5ad9d10b3253749664bd7d3e2ca9a804417363d6793. Audit SHA-256 is 9ea0e0c49cf5f4f4455c3b97072842dee4ab93ce845e9bf8c940cb65c1bdcb18.
