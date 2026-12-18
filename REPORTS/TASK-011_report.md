@@ -195,3 +195,7 @@ On all eight cards the latest time-weighted hour spans 70.01–83.67% utilizatio
 ## mg4_cvc_acl_1800 step=1800 additional=307200 responses · 2026-12-18T22:44:21Z
 
 The new prefix matches the planned order through update 1800. In the last 100 updates, mean training accuracy was 82.457%, valid generations 100.000% and step time 8.051 s. On screened development the direct checklist measured positive F1 45.833% and negative specificity 92.573%. SkinCon measured 87.050% and 88.344%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
+
+## Reopen the entire training sequence for mg4_cvc_acl_1800 · 2026-12-18T22:47:14Z
+
+All 8 saved continuation checkpoints of mg4_cvc_acl_1800 were reopened. The exact first 600 training records remain byte-identical to mg4_cvc_acl_v4. An additional 307,200 responses generated 19,352,736 tokens, with 0 responses reaching the length cap. Verification repeated on the original parent and its separate copy. All 476 BF16 factors were reconstructed from the FP32 partitions at every checkpoint. The exported bits, AdamW moments and step clocks passed independent checks. Partition checker SHA-256 f523becd132240880372fb32b26881faa663eaaaea43594cd75e563d92637605. Training audit SHA-256 0873a2a6e32cb9efe58bcb94ae9b9031ea5cdbc818f2acfa0611ba9ae268fedd. [Details](TASK-011_scaling_1800.md).
