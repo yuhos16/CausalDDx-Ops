@@ -123,3 +123,7 @@ On all eight cards the latest time-weighted hour spans 70.76–83.21% utilizatio
 ## mg4_outcome_acl_1800 step=1200 additional=153600 responses · 2026-12-18T18:45:45Z
 
 The new prefix matches the planned order through update 1200. In the last 100 updates, mean training accuracy was 81.430%, valid generations 99.996% and step time 6.212 s. On screened development the direct checklist measured positive F1 50.704% and negative specificity 90.743%. SkinCon measured 88.235% and 91.411%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
+
+## mg4_outcome_acl_1800 step=1400 additional=204800 responses · 2026-12-18T19:07:26Z
+
+The new prefix matches the planned order through update 1400. In the last 100 updates, mean training accuracy was 82.254%, valid generations 100.000% and step time 6.399 s. On screened development the direct checklist measured positive F1 51.254% and negative specificity 91.712%. SkinCon measured 87.500% and 90.798%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
