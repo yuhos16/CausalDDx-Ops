@@ -55,3 +55,7 @@ TASK-009 is now queued. It covers the paired present and absent verifier benchma
 ## Start q9_cvc_acl_v6 · 2026-12-18T03:51:13Z
 
 The 70-hour guard registered q9_cvc_acl_v6 at 2026-12-18T03:51:11.730563+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3. [Details](TASK-008_training.md).
+
+## q9_cvc_acl_v6 step=3 elapsed=0.090h · 2026-12-18T03:56:56Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 322.4 seconds. Training accuracy averaged 80.86%, validity 100.00% and update time 14.90 seconds. Peak policy allocation was 41.83 GiB. Status RUNNING. [Details](TASK-008_training.md).
