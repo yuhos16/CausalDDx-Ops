@@ -318,3 +318,11 @@ The new prefix matches the planned order through update 1000. In the last 100 up
 Four restored AdamW clocks, FP32 master partitions, first and second moments and four RNG records matched exactly. All four ranks reran the full reference at update 601. The first post-boundary absolute reference discrepancy was 0.0000000. The rollout and policy log-probability gap was 0.0008914. The checkpoint contains 17 files and 2,297,661,178 bytes, with 4 queue shards. Checkpoint digest ee1f86b489d0652bcbcfc502eef410c809770b449785c3200fc0162d2c10730b. Adapter 895729d9dbc8645ffa31593ecea958170c89131ceb964f9fa3890e9c049356c5. Prompt order 1b1fe1fd34a40fc54f3e3391dc36539f5f4b6f79439c9c0cc144eb5b4978ee94. Local audit 4ecaa2ec2fc0cd69c256767f3b9bfd7883afca49900d94f90d571c2073512e9b.
 
 The independent split verifier replay matched all ranks. Answer-flip eligibility reached 82675 responses in the new segment. The causal training diagnostics are separate from first-answer evaluation.
+
+## mg4_cvc_acl_1800 step=1200 additional=153600 responses · 2026-12-18T21:21:24Z
+
+The new prefix matches the planned order through update 1200. In the last 100 updates, mean training accuracy was 80.730%, valid generations 99.996% and step time 8.155 s. On screened development the direct checklist measured positive F1 51.901% and negative specificity 88.159%. SkinCon measured 87.273% and 89.571%. Both were recomputed from the saved rank decisions.
+
+Four restored AdamW clocks, FP32 master partitions, first and second moments and four RNG records matched exactly. All four ranks reran the full reference at update 601. The first post-boundary absolute reference discrepancy was 0.0000000. The rollout and policy log-probability gap was 0.0008914. The checkpoint contains 17 files and 2,297,687,950 bytes, with 4 queue shards. Checkpoint digest 6007b18056f07483cf67930a5b20fb4e544e9cfbac6d2db507855a2aa596c016. Adapter 74121b85dc24c6a77c33a7f315723d0a831c04eebc1fc05417bdb7393542a37e. Prompt order 0910fa9bd49386f3ea3f4e72aace8856953adb5d77af46e71a8aefb321217699. Local audit 4eddf71d94cabc15d1b74928328ea81fd95059101672824f6926adcc5515a6ab.
+
+The independent split verifier replay matched all ranks. Answer-flip eligibility reached 124163 responses in the new segment. The causal training diagnostics are separate from first-answer evaluation.
