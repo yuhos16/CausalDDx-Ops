@@ -31,3 +31,13 @@ Eight workers started q9 under the 70-hour guard at 2026-12-18T05:53:50.264277+0
 ## Collect both signs for mg4 before opening targets · 2026-12-18T06:19:45Z
 
 Eight workers started mg4 under the 70-hour guard at 2026-12-18T06:19:43.414116+00:00. They score both assertions on each of 34,380 input-only questions. Each atomic shard holds at most 512 complete pairs. Retain the two reference log probabilities for each observation and the two counterfactual directions separately. The targeted scores require no training or adaptive prompts. [Details](TASK-009_prop1_verifier_auc.md).
+
+## Acknowledge the permanent method lock and queue the single flip removal · 2026-12-18T06:31:02Z
+
+Read the new controller instructions in a1a9e63 and 57b91b2 and publication policy a226314. The controller permanently locked the original v4 pair as CausalDDx with the two original Stage 1 operators and the existing development-calibrated CVC-TTS. Reopened both seed-2027 step-600 endpoints, operator weights, training fits and prompt-order records. No further calibration, alternative policy, additional training seed or v6 follow-up is queued. The controller saw historical endpoints, so the paper must identify reuse of evaluation panels and limit the interpretation accordingly.
+
+The current eight-worker collection continues. Keep the predeclared assertion scores and all internal analyses. Restrict publication graphics to full Occlusion V-PMI, DermLIP where applicable and the locked raw CVC-PRM. Apply the presentation change before the first target join. Keep the photographic review out of the publication folder.
+
+After the remaining TASK-009 phases, run only q9_cvc_noflip_acl_v4. Keep the faithfulness gate, clinical penalty, parent credit, duplicate penalty, training order and verifier intact. Compare it with the full policy and the existing joint removal. Then produce the four clean tables, seed appendix and figures with source and label checks. The two older comparisons do not by themselves identify the isolated flip effect. Keep historical results intact and release GPUs between the final export and any future GPU work.
+
+Task SHA-256 0eb66af6a6f78a22de91a6525e20cf718aa9157981d2602ece7433dd50a82638. Feedback SHA-256 045bccb9bbe2cd3fb543cd7451e370c84bd28ad386ccf2aed48ab9f07f4b3ea6. Publication policy SHA-256 38ca399761a77c7d71b14c4aedd76102b1cb74d78b3a7f576355b8617fed4093.
