@@ -25,3 +25,7 @@ Started d7_v6_reference_q9 at 2026-12-18T03:02:21.431084+00:00 under the 70-hour
 ## q9 Derm7pt training constraints · 2026-12-18T03:09:41Z
 
 The Derm7pt search has 8,071 strict pairs with 40 distinct positive settings. Of these, 0 pay a strictly positive average on truthful positive mentions from the 76 single-positive training cases. The maximum mean across strict pairs is -0.0152 on mentions and -0.3202 on the complete 76-case inventory. This is a preliminary training result. The full three-domain analysis is pending. [Details](TASK-008_calibration.md).
+
+## Distinguish raw reward from the positive normalized Qwen process term · 2026-12-18T03:19:01Z
+
+The preceding infeasibility result concerns mean **raw reward**. The specific −0.039 in FEEDBACK/008 is the **normalized local process contribution** on free diagnosis, which differs from raw reward. Replaying the historical v5 payments gives −0.038787 exactly as in [TASK-007](TASK-007_prompt_pairs.md). The frozen v6 rule on the v3 training stream gives a strictly positive lower bound of +0.03408 in free diagnosis, and +0.00691 across both prompt types. The direct checklist component alone is still negative on v3. No parameter or threshold changed. [Details](TASK-008_calibration.md).
