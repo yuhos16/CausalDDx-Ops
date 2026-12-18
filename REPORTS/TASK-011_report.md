@@ -143,3 +143,7 @@ The new prefix matches the planned order through update 1600. In the last 100 up
 ## mg4_outcome_acl_1800 step=1800 additional=307200 responses · 2026-12-18T19:50:10Z
 
 The new prefix matches the planned order through update 1800. In the last 100 updates, mean training accuracy was 82.902%, valid generations 99.996% and step time 6.243 s. On screened development the direct checklist measured positive F1 51.049% and negative specificity 90.527%. SkinCon measured 89.130% and 90.798%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
+
+## Start mg4_cvc_acl_1800 from the independent terminal copy · 2026-12-18T19:50:26Z
+
+Registered the four-plus-four guard for mg4_cvc_acl_1800. All 13 checkpoint files were copied without shared inodes and compared to mg4_cvc_acl_v4. The optimizer partitions and RNG archives were checked separately. The guard limits the job to 70 hours. The first post-boundary checkpoint at 603 must verify live optimizer, RNG and reference replays before the continuation is credited. Seed receipt 6bb8256c272f54b922b6a8da2f32a3ae1d49e54acf192e87a81a3913bfb23b3f. [Details](TASK-011_scaling_1800.md).
