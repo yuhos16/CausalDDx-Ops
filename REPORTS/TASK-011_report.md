@@ -139,3 +139,7 @@ The 19:26 UTC gap table counted all eight fallback readings inside the interval 
 ## mg4_outcome_acl_1800 step=1600 additional=256000 responses · 2026-12-18T19:28:43Z
 
 The new prefix matches the planned order through update 1600. In the last 100 updates, mean training accuracy was 83.184%, valid generations 100.000% and step time 6.146 s. On screened development the direct checklist measured positive F1 46.067% and negative specificity 92.142%. SkinCon measured 88.727% and 90.798%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
+
+## mg4_outcome_acl_1800 step=1800 additional=307200 responses · 2026-12-18T19:50:10Z
+
+The new prefix matches the planned order through update 1800. In the last 100 updates, mean training accuracy was 82.902%, valid generations 99.996% and step time 6.243 s. On screened development the direct checklist measured positive F1 51.049% and negative specificity 90.527%. SkinCon measured 89.130% and 90.798%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
