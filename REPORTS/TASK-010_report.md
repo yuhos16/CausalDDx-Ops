@@ -69,3 +69,7 @@ At least 3,217 of 7,555 logged gate events (42.58%) in full Qwen training disapp
 ## Verify q9_cvc_noflip_acl_v4 clinical endpoints · 2026-12-18T12:11:58Z
 
 The Qwen3.5-9B CVC w/o Causal Flip 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-010_ablation_noflip.md).
+
+## Pair first answers and diagnostic evidence for q9_cvc_noflip_acl_v4 · 2026-12-18T12:12:31Z
+
+These fixed comparisons remove the flip from the full policy and restore gating relative to the joint removal. There is no arm with a flip and gating disabled. These conditional contrasts do not estimate a two-factor interaction. The q9_cvc_noflip_acl_v4 first answer audit measured Joint 211/395 and true present 67/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-010_ablation_noflip.md).
