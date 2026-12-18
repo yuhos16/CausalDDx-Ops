@@ -173,3 +173,7 @@ On all eight cards the latest time-weighted hour spans 62.00–71.69% utilizatio
 ## Verify 50 new rows after Qwen missed the workload condition · 2026-12-18T00:20:31Z
 
 Qwen missed the registered workload condition (1/5 criteria). From v4 to v5, checklist positive F1 changed from 57.75% to 54.82% (-2.93 pp), true positives from 70 to 68 of 699 and joint diagnoses with positive support from 31 to 27 of 395. Derm7pt balanced accuracy was 56.14%. On DDI V–VI the model correctly identified 27 of 48 malignant lesions (56.25%). GPU launches stopped after both endpoints. Voting and component removals were conditional and were skipped. Awaiting the next controller audit. [Details](TASK-007_final_tables.md).
+
+## Pair direct checklist answers with free diagnoses on the same training findings · 2026-12-18T00:33:14Z
+
+Of 571 annotated positives with both prompt types, Qwen v5 never cited the correct sign for 140 during diagnosis training. It explicitly cited the wrong sign for 109 of these, and 31 had no aligned mention. The corresponding MedGemma v5 counts were 198, 172 and 26. In the 76 cases with one annotated positive, mean local credit on truthful positive mentions remained negative in free diagnoses on both models. [Training-only comparison](TASK-007_prompt_pairs.md). The registered follow-up condition remains unmet and the GPU pause is unchanged.
