@@ -20,10 +20,10 @@
 "deferred_datasets": [
 "MIMIC-CXR"
 ],
-"active_task": "TASK-007",
-"active_status": "COMPLETED",
-"resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/step_0000600",
-"last_updated_utc": "2026-12-18T00:33:14Z",
+"active_task": "TASK-008",
+"active_status": "IN_PROGRESS",
+"resume_checkpoint_path": null,
+"last_updated_utc": "2026-12-18T02:58:25Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1624,10 +1624,18 @@
 "completed_utc": "2026-12-18T00:20:31Z",
 "summary": "REPORTS/TASK-007_final_tables.md",
 "ledger_rows": 50
+},
+{
+"id": "TASK-008",
+"status": "IN_PROGRESS",
+"file": "TASKS/008_v6_prior_debiased_llr_cvc.md",
+"report": "REPORTS/TASK-008_report.md",
+"phase": "Compute training-only binary, native and intervention log-odds",
+"started_utc": "2026-12-18T02:58:25Z"
 }
 ],
 "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
-"last_step": 600,
+"last_step": 0,
 "current_run": null,
 "gpu_audit": {
 "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
@@ -1674,7 +1682,11 @@
 }
 }
 },
-"next_runs": [],
+"next_runs": [
+"d7_v6_reference_q9",
+"d7_v6_reference_mg4",
+"d7_v6_calibration"
+],
 "split_integrity": {
 "checked_utc": "2026-12-15T08:09:38Z",
 "screen": "584 crop and orientation comparisons per path pair",
@@ -6391,6 +6403,41 @@
 "completed_utc": "2026-12-18T00:33:14Z",
 "report": "REPORTS/TASK-007_prompt_pairs.md",
 "independent_checks": 396
+}
+},
+"v6": {
+"started_utc": "2026-12-18T02:58:25Z",
+"status": "IN_PROGRESS",
+"seeds": [
+2027
+],
+"runs": {},
+"rows": 0,
+"base_rows": 868,
+"ledger_prefix_sha256": "fe1d2cb6c91c6eedaefd8e47d7b35bdc6933ece7cb532fc9932072eeb6d014c1",
+"ledger_sha256": "fe1d2cb6c91c6eedaefd8e47d7b35bdc6933ece7cb532fc9932072eeb6d014c1",
+"plan_sha256": "4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be",
+"feedback_sha256": "a80104dd269655c31910da4e1ca5b6e0cbbbe78cc6f00f20a9df1e52c2eb5176",
+"task_sha256": "1e38225816ab0af8d69e4969915a0eeca4fb54de21793ec7907b4b0f4719e77f",
+"development_screen": {
+"mask": "27f8c8ca95f3a8151ab672a879a270001a0e5bf7202448b1a3fa13e564c773be",
+"counts": {
+"Derm7pt": 181,
+"IU-Xray": 91,
+"SkinCon": 301
+},
+"kept_sha256": "bcdb48e28d0d8c7e865fdeaf8bff83de2701e260abf1fd1d784a758d1826678c"
+},
+"calibration": {},
+"workload_rule": {
+"bacc": 0.615,
+"checklist_f1": 0.6,
+"checklist_specificity": 0.915,
+"skin_f1": 0.628,
+"ddi_bacc": 0.648,
+"ddi_dark_sensitivity": 0.54,
+"medthink_acc": 0.445,
+"unparsed_lt": 0.01
 }
 }
 }

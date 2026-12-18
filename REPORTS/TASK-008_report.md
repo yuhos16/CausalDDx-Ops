@@ -1,0 +1,15 @@
+# TASK-008 · Training-only midpoint correction and smooth CVC calibration
+
+## Controller audit 9 received · 2026-12-18T02:58:25Z
+
+Begin the frozen reference pass on seed 2027. The first 868 leaderboard rows have SHA-256 fe1d2cb6c91c6eedaefd8e47d7b35bdc6933ece7cb532fc9932072eeb6d014c1. Preserve both locked editors, step-2643 supervised adapters and the 600-update training schedule. The prior v5 decision and its waiting flag remain a historical record. FEEDBACK/008 authorizes this separate study.
+
+### Pretraining checks
+
+Compute a per-head midpoint of class medians on all 341 Derm7pt training cases and seven criteria, 1,968 SkinCon training cases and 38 seen concepts, and explicitly labelled IU-Xray observations. Only one of the 13 IU-Xray findings has at least ten positives and ten negatives. Other IU-Xray findings, unknown concepts and all other datasets have zero offsets. Exclude the ten withheld SkinCon concepts entirely. Average the two centered SFT scores and take the smaller of signed support and the signed frozen FiLM shift. This is an empirical correction. Its interpretation as a likelihood ratio is a hypothesis.
+
+Use the exact v3 occurrence counts for labelled training case, concept and sign triples in these domains. Preserve the three views of the strict solver, including first mentions and the fixed −0.5 repeat penalty. Search 129 margins and 21 temperatures per polarity with 1.0 as the minimum temperature. Also report an unweighted paired-polarity check on the full labelled training inventory. A rejected local fit can only use a strictly eligible pooled fit. Compare v4, v5 and v6 on identical units. Check the two backbones separately, including the 76 single-positive cases, the direction of the Derm7pt true positive change and the positive error cap before considering any RL launch. Do not adjust thresholds in response to these results.
+
+### Conditional workload
+
+Only eligible backbones may train. Qwen goes first if eligible. A full 600-step evaluation is mandatory for every launched primary run. Qwen follow-up requires Derm7pt BAcc ≥61.5%, checklist positive F1 ≥60.0% with specificity ≥91.5%, SkinCon positive F1 ≥62.8%, DDI BAcc ≥64.8%, DDI V–VI malignant sensitivity ≥54.0%, MedThinkVQA accuracy ≥44.5% and under 1% unparsed. These conditions allocate work only. No test result may select a fit, reward setting, adapter, decision threshold, training length or vote rule. Retain the screened 573 development decisions for monitoring and any conditional voting fit. No new seeds.
