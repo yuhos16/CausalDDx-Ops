@@ -65,3 +65,7 @@ Reconstructed the training schedule for q9_cvc_noflip_acl_v4. All 600 batches ma
 ## Reconcile all three policy histories · 2026-12-18T11:58:42Z
 
 At least 3,217 of 7,555 logged gate events (42.58%) in full Qwen training disappear when the flip term alone is set to zero on those same draws. The gate remains enabled in this calculation. All three runs have now been checked for all 600 updates. This exploratory lower bound uses training receipts only. [Details](TASK-010_flip_gating.md).
+
+## Verify q9_cvc_noflip_acl_v4 clinical endpoints · 2026-12-18T12:11:58Z
+
+The Qwen3.5-9B CVC w/o Causal Flip 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-010_ablation_noflip.md).
