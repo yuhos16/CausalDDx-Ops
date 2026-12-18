@@ -211,3 +211,7 @@ Across policies, 68.12% to 80.76% of the 10,000 paired development resamples rec
 ## Start q9_outcome_acl_1800_s1200 clinical evaluation · 2026-12-18T22:48:11Z
 
 All eight evaluation ranks are launching for qwen3_5_9b at the 1,200-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-011_scaling_1800.md).
+
+## Account for true and false positives on screened development cases · 2026-12-18T22:48:30Z
+
+We decomposed the existing direct validation answers after observing a difference between specificity and positive F1. This is a post hoc development diagnostic. It cannot change the fixed comparisons, policy selection or coefficients. The calculation uses 181 Derm7pt lesions with seven questions apiece and 301 SkinCon questions. The aggregate SHA-256 is 8bfb8ba45cbea7bbd318da81cbac80513ef72e7555a116dc550fe79ceb80e5dd. The policy selection file stayed unchanged at 073020f9d1a6f923f71506fb399f10a708add8b3445b73b9cc8270ed90438527. [Details](TASK-011_development_errors.md).
