@@ -393,3 +393,27 @@ For every candidate we reopened the same 301 SkinCon questions and 1,267 checkli
 | mg4 | cvc | 600 | 49.5637 | 89.9892 | 87.9433 | 87.7301 | 78.8066 | True | 25b624cc2f29b9fc57da8cdf0e6150b2f877fa4164d4f28bebd520c319be43ad |
 | mg4 | cvc | 1200 | 51.9008 | 88.1593 | 87.2727 | 89.5706 | 79.2259 | True | 74121b85dc24c6a77c33a7f315723d0a831c04eebc1fc05417bdb7393542a37e |
 | mg4 | cvc | 1800 | 45.8333 | 92.5727 | 87.0504 | 88.3436 | 78.4500 | False | 1ff39eabe98d0676cd8b30bf1c196853319400ee71e823e17c0e7c7116bb6ebd |
+
+## Assess stability of the supplementary development budget · 2026-12-18T22:47:56Z
+
+Across policies, 68.12% to 80.76% of the 10,000 paired development resamples recovered the original choice after applying its tie rule. Every production decision was already frozen. The full diagnostic SHA-256 is b84efb6ffcb12d9bd6a32020373a0967cc01bbfba718a9cb99a0d8a0f92dec87.
+
+The resampling unit is the case. We drew the same number of cases as in each domain, with replacement, separately for Derm7pt and SkinCon. The seed is 2027. We paired the alternatives on identical cases and kept all checklist items together. There are 840 distinct image paths among all 573 admitted cases. Within five Derm7pt cases two view references share one path. No path occurs in more than one case. We retained the original view inputs. Path uniqueness alone cannot rule out near duplicates.
+
+For each draw, we applied the fixed rule for the registered mean of positive F1 and specificity. Gains are relative to 600 updates, in percentage points. The in-draw column averages the gain of each resampled winner on its own draw. The omitted column measures the same decision on the development cases absent from that draw. The last two columns count positive and negative omitted differences. First-place ties include any draws with more than one maximizer, before applying the tie rule. The omitted cases come from the same development set. These diagnostics cannot establish an independent validation or test gain.
+
+| Policy | Original choice | Same choice | Tied first | In-draw pp | Omitted pp | Above | Below |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4 | 1200 | 6812 | 0 | +0.538 | -0.027 | 3869 | 3607 |
+| q9 | 600 | 8076 | 0 | +0.053 | -0.278 | 8 | 1916 |
+
+The following paired percentile ranges compare each fixed alternative with the reference. Win counts reflect the registered tie rule. The ranges are descriptive, unadjusted for multiple comparisons and selection. They condition on one trained checkpoint per budget.
+
+| Policy | Choice | Full dev % | Wins | Delta pp | 2.5% | 97.5% |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| mg4 | 600 | 78.81 | 2524 | +0.000 | +0.000 | +0.000 |
+| mg4 | 1200 | 79.23 | 6812 | +0.419 | -0.872 | +1.794 |
+| mg4 | 1800 | 78.45 | 664 | -0.357 | -1.717 | +0.984 |
+| q9 | 600 | 82.61 | 8076 | +0.000 | +0.000 | +0.000 |
+| q9 | 1200 | 82.12 | 1540 | -0.493 | -1.528 | +0.527 |
+| q9 | 1800 | 81.69 | 384 | -0.919 | -2.152 | +0.249 |

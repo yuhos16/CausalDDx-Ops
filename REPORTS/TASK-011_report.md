@@ -203,3 +203,7 @@ All 8 saved continuation checkpoints of mg4_cvc_acl_1800 were reopened. The exac
 ## Freeze the matched inference budgets before clinical evaluation · 2026-12-18T22:47:35Z
 
 Locked the supplementary inference budgets before new clinical generation. Qwen3.5-9B uses [600]. MedGemma-4B uses [600, 1200]. The outcome-only control follows its paired method at the same budget. Selection record SHA-256 073020f9d1a6f923f71506fb399f10a708add8b3445b73b9cc8270ed90438527. [Details](TASK-011_scaling_1800.md).
+
+## Assess stability of the supplementary development budget · 2026-12-18T22:47:56Z
+
+Across policies, 68.12% to 80.76% of the 10,000 paired development resamples recovered the original choice after applying its tie rule. Every production decision was already frozen. The full diagnostic SHA-256 is b84efb6ffcb12d9bd6a32020373a0967cc01bbfba718a9cb99a0d8a0f92dec87. [Details](TASK-011_scaling_1800.md).
