@@ -231,3 +231,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 1,800-update endp
 ## Pair first answers and diagnostic evidence for q9_outcome_acl_1800_s1200 · 2026-12-18T23:01:34Z
 
 The fixed comparisons use SFT, the parent at step 600 and the outcome-only policy at the same budget where applicable. The q9_outcome_acl_1800_s1200 first answer audit measured Joint 156/395 and true present 209/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-011_clinical_q9.md).
+
+## Verify q9_outcome_acl_1800_s1800 clinical endpoints · 2026-12-18T23:14:18Z
+
+The Qwen3.5-9B Outcome-GRPO 1800 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-011_scaling_1800.md).
