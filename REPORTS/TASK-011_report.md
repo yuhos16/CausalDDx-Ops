@@ -151,3 +151,7 @@ Registered the four-plus-four guard for mg4_cvc_acl_1800. All 13 checkpoint file
 ## Reopen the entire training sequence for mg4_outcome_acl_1800 · 2026-12-18T19:52:23Z
 
 All 7 saved continuation checkpoints of mg4_outcome_acl_1800 were reopened. The exact first 600 training records remain byte-identical to mg4_outcome_acl_v2. An additional 307,200 responses generated 18,026,292 tokens, with 1 responses reaching the length cap. Verification repeated on the original parent and its separate copy. All 476 BF16 factors were reconstructed from the FP32 partitions at every checkpoint. The exported bits, AdamW moments and step clocks passed independent checks. Partition checker SHA-256 f523becd132240880372fb32b26881faa663eaaaea43594cd75e563d92637605. Training audit SHA-256 55027e3dd1d96a25a2c6bffbecd964ec48260cbb6de442b5532e0f57962919bf. [Details](TASK-011_scaling_1800.md).
+
+## mg4_cvc_acl_1800 step=603 additional=768 responses · 2026-12-18T19:54:21Z
+
+The new prefix matches the planned order through update 603. In the last 3 updates, mean training accuracy was 81.250%, valid generations 100.000% and step time 11.020 s. On screened development the direct checklist measured positive F1 48.850% and negative specificity 90.420%. SkinCon measured 87.943% and 87.730%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
