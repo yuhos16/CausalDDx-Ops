@@ -272,3 +272,17 @@ Four restored AdamW clocks, FP32 master partitions, first and second moments and
 ## Start mg4_cvc_acl_1800 from the independent terminal copy · 2026-12-18T19:50:26Z
 
 Registered the four-plus-four guard for mg4_cvc_acl_1800. All 13 checkpoint files were copied without shared inodes and compared to mg4_cvc_acl_v4. The optimizer partitions and RNG archives were checked separately. The guard limits the job to 70 hours. The first post-boundary checkpoint at 603 must verify live optimizer, RNG and reference replays before the continuation is credited. Seed receipt 6bb8256c272f54b922b6a8da2f32a3ae1d49e54acf192e87a81a3913bfb23b3f.
+
+## Reopen the entire training sequence for mg4_outcome_acl_1800 · 2026-12-18T19:52:23Z
+
+All 7 saved continuation checkpoints of mg4_outcome_acl_1800 were reopened. The exact first 600 training records remain byte-identical to mg4_outcome_acl_v2. An additional 307,200 responses generated 18,026,292 tokens, with 1 responses reaching the length cap. Verification repeated on the original parent and its separate copy. All 476 BF16 factors were reconstructed from the FP32 partitions at every checkpoint. The exported bits, AdamW moments and step clocks passed independent checks. Partition checker SHA-256 f523becd132240880372fb32b26881faa663eaaaea43594cd75e563d92637605. Training audit SHA-256 55027e3dd1d96a25a2c6bffbecd964ec48260cbb6de442b5532e0f57962919bf.
+
+| Updates | Files | Bytes | Queues | Adapter SHA-256 | Full checkpoint SHA-256 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 603 | 17 | 2297609024 | 4 | 55617eb1f099d3a6ec48d2053d52adbb63bd6623d9768e15b2e2c62ececc4a77 | 8796a2778af56e96daedf7fc72377ee30f1b06754e9ac263ec24c0aeaea26db3 |
+| 800 | 17 | 2297607689 | 4 | 918bc1dff10393e80ec144d131701cf9471d6b5df2aa5fcfb438d73c69a879b8 | 044fb037cdabbb46017f9d3f9cbe9a4e85ed46dc2d357626a94430e135c471b4 |
+| 1000 | 17 | 2297619839 | 4 | d3a4465d94bcf58f5ec2a646c729438e6edcbb959faabb50e636b211de4212d4 | 40500793be86edcbddf55790ca9b148fc91b334e9cf5d3a067f0e4b16ae801df |
+| 1200 | 17 | 2297614702 | 4 | 21ad349261c4f293b1ddc210077b9ec383729ef8efc5bbb8d129924fae5ca049 | 2b0db391112d0eac713ebd088d748e7b52c742c8079760c7c5ee1c74dc6a8ae6 |
+| 1400 | 17 | 2297606194 | 4 | 8cbdc203459151c26b6e44b7a72f9a249478804652d647a203260ca0cd85f8b6 | 94bb5a682836770f16b4a034cc0e04ba9dc02be4c2d09697f510d8481bfc47a2 |
+| 1600 | 17 | 2297632269 | 4 | c2da894506d049e76d6a9aa4e504e0cf6ff7b6cc316e290789bac6f76d2e88a3 | dc4beb7140c331c45cb713bb12df55b67b9f64ac47f01a9afe15101111eddd9f |
+| 1800 | 13 | 2296899899 | 0 | 401b99bb707ba13eb58408b1eae8e84fc5b9cdfa75b658d644ad6b71c72b1935 | 4b82f4d4a80f28447e5e3cf17e72a49c6eb5844bcfcdc2e8167fd3b9d607efbd |
