@@ -372,3 +372,24 @@ All new claims were joined to training-only annotations and replayed for correct
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1200 | 153600 | 267457 | 193 | 1 | 193 | d70c69c8c2539f616bef239f96ec1411b619b9fc4e5bf093060fc994b4fed888 |
 | 1800 | 307200 | 523037 | 420 | 1 | 420 | 5e8c714e89b97dd1ad4afd08665ee13cc5077638bb55aa00958a13f8e739660a |
+
+## Freeze the matched inference budgets before clinical evaluation · 2026-12-18T22:47:35Z
+
+Locked the supplementary inference budgets before new clinical generation. Qwen3.5-9B uses [600]. MedGemma-4B uses [600, 1200]. The outcome-only control follows its paired method at the same budget. Selection record SHA-256 073020f9d1a6f923f71506fb399f10a708add8b3445b73b9cc8270ed90438527.
+
+For every candidate we reopened the same 301 SkinCon questions and 1,267 checklist questions on 181 Derm7pt cases. Original budgets were rescored under the same mask used by the extensions. The criterion is the predeclared mean of four rates. IU-Xray is reserved for subsequent development calibration. Selection used no new clinical predictions. All eight extended seven-panel evaluations are still required.
+
+| Family | Arm | Step | Derm F1+ | Derm spec. | SkinCon F1+ | SkinCon spec. | Selection mean | TTS | Adapter SHA-256 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9 | outcome | 600 | 65.2174 | 89.6663 | 88.1720 | 88.9571 | 83.0032 | True | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e |
+| q9 | outcome | 1200 | 65.0155 | 89.4510 | 88.2562 | 88.3436 | 82.7666 | False | a78e98280817a57a9ae740a2b7c6d534d9f54f8b313efe3f0d4697b807c99eab |
+| q9 | outcome | 1800 | 63.5071 | 89.8816 | 88.8087 | 90.1840 | 83.0954 | False | 6b8d770e8735276fb4b870e7ab000c1332a8fc335ac1d1d88b8eb8a4c86db6fb |
+| q9 | cvc | 600 | 59.6859 | 93.1109 | 88.0866 | 89.5706 | 82.6135 | True | e290149202bef876ae3f750a2c97426c5431fcf111f178c4c5dd7b0a098d7f77 |
+| q9 | cvc | 1200 | 56.7219 | 94.5102 | 87.6812 | 89.5706 | 82.1210 | False | af09f512a31ea49b8d3691b128f790496679220367ff73d1891b3f8059c5baaa |
+| q9 | cvc | 1800 | 55.6777 | 93.9720 | 88.1720 | 88.9571 | 81.6947 | False | e9feca1dfe561659dde177263711a704bc148ef8f71504ebdb08406b7f9cbd82 |
+| mg4 | outcome | 600 | 52.2314 | 88.2670 | 87.3646 | 88.9571 | 79.2050 | True | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 |
+| mg4 | outcome | 1200 | 50.7042 | 90.7427 | 88.2353 | 91.4110 | 80.2733 | True | 21ad349261c4f293b1ddc210077b9ec383729ef8efc5bbb8d129924fae5ca049 |
+| mg4 | outcome | 1800 | 51.0490 | 90.5274 | 89.1304 | 90.7975 | 80.3761 | False | 401b99bb707ba13eb58408b1eae8e84fc5b9cdfa75b658d644ad6b71c72b1935 |
+| mg4 | cvc | 600 | 49.5637 | 89.9892 | 87.9433 | 87.7301 | 78.8066 | True | 25b624cc2f29b9fc57da8cdf0e6150b2f877fa4164d4f28bebd520c319be43ad |
+| mg4 | cvc | 1200 | 51.9008 | 88.1593 | 87.2727 | 89.5706 | 79.2259 | True | 74121b85dc24c6a77c33a7f315723d0a831c04eebc1fc05417bdb7393542a37e |
+| mg4 | cvc | 1800 | 45.8333 | 92.5727 | 87.0504 | 88.3436 | 78.4500 | False | 1ff39eabe98d0676cd8b30bf1c196853319400ee71e823e17c0e7c7116bb6ebd |
