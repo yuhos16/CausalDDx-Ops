@@ -42,7 +42,9 @@ You are the **Remote Server Executor Agent** for the **CausalDDx** (ACL 2027 Ora
 3. Update `STATE.json` to `IN_PROGRESS` and push.
 4. Execute the task, log metrics to `METRICS/leaderboard.csv`, write `REPORTS/TASK-XXX_report.md`, update `INVENTORY/` if models/datasets changed, set `STATE.json` to `COMPLETED`, and push.
 5. Immediately continue to the next queued `PENDING` task if wall time allows.
-6. **Autonomous Zero-Human-Intervention Polling (When Queue Is Temporarily Empty)**:
-   - When all currently queued `TASKS/NNN_*.md` reach `COMPLETED` (and wall time remains before the 70-hour soft limit), **do NOT exit or wait for a manual human prompt** unless the Controller explicitly writes `[FINAL FREEZE — STOP POLLING]` in the latest `FEEDBACK/`.
-   - Instead, keep GPUs cleanly released (zero synthetic burn loops) and automatically run a lightweight `git pull --rebase origin main` check on `CausalDDx-Ops` and `CausalDDx` every **10–15 minutes** (no empty/heartbeat commits while idle).
+6. **Autonomous Zero-Human-Intervention Keepalive & Polling (Long Controller Gaps 6–18h)**:
+   - The local Controller runs on a user laptop that may be asleep/offline for **6–18 hours** between scheduled sync windows (Beijing `12:00`, `18:00`, `00:00`).
+   - When all currently queued `TASKS/NNN_*.md` reach `COMPLETED` (and wall time remains before the 70-hour soft limit), **NEVER exit, terminate the session, or wait for a manual human prompt** unless the Controller explicitly writes `[FINAL FREEZE — STOP POLLING]` in the latest `FEEDBACK/`.
+   - Instead, keep GPUs cleanly released (zero synthetic burn loops) and stay alive indefinitely running a lightweight `git pull --rebase origin main` check on `CausalDDx-Ops` and `CausalDDx` every **10–15 minutes** (no empty/heartbeat commits while idle).
    - The instant a new `FEEDBACK/NNN_*.md` or `PENDING` `TASKS/NNN_*.md` lands from the Controller, immediately parse it, update `STATE.json` to `IN_PROGRESS`, and begin execution autonomously.
+   - If the 70-hour session wall is ever approached while waiting in polling mode, record a clean status note in `STATE.json` and push before graceful exit so restart is instant.
