@@ -201,3 +201,7 @@ Both locked FiLM operators enter the 8-way spatial audit on 12,574 VGMED region 
 ## Pair first answers and diagnostic evidence for mg4_valor_acl_v2 · 2026-12-18T10:10:48Z
 
 The mg4_valor_acl_v2 first answer audit measured Joint 39/395 and true present 370/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-009_mg4_baselines.md).
+
+## Reconcile vocabulary coverage in all ten matched policies · 2026-12-18T10:11:29Z
+
+Strict terminology is a material limitation of Joint. Occlusion supplied three distinct registered names in zero of 395 diagnoses on either backbone. Qwen VALOR also supplied fewer than three in every case, yet all 395 of its unmatched case and name pairs contained a complete checklist phrase inside a longer name. The complete ten-policy audit reproduced the first nine records byte for byte and includes the MedGemma VALOR control. [Details](TASK-009_evidence_names.md).
