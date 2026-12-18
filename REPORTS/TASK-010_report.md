@@ -25,3 +25,7 @@ At least 3,217 of 7,555 logged gate events (42.58%) in full Qwen training disapp
 ## q9_cvc_noflip_acl_v4 step=186 elapsed=0.548h · 2026-12-18T10:54:18Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 186/600 updates. Elapsed time is 1971.2 seconds. Training accuracy averaged 80.92%, validity 99.99790% (1 invalid of 47,616) and update time 9.38 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-010_ablation_noflip.md).
+
+## q9_cvc_noflip_acl_v4 step=200 elapsed=0.591h · 2026-12-18T10:56:53Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 200/600 updates. Elapsed time is 2126.2 seconds. Training accuracy averaged 81.15%, validity 99.99805% (1 invalid of 51,200) and update time 9.35 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-010_ablation_noflip.md).
