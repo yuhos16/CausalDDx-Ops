@@ -133,3 +133,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Start mg4_occlusion_acl_v2 clinical evaluation · 2026-12-18T08:34:08Z
 
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-009_mg4_baselines.md).
+
+## Audit training and development decisions for mg4_occlusion_acl_v2 · 2026-12-18T08:36:40Z
+
+Reconstructed the training schedule for mg4_occlusion_acl_v2. All 600 batches match MedGemma Outcome by prompt digest. The run produced 153,600 responses to 19,200 prompts, with 10,923,634 generated tokens and 175 capped responses. The initial adapter SHA-256 was 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Peak policy allocation was 34.59 GiB. The maximum absolute error across explicit reference replay checks was 0. Mean update time was 10.36 s. [Details](TASK-009_mg4_baselines.md).

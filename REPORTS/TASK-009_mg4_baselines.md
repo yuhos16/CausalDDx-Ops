@@ -113,3 +113,85 @@ After whole-case exclusions, development positive F1 and specificity are 85.92% 
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately.
 
 The 70-hour guard is d7_clinical_mg4_occlusion_acl_v2. Adapter SHA-256 is f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98.
+
+## Audit training and development decisions for mg4_occlusion_acl_v2 · 2026-12-18T08:36:40Z
+
+Reconstructed the training schedule for mg4_occlusion_acl_v2. All 600 batches match MedGemma Outcome by prompt digest. The run produced 153,600 responses to 19,200 prompts, with 10,923,634 generated tokens and 175 capped responses. The initial adapter SHA-256 was 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Peak policy allocation was 34.59 GiB. The maximum absolute error across explicit reference replay checks was 0. Mean update time was 10.36 s.
+
+Full observation V-PMI credit covered 290,308 of 290,308 observations. The mean was +7.30676 over 222,882 positive claims and +14.41573 over 67,426 negative claims. These training means include correct, contradicted and unlabelled observations under the policy. They answer a different question from the controlled truthful means in part A. The training gray-image projection digest was b89fe23930f0091dfd03b8a52e6cf7bef9cb5c69baebdd0f38255c81280efc3b.
+
+### Screened development monitoring
+
+| Panel | Step | Cases | Questions | Invalid | Acc % | Pos F1 % | Neg Spec % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SkinCon | 0 | 301 | 301 | 0 | 88.37 | 87.46 | 88.34 |
+| SkinCon | 3 | 301 | 301 | 0 | 88.37 | 87.54 | 87.73 |
+| SkinCon | 200 | 301 | 301 | 0 | 87.71 | 86.74 | 87.73 |
+| SkinCon | 400 | 301 | 301 | 2 | 87.04 | 86.02 | 87.12 |
+| SkinCon | 600 | 301 | 301 | 3 | 87.04 | 85.92 | 87.73 |
+| Derm7pt | 0 | 181 | 1267 | 0 | 76.87 | 46.04 | 91.39 |
+| Derm7pt | 3 | 181 | 1267 | 0 | 76.80 | 48.42 | 89.88 |
+| Derm7pt | 200 | 181 | 1267 | 0 | 75.37 | 50.94 | 85.36 |
+| Derm7pt | 400 | 181 | 1267 | 25 | 75.85 | 51.27 | 86.11 |
+| Derm7pt | 600 | 181 | 1267 | 27 | 75.14 | 44.25 | 89.02 |
+
+The 600-update endpoint was fixed. The following changes are percentage points with 95% intervals from the same 10,000 paired case draws per panel. Initial denotes development decisions before the first update of this control.
+
+| Panel | Reference | Acc | Pos F1 | Neg Spec |
+| --- | --- | ---: | ---: | ---: |
+| SkinCon | initial | -1.33 [-3.65, +1.00] | -1.53 [-4.20, +0.93] | -0.61 [-3.35, +1.96] |
+| SkinCon | mg4_outcome_acl_v2 | -1.33 [-3.65, +1.00] | -1.44 [-4.02, +0.98] | -1.23 [-4.29, +1.76] |
+| SkinCon | mg4_cvc_acl_v4 | -1.66 [-3.99, +0.33] | -2.02 [-4.60, +0.24] | +0.00 [-2.44, +2.45] |
+| Derm7pt | initial | -1.74 [-3.40, -0.08] | -1.79 [-5.73, +2.38] | -2.37 [-4.16, -0.65] |
+| Derm7pt | mg4_outcome_acl_v2 | -2.05 [-3.95, -0.24] | -7.98 [-12.52, -3.68] | +0.75 [-1.07, +2.54] |
+| Derm7pt | mg4_cvc_acl_v4 | -2.05 [-3.63, -0.55] | -5.32 [-9.19, -1.60] | -0.97 [-2.58, +0.54] |
+
+The complete SkinCon archive covers 323 decisions with SHA-256 2c517b64d79d902f98a50a169e28aa3a93116b371bd771d73c6d17f72433ce40. Only the 301 eligible decisions enter the rates and paired analysis. Their separate digest is 7325cd1ffc5c8c0887538fcfe3caea1826f6aba606e6a2b6050fc15ffd033dcc. Both independent paths agree on the screened membership, decisions, positive and invalid counts and all three rates. The first host audit compared the full digest to the screened digest and stopped. Its failure record has digest 5bba80df2dda535d7a33795743c71a53db62599ccd60c01584a2d8d410a5b0c0. The corrected audit keeps both commitments and requires equal digests on the same cohort. The train log, mask, decisions, checkpoint and evaluation were unchanged.
+
+### First-answer validity including intermediate wall-clock saves
+
+The direct development checklist reached at least one percent invalid first answers at 372, 400, 600. The last measurement is 27/1,267 across 20/181 development cases. Each first failure stays an error in its reference class. The separately monitored SkinCon panel has 3/301 invalid decisions. The fixed step-600 clinical protocol is unchanged.
+
+| Step | Invalid | Cases | On positive | On negative | Distinct criteria | Same question again | Same case again | Ranks 0–3 | SkinCon invalid | New training draws | Invalid draws | At cap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | 0 | 0 | 0 |
+| 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | 768 | 0 | 0 |
+| 200 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | 50432 | 11 | 0 |
+| 372 | 15 | 13 | 1 | 14 | 6 | 0 | 0 | 6/4/2/3 | 0 | 44032 | 22 | 13 |
+| 400 | 25 | 21 | 7 | 18 | 7 | 4 | 5 | 7/4/4/10 | 2 | 7168 | 18 | 10 |
+| 536 | 11 | 9 | 2 | 9 | 5 | 0 | 2 | 6/1/2/2 | 1 | 34816 | 190 | 105 |
+| 600 | 27 | 20 | 11 | 16 | 7 | 1 | 1 | 12/5/6/4 | 3 | 16384 | 80 | 47 |
+
+The recurrence columns refer to the immediately preceding saved development assessment. Each of the last three counts covers only the training segment since that assessment. Hitting the training length cap and failing to parse on development are separate events. Only decisions were retained for validation. The output text responsible for each validation failure cannot be recovered from that record.
+
+Audit digest f8e0825860c4b2af227b80d0097d1b2819e68f3836630c6066622428800837f5. Full validity record digest bbfe184de7c3af4fe8c7e90dda8355403e42d8aa3e12052a6fe5bff6f34dfa8d.
+
+### Optimizer and objective stability
+
+The highest sampled KL term in updates 1–600 occurred at 413. Its value was 6279423.5, compared with the median of 0.423239 and empirical 99th percentile of 1.08957. 29 updates exceeded one, 1 exceeded ten. All logged statistics checked were finite. No step was removed or repeated. A large estimate can dominate the mean even when median values stay small.
+
+The ZeRO-2 shards at 400 and 600 record a clipping threshold of 1.0. The log reports the global gradient norm before clipping. The optimizer checked at each listed checkpoint contains four consistent steps, finite master weights and finite AdamW moments. Across these updates 15 norms exceeded 1. The PPO clip fraction is a separate token-ratio statistic. The KL statistic averages exp(reference log probability − policy log probability) minus one minus that difference over tokens, then over responses. The objective multiplies this term by 0.02. The aggregates cannot identify which tokens caused the peak or establish that clipping eliminated its effect.
+
+The first five rows are ranked by KL. The next 10 rows follow its peak in time. They can overlap the first five rows.
+
+| Step | KL estimate | Loss | Global norm | PPO clip fraction | Mean abs log probability gap | Valid fraction | Length cap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 413 | 6279423.5 | 125588.453 | 376192960 | 0.00762894284 | 0.0067516109 | 0.9921875 | 2 |
+| 524 | 1.2219938 | 0.00260390528 | 2.57328105 | 0.00868054479 | 0.00745187188 | 0.98828125 | 2 |
+| 570 | 1.19703043 | -0.00321908388 | 1.15169954 | 0.0108139003 | 0.00893094949 | 1 | 0 |
+| 571 | 1.12492514 | -0.0066884039 | 0.616159379 | 0.0089241229 | 0.00861895271 | 0.99609375 | 1 |
+| 593 | 1.11006904 | -0.00955607183 | 0.462359101 | 0.0121083986 | 0.00991757773 | 0.9921875 | 0 |
+| 414 | 0.644760549 | -0.0135530261 | 0.321089536 | 0.00792251527 | 0.00634572282 | 1 | 0 |
+| 415 | 0.673609197 | -0.0216019992 | 0.502089024 | 0.0080313636 | 0.00724484492 | 0.99609375 | 1 |
+| 416 | 0.683550477 | -0.0261352658 | 0.372956544 | 0.00959692243 | 0.00762721011 | 0.99609375 | 0 |
+| 417 | 0.640468776 | -0.0190895423 | 0.394026965 | 0.00771590183 | 0.00668641226 | 0.984375 | 2 |
+| 418 | 0.658919871 | -0.0122581543 | 0.386574596 | 0.00873223413 | 0.00719605479 | 0.9921875 | 2 |
+| 419 | 0.761774063 | -0.0159814153 | 1.31137347 | 0.00714353286 | 0.00643461896 | 0.99609375 | 1 |
+| 420 | 0.742477417 | -0.0133950654 | 0.331013322 | 0.00808188319 | 0.00643139239 | 1 | 0 |
+| 421 | 0.644035637 | -0.016998589 | 0.378249407 | 0.00882297475 | 0.00743166264 | 0.9921875 | 2 |
+| 422 | 0.65924716 | -0.0157649592 | 0.438189298 | 0.00842523761 | 0.0069146771 | 1 | 0 |
+| 423 | 0.655118465 | -0.0139261615 | 0.306409687 | 0.00765625667 | 0.00655665342 | 0.99609375 | 1 |
+
+The split reference check replays selected placements against the full scorer. Replay steps were 1, 248, 329, 354, 374, 399, 473, 580. A carried reference error in another step's log does not mean the step was independently replayed.
+
+The immutable training prefix SHA-256 is e1094aab556cc8a99f21416b60d4caaceecabd1d52520af3d12200bd926382af. Clipping implementation SHA-256 is e6c4be8e272c4cb6aa23c5ad9d10b3253749664bd7d3e2ca9a804417363d6793. Audit SHA-256 is a118794ec72a56a3dfe67b7ea03934a437b3acddc263a077495aa009ddd800eb.
