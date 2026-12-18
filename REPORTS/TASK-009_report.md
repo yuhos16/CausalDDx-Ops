@@ -65,3 +65,7 @@ The 70-hour guard registered mg4_occlusion_acl_v2 at 2026-12-18T06:41:10.779704+
 ## Compare frozen step verifiers across 137520 assertions · 2026-12-18T06:44:24Z
 
 Across the six backbone and dataset combinations, full observation V-PMI had a nonpositive mean for truthful absences in 4/6. The upper 95% limit was nonpositive in 4/6. At least half of the truthful negatives met the blank probability ≥ 0.90 condition on the whole observation in 6/6. Raw CVC had a positive mean for both truthful polarities in 3/6, and centered CVC did so in 5/6. These are descriptive counts over Qwen3.5-9B and MedGemma-4B on Derm7pt, all of SkinCon and explicit IU-Xray. Both models saw the same evaluation cases. [Details](TASK-009_prop1_verifier_auc.md).
+
+## mg4_occlusion_acl_v2 step=3 elapsed=0.065h · 2026-12-18T06:45:39Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 232.2 seconds. Training accuracy averaged 79.17%, validity 100.00000% (0 invalid of 768) and update time 9.14 seconds. Peak policy allocation was 29.41 GiB. Status RUNNING. [Details](TASK-009_mg4_baselines.md).
