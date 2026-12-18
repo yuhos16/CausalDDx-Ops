@@ -51,3 +51,7 @@ TASK-009 is now queued. It covers the paired present and absent verifier benchma
 ## Verify the frozen mg4 training calibration · 2026-12-18T03:50:57Z
 
 **No eligible pooled calibration.** For Derm7pt, SkinCon, global, neither a local nor a pooled pair is available. Each v6 row for these sources shows the uncalibrated transform tanh(m) at the origin of the specified grid. That transform is for diagnosis only, including in the credit table. No coefficients are stored for those sources. No policy launch is authorized. The counts of feasible grid points and the margin AUC remain directly interpretable. [Details](TASK-008_calibration.md).
+
+## Start q9_cvc_acl_v6 · 2026-12-18T03:51:13Z
+
+The 70-hour guard registered q9_cvc_acl_v6 at 2026-12-18T03:51:11.730563+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3. [Details](TASK-008_training.md).
