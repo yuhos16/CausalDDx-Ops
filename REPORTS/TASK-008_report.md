@@ -111,3 +111,7 @@ On all eight cards the latest time-weighted hour spans 83.47–91.72% utilizatio
 ## q9_cvc_acl_v6 step=581 elapsed=1.700h · 2026-12-18T05:33:33Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 581/600 updates. Elapsed time is 6118.5 seconds. Training accuracy averaged 82.18%, validity 99.99462% (8 invalid of 148,736) and update time 9.79 seconds. Peak policy allocation was 42.61 GiB. Status RUNNING. [Details](TASK-008_training.md).
+
+## q9_cvc_acl_v6 step=600 elapsed=1.761h · 2026-12-18T05:37:19Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 600/600 updates. Elapsed time is 6338.0 seconds. Training accuracy averaged 82.31%, validity 99.99479% (8 invalid of 153,600) and update time 9.80 seconds. Peak policy allocation was 42.61 GiB. Status COMPLETED. [Details](TASK-008_training.md).
