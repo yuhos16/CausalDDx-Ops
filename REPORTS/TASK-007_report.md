@@ -133,3 +133,7 @@ All eight evaluation ranks are launching for medgemma_4b at the 600-update endpo
 ## Audit mg4_cvc_acl_v5 training through step 600 · 2026-12-18T00:00:13Z
 
 Across 153,600 training responses all 298 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.2873 and +0.2659, a gap of 0.0214. At step 600 the pooled paid view met the historical balance and error checks. The original training-only eligibility decision remains fixed. [Details](TASK-007_on_policy.md).
+
+## MedGemma-4B intervention targets in matched training groups · 2026-12-18T00:01:31Z
+
+On MedGemma-4B, 381 of 496 v5 diagnosis groups with exactly one positive criterion yielded no supported mention of that criterion across eight responses. The answer-flip check targeted the positive in 73/321 correct responses that mentioned it, compared with 54/303 for v4. Across repeated exposures, 2 of 76 training cases had at least one such v5 intervention. [Details](TASK-007_intervention_targets.md).
