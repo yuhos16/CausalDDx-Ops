@@ -7,3 +7,7 @@ The initial publication export verified 23 files. The [scaling protocol](TASK-01
 ## Start q9_outcome_acl_1800 from the independent terminal copy · 2026-12-18T12:20:53Z
 
 Registered the four-plus-four guard for q9_outcome_acl_1800. All 13 checkpoint files were copied without shared inodes and compared to q9_outcome_acl_v2. The optimizer partitions and RNG archives were checked separately. The guard limits the job to 70 hours. The first post-boundary checkpoint at 603 must verify live optimizer, RNG and reference replays before the continuation is credited. Seed receipt bef159c3d5555bd73034ed61708ba083d062fc330dac41e3c4daa4a070731208. [Details](TASK-011_scaling_1800.md).
+
+## q9_outcome_acl_1800 step=603 additional=768 responses · 2026-12-18T12:24:36Z
+
+The new prefix matches the planned order through update 603. In the last 3 updates, mean training accuracy was 82.943%, valid generations 100.000% and step time 8.295 s. On screened development the direct checklist measured positive F1 65.000% and negative specificity 89.882%. SkinCon measured 87.857% and 88.344%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).

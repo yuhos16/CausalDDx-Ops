@@ -63,3 +63,9 @@ Source fbe8e808cfca7acc58c8583b4b7e4616fee172b3. Tests passed {'derm7pt_acl_v1':
 ## Start q9_outcome_acl_1800 from the independent terminal copy · 2026-12-18T12:20:53Z
 
 Registered the four-plus-four guard for q9_outcome_acl_1800. All 13 checkpoint files were copied without shared inodes and compared to q9_outcome_acl_v2. The optimizer partitions and RNG archives were checked separately. The guard limits the job to 70 hours. The first post-boundary checkpoint at 603 must verify live optimizer, RNG and reference replays before the continuation is credited. Seed receipt bef159c3d5555bd73034ed61708ba083d062fc330dac41e3c4daa4a070731208.
+
+## q9_outcome_acl_1800 step=603 additional=768 responses · 2026-12-18T12:24:36Z
+
+The new prefix matches the planned order through update 603. In the last 3 updates, mean training accuracy was 82.943%, valid generations 100.000% and step time 8.295 s. On screened development the direct checklist measured positive F1 65.000% and negative specificity 89.882%. SkinCon measured 87.857% and 88.344%. Both were recomputed from the saved rank decisions.
+
+Four restored AdamW clocks, FP32 master partitions, first and second moments and four RNG records matched exactly. All four ranks reran the full reference at update 601. The first post-boundary absolute reference discrepancy was 0.0000000. The rollout and policy log-probability gap was 0.0008073. The checkpoint contains 17 files and 932,339,396 bytes, with 4 queue shards. Checkpoint digest 7ee4702c93654a8005e735182078b668c2e63ea83df494b2ebc8495fb2ffef99. Adapter 6bd72fac73cc8c662b70b17c8220219a7ffb30787cb2bafb1db861ca13e85313. Prompt order a86620b30a7fc8f05539e05cc2bbe5ae8f8678e82ad5e6eeebd8361196b7efe4. Local audit d76a30c416b6c31b96b36866fad44d68a53877472d4fb3ee2073af8581b0e566.
