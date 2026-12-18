@@ -137,3 +137,7 @@ Across 153,600 training responses all 298 identifiable repeated mentions receive
 ## MedGemma-4B intervention targets in matched training groups · 2026-12-18T00:01:31Z
 
 On MedGemma-4B, 381 of 496 v5 diagnosis groups with exactly one positive criterion yielded no supported mention of that criterion across eight responses. The answer-flip check targeted the positive in 73/321 correct responses that mentioned it, compared with 54/303 for v4. Across repeated exposures, 2 of 76 training cases had at least one such v5 intervention. [Details](TASK-007_intervention_targets.md).
+
+## Recover the MedGemma evaluation worker after a local port collision · 2026-12-18T00:03:20Z
+
+The first MedGemma worker for rank 1 exited during vLLM initialization at 00:00:17 UTC on December 18. It had created no prediction shard. The other seven workers continued. The separate 70-hour guard d7_mg4_v5_rank1_retry restarted only rank 1 on the original device at 2026-12-18T00:02:15.215564+00:00. Its distributed initialization proceeded on a new local port. The adapter, question assignment, prompt styles and decoding settings are unchanged. [Details](TASK-007_reconciliation.md).

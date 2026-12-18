@@ -23,7 +23,7 @@
 "active_task": "TASK-007",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/step_0000600",
-"last_updated_utc": "2026-12-18T00:01:31Z",
+"last_updated_utc": "2026-12-18T00:03:20Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -6253,6 +6253,17 @@
 "tests_per_cohort": 488,
 "cohorts": 4,
 "screened": 573
+},
+"evaluation_recovery": {
+"d7_clinical_mg4_cvc_acl_v5": {
+"job": "d7_clinical_mg4_cvc_acl_v5",
+"rank": 1,
+"first_guard_started": "2026-12-17T23:59:28.329313+00:00",
+"retry": "d7_mg4_v5_rank1_retry",
+"retry_started": "2026-12-18T00:02:15.215564+00:00",
+"failure_log_sha256": "ae1a886511dd816e6242ab550bd3c59186c3d333e51daeda978b613050110420",
+"rows_before_retry": 0
+}
 }
 }
 }
