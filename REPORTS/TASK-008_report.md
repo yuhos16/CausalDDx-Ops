@@ -139,3 +139,7 @@ The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated res
 ## Pair first answers and diagnostic evidence for q9_cvc_acl_v6 · 2026-12-18T05:52:06Z
 
 The q9_cvc_acl_v6 first answer audit measured Joint 166/395 and true present 110/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-008_matched.md).
+
+## Report primary endpoints and defer additional v6 runs to the controller · 2026-12-18T05:52:24Z
+
+Qwen met 0/4 prespecified groups and 2/8 individual checks. Controller feedback 009 defers TTS and ablations regardless of these results. Proceed to TASK-009. Leave the final v4 versus v6 choice to the controller. [Details](TASK-008_decision.md).
