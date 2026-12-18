@@ -23,7 +23,7 @@
 "active_task": "TASK-008",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": null,
-"last_updated_utc": "2026-12-18T02:58:25Z",
+"last_updated_utc": "2026-12-18T03:03:28Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1630,13 +1630,13 @@
 "status": "IN_PROGRESS",
 "file": "TASKS/008_v6_prior_debiased_llr_cvc.md",
 "report": "REPORTS/TASK-008_report.md",
-"phase": "Compute training-only binary, native and intervention log-odds",
+"phase": "Score the 78,012 labelled training queries on q9",
 "started_utc": "2026-12-18T02:58:25Z"
 }
 ],
 "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
 "last_step": 0,
-"current_run": null,
+"current_run": "d7_v6_reference_q9",
 "gpu_audit": {
 "sample_start_utc": "2026-12-14T20:56:22.341000+00:00",
 "sample_end_utc": "2026-12-16T05:32:12.457000+00:00",
@@ -1683,7 +1683,6 @@
 }
 },
 "next_runs": [
-"d7_v6_reference_q9",
 "d7_v6_reference_mg4",
 "d7_v6_calibration"
 ],
@@ -6438,6 +6437,14 @@
 "ddi_dark_sensitivity": 0.54,
 "medthink_acc": 0.445,
 "unparsed_lt": 0.01
+},
+"reference": {
+"q9": {
+"run": "d7_v6_reference_q9",
+"status": "RUNNING",
+"started_utc": "2026-12-18T03:02:21.431084+00:00",
+"sha256": "87f9ce84bc61e940f1574a4606bc9b1b7c7b741200e75f4b88fe5a33ef0d6451"
+}
 }
 }
 }

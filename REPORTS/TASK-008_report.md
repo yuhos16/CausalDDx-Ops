@@ -13,3 +13,11 @@ Use the exact v3 occurrence counts for labelled training case, concept and sign 
 ### Conditional workload
 
 Only eligible backbones may train. Qwen goes first if eligible. A full 600-step evaluation is mandatory for every launched primary run. Qwen follow-up requires Derm7pt BAcc ≥61.5%, checklist positive F1 ≥60.0% with specificity ≥91.5%, SkinCon positive F1 ≥62.8%, DDI BAcc ≥64.8%, DDI V–VI malignant sensitivity ≥54.0%, MedThinkVQA accuracy ≥44.5% and under 1% unparsed. These conditions allocate work only. No test result may select a fit, reward setting, adapter, decision threshold, training length or vote rule. Retain the screened 573 development decisions for monitoring and any conditional voting fit. No new seeds.
+
+## Score the 78,012 labelled training queries on q9 · 2026-12-18T03:03:28Z
+
+Started d7_v6_reference_q9 at 2026-12-18T03:02:21.431084+00:00 under the 70-hour guard. Eight local ranks share 2,387 Derm7pt, 74,784 SkinCon and 841 IU-Xray training queries. Each record includes two SFT scores and three base-model scores, one original and two edits. Batches hold at most 12,288 padded binary prompt tokens and 48 queries. Each worker seals chunks of up to 1,024 queries. Restart checks bind the rank, training bank, annotations, adapter, editor, implementation and score checksum. GPU sampling runs at 1 s and 10 s intervals.
+
+- Collector SHA-256 87f9ce84bc61e940f1574a4606bc9b1b7c7b741200e75f4b88fe5a33ef0d6451
+- Frozen SFT SHA-256 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd
+- Frozen FiLM SHA-256 c0c4a7b9e5b10aeb2d1befb5680437f753fb1f963579ae4890c1241c9db901a2
