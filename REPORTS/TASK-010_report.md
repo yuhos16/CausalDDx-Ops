@@ -77,3 +77,7 @@ These fixed comparisons remove the flip from the full policy and restore gating 
 ## Audit eight-card utilization through 2026-12-18T12:12Z · 2026-12-18T12:17:21Z
 
 On all eight cards the latest time-weighted hour spans 78.19–84.03% utilization. The longest sampled interval continuously below 70% on any card was 144.36 s. The lowest complete rolling hour since TASK-010 monitoring began was 78.19%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 0.00 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-010_gpu.md).
+
+## Reconcile GPU hours for the isolated no-flip ablation · 2026-12-18T12:17:27Z
+
+Ablated training used 12.885 GPU-hours. Clinical evaluation used 1.743 GPU-hours. Total allocation was 14.628 GPU-hours on eight cards, with another 30.3 wall seconds between guards. The least-covered job and device had 100.000% of its time sampled. [Details](TASK-010_compute.md).
