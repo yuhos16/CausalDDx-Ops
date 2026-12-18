@@ -479,3 +479,267 @@ This is an early training diagnostic. The predefined final checkpoint and clinic
 In this table the correct mean must exceed 0.20, unlike the earlier pooled check that required it to exceed zero. The balance gap must be at most 0.05, both contradicted means below −0.15 and both rewarded-error shares below 25%. Missing conditions are left unassessed. The pooled row describes the actual combination of routes. Live receipts retain the paid penalty on repeats, so only paid and first occurrences can be checked here. The pre-penalty condition was checked on the original v3 training archive. These diagnostics never select parameters.
 
 The run replayed 8 verifier partitions. The sum of maximum absolute score differences was 0. The maximum absolute reference gap was 0. Peak policy allocation was 33.62 GiB.
+
+## Audit mg4_cvc_acl_v5 training through step 600 · 2026-12-18T00:00:13Z
+
+Across 153,600 training responses all 298 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.2873 and +0.2659, a gap of 0.0214. At step 600 the pooled paid view met the historical balance and error checks. The original training-only eligibility decision remains fixed.
+
+| View | Polarity | Correct | Mean | Contradicted | Mean | Rewarded errors | Errors rewarded % | Unlabeled |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| paid | present | 70833 | +0.28727 | 4130 | -0.42994 | 790 | 19.128 | 108875 |
+| paid | absent | 82358 | +0.26587 | 8491 | -0.29435 | 1614 | 19.008 | 1928 |
+| first | present | 70773 | +0.28794 | 4125 | -0.42986 | 790 | 19.152 | 108821 |
+| first | absent | 82195 | +0.26739 | 8475 | -0.29396 | 1614 | 19.044 | 1928 |
+| process | present | 70833 | +0.14838 | 4130 | -0.23150 | 790 | 19.128 | 108875 |
+| process | absent | 82358 | +0.17905 | 8491 | -0.16131 | 1614 | 19.008 | 1928 |
+
+The stream contained 276,615 observations and 276,615 aligned scores. 298 responses repeated at least one receipt concept. 5 extra mentions differed in sign from the first. The receipt identifier uses the historical entity-decoded, trimmed and case-folded concept. The trainer additionally collapses internal whitespace and normalizes Unicode before deciding whether to penalize a repeat.
+
+Paid includes penalties and first keeps the initial occurrence. Process isolates the additive token advantage using the actual group standard deviation, smoothing of 0.25 and scale of 0.25. Outcome credit is separate. Unlabeled entries never count as correct or contradicted. First-only check True. Receipt digest aab02e0484c6d800e1f238d137b68f3a155d2d628ac1ed654bc4a783e1e45cf6. Training prefix digest a1ac00634cc6db56255ac86d0878cd0204af22ad4bab64d1e7bd3948afa6c7ed. Local aggregate digest 05635886036547ec7aeb3c10a244f9ca461b5400932125c5683c2be777ede802.
+
+### Signed reward and process credit by training format
+
+| Stream | Format | Claims | Labelled | Repeats | True + | True − | Rewarded false + | Rewarded false − | Reward true + | Reward true − | Process true + | Process true − |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| v3 routed | diagnosis | 57600 | 55428 | 8203 | 4042 | 44712 | 362/2271 (15.94%) | 1097/4403 (24.91%) | -0.01590 | +0.18937 | -0.02103 | +0.06035 |
+| v4 pooled | diagnosis | 57598 | 51476 | 58 | 5172 | 39327 | 400/2539 (15.75%) | 1047/4438 (23.59%) | -0.01492 | +0.30584 | -0.01434 | +0.09978 |
+| v4 routed | diagnosis | 57598 | 51476 | 58 | 5172 | 39327 | 400/2539 (15.75%) | 1150/4438 (25.91%) | +0.00106 | +0.30540 | -0.00699 | +0.11469 |
+| v5 global | diagnosis | 57600 | 55385 | 187 | 5626 | 42127 | 419/2226 (18.82%) | 1239/5406 (22.92%) | +0.06378 | +0.27377 | +0.01616 | +0.09980 |
+| v3 routed | checklist | 19198 | 19198 | 0 | 2350 | 13448 | 119/1119 (10.63%) | 264/2281 (11.57%) | -0.03655 | +0.01181 | -0.00375 | +0.02177 |
+| v4 pooled | checklist | 19199 | 19194 | 0 | 2275 | 13498 | 118/1067 (11.06%) | 232/2354 (9.86%) | -0.04225 | -0.06746 | -0.02159 | -0.05686 |
+| v4 routed | checklist | 19199 | 19194 | 0 | 2275 | 13498 | 118/1067 (11.06%) | 278/2354 (11.81%) | -0.02508 | +0.00922 | +0.00226 | +0.01944 |
+| v5 global | checklist | 19200 | 19196 | 0 | 2168 | 13627 | 116/940 (12.34%) | 255/2461 (10.36%) | +0.00621 | +0.00484 | +0.03233 | +0.01344 |
+| v3 routed | skin | 28804 | 28800 | 0 | 9118 | 18203 | 256/1101 (23.25%) | 80/378 (21.16%) | +0.38202 | +0.39095 | +0.39190 | +0.39439 |
+| v4 pooled | skin | 28812 | 28805 | 0 | 9081 | 18271 | 515/1036 (49.71%) | 80/417 (19.18%) | +0.61410 | +0.40443 | +0.61054 | +0.40806 |
+| v4 routed | skin | 28812 | 28805 | 0 | 9081 | 18271 | 260/1036 (25.10%) | 88/417 (21.10%) | +0.38729 | +0.38708 | +0.39664 | +0.39048 |
+| v5 SkinCon | skin | 28808 | 28804 | 0 | 8990 | 18393 | 255/911 (27.99%) | 96/510 (18.82%) | +0.40163 | +0.38165 | +0.41273 | +0.38458 |
+| v3 routed | risk | 60103 | 17781 | 1108 | 17781 | 0 | — | — | +0.20246 | — | +0.05042 | — |
+| v4 pooled | risk | 61956 | 17780 | 65 | 17780 | 0 | — | — | +0.21919 | — | +0.06805 | — |
+| v4 routed | risk | 61956 | 17780 | 65 | 17780 | 0 | — | — | +0.22506 | — | +0.07110 | — |
+| v5 global | risk | 61559 | 17289 | 51 | 17289 | 0 | — | — | +0.22917 | — | +0.07864 | — |
+| v3 routed | choice | 60695 | 23952 | 1434 | 23952 | 0 | — | — | +0.24761 | — | +0.07065 | — |
+| v4 pooled | choice | 62303 | 23882 | 33 | 23882 | 0 | — | — | +0.26518 | — | +0.08896 | — |
+| v4 routed | choice | 62303 | 23882 | 33 | 23882 | 0 | — | — | +0.27021 | — | +0.09198 | — |
+| v5 global | choice | 61741 | 23367 | 34 | 23367 | 0 | — | — | +0.27456 | — | +0.10724 | — |
+| v3 routed | disease | 37252 | 12632 | 1056 | 12632 | 0 | — | — | +0.41215 | — | +0.14208 | — |
+| v4 pooled | disease | 38449 | 12496 | 48 | 12496 | 0 | — | — | +0.43654 | — | +0.16269 | — |
+| v4 routed | disease | 38449 | 12496 | 48 | 12496 | 0 | — | — | +0.44132 | — | +0.16571 | — |
+| v5 global | disease | 38100 | 12175 | 26 | 12175 | 0 | — | — | +0.45148 | — | +0.18769 | — |
+| v3 routed | xray | 9600 | 9600 | 0 | 1223 | 8208 | 0/56 (0.00%) | 24/113 (21.24%) | +0.39910 | +0.39954 | +0.39591 | +0.40022 |
+| v4 pooled | xray | 9602 | 9599 | 0 | 1210 | 8209 | 0/55 (0.00%) | 64/125 (51.20%) | +0.42160 | +0.93282 | +0.41756 | +0.93206 |
+| v4 routed | xray | 9602 | 9599 | 0 | 1210 | 8209 | 0/55 (0.00%) | 24/125 (19.20%) | +0.40437 | +0.39973 | +0.40112 | +0.40045 |
+| v5 IU-Xray | xray | 9607 | 9596 | 0 | 1218 | 8211 | 0/53 (0.00%) | 24/114 (21.05%) | +0.40266 | +0.39928 | +0.40062 | +0.40010 |
+
+Holding v4 claims fixed separates calibration changes from a change of the generated claim distribution. The comparison to v5 also allows the policy and its outputs to change. Exact saturation bounds for v4 are in the calibration audit. Empty gold cells remain undefined. The process columns isolate additive credit on the original group of eight continuations.
+
+### Nonoverlapping windows in this run
+
+| Stream | Format | Claims | Labelled | Repeats | True + | True − | Rewarded false + | Rewarded false − | Reward true + | Reward true − | Process true + | Process true − |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1-200 | diagnosis | 19200 | 18705 | 134 | 1374 | 14502 | 132/732 (18.03%) | 394/2097 (18.79%) | +0.11367 | +0.22059 | +0.02793 | +0.07644 |
+| 201-400 | diagnosis | 19200 | 18668 | 42 | 2289 | 13859 | 154/842 (18.29%) | 441/1678 (26.28%) | +0.00959 | +0.30200 | -0.00158 | +0.11085 |
+| 401-600 | diagnosis | 19200 | 18012 | 11 | 1963 | 13766 | 133/652 (20.40%) | 404/1631 (24.77%) | +0.09206 | +0.30136 | +0.02862 | +0.11328 |
+| 1-200 | checklist | 6400 | 6396 | 0 | 729 | 4422 | 36/289 (12.46%) | 80/956 (8.37%) | +0.19450 | -0.02332 | +0.19109 | -0.00589 |
+| 201-400 | checklist | 6400 | 6400 | 0 | 704 | 4618 | 24/310 (7.74%) | 103/768 (13.41%) | -0.20122 | +0.01142 | -0.14685 | +0.01639 |
+| 401-600 | checklist | 6400 | 6400 | 0 | 735 | 4587 | 56/341 (16.42%) | 72/737 (9.77%) | +0.01813 | +0.02536 | +0.04650 | +0.02910 |
+| 1-200 | skin | 9603 | 9600 | 0 | 2907 | 6175 | 109/303 (35.97%) | 24/215 (11.16%) | +0.41612 | +0.37455 | +0.42571 | +0.37951 |
+| 201-400 | skin | 9605 | 9604 | 0 | 3076 | 6084 | 66/294 (22.45%) | 48/150 (32.00%) | +0.43003 | +0.38652 | +0.44698 | +0.38899 |
+| 401-600 | skin | 9600 | 9600 | 0 | 3007 | 6134 | 80/314 (25.48%) | 24/145 (16.55%) | +0.35859 | +0.38395 | +0.36516 | +0.38530 |
+| 1-200 | risk | 20440 | 6290 | 17 | 6290 | 0 | — | — | +0.09344 | — | -0.00611 | — |
+| 201-400 | risk | 21068 | 5773 | 12 | 5773 | 0 | — | — | +0.30119 | — | +0.10680 | — |
+| 401-600 | risk | 20051 | 5226 | 22 | 5226 | 0 | — | — | +0.31299 | — | +0.14953 | — |
+| 1-200 | choice | 20746 | 8382 | 24 | 8382 | 0 | — | — | +0.17202 | — | +0.02754 | — |
+| 201-400 | choice | 21070 | 7901 | 6 | 7901 | 0 | — | — | +0.31402 | — | +0.11034 | — |
+| 401-600 | choice | 19925 | 7084 | 4 | 7084 | 0 | — | — | +0.35189 | — | +0.19810 | — |
+| 1-200 | disease | 12871 | 4302 | 14 | 4302 | 0 | — | — | +0.31270 | — | +0.06746 | — |
+| 201-400 | disease | 12872 | 3993 | 6 | 3993 | 0 | — | — | +0.46553 | — | +0.18395 | — |
+| 401-600 | disease | 12357 | 3880 | 6 | 3880 | 0 | — | — | +0.59090 | — | +0.32486 | — |
+| 1-200 | xray | 3207 | 3196 | 0 | 411 | 2725 | 0/19 (0.00%) | 0/41 (0.00%) | +0.37074 | +0.40462 | +0.36494 | +0.40615 |
+| 201-400 | xray | 3200 | 3200 | 0 | 455 | 2696 | 0/8 (0.00%) | 16/41 (39.02%) | +0.40374 | +0.39861 | +0.40353 | +0.39861 |
+| 401-600 | xray | 3200 | 3200 | 0 | 352 | 2790 | 0/26 (0.00%) | 8/32 (25.00%) | +0.43853 | +0.39471 | +0.43853 | +0.39564 |
+
+### Training drift under the strict bounds
+
+| Source | View | Responses | Labelled | Gap | Rewarded false + | Rewarded false − | Failed | Missing |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | first | 38400 | 74394 | +0.16213 | 535/3161 (16.93%) | 1494/7851 (19.03%) | balanced, present_true | — |
+| Derm7pt | paid | 38400 | 74581 | +0.16027 | 535/3166 (16.90%) | 1494/7867 (18.99%) | balanced, present_true | — |
+| SkinCon | first | 28800 | 28804 | +0.01999 | 255/911 (27.99%) | 96/510 (18.82%) | present_error | — |
+| SkinCon | paid | 28800 | 28804 | +0.01999 | 255/911 (27.99%) | 96/510 (18.82%) | present_error | — |
+| IU-Xray | first | 9600 | 9596 | +0.00338 | 0/53 (0.00%) | 24/114 (21.05%) | — | — |
+| IU-Xray | paid | 9600 | 9596 | +0.00338 | 0/53 (0.00%) | 24/114 (21.05%) | — | — |
+| Derm1M | first | 76800 | 52774 | — | — | — | — | balanced, present_false, present_error, absent_true, absent_false, absent_error |
+| Derm1M | paid | 76800 | 52831 | — | — | — | — | balanced, present_false, present_error, absent_true, absent_false, absent_error |
+| all | first | 153600 | 165568 | +0.02054 | 790/4125 (19.15%) | 1614/8475 (19.04%) | — | — |
+| all | paid | 153600 | 165812 | +0.02139 | 790/4130 (19.13%) | 1614/8491 (19.01%) | — | — |
+
+In this table the correct mean must exceed 0.20, unlike the earlier pooled check that required it to exceed zero. The balance gap must be at most 0.05, both contradicted means below −0.15 and both rewarded-error shares below 25%. Missing conditions are left unassessed. The pooled row describes the actual combination of routes. Live receipts retain the paid penalty on repeats, so only paid and first occurrences can be checked here. The pre-penalty condition was checked on the original v3 training archive. These diagnostics never select parameters.
+
+### Rewarded errors per 1,000 generated responses
+
+| Format | Claim | Responses | v4 errors | v5 errors | v4 original | v4 rescored | v5 observed |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| diagnosis | + | 19200 | 2539 | 2226 | 20.833 | 20.833 | 21.823 |
+| diagnosis | − | 19200 | 4438 | 5406 | 54.531 | 59.896 | 64.531 |
+| checklist | + | 19200 | 1067 | 940 | 6.146 | 6.146 | 6.042 |
+| checklist | − | 19200 | 2354 | 2461 | 12.083 | 14.479 | 13.281 |
+| skin | + | 28800 | 1036 | 911 | 17.882 | 9.028 | 8.854 |
+| skin | − | 28800 | 417 | 510 | 2.778 | 3.056 | 3.333 |
+| xray | + | 9600 | 55 | 53 | 0.000 | 0.000 | 0.000 |
+| xray | − | 9600 | 125 | 114 | 6.667 | 2.500 | 2.500 |
+
+A smaller conditional error share can arise when more wrong claims are generated. The last three columns use the same denominator of all responses in that format. Only aligned, labelled claims contribute to the numerator. Errors count individual mentions, so a response can contribute several errors. Empty strata without known errors in either stream are omitted here.
+
+The run replayed 8 verifier partitions. The sum of maximum absolute score differences was 0. The maximum absolute reference gap was 0. Peak policy allocation was 33.62 GiB.
+
+### Matched development replay
+
+These figures use the admitted development cases only. They play no role in choosing the checkpoint. Step 0 is the original SFT initialization in the same rollout engine. All rows use the same development mask. TP and TN use the corresponding numbers of positive and negative labels. Invalid answers count as errors.
+
+| Panel | Policy | Update | Questions | Invalid | TP | TN | Pos F1 % | Neg Spec % | Acc % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SkinCon | mg4_cvc_acl_v5 | 0 | 301 | 0 | 122/138 | 144/163 | 87.46 | 88.34 | 88.37 |
+| SkinCon | mg4_cvc_acl_v5 | 3 | 301 | 0 | 122/138 | 143/163 | 87.14 | 87.73 | 88.04 |
+| SkinCon | mg4_cvc_acl_v5 | 200 | 301 | 0 | 122/138 | 143/163 | 87.14 | 87.73 | 88.04 |
+| SkinCon | mg4_cvc_acl_v5 | 400 | 301 | 0 | 121/138 | 143/163 | 86.74 | 87.73 | 87.71 |
+| SkinCon | mg4_cvc_acl_v5 | 600 | 301 | 0 | 121/138 | 143/163 | 86.74 | 87.73 | 87.71 |
+| SkinCon | mg4_outcome_acl_v2 | 0 | 301 | 0 | 122/138 | 143/163 | 87.14 | 87.73 | 88.04 |
+| SkinCon | mg4_outcome_acl_v2 | 600 | 301 | 0 | 121/138 | 145/163 | 87.36 | 88.96 | 88.37 |
+| SkinCon | mg4_cvc_acl_v3 | 0 | 301 | 0 | 122/138 | 143/163 | 87.14 | 87.73 | 88.04 |
+| SkinCon | mg4_cvc_acl_v3 | 600 | 301 | 0 | 126/138 | 143/163 | 88.73 | 87.73 | 89.37 |
+| SkinCon | mg4_cvc_acl_v4 | 0 | 301 | 0 | 123/138 | 143/163 | 87.54 | 87.73 | 88.37 |
+| SkinCon | mg4_cvc_acl_v4 | 600 | 301 | 0 | 124/138 | 143/163 | 87.94 | 87.73 | 88.70 |
+| Derm7pt | mg4_cvc_acl_v5 | 0 | 1267 | 0 | 125/338 | 848/929 | 45.96 | 91.28 | 76.80 |
+| Derm7pt | mg4_cvc_acl_v5 | 3 | 1267 | 0 | 123/338 | 855/929 | 45.98 | 92.03 | 77.19 |
+| Derm7pt | mg4_cvc_acl_v5 | 200 | 1267 | 0 | 97/338 | 877/929 | 39.84 | 94.40 | 76.87 |
+| Derm7pt | mg4_cvc_acl_v5 | 400 | 1267 | 0 | 149/338 | 828/929 | 50.68 | 89.13 | 77.11 |
+| Derm7pt | mg4_cvc_acl_v5 | 600 | 1267 | 0 | 123/338 | 851/929 | 45.64 | 91.60 | 76.87 |
+| Derm7pt | mg4_outcome_acl_v2 | 0 | 1267 | 0 | 122/338 | 848/929 | 45.10 | 91.28 | 76.56 |
+| Derm7pt | mg4_outcome_acl_v2 | 600 | 1267 | 0 | 158/338 | 820/929 | 52.23 | 88.27 | 77.19 |
+| Derm7pt | mg4_cvc_acl_v3 | 0 | 1267 | 0 | 122/338 | 850/929 | 45.27 | 91.50 | 76.72 |
+| Derm7pt | mg4_cvc_acl_v3 | 600 | 1267 | 0 | 147/338 | 839/929 | 51.13 | 90.31 | 77.82 |
+| Derm7pt | mg4_cvc_acl_v4 | 0 | 1267 | 0 | 121/338 | 850/929 | 44.98 | 91.50 | 76.64 |
+| Derm7pt | mg4_cvc_acl_v4 | 600 | 1267 | 0 | 142/338 | 836/929 | 49.56 | 89.99 | 77.19 |
+
+Terminal mg4_cvc_acl_v5 minus each reference, in percentage points. Initial means this run's pre-training decisions. All other comparisons use update 600 on both sides. We paired 10,000 bootstrap samples with seed 2027 at the level of 301 SkinCon cases and 181 Derm7pt checklists. Each checklist contains seven decisions that stay together. The 95% percentile intervals quantify resampling of these development cases only. Training and decoding variability, repeated use of development data and multiple comparisons are outside these intervals.
+
+| Panel | Reference | Pos F1 change | Neg Spec change | Acc change |
+| --- | --- | ---: | ---: | ---: |
+| SkinCon | initial | -0.72 [-1.88, +0.00] | -0.61 [-1.97, +0.00] | -0.66 [-1.66, +0.00] |
+| SkinCon | mg4_outcome_acl_v2 | -0.63 [-2.08, +0.79] | -1.23 [-3.14, +0.00] | -0.66 [-1.99, +0.66] |
+| SkinCon | mg4_cvc_acl_v3 | -1.99 [-3.92, -0.41] | +0.00 [+0.00, +0.00] | -1.66 [-3.32, -0.33] |
+| SkinCon | mg4_cvc_acl_v4 | -1.20 [-2.76, +0.00] | +0.00 [+0.00, +0.00] | -1.00 [-2.33, +0.00] |
+| Derm7pt | initial | -0.32 [-3.76, +3.46] | +0.32 [-0.85, +1.53] | +0.08 [-1.10, +1.26] |
+| Derm7pt | mg4_outcome_acl_v2 | -6.59 [-10.36, -3.07] | +3.34 [+1.98, +4.80] | -0.32 [-1.89, +1.26] |
+| Derm7pt | mg4_cvc_acl_v3 | -5.49 [-8.26, -2.88] | +1.29 [+0.43, +2.21] | -0.95 [-1.97, +0.08] |
+| Derm7pt | mg4_cvc_acl_v4 | -3.92 [-6.84, -1.12] | +1.61 [+0.54, +2.67] | -0.32 [-1.50, +0.87] |
+
+### Agreement before and after the updates
+
+Step 0 differences count disagreements on the same questions despite matched SFT, encoded prompts and greedy decoding. They describe different runs and do not identify a cause. The last four columns concern the two terminal policies. A gain is an incorrect answer from the reference that the new policy answers correctly. Two distinct incorrect answers count as a switch only.
+
+| Panel | Reference | Step 0 differences | Step 600 differences | Gains | Losses | Both wrong |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| SkinCon | mg4_outcome_acl_v2 | 1 | 4 | 1 | 3 | 0 |
+| SkinCon | mg4_cvc_acl_v3 | 3 | 5 | 0 | 5 | 0 |
+| SkinCon | mg4_cvc_acl_v4 | 2 | 3 | 0 | 3 | 0 |
+| Derm7pt | mg4_outcome_acl_v2 | 11 | 78 | 37 | 41 | 0 |
+| Derm7pt | mg4_cvc_acl_v3 | 5 | 46 | 17 | 29 | 0 |
+| Derm7pt | mg4_cvc_acl_v4 | 10 | 56 | 26 | 30 | 0 |
+
+Development replay SHA-256 117dcc92107a57097f0745d627632dff3c1887e0757d7cc5188a7e0dd00f48c5. The local aggregate retains the score and decision digest for every scheduled update in every arm.
+
+### Matched training evidence against mg4_cvc_acl_v4
+
+In 3,968 diagnosis responses on training cases with a single positive criterion, supported mentions changed from 370 to 388. Across all 32,936 occurrences of positive criteria, the number with no aligned claim changed from 23,338 to 21,923, and explicit contradictions from 4,432 to 5,390. Supported first mentions receiving positive credit changed from 2,353 to 2,786. The [original training analysis](TASK-007_training_mentions.md) fixes the denominators and describes the supervised examples.
+
+### The same annotated findings across policies
+
+Each free diagnosis permits a check against seven known binary findings. A row counts criterion occurrences in the generated training responses. Supported and contradicted require a single consistent sign for that concept. Missing means the training receipt contains no aligned claim for this criterion. Conflicting means both signs occur. The four categories partition the denominator. The final two columns count first mentions receiving positive credit within the supported and contradicted groups. Repeats receive no extra count.
+
+| Policy | Gold | Criteria | Total | Supported | Contradicted | Missing | Conflicting | Supported and rewarded | Contradicted and rewarded |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | positive | All seven | 32936 | 5165 | 4432 | 23338 | 1 | 2353 | 1047 |
+| mg4_cvc_acl_v4 | positive | Listed in example | 13960 | 2528 | 1919 | 9513 | 0 | 1180 | 444 |
+| mg4_cvc_acl_v4 | positive | Other four | 18976 | 2637 | 2513 | 13825 | 1 | 1173 | 603 |
+| mg4_cvc_acl_v4 | negative | All seven | 101464 | 39287 | 2533 | 59642 | 2 | 26970 | 400 |
+| mg4_cvc_acl_v4 | negative | Listed in example | 43640 | 16832 | 834 | 25974 | 0 | 11419 | 107 |
+| mg4_cvc_acl_v4 | negative | Other four | 57824 | 22455 | 1699 | 33668 | 2 | 15551 | 293 |
+| mg4_cvc_acl_v5 | positive | All seven | 32936 | 5622 | 5390 | 21923 | 1 | 2786 | 1239 |
+| mg4_cvc_acl_v5 | positive | Listed in example | 13960 | 2646 | 2338 | 8976 | 0 | 1343 | 603 |
+| mg4_cvc_acl_v5 | positive | Other four | 18976 | 2976 | 3052 | 12947 | 1 | 1443 | 636 |
+| mg4_cvc_acl_v5 | negative | All seven | 101464 | 41961 | 2220 | 57279 | 4 | 28595 | 419 |
+| mg4_cvc_acl_v5 | negative | Listed in example | 43640 | 18056 | 678 | 24906 | 0 | 12184 | 100 |
+| mg4_cvc_acl_v5 | negative | Other four | 57824 | 23905 | 1542 | 32373 | 4 | 16411 | 319 |
+
+The supervised diagnosis target cites three findings. The other four also have direct checklist supervision. Missing a finding in a free diagnosis need not be an error. The count describes evidence selection, conditional on successful alignment, and cannot be equated to what was present in the original prose. The aggregate receipt contains no generated prose.
+
+### Diagnosis responses with a positive finding
+
+| Policy | Three aligned / 19,200 | Positive available | Hit | Correct when available | Correct and hit | Only negative claims when available |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | 19198 | 13072 | 4266 | 8695 | 3178 | 7331 |
+| mg4_cvc_acl_v5 | 19200 | 13072 | 4602 | 8860 | 3436 | 7230 |
+
+A hit means at least one uncontradicted positive claim agrees with an available positive criterion. Other claims may be wrong. Correct refers to the final answer. Only negative requires at least one aligned claim. This training breakdown and the stricter clinical Joint endpoint use different conditions.
+
+| Policy | Positive labels per case | Hits when example listed a positive | Hits when example listed none |
+| --- | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | 1 | 159/1,688 (9.42%) | 211/2,280 (9.25%) |
+| mg4_cvc_acl_v4 | 2 | 794/2,528 (31.41%) | 67/896 (7.48%) |
+| mg4_cvc_acl_v4 | 3 | 881/2,104 (41.87%) | 76/240 (31.67%) |
+| mg4_cvc_acl_v4 | 4 | 1,014/2,032 (49.90%) | 54/56 (96.43%) |
+| mg4_cvc_acl_v4 | 5 | 601/752 (79.92%) | — |
+| mg4_cvc_acl_v4 | 6 | 409/496 (82.46%) | — |
+| mg4_cvc_acl_v5 | 1 | 165/1,688 (9.77%) | 223/2,280 (9.78%) |
+| mg4_cvc_acl_v5 | 2 | 863/2,528 (34.14%) | 81/896 (9.04%) |
+| mg4_cvc_acl_v5 | 3 | 975/2,104 (46.34%) | 86/240 (35.83%) |
+| mg4_cvc_acl_v5 | 4 | 1,137/2,032 (55.95%) | 51/56 (91.07%) |
+| mg4_cvc_acl_v5 | 5 | 621/752 (82.58%) | — |
+| mg4_cvc_acl_v5 | 6 | 400/496 (80.65%) | — |
+
+We stratified by the number of positive labels because examples with more available positives can cite them more often. These are repeated training samples and are unsuitable for independent case inference. No claim about the causal effect of a supervised example follows from these counts.
+
+### Nonoverlapping training windows
+
+| Policy | Updates | Positive labels | Supported | Contradicted | Missing | Conflicting | Supported and rewarded | Responses with hit when available |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | 1-200 | 11096 | 1447 | 1961 | 7687 | 1 | 710 | 1,219/4,384 (27.81%) |
+| mg4_cvc_acl_v4 | 201-400 | 10992 | 1829 | 1314 | 7849 | 0 | 791 | 1,507/4,368 (34.50%) |
+| mg4_cvc_acl_v4 | 401-600 | 10848 | 1889 | 1157 | 7802 | 0 | 852 | 1,540/4,320 (35.65%) |
+| mg4_cvc_acl_v5 | 1-200 | 11096 | 1370 | 2085 | 7640 | 1 | 745 | 1,148/4,384 (26.19%) |
+| mg4_cvc_acl_v5 | 201-400 | 10992 | 2289 | 1674 | 7029 | 0 | 1030 | 1,846/4,368 (42.26%) |
+| mg4_cvc_acl_v5 | 401-600 | 10848 | 1963 | 1631 | 7254 | 0 | 1011 | 1,608/4,320 (37.22%) |
+
+### Positive findings by question type
+
+| Policy | Format | Positive labels | Supported | Contradicted | Missing | Conflicting | Rewarded among supported |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | diagnosis | 32936 | 5165 | 4432 | 23338 | 1 | 2,353/5,165 (45.56%) |
+| mg4_cvc_acl_v4 | checklist | 4632 | 2275 | 2354 | 3 | 0 | 1,002/2,275 (44.04%) |
+| mg4_cvc_acl_v4 | skin | 9496 | 9074 | 417 | 5 | 0 | 7,161/9,074 (78.92%) |
+| mg4_cvc_acl_v4 | xray | 1336 | 1210 | 125 | 1 | 0 | 838/1,210 (69.26%) |
+| mg4_cvc_acl_v5 | diagnosis | 32936 | 5622 | 5390 | 21923 | 1 | 2,786/5,622 (49.56%) |
+| mg4_cvc_acl_v5 | checklist | 4632 | 2168 | 2461 | 3 | 0 | 973/2,168 (44.88%) |
+| mg4_cvc_acl_v5 | skin | 9496 | 8984 | 510 | 2 | 0 | 6,221/8,984 (69.25%) |
+| mg4_cvc_acl_v5 | xray | 1336 | 1218 | 114 | 4 | 0 | 1,036/1,218 (85.06%) |
+
+The three direct formats consider the queried finding only. The diagnosis format considers all seven. The last column conditions on an aligned, uncontradicted, truthful mention.
+
+### Direct training answers
+
+| Policy | Format | Responses | TP | TN | Pos F1 % | Neg Spec % | Acc % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | checklist | 19200 | 2278/4632 | 13500/14568 | 57.11 | 92.67 | 82.18 |
+| mg4_cvc_acl_v4 | skin | 28800 | 9079/9496 | 18272/19304 | 92.61 | 94.65 | 94.97 |
+| mg4_cvc_acl_v4 | xray | 9600 | 1211/1336 | 8209/8264 | 93.08 | 99.33 | 98.12 |
+| mg4_cvc_acl_v5 | checklist | 19200 | 2170/4632 | 13627/14568 | 56.05 | 93.54 | 82.28 |
+| mg4_cvc_acl_v5 | skin | 28800 | 8986/9496 | 18394/19304 | 92.68 | 95.29 | 95.07 |
+| mg4_cvc_acl_v5 | xray | 9600 | 1220/1336 | 8211/8264 | 93.52 | 99.36 | 98.24 |
+
+The saved exact-answer bit and the binary gold determine TP and TN. Every non-match counts as an error. The receipts cannot separate an invalid answer from a wrong label. A final answer and its observation can disagree. The policies change during training and have been exposed to the cases. These percentages cannot estimate held-out performance.
+
+| Local training aggregate | SHA-256 |
+| --- | ---: |
+| mg4_cvc_acl_v4 | 233b39a4d4ff95cf3ce8ec1ab4e7d05402153759b3083690a3f534334bd16499 |
+| mg4_cvc_acl_v5 | 54eba8ffe21ecf2bdba2cf5f9f9298284f612db547a2613572c7a600468db12f |
