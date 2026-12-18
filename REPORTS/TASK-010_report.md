@@ -49,3 +49,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## q9_cvc_noflip_acl_v4 step=595 elapsed=1.586h · 2026-12-18T11:56:35Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 595/600 updates. Elapsed time is 5709.2 seconds. Training accuracy averaged 82.68%, validity 99.99606% (6 invalid of 152,320) and update time 9.01 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-010_ablation_noflip.md).
+
+## q9_cvc_noflip_acl_v4 step=600 elapsed=1.606h · 2026-12-18T11:57:51Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 600/600 updates. Elapsed time is 5780.4 seconds. Training accuracy averaged 82.71%, validity 99.99609% (6 invalid of 153,600) and update time 9.01 seconds. Peak policy allocation was 42.23 GiB. Status COMPLETED. [Details](TASK-010_ablation_noflip.md).
