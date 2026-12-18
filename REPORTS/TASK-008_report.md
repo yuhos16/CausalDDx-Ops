@@ -59,3 +59,7 @@ The 70-hour guard registered q9_cvc_acl_v6 at 2026-12-18T03:51:11.730563+00:00. 
 ## q9_cvc_acl_v6 step=3 elapsed=0.090h · 2026-12-18T03:56:56Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 322.4 seconds. Training accuracy averaged 80.86%, validity 100.00% and update time 14.90 seconds. Peak policy allocation was 41.83 GiB. Status RUNNING. [Details](TASK-008_training.md).
+
+## Identify the binding eligibility constraints on each backbone · 2026-12-18T03:58:25Z
+
+The MedGemma rejection occurs even before the balance check. Under both error controls, the best attainable mean in the worst of the three training views is −0.09321 for true Derm7pt presence, −0.00921 for true SkinCon absence and −0.09767 for pooled presence. All three fall short of the required +0.20. The pooled fallback therefore has no valid pair. Only Qwen qualifies for policy training. Both sets of frozen margins remain available for the independent verification benchmark. [Details](TASK-008_calibration.md).

@@ -613,3 +613,32 @@ The historical v3 margin is recovered before applying any v4/v5 offset. We compa
 ### Eligibility decision
 
 The pooled fit has 0 strict pairs. The local Derm7pt positive sign has 0 eligible choices out of 2,709, including all three views. The best worst-view true-positive mean under the error and false-mean bounds is -0.09321. Active strict route check False. TASK-008 reward and error check False. FEEDBACK/008 normalized subgroup check True. We preserve the failed fit for inspection. It cannot initialize RL. The other backbone is judged independently.
+
+## Identify the binding eligibility constraints on each backbone · 2026-12-18T03:58:25Z
+
+The MedGemma rejection occurs even before the balance check. Under both error controls, the best attainable mean in the worst of the three training views is −0.09321 for true Derm7pt presence, −0.00921 for true SkinCon absence and −0.09767 for pooled presence. All three fall short of the required +0.20. The pooled fallback therefore has no valid pair. Only Qwen qualifies for policy training. Both sets of frozen margins remain available for the independent verification benchmark.
+
+### Per-sign feasibility on the original grid
+
+| Model | Domain | Claim | Pass both error controls | Best worst-view true mean | Admissible for this sign | Strict pairs in domain |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| q9 | Derm7pt | present | 1538 | +0.34559 | 40 | 8071 |
+| q9 | Derm7pt | absent | 2540 | +0.53010 | 434 | 8071 |
+| q9 | SkinCon | present | 2196 | +0.43104 | 152 | 19144 |
+| q9 | SkinCon | absent | 1848 | +0.41634 | 251 | 19144 |
+| q9 | IU-Xray | present | 2709 | +0.21340 | 11 | 541 |
+| q9 | IU-Xray | absent | 777 | +0.76340 | 776 | 541 |
+| q9 | global | present | 1738 | +0.27925 | 18 | 4491 |
+| q9 | global | absent | 2540 | +0.60080 | 712 | 4491 |
+| mg4 | Derm7pt | present | 819 | -0.09321 | 0 | 0 |
+| mg4 | Derm7pt | absent | 2502 | +0.22535 | 4 | 0 |
+| mg4 | SkinCon | present | 1848 | +0.22748 | 12 | 0 |
+| mg4 | SkinCon | absent | 1449 | -0.00921 | 0 | 0 |
+| mg4 | IU-Xray | present | 2625 | +0.68117 | 771 | 8278 |
+| mg4 | IU-Xray | absent | 147 | +0.85872 | 147 | 8278 |
+| mg4 | global | present | 861 | -0.09767 | 0 | 0 |
+| mg4 | global | absent | 2454 | +0.33826 | 108 | 0 |
+
+For each of the 2,709 margin and temperature settings of one sign, first require the mean score for incorrect assertions to stay below −0.15 and fewer than 25% of them to receive a positive score. The requirements apply separately before duplicate penalties, to first mentions and to paid mentions. For each surviving setting take the smallest of the three correct-claim means and maximize this minimum over that fixed grid. A sign is admissible only if that value exceeds +0.20. The final column also enforces the across-sign gap and repeats the domain count for clarity.
+
+An independent pass reconstructed all candidate scores from the archived training receipts and verified the counts and ceilings. It reproduced both original verification hashes without changing either file. A positive local contribution at the uncalibrated origin cannot rescue an infeasible fit. The signed margin ROC-AUC reported above uses the original scale and needs no reward parameters. No extra grid was searched. Verification guard SHA-256 0128b82a4ceca246dae6b3740d3e18ddf3c5f7e8329c82df921b120b2eb9bdb4.
