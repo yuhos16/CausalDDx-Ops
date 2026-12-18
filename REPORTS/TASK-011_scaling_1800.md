@@ -226,3 +226,9 @@ All new claims were joined to training-only annotations and replayed for correct
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1200 | 153600 | 248976 | 32 | 0 | 32 | 50777fa7b7c905905f594d980cb7bbb64675a076805a8988a6705a702fd933a0 |
 | 1800 | 307200 | 493087 | 63 | 0 | 63 | c9d7d9bac1ac1439257f029ca939d34edb67fc2ee873419102830e5a6c509ca6 |
+
+## mg4_outcome_acl_1800 step=603 additional=768 responses · 2026-12-18T17:41:52Z
+
+The new prefix matches the planned order through update 603. In the last 3 updates, mean training accuracy was 81.510%, valid generations 100.000% and step time 7.198 s. On screened development the direct checklist measured positive F1 51.987% and negative specificity 88.267%. SkinCon measured 87.365% and 88.957%. Both were recomputed from the saved rank decisions.
+
+Four restored AdamW clocks, FP32 master partitions, first and second moments and four RNG records matched exactly. All four ranks reran the full reference at update 601. The first post-boundary absolute reference discrepancy was 0.0000000. The rollout and policy log-probability gap was 0.0012102. The checkpoint contains 17 files and 2,297,609,024 bytes, with 4 queue shards. Checkpoint digest 8796a2778af56e96daedf7fc72377ee30f1b06754e9ac263ec24c0aeaea26db3. Adapter 55617eb1f099d3a6ec48d2053d52adbb63bd6623d9768e15b2e2c62ececc4a77. Prompt order a86620b30a7fc8f05539e05cc2bbe5ae8f8678e82ad5e6eeebd8361196b7efe4. Local audit d7f5ce0d6296b3ef0c326d8074fbe14e6a873169035f60019f6c110b701c5cab.
