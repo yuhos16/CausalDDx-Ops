@@ -557,3 +557,64 @@ Invalid responses are recorded separately. They reduce recall in the correspondi
 All eight evaluation ranks are launching for qwen3_5_9b at the 1,200-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately.
 
 The 70-hour guard is d7_clinical_q9_cvc_acl_1800_s1200. Adapter SHA-256 is af09f512a31ea49b8d3691b128f790496679220367ff73d1891b3f8059c5baaa.
+
+## Verify q9_cvc_acl_1800_s1200 clinical endpoints · 2026-12-18T23:27:38Z
+
+The Qwen3.5-9B CausalDDx 1200 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%.
+
+### Clinical results in percent
+
+| Task | Prompt or budget | Acc | BAcc | Macro F1 | Melanoma or malignant sensitivity | Negative specificity | Positive F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt official_test_diagnosis | raw | 7.85 | 3.24 | 5.74 | 0.00 | – | – |
+| Derm7pt official_test_diagnosis | structured | 73.92 | 58.33 | 56.83 | 56.44 | – | – |
+| Derm7pt official_test_diagnosis | structured-closed-retry | 73.92 | 58.33 | 56.67 | 56.44 | – | – |
+| Derm7pt official_test_checklist | raw | 81.77 | – | 48.51 | – | 93.76 | 56.25 |
+| Derm7pt official_test_checklist | structured | 82.10 | – | 47.94 | – | 94.72 | 55.84 |
+| Derm7pt official_test_checklist | structured-closed-retry | 82.10 | – | 47.94 | – | 94.72 | 55.84 |
+| SkinCon test_content_grouped | raw | 93.51 | – | 34.48 | – | 94.15 | 62.71 |
+| SkinCon test_content_grouped | structured | 93.79 | – | 34.16 | – | 94.49 | 63.55 |
+| SkinCon test_content_grouped | structured-closed-retry | 93.79 | – | 34.16 | – | 94.49 | 63.55 |
+| DDI full_ood_656 | raw | 53.66 | 57.68 | 54.53 | 66.08 | – | – |
+| DDI V-VI | raw | 47.83 | 48.58 | 48.58 | 50.00 | – | – |
+| DDI full_ood_656 | structured | 58.23 | 62.29 | 56.24 | 70.76 | – | – |
+| DDI V-VI | structured | 54.11 | 56.31 | 50.76 | 60.42 | – | – |
+| DDI full_ood_656 | structured-closed-retry | 58.23 | 62.29 | 56.24 | 70.76 | – | – |
+| DDI V-VI | structured-closed-retry | 54.11 | 56.31 | 50.76 | 60.42 | – | – |
+| Fitzpatrick17k ood_3k | raw | 72.67 | 72.67 | 75.83 | 63.93 | – | – |
+| Fitzpatrick17k ood_3k | structured | 78.97 | 78.97 | 78.85 | 71.53 | – | – |
+| Fitzpatrick17k ood_3k | structured-closed-retry | 78.97 | 78.97 | 78.85 | 71.53 | – | – |
+| MedThinkVQA test | raw | 1.11 | – | – | – | – | – |
+| MedThinkVQA test | structured | 44.03 | – | – | – | – | – |
+| MedThinkVQA test | structured-closed-retry | 44.03 | – | – | – | – | – |
+| IU-Xray test_explicit | raw | 97.86 | – | 57.26 | – | 99.64 | 86.02 |
+| IU-Xray test_explicit | structured | 97.86 | – | 57.26 | – | 99.64 | 86.02 |
+| IU-Xray test_explicit | structured-closed-retry | 97.86 | – | 57.26 | – | 99.64 | 86.02 |
+
+### Unconstrained structured decoding
+
+| Dataset | Unparsed | Total | Unparsed % |
+| --- | ---: | ---: | ---: |
+| Derm7pt | 1 | 395 | 0.25 |
+| Derm7pt_findings | 0 | 2765 | 0.00 |
+| SkinCon | 0 | 31008 | 0.00 |
+| DDI | 0 | 656 | 0.00 |
+| Fitzpatrick17k | 0 | 3000 | 0.00 |
+| MedThinkVQA | 0 | 720 | 0.00 |
+| IU-Xray | 0 | 607 | 0.00 |
+| DDI-V-VI | 0 | 207 | 0.00 |
+
+Unparsed first responses remain in the denominator. The Derm7pt diagnosis metric uses melanoma as the sensitivity endpoint. The adapter digest is af09f512a31ea49b8d3691b128f790496679220367ff73d1891b3f8059c5baaa. The scored data remain under /225045038/CausalDDx/outputs/q9_cvc_acl_1800_s1200_eval/qwen3_5_9b on the server.
+
+The clinical matrix scores seven Derm7pt criteria separately from diagnosis. IU-Xray covers explicitly mentioned findings. Patient grouping is unavailable on some panels. The primary structured result scores the first generated trace with every invalid response counted as an error. In a separate condition the model made 1 additional constrained, image-conditioned label decisions after a failed parse. Answer validity in the latter condition is guaranteed by its vocabulary. No new reasoning trace was credited. The denominator is unchanged.
+
+### DDI first-pass decisions by skin tone
+
+| Group | N | TP | Explicit FN | Invalid positive | FP | TN | Invalid negative | Sensitivity % | Specificity % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | 656 | 121 | 50 | 0 | 224 | 261 | 0 | 70.76 | 53.81 |
+| I–II | 208 | 36 | 13 | 0 | 88 | 71 | 0 | 73.47 | 44.65 |
+| III–IV | 241 | 56 | 18 | 0 | 60 | 107 | 0 | 75.68 | 64.07 |
+| V–VI | 207 | 29 | 19 | 0 | 76 | 83 | 0 | 60.42 | 52.20 |
+
+Invalid responses are recorded separately. They reduce recall in the corresponding class. An explicit false negative is a malignant case assigned the benign label. The 207 V–VI cases form the prespecified subgroup. The two other strata are descriptive.
