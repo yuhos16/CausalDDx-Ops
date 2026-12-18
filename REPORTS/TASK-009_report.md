@@ -217,3 +217,7 @@ On MedGemma, Occlusion had lower negative specificity in 3/4 primary comparisons
 ## Separate shared attention from edit effects on 30678 spatial queries · 2026-12-18T10:19:12Z
 
 Original attention agreed exactly for removal and injection on all 30,678 model-query pairs. On 12,574 VGMED region questions the pointing hit rates versus image center were q9 14.12 versus 19.80% and mg4 10.63 versus 19.80%. Derm7pt has no reference lesion mask. Its labeled strata describe where the editor reads when a finding is present or absent. Only VGMED has independent spatial annotations here. [Details](TASK-009_grounding_maps.md).
+
+## Audit eight-card utilization through 2026-12-18T10:19Z · 2026-12-18T10:19:41Z
+
+On all eight cards the latest time-weighted hour spans 58.10–64.03% utilization. The longest sampled interval continuously below 70% on any card was 585.58 s. The lowest complete rolling hour since TASK-009 monitoring began was 56.54%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 9740.83 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-009_gpu.md).
