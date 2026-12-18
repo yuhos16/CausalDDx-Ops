@@ -111,3 +111,7 @@ The new prefix matches the planned order through update 603. In the last 3 updat
 ## mg4_outcome_acl_1800 step=800 additional=51200 responses · 2026-12-18T18:02:58Z
 
 The new prefix matches the planned order through update 800. In the last 100 updates, mean training accuracy was 82.031%, valid generations 100.000% and step time 6.189 s. On screened development the direct checklist measured positive F1 43.393% and negative specificity 93.649%. SkinCon measured 86.861% and 89.571%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
+
+## mg4_outcome_acl_1800 step=1000 additional=102400 responses · 2026-12-18T18:24:26Z
+
+The new prefix matches the planned order through update 1000. In the last 100 updates, mean training accuracy was 82.180%, valid generations 100.000% and step time 6.246 s. On screened development the direct checklist measured positive F1 36.717% and negative specificity 95.694%. SkinCon measured 88.971% and 92.025%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
