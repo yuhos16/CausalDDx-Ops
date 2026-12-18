@@ -99,3 +99,7 @@ The new prefix matches the planned order through update 1800. In the last 100 up
 ## Start mg4_outcome_acl_1800 from the independent terminal copy · 2026-12-18T17:38:04Z
 
 Registered the four-plus-four guard for mg4_outcome_acl_1800. All 13 checkpoint files were copied without shared inodes and compared to mg4_outcome_acl_v2. The optimizer partitions and RNG archives were checked separately. The guard limits the job to 70 hours. The first post-boundary checkpoint at 603 must verify live optimizer, RNG and reference replays before the continuation is credited. Seed receipt b3524b5f2e55b9d518b84e069a04ed3f23dd8821eaa841d407cb3c6e4bae75f5. [Details](TASK-011_scaling_1800.md).
+
+## Reopen the entire training sequence for q9_cvc_acl_1800 · 2026-12-18T17:39:30Z
+
+All 7 saved continuation checkpoints of q9_cvc_acl_1800 were reopened. The exact first 600 training records remain byte-identical to q9_cvc_acl_v4. An additional 307,200 responses generated 18,542,692 tokens, with 0 responses reaching the length cap. Verification repeated on the original parent and its separate copy. All 256 BF16 factors were reconstructed from the FP32 partitions at every checkpoint. The exported bits, AdamW moments and step clocks passed independent checks. Partition checker SHA-256 f523becd132240880372fb32b26881faa663eaaaea43594cd75e563d92637605. Training audit SHA-256 e3589bbeb3c78e40e73ff3060ded2bb87142c46df6ede8667720930dc6515432. [Details](TASK-011_scaling_1800.md).

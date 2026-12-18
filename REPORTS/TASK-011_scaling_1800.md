@@ -205,3 +205,24 @@ The independent split verifier replay matched all ranks. Answer-flip eligibility
 ## Start mg4_outcome_acl_1800 from the independent terminal copy · 2026-12-18T17:38:04Z
 
 Registered the four-plus-four guard for mg4_outcome_acl_1800. All 13 checkpoint files were copied without shared inodes and compared to mg4_outcome_acl_v2. The optimizer partitions and RNG archives were checked separately. The guard limits the job to 70 hours. The first post-boundary checkpoint at 603 must verify live optimizer, RNG and reference replays before the continuation is credited. Seed receipt b3524b5f2e55b9d518b84e069a04ed3f23dd8821eaa841d407cb3c6e4bae75f5.
+
+## Reopen the entire training sequence for q9_cvc_acl_1800 · 2026-12-18T17:39:30Z
+
+All 7 saved continuation checkpoints of q9_cvc_acl_1800 were reopened. The exact first 600 training records remain byte-identical to q9_cvc_acl_v4. An additional 307,200 responses generated 18,542,692 tokens, with 0 responses reaching the length cap. Verification repeated on the original parent and its separate copy. All 256 BF16 factors were reconstructed from the FP32 partitions at every checkpoint. The exported bits, AdamW moments and step clocks passed independent checks. Partition checker SHA-256 f523becd132240880372fb32b26881faa663eaaaea43594cd75e563d92637605. Training audit SHA-256 e3589bbeb3c78e40e73ff3060ded2bb87142c46df6ede8667720930dc6515432.
+
+| Updates | Files | Bytes | Queues | Adapter SHA-256 | Full checkpoint SHA-256 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 603 | 17 | 932388556 | 4 | ad480667e61917401d1d05ff98f618b46d82308e315d6fde1049565563306c2b | f86578978b54baed8514170c3b826555ae5cbbd3522cc8e69d85a608c70e1094 |
+| 800 | 17 | 932390852 | 4 | ea48d37b7dcd1c82cd57ca91c77ae53b39d2ff78b2acc8a1edade1ce45d7851f | c193a587d18409a1049b6769621acb81c5eea3019c14bcc6a0f25ca80434916c |
+| 1000 | 17 | 932377851 | 4 | ca4219d59b462d69ff2a70d807c24963444e4fc13c2b0b89d0c58aaa7babaeea | c1404faa33880355bed20018d2cea7fecd4aad5faf448def0e5fdac53fb13715 |
+| 1200 | 17 | 932390422 | 4 | af09f512a31ea49b8d3691b128f790496679220367ff73d1891b3f8059c5baaa | 439dab59e96c6b64ad2a646081129f8ae1daefe20be2338657cfed15432b8154 |
+| 1400 | 17 | 932394500 | 4 | 0290e9373d32e4e8df7b8309e782de86f950de596d33e904d41476118b536663 | e577411ad801969f35ce20cb0045e012eafd348a4f86ee0ab711f5e44976aa60 |
+| 1600 | 17 | 932375215 | 4 | 8ce5dc7f0bfee68d84a9530265d1b8b125547705ba2fe13c6cda4efb55d92b3e | 2582700937f6e6b0687f86c44143a28cfdc5f5faae34e7d65ec2c202df5794c4 |
+| 1800 | 13 | 931582880 | 0 | e9feca1dfe561659dde177263711a704bc148ef8f71504ebdb08406b7f9cbd82 | 9f17ca962d912a35af375f81d4322816f641f7c74c0bf420b27a71d8a8bf81df |
+
+All new claims were joined to training-only annotations and replayed for correct group and sign, gate, local credit and anti-repetition enforcement. No unknown evaluation labels were used in that replay.
+
+| Through | Responses | Aligned claims | Repeats | Changed sign | Responses with repeats | Stream SHA-256 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1200 | 153600 | 248976 | 32 | 0 | 32 | 50777fa7b7c905905f594d980cb7bbb64675a076805a8988a6705a702fd933a0 |
+| 1800 | 307200 | 493087 | 63 | 0 | 63 | c9d7d9bac1ac1439257f029ca939d34edb67fc2ee873419102830e5a6c509ca6 |
