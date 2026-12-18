@@ -63,3 +63,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Identify the binding eligibility constraints on each backbone · 2026-12-18T03:58:25Z
 
 The MedGemma rejection occurs even before the balance check. Under both error controls, the best attainable mean in the worst of the three training views is −0.09321 for true Derm7pt presence, −0.00921 for true SkinCon absence and −0.09767 for pooled presence. All three fall short of the required +0.20. The pooled fallback therefore has no valid pair. Only Qwen qualifies for policy training. Both sets of frozen margins remain available for the independent verification benchmark. [Details](TASK-008_calibration.md).
+
+## Audit eight-card utilization through 2026-12-18T04:23Z · 2026-12-18T04:23:44Z
+
+On all eight cards the latest time-weighted hour spans 77.03–84.63% utilization. The longest sampled interval continuously below 70% on any card was 331.22 s. The lowest complete rolling hour since v6 monitoring began was 77.03%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 0.00 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-008_gpu.md).
