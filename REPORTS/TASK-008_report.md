@@ -115,3 +115,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## q9_cvc_acl_v6 step=600 elapsed=1.761h · 2026-12-18T05:37:19Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 600/600 updates. Elapsed time is 6338.0 seconds. Training accuracy averaged 82.31%, validity 99.99479% (8 invalid of 153,600) and update time 9.80 seconds. Peak policy allocation was 42.61 GiB. Status COMPLETED. [Details](TASK-008_training.md).
+
+## Start q9_cvc_acl_v6 clinical evaluation · 2026-12-18T05:38:00Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-008_clinical.md).
