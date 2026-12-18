@@ -147,3 +147,7 @@ Qwen met 0/4 prespecified groups and 2/8 individual checks. Controller feedback 
 ## Audit eight-card utilization through 2026-12-18T05:52Z · 2026-12-18T05:52:46Z
 
 On all eight cards the latest time-weighted hour spans 80.16–85.21% utilization. The longest sampled interval continuously below 70% on any card was 331.22 s. The lowest complete rolling hour since v6 monitoring began was 74.33%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 0.00 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-008_gpu.md).
+
+## Reconcile GPU time for reference, training and clinical work · 2026-12-18T05:52:58Z
+
+The two frozen reference passes used 6.331 GPU-hours. The eligible training and clinical jobs used 15.876 GPU-hours. Total allocation was 22.207 GPU-hours on eight cards, with another 132.9 wall seconds between guards. The least-covered job and device had 100.000% of its time sampled. [Details](TASK-008_compute.md).
