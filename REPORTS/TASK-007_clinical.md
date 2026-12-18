@@ -72,3 +72,9 @@ Invalid responses are recorded separately. They reduce recall in the correspondi
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately.
 
 The 70-hour guard is d7_clinical_mg4_cvc_acl_v5. Adapter SHA-256 is 2d6c4b2a241f2377f4158e15dc7c7888e13a25e0c8529062b99d1e2e87107552.
+
+## Recheck the completed mg4_cvc_acl_v5 prediction shards · 2026-12-18T00:16:33Z
+
+The original eight-rank invocation now checks all existing outputs. All seven panels passed the independent complete-shard check before this invocation. The comparison after this pass will require exact byte equality for all 112 archived prediction and metadata digests.
+
+The 70-hour guard is d7_clinical_mg4_cvc_acl_v5. Adapter SHA-256 is 2d6c4b2a241f2377f4158e15dc7c7888e13a25e0c8529062b99d1e2e87107552.

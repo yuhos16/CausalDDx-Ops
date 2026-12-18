@@ -145,3 +145,7 @@ The first MedGemma worker for rank 1 exited during vLLM initialization at 00:00:
 ## Archive the partial launcher and verify all 56 MedGemma prediction files · 2026-12-18T00:16:15Z
 
 All seven unaffected ranks finished normally. The original launcher recorded exit codes [0, 1, 0, 0, 0, 0, 0, 0]. The replacement worker completed 9,790 answers on rank 1. The eight ranks cover 78,302 unique question and style pairs. Each of the seven panels contains exactly one raw and one structured answer per expected input. [Details](TASK-007_reconciliation.md).
+
+## Recheck the completed mg4_cvc_acl_v5 prediction shards · 2026-12-18T00:16:33Z
+
+The original eight-rank invocation now checks all existing outputs. All seven panels passed the independent complete-shard check before this invocation. The comparison after this pass will require exact byte equality for all 112 archived prediction and metadata digests. [Details](TASK-007_clinical.md).
