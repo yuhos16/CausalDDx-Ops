@@ -73,3 +73,9 @@ The order digest is 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc
 No answer-flip key or contribution across 153,600 continuations. Logged 4,191 gated responses, 3,470 clinical penalties and 1,126 partial credits.
 
 After whole-case exclusions, development positive F1 and specificity are 88.89% and 89.57% on 301 SkinCon decisions and 58.00% and 92.90% on 1,267 checklist decisions. The terminal step is fixed.
+
+## Start q9_cvc_noflip_acl_v4 clinical evaluation · 2026-12-18T11:58:11Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately.
+
+The 70-hour guard is d7_clinical_q9_cvc_noflip_acl_v4. Adapter SHA-256 is bd763e10d830ed940db45d80c220cc4ccf124d3065a8989befadd2f0b5a266e9.
