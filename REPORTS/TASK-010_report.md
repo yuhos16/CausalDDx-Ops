@@ -57,3 +57,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Start q9_cvc_noflip_acl_v4 clinical evaluation · 2026-12-18T11:58:11Z
 
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-010_ablation_noflip.md).
+
+## Audit training and development decisions for q9_cvc_noflip_acl_v4 · 2026-12-18T11:58:27Z
+
+Reconstructed the training schedule for q9_cvc_noflip_acl_v4. All 600 batches match the full CausalDDx training schedule by prompt digest. The run produced 153,600 responses to 19,200 prompts, with 9,427,484 generated tokens and 0 capped responses. The initial adapter SHA-256 was 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Peak policy allocation was 42.23 GiB. Reference replay maximum absolute error was 0. Mean update time was 9.01 s. [Details](TASK-010_ablation_noflip.md).

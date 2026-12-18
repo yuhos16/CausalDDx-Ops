@@ -79,3 +79,39 @@ After whole-case exclusions, development positive F1 and specificity are 88.89% 
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately.
 
 The 70-hour guard is d7_clinical_q9_cvc_noflip_acl_v4. Adapter SHA-256 is bd763e10d830ed940db45d80c220cc4ccf124d3065a8989befadd2f0b5a266e9.
+
+## Audit training and development decisions for q9_cvc_noflip_acl_v4 · 2026-12-18T11:58:27Z
+
+Reconstructed the training schedule for q9_cvc_noflip_acl_v4. All 600 batches match the full CausalDDx training schedule by prompt digest. The run produced 153,600 responses to 19,200 prompts, with 9,427,484 generated tokens and 0 capped responses. The initial adapter SHA-256 was 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd. Peak policy allocation was 42.23 GiB. Reference replay maximum absolute error was 0. Mean update time was 9.01 s.
+
+All 600 update records have zero eligible answer-flip keys and zero mean flip contribution. The implementation bypassed key selection and the counterfactual answer pass. The stored coefficient remains 0.25 to hold other launch arguments fixed. Faithfulness gating acted on 4,191 responses. Malignant misses incurred the −0.5 cost 3,470 times. Training-only parent credit of 0.2 applied 1,126 times. The aligned claim count is 255,471 of 255,472. The replay checked the sign of each local contribution with damping 0.25 and every repeat penalty of −0.5. Repeated observations occurred in 77 continuations and contributed 77 extra claims. The aggregate receipt digest is 4e56546042b5aaee18a16c3a51822ed309ceae437f6694cab5f7246a5b4074a3. The on-policy audit digest is b52eb2772f576bfb399f2a9655debbb79f5150f60de15ae559b2e94a605dc48c.
+
+The screened monitor excludes whole cases before any comparison. Both historical references are replayed on that same set. The screen changes monitoring only, never the prompt schedule or terminal checkpoint. No test threshold, reward or deployable policy was selected in this study.
+
+### Screened development monitoring
+
+| Panel | Step | Cases | Questions | Invalid | Acc % | Pos F1 % | Neg Spec % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SkinCon | 0 | 301 | 301 | 0 | 89.70 | 88.73 | 90.80 |
+| SkinCon | 3 | 301 | 301 | 0 | 90.03 | 89.13 | 90.80 |
+| SkinCon | 200 | 301 | 301 | 0 | 90.03 | 89.13 | 90.80 |
+| SkinCon | 400 | 301 | 301 | 0 | 89.70 | 88.81 | 90.18 |
+| SkinCon | 600 | 301 | 301 | 0 | 89.70 | 88.89 | 89.57 |
+| Derm7pt | 0 | 181 | 1267 | 0 | 79.08 | 42.27 | 97.42 |
+| Derm7pt | 3 | 181 | 1267 | 0 | 79.01 | 43.40 | 96.77 |
+| Derm7pt | 200 | 181 | 1267 | 0 | 80.58 | 53.93 | 94.40 |
+| Derm7pt | 400 | 181 | 1267 | 0 | 81.77 | 57.92 | 94.40 |
+| Derm7pt | 600 | 181 | 1267 | 0 | 81.14 | 58.00 | 92.90 |
+
+The 600-update endpoint was fixed. The following changes are percentage points with 95% intervals from the same 10,000 paired case draws per panel. Initial denotes development decisions before the first update of this control.
+
+| Panel | Reference | Acc | Pos F1 | Neg Spec |
+| --- | --- | ---: | ---: | ---: |
+| SkinCon | initial | +0.00 [-1.66, +1.66] | +0.16 [-1.48, +1.87] | -1.23 [-3.80, +1.15] |
+| SkinCon | q9_cvc_acl_v4 | +0.66 [-1.00, +2.66] | +0.80 [-1.14, +2.97] | +0.00 [-2.47, +2.47] |
+| SkinCon | q9_cvc_nogate_acl_v4 | +0.33 [-1.66, +2.33] | +0.57 [-1.45, +2.72] | -1.23 [-4.24, +1.76] |
+| Derm7pt | initial | +2.05 [+0.39, +3.79] | +15.73 [+10.98, +20.98] | -4.52 [-6.12, -3.09] |
+| Derm7pt | q9_cvc_acl_v4 | -0.63 [-1.42, +0.08] | -1.69 [-3.48, +0.05] | -0.22 [-0.96, +0.53] |
+| Derm7pt | q9_cvc_nogate_acl_v4 | -0.55 [-1.82, +0.63] | -1.44 [-4.55, +1.39] | -0.22 [-1.37, +0.87] |
+
+Audit digest 482e06b31e8a5ade92ad4dc0c995358e646a0542a029175d43e2edc434f932a9.
