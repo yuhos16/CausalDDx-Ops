@@ -73,3 +73,7 @@ The Qwen3.5-9B CVC w/o Causal Flip 600 evaluation verified 78,302 generated resp
 ## Pair first answers and diagnostic evidence for q9_cvc_noflip_acl_v4 · 2026-12-18T12:12:31Z
 
 These fixed comparisons remove the flip from the full policy and restore gating relative to the joint removal. There is no arm with a flip and gating disabled. These conditional contrasts do not estimate a two-factor interaction. The q9_cvc_noflip_acl_v4 first answer audit measured Joint 211/395 and true present 67/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-010_ablation_noflip.md).
+
+## Audit eight-card utilization through 2026-12-18T12:12Z · 2026-12-18T12:17:21Z
+
+On all eight cards the latest time-weighted hour spans 78.19–84.03% utilization. The longest sampled interval continuously below 70% on any card was 144.36 s. The lowest complete rolling hour since TASK-010 monitoring began was 78.19%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 0.00 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-010_gpu.md).
