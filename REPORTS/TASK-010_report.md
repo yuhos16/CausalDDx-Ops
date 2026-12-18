@@ -45,3 +45,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Check training gates against explicit evidence on matched prompts · 2026-12-18T11:51:48Z
 
 **Exploratory training diagnostic.** Of 7,555 Qwen gate events, 3,683 had only explicitly supported aligned claims, 489 had at least one known contradiction and 3,383 had incomplete annotations without a known contradiction. A gate event cannot serve as a factual error label. In the strictest matched subset of 91 training cases the gate fired on 12.83% of supported responses and 11.67% of responses with a contradiction, after equal weighting of cases. The difference was -1.16 percentage points. This subset gives no clear evidence of preferential gating of contradictions. [Details](TASK-010_flip_gating.md).
+
+## q9_cvc_noflip_acl_v4 step=595 elapsed=1.586h · 2026-12-18T11:56:35Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 595/600 updates. Elapsed time is 5709.2 seconds. Training accuracy averaged 82.68%, validity 99.99606% (6 invalid of 152,320) and update time 9.01 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-010_ablation_noflip.md).
