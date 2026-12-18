@@ -21,3 +21,7 @@ Started d7_v6_reference_q9 at 2026-12-18T03:02:21.431084+00:00 under the 70-hour
 - Collector SHA-256 87f9ce84bc61e940f1574a4606bc9b1b7c7b741200e75f4b88fe5a33ef0d6451
 - Frozen SFT SHA-256 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd
 - Frozen FiLM SHA-256 c0c4a7b9e5b10aeb2d1befb5680437f753fb1f963579ae4890c1241c9db901a2
+
+## q9 Derm7pt training constraints · 2026-12-18T03:09:41Z
+
+The Derm7pt search has 8,071 strict pairs with 40 distinct positive settings. Of these, 0 pay a strictly positive average on truthful positive mentions from the 76 single-positive training cases. The maximum mean across strict pairs is -0.0152 on mentions and -0.3202 on the complete 76-case inventory. This is a preliminary training result. The full three-domain analysis is pending. [Details](TASK-008_calibration.md).

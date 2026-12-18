@@ -23,7 +23,7 @@
 "active_task": "TASK-008",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": null,
-"last_updated_utc": "2026-12-18T03:03:28Z",
+"last_updated_utc": "2026-12-18T03:09:41Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -6444,6 +6444,28 @@
 "status": "RUNNING",
 "started_utc": "2026-12-18T03:02:21.431084+00:00",
 "sha256": "87f9ce84bc61e940f1574a4606bc9b1b7c7b741200e75f4b88fe5a33ef0d6451"
+}
+},
+"preliminary": {
+"q9": {
+"sha256": "ad1f652a86264d5769681ac3ff20ecc86d189e84dc3ec95a3effab041a00b55a",
+"frontier": {
+"pairs": 8071,
+"positive_choices": 40,
+"claims": {
+"best_mean": -0.01522950312112169,
+"positive_pairs": 0,
+"minimum_error_for_positive": 0.254362771020624
+},
+"cases": {
+"best_mean": -0.32019638755288415,
+"positive_pairs": 0,
+"minimum_error_for_positive": 0.7530407191961925
+}
+},
+"scope": "Derm7pt training only",
+"paid_mean": -0.02964313655135847,
+"complete_mean": -0.490189874477198
 }
 }
 }
