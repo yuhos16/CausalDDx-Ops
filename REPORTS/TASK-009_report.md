@@ -69,3 +69,7 @@ Across the six backbone and dataset combinations, full observation V-PMI had a n
 ## mg4_occlusion_acl_v2 step=3 elapsed=0.065h · 2026-12-18T06:45:39Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 232.2 seconds. Training accuracy averaged 79.17%, validity 100.00000% (0 invalid of 768) and update time 9.14 seconds. Peak policy allocation was 29.41 GiB. Status RUNNING. [Details](TASK-009_mg4_baselines.md).
+
+## Verify a held-out Figure 1 example and preserve image restrictions · 2026-12-18T06:47:16Z
+
+Figure 1 has a real, verified Qwen3.5-9B example in [case_summary.json](../ASSETS/fig1_real_case/case_summary.json) (12,394 bytes, SHA-256 cebecf188cf63cba9cc669ca368f06706517e2462a4207ce37d83b40eb36b4a7, commit 72b4e56215). The user prohibits Git images. The Derm7pt release also disallows redistribution. The actual 256 × 256 RGB JPEG is restricted to the server at \`outputs/story/fig1_restricted/derm_image.jpg\` (mode 0600, 21,146 bytes, SHA-256 942dee353f5903433b624635c2aeb4b07ad1e27acc1c4bd99f6215e1d09fb03d). An authorized holder can reproduce it from the public filename and cropping metadata. Do not redistribute pixels without separate rights. No CXR backup was needed. [Details](TASK-009_figure1_case.md).
