@@ -189,3 +189,7 @@ Reconstructed the training schedule for mg4_valor_acl_v2. All 600 batches match 
 ## Verify the shared queues and all training lengths for eight policies · 2026-12-18T09:58:43Z
 
 The saved training queues contain 6,144 draws across 8 policies. At update 401, negative claims outside the training observation vocabulary account for 66/101 MedGemma claims and 30/81 Qwen claims under Occlusion. The largest contribution to the mean raw log ratio in both batches is from tokens that overlap the concept name. The isolated polarity token contribution is small. These three matched batches provide a diagnostic of generated text. They do not measure test performance or prove a causal pathway. [Details](TASK-009_training_responses.md).
+
+## Verify mg4_valor_acl_v2 clinical endpoints · 2026-12-18T10:10:01Z
+
+The MedGemma-4B VALOR (DermLIP) 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-009_mg4_baselines.md).
