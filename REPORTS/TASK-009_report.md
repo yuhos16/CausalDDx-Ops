@@ -153,3 +153,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Pair first answers and diagnostic evidence for mg4_occlusion_acl_v2 · 2026-12-18T08:55:58Z
 
 The mg4_occlusion_acl_v2 first answer audit measured Joint 0/395 and true present 0/699. 33/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-009_mg4_baselines.md).
+
+## Investigate loss of checklist vocabulary in the fixed evidence score · 2026-12-18T09:01:11Z
+
+Strict terminology is a material limitation of Joint. Occlusion supplied three distinct registered names in zero of 395 diagnoses on either backbone. Qwen VALOR also supplied fewer than three in every case, yet all 395 of its unmatched case and name pairs contained a complete checklist phrase inside a longer name. The initial audit covers nine completed policies. The final VALOR run on MedGemma is still in progress. [Details](TASK-009_evidence_names.md).
