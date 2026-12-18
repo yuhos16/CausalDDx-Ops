@@ -113,3 +113,7 @@ The highest sampled KL term in updates 1–420 occurred at 413. Its value was 62
 ## Inspect the source of the observed Occlusion reward increase · 2026-12-18T08:14:20Z
 
 The saved training queues contain 5,376 draws across 7 policies. At update 401, negative claims outside the training observation vocabulary account for 66/101 MedGemma claims and 30/81 Qwen claims under Occlusion. The largest contribution to the mean raw log ratio in both batches is from tokens that overlap the concept name. The isolated polarity token contribution is small. These three matched batches provide a diagnostic of generated text. They do not measure test performance or prove a causal pathway. [Details](TASK-009_training_responses.md).
+
+## mg4_occlusion_acl_v2 step=536 elapsed=1.620h · 2026-12-18T08:19:03Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 536/600 updates. Elapsed time is 5833.4 seconds. Training accuracy averaged 76.69%, validity 99.82436% (241 invalid of 137,216) and update time 10.06 seconds. Peak policy allocation was 34.54 GiB. Status RUNNING. [Details](TASK-009_mg4_baselines.md).
