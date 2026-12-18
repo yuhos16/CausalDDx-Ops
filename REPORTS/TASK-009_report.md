@@ -177,3 +177,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## mg4_valor_acl_v2 step=600 elapsed=1.068h · 2026-12-18T09:56:06Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 600/600 updates. Elapsed time is 3843.8 seconds. Training accuracy averaged 78.22%, validity 99.99284% (11 invalid of 153,600) and update time 5.87 seconds. Peak policy allocation was 33.44 GiB. Status COMPLETED. [Details](TASK-009_mg4_baselines.md).
+
+## Start mg4_valor_acl_v2 clinical evaluation · 2026-12-18T09:56:26Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-009_mg4_baselines.md).
