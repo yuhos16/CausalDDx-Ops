@@ -29,3 +29,11 @@ The Derm7pt search has 8,071 strict pairs with 40 distinct positive settings. Of
 ## Distinguish raw reward from the positive normalized Qwen process term · 2026-12-18T03:19:01Z
 
 The preceding infeasibility result concerns mean **raw reward**. The specific −0.039 in FEEDBACK/008 is the **normalized local process contribution** on free diagnosis, which differs from raw reward. Replaying the historical v5 payments gives −0.038787 exactly as in [TASK-007](TASK-007_prompt_pairs.md). The frozen v6 rule on the v3 training stream gives a strictly positive lower bound of +0.03408 in free diagnosis, and +0.00691 across both prompt types. The direct checklist component alone is still negative on v3. No parameter or threshold changed. [Details](TASK-008_calibration.md).
+
+## Score the 78,012 labelled training queries on mg4 · 2026-12-18T03:29:04Z
+
+Started d7_v6_reference_mg4 at 2026-12-18T03:28:55.688631+00:00 under the 70-hour guard. Eight local ranks share 2,387 Derm7pt, 74,784 SkinCon and 841 IU-Xray training queries. Each record includes two SFT scores and three base-model scores, one original and two edits. Batches hold at most 12,288 padded binary prompt tokens and 48 queries. Each worker seals chunks of up to 1,024 queries. Restart checks bind the rank, training bank, annotations, adapter, editor, implementation and score checksum. GPU sampling runs at 1 s and 10 s intervals.
+
+- Collector SHA-256 87f9ce84bc61e940f1574a4606bc9b1b7c7b741200e75f4b88fe5a33ef0d6451
+- Frozen SFT SHA-256 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535
+- Frozen FiLM SHA-256 ca5228bff651d9756b12a8d3e51f7e6471067464175916f7fcf6cc386d5391da
