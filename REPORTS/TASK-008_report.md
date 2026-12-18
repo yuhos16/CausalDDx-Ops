@@ -103,3 +103,7 @@ Across the first 400 updates the number of rewarded correct present mentions per
 ## Locate rewarded false claims across Derm7pt cases through step 400 · 2026-12-18T05:10:23Z
 
 In 12,800 free diagnosis replies through update 400, v6 rewarded 694 false positive mentions across 35 of 341 Derm7pt training cases. The 11 cases with the most such payments accounted for at least half. The blue-whitish veil criterion accounted for 536/694 (77.23%). A correct diagnostic answer accompanied 607 of these 694 rewards for inaccurate evidence. On the 76 cases with one positive criterion, 170 rewarded false mentions occurred in 8 cases. At least half came from 2 cases. [Details](TASK-008_opportunities.md).
+
+## Audit eight-card utilization through 2026-12-18T05:17Z · 2026-12-18T05:17:29Z
+
+On all eight cards the latest time-weighted hour spans 83.47–91.72% utilization. The longest sampled interval continuously below 70% on any card was 331.22 s. The lowest complete rolling hour since v6 monitoring began was 74.33%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 0.00 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-008_gpu.md).
