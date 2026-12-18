@@ -59,3 +59,7 @@ All 7 saved continuation checkpoints of q9_outcome_acl_1800 were reopened. The e
 ## q9_cvc_acl_1800 step=603 additional=768 responses · 2026-12-18T14:47:38Z
 
 The new prefix matches the planned order through update 603. In the last 3 updates, mean training accuracy was 82.552%, valid generations 100.000% and step time 12.527 s. On screened development the direct checklist measured positive F1 59.686% and negative specificity 93.111%. SkinCon measured 88.087% and 89.571%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
+
+## q9_cvc_acl_1800 step=800 additional=51200 responses · 2026-12-18T15:15:45Z
+
+The new prefix matches the planned order through update 800. In the last 100 updates, mean training accuracy was 84.281%, valid generations 99.996% and step time 8.348 s. On screened development the direct checklist measured positive F1 59.619% and negative specificity 92.788%. SkinCon measured 87.943% and 87.730%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
