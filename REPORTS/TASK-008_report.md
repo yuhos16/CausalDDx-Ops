@@ -127,3 +127,7 @@ Across 153,600 training responses all 153 identifiable repeated mentions receive
 ## Cross-score the first 600 updates on matched training prompts · 2026-12-18T05:39:18Z
 
 Across the first 600 updates the number of rewarded correct present mentions per 1,000 Derm7pt training responses changed by +82.66 from v4 to v6. Rewarded false present mentions changed by +32.21. On SkinCon the corresponding changes were -74.90 and -7.22. Repeated mentions incur −0.5 under both rules. These observations do not change the registered training or evaluation plan. [Details](TASK-008_reward_drift.md).
+
+## Locate rewarded false claims across Derm7pt cases through step 600 · 2026-12-18T05:39:54Z
+
+In 19,200 free diagnosis replies through update 600, v6 rewarded 1170 false positive mentions across 35 of 341 Derm7pt training cases. The 11 cases with the most such payments accounted for at least half. The blue-whitish veil criterion accounted for 869/1170 (74.27%). A correct diagnostic answer accompanied 1046 of these 1170 rewards for inaccurate evidence. On the 76 cases with one positive criterion, 340 rewarded false mentions occurred in 8 cases. At least half came from 3 cases. [Details](TASK-008_opportunities.md).
