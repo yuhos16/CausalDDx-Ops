@@ -119,3 +119,7 @@ The new prefix matches the planned order through update 1000. In the last 100 up
 ## Audit eight-card utilization through 2026-12-18T18:24Z · 2026-12-18T18:24:48Z
 
 On all eight cards the latest time-weighted hour spans 70.76–83.21% utilization. The longest sampled interval continuously below 70% on any card was 175.38 s. The lowest complete rolling hour since TASK-011 monitoring began was 70.76%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 0.00 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-011_gpu.md).
+
+## mg4_outcome_acl_1800 step=1200 additional=153600 responses · 2026-12-18T18:45:45Z
+
+The new prefix matches the planned order through update 1200. In the last 100 updates, mean training accuracy was 81.430%, valid generations 99.996% and step time 6.212 s. On screened development the direct checklist measured positive F1 50.704% and negative specificity 90.743%. SkinCon measured 88.235% and 91.411%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
