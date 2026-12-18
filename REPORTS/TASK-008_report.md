@@ -131,3 +131,7 @@ Across the first 600 updates the number of rewarded correct present mentions per
 ## Locate rewarded false claims across Derm7pt cases through step 600 · 2026-12-18T05:39:54Z
 
 In 19,200 free diagnosis replies through update 600, v6 rewarded 1170 false positive mentions across 35 of 341 Derm7pt training cases. The 11 cases with the most such payments accounted for at least half. The blue-whitish veil criterion accounted for 869/1170 (74.27%). A correct diagnostic answer accompanied 1046 of these 1170 rewards for inaccurate evidence. On the 76 cases with one positive criterion, 340 rewarded false mentions occurred in 8 cases. At least half came from 3 cases. [Details](TASK-008_opportunities.md).
+
+## Verify q9_cvc_acl_v6 clinical endpoints · 2026-12-18T05:51:13Z
+
+The Qwen3.5-9B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-008_clinical.md).
