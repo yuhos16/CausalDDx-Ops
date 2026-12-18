@@ -23,3 +23,7 @@ The new prefix matches the planned order through update 800. In the last 100 upd
 ## q9_outcome_acl_1800 step=1000 additional=102400 responses · 2026-12-18T13:10:32Z
 
 The new prefix matches the planned order through update 1000. In the last 100 updates, mean training accuracy was 85.406%, valid generations 99.996% and step time 6.844 s. On screened development the direct checklist measured positive F1 66.082% and negative specificity 87.083%. SkinCon measured 88.809% and 90.184%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
+
+## Audit eight-card utilization through 2026-12-18T13:21Z · 2026-12-18T13:21:42Z
+
+On all eight cards the latest time-weighted hour spans 84.63–89.18% utilization. The longest sampled interval continuously below 70% on any card was 146.16 s. The lowest complete rolling hour since TASK-011 monitoring began was 83.28%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 0.00 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-011_gpu.md).
