@@ -23,7 +23,7 @@
 "active_task": "TASK-007",
 "active_status": "IN_PROGRESS",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/step_0000600",
-"last_updated_utc": "2026-12-18T00:20:03Z",
+"last_updated_utc": "2026-12-18T00:20:11Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -6339,6 +6339,23 @@
 "hours": 30.777370023727418,
 "coverage": 1.0,
 "failed_gpu_hours": 0.0
+},
+"gpu_activity": {
+"through": "2026-12-18T00:17:43Z",
+"start": "2026-12-17T20:19:44Z",
+"longest_s": 318.32,
+"lowest_hour_pct": 61.984,
+"latest_hour_pct": 61.996,
+"mean_pct": "70.54–79.03",
+"max_interval_s": 1.51,
+"sha256": "ad2336eba93ced2655a0f1c4d1df8712e82d3d5ad9573612a1d5874b40102bd4",
+"sample_sources": "fine plus strictly interior independent readings in gaps exceeding 3 s",
+"raw_max_interval_s": 1.51,
+"additional_observations": 0,
+"longest_low_hour_s": 5795.19,
+"card": 0,
+"from_utc": "2026-12-17T22:41:08Z",
+"to_utc": "2026-12-18T00:17:43Z"
 }
 }
 }
