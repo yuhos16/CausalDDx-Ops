@@ -209,3 +209,7 @@ Strict terminology is a material limitation of Joint. Occlusion supplied three d
 ## Bound the possible benefit of correcting only unparsed answers · 2026-12-18T10:11:54Z
 
 Audited 391,510 first structured answers from ten fixed policies across seven tasks. The 207 DDI V–VI questions per policy form an overlapping subgroup. No answer files, thresholds, weights or ledger entries were changed. The upper limits are arithmetic sensitivity checks, not model scores. [Details](TASK-009_parsing.md).
+
+## Compare Occlusion and VALOR with paired resampling across families · 2026-12-18T10:12:24Z
+
+On MedGemma, Occlusion had lower negative specificity in 3/4 primary comparisons with Outcome and v4 across the Derm7pt checklist and SkinCon. The paired 95% interval was entirely negative in 2/4 and entirely positive in 1/4. On Qwen the corresponding counts were 4/4, 4/4 and 0/4. In 2/4 comparisons the intervals were entirely below zero for both families. [Details](TASK-009_mg4_baselines.md).

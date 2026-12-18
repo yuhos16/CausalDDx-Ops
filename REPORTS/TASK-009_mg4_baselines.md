@@ -769,3 +769,208 @@ The sensitivity difference between V–VI and the disjoint I–IV group changed 
 The sensitivity difference between V–VI and the disjoint I–IV group changed by +6.25 [-6.15, +19.21] points.
 
 All 39,151 question IDs and prompt hashes matched within the backbone. Every invalid primary response remains a failure. The paired 10,000-replicate percentile intervals use seed 2027 and the same units as TASK-004. Derm7pt diagnosis and free traces resample cases within diagnostic classes. The checklist clusters criteria by case. SkinCon groups by image content, Fitzpatrick17k by the recorded group and IU-Xray by study. The detailed DDI analysis holds tone and class counts fixed. The primary DDI intervals resample the original cases. Descriptive intervals do not adjust for multiple comparisons or training seeds. Archive digest ee067766ad83d2e7c437eddc1ad0220950ea610f1b15d871c79380dd3913f96d.
+
+## Compare Occlusion and VALOR with paired resampling across families · 2026-12-18T10:12:24Z
+
+On MedGemma, Occlusion had lower negative specificity in 3/4 primary comparisons with Outcome and v4 across the Derm7pt checklist and SkinCon. The paired 95% interval was entirely negative in 2/4 and entirely positive in 1/4. On Qwen the corresponding counts were 4/4, 4/4 and 0/4. In 2/4 comparisons the intervals were entirely below zero for both families.
+
+### Does the specificity effect transfer?
+
+Each entry gives the change in negative specificity in percentage points with a paired percentile interval. Columns for each family subtract the named reference from Occlusion. Interaction is the MedGemma change minus the Qwen change, computed on the same bootstrap draws. A positive interaction means the specificity difference was more positive on MedGemma. The four rows share model runs and evaluation cases. Treat their counts as descriptive. These policy comparisons alone cannot establish the proposed step-level V-PMI mechanism. See the [direct step benchmark](TASK-009_prop1_verifier_auc.md) for that independent check.
+
+| Panel | Reference | Qwen | MedGemma | Interaction |
+| --- | --- | ---: | ---: | ---: |
+| Derm7pt | outcome | -7.12 [-8.45, -5.83] | -0.15 [-1.40, +1.06] | +6.97 [+5.18, +8.75] |
+| Derm7pt | v4 | -11.33 [-12.91, -9.79] | -1.60 [-2.73, -0.53] | +9.73 [+7.88, +11.60] |
+| SkinCon | outcome | -2.34 [-2.53, -2.15] | -0.65 [-0.94, -0.39] | +1.69 [+1.36, +1.99] |
+| SkinCon | v4 | -2.28 [-2.47, -2.09] | +3.67 [+3.31, +4.00] | +5.94 [+5.55, +6.31] |
+
+### First answers and parsing failures
+
+Every recorded diagnosis-independent finding question has one structured decision. TP and TN require a correct, parsed answer. FP and FN here count explicit wrong polarities. Invalid positives and negatives are recorded separately. Invalid responses reduce the corresponding metric, including invalid negatives in the Pos F1 denominator under the common protocol. No answer was replaced by a retry. Scores are in percent. The v4 policies are the common CVC references. Qwen v6 appears separately. MedGemma v6 was ineligible for training.
+
+| Panel | Family | Method | Clusters | Negatives | TN | FP | Invalid negative | Positives | TP | FN | Invalid positive | Neg. Spec. | Pos F1 |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | q9 | sft | 395 | 2066 | 2015 | 51 | 0 | 699 | 236 | 463 | 0 | 97.53 | 47.87 |
+| Derm7pt | q9 | outcome | 395 | 2066 | 1843 | 223 | 0 | 699 | 414 | 285 | 0 | 89.21 | 61.98 |
+| Derm7pt | q9 | occlusion | 395 | 2066 | 1696 | 370 | 0 | 699 | 514 | 185 | 0 | 82.09 | 64.94 |
+| Derm7pt | q9 | valor | 395 | 2066 | 1876 | 190 | 0 | 699 | 407 | 292 | 0 | 90.80 | 62.81 |
+| Derm7pt | q9 | v4 | 395 | 2066 | 1930 | 136 | 0 | 699 | 339 | 360 | 0 | 93.42 | 57.75 |
+| Derm7pt | q9 | v6 | 395 | 2066 | 1883 | 183 | 0 | 699 | 368 | 331 | 0 | 91.14 | 58.88 |
+| Derm7pt | mg4 | sft | 395 | 2066 | 1933 | 133 | 0 | 699 | 267 | 432 | 0 | 93.56 | 48.59 |
+| Derm7pt | mg4 | outcome | 395 | 2066 | 1884 | 182 | 0 | 699 | 328 | 371 | 0 | 91.19 | 54.26 |
+| Derm7pt | mg4 | occlusion | 395 | 2066 | 1881 | 136 | 49 | 699 | 279 | 400 | 20 | 91.05 | 47.98 |
+| Derm7pt | mg4 | valor | 395 | 2066 | 1937 | 129 | 0 | 699 | 280 | 419 | 0 | 93.76 | 50.54 |
+| Derm7pt | mg4 | v4 | 395 | 2066 | 1914 | 152 | 0 | 699 | 302 | 397 | 0 | 92.64 | 52.39 |
+| SkinCon | q9 | sft | 644 | 29002 | 27385 | 1617 | 0 | 2006 | 1639 | 367 | 0 | 94.42 | 62.30 |
+| SkinCon | q9 | outcome | 644 | 29002 | 27383 | 1619 | 0 | 2006 | 1661 | 345 | 0 | 94.42 | 62.85 |
+| SkinCon | q9 | occlusion | 644 | 29002 | 26705 | 2297 | 0 | 2006 | 1751 | 255 | 0 | 92.08 | 57.85 |
+| SkinCon | q9 | valor | 644 | 29002 | 27385 | 1617 | 0 | 2006 | 1662 | 344 | 0 | 94.42 | 62.89 |
+| SkinCon | q9 | v4 | 644 | 29002 | 27366 | 1636 | 0 | 2006 | 1669 | 337 | 0 | 94.36 | 62.85 |
+| SkinCon | q9 | v6 | 644 | 29002 | 27404 | 1598 | 0 | 2006 | 1648 | 358 | 0 | 94.49 | 62.76 |
+| SkinCon | mg4 | sft | 644 | 29002 | 26782 | 2220 | 0 | 2006 | 1668 | 338 | 0 | 92.35 | 56.60 |
+| SkinCon | mg4 | outcome | 644 | 29002 | 27132 | 1870 | 0 | 2006 | 1660 | 346 | 0 | 93.55 | 59.97 |
+| SkinCon | mg4 | occlusion | 644 | 29002 | 26943 | 1863 | 196 | 2006 | 1625 | 360 | 21 | 92.90 | 57.12 |
+| SkinCon | mg4 | valor | 644 | 29002 | 27060 | 1942 | 0 | 2006 | 1679 | 327 | 0 | 93.30 | 59.68 |
+| SkinCon | mg4 | v4 | 644 | 29002 | 25880 | 3122 | 0 | 2006 | 1701 | 305 | 0 | 89.24 | 49.82 |
+| SkinCon seen | q9 | sft | 644 | 22715 | 21220 | 1495 | 0 | 1833 | 1585 | 248 | 0 | 93.42 | 64.52 |
+| SkinCon seen | q9 | outcome | 644 | 22715 | 21257 | 1458 | 0 | 1833 | 1606 | 227 | 0 | 93.58 | 65.59 |
+| SkinCon seen | q9 | occlusion | 644 | 22715 | 20723 | 1992 | 0 | 1833 | 1672 | 161 | 0 | 91.23 | 60.83 |
+| SkinCon seen | q9 | valor | 644 | 22715 | 21249 | 1466 | 0 | 1833 | 1605 | 228 | 0 | 93.55 | 65.46 |
+| SkinCon seen | q9 | v4 | 644 | 22715 | 21242 | 1473 | 0 | 1833 | 1612 | 221 | 0 | 93.52 | 65.56 |
+| SkinCon seen | q9 | v6 | 644 | 22715 | 21294 | 1421 | 0 | 1833 | 1591 | 242 | 0 | 93.74 | 65.68 |
+| SkinCon seen | mg4 | sft | 644 | 22715 | 20845 | 1870 | 0 | 1833 | 1605 | 228 | 0 | 91.77 | 60.47 |
+| SkinCon seen | mg4 | outcome | 644 | 22715 | 21056 | 1659 | 0 | 1833 | 1603 | 230 | 0 | 92.70 | 62.92 |
+| SkinCon seen | mg4 | occlusion | 644 | 22715 | 20911 | 1643 | 161 | 1833 | 1569 | 247 | 17 | 92.06 | 60.28 |
+| SkinCon seen | mg4 | valor | 644 | 22715 | 21010 | 1705 | 0 | 1833 | 1615 | 218 | 0 | 92.49 | 62.68 |
+| SkinCon seen | mg4 | v4 | 644 | 22715 | 20777 | 1938 | 0 | 1833 | 1625 | 208 | 0 | 91.47 | 60.23 |
+| SkinCon unseen | q9 | sft | 644 | 6287 | 6165 | 122 | 0 | 173 | 54 | 119 | 0 | 98.06 | 30.95 |
+| SkinCon unseen | q9 | outcome | 644 | 6287 | 6126 | 161 | 0 | 173 | 55 | 118 | 0 | 97.44 | 28.28 |
+| SkinCon unseen | q9 | occlusion | 644 | 6287 | 5982 | 305 | 0 | 173 | 79 | 94 | 0 | 95.15 | 28.37 |
+| SkinCon unseen | q9 | valor | 644 | 6287 | 6136 | 151 | 0 | 173 | 57 | 116 | 0 | 97.60 | 29.92 |
+| SkinCon unseen | q9 | v4 | 644 | 6287 | 6124 | 163 | 0 | 173 | 57 | 116 | 0 | 97.41 | 29.01 |
+| SkinCon unseen | q9 | v6 | 644 | 6287 | 6110 | 177 | 0 | 173 | 57 | 116 | 0 | 97.18 | 28.01 |
+| SkinCon unseen | mg4 | sft | 644 | 6287 | 5937 | 350 | 0 | 173 | 63 | 110 | 0 | 94.43 | 21.50 |
+| SkinCon unseen | mg4 | outcome | 644 | 6287 | 6076 | 211 | 0 | 173 | 57 | 116 | 0 | 96.64 | 25.85 |
+| SkinCon unseen | mg4 | occlusion | 644 | 6287 | 6032 | 220 | 35 | 173 | 56 | 113 | 4 | 95.94 | 23.14 |
+| SkinCon unseen | mg4 | valor | 644 | 6287 | 6050 | 237 | 0 | 173 | 64 | 109 | 0 | 96.23 | 27.00 |
+| SkinCon unseen | mg4 | v4 | 644 | 6287 | 5103 | 1184 | 0 | 173 | 76 | 97 | 0 | 81.17 | 10.61 |
+
+### Matched gains, losses and effects
+
+Effects are control minus reference, in percentage points. Gains and losses count negative questions moving to and from a correct first answer. The last two columns show changes in the number of explicit false positives and invalid negative responses. Their sum equals losses minus gains.
+
+| Panel | Family | Control | Reference | Neg. Spec. | Pos F1 | Gains | Losses | FP change | Invalid change |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | q9 | occlusion | sft | -15.44 [-17.40, -13.58] | +17.07 [+12.44, +21.90] | 0 | 319 | 319 | 0 |
+| Derm7pt | q9 | occlusion | outcome | -7.12 [-8.45, -5.83] | +2.96 [+0.68, +5.35] | 7 | 154 | 147 | 0 |
+| Derm7pt | q9 | occlusion | v4 | -11.33 [-12.91, -9.79] | +7.19 [+4.00, +10.60] | 0 | 234 | 234 | 0 |
+| Derm7pt | q9 | occlusion | v6 | -9.05 [-10.53, -7.58] | +6.06 [+3.06, +9.23] | 10 | 197 | 187 | 0 |
+| Derm7pt | mg4 | occlusion | sft | -2.52 [-3.76, -1.33] | -0.61 [-3.20, +2.01] | 26 | 78 | 3 | 49 |
+| Derm7pt | mg4 | occlusion | outcome | -0.15 [-1.40, +1.06] | -6.28 [-8.97, -3.71] | 64 | 67 | -46 | 49 |
+| Derm7pt | mg4 | occlusion | v4 | -1.60 [-2.73, -0.53] | -4.41 [-6.80, -2.05] | 36 | 69 | -16 | 49 |
+| Derm7pt | q9 | valor | sft | -6.73 [-8.02, -5.53] | +14.94 [+10.96, +19.09] | 1 | 140 | 139 | 0 |
+| Derm7pt | q9 | valor | outcome | +1.60 [+0.82, +2.37] | +0.83 [-0.92, +2.50] | 53 | 20 | -33 | 0 |
+| Derm7pt | q9 | valor | v4 | -2.61 [-3.55, -1.70] | +5.06 [+2.80, +7.50] | 15 | 69 | 54 | 0 |
+| Derm7pt | q9 | valor | v6 | -0.34 [-1.36, +0.69] | +3.93 [+1.42, +6.45] | 46 | 53 | 7 | 0 |
+| Derm7pt | mg4 | valor | sft | +0.19 [-0.79, +1.17] | +1.95 [-0.86, +4.86] | 44 | 40 | -4 | 0 |
+| Derm7pt | mg4 | valor | outcome | +2.57 [+1.74, +3.46] | -3.72 [-6.20, -1.37] | 65 | 12 | -53 | 0 |
+| Derm7pt | mg4 | valor | v4 | +1.11 [+0.24, +2.02] | -1.84 [-4.35, +0.66] | 50 | 27 | -23 | 0 |
+| SkinCon | q9 | occlusion | sft | -2.34 [-2.56, -2.13] | -4.45 [-5.27, -3.62] | 24 | 704 | 680 | 0 |
+| SkinCon | q9 | occlusion | outcome | -2.34 [-2.53, -2.15] | -5.00 [-5.76, -4.25] | 12 | 690 | 678 | 0 |
+| SkinCon | q9 | occlusion | v4 | -2.28 [-2.47, -2.09] | -5.00 [-5.77, -4.27] | 17 | 678 | 661 | 0 |
+| SkinCon | q9 | occlusion | v6 | -2.41 [-2.60, -2.23] | -4.91 [-5.74, -4.10] | 23 | 722 | 699 | 0 |
+| SkinCon | mg4 | occlusion | sft | +0.56 [+0.24, +0.83] | +0.52 [-0.60, +1.54] | 545 | 384 | -357 | 196 |
+| SkinCon | mg4 | occlusion | outcome | -0.65 [-0.94, -0.39] | -2.85 [-3.91, -1.89] | 214 | 403 | -7 | 196 |
+| SkinCon | mg4 | occlusion | v4 | +3.67 [+3.31, +4.00] | +7.30 [+6.12, +8.40] | 1321 | 258 | -1259 | 196 |
+| SkinCon | q9 | valor | sft | +0.00 [-0.15, +0.14] | +0.60 [-0.04, +1.23] | 211 | 211 | 0 | 0 |
+| SkinCon | q9 | valor | outcome | +0.01 [-0.10, +0.12] | +0.05 [-0.43, +0.53] | 121 | 119 | -2 | 0 |
+| SkinCon | q9 | valor | v4 | +0.07 [-0.04, +0.18] | +0.04 [-0.46, +0.56] | 147 | 128 | -19 | 0 |
+| SkinCon | q9 | valor | v6 | -0.07 [-0.18, +0.04] | +0.14 [-0.40, +0.66] | 123 | 142 | 19 | 0 |
+| SkinCon | mg4 | valor | sft | +0.96 [+0.77, +1.14] | +3.08 [+2.39, +3.75] | 516 | 238 | -278 | 0 |
+| SkinCon | mg4 | valor | outcome | -0.25 [-0.38, -0.11] | -0.29 [-0.83, +0.25] | 145 | 217 | 72 | 0 |
+| SkinCon | mg4 | valor | v4 | +4.07 [+3.82, +4.31] | +9.86 [+9.10, +10.62] | 1264 | 84 | -1180 | 0 |
+| SkinCon seen | q9 | occlusion | sft | -2.19 [-2.41, -1.97] | -3.69 [-4.46, -2.91] | 24 | 521 | 497 | 0 |
+| SkinCon seen | q9 | occlusion | outcome | -2.35 [-2.56, -2.15] | -4.76 [-5.47, -4.04] | 12 | 546 | 534 | 0 |
+| SkinCon seen | q9 | occlusion | v4 | -2.28 [-2.49, -2.08] | -4.72 [-5.46, -4.01] | 17 | 536 | 519 | 0 |
+| SkinCon seen | q9 | occlusion | v6 | -2.51 [-2.73, -2.31] | -4.84 [-5.66, -4.05] | 22 | 593 | 571 | 0 |
+| SkinCon seen | mg4 | occlusion | sft | +0.29 [-0.03, +0.57] | -0.20 [-1.24, +0.75] | 367 | 301 | -227 | 161 |
+| SkinCon seen | mg4 | occlusion | outcome | -0.64 [-0.94, -0.37] | -2.65 [-3.67, -1.75] | 171 | 316 | -16 | 161 |
+| SkinCon seen | mg4 | occlusion | v4 | +0.59 [+0.28, +0.86] | +0.05 [-0.92, +0.95] | 352 | 218 | -295 | 161 |
+| SkinCon seen | q9 | valor | sft | +0.13 [-0.04, +0.30] | +0.93 [+0.29, +1.58] | 202 | 173 | -29 | 0 |
+| SkinCon seen | q9 | valor | outcome | -0.04 [-0.16, +0.09] | -0.13 [-0.62, +0.34] | 99 | 107 | 8 | 0 |
+| SkinCon seen | q9 | valor | v4 | +0.03 [-0.10, +0.16] | -0.10 [-0.62, +0.42] | 122 | 115 | -7 | 0 |
+| SkinCon seen | q9 | valor | v6 | -0.20 [-0.32, -0.07] | -0.22 [-0.75, +0.30] | 87 | 132 | 45 | 0 |
+| SkinCon seen | mg4 | valor | sft | +0.73 [+0.53, +0.92] | +2.21 [+1.55, +2.85] | 351 | 186 | -165 | 0 |
+| SkinCon seen | mg4 | valor | outcome | -0.20 [-0.35, -0.06] | -0.24 [-0.75, +0.28] | 114 | 160 | 46 | 0 |
+| SkinCon seen | mg4 | valor | v4 | +1.03 [+0.86, +1.19] | +2.45 [+1.87, +3.03] | 308 | 75 | -233 | 0 |
+| SkinCon unseen | q9 | occlusion | sft | -2.91 [-3.38, -2.47] | -2.58 [-6.56, +1.50] | 0 | 183 | 183 | 0 |
+| SkinCon unseen | q9 | occlusion | outcome | -2.29 [-2.70, -1.91] | +0.09 [-3.75, +4.13] | 0 | 144 | 144 | 0 |
+| SkinCon unseen | q9 | occlusion | v4 | -2.26 [-2.66, -1.88] | -0.64 [-4.23, +3.15] | 0 | 142 | 142 | 0 |
+| SkinCon unseen | q9 | occlusion | v6 | -2.04 [-2.42, -1.67] | +0.36 [-3.12, +4.01] | 1 | 129 | 128 | 0 |
+| SkinCon unseen | mg4 | occlusion | sft | +1.51 [+0.93, +2.09] | +1.64 [-1.79, +5.08] | 178 | 83 | -130 | 35 |
+| SkinCon unseen | mg4 | occlusion | outcome | -0.70 [-1.16, -0.27] | -2.71 [-5.83, +0.19] | 43 | 87 | 9 | 35 |
+| SkinCon unseen | mg4 | occlusion | v4 | +14.78 [+13.72, +15.83] | +12.53 [+8.74, +16.41] | 969 | 40 | -964 | 35 |
+| SkinCon unseen | q9 | valor | sft | -0.46 [-0.69, -0.24] | -1.02 [-3.92, +1.98] | 9 | 38 | 29 | 0 |
+| SkinCon unseen | q9 | valor | outcome | +0.16 [-0.03, +0.35] | +1.64 [-0.29, +3.62] | 22 | 12 | -10 | 0 |
+| SkinCon unseen | q9 | valor | v4 | +0.19 [+0.00, +0.38] | +0.91 [-1.07, +2.86] | 25 | 13 | -12 | 0 |
+| SkinCon unseen | q9 | valor | v6 | +0.41 [+0.21, +0.64] | +1.91 [-0.49, +4.26] | 36 | 10 | -26 | 0 |
+| SkinCon unseen | mg4 | valor | sft | +1.80 [+1.34, +2.26] | +5.50 [+2.55, +8.44] | 165 | 52 | -113 | 0 |
+| SkinCon unseen | mg4 | valor | outcome | -0.41 [-0.73, -0.10] | +1.15 [-1.27, +3.75] | 31 | 57 | 26 | 0 |
+| SkinCon unseen | mg4 | valor | v4 | +15.06 [+14.10, +16.02] | +16.40 [+12.73, +20.00] | 956 | 9 | -947 | 0 |
+
+### Family interactions
+
+Within a panel the same 10,000 draws resample all 11 policies together. Seed 2027 is fixed. The random unit is the Derm7pt case or the SkinCon image content group. Effects use the control minus its reference. Interactions measure the difference between those effects. Intervals describe case sampling with one training seed and no adjustment for multiple comparisons.
+
+| Panel | Control | Reference | Qwen Spec. | MedGemma Spec. | Spec. interaction | Qwen F1 | MedGemma F1 | F1 interaction |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | occlusion | sft | -15.44 [-17.40, -13.58] | -2.52 [-3.76, -1.33] | +12.92 [+10.88, +15.05] | +17.07 [+12.44, +21.90] | -0.61 [-3.20, +2.01] | -17.68 [-22.53, -12.98] |
+| Derm7pt | occlusion | outcome | -7.12 [-8.45, -5.83] | -0.15 [-1.40, +1.06] | +6.97 [+5.18, +8.75] | +2.96 [+0.68, +5.35] | -6.28 [-8.97, -3.71] | -9.24 [-12.86, -5.75] |
+| Derm7pt | occlusion | v4 | -11.33 [-12.91, -9.79] | -1.60 [-2.73, -0.53] | +9.73 [+7.88, +11.60] | +7.19 [+4.00, +10.60] | -4.41 [-6.80, -2.05] | -11.59 [-15.61, -7.78] |
+| Derm7pt | valor | sft | -6.73 [-8.02, -5.53] | +0.19 [-0.79, +1.17] | +6.92 [+5.44, +8.51] | +14.94 [+10.96, +19.09] | +1.95 [-0.86, +4.86] | -12.99 [-17.20, -8.93] |
+| Derm7pt | valor | outcome | +1.60 [+0.82, +2.37] | +2.57 [+1.74, +3.46] | +0.97 [-0.15, +2.12] | +0.83 [-0.92, +2.50] | -3.72 [-6.20, -1.37] | -4.55 [-7.44, -1.63] |
+| Derm7pt | valor | v4 | -2.61 [-3.55, -1.70] | +1.11 [+0.24, +2.02] | +3.73 [+2.53, +4.96] | +5.06 [+2.80, +7.50] | -1.84 [-4.35, +0.66] | -6.90 [-10.00, -3.82] |
+| SkinCon | occlusion | sft | -2.34 [-2.56, -2.13] | +0.56 [+0.24, +0.83] | +2.90 [+2.55, +3.22] | -4.45 [-5.27, -3.62] | +0.52 [-0.60, +1.54] | +4.97 [+3.59, +6.32] |
+| SkinCon | occlusion | outcome | -2.34 [-2.53, -2.15] | -0.65 [-0.94, -0.39] | +1.69 [+1.36, +1.99] | -5.00 [-5.76, -4.25] | -2.85 [-3.91, -1.89] | +2.15 [+0.89, +3.36] |
+| SkinCon | occlusion | v4 | -2.28 [-2.47, -2.09] | +3.67 [+3.31, +4.00] | +5.94 [+5.55, +6.31] | -5.00 [-5.77, -4.27] | +7.30 [+6.12, +8.40] | +12.31 [+10.89, +13.71] |
+| SkinCon | valor | sft | +0.00 [-0.15, +0.14] | +0.96 [+0.77, +1.14] | +0.96 [+0.74, +1.17] | +0.60 [-0.04, +1.23] | +3.08 [+2.39, +3.75] | +2.48 [+1.58, +3.37] |
+| SkinCon | valor | outcome | +0.01 [-0.10, +0.12] | -0.25 [-0.38, -0.11] | -0.26 [-0.42, -0.09] | +0.05 [-0.43, +0.53] | -0.29 [-0.83, +0.25] | -0.34 [-1.05, +0.38] |
+| SkinCon | valor | v4 | +0.07 [-0.04, +0.18] | +4.07 [+3.82, +4.31] | +4.00 [+3.73, +4.27] | +0.04 [-0.46, +0.56] | +9.86 [+9.10, +10.62] | +9.82 [+8.90, +10.73] |
+| SkinCon seen | occlusion | sft | -2.19 [-2.41, -1.97] | +0.29 [-0.03, +0.57] | +2.48 [+2.11, +2.82] | -3.69 [-4.46, -2.91] | -0.20 [-1.24, +0.75] | +3.49 [+2.22, +4.72] |
+| SkinCon seen | occlusion | outcome | -2.35 [-2.56, -2.15] | -0.64 [-0.94, -0.37] | +1.71 [+1.35, +2.05] | -4.76 [-5.47, -4.04] | -2.65 [-3.67, -1.75] | +2.11 [+0.92, +3.26] |
+| SkinCon seen | occlusion | v4 | -2.28 [-2.49, -2.08] | +0.59 [+0.28, +0.86] | +2.87 [+2.50, +3.23] | -4.72 [-5.46, -4.01] | +0.05 [-0.92, +0.95] | +4.77 [+3.55, +5.97] |
+| SkinCon seen | valor | sft | +0.13 [-0.04, +0.30] | +0.73 [+0.53, +0.92] | +0.60 [+0.35, +0.84] | +0.93 [+0.29, +1.58] | +2.21 [+1.55, +2.85] | +1.27 [+0.39, +2.14] |
+| SkinCon seen | valor | outcome | -0.04 [-0.16, +0.09] | -0.20 [-0.35, -0.06] | -0.17 [-0.35, +0.02] | -0.13 [-0.62, +0.34] | -0.24 [-0.75, +0.28] | -0.11 [-0.80, +0.61] |
+| SkinCon seen | valor | v4 | +0.03 [-0.10, +0.16] | +1.03 [+0.86, +1.19] | +0.99 [+0.79, +1.21] | -0.10 [-0.62, +0.42] | +2.45 [+1.87, +3.03] | +2.55 [+1.78, +3.33] |
+| SkinCon unseen | occlusion | sft | -2.91 [-3.38, -2.47] | +1.51 [+0.93, +2.09] | +4.42 [+3.72, +5.09] | -2.58 [-6.56, +1.50] | +1.64 [-1.79, +5.08] | +4.22 [-1.33, +9.68] |
+| SkinCon unseen | occlusion | outcome | -2.29 [-2.70, -1.91] | -0.70 [-1.16, -0.27] | +1.59 [+1.01, +2.15] | +0.09 [-3.75, +4.13] | -2.71 [-5.83, +0.19] | -2.80 [-7.76, +1.94] |
+| SkinCon unseen | occlusion | v4 | -2.26 [-2.66, -1.88] | +14.78 [+13.72, +15.83] | +17.04 [+15.93, +18.11] | -0.64 [-4.23, +3.15] | +12.53 [+8.74, +16.41] | +13.17 [+7.61, +18.69] |
+| SkinCon unseen | valor | sft | -0.46 [-0.69, -0.24] | +1.80 [+1.34, +2.26] | +2.26 [+1.75, +2.76] | -1.02 [-3.92, +1.98] | +5.50 [+2.55, +8.44] | +6.53 [+2.57, +10.46] |
+| SkinCon unseen | valor | outcome | +0.16 [-0.03, +0.35] | -0.41 [-0.73, -0.10] | -0.57 [-0.92, -0.22] | +1.64 [-0.29, +3.62] | +1.15 [-1.27, +3.75] | -0.49 [-3.54, +2.58] |
+| SkinCon unseen | valor | v4 | +0.19 [+0.00, +0.38] | +15.06 [+14.10, +16.02] | +14.87 [+13.88, +15.84] | +0.91 [-1.07, +2.86] | +16.40 [+12.73, +20.00] | +15.48 [+11.53, +19.39] |
+
+### Exclusion sensitivity
+
+The full SkinCon panel has 48 questions per image, partitioned into 38 seen and 10 withheld names. The first report validation applied 48 to both subsets and stopped. A separate input-manifest count now checks the exact per-image widths on every full and restricted subset. The sealed scores and original denominators were unchanged. Keeping the official endpoints fixed, the pre-existing review exclusions retain 386, 342 or 393 Derm7pt cases and 602 SkinCon images. All criteria on a retained image remain together. Listed values cover negative specificity in percentage points. The local result file also contains Pos F1 and all paired transition counts.
+
+| Panel | Control | Reference | Questions | Clusters | Qwen | MedGemma | Interaction |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt frozen train | occlusion | sft | 2702 | 386 | -15.18 [-17.11, -13.29] | -2.58 [-3.84, -1.36] | +12.60 [+10.55, +14.73] |
+| Derm7pt frozen train | occlusion | outcome | 2702 | 386 | -7.04 [-8.37, -5.76] | -0.35 [-1.61, +0.88] | +6.70 [+5.00, +8.50] |
+| Derm7pt frozen train | occlusion | v4 | 2702 | 386 | -11.16 [-12.75, -9.64] | -1.69 [-2.87, -0.56] | +9.47 [+7.66, +11.34] |
+| Derm7pt frozen train | valor | sft | 2702 | 386 | -6.60 [-7.86, -5.39] | +0.40 [-0.59, +1.38] | +6.99 [+5.45, +8.60] |
+| Derm7pt frozen train | valor | outcome | 2702 | 386 | +1.54 [+0.77, +2.36] | +2.63 [+1.79, +3.50] | +1.09 [-0.05, +2.22] |
+| Derm7pt frozen train | valor | v4 | 2702 | 386 | -2.58 [-3.51, -1.68] | +1.29 [+0.44, +2.19] | +3.87 [+2.65, +5.11] |
+| Derm7pt conservative | occlusion | sft | 2394 | 342 | -15.22 [-17.27, -13.20] | -2.75 [-4.19, -1.42] | +12.47 [+10.26, +14.73] |
+| Derm7pt conservative | occlusion | outcome | 2394 | 342 | -7.30 [-8.81, -5.84] | -0.45 [-1.84, +0.90] | +6.85 [+4.94, +8.82] |
+| Derm7pt conservative | occlusion | v4 | 2394 | 342 | -11.29 [-13.03, -9.65] | -1.80 [-3.08, -0.58] | +9.49 [+7.57, +11.45] |
+| Derm7pt conservative | valor | sft | 2394 | 342 | -6.46 [-7.72, -5.26] | +0.51 [-0.52, +1.56] | +6.97 [+5.37, +8.65] |
+| Derm7pt conservative | valor | outcome | 2394 | 342 | +1.46 [+0.63, +2.31] | +2.81 [+1.88, +3.80] | +1.35 [+0.16, +2.60] |
+| Derm7pt conservative | valor | v4 | 2394 | 342 | -2.53 [-3.48, -1.62] | +1.46 [+0.55, +2.41] | +3.99 [+2.73, +5.30] |
+| Derm7pt single view | occlusion | sft | 2751 | 393 | -15.52 [-17.49, -13.64] | -2.53 [-3.78, -1.34] | +12.99 [+10.93, +15.14] |
+| Derm7pt single view | occlusion | outcome | 2751 | 393 | -7.15 [-8.49, -5.89] | -0.15 [-1.38, +1.07] | +7.01 [+5.27, +8.79] |
+| Derm7pt single view | occlusion | v4 | 2751 | 393 | -11.39 [-12.99, -9.87] | -1.61 [-2.77, -0.52] | +9.78 [+7.92, +11.63] |
+| Derm7pt single view | valor | sft | 2751 | 393 | -6.76 [-8.08, -5.52] | +0.19 [-0.82, +1.20] | +6.96 [+5.44, +8.57] |
+| Derm7pt single view | valor | outcome | 2751 | 393 | +1.61 [+0.83, +2.40] | +2.58 [+1.76, +3.48] | +0.97 [-0.19, +2.12] |
+| Derm7pt single view | valor | v4 | 2751 | 393 | -2.63 [-3.57, -1.72] | +1.12 [+0.25, +2.01] | +3.75 [+2.55, +4.99] |
+| SkinCon restricted | occlusion | sft | 28896 | 600 | -2.35 [-2.57, -2.13] | +0.61 [+0.29, +0.89] | +2.96 [+2.60, +3.30] |
+| SkinCon restricted | occlusion | outcome | 28896 | 600 | -2.32 [-2.51, -2.13] | -0.55 [-0.85, -0.29] | +1.77 [+1.42, +2.08] |
+| SkinCon restricted | occlusion | v4 | 28896 | 600 | -2.23 [-2.42, -2.04] | +3.73 [+3.35, +4.07] | +5.96 [+5.54, +6.34] |
+| SkinCon restricted | valor | sft | 28896 | 600 | -0.03 [-0.17, +0.12] | +0.95 [+0.76, +1.14] | +0.98 [+0.75, +1.20] |
+| SkinCon restricted | valor | outcome | 28896 | 600 | +0.00 [-0.11, +0.11] | -0.21 [-0.35, -0.08] | -0.22 [-0.39, -0.05] |
+| SkinCon restricted | valor | v4 | 28896 | 600 | +0.10 [-0.02, +0.21] | +4.07 [+3.81, +4.32] | +3.97 [+3.68, +4.25] |
+| SkinCon restricted seen | occlusion | sft | 22876 | 600 | -2.19 [-2.42, -1.97] | +0.36 [+0.03, +0.64] | +2.55 [+2.17, +2.90] |
+| SkinCon restricted seen | occlusion | outcome | 22876 | 600 | -2.33 [-2.54, -2.13] | -0.53 [-0.85, -0.26] | +1.80 [+1.42, +2.13] |
+| SkinCon restricted seen | occlusion | v4 | 22876 | 600 | -2.23 [-2.44, -2.02] | +0.69 [+0.37, +0.97] | +2.92 [+2.54, +3.27] |
+| SkinCon restricted seen | valor | sft | 22876 | 600 | +0.08 [-0.09, +0.26] | +0.72 [+0.51, +0.92] | +0.63 [+0.38, +0.88] |
+| SkinCon restricted seen | valor | outcome | 22876 | 600 | -0.05 [-0.18, +0.08] | -0.17 [-0.32, -0.03] | -0.12 [-0.32, +0.07] |
+| SkinCon restricted seen | valor | v4 | 22876 | 600 | +0.05 [-0.08, +0.19] | +1.05 [+0.88, +1.22] | +1.00 [+0.78, +1.21] |
+| SkinCon restricted unseen | occlusion | sft | 6020 | 600 | -2.90 [-3.38, -2.44] | +1.53 [+0.94, +2.11] | +4.43 [+3.74, +5.13] |
+| SkinCon restricted unseen | occlusion | outcome | 6020 | 600 | -2.27 [-2.69, -1.87] | -0.61 [-1.08, -0.15] | +1.65 [+1.06, +2.25] |
+| SkinCon restricted unseen | occlusion | v4 | 6020 | 600 | -2.22 [-2.63, -1.83] | +14.70 [+13.61, +15.79] | +16.92 [+15.79, +18.04] |
+| SkinCon restricted unseen | valor | sft | 6020 | 600 | -0.43 [-0.66, -0.20] | +1.79 [+1.31, +2.27] | +2.22 [+1.70, +2.74] |
+| SkinCon restricted unseen | valor | outcome | 6020 | 600 | +0.20 [+0.02, +0.39] | -0.36 [-0.68, -0.03] | -0.56 [-0.92, -0.20] |
+| SkinCon restricted unseen | valor | v4 | 6020 | 600 | +0.26 [+0.05, +0.46] | +14.96 [+13.95, +15.97] | +14.70 [+13.67, +15.73] |
+
+Aggregate result SHA-256 03e4c24fd843779abf45a5e46242f387626c4453b161147e50e46b6b8b08e613. The MedGemma point differences, interval endpoints and transition counts match the separate paired replays exactly on all four full panels.
