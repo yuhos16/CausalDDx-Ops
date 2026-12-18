@@ -1,0 +1,61 @@
+# TASK-011 · Matched training budgets
+
+## Fixed protocol · 2026-12-18T12:20:19Z
+
+Use only Qwen3.5-9B and MedGemma-4B, training seed 2027, 32 prompts and eight responses per prompt. The 1,800-step budget comprises 57,600 training visits, 1.0222 times the number of training prompts. Stratified reuse gives 34,851 distinct prompts out of 56,351. All 21,500 unvisited prompts belong to the Derm1M disease stratum. This experiment measures a larger visit budget. It cannot establish complete corpus exposure or convergence.
+
+The original plan is 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be. The extended plan is daefd6639cd93afb1200011fa2b54aaabf8a29b30ab92f9923fe03ce9f1a2831. All 19,200 ordered IDs match their prior rank and slot for the first 600 steps in both caches. Reproduction file outputs/scaling/schedule.json has SHA-256 d61cb16d5d3f13900d32cd606852d9c304fbd0b00244aae67e5a90c26215f896. Each update uses 32 distinct cases. Unique cases can occur in multiple strata and must be counted by union.
+
+| Step | Stratum | Pool | Visits | Distinct | Extra visits | Unvisited | Coverage % | Max visits | Cases |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 600 | diagnosis | 341 | 2400 | 341 | 2059 | 0 | 100.000 | 19 | 341 |
+| 600 | checklist | 2387 | 2400 | 2349 | 51 | 38 | 98.408 | 2 | 341 |
+| 600 | skin | 7872 | 3600 | 3600 | 0 | 4272 | 45.732 | 1 | 1784 |
+| 600 | risk | 7093 | 3600 | 3600 | 0 | 3493 | 50.754 | 1 | 3600 |
+| 600 | choice | 9117 | 3600 | 3600 | 0 | 5517 | 39.487 | 1 | 3600 |
+| 600 | disease | 28700 | 2400 | 2400 | 0 | 26300 | 8.362 | 1 | 2400 |
+| 600 | xray | 841 | 1200 | 841 | 359 | 0 | 100.000 | 2 | 469 |
+| 600 | total | 56351 | 19200 | 16731 | 2469 | 39620 | 29.691 | 19 | 12194 |
+| 1200 | diagnosis | 341 | 4800 | 341 | 4459 | 0 | 100.000 | 38 | 341 |
+| 1200 | checklist | 2387 | 4800 | 2387 | 2413 | 0 | 100.000 | 3 | 341 |
+| 1200 | skin | 7872 | 7200 | 7200 | 0 | 672 | 91.463 | 1 | 1968 |
+| 1200 | risk | 7093 | 7200 | 7091 | 109 | 2 | 99.972 | 2 | 7091 |
+| 1200 | choice | 9117 | 7200 | 7200 | 0 | 1917 | 78.973 | 1 | 7200 |
+| 1200 | disease | 28700 | 4800 | 4800 | 0 | 23900 | 16.725 | 1 | 4800 |
+| 1200 | xray | 841 | 2400 | 841 | 1559 | 0 | 100.000 | 3 | 469 |
+| 1200 | total | 56351 | 38400 | 29860 | 8540 | 26491 | 52.989 | 38 | 21869 |
+| 1800 | diagnosis | 341 | 7200 | 341 | 6859 | 0 | 100.000 | 56 | 341 |
+| 1800 | checklist | 2387 | 7200 | 2387 | 4813 | 0 | 100.000 | 4 | 341 |
+| 1800 | skin | 7872 | 10800 | 7872 | 2928 | 0 | 100.000 | 2 | 1968 |
+| 1800 | risk | 7093 | 10800 | 7093 | 3707 | 0 | 100.000 | 2 | 7093 |
+| 1800 | choice | 9117 | 10800 | 9117 | 1683 | 0 | 100.000 | 2 | 9117 |
+| 1800 | disease | 28700 | 7200 | 7200 | 0 | 21500 | 25.087 | 1 | 7200 |
+| 1800 | xray | 841 | 3600 | 841 | 2759 | 0 | 100.000 | 5 | 469 |
+| 1800 | total | 56351 | 57600 | 34851 | 22749 | 21500 | 61.846 | 56 | 26188 |
+
+| Updates | Ordered prompt digest |
+| --- | ---: |
+| 600 | 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5 |
+| 1200 | 0910fa9bd49386f3ea3f4e72aace8856953adb5d77af46e71a8aefb321217699 |
+| 1800 | e4f5d08bc53b0ecd7f79f5187286de839a1145736c393a8815a143e398ce8ad3 |
+
+## Training and resumption
+
+The four source adapters matched the BF16 rounding of all FP32 master partitions in the [independent partition replay](TASK-009_partition_replay.md). Its local record has SHA-256 947f3946e5c8f078675297e51be869d5418173cf2fc168b9f6b1c5f272ec5697. All original policies ended at 600 without a pending generation. Copy their complete 13-file checkpoints into independent source directories. Require matching model, FP32 masters, AdamW moments and clock, four RNG records and the original SFT reference. Keep learning rate 0.000005 and KL coefficient 0.02. Keep the two locked operators, both training-only calibrations, gating, answer flip, risk, duplicate penalty and token assignment unchanged. Validate under the screened development mask with 181 Derm7pt cases, 301 SkinCon cases and 91 IU-Xray cases. Initialize the new best pointer under that screen only. Never select the best pointer for clinical testing.
+
+The first new draw for update 601 is generated from the verified step-600 adapter. The asynchronous sample for update 602 also uses that adapter. Every subsequent update uses its standard two-update lag. An uninterrupted 1,800-step run would have drawn the first of those samples from step 599. The same terminal transition applies to both arms on both backbones. This is a comparison of continued checkpoints. It does not reproduce a hypothetical uninterrupted run bit for bit.
+
+| New run | Parent | Parent adapter SHA-256 | All files SHA-256 |
+| --- | --- | ---: | ---: |
+| q9_outcome_acl_1800 | q9_outcome_acl_v2 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | e2a972bcd46c07c45d00273b12a51c0f24ea8781dabcd45c0eaecf42e8029a0d |
+| q9_cvc_acl_1800 | q9_cvc_acl_v4 | e290149202bef876ae3f750a2c97426c5431fcf111f178c4c5dd7b0a098d7f77 | a1405d0acf049934fdd5d0e4e70a6d5b67b5c9e0c80120332895e1af5e71028b |
+| mg4_outcome_acl_1800 | mg4_outcome_acl_v2 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | f06d78acbb74cf3a7eed6e883b1bb41baeeadc550bfff5e983ac710d361f8a33 |
+| mg4_cvc_acl_1800 | mg4_cvc_acl_v4 | 25b624cc2f29b9fc57da8cdf0e6150b2f877fa4164d4f28bebd520c319be43ad | 4db9c519ae35c3156d8f30d2df47a75266229ec632f18333bc69e76954220fc0 |
+
+## Development selection before opening clinical outputs
+
+Collect mandatory clinical trajectories at 1,200 and 1,800 updates for all four policies. No test result can change these budgets. The hypothesis study always includes step 600. For each backbone, add at most one later checkpoint if its CausalDDx development utility strictly improves on 600. Use the existing equal-weight mean of positive F1 and negative specificity on the direct Derm7pt checklist and SkinCon. Break ties in favor of the earlier budget. Compute every candidate on the same screened mask and choose the control at the identical budget. Seal this selection before any new clinical generation. All further fits use only the screened development cases. The original 697-case inventory contains 124 exclusions. Historical test panels have been examined in earlier studies and are not prospectively blind.
+
+Before clinical generation we will describe how stable the locked budget choice is to sampling variation. We will draw 10,000 paired development resamples with seed 2027, independently within each of the two domains. All seven checklist answers for a lesion stay together. We will count exact ties for first place, wins after the registered tie rule and mean differences from 600 both on each draw and on cases omitted from it. The latter is a diagnostic of selection sensitivity within the original development set. No result can change the registered checkpoints.
+
+Source fbe8e808cfca7acc58c8583b4b7e4616fee172b3. Tests passed {'derm7pt_acl_v1': 834, 'derm7pt_v1': 833, 'train_filtered_v1': 833, 'original': 833}. Initial ledger SHA-256 7e32c63a1b3150c7a423df18780c452f01020d2bc0dfd4b862dc2a9d5093c990. All previous 968 rows are preserved.
