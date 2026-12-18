@@ -83,3 +83,7 @@ Across 51,200 training responses all 26 identifiable repeated mentions received 
 ## Cross-score the first 200 updates on matched training prompts · 2026-12-18T04:36:57Z
 
 Across the first 200 updates the number of rewarded correct present mentions per 1,000 Derm7pt training responses changed by +66.64 from v4 to v6. Rewarded false present mentions changed by +20.94. On SkinCon the corresponding changes were -73.33 and -1.56. Repeated mentions incur −0.5 under both rules. These observations do not change the registered training or evaluation plan. [Details](TASK-008_reward_drift.md).
+
+## q9_cvc_acl_v6 step=376 elapsed=1.146h · 2026-12-18T05:00:20Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 376/600 updates. Elapsed time is 4125.4 seconds. Training accuracy averaged 81.45%, validity 99.99377% (6 invalid of 96,256) and update time 9.99 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-008_training.md).
