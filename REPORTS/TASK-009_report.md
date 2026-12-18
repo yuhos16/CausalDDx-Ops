@@ -169,3 +169,7 @@ We reconstructed 354,811,904 FP32 master values across 2,416 LoRA factors from 2
 ## Audit eight-card utilization through 2026-12-18T09:19Z · 2026-12-18T09:19:59Z
 
 On all eight cards the latest time-weighted hour spans 62.73–76.23% utilization. The longest sampled interval continuously below 70% on any card was 239.77 s. The lowest complete rolling hour since TASK-009 monitoring began was 56.54%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 7789.29 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-009_gpu.md).
+
+## mg4_valor_acl_v2 step=400 elapsed=0.752h · 2026-12-18T09:37:03Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 400/600 updates. Elapsed time is 2708.7 seconds. Training accuracy averaged 77.54%, validity 99.99316% (7 invalid of 102,400) and update time 6.06 seconds. Peak policy allocation was 33.44 GiB. Status RUNNING. [Details](TASK-009_mg4_baselines.md).
