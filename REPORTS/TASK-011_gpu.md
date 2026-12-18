@@ -162,3 +162,37 @@ The fine series starts at 2026-12-18T12:20:45Z and ends at 2026-12-18T19:26:47Z.
 Hardware activity does not measure model throughput or clinical quality.
 
 The raw counters remain local. The aggregate SHA-256 is 91b30602d4cd0647688aaf9c543bf9b56a33bf5c294124dd7f4d197112e518ab.
+
+## Correct the device attribution in the GPU sampling gap table · 2026-12-18T19:28:09Z
+
+The 19:26 UTC gap table counted all eight fallback readings inside the interval for GPU 0. Only the reading on GPU 0 fell strictly inside the gap of its own device. The other seven shared an endpoint with the primary stream. The utilization calculation already used each device's timestamps separately. The reported utilization estimates stand. The table below corrects the event count by device. It preserves all raw measurements.
+
+On all eight cards the latest time-weighted hour spans 71.53–88.87% utilization. The longest sampled interval continuously below 70% on any card was 175.38 s. The lowest complete rolling hour since TASK-011 monitoring began was 68.72%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 517.40 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention.
+
+| GPU | Mean % | Lowest hour % | Latest hour % | Longest below 70% (s) | Memory % | 1 s only latest hour % | 10 s only latest hour % | 10 s only longest below 70% (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 81.34 | 68.72 | 71.53 | 170.51 | 88.97 | 71.53 | 70.48 | 170.02 |
+| 1 | 83.28 | 70.29 | 73.28 | 161.17 | 89.08 | 73.28 | 74.83 | 170.02 |
+| 2 | 83.23 | 70.53 | 74.60 | 174.51 | 88.97 | 74.60 | 73.61 | 170.02 |
+| 3 | 82.82 | 70.17 | 74.16 | 168.50 | 88.82 | 74.16 | 73.65 | 170.02 |
+| 4 | 85.00 | 80.68 | 86.40 | 114.08 | 85.21 | 86.40 | 86.11 | 170.03 |
+| 5 | 86.19 | 82.31 | 88.35 | 108.15 | 84.75 | 88.35 | 90.03 | 230.05 |
+| 6 | 86.41 | 82.58 | 88.87 | 109.15 | 85.11 | 88.87 | 88.39 | 170.02 |
+| 7 | 86.47 | 82.09 | 88.62 | 175.38 | 85.41 | 88.62 | 88.91 | 220.05 |
+
+The fine series starts at 2026-12-18T12:20:45Z and ends at 2026-12-18T19:28:08Z. Each sample is weighted by the elapsed interval until the next sample. Exclude gaps above 30 seconds from rolling windows. The largest raw fine interval was 20.39 seconds. The combined series used 1 additional device observations. Its largest interval was 20.39 seconds. The independent one-second and ten-second estimates are also shown without substitution. An unavailable hour is marked with a dash. The table lists gaps over three seconds in the fine series and over thirty seconds in the standard series, with the number and range of readings strictly inside each interval on the same device. Simultaneous readings at an endpoint are excluded.
+
+| Stream | GPU | Last UTC | Next UTC | Gap s | Other stream | Interior readings | Min–max % |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| fine | 1 | 2026-12-18T19:00:26.068Z | 2026-12-18T19:00:46.463Z | 20.395 | standard | 0 | – |
+| fine | 2 | 2026-12-18T19:00:26.068Z | 2026-12-18T19:00:46.463Z | 20.395 | standard | 0 | – |
+| fine | 3 | 2026-12-18T19:00:26.068Z | 2026-12-18T19:00:46.463Z | 20.395 | standard | 0 | – |
+| fine | 4 | 2026-12-18T19:00:26.068Z | 2026-12-18T19:00:46.463Z | 20.395 | standard | 0 | – |
+| fine | 5 | 2026-12-18T19:00:26.068Z | 2026-12-18T19:00:46.463Z | 20.395 | standard | 0 | – |
+| fine | 6 | 2026-12-18T19:00:26.068Z | 2026-12-18T19:00:46.463Z | 20.395 | standard | 0 | – |
+| fine | 7 | 2026-12-18T19:00:26.068Z | 2026-12-18T19:00:46.463Z | 20.395 | standard | 0 | – |
+| fine | 0 | 2026-12-18T19:00:27.068Z | 2026-12-18T19:00:47.463Z | 20.395 | standard | 1 | 0–0 |
+
+Hardware activity does not measure model throughput or clinical quality.
+
+The raw counters remain local. The aggregate SHA-256 is 9383f35d06289b70b88e06112534204c7eb72e9c640217a793be6f7e97d08eb2.

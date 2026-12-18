@@ -131,3 +131,7 @@ The new prefix matches the planned order through update 1400. In the last 100 up
 ## Audit eight-card utilization through 2026-12-18T19:26Z · 2026-12-18T19:26:47Z
 
 On all eight cards the latest time-weighted hour spans 71.69–89.57% utilization. The longest sampled interval continuously below 70% on any card was 175.38 s. The lowest complete rolling hour since TASK-011 monitoring began was 68.72%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 517.40 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-011_gpu.md).
+
+## Correct the device attribution in the GPU sampling gap table · 2026-12-18T19:28:09Z
+
+The 19:26 UTC gap table counted all eight fallback readings inside the interval for GPU 0. Only the reading on GPU 0 fell strictly inside the gap of its own device. The other seven shared an endpoint with the primary stream. The utilization calculation already used each device's timestamps separately. The reported utilization estimates stand. The table below corrects the event count by device. It preserves all raw measurements. [Details](TASK-011_gpu.md).
