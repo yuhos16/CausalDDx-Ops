@@ -219,3 +219,7 @@ We decomposed the existing direct validation answers after observing a differenc
 ## Specify image exclusion and historical vote sensitivity checks · 2026-12-18T22:53:17Z
 
 The first extended clinical job is generating answers. No extended endpoints have entered the ledger. The original 600-update results and development choices are known. These exploratory checks will quantify how the locked contrasts depend on previously flagged images and the historical blind voting weights. The official estimates remain primary. No update, prompt, coefficient, checkpoint or decision rule can be chosen by these comparisons. [Details](TASK-011_robustness.md).
+
+## Verify q9_outcome_acl_1800_s1200 clinical endpoints · 2026-12-18T23:01:02Z
+
+The Qwen3.5-9B Outcome-GRPO 1200 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-011_scaling_1800.md).
