@@ -107,3 +107,7 @@ In 12,800 free diagnosis replies through update 400, v6 rewarded 694 false posit
 ## Audit eight-card utilization through 2026-12-18T05:17Z · 2026-12-18T05:17:29Z
 
 On all eight cards the latest time-weighted hour spans 83.47–91.72% utilization. The longest sampled interval continuously below 70% on any card was 331.22 s. The lowest complete rolling hour since v6 monitoring began was 74.33%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 0.00 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-008_gpu.md).
+
+## q9_cvc_acl_v6 step=581 elapsed=1.700h · 2026-12-18T05:33:33Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 581/600 updates. Elapsed time is 6118.5 seconds. Training accuracy averaged 82.18%, validity 99.99462% (8 invalid of 148,736) and update time 9.79 seconds. Peak policy allocation was 42.61 GiB. Status RUNNING. [Details](TASK-008_training.md).
