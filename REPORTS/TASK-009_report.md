@@ -157,3 +157,7 @@ The mg4_occlusion_acl_v2 first answer audit measured Joint 0/395 and true presen
 ## Investigate loss of checklist vocabulary in the fixed evidence score · 2026-12-18T09:01:11Z
 
 Strict terminology is a material limitation of Joint. Occlusion supplied three distinct registered names in zero of 395 diagnoses on either backbone. Qwen VALOR also supplied fewer than three in every case, yet all 395 of its unmatched case and name pairs contained a complete checklist phrase inside a longer name. The initial audit covers nine completed policies. The final VALOR run on MedGemma is still in progress. [Details](TASK-009_evidence_names.md).
+
+## mg4_valor_acl_v2 step=200 elapsed=0.418h · 2026-12-18T09:16:57Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 200/600 updates. Elapsed time is 1504.0 seconds. Training accuracy averaged 76.36%, validity 99.99414% (3 invalid of 51,200) and update time 6.34 seconds. Peak policy allocation was 33.36 GiB. Status RUNNING. [Details](TASK-009_mg4_baselines.md).

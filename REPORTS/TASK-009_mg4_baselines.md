@@ -436,3 +436,11 @@ The sensitivity difference between V–VI and the disjoint I–IV group changed 
 The sensitivity difference between V–VI and the disjoint I–IV group changed by +10.57 [-3.91, +24.95] points.
 
 All 39,151 question IDs and prompt hashes matched within the backbone. Every invalid primary response remains a failure. The paired 10,000-replicate percentile intervals use seed 2027 and the same units as TASK-004. Derm7pt diagnosis and free traces resample cases within diagnostic classes. The checklist clusters criteria by case. SkinCon groups by image content, Fitzpatrick17k by the recorded group and IU-Xray by study. The detailed DDI analysis holds tone and class counts fixed. The primary DDI intervals resample the original cases. Descriptive intervals do not adjust for multiple comparisons or training seeds. Archive digest 3db5e0d4982da6c41539a38fc9afa96904b5f70c895e4a50080abeb76f471f0a.
+
+## mg4_valor_acl_v2 step=200 elapsed=0.418h · 2026-12-18T09:16:57Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 200/600 updates. Elapsed time is 1504.0 seconds. Training accuracy averaged 76.36%, validity 99.99414% (3 invalid of 51,200) and update time 6.34 seconds. Peak policy allocation was 33.36 GiB. Status RUNNING.
+
+The order digest is 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. The adapter digest is 79cd869f072c5b1140967b4ece13de9e1afc73fb5956f27a0839b4277757046e. Full checkpoint SHA-256 541aed48ff7394dafd7bf96083fb6faa546eb9637a8847fc82250ddab035a4d1 across 17 files and 2,297,606,672 bytes. Local checkpoint /225045038/CausalDDx/checkpoints/mg4_valor_acl_v2/step_0000200.
+
+After whole-case exclusions, development positive F1 and specificity are 87.14% and 87.73% on 301 SkinCon decisions and 49.57% and 89.34% on 1,267 checklist decisions. The terminal step is fixed.
