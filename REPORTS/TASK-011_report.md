@@ -11,3 +11,7 @@ Registered the four-plus-four guard for q9_outcome_acl_1800. All 13 checkpoint f
 ## q9_outcome_acl_1800 step=603 additional=768 responses · 2026-12-18T12:24:36Z
 
 The new prefix matches the planned order through update 603. In the last 3 updates, mean training accuracy was 82.943%, valid generations 100.000% and step time 8.295 s. On screened development the direct checklist measured positive F1 65.000% and negative specificity 89.882%. SkinCon measured 87.857% and 88.344%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
+
+## Register paired changes in the training-budget gap before clinical generation · 2026-12-18T12:40:55Z
+
+The fixed 600, 1,200 and 1,800 step evaluations allow us to ask whether longer training changes the gap between CausalDDx and Outcome-GRPO. For each backbone, estimate the change in each clinical endpoint from 600 to each later budget for CausalDDx and for Outcome-GRPO. Subtract the latter change from the former on identical cases. This is a contrast of the original endpoints. It cannot select a policy, alter any inference weight or add a leaderboard row. [Details](TASK-011_scaling_1800.md).
