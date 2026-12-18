@@ -59,3 +59,7 @@ Collect mandatory clinical trajectories at 1,200 and 1,800 updates for all four 
 Before clinical generation we will describe how stable the locked budget choice is to sampling variation. We will draw 10,000 paired development resamples with seed 2027, independently within each of the two domains. All seven checklist answers for a lesion stay together. We will count exact ties for first place, wins after the registered tie rule and mean differences from 600 both on each draw and on cases omitted from it. The latter is a diagnostic of selection sensitivity within the original development set. No result can change the registered checkpoints.
 
 Source fbe8e808cfca7acc58c8583b4b7e4616fee172b3. Tests passed {'derm7pt_acl_v1': 834, 'derm7pt_v1': 833, 'train_filtered_v1': 833, 'original': 833}. Initial ledger SHA-256 7e32c63a1b3150c7a423df18780c452f01020d2bc0dfd4b862dc2a9d5093c990. All previous 968 rows are preserved.
+
+## Start q9_outcome_acl_1800 from the independent terminal copy · 2026-12-18T12:20:53Z
+
+Registered the four-plus-four guard for q9_outcome_acl_1800. All 13 checkpoint files were copied without shared inodes and compared to q9_outcome_acl_v2. The optimizer partitions and RNG archives were checked separately. The guard limits the job to 70 hours. The first post-boundary checkpoint at 603 must verify live optimizer, RNG and reference replays before the continuation is credited. Seed receipt bef159c3d5555bd73034ed61708ba083d062fc330dac41e3c4daa4a070731208.
