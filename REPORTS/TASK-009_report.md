@@ -165,3 +165,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Match the saved adapters to the underlying optimizer partitions · 2026-12-18T09:17:19Z
 
 We reconstructed 354,811,904 FP32 master values across 2,416 LoRA factors from 24 ZeRO-2 partitions. All rounded BF16 bits matched the six exported adapters. All 24 AdamW states reloaded on CPU at their stored steps. We read only completed snapshots, including step 200 from the active control, and left training unchanged. [Details](TASK-009_partition_replay.md).
+
+## Audit eight-card utilization through 2026-12-18T09:19Z · 2026-12-18T09:19:59Z
+
+On all eight cards the latest time-weighted hour spans 62.73–76.23% utilization. The longest sampled interval continuously below 70% on any card was 239.77 s. The lowest complete rolling hour since TASK-009 monitoring began was 56.54%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 7789.29 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-009_gpu.md).
