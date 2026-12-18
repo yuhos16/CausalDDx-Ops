@@ -466,3 +466,81 @@ After whole-case exclusions, development positive F1 and specificity are 87.36% 
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately.
 
 The 70-hour guard is d7_clinical_mg4_valor_acl_v2. Adapter SHA-256 is f938a8375b5bb373c12d0bac5311957e1f4289a15eda8156f76cb5e1715f4809.
+
+## Audit training and development decisions for mg4_valor_acl_v2 · 2026-12-18T09:56:40Z
+
+Reconstructed the training schedule for mg4_valor_acl_v2. All 600 batches match MedGemma Outcome by prompt digest. The run produced 153,600 responses to 19,200 prompts, with 8,726,278 generated tokens and 2 capped responses. The initial adapter SHA-256 was 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Peak policy allocation was 33.44 GiB. The maximum absolute error across explicit reference replay checks was 0. Mean update time was 5.87 s.
+
+The frozen DermLIP expert scored 144,000 dermatology responses. A count check on each of 600 batches confirmed that the remaining 9,600 IU-Xray responses used only the outcome and format terms. The proxy weight was 0.5. Expert weights SHA-256 c01315cc8bda77decb7bfaaafaf4668979d065d0ded33c1cb42108cd8d56fedf.
+
+### Screened development monitoring
+
+| Panel | Step | Cases | Questions | Invalid | Acc % | Pos F1 % | Neg Spec % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SkinCon | 0 | 301 | 301 | 0 | 88.04 | 87.14 | 87.73 |
+| SkinCon | 3 | 301 | 301 | 0 | 88.37 | 87.54 | 87.73 |
+| SkinCon | 200 | 301 | 301 | 0 | 88.04 | 87.14 | 87.73 |
+| SkinCon | 400 | 301 | 301 | 0 | 88.70 | 87.86 | 88.34 |
+| SkinCon | 600 | 301 | 301 | 0 | 88.37 | 87.36 | 88.96 |
+| Derm7pt | 0 | 181 | 1267 | 0 | 76.95 | 45.93 | 91.60 |
+| Derm7pt | 3 | 181 | 1267 | 0 | 76.56 | 45.70 | 90.96 |
+| Derm7pt | 200 | 181 | 1267 | 0 | 76.87 | 49.57 | 89.34 |
+| Derm7pt | 400 | 181 | 1267 | 0 | 77.19 | 51.43 | 88.81 |
+| Derm7pt | 600 | 181 | 1267 | 0 | 78.22 | 50.36 | 91.60 |
+
+The 600-update endpoint was fixed. The following changes are percentage points with 95% intervals from the same 10,000 paired case draws per panel. Initial denotes development decisions before the first update of this control.
+
+| Panel | Reference | Acc | Pos F1 | Neg Spec |
+| --- | --- | ---: | ---: | ---: |
+| SkinCon | initial | +0.33 [-1.00, +1.66] | +0.22 [-1.40, +1.85] | +1.23 [+0.00, +3.14] |
+| SkinCon | mg4_outcome_acl_v2 | +0.00 [-1.00, +1.00] | +0.00 [-1.21, +1.21] | +0.00 [+0.00, +0.00] |
+| SkinCon | mg4_cvc_acl_v4 | -0.33 [-1.99, +1.00] | -0.58 [-2.33, +0.97] | +1.23 [+0.00, +3.14] |
+| Derm7pt | initial | +1.26 [-0.39, +2.92] | +4.43 [-0.07, +9.49] | +0.00 [-1.64, +1.59] |
+| Derm7pt | mg4_outcome_acl_v2 | +1.03 [-0.47, +2.45] | -1.87 [-5.42, +1.61] | +3.34 [+2.03, +4.73] |
+| Derm7pt | mg4_cvc_acl_v4 | +1.03 [-0.32, +2.37] | +0.80 [-2.92, +4.66] | +1.61 [+0.43, +2.83] |
+
+The complete SkinCon archive covers 323 decisions with SHA-256 93bde6d9a8cbdb1befcc21418e70245ee9c70a4d8f5ec2b97898219d56919233. Only the 301 eligible decisions enter the rates and paired analysis. Their separate digest is 8345b13eb6bf070d0065fc6c622e26e42144d6af48f6e01d27e991f42ad5ae4f. Both independent paths agree on the screened membership, decisions, positive and invalid counts and all three rates.
+
+### First-answer validity including intermediate wall-clock saves
+
+All recorded direct checklist invalid rates were below one percent. The last measurement is 0/1,267 across 0/181 development cases. Each first failure stays an error in its reference class. The separately monitored SkinCon panel has 0/301 invalid decisions. The fixed step-600 clinical protocol is unchanged.
+
+| Step | Invalid | Cases | On positive | On negative | Distinct criteria | Same question again | Same case again | Ranks 0–3 | SkinCon invalid | New training draws | Invalid draws | At cap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | 0 | 0 | 0 |
+| 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | 768 | 0 | 0 |
+| 200 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | 50432 | 3 | 1 |
+| 400 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | 51200 | 4 | 1 |
+| 600 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | 51200 | 4 | 0 |
+
+The recurrence columns refer to the immediately preceding saved development assessment. Each of the last three counts covers only the training segment since that assessment. Hitting the training length cap and failing to parse on development are separate events. Only decisions were retained for validation. The output text responsible for each validation failure cannot be recovered from that record.
+
+Audit digest 89227caa687d6d08e0c4753cb30928eae0483e13571e759b30c51dd16c6122dd. Full validity record digest 1be486ea9c4ceea9ccec94dee5ad9573fa0743408012b9f81586db857a3dc3dd.
+
+### Optimizer and objective stability
+
+The highest sampled KL term in updates 1–600 occurred at 525. Its value was 0.13259089, compared with the median of 0.0253501 and empirical 99th percentile of 0.0766175. 0 updates exceeded one, 0 exceeded ten. All logged statistics checked were finite. No step was removed or repeated. A large estimate can dominate the mean even when median values stay small.
+
+The ZeRO-2 shards at 400 and 600 record a clipping threshold of 1.0. The log reports the global gradient norm before clipping. The optimizer checked at each listed checkpoint contains four consistent steps, finite master weights and finite AdamW moments. Across these updates 1 norms exceeded 1. The PPO clip fraction is a separate token-ratio statistic. The KL statistic averages exp(reference log probability − policy log probability) minus one minus that difference over tokens, then over responses. The objective multiplies this term by 0.02. The aggregates cannot identify which tokens caused the peak or establish that clipping eliminated its effect.
+
+The first five rows are ranked by KL. The next 10 rows follow its peak in time. They can overlap the first five rows.
+
+| Step | KL estimate | Loss | Global norm | PPO clip fraction | Mean abs log probability gap | Valid fraction | Length cap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 525 | 0.13259089 | 0.00289401342 | 0.679244697 | 0.00136966724 | 0.0015101328 | 1 | 0 |
+| 471 | 0.091026634 | 0.00186926685 | 0.259088457 | 0.00106999849 | 0.00124679902 | 1 | 0 |
+| 533 | 0.0845201537 | 0.00180017133 | 0.202426478 | 0.000955059077 | 0.00113183726 | 1 | 0 |
+| 319 | 0.0803104416 | 0.00161426445 | 0.195089802 | 0.000342825078 | 0.00118184928 | 1 | 0 |
+| 347 | 0.0782993436 | 0.00160101289 | 0.296590805 | 0.000336336147 | 0.00121512113 | 1 | 0 |
+| 526 | 0.0239912458 | 0.000449773681 | 0.134468421 | 0.00140346936 | 0.00142738642 | 1 | 0 |
+| 527 | 0.0323555917 | 0.000734578178 | 0.186349511 | 0.00157351722 | 0.00165903871 | 1 | 0 |
+| 528 | 0.0367382616 | 0.000865655136 | 0.163761482 | 0.00151088822 | 0.00156268326 | 1 | 0 |
+| 529 | 0.0181638766 | 0.00040938516 | 0.151540235 | 0.000919203507 | 0.00100153685 | 1 | 0 |
+| 530 | 0.0256319717 | 0.000594744401 | 0.145021304 | 0.00145501154 | 0.00126452139 | 1 | 0 |
+| 531 | 0.0293796267 | 0.000539800618 | 0.155508906 | 0.000741345866 | 0.00123892305 | 1 | 0 |
+| 532 | 0.0329318941 | 0.000648827408 | 0.171537742 | 0.00103679334 | 0.00135160564 | 1 | 0 |
+| 533 | 0.0845201537 | 0.00180017133 | 0.202426478 | 0.000955059077 | 0.00113183726 | 1 | 0 |
+| 534 | 0.0279409736 | 0.000478780101 | 0.15627858 | 0.00112074753 | 0.00119092222 | 1 | 0 |
+| 535 | 0.0371735282 | 0.000861488283 | 0.156769931 | 0.000787106925 | 0.00111502316 | 1 | 0 |
+
+The immutable training prefix SHA-256 is aa220ad7e8766d50e5f4a844f55fd2311c6986742d71eb6f8f4c2137fb16c0dd. Clipping implementation SHA-256 is e6c4be8e272c4cb6aa23c5ad9d10b3253749664bd7d3e2ca9a804417363d6793. Audit SHA-256 is 67e1580cdcfa382c37651c3f0f7bef8f92dc8f7fd90df1c8a70e98dc6f149edd.
