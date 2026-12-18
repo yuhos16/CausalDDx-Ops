@@ -213,3 +213,7 @@ Audited 391,510 first structured answers from ten fixed policies across seven ta
 ## Compare Occlusion and VALOR with paired resampling across families · 2026-12-18T10:12:24Z
 
 On MedGemma, Occlusion had lower negative specificity in 3/4 primary comparisons with Outcome and v4 across the Derm7pt checklist and SkinCon. The paired 95% interval was entirely negative in 2/4 and entirely positive in 1/4. On Qwen the corresponding counts were 4/4, 4/4 and 0/4. In 2/4 comparisons the intervals were entirely below zero for both families. [Details](TASK-009_mg4_baselines.md).
+
+## Separate shared attention from edit effects on 30678 spatial queries · 2026-12-18T10:19:12Z
+
+Original attention agreed exactly for removal and injection on all 30,678 model-query pairs. On 12,574 VGMED region questions the pointing hit rates versus image center were q9 14.12 versus 19.80% and mg4 10.63 versus 19.80%. Derm7pt has no reference lesion mask. Its labeled strata describe where the editor reads when a finding is present or absent. Only VGMED has independent spatial annotations here. [Details](TASK-009_grounding_maps.md).
