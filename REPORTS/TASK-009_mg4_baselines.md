@@ -107,3 +107,9 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 The order digest is 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. The adapter digest is f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98. Full checkpoint SHA-256 142075973e17ecbc792b803ffb7c9bfc697d5483972f504eb42a581bcc487cef across 13 files and 2,296,899,452 bytes. Local checkpoint /225045038/CausalDDx/checkpoints/mg4_occlusion_acl_v2/step_0000600.
 
 After whole-case exclusions, development positive F1 and specificity are 85.92% and 87.73% on 301 SkinCon decisions and 44.25% and 89.02% on 1,267 checklist decisions. The terminal step is fixed.
+
+## Start mg4_occlusion_acl_v2 clinical evaluation · 2026-12-18T08:34:08Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately.
+
+The 70-hour guard is d7_clinical_mg4_occlusion_acl_v2. Adapter SHA-256 is f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98.
