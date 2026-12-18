@@ -17,3 +17,7 @@ The 70-hour guard registered q9_cvc_noflip_acl_v4 at 2026-12-18T10:21:01.128860+
 ## q9_cvc_noflip_acl_v4 step=3 elapsed=0.066h · 2026-12-18T10:25:23Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 3/600 updates. Elapsed time is 236.0 seconds. Training accuracy averaged 80.73%, validity 100.00000% (0 invalid of 768) and update time 13.28 seconds. Peak policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-010_ablation_noflip.md).
+
+## Count 3217 gates that disappear under tied terminal credit on fixed draws · 2026-12-18T10:35:47Z
+
+At least 3,217 of 7,555 logged gate events (42.58%) in full Qwen training disappear when the flip term alone is set to zero on those same draws. The gate remains enabled in this calculation. The two prior runs are complete. The new arm is shown only through its first three verified updates. This exploratory lower bound uses training receipts only. [Details](TASK-010_flip_gating.md).
