@@ -225,3 +225,148 @@ On all eight cards the latest time-weighted hour spans 58.10–64.03% utilizatio
 ## Reconcile GPU time for verification, training, evaluations and spatial maps · 2026-12-18T10:19:47Z
 
 The paired verifier study used 5.893 GPU-hours. The matched MedGemma training and clinical evaluations used 27.623 GPU-hours, and collection of the spatial maps used 0.272 GPU-hours. Total allocation was 33.788 GPU-hours on eight cards, with another 301.7 wall seconds between guards. The least-covered job and device had 100.000% of its time sampled. [Details](TASK-009_compute.md).
+
+## Close 137520 verifier assertions, both MedGemma controls and the map study · 2026-12-18T10:20:02Z
+
+The paired benchmark covered 137,520 assertions. A truthful absent finding had a nonpositive mean full V-PMI score in 4/6 model-by-dataset panels. Raw CVC gave a higher absent AUC in 4/6. The corresponding interval excluded zero in its favor in 3/6. Both matched MedGemma control policies completed 600 updates and all clinical evaluations. The localization study covered 30,678 model-query pairs. At fixed input and concept the unedited attention maps agreed exactly across signs.
+
+### Assertion verification
+
+Full V-PMI compares the same observation under the real and gray image. The raw and centered CVC margins use fixed Stage 1 editors and SFT references. Training data alone determine offsets. The centered MedGemma score is an offline diagnostic because its policy calibration gate failed. Means are in nats and absent AUCs in percent. The [verifier report](TASK-009_prop1_verifier_auc.md) includes both polarities, overall rankings, zero threshold balanced accuracy, uncertainty, ceilings and exclusions.
+
+| Panel | Family | N | True present V-PMI | True absent V-PMI | V-PMI absent AUC | DermLIP absent AUC | Raw absent AUC | Centered absent AUC |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | q9 | 2765 | +1.6218 | -0.0733 | 84.71 | 39.36 | 84.70 | 83.27 |
+| Derm7pt | mg4 | 2765 | +1.7886 | -0.1545 | 81.93 | 39.36 | 76.14 | 77.42 |
+| SkinCon | q9 | 31008 | +3.3726 | -0.0446 | 95.20 | 40.84 | 95.39 | 88.04 |
+| SkinCon | mg4 | 31008 | +0.9907 | -0.0612 | 85.71 | 40.84 | 93.48 | 84.59 |
+| SkinCon seen | q9 | 24548 | +3.3072 | -0.0779 | 96.16 | 42.33 | 96.67 | 89.70 |
+| SkinCon seen | mg4 | 24548 | +0.9705 | +0.0702 | 87.76 | 42.33 | 95.18 | 86.32 |
+| SkinCon unseen | q9 | 6460 | +4.0659 | +0.0758 | 83.45 | 24.34 | 77.25 | 73.93 |
+| SkinCon unseen | mg4 | 6460 | +1.2048 | -0.5362 | 70.95 | 24.34 | 75.40 | 74.28 |
+| IU-Xray | q9 | 607 | +1.2283 | +0.0180 | 90.35 | — | 96.57 | 95.15 |
+| IU-Xray | mg4 | 607 | +0.7215 | +0.0143 | 90.82 | — | 97.76 | 96.42 |
+
+A high blank probability imposes an upper bound on individual log ratios. It does not determine the ordering of correct and incorrect assertions or the effect of group normalization during training. The two SkinCon partitions are nested in the full panel. The three datasets and two backbones do not supply six independent replications.
+
+### Matched MedGemma training and clinical answers
+
+Each control used the same exact 600 batches as Outcome and the locked v4 policy. The primary score uses the first structured answer, including every unparsed case in the denominator. The 1% check applies to each dataset and to the nested DDI V–VI subgroup. The subgroup contributes no additional failures to the total. [The parsing audit](TASK-009_parsing.md) quantifies the maximum possible improvement if every invalid response became correct and every parsed answer stayed fixed. [All results](TASK-009_mg4_baselines.md) include development checks, direct prompts, trace details and DDI skin tone breakdowns.
+
+| Control | Joint / 395 | Joint including positive / 395 | True positive / 699 | Repeat / 395 | Unparsed / 39151 | All below 1% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| occlusion | 0 | 0 | 0 | 33 | 364 | no |
+| valor | 39 | 35 | 370 | 0 | 2 | yes |
+
+The [independent terminology audit](TASK-009_evidence_names.md) shows zero cases meeting the three-name prerequisite for both Occlusion arms and Qwen VALOR. Every one of the 395 unmatched Qwen VALOR pairs contained a complete registered phrase in a longer concept name. The MedGemma CausalDDx policy met the three-name prerequisite in 251 of 395 cases. Joint is sensitive to vocabulary adherence. Its direction must be read alongside true positive coverage and direct checklist results. Unregistered wording alone does not establish that a claim is clinically incorrect.
+
+The Occlusion control showed a large finite sampled KL spike at update 413. All 600 steps remain included. The optimizer shards record a gradient norm limit of 1. The logged gradient norms are pre-clipping. A bounded gradient does not establish that an update had no influence. The training aggregates cannot identify the token-level cause.
+
+| Control | Peak KL step | Peak KL | 99th percentile KL | Updates above 1 | Updates above 10 | Norm at KL peak |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| occlusion | 413 | 6279423.5 | 1.08957 | 29 | 1 | 376192960 |
+| valor | 525 | 0.13259089 | 0.0766175 | 0 | 0 | 0.679244697 |
+
+Point estimates are percentages. The other three columns give paired changes in percentage points and descriptive 95% intervals for seed 2027. Each SFT comparison uses step 2,643 of mg4_sft_acl_v1, evaluated under its identical v2 alias.
+
+| Control | Panel | Measure | Estimate | vs SFT | vs Outcome | vs v4 |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| occlusion | Derm7pt | bacc | 54.32 | +10.36 [+3.76, +16.97] | -1.30 [-7.47, +4.67] | -5.56 [-11.34, -0.09] |
+| occlusion | Derm7pt | macro f1 | 53.11 | +14.98 [+7.86, +21.72] | -1.29 [-7.42, +4.43] | -4.13 [-10.19, +1.91] |
+| occlusion | Derm7pt | mal sens | 50.50 | +27.72 [+19.80, +36.63] | -1.98 [-7.92, +2.97] | -6.93 [-12.87, -1.98] |
+| occlusion | Derm7pt findings | pos f1 | 47.98 | -0.61 [-3.20, +2.01] | -6.28 [-8.97, -3.71] | -4.41 [-6.80, -2.05] |
+| occlusion | Derm7pt findings | neg spec | 91.05 | -2.52 [-3.76, -1.33] | -0.15 [-1.40, +1.06] | -1.60 [-2.73, -0.53] |
+| occlusion | SkinCon | pos f1 | 57.12 | +0.52 [-0.60, +1.54] | -2.85 [-3.91, -1.89] | +7.30 [+6.12, +8.40] |
+| occlusion | SkinCon | neg spec | 92.90 | +0.56 [+0.24, +0.83] | -0.65 [-0.94, -0.39] | +3.67 [+3.31, +4.00] |
+| occlusion | DDI | bacc | 61.83 | +2.59 [-1.80, +7.14] | -0.14 [-3.97, +3.63] | -2.36 [-6.23, +1.45] |
+| occlusion | DDI-V-VI | mal sens | 33.33 | -20.83 [-36.17, -5.56] | -4.17 [-16.07, +7.27] | +0.00 [-11.63, +11.76] |
+| occlusion | Fitzpatrick17k | bacc | 72.87 | +0.50 [-1.10, +2.13] | -3.90 [-5.22, -2.59] | -3.67 [-4.94, -2.41] |
+| occlusion | MedThinkVQA | acc | 43.89 | -0.28 [-2.64, +2.08] | -0.42 [-2.64, +1.81] | -0.56 [-2.78, +1.67] |
+| occlusion | IU-Xray | pos f1 | 82.61 | -2.50 [-8.10, +2.19] | -0.72 [-6.54, +4.91] | -0.72 [-6.54, +4.91] |
+| occlusion | IU-Xray | neg spec | 99.46 | +0.00 [+0.00, +0.00] | +0.36 [+0.00, +0.91] | +0.36 [+0.00, +0.91] |
+| valor | Derm7pt | bacc | 58.73 | +14.78 [+8.55, +21.15] | +3.11 [-2.80, +8.99] | -1.15 [-5.87, +3.22] |
+| valor | Derm7pt | macro f1 | 54.99 | +16.85 [+10.42, +23.70] | +0.58 [-5.33, +6.36] | -2.25 [-7.63, +2.95] |
+| valor | Derm7pt | mal sens | 61.39 | +38.61 [+29.70, +47.52] | +8.91 [+1.98, +15.84] | +3.96 [-2.97, +10.89] |
+| valor | Derm7pt findings | pos f1 | 50.54 | +1.95 [-0.86, +4.86] | -3.72 [-6.20, -1.37] | -1.84 [-4.35, +0.66] |
+| valor | Derm7pt findings | neg spec | 93.76 | +0.19 [-0.79, +1.17] | +2.57 [+1.74, +3.46] | +1.11 [+0.24, +2.02] |
+| valor | SkinCon | pos f1 | 59.68 | +3.08 [+2.39, +3.75] | -0.29 [-0.83, +0.25] | +9.86 [+9.10, +10.62] |
+| valor | SkinCon | neg spec | 93.30 | +0.96 [+0.77, +1.14] | -0.25 [-0.38, -0.11] | +4.07 [+3.82, +4.31] |
+| valor | DDI | bacc | 66.40 | +7.17 [+2.49, +11.74] | +4.43 [+0.99, +7.92] | +2.22 [-1.20, +5.63] |
+| valor | DDI-V-VI | mal sens | 39.58 | -14.58 [-28.57, +0.00] | +2.08 [-10.26, +14.63] | +6.25 [-4.26, +17.31] |
+| valor | Fitzpatrick17k | bacc | 74.73 | +2.37 [+0.82, +3.91] | -2.03 [-3.26, -0.85] | -1.80 [-3.01, -0.60] |
+| valor | MedThinkVQA | acc | 44.03 | -0.14 [-2.36, +2.08] | -0.28 [-2.08, +1.53] | -0.42 [-2.64, +1.81] |
+| valor | IU-Xray | pos f1 | 85.42 | +0.31 [-2.65, +3.46] | +2.08 [+0.00, +5.76] | +2.08 [+0.00, +5.76] |
+| valor | IU-Xray | neg spec | 99.28 | -0.18 [-0.55, +0.00] | +0.18 [+0.00, +0.55] | +0.18 [+0.00, +0.55] |
+
+### Diagnostics on generated training observations
+
+[The saved response audit](TASK-009_training_responses.md) replays 6,144 training draws across eight matched policies. At update 401, the average V-PMI of negative MedGemma Occlusion claims was 16.8861 nats. Tokens overlapping the concept name contributed 15.2426 nats and the polarity field contributed -0.0479. Only five of the 101 negative claims in that batch had matching explicit annotations and 66 names lacked a training vocabulary match. The V-PMI average of the five matching claims was -0.1754. This exploratory comparison concerns three saved batches. It cannot establish the truth of unmatched claims or attribute any clinical effect to the reward composition.
+
+### Does Occlusion reduce negative specificity on both backbones?
+
+MedGemma Occlusion was lower in 3/4 comparisons and the corresponding paired interval was fully negative in 2/4. Both families had fully negative intervals in 2/4. The final column uses the MedGemma change minus the Qwen change with common case draws. Values are percentage points.
+
+| Panel | Reference | Qwen change | MedGemma change | Interaction |
+| --- | --- | ---: | ---: | ---: |
+| Derm7pt | outcome | -7.12 [-8.45, -5.83] | -0.15 [-1.40, +1.06] | +6.97 [+5.18, +8.75] |
+| Derm7pt | v4 | -11.33 [-12.91, -9.79] | -1.60 [-2.73, -0.53] | +9.73 [+7.88, +11.60] |
+| SkinCon | outcome | -2.34 [-2.53, -2.15] | -0.65 [-0.94, -0.39] | +1.69 [+1.36, +1.99] |
+| SkinCon | v4 | -2.28 [-2.47, -2.09] | +3.67 [+3.31, +4.00] | +5.94 [+5.55, +6.31] |
+
+### Grounding and verification
+
+The [spatial audit](TASK-009_grounding_maps.md) compares localization with center and full-frame controls, alongside the change caused by rotating the query. It includes exact VGMED masks when verified, Derm7pt concentration by finding, and the two post-edit maps. Derm7pt provides no reference lesion mask. Its image-derived proxy remains separate from annotated region scores. The two strata of Derm7pt change the concept or case as well as the annotation.
+
+| Family | Pointing % | Center % | IoU % | Full frame % | Mask excess pp | Present top 10% | Absent top 10% | Mixed cases |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9 | 14.12 | 19.80 | 6.09 | 4.80 | 2.65 | 97.73 | 96.99 | 271 |
+| mg4 | 10.63 | 19.80 | 7.35 | 4.80 | -5.07 | 45.46 | 41.07 | 271 |
+
+### Reproducibility and local figure manifest
+
+The 50 verified rows preserve all 893 previous rows. The new leaderboard SHA-256 is 04565fb04813f59b927fb5133a7c79daaeffb1a9bb2adf8c93277ac4c46ed501. The original prefix digest is bf4fa4a7cfc10337b277fe29269c89353bbcaefb7cb090db8cf15d0938a88c2d. Reopened 10 complete training snapshots with 162 files and 22,977,364,381 bytes. See the [partition replay](TASK-009_partition_replay.md) for the four source policies and both control snapshots. For every snapshot in this study we independently reconstructed all 59,604,992 parameters in 476 factors from the four FP32 master partitions. Two factors crossed rank boundaries. Every bit of the exported BF16 factors matched after rounding. AdamW reloaded all four groups of moments on CPU without changing the clock, values or settings. The partition checker has SHA-256 f523becd132240880372fb32b26881faa663eaaaea43594cd75e563d92637605. Replayed 307,200 training responses, 156,604 original generations, 366 conditional retries and 790 structured diagnosis traces. Seven eight-card stages took 33.788 allocated GPU-hours. See the [resource accounting](TASK-009_compute.md) and [utilization report](TASK-009_gpu.md). Prediction source 94bf4a20ce70bc6ee8d3104ce1f38dbb9cd9d4a8. The second arithmetic check reproduced 304 points and 30 paired intervals from the same sealed predictions. Its program digest is 5cf159b5c186030c727f0ca9a0d3ec6ed8b6432f8baa0d4e78f79fb1abd1c222. Prompt order 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5.
+
+Validation used these four data configurations.
+
+| Cohort | Tests passed | Warnings |
+| --- | ---: | ---: |
+| derm7pt_acl_v1 | 666 | 5 |
+| derm7pt_v1 | 666 | 5 |
+| train_filtered_v1 | 666 | 5 |
+| original | 666 | 5 |
+
+The SHA-256 list includes Figure 3, the five spatial PDFs, their JSON manifest and their source records. The restricted photo review stays on the server. No image, figure or model artifact is included in Git.
+
+| Local path | SHA-256 |
+| --- | ---: |
+| outputs/story/invalid_ceiling.json | 2f511d0b3cb01acb80854fe23c30b1ff27e3c216a491f5ea6cc243a4447c7df7 |
+| outputs/story/names_prefix.json | b0445c968aca092d2924498c738e023336d96991ded09e9f347174408167de07 |
+| outputs/story/names_final.json | 3cb8cb58a08a9137e170c4751d3619b9f79509e25bbaf44f5b832a075b6522f3 |
+| outputs/story/master_replay.json | 947f3946e5c8f078675297e51be869d5418173cf2fc168b9f6b1c5f272ec5697 |
+| outputs/story/response_prefix.json | 151048812467a5c54aa963409a499210744939cf3725f13802134045def8a7a7 |
+| outputs/story/response_audit.json | b9919bba0c213bdc9093897076e3f02c905b303089a88dc6ae641d7fb0b49901 |
+| outputs/story/resources.json | c6da5da279072a470da5a6c06bd24fc870a60d19573e2b9d74320ad45b3b4a1a |
+| outputs/story/gpu_summary.json | 6e3af7cecf562689fc2de9854771a2191d9f072b664559779b12c782d6a633e0 |
+| outputs/story/ledger.json | 3e2903c480b98160f58125f17672c725319e4a9e8f0cdbaf166b881f6ed3351b |
+| outputs/story/checkpoint_inventory.json | 6f46cea418e4551fb3bbd58a8ae9b060b0b5506c9f5f594e8972049c86c17cc6 |
+| outputs/prop1/sealed.json | cbd4a9f1dd368c0875606aede59750011c300c2d9baf9d23928b2160fc981836 |
+| outputs/prop1/summary.json | 56729f3aa588c6d906f7c97a78e3c46d3f036a4df5bff78605ec0f17c685786c |
+| outputs/story/specificity.json | 03e4c24fd843779abf45a5e46242f387626c4453b161147e50e46b6b8b08e613 |
+| outputs/paper/fig3_prop1_verifier_auc.pdf | cb464f64322eb2e301e45a83faa5a1abf5aed43045e8d2258d4fb8b7a6b1eeff |
+| outputs/paper/fig4_grounding_maps/manifest.json | 018a8eea558b009e634a449f0d62bb05baf8cd5b5f391e96f14d104db6f89e25 |
+| outputs/story/spatial/sealed.json | 45c634bcea4a426402c7eaf838e4f92adda12266d62d444ae958f52e94c1425d |
+| outputs/story/spatial/summary.json | d081ca9c23653dc4822e4a34aaa0b53693e34c3a51d812b1f4e83c213fd5ac1d |
+| outputs/story/spatial/examples.json | 03e0d35b81e1fca6a0b425e7856ac7dff168103603678c0a2f33d882909acc98 |
+| outputs/story/spatial/display.json | cf087ed725ad1674fb625c406131af09284eac06ac0bc655a1a90569edbf69a7 |
+| outputs/story/spatial/figure_manifest.json | e04ca704da452ddcb62e8858c428a3cbc940323d805feb0cbb6969d3cd7bd438 |
+| outputs/paper/fig4_grounding_maps/fig4_checklist_atlas.pdf | 4a270bd87821c689a8467ec335c084b4ac0ea845aa7c7d4c540e38522e184a2c |
+| outputs/paper/fig4_grounding_maps/fig4_direction_contrasts.pdf | c88a3a855efe68baedb9e1fe8f07a91251db550cac5e7b5d4739e02e9672bdb4 |
+| outputs/paper/fig4_grounding_maps/fig4_grounding_maps.pdf | dc8fa9a1df281c59f1548250bb704a95be6be97e5d281d76cdb1da4c784bc0a8 |
+| outputs/paper/fig4_grounding_maps/fig4_vgmed_reference.pdf | 7b3e10087ceb1447bee9924d0cbd8bf46428f42a8568c60afc715afa95bc4a4e |
+| outputs/story/spatial/restricted/local_review_restricted.pdf | 45376cb28b13d8e5844e419eebe0e3f9bc1bb10eeb3f81d1628bf097464f2e92 |
+| outputs/story/clinical/mg4_occlusion_acl_v2.json | 3db5e0d4982da6c41539a38fc9afa96904b5f70c895e4a50080abeb76f471f0a |
+| outputs/story/clinical/mg4_occlusion_acl_v2_joint_detail.json | daf1cc171c403eba07f96bffdc396169c45b91da80bd5811dc2bcf8e6e34f6aa |
+| outputs/story/train/mg4_occlusion_acl_v2.json | f8e0825860c4b2af227b80d0097d1b2819e68f3836630c6066622428800837f5 |
+| outputs/story/clinical/mg4_valor_acl_v2.json | ee067766ad83d2e7c437eddc1ad0220950ea610f1b15d871c79380dd3913f96d |
+| outputs/story/clinical/mg4_valor_acl_v2_joint_detail.json | a16e1c42af4fb9865ad177a24dd937f1d85512a85ac036346bb5cda2e717db81 |
+| outputs/story/train/mg4_valor_acl_v2.json | 89227caa687d6d08e0c4753cb30928eae0483e13571e759b30c51dd16c6122dd |
