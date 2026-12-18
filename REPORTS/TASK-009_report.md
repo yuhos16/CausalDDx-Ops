@@ -57,3 +57,7 @@ The direct user instruction forbids committing images. The supplied Derm7pt READ
 ## Seal both verifier archives and pre-existing DermLIP predictions · 2026-12-18T06:40:55Z
 
 Reopened and sealed 160 score shards over 137,520 directed assertions across both reference families. All identity, membership, prompt, input and score digests match. The saved DermLIP prompt pairs cover 33,773 identical dermatology questions. There is no dermatology proxy score for IU-Xray. The prediction certificate SHA-256 is cbd4a9f1dd368c0875606aede59750011c300c2d9baf9d23928b2160fc981836. [Details](TASK-009_prop1_verifier_auc.md).
+
+## Start mg4_occlusion_acl_v2 · 2026-12-18T06:41:12Z
+
+The 70-hour guard registered mg4_occlusion_acl_v2 at 2026-12-18T06:41:10.779704+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3. [Details](TASK-009_mg4_baselines.md).
