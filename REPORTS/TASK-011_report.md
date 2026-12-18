@@ -15,3 +15,7 @@ The new prefix matches the planned order through update 603. In the last 3 updat
 ## Register paired changes in the training-budget gap before clinical generation · 2026-12-18T12:40:55Z
 
 The fixed 600, 1,200 and 1,800 step evaluations allow us to ask whether longer training changes the gap between CausalDDx and Outcome-GRPO. For each backbone, estimate the change in each clinical endpoint from 600 to each later budget for CausalDDx and for Outcome-GRPO. Subtract the latter change from the former on identical cases. This is a contrast of the original endpoints. It cannot select a policy, alter any inference weight or add a leaderboard row. [Details](TASK-011_scaling_1800.md).
+
+## q9_outcome_acl_1800 step=800 additional=51200 responses · 2026-12-18T12:47:18Z
+
+The new prefix matches the planned order through update 800. In the last 100 updates, mean training accuracy was 85.398%, valid generations 99.996% and step time 6.769 s. On screened development the direct checklist measured positive F1 64.662% and negative specificity 87.944%. SkinCon measured 88.172% and 88.957%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
