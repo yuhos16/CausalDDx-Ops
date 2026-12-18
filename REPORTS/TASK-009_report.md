@@ -221,3 +221,7 @@ Original attention agreed exactly for removal and injection on all 30,678 model-
 ## Audit eight-card utilization through 2026-12-18T10:19Z · 2026-12-18T10:19:41Z
 
 On all eight cards the latest time-weighted hour spans 58.10–64.03% utilization. The longest sampled interval continuously below 70% on any card was 585.58 s. The lowest complete rolling hour since TASK-009 monitoring began was 56.54%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 9740.83 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-009_gpu.md).
+
+## Reconcile GPU time for verification, training, evaluations and spatial maps · 2026-12-18T10:19:47Z
+
+The paired verifier study used 5.893 GPU-hours. The matched MedGemma training and clinical evaluations used 27.623 GPU-hours, and collection of the spatial maps used 0.272 GPU-hours. Total allocation was 33.788 GPU-hours on eight cards, with another 301.7 wall seconds between guards. The least-covered job and device had 100.000% of its time sampled. [Details](TASK-009_compute.md).
