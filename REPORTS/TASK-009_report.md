@@ -205,3 +205,7 @@ The mg4_valor_acl_v2 first answer audit measured Joint 39/395 and true present 3
 ## Reconcile vocabulary coverage in all ten matched policies · 2026-12-18T10:11:29Z
 
 Strict terminology is a material limitation of Joint. Occlusion supplied three distinct registered names in zero of 395 diagnoses on either backbone. Qwen VALOR also supplied fewer than three in every case, yet all 395 of its unmatched case and name pairs contained a complete checklist phrase inside a longer name. The complete ten-policy audit reproduced the first nine records byte for byte and includes the MedGemma VALOR control. [Details](TASK-009_evidence_names.md).
+
+## Bound the possible benefit of correcting only unparsed answers · 2026-12-18T10:11:54Z
+
+Audited 391,510 first structured answers from ten fixed policies across seven tasks. The 207 DDI V–VI questions per policy form an overlapping subgroup. No answer files, thresholds, weights or ledger entries were changed. The upper limits are arithmetic sensitivity checks, not model scores. [Details](TASK-009_parsing.md).
