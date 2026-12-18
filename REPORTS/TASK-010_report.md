@@ -95,3 +95,34 @@ The export will replay structured first answers, all relevant frozen diagnostic 
 ## Verify the initial publication export and reproduce every file · 2026-12-18T12:19:06Z
 
 The initial release contains 23 local files. It verifies 1,155 printed results, 731 unrounded clinical rates and 56 polarity AUC points. There were zero forbidden label matches. Full offline regeneration and the read-only replay produced byte-identical results. Publication receipt SHA-256 f3b156585dfbb7e612f30f72cabd314d4063c2f2285c976eab3ade7535f25519. [Details](TASK-010_camera_ready_manifest.md).
+
+## Close the single-component ablation and initial publication export · 2026-12-18T12:19:19Z
+
+The isolated answer-flip removal reached 600 steps. Its diagnostic traces contained 211/395 correct supported diagnoses, 29/395 supported diagnoses with a positive observation and 67/699 correctly cited positive criteria. There were 0/395 traces with repeated concepts. All seven primary structured panels and the predefined DDI V–VI subgroup were below one percent unparsed.
+
+Each row below is a conditional comparison at a fixed training budget and primary seed. The first column restores flip credit with the gate active. The second restores the gate with the flip disabled. All intervals use 10,000 paired resamples. They quantify case sampling for fixed policies and leave training variation unmeasured. The design contains three of the four factorial cells.
+
+The [training receipt analysis](TASK-010_flip_gating.md) found that at least 3,217 of 7,555 full-policy gate events (42.58%) would disappear on the same responses if flip credit were removed. Tied terminal rewards can alter gate activity even while gating stays enabled. This lower bound does not estimate the effect on clinical outcomes.
+
+| Endpoint | Restore flip, pp | Restore gating, pp |
+| --- | ---: | ---: |
+| Accuracy | +1.01 [-0.76, +2.78] | +1.27 [-0.25, +2.78] |
+| Balanced accuracy | +2.41 [-0.00, +5.00] | +1.56 [-1.39, +4.29] |
+| Checklist positive F1 | +0.88 [-0.34, +2.09] | +0.66 [-1.18, +2.51] |
+| Checklist specificity | +0.39 [-0.05, +0.84] | -0.19 [-0.87, +0.48] |
+| DDI balanced accuracy | -0.14 [-1.90, +1.53] | +0.93 [-1.29, +3.13] |
+| Fitz17k balanced accuracy | +0.13 [-0.59, +0.84] | +0.00 [-0.73, +0.73] |
+| IU-Xray positive F1 | -0.00 [-0.00, -0.00] | +0.00 [+0.00, +0.00] |
+| Macro F1 | +1.58 [-0.56, +3.89] | +0.94 [-2.98, +4.16] |
+| MedThinkVQA accuracy | +1.11 [-0.14, +2.50] | -0.14 [-0.69, +0.28] |
+| Melanoma sensitivity | -0.00 [-0.00, -0.00] | +3.96 [+0.99, +7.92] |
+| SkinCon positive F1 | +0.63 [+0.24, +1.02] | -1.57 [-2.07, -1.08] |
+| Unseen positive F1 | -0.82 [-2.74, +0.77] | +1.34 [-1.23, +4.24] |
+| V-VI balanced accuracy | -0.83 [-4.50, +2.23] | +1.26 [-3.10, +5.61] |
+| V-VI sensitivity | -4.17 [-10.64, -0.00] | +0.00 [-8.16, +8.16] |
+
+All 153,600 training responses were audited. No response could receive flip credit. The 39,151 question IDs, seven panels, 56 prediction shards and 395 unconstrained traces are reconciled in the [ablation report](TASK-010_ablation_noflip.md). Allocated GPU time was 14.628 hours. See [job accounting](TASK-010_compute.md) and [device measurements](TASK-010_gpu.md).
+
+All 23 local publication files regenerated exactly. The seven compiled tables contain 1,155 verified result cells. Each available estimate is either reconciled with the ledger or derived from its pinned aggregate records. There were zero internal-label hits. The [manifest](TASK-010_camera_ready_manifest.md) includes every SHA-256 and all parsing exceptions in the comparison panel. This export preserves the original vote fit with its screened sensitivity check. It contains no new test selection or photographs. The 25 new verified rows bring the ledger to 968. Its SHA-256 is 7e32c63a1b3150c7a423df18780c452f01020d2bc0dfd4b862dc2a9d5093c990. The published receipt is f3b156585dfbb7e612f30f72cabd314d4063c2f2285c976eab3ade7535f25519.
+
+The metric charter now reserves exact-name trace counts for internal audit. The forthcoming claim-precision analysis will use the same phrasing-tolerant matching across all methods. The initial export stays fixed while the queued matched continuation and subsequent independent audits proceed. The next experiment is TASK-011. No optimization decision may use its clinical test trajectories.
