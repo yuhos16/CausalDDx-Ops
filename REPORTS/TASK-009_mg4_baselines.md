@@ -84,3 +84,18 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 The order digest is 58b4a4753b84bba1b378d6666eb85de4700d650a3cbaf06caf9a415a979f8c74. The adapter digest is 9fe7be35f976b5b585df16844cc327df3961774b6f6a111984949d9f63ea5b3d. Full checkpoint SHA-256 5884c97aaba8c40a941e750ac457fd00a161a1d8f57820b314eb3bfaf1f777c5 across 17 files and 2,298,449,267 bytes. Local checkpoint /225045038/CausalDDx/checkpoints/mg4_occlusion_acl_v2/step_0000536.
 
 After whole-case exclusions, development positive F1 and specificity are 86.96% and 88.96% on 301 SkinCon decisions and 47.57% and 89.13% on 1,267 checklist decisions. The terminal step is fixed.
+
+## Reconcile the extra development checkpoints for mg4_occlusion_acl_v2 · 2026-12-18T08:19:35Z
+
+The direct development checklist reached at least one percent invalid first answers at 372, 400. The last measurement is 11/1,267 across 9/181 development cases. Each first failure stays an error in its reference class. The separately monitored SkinCon panel has 1/301 invalid decisions. The fixed step-600 clinical protocol is unchanged.
+
+| Step | Invalid | Cases | On positive | On negative | Distinct criteria | Same question again | Same case again | Ranks 0–3 | SkinCon invalid | New training draws | Invalid draws | At cap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | 0 | 0 | 0 |
+| 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | 768 | 0 | 0 |
+| 200 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | 50432 | 11 | 0 |
+| 372 | 15 | 13 | 1 | 14 | 6 | 0 | 0 | 6/4/2/3 | 0 | 44032 | 22 | 13 |
+| 400 | 25 | 21 | 7 | 18 | 7 | 4 | 5 | 7/4/4/10 | 2 | 7168 | 18 | 10 |
+| 536 | 11 | 9 | 2 | 9 | 5 | 0 | 2 | 6/1/2/2 | 1 | 34816 | 190 | 105 |
+
+The recurrence columns refer to the immediately preceding saved development assessment. Each of the last three counts covers only the training segment since that assessment. Hitting the training length cap and failing to parse on development are separate events. Only decisions were retained for validation. The output text responsible for each validation failure cannot be recovered from that record.
