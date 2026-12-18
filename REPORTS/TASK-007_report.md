@@ -149,3 +149,7 @@ All seven unaffected ranks finished normally. The original launcher recorded exi
 ## Recheck the completed mg4_cvc_acl_v5 prediction shards · 2026-12-18T00:16:33Z
 
 The original eight-rank invocation now checks all existing outputs. All seven panels passed the independent complete-shard check before this invocation. The comparison after this pass will require exact byte equality for all 112 archived prediction and metadata digests. [Details](TASK-007_clinical.md).
+
+## Verify mg4_cvc_acl_v5 clinical endpoints · 2026-12-18T00:16:43Z
+
+The MedGemma-4B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-007_clinical.md).
