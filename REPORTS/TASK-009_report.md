@@ -137,3 +137,7 @@ All eight evaluation ranks are launching for medgemma_4b at the 600-update endpo
 ## Audit training and development decisions for mg4_occlusion_acl_v2 · 2026-12-18T08:36:40Z
 
 Reconstructed the training schedule for mg4_occlusion_acl_v2. All 600 batches match MedGemma Outcome by prompt digest. The run produced 153,600 responses to 19,200 prompts, with 10,923,634 generated tokens and 175 capped responses. The initial adapter SHA-256 was 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Peak policy allocation was 34.59 GiB. The maximum absolute error across explicit reference replay checks was 0. Mean update time was 10.36 s. [Details](TASK-009_mg4_baselines.md).
+
+## Verify mg4_occlusion_acl_v2 clinical endpoints · 2026-12-18T08:51:03Z
+
+The MedGemma-4B Occlusion-VPMI-GRPO 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. Structured unparsed rate at least 1% on Derm7pt, Derm7pt_findings, DDI, Fitzpatrick17k. [Details](TASK-009_mg4_baselines.md).
