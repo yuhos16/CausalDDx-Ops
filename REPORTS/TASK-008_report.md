@@ -151,3 +151,7 @@ On all eight cards the latest time-weighted hour spans 80.16–85.21% utilizatio
 ## Reconcile GPU time for reference, training and clinical work · 2026-12-18T05:52:58Z
 
 The two frozen reference passes used 6.331 GPU-hours. The eligible training and clinical jobs used 15.876 GPU-hours. Total allocation was 22.207 GPU-hours on eight cards, with another 132.9 wall seconds between guards. The least-covered job and device had 100.000% of its time sampled. [Details](TASK-008_compute.md).
+
+## Close the eligible v6 primary study and proceed to TASK-009 · 2026-12-18T05:53:12Z
+
+Qwen v6 reached 57.99% Derm7pt balanced accuracy, 58.88% checklist positive F1 and 91.14% checklist specificity. It met 0/4 descriptive groups. MedGemma failed the prespecified training gate for positive Derm7pt claims, negative SkinCon claims and pooled positive claims. Its v6 policy was excluded before training. All approved endpoints are complete. Controller feedback 009 defers votes and ablations. The next study is TASK-009. [Details](TASK-008_final_tables.md).
