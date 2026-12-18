@@ -683,3 +683,7 @@ The final compute review covers 8 completed policies. The eight-card guarded job
 ## Three paired Qwen runs increase specificity by 3.81 pp and reduce positive F1 by 4.03 pp · 2026-12-17T20:21:10Z
 
 Across three matched Qwen comparisons, v4 improved checklist specificity by 3.81 percentage points and MedThinkVQA accuracy by 1.62 points. Positive checklist F1 fell by 4.03 points. The Derm7pt balanced accuracy gain on seed 2027 reversed in 2028 and 2029. Mean DDI V–VI malignant recall fell by 9.72 points. These results support a narrower claim about negative findings and expose a cost to positive detection. [Details](TASK-005_final_tables.md).
+
+## Audit annotated negatives and failure patterns from saved v4 answers · 2026-12-18T00:22:34Z
+
+Among 2,066 annotated negative checklist entries, v4 corrected 234 explicit false positives from Occlusion and made 0 switches in the reverse direction. Outcome was already correct in 146 of the recoveries. On 699 positive entries v4 lost 175 correct answers relative to Occlusion and gained 0. [Aggregate analysis](TASK-005_qualitative_cases.md).
