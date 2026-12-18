@@ -37,3 +37,7 @@ Started d7_v6_reference_mg4 at 2026-12-18T03:28:55.688631+00:00 under the 70-hou
 - Collector SHA-256 87f9ce84bc61e940f1574a4606bc9b1b7c7b741200e75f4b88fe5a33ef0d6451
 - Frozen SFT SHA-256 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535
 - Frozen FiLM SHA-256 ca5228bff651d9756b12a8d3e51f7e6471067464175916f7fcf6cc386d5391da
+
+## Verify the frozen q9 training calibration · 2026-12-18T03:30:23Z
+
+The qwen3_5_9b training replay met the TASK-008 domain test. It is **eligible for matched RL**. On identical training claim frequencies Derm7pt true-positive reward moves from +0.05735 under v4 to +0.34559 under v6. The fraction of contradicted positive claims rewarded is 24.64%. In free diagnosis the mean normalized process contribution to truthful mentions in the single-positive subgroup is bounded by +0.03408 to +0.03507. Their raw reward with both prompt types pooled is -0.02964. Scoring the annotated positive once for each of the 76 cases gives raw reward -0.49019. [Details](TASK-008_calibration.md).
