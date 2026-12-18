@@ -26,3 +26,8 @@
    - Appends an update to `REPORTS/TASK-XXX_report.md`;
    - Commits & pushes `CausalDDx-Ops` (and any updated `configs/models_inventory.yaml` in `CausalDDx`).
 3. After server restart, the executor pulls both repos, reads `STATE.json`, and immediately resumes the interrupted run before starting the next queued task.
+
+## 6. Paper Writing & Camera-Ready Export Discipline (ACL 2027)
+All publication-facing exports (LaTeX tables, vector figures in `outputs/paper/`, review PDFs, and manuscript text) must obey `CausalDDx/docs/PAPER_WRITING_GUIDELINES.md`:
+1. **Single Best Final Method Only (No Exploration History / No Self-Version Comparisons)**: Present only the single locked final `CausalDDx` method against external/controlled baselines (`Zero-shot`, `SFT-Only`, `Outcome-GRPO`, `Occlusion-VPMI-GRPO`, `VALOR`, `VGRefine`) and principled single-component ablations of that same final `CausalDDx`. Never include internal version comparisons (e.g., `v6 vs v5`, `v5 vs v4`, `v4 vs v3`) or internal version tags (`v1`–`v6`, `pilot_a/b`, `TASK-00X`) in paper tables, figures, legends, or manuscript prose. Keep internal version comparisons strictly inside `REPORTS/TASK-*.md` for engineering provenance.
+2. **Concise Rigorous Theory (5–6 Core Equations Max)**: Preserve rigorous theoretical grounding (Proposition 1 and core formalizations), while strictly capping the main manuscript at **5–6 core numbered display equations** total (avoid formula stacking; express auxiliary regularizers, calibration details, and standard boilerplate in concise prose or Appendix).
