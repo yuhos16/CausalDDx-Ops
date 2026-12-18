@@ -85,3 +85,7 @@ Read both documents numbered 011 by full filename and hash. The newer instructio
 The development count in TASK-011 refers to the source inventory. The pre-existing whole-case filter, SHA-256 27f8c8ca95f3a8151ab672a879a270001a0e5bf7202448b1a3fa13e564c773be, takes 697 input cases and excludes 101 flagged by perceptual hash and 23 by geometry. For all new parameter or extension decisions, retain only the resulting 573 cases (181 Derm7pt, 301 SkinCon, 91 IU-Xray). No historically flagged case can contribute to fitting. Report the input and retained denominators separately. Keep any original step-600 records intact. Label the extended horizon by training visits and report actual unique coverage. A visit count divided by the number of training prompts need not equal unique coverage with stratified sampling.
 
 The two new task digests are 9ee227ae8751914642d5f885ebd1b38ce1798f298430768251d98c2f07f66f08 and e86e8e50f7c8213268bd62c61cc22a11a6ff800105504bead8e5c7ef12f8b401. The shared feedback digest is 673c7211db99457efe4b76d7221f3bdc0e31af08843b0dc3876a4f132cd1bcf6. No row is appended until a new evaluation has been verified.
+
+## mg4_occlusion_acl_v2 step=200 elapsed=0.528h · 2026-12-18T07:13:26Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 200/600 updates. Elapsed time is 1900.0 seconds. Training accuracy averaged 75.20%, validity 99.97852% (11 invalid of 51,200) and update time 8.23 seconds. Peak policy allocation was 34.40 GiB. Status RUNNING. [Details](TASK-009_mg4_baselines.md).
