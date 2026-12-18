@@ -21,9 +21,9 @@
 "MIMIC-CXR"
 ],
 "active_task": "TASK-007",
-"active_status": "IN_PROGRESS",
+"active_status": "COMPLETED",
 "resume_checkpoint_path": "/225045038/CausalDDx/checkpoints/mg4_cvc_acl_v5/step_0000600",
-"last_updated_utc": "2026-12-18T00:20:11Z",
+"last_updated_utc": "2026-12-18T00:20:31Z",
 "last_updated_by": "executor",
 "task_queue": [
 {
@@ -1616,11 +1616,14 @@
 },
 {
 "id": "TASK-007",
-"status": "IN_PROGRESS",
+"status": "COMPLETED",
 "file": "TASKS/007_v5_domain_adaptive_fallback_single_seed.md",
 "report": "REPORTS/TASK-007_report.md",
-"phase": "GPU work paused. Reconcile complete primary results",
-"started_utc": "2026-12-17T20:21:21Z"
+"phase": "Both fixed endpoints reported. Awaiting controller review",
+"started_utc": "2026-12-17T20:21:21Z",
+"completed_utc": "2026-12-18T00:20:31Z",
+"summary": "REPORTS/TASK-007_final_tables.md",
+"ledger_rows": 50
 }
 ],
 "notes": "Task 005 supersedes the end of the Task 004 queue. Preserve the 340-row Task 004 experiment and locked editors.",
@@ -5989,7 +5992,7 @@
 },
 "v5_fallback": {
 "started_utc": "2026-12-17T20:21:21Z",
-"status": "IN_PROGRESS",
+"status": "COMPLETED",
 "seeds": [
 2027
 ],
@@ -6356,6 +6359,24 @@
 "card": 0,
 "from_utc": "2026-12-17T22:41:08Z",
 "to_utc": "2026-12-18T00:17:43Z"
-}
+},
+"completed_utc": "2026-12-18T00:20:31Z",
+"reconciliation": {
+"ledger": "83c85623021dbeeb4d6690d4ee1e0c335c352e2fa6e54233ed0c75d623b3b98a",
+"packet": "77abe7cade1e39a9814095d380cb83eb3497f64e3f0454e8d1ed4593dabba502",
+"pdf": "8668a2937e4b5bb0146687e26e7e6d05a290e7b00485d4311dd1b3efa7802e57",
+"zip": "f6a2a0f2fd39f85cd6984f82f5d32aa0c2b5e54692437ce3ed35e734524b8c0d",
+"training": 307200,
+"repetitions": 371,
+"structured": 78302,
+"unparsed": 0,
+"shards": 112,
+"traces": 790,
+"vote_samples": 0
+},
+"checkpoint_inventory_sha256": "a74a01b43f1a7cd33b1b33b5f33188f9f09c2391d27677feaa891c1da06fd9fc",
+"code": "32a8236da779793912109507af519612e41d1332",
+"scope": "primary_only",
+"awaiting_controller": true
 }
 }

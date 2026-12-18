@@ -169,3 +169,7 @@ The 2 trained policies used 3.847 node-hours, equivalent to 30.777 allocated GPU
 ## Audit eight-card utilization through 2026-12-18T00:17Z · 2026-12-18T00:20:11Z
 
 On all eight cards the latest time-weighted hour spans 62.00–71.69% utilization. The longest sampled interval continuously below 70% on any card was 318.32 s. The lowest complete rolling hour since v5 monitoring began was 61.98%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 5795.19 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-007_gpu.md).
+
+## Verify 50 new rows after Qwen missed the workload condition · 2026-12-18T00:20:31Z
+
+Qwen missed the registered workload condition (1/5 criteria). From v4 to v5, checklist positive F1 changed from 57.75% to 54.82% (-2.93 pp), true positives from 70 to 68 of 699 and joint diagnoses with positive support from 31 to 27 of 395. Derm7pt balanced accuracy was 56.14%. On DDI V–VI the model correctly identified 27 of 48 malignant lesions (56.25%). GPU launches stopped after both endpoints. Voting and component removals were conditional and were skipped. Awaiting the next controller audit. [Details](TASK-007_final_tables.md).
