@@ -33,3 +33,13 @@ The order digest is 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143
 No answer-flip key or contribution across 51,200 continuations. Logged 2,417 gated responses, 1,268 clinical penalties and 325 partial credits.
 
 After whole-case exclusions, development positive F1 and specificity are 89.13% and 90.80% on 301 SkinCon decisions and 53.93% and 94.40% on 1,267 checklist decisions. The terminal step is fixed.
+
+## q9_cvc_noflip_acl_v4 step=391 elapsed=1.073h · 2026-12-18T11:25:51Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 391/600 updates. Elapsed time is 3864.2 seconds. Training accuracy averaged 81.98%, validity 99.99500% (5 invalid of 100,096) and update time 9.15 seconds. Peak policy allocation was 42.23 GiB. Status RUNNING.
+
+The order digest is cd43051f453df4b966548d2b01a37d3ada62ec366ddf1dc65ff603ad820e1100. The adapter digest is 27e35c7d332c28255673c1d8ddc9909c8ba236b84e148d1880e3ff2540f618f8. Full checkpoint SHA-256 b0d3ef39a8616faf8eb37d0fb87bf50a43f313dfe0bed7372fbd4424364a28a3 across 17 files and 932,392,077 bytes. Local checkpoint /225045038/CausalDDx/checkpoints/q9_cvc_noflip_acl_v4/step_0000391.
+
+No answer-flip key or contribution across 100,096 continuations. Logged 3,373 gated responses, 2,321 clinical penalties and 729 partial credits.
+
+After whole-case exclusions, development positive F1 and specificity are 88.81% and 90.18% on 301 SkinCon decisions and 57.51% and 94.51% on 1,267 checklist decisions. The terminal step is fixed.
