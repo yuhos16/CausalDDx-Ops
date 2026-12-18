@@ -185,3 +185,7 @@ All eight evaluation ranks are launching for medgemma_4b at the 600-update endpo
 ## Audit training and development decisions for mg4_valor_acl_v2 · 2026-12-18T09:56:40Z
 
 Reconstructed the training schedule for mg4_valor_acl_v2. All 600 batches match MedGemma Outcome by prompt digest. The run produced 153,600 responses to 19,200 prompts, with 8,726,278 generated tokens and 2 capped responses. The initial adapter SHA-256 was 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. Peak policy allocation was 33.44 GiB. The maximum absolute error across explicit reference replay checks was 0. Mean update time was 5.87 s. [Details](TASK-009_mg4_baselines.md).
+
+## Verify the shared queues and all training lengths for eight policies · 2026-12-18T09:58:43Z
+
+The saved training queues contain 6,144 draws across 8 policies. At update 401, negative claims outside the training observation vocabulary account for 66/101 MedGemma claims and 30/81 Qwen claims under Occlusion. The largest contribution to the mean raw log ratio in both batches is from tokens that overlap the concept name. The isolated polarity token contribution is small. These three matched batches provide a diagnostic of generated text. They do not measure test performance or prove a causal pathway. [Details](TASK-009_training_responses.md).
