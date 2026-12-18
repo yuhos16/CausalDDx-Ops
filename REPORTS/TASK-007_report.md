@@ -153,3 +153,7 @@ The original eight-rank invocation now checks all existing outputs. All seven pa
 ## Verify mg4_cvc_acl_v5 clinical endpoints · 2026-12-18T00:16:43Z
 
 The MedGemma-4B CausalDDx (CVC-GRPO) 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-007_clinical.md).
+
+## Pair first answers and diagnostic evidence for mg4_cvc_acl_v5 · 2026-12-18T00:17:19Z
+
+The mg4_cvc_acl_v5 first answer audit measured Joint 151/395 and true present 112/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-007_matched.md).
