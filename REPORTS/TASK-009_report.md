@@ -173,3 +173,7 @@ On all eight cards the latest time-weighted hour spans 62.73–76.23% utilizatio
 ## mg4_valor_acl_v2 step=400 elapsed=0.752h · 2026-12-18T09:37:03Z
 
 Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 400/600 updates. Elapsed time is 2708.7 seconds. Training accuracy averaged 77.54%, validity 99.99316% (7 invalid of 102,400) and update time 6.06 seconds. Peak policy allocation was 33.44 GiB. Status RUNNING. [Details](TASK-009_mg4_baselines.md).
+
+## mg4_valor_acl_v2 step=600 elapsed=1.068h · 2026-12-18T09:56:06Z
+
+Verified the adapter, all four optimizer and RNG shards and the prompt prefix at 600/600 updates. Elapsed time is 3843.8 seconds. Training accuracy averaged 78.22%, validity 99.99284% (11 invalid of 153,600) and update time 5.87 seconds. Peak policy allocation was 33.44 GiB. Status COMPLETED. [Details](TASK-009_mg4_baselines.md).
