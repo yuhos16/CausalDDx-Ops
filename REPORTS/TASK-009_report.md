@@ -61,3 +61,7 @@ Reopened and sealed 160 score shards over 137,520 directed assertions across bot
 ## Start mg4_occlusion_acl_v2 · 2026-12-18T06:41:12Z
 
 The 70-hour guard registered mg4_occlusion_acl_v2 at 2026-12-18T06:41:10.779704+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3. [Details](TASK-009_mg4_baselines.md).
+
+## Compare frozen step verifiers across 137520 assertions · 2026-12-18T06:44:24Z
+
+Across the six backbone and dataset combinations, full observation V-PMI had a nonpositive mean for truthful absences in 4/6. The upper 95% limit was nonpositive in 4/6. At least half of the truthful negatives met the blank probability ≥ 0.90 condition on the whole observation in 6/6. Raw CVC had a positive mean for both truthful polarities in 3/6, and centered CVC did so in 5/6. These are descriptive counts over Qwen3.5-9B and MedGemma-4B on Derm7pt, all of SkinCon and explicit IU-Xray. Both models saw the same evaluation cases. [Details](TASK-009_prop1_verifier_auc.md).
