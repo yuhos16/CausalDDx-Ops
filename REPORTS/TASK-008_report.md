@@ -95,3 +95,7 @@ Verified the adapter, all four optimizer and RNG shards and the prompt prefix at
 ## Audit q9_cvc_acl_v6 training through step 400 · 2026-12-18T05:05:06Z
 
 Across 102,400 training responses all 99 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.2069 and +0.3850, a gap of 0.1781. At step 400 the pooled paid view did not meet the historical balance and error checks. The original training-only eligibility decision remains fixed. [Details](TASK-008_on_policy.md).
+
+## Cross-score the first 400 updates on matched training prompts · 2026-12-18T05:05:53Z
+
+Across the first 400 updates the number of rewarded correct present mentions per 1,000 Derm7pt training responses changed by +77.19 from v4 to v6. Rewarded false present mentions changed by +29.38. On SkinCon the corresponding changes were -72.24 and -6.25. Repeated mentions incur −0.5 under both rules. These observations do not change the registered training or evaluation plan. [Details](TASK-008_reward_drift.md).
