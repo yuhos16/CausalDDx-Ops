@@ -263,3 +263,7 @@ On all eight cards the latest time-weighted hour spans 69.05–73.69% utilizatio
 ## Verify q9_cvc_acl_1800_s1800 clinical endpoints · 2026-12-18T23:40:57Z
 
 The Qwen3.5-9B CausalDDx 1800 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-011_scaling_1800.md).
+
+## Start mg4_outcome_acl_1800_s1200 clinical evaluation · 2026-12-18T23:41:15Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 1,200-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-011_scaling_1800.md).
