@@ -47,3 +47,7 @@ On all eight cards the latest time-weighted hour spans 87.71–90.78% utilizatio
 ## q9_outcome_acl_1800 step=1800 additional=307200 responses · 2026-12-18T14:43:26Z
 
 The new prefix matches the planned order through update 1800. In the last 100 updates, mean training accuracy was 86.570%, valid generations 99.992% and step time 6.790 s. On screened development the direct checklist measured positive F1 63.507% and negative specificity 89.882%. SkinCon measured 88.809% and 90.184%. Both were recomputed from the saved rank decisions. [Details](TASK-011_scaling_1800.md).
+
+## Start q9_cvc_acl_1800 from the independent terminal copy · 2026-12-18T14:43:40Z
+
+Registered the four-plus-four guard for q9_cvc_acl_1800. All 13 checkpoint files were copied without shared inodes and compared to q9_cvc_acl_v4. The optimizer partitions and RNG archives were checked separately. The guard limits the job to 70 hours. The first post-boundary checkpoint at 603 must verify live optimizer, RNG and reference replays before the continuation is credited. Seed receipt dcbc259f43a520df42be8ac077b1b328394173826f7b821a282fe25994b1942f. [Details](TASK-011_scaling_1800.md).
