@@ -319,3 +319,297 @@ The historical v3 margin is recovered before applying any v4/v5 offset. We compa
 | outputs/v6/reference/banks.json | 5e3e3ba0271c64f29706b5370a2df9bb82779a33c389107acdcd9ed300eda58b |
 | v3 training packets | df744cc4abcd728fe433dfd4f88d86eaefdc6ba18f62d929b8ecc0a6a4c4ef91 |
 | Original prompt schedule | 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5 |
+
+## Verify the frozen mg4 training calibration · 2026-12-18T03:50:57Z
+
+**No eligible pooled calibration.** For Derm7pt, SkinCon, global, neither a local nor a pooled pair is available. Each v6 row for these sources shows the uncalibrated transform tanh(m) at the origin of the specified grid. That transform is for diagnosis only, including in the credit table. No coefficients are stored for those sources. No policy launch is authorized. The counts of feasible grid points and the margin AUC remain directly interpretable.
+
+The medgemma_4b training replay did not meet the TASK-008 domain test. It is **held out of matched RL**. On identical training claim frequencies Derm7pt true-positive reward moves from -0.04740 under v4 to +0.88758 under v6. The fraction of contradicted positive claims rewarded is 92.27%. In free diagnosis the mean normalized process contribution to truthful mentions in the single-positive subgroup is bounded by +0.23783 to +0.25105. Their raw reward with both prompt types pooled is +0.76446. Scoring the annotated positive once for each of the 76 cases gives raw reward -0.00886.
+
+On the same observations, the Derm7pt signed-margin ROC-AUC changes from 0.79711 to 0.66038. SkinCon changes from 0.81016 to 0.73828. The controller's task gate tests the balance of rewards and the rate of rewarded errors. A pass does not establish improved ranking or identify the class prior as the sole cause. All calibration claims below concern the training fold.
+
+### What the estimates measure
+
+We measured 78,012 labelled training positions under two frozen SFT prompts, one base prompt, and both FiLM directions. Each image representation equals the corresponding policy training input bit for bit over 11,441 task prompts on 2,778 cases. Of 273,252 archived v3 mentions, 113,026 explicit annotations in the three source domains define the search. They represent 7,682 distinct case, concept and sign triples. Derm1M contributes no calibration observation. Unannotated findings are excluded. All ten withheld SkinCon concepts are absent. There are seven Derm7pt, 38 SkinCon and one eligible IU-Xray offset. Ineligible and unseen findings have no correction. The balanced class medians are training estimates. Neither source proportions nor posterior calibration identify an exact likelihood ratio here.
+
+### Strict grid and deployment
+
+| Domain | Eligible + | Eligible − | Strict pairs | Route | δ + | τ + | δ − | τ − |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | 0 | 4 | 0 | Unavailable | — | — | — | — |
+| SkinCon | 12 | 0 | 0 | Unavailable | — | — | — | — |
+| IU-Xray | 771 | 147 | 8278 | IU-Xray | 0.25 | 3.75 | 3.9375 | 6.0 |
+| global | 0 | 108 | 0 | Unavailable | — | — | — | — |
+
+The search considers all 129 × 21 settings per sign. A pair must pass on every mention before repeat penalties, first mentions only, and all paid mentions with a −0.5 repeat payment. In each view both truthful means must exceed 0.20, both false means must lie below −0.15, both error fractions must be strictly below 0.25, and the absolute true-mean gap must be at most 0.05. We minimize the sum of squared distances of each true mean from 0.40 and the squared polarity gap, over the three views. There is no small-sample exception. Only a zero-pair source receives the strict pooled fit. A route certifies the source of its parameters, without implying a pass within the recipient population. The independent solver reconstructed the same pair counts and coefficients from the original verified packets.
+
+### Matched training claims and individual criteria
+
+ROC-AUC compares signed **margins** of truthful and contradicted claims, counting ties as one half. + and − are asserted presence and absence, respectively. An error fraction is the share of incorrect assertions of that sign that receive a strictly positive reward. Means are actual paid rewards after the repeat rule. Single-positive refers to the number of annotated positives in the case, including all seven criteria in its row. The positive column covers only the true finding. Dashes indicate an empty class. These measurements use the training split.
+
+| Panel | Fit | ROC-AUC | AUC + | AUC − | True + n | True − n | True + | True − | False + | False − | Rewarded errors + | Rewarded errors − |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | v4 | 0.79711 | 0.69131 | 0.79223 | 6392 | 58160 | -0.04740 | +0.13168 | -0.49525 | -0.38397 | 515/3390 (15.19%) | 1226/6684 (18.34%) |
+| Derm7pt | v5 | 0.79711 | 0.69131 | 0.79223 | 6392 | 58160 | -0.03085 | +0.14614 | -0.48009 | -0.26365 | 515/3390 (15.19%) | 1438/6684 (21.51%) |
+| Derm7pt | v6 | 0.66038 | 0.58810 | 0.79967 | 6392 | 58160 | +0.88758 | +0.33173 | +0.76843 | -0.27118 | 3128/3390 (92.27%) | 2094/6684 (31.33%) |
+| SkinCon | v4 | 0.81016 | 0.78366 | 0.85629 | 9118 | 18203 | +0.61340 | +0.40857 | -0.00114 | -0.45964 | 520/1101 (47.23%) | 80/378 (21.16%) |
+| SkinCon | v5 | 0.81016 | 0.78366 | 0.85629 | 9118 | 18203 | +0.38546 | +0.39022 | -0.47196 | -0.21271 | 256/1101 (23.25%) | 88/378 (23.28%) |
+| SkinCon | v6 | 0.73828 | 0.76952 | 0.68641 | 9118 | 18203 | +0.63424 | +0.58970 | -0.01562 | +0.13956 | 548/1101 (49.77%) | 208/378 (55.03%) |
+| IU-Xray | v4 | 0.91724 | 0.92057 | 0.94854 | 1223 | 8208 | +0.40728 | +0.93291 | -0.92976 | +0.13259 | 0/56 (0.00%) | 72/113 (63.72%) |
+| IU-Xray | v5 | 0.91724 | 0.92057 | 0.94854 | 1223 | 8208 | +0.39444 | +0.39961 | -0.41695 | -0.28769 | 0/56 (0.00%) | 24/113 (21.24%) |
+| IU-Xray | v6 | 0.90714 | 0.90667 | 0.92222 | 1223 | 8208 | +0.40042 | +0.40102 | -0.32753 | -0.21774 | 12/56 (21.43%) | 24/113 (21.24%) |
+| single-positive | v4 | 0.80686 | 0.50073 | 0.77952 | 420 | 13296 | -0.47955 | +0.10104 | -0.46936 | -0.36330 | 146/976 (14.96%) | 165/1016 (16.24%) |
+| single-positive | v5 | 0.80686 | 0.50073 | 0.77952 | 420 | 13296 | -0.46649 | +0.11960 | -0.45518 | -0.22653 | 146/976 (14.96%) | 179/1016 (17.62%) |
+| single-positive | v6 | 0.50775 | 0.43867 | 0.71875 | 420 | 13296 | +0.76446 | +0.35353 | +0.76909 | +0.04339 | 899/976 (92.11%) | 502/1016 (49.41%) |
+| atypical pigment network | v4 | 0.64244 | 0.77027 | 0.60625 | 307 | 4786 | -0.32068 | -0.44528 | -0.78818 | -0.52593 | 0/205 (0.00%) | 0/949 (0.00%) |
+| atypical pigment network | v5 | 0.64244 | 0.77027 | 0.60625 | 307 | 4786 | -0.30148 | -0.27887 | -0.77783 | -0.34893 | 0/205 (0.00%) | 0/949 (0.00%) |
+| atypical pigment network | v6 | 0.66232 | 0.74770 | 0.75373 | 307 | 4786 | +0.93621 | +0.24117 | +0.74940 | -0.26692 | 187/205 (91.22%) | 333/949 (35.09%) |
+| blue-whitish veil | v4 | 0.85976 | 0.65883 | 0.87975 | 2878 | 14843 | +0.09056 | +0.58877 | -0.30839 | -0.19980 | 405/1541 (26.28%) | 492/1185 (41.52%) |
+| blue-whitish veil | v5 | 0.85976 | 0.65883 | 0.87975 | 2878 | 14843 | +0.10636 | +0.53855 | -0.29012 | -0.11016 | 405/1541 (26.28%) | 592/1185 (49.96%) |
+| blue-whitish veil | v6 | 0.66800 | 0.60787 | 0.88779 | 2878 | 14843 | +0.94072 | +0.70153 | +0.97105 | -0.29339 | 1533/1541 (99.48%) | 330/1185 (27.85%) |
+| dotted or linear irregular vessels | v4 | 0.80127 | 0.48276 | 0.79439 | 29 | 27717 | -0.83496 | +0.16229 | -0.83690 | -0.25437 | 0/74 (0.00%) | 572/1856 (30.82%) |
+| dotted or linear irregular vessels | v5 | 0.80127 | 0.48276 | 0.79439 | 29 | 27717 | -0.83433 | +0.14263 | -0.83518 | -0.19575 | 0/74 (0.00%) | 572/1856 (30.82%) |
+| dotted or linear irregular vessels | v6 | 0.83534 | 0.50023 | 0.86166 | 29 | 27717 | +0.50117 | +0.15406 | +0.38656 | -0.55529 | 47/74 (63.51%) | 249/1856 (13.42%) |
+| irregular dots or globules | v4 | 0.77128 | 0.82454 | 0.78424 | 1280 | 2086 | +0.02031 | -0.13877 | -0.74737 | -0.51523 | 17/264 (6.44%) | 39/792 (4.92%) |
+| irregular dots or globules | v5 | 0.77128 | 0.82454 | 0.78424 | 1280 | 2086 | +0.03596 | -0.04830 | -0.74082 | -0.35802 | 17/264 (6.44%) | 73/792 (9.22%) |
+| irregular dots or globules | v6 | 0.80615 | 0.82716 | 0.78724 | 1280 | 2086 | +0.82208 | +0.60623 | +0.31771 | +0.05212 | 189/264 (71.59%) | 434/792 (54.80%) |
+| irregular pigmentation | v4 | 0.72700 | 0.64196 | 0.72769 | 884 | 4004 | -0.39420 | -0.14517 | -0.63590 | -0.40931 | 16/570 (2.81%) | 106/1233 (8.60%) |
+| irregular pigmentation | v5 | 0.72700 | 0.64196 | 0.72769 | 884 | 4004 | -0.37593 | -0.05093 | -0.62115 | -0.26309 | 16/570 (2.81%) | 184/1233 (14.92%) |
+| irregular pigmentation | v6 | 0.65676 | 0.63080 | 0.75652 | 884 | 4004 | +0.87384 | +0.44597 | +0.73963 | -0.08830 | 526/570 (92.28%) | 541/1233 (43.88%) |
+| irregular streaks | v4 | 0.69790 | 0.81514 | 0.64277 | 434 | 1983 | +0.10316 | -0.30548 | -0.60759 | -0.49604 | 17/268 (6.34%) | 17/234 (7.26%) |
+| irregular streaks | v5 | 0.69790 | 0.81514 | 0.64277 | 434 | 1983 | +0.12208 | -0.17822 | -0.59254 | -0.33814 | 17/268 (6.34%) | 17/234 (7.26%) |
+| irregular streaks | v6 | 0.60449 | 0.81388 | 0.66765 | 434 | 1983 | +0.85889 | +0.49209 | +0.57850 | +0.20115 | 236/268 (88.06%) | 155/234 (66.24%) |
+| regression structures | v4 | 0.49040 | 0.63016 | 0.62422 | 580 | 2741 | -0.28143 | -0.71900 | -0.55036 | -0.75790 | 60/468 (12.82%) | 0/435 (0.00%) |
+| regression structures | v5 | 0.49040 | 0.63016 | 0.62422 | 580 | 2741 | -0.26418 | -0.53088 | -0.53578 | -0.57517 | 60/468 (12.82%) | 0/435 (0.00%) |
+| regression structures | v6 | 0.45230 | 0.68692 | 0.65567 | 580 | 2741 | +0.80445 | -0.20782 | +0.56807 | -0.36880 | 410/468 (87.61%) | 52/435 (11.95%) |
+
+### Sensitivity to occurrence weights
+
+Each explicit training label now contributes once under each asserted sign, so an observation need never have been generated to enter this table. These scores are diagnostic only.
+
+| Panel | Fit | ROC-AUC | AUC + | AUC − | True + n | True − n | True + | True − | False + | False − | Rewarded errors + | Rewarded errors − |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | v4 | 0.89451 | 0.86511 | 0.81291 | 578 | 1809 | -0.51404 | -0.12416 | -0.96137 | -0.68577 | 14/1809 (0.77%) | 28/578 (4.84%) |
+| Derm7pt | v5 | 0.89451 | 0.86511 | 0.81291 | 578 | 1809 | -0.50430 | -0.04154 | -0.95995 | -0.54961 | 14/1809 (0.77%) | 36/578 (6.23%) |
+| Derm7pt | v6 | 0.82217 | 0.85035 | 0.82789 | 578 | 1809 | +0.47028 | +0.30739 | -0.46809 | -0.51008 | 404/1809 (22.33%) | 118/578 (20.42%) |
+| SkinCon | v4 | 0.95985 | 0.96313 | 0.96208 | 5543 | 69241 | +0.48161 | +0.28377 | -0.90973 | -0.92839 | 2869/69241 (4.14%) | 114/5543 (2.06%) |
+| SkinCon | v5 | 0.95985 | 0.96313 | 0.96208 | 5543 | 69241 | +0.25174 | +0.29004 | -0.95092 | -0.81827 | 1613/69241 (2.33%) | 146/5543 (2.63%) |
+| SkinCon | v6 | 0.88549 | 0.89895 | 0.88301 | 5543 | 69241 | +0.54669 | +0.50056 | -0.62977 | -0.62733 | 11057/69241 (15.97%) | 901/5543 (16.25%) |
+| IU-Xray | v4 | 0.99747 | 0.99570 | 0.99512 | 125 | 716 | +0.26450 | +0.92068 | -0.99945 | -0.91349 | 0/716 (0.00%) | 5/125 (4.00%) |
+| IU-Xray | v5 | 0.99747 | 0.99570 | 0.99512 | 125 | 716 | +0.29805 | +0.39100 | -0.98917 | -0.91400 | 0/716 (0.00%) | 2/125 (1.60%) |
+| IU-Xray | v6 | 0.99685 | 0.99248 | 0.99325 | 125 | 716 | +0.32317 | +0.39297 | -0.92491 | -0.83337 | 2/716 (0.28%) | 2/125 (1.60%) |
+| single-positive | v4 | 0.89349 | 0.75104 | 0.68415 | 76 | 456 | -0.90295 | -0.14768 | -0.97797 | -0.49863 | 2/456 (0.44%) | 8/76 (10.53%) |
+| single-positive | v5 | 0.89349 | 0.75104 | 0.68415 | 76 | 456 | -0.89975 | -0.05781 | -0.97711 | -0.35404 | 2/456 (0.44%) | 9/76 (11.84%) |
+| single-positive | v6 | 0.80372 | 0.72178 | 0.69461 | 76 | 456 | -0.00886 | +0.33645 | -0.48893 | -0.08352 | 91/456 (19.96%) | 33/76 (43.42%) |
+| atypical pigment network | v4 | 0.86830 | 0.81593 | 0.65910 | 72 | 269 | -0.81587 | -0.47660 | -0.98224 | -0.60714 | 0/269 (0.00%) | 0/72 (0.00%) |
+| atypical pigment network | v5 | 0.86830 | 0.81593 | 0.65910 | 72 | 269 | -0.81005 | -0.30634 | -0.98134 | -0.43902 | 0/269 (0.00%) | 0/72 (0.00%) |
+| atypical pigment network | v6 | 0.76213 | 0.81691 | 0.77961 | 72 | 269 | +0.41397 | +0.16769 | -0.37147 | -0.43492 | 72/269 (26.77%) | 18/72 (25.00%) |
+| blue-whitish veil | v4 | 0.95299 | 0.92383 | 0.92267 | 68 | 273 | -0.28184 | +0.49738 | -0.94396 | -0.67344 | 6/273 (2.20%) | 9/68 (13.24%) |
+| blue-whitish veil | v5 | 0.95299 | 0.92383 | 0.92267 | 68 | 273 | -0.27044 | +0.45958 | -0.94249 | -0.56762 | 6/273 (2.20%) | 11/68 (16.18%) |
+| blue-whitish veil | v6 | 0.90179 | 0.91327 | 0.92515 | 68 | 273 | +0.71128 | +0.59312 | -0.59572 | -0.76192 | 53/273 (19.41%) | 6/68 (8.82%) |
+| dotted or linear irregular vessels | v4 | 0.97555 | 0.86116 | 0.78147 | 21 | 320 | -0.99695 | +0.42246 | -0.99952 | -0.12422 | 0/320 (0.00%) | 9/21 (42.86%) |
+| dotted or linear irregular vessels | v5 | 0.97555 | 0.86116 | 0.78147 | 21 | 320 | -0.99676 | +0.39431 | -0.99949 | -0.05145 | 0/320 (0.00%) | 9/21 (42.86%) |
+| dotted or linear irregular vessels | v6 | 0.82786 | 0.85618 | 0.85327 | 21 | 320 | +0.49718 | +0.44424 | -0.45682 | -0.49718 | 73/320 (22.81%) | 5/21 (23.81%) |
+| irregular dots or globules | v4 | 0.87295 | 0.87617 | 0.87770 | 154 | 187 | -0.33792 | -0.20298 | -0.96969 | -0.75085 | 1/187 (0.53%) | 3/154 (1.95%) |
+| irregular dots or globules | v5 | 0.87295 | 0.87617 | 0.87770 | 154 | 187 | -0.32695 | -0.10321 | -0.96860 | -0.61840 | 1/187 (0.53%) | 5/154 (3.25%) |
+| irregular dots or globules | v6 | 0.88203 | 0.87831 | 0.87951 | 154 | 187 | +0.46819 | +0.50855 | -0.53570 | -0.47795 | 30/187 (16.04%) | 36/154 (23.38%) |
+| irregular pigmentation | v4 | 0.83557 | 0.79469 | 0.77089 | 100 | 241 | -0.73618 | -0.20504 | -0.94719 | -0.57613 | 1/241 (0.41%) | 5/100 (5.00%) |
+| irregular pigmentation | v5 | 0.83557 | 0.79469 | 0.77089 | 100 | 241 | -0.72782 | -0.10696 | -0.94504 | -0.42784 | 1/241 (0.41%) | 9/100 (9.00%) |
+| irregular pigmentation | v6 | 0.77840 | 0.79154 | 0.78714 | 100 | 241 | +0.37966 | +0.32763 | -0.34910 | -0.38216 | 67/241 (27.80%) | 28/100 (28.00%) |
+| irregular streaks | v4 | 0.89813 | 0.87245 | 0.83358 | 79 | 262 | -0.27362 | -0.35019 | -0.95525 | -0.77416 | 1/262 (0.38%) | 2/79 (2.53%) |
+| irregular streaks | v5 | 0.89813 | 0.87245 | 0.83358 | 79 | 262 | -0.26078 | -0.22272 | -0.95334 | -0.65355 | 1/262 (0.38%) | 2/79 (2.53%) |
+| irregular streaks | v6 | 0.86986 | 0.87173 | 0.84315 | 79 | 262 | +0.43678 | +0.38243 | -0.58219 | -0.48103 | 44/262 (16.79%) | 20/79 (25.32%) |
+| regression structures | v4 | 0.79947 | 0.83282 | 0.75618 | 84 | 257 | -0.60709 | -0.73247 | -0.92401 | -0.83161 | 5/257 (1.95%) | 0/84 (0.00%) |
+| regression structures | v5 | 0.79947 | 0.83282 | 0.75618 | 84 | 257 | -0.59646 | -0.54843 | -0.92133 | -0.67545 | 5/257 (1.95%) | 0/84 (0.00%) |
+| regression structures | v6 | 0.72373 | 0.84450 | 0.77578 | 84 | 257 | +0.45994 | -0.26212 | -0.39374 | -0.61236 | 65/257 (25.29%) | 5/84 (5.95%) |
+
+### Before the repeat penalty
+
+| Panel | Fit | ROC-AUC | AUC + | AUC − | True + n | True − n | True + | True − | False + | False − | Rewarded errors + | Rewarded errors − |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | v4 | 0.79711 | 0.69131 | 0.79223 | 6392 | 58160 | -0.04743 | +0.25193 | -0.49792 | -0.35768 | 515/3390 (15.19%) | 1447/6684 (21.65%) |
+| Derm7pt | v5 | 0.79711 | 0.69131 | 0.79223 | 6392 | 58160 | -0.03085 | +0.26269 | -0.48272 | -0.23067 | 515/3390 (15.19%) | 1659/6684 (24.82%) |
+| Derm7pt | v6 | 0.66038 | 0.58810 | 0.79967 | 6392 | 58160 | +0.89261 | +0.44777 | +0.77828 | -0.27832 | 3151/3390 (92.95%) | 2185/6684 (32.69%) |
+| SkinCon | v4 | 0.81016 | 0.78366 | 0.85629 | 9118 | 18203 | +0.61340 | +0.40857 | -0.00114 | -0.45964 | 520/1101 (47.23%) | 80/378 (21.16%) |
+| SkinCon | v5 | 0.81016 | 0.78366 | 0.85629 | 9118 | 18203 | +0.38546 | +0.39022 | -0.47196 | -0.21271 | 256/1101 (23.25%) | 88/378 (23.28%) |
+| SkinCon | v6 | 0.73828 | 0.76952 | 0.68641 | 9118 | 18203 | +0.63424 | +0.58970 | -0.01562 | +0.13956 | 548/1101 (49.77%) | 208/378 (55.03%) |
+| IU-Xray | v4 | 0.91724 | 0.92057 | 0.94854 | 1223 | 8208 | +0.40728 | +0.93291 | -0.92976 | +0.13259 | 0/56 (0.00%) | 72/113 (63.72%) |
+| IU-Xray | v5 | 0.91724 | 0.92057 | 0.94854 | 1223 | 8208 | +0.39444 | +0.39961 | -0.41695 | -0.28769 | 0/56 (0.00%) | 24/113 (21.24%) |
+| IU-Xray | v6 | 0.90714 | 0.90667 | 0.92222 | 1223 | 8208 | +0.40042 | +0.40102 | -0.32753 | -0.21774 | 12/56 (21.43%) | 24/113 (21.24%) |
+| single-positive | v4 | 0.80686 | 0.50073 | 0.77952 | 420 | 13296 | -0.47794 | +0.21951 | -0.46964 | -0.36330 | 146/976 (14.96%) | 165/1016 (16.24%) |
+| single-positive | v5 | 0.80686 | 0.50073 | 0.77952 | 420 | 13296 | -0.46468 | +0.23382 | -0.45543 | -0.22653 | 146/976 (14.96%) | 179/1016 (17.62%) |
+| single-positive | v6 | 0.50775 | 0.43867 | 0.71875 | 420 | 13296 | +0.77754 | +0.48024 | +0.77135 | +0.04339 | 901/976 (92.32%) | 502/1016 (49.41%) |
+
+### Unique mentions within each response
+
+| Panel | Fit | ROC-AUC | AUC + | AUC − | True + n | True − n | True + | True − | False + | False − | Rewarded errors + | Rewarded errors − |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | v4 | 0.78940 | 0.69086 | 0.78650 | 6370 | 50532 | -0.04583 | +0.22704 | -0.49522 | -0.37400 | 515/3367 (15.30%) | 1226/6155 (19.92%) |
+| Derm7pt | v5 | 0.78940 | 0.69086 | 0.78650 | 6370 | 50532 | -0.02923 | +0.24367 | -0.47995 | -0.24334 | 515/3367 (15.30%) | 1438/6155 (23.36%) |
+| Derm7pt | v6 | 0.65713 | 0.58914 | 0.79651 | 6370 | 50532 | +0.89237 | +0.45728 | +0.77710 | -0.25151 | 3128/3367 (92.90%) | 2094/6155 (34.02%) |
+| SkinCon | v4 | 0.81016 | 0.78366 | 0.85629 | 9118 | 18203 | +0.61340 | +0.40857 | -0.00114 | -0.45964 | 520/1101 (47.23%) | 80/378 (21.16%) |
+| SkinCon | v5 | 0.81016 | 0.78366 | 0.85629 | 9118 | 18203 | +0.38546 | +0.39022 | -0.47196 | -0.21271 | 256/1101 (23.25%) | 88/378 (23.28%) |
+| SkinCon | v6 | 0.73828 | 0.76952 | 0.68641 | 9118 | 18203 | +0.63424 | +0.58970 | -0.01562 | +0.13956 | 548/1101 (49.77%) | 208/378 (55.03%) |
+| IU-Xray | v4 | 0.91724 | 0.92057 | 0.94854 | 1223 | 8208 | +0.40728 | +0.93291 | -0.92976 | +0.13259 | 0/56 (0.00%) | 72/113 (63.72%) |
+| IU-Xray | v5 | 0.91724 | 0.92057 | 0.94854 | 1223 | 8208 | +0.39444 | +0.39961 | -0.41695 | -0.28769 | 0/56 (0.00%) | 24/113 (21.24%) |
+| IU-Xray | v6 | 0.90714 | 0.90667 | 0.92222 | 1223 | 8208 | +0.40042 | +0.40102 | -0.32753 | -0.21774 | 12/56 (21.43%) | 24/113 (21.24%) |
+| single-positive | v4 | 0.79037 | 0.49967 | 0.76269 | 416 | 11591 | -0.47935 | +0.18945 | -0.46930 | -0.36330 | 146/974 (14.99%) | 165/1016 (16.24%) |
+| single-positive | v5 | 0.79037 | 0.49967 | 0.76269 | 416 | 11591 | -0.46617 | +0.21074 | -0.45509 | -0.22653 | 146/974 (14.99%) | 179/1016 (17.62%) |
+| single-positive | v6 | 0.51184 | 0.43721 | 0.71835 | 416 | 11591 | +0.77661 | +0.47908 | +0.77169 | +0.04339 | 899/974 (92.30%) | 502/1016 (49.41%) |
+
+### Which change affects the margin ranking
+
+| Panel | Raw min | Raw average | Centered min | Centered average | Centered support alone | Shift alone |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | 0.79711 | 0.78510 | 0.65818 | 0.66038 | 0.67850 | 0.51661 |
+| SkinCon | 0.81016 | 0.76637 | 0.73917 | 0.73828 | 0.76586 | 0.49334 |
+| IU-Xray | 0.91724 | 0.92256 | 0.87752 | 0.90714 | 0.92762 | 0.73010 |
+| single-positive | 0.80686 | 0.78277 | 0.49678 | 0.50775 | 0.52345 | 0.45239 |
+| atypical pigment network | 0.64244 | 0.60941 | 0.67832 | 0.66232 | 0.72866 | 0.42738 |
+| blue-whitish veil | 0.85976 | 0.85673 | 0.65121 | 0.66800 | 0.68761 | 0.61927 |
+| dotted or linear irregular vessels | 0.80127 | 0.79868 | 0.82877 | 0.83534 | 0.83657 | 0.57423 |
+| irregular dots or globules | 0.77128 | 0.78916 | 0.80442 | 0.80615 | 0.80280 | 0.55043 |
+| irregular pigmentation | 0.72700 | 0.72249 | 0.66964 | 0.65676 | 0.68298 | 0.43624 |
+| irregular streaks | 0.69790 | 0.64906 | 0.63482 | 0.60449 | 0.73219 | 0.36707 |
+| regression structures | 0.49040 | 0.46654 | 0.46725 | 0.45230 | 0.65602 | 0.36426 |
+
+The first four columns are ROC-AUC with the signed intervention cap. Only the first and fourth are the requested endpoints. The single-component columns omit the other component to diagnose differences in ranking. These are fixed training comparisons, with no second selection step.
+
+### Why some truthful first positive claims earn zero or less
+
+| Panel | Total | Positive reward | Only support ≤ δ | Only shift ≤ δ | Both ≤ δ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | 6370 | 6318 | 52 | 0 | 0 |
+| SkinCon | 9118 | 7702 | 982 | 303 | 131 |
+| IU-Xray | 1223 | 995 | 4 | 224 | 0 |
+| single-positive | 416 | 405 | 11 | 0 | 0 |
+| atypical pigment network | 307 | 306 | 1 | 0 | 0 |
+| blue-whitish veil | 2867 | 2867 | 0 | 0 | 0 |
+| dotted or linear irregular vessels | 20 | 20 | 0 | 0 | 0 |
+| irregular dots or globules | 1279 | 1252 | 27 | 0 | 0 |
+| irregular pigmentation | 883 | 874 | 9 | 0 | 0 |
+| irregular streaks | 434 | 424 | 10 | 0 | 0 |
+| regression structures | 580 | 575 | 5 | 0 | 0 |
+
+The four payment columns are exclusive and exhaust every first truthful positive claim. Membership is based on strict comparison to the deployed positive margin threshold. The shift alone cannot rescue insufficient initial support.
+
+### Empirical offsets
+
+
+
+#### Derm7pt
+
+| Concept | Present | Absent | Binary midpoint | Native midpoint | Eligible |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| atypical pigment network | 72 | 269 | -1.62500 | -1.12500 | Yes |
+| blue-whitish veil | 68 | 273 | -2.15625 | -1.68750 | Yes |
+| dotted or linear irregular vessels | 21 | 320 | -2.93750 | -2.62500 | Yes |
+| irregular dots or globules | 154 | 187 | -0.37500 | -0.43750 | Yes |
+| irregular pigmentation | 100 | 241 | -0.96875 | -0.87500 | Yes |
+| irregular streaks | 79 | 262 | -0.18750 | -0.43750 | Yes |
+| regression structures | 84 | 257 | -0.37500 | -0.56250 | Yes |
+
+#### IU-Xray
+
+| Concept | Present | Absent | Binary midpoint | Native midpoint | Eligible |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| atelectasis | 19 | 0 | 0.00000 | 0.00000 | No |
+| cardiomegaly | 37 | 0 | 0.00000 | 0.00000 | No |
+| consolidation | 4 | 15 | 0.00000 | 0.00000 | No |
+| edema | 4 | 31 | 0.00000 | 0.00000 | No |
+| enlarged cardiomediastinum | 1 | 9 | 0.00000 | 0.00000 | No |
+| fracture | 13 | 3 | 0.00000 | 0.00000 | No |
+| lung lesion | 2 | 3 | 0.00000 | 0.00000 | No |
+| lung opacity | 11 | 6 | 0.00000 | 0.00000 | No |
+| other pleural abnormality | 5 | 0 | 0.00000 | 0.00000 | No |
+| pleural effusion | 15 | 256 | -2.56250 | -1.75000 | Yes |
+| pneumonia | 1 | 10 | 0.00000 | 0.00000 | No |
+| pneumothorax | 4 | 383 | 0.00000 | 0.00000 | No |
+| support devices | 9 | 0 | 0.00000 | 0.00000 | No |
+
+#### SkinCon
+
+| Concept | Present | Absent | Binary midpoint | Native midpoint | Eligible |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| abscess | 3 | 1965 | -1.25000 | -1.62500 | Yes |
+| acuminate | 3 | 1965 | -7.12500 | -5.87500 | Yes |
+| black | 50 | 1918 | -1.87500 | -1.96875 | Yes |
+| blue | 1 | 1967 | -7.06250 | -6.00000 | Yes |
+| brown(hyperpigmentation) | 455 | 1513 | 4.06250 | 2.00000 | Yes |
+| burrow | 3 | 1965 | -5.93750 | -4.68750 | Yes |
+| comedo | 16 | 1952 | -1.93750 | -1.96875 | Yes |
+| crust | 286 | 1682 | 1.06250 | -0.25000 | Yes |
+| cyst | 2 | 1966 | -2.93750 | -3.37500 | Yes |
+| dome-shaped | 67 | 1901 | -2.56250 | -2.68750 | Yes |
+| erosion | 114 | 1854 | -0.25000 | -0.62500 | Yes |
+| erythema | 1314 | 654 | 5.53125 | 3.06250 | Yes |
+| excoriation | 27 | 1941 | -1.50000 | -1.50000 | Yes |
+| exophytic/fungating | 20 | 1948 | -4.87500 | -3.75000 | Yes |
+| flat topped | 13 | 1955 | -4.81250 | -3.62500 | Yes |
+| friable | 85 | 1883 | -3.25000 | -2.31250 | Yes |
+| gray | 1 | 1967 | -8.50000 | -7.00000 | Yes |
+| induration | 24 | 1944 | -3.46875 | -3.43750 | Yes |
+| lichenification | 21 | 1947 | -2.06250 | -2.31250 | Yes |
+| macule | 7 | 1961 | -4.18750 | -3.37500 | Yes |
+| nodule | 100 | 1868 | -0.43750 | -1.37500 | Yes |
+| papule | 712 | 1256 | 3.93750 | 2.06250 | Yes |
+| patch | 91 | 1877 | 0.62500 | -0.62500 | Yes |
+| pedunculated | 14 | 1954 | -4.65625 | -3.81250 | Yes |
+| pigmented | 1 | 1967 | -7.06250 | -6.06250 | Yes |
+| plaque | 1230 | 738 | 2.56250 | 1.93750 | Yes |
+| poikiloderma | 3 | 1965 | -4.37500 | -3.31250 | Yes |
+| purple | 41 | 1927 | -0.93750 | -1.50000 | Yes |
+| purpura/petechiae | 6 | 1962 | -3.53125 | -3.34375 | Yes |
+| salmon | 5 | 1963 | -5.31250 | -5.43750 | Yes |
+| scale | 420 | 1548 | 2.43750 | 0.81250 | Yes |
+| sclerosis | 17 | 1951 | -2.37500 | -2.31250 | Yes |
+| translucent | 9 | 1959 | -5.00000 | -4.50000 | Yes |
+| warty/papillomatous | 25 | 1943 | -4.75000 | -3.68750 | Yes |
+| wheal | 16 | 1952 | -0.34375 | -0.81250 | Yes |
+| white(hypopigmentation) | 167 | 1801 | 0.75000 | -0.06250 | Yes |
+| xerosis | 23 | 1945 | -0.31250 | -1.25000 | Yes |
+| yellow | 151 | 1817 | -0.87500 | -1.56250 | Yes |
+
+### Group-normalized credit on the 76 single-positive cases
+
+| Training stream | Rule | Free rewarded | Free raw | Free process | Free groups bounded | Direct rewarded | Direct process | Combined process |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| v3 | v4 | 49/300 | -0.45746 | -0.16192 to -0.14929 | 52/102 | 16/116 | -0.47372 | -0.24887 to -0.23976 |
+| v3 | v5 | 49/300 | -0.44458 | -0.16565 to -0.15246 | 52/102 | 16/116 | -0.41349 | -0.23476 to -0.22524 |
+| v3 | v6 | 293/300 | +0.78871 | +0.23783 to +0.25105 | 52/102 | 112/116 | +0.64343 | +0.35093 to +0.36046 |
+| v4 | v4 | 70/370 | -0.44398 | -0.15912 to -0.12022 | 106/135 | 15/120 | -0.50269 | -0.24326 to -0.21388 |
+| v4 | v5 | 70/370 | -0.43020 | -0.16353 to -0.12185 | 106/135 | 15/120 | -0.44042 | -0.23134 to -0.19987 |
+| v4 | v6 | 357/370 | +0.78044 | +0.23568 to +0.33334 | 106/135 | 117/120 | +0.61225 | +0.32790 to +0.40165 |
+| v4 | recorded | 70/370 | -0.50159 | -0.15922 | 0/135 | 15/120 | -0.55511 | -0.25617 |
+| v5 | v4 | 87/388 | -0.38717 | -0.13162 to -0.12020 | 51/115 | 15/112 | -0.47250 | -0.20798 to -0.19912 |
+| v5 | v5 | 87/388 | -0.37131 | -0.13261 to -0.12009 | 51/115 | 15/112 | -0.41493 | -0.19585 to -0.18614 |
+| v5 | v6 | 376/388 | +0.81975 | +0.30796 to +0.34372 | 51/115 | 108/112 | +0.58979 | +0.37109 to +0.39884 |
+| v5 | recorded | 87/388 | -0.42221 | -0.14344 | 0/115 | 15/112 | -0.47386 | -0.21745 |
+
+The reported process term is the contribution of an aligned step to a token it covers. It is computed for first consistent, truthful positive mentions across all responses. Direct groups ask for the annotated positive. Free groups elicit diagnoses. We account for every paid observation in the group standard deviation, including duplicates. Unknown payments range from −1 to +1. Bounds are exact extrema over this range, independent of the unknown class. They are deterministic sensitivity bounds. Recorded rows retain the original on-policy payments. All other rows rescore the same replies with frozen references. Logged v4/v5 groups do not participate in fitting or model selection.
+
+### Sensitivity to batched recomputation
+
+| Domain | Labelled mentions | Same margin | Mean difference | Mean absolute difference | 95th absolute percentile | Maximum absolute |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | 74626 | 37674 | -0.00446 | 0.09276 | 0.37500 | 0.87500 |
+| IU-Xray | 9600 | 5467 | +0.00108 | 0.06694 | 0.25000 | 0.75000 |
+| SkinCon | 28800 | 13678 | +0.00002 | 0.08687 | 0.25000 | 1.00000 |
+
+The historical v3 margin is recovered before applying any v4/v5 offset. We compare those scores to the original rule re-evaluated in the larger reference batches. The table reports the difference between recomputation and archived margins. Shapes can affect BF16 numerics. We do not assume identity of every score across shapes. For fair comparison all three rules use the same freshly measured log odds.
+
+### Reproduction hashes
+
+| Training artifact | SHA-256 |
+| --- | --- |
+| outputs/v6/calibration/mg4.json | 5fae282acdb99b2df7252bb28eca6898533d8543aeae8456186e289afa9d9f40 |
+| outputs/v6/calibration/mg4_diagnostics.json | 4ba69baeb210d57858081c8801542118b1ddecf1e262122a3e8d09a920abf9c6 |
+| outputs/v6/calibration/mg4_verification.json | b7751d30275e0aafe56aab2689cfdfa97ef3942ca8ed32efacc9089aba8f0972 |
+| outputs/v6/calibration/mg4_credit.json | b07576e923f15f3e869418909cd45ec82dd26da1ac994aecdf29e8ec14971884 |
+| outputs/v6/reference/banks.json | 5e3e3ba0271c64f29706b5370a2df9bb82779a33c389107acdcd9ed300eda58b |
+| v3 training packets | 905c39512f1898894d89453b7c0d067f5a3fd12e854a34b665876a0bdf4ff69c |
+| Original prompt schedule | 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5 |
+
+### Eligibility decision
+
+The pooled fit has 0 strict pairs. The local Derm7pt positive sign has 0 eligible choices out of 2,709, including all three views. The best worst-view true-positive mean under the error and false-mean bounds is -0.09321. Active strict route check False. TASK-008 reward and error check False. FEEDBACK/008 normalized subgroup check True. We preserve the failed fit for inspection. It cannot initialize RL. The other backbone is judged independently.

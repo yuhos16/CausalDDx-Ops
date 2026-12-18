@@ -47,3 +47,7 @@ The qwen3_5_9b training replay met the TASK-008 domain test. It is **eligible fo
 The controller has deferred all automatic v6 voting and ablations pending audit 10, regardless of the descriptive workload rule. Finish the per-backbone verification gates and the complete matched endpoints for each eligible policy. Use only seed 2027. There will be no v7 tuning. The initial 868 ledger rows remain unchanged.
 
 TASK-009 is now queued. It covers the paired present and absent verifier benchmark, the two missing MedGemma controls, and a spatial audit of the locked editors. Evaluate the prespecified comparisons in either direction. Keep the input data, checkpoints and rendered graphics on the server. When the queue is empty, release the GPUs and check both repositories every 10–15 minutes within the remaining session.
+
+## Verify the frozen mg4 training calibration · 2026-12-18T03:50:57Z
+
+**No eligible pooled calibration.** For Derm7pt, SkinCon, global, neither a local nor a pooled pair is available. Each v6 row for these sources shows the uncalibrated transform tanh(m) at the origin of the specified grid. That transform is for diagnosis only, including in the credit table. No coefficients are stored for those sources. No policy launch is authorized. The counts of feasible grid points and the margin AUC remain directly interpretable. [Details](TASK-008_calibration.md).
