@@ -256,3 +256,7 @@ The clinical matrix scores seven Derm7pt criteria separately from diagnosis. IU-
 | V–VI | 207 | 16 | 30 | 2 | 25 | 134 | 0 | 33.33 | 84.28 |
 
 Invalid responses are recorded separately. They reduce recall in the corresponding class. An explicit false negative is a malignant case assigned the benign label. The 207 V–VI cases form the prespecified subgroup. The two other strata are descriptive.
+
+## Start mg4_valor_acl_v2 · 2026-12-18T08:51:21Z
+
+The 70-hour guard registered mg4_valor_acl_v2 at 2026-12-18T08:51:19.614794+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3.

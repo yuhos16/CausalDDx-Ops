@@ -141,3 +141,7 @@ Reconstructed the training schedule for mg4_occlusion_acl_v2. All 600 batches ma
 ## Verify mg4_occlusion_acl_v2 clinical endpoints · 2026-12-18T08:51:03Z
 
 The MedGemma-4B Occlusion-VPMI-GRPO 600 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. Structured unparsed rate at least 1% on Derm7pt, Derm7pt_findings, DDI, Fitzpatrick17k. [Details](TASK-009_mg4_baselines.md).
+
+## Start mg4_valor_acl_v2 · 2026-12-18T08:51:21Z
+
+The 70-hour guard registered mg4_valor_acl_v2 at 2026-12-18T08:51:19.614794+00:00. Four rollout and four policy ranks use the same locked SFT adapter and prompt schedule for 600 updates with training seed 2027. The fixed batch contains 32 prompts and eight continuations per prompt. The first extra snapshot is at step 3. [Details](TASK-009_mg4_baselines.md).
