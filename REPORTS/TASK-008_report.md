@@ -123,3 +123,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoi
 ## Audit q9_cvc_acl_v6 training through step 600 · 2026-12-18T05:38:42Z
 
 Across 153,600 training responses all 153 identifiable repeated mentions received −0.5 and a negative local contribution. The mean reward for correct present and absent was +0.2548 and +0.3789, a gap of 0.1241. At step 600 the pooled paid view did not meet the historical balance and error checks. The original training-only eligibility decision remains fixed. [Details](TASK-008_on_policy.md).
+
+## Cross-score the first 600 updates on matched training prompts · 2026-12-18T05:39:18Z
+
+Across the first 600 updates the number of rewarded correct present mentions per 1,000 Derm7pt training responses changed by +82.66 from v4 to v6. Rewarded false present mentions changed by +32.21. On SkinCon the corresponding changes were -74.90 and -7.22. Repeated mentions incur −0.5 under both rules. These observations do not change the registered training or evaluation plan. [Details](TASK-008_reward_drift.md).

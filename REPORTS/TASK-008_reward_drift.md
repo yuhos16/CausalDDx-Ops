@@ -213,3 +213,110 @@ The intervals are 2.5th and 97.5th percentiles from 10,000 paired resamples with
 A sign disagreement means the replay and original live reward differ on whether the paid score exceeds zero. The frozen batched reference path and live batches can differ numerically. The residual keeps those discrepancies visible. Disease prompts from Derm1M lack explicit negative labels and are outside the paired reference bank.
 
 The v4 history had 5 format-invalid and 0 length-capped responses out of 102,400. The v6 history had 6 format-invalid and 0 length-capped responses out of 102,400. Rounded validity percentages in earlier training notes may display 100.00% when a small nonzero count is present. Ordered group digest 2fd1208a95b62fc9a9e2c9776faadcfaecfa17fa62b2290458590a29ca92eefc. Local aggregate SHA-256 e7613ef592e5b0ad93e6e5fd48fb87d3e9f549253ec20d616a2c968d01ad1cec.
+
+## Cross-score the first 600 updates on matched training prompts · 2026-12-18T05:39:18Z
+
+Across the first 600 updates the number of rewarded correct present mentions per 1,000 Derm7pt training responses changed by +82.66 from v4 to v6. Rewarded false present mentions changed by +32.21. On SkinCon the corresponding changes were -74.90 and -7.22. Repeated mentions incur −0.5 under both rules. These observations do not change the registered training or evaluation plan.
+
+### What changed in the positive rewards
+
+- For all Derm7pt prompts the change in rewarded false presence per 1,000 replies was +32.21 overall, +19.87 from the scoring rule, +12.40 from the generated claims and -0.05 residual.
+- For free diagnosis of single-positive Derm7pt cases the change for rewarded true presence was +66.53 overall, +45.87 from the scoring rule, +26.46 from the generated claims and -5.80 residual. The corresponding false-presence change was +84.93 overall, +54.69 from the scoring rule, +30.75 from the generated claims and -0.50 residual.
+- On SkinCon the change in rewarded true presence was -74.90 overall, -74.97 from the scoring rule, +0.17 from the generated claims and -0.10 residual. The corresponding false-presence change was -7.22 overall, -8.23 from the scoring rule, +0.66 from the generated claims and +0.35 residual.
+
+### Live rewards per 1,000 training responses
+
+Replayed both saved streams against their original claim receipts and verified the four-rank prompt order. The two count columns give positive payments over all labelled mentions of that sign and correctness, including repeat penalties. The rates and changes use all generated responses in that panel as their denominator. Multiple claims can come from one response. Never count an unlabelled claim as a contradiction. The single-positive panel overlaps free diagnosis. Derm7pt combines free diagnosis with direct checklist prompts.
+
+| Training panel | Claim | Groups | Responses | v4 paid / claims | v6 paid / claims | v4 rate | v6 rate | Change per 1,000 and 95% CI |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | true present | 341 | 38400 | 5430/8865 | 8604/11330 | 141.41 | 224.06 | +82.66 [+61.26, +105.10] |
+| Derm7pt | false present | 341 | 38400 | 137/1263 | 1374/2831 | 3.57 | 35.78 | +32.21 [+20.27, +44.72] |
+| Derm7pt | true absent | 341 | 38400 | 49317/60963 | 43868/57392 | 1284.30 | 1142.40 | -141.90 [-176.51, -107.99] |
+| Derm7pt | false absent | 341 | 38400 | 573/5606 | 911/4341 | 14.92 | 23.72 | +8.80 [+2.59, +15.52] |
+| Free diagnosis | true present | 341 | 19200 | 3746/6060 | 6460/8199 | 195.10 | 336.46 | +141.35 [+104.52, +180.84] |
+| Free diagnosis | false present | 341 | 19200 | 90/789 | 1170/2162 | 4.69 | 60.94 | +56.25 [+35.45, +78.15] |
+| Free diagnosis | true absent | 341 | 19200 | 38951/46869 | 33025/43493 | 2028.70 | 1720.05 | -308.65 [-367.32, -250.60] |
+| Free diagnosis | false absent | 341 | 19200 | 358/3780 | 572/2841 | 18.65 | 29.79 | +11.15 [+1.96, +21.08] |
+| Direct checklist | true present | 341 | 19200 | 1684/2805 | 2144/3131 | 87.71 | 111.67 | +23.96 [+16.08, +32.25] |
+| Direct checklist | false present | 341 | 19200 | 47/474 | 204/669 | 2.45 | 10.62 | +8.18 [+4.69, +11.83] |
+| Direct checklist | true absent | 341 | 19200 | 10366/14094 | 10843/13899 | 539.90 | 564.74 | +24.84 [+13.20, +36.59] |
+| Direct checklist | false absent | 341 | 19200 | 215/1826 | 339/1500 | 11.20 | 17.66 | +6.46 [+2.39, +11.05] |
+| Single-positive diagnosis | true present | 76 | 3968 | 41/227 | 305/517 | 10.33 | 76.86 | +66.53 [+29.60, +111.90] |
+| Single-positive diagnosis | false present | 76 | 3968 | 3/187 | 340/569 | 0.76 | 85.69 | +84.93 [+26.37, +152.00] |
+| Single-positive diagnosis | true absent | 76 | 3968 | 8753/10748 | 7191/9932 | 2205.90 | 1812.25 | -393.65 [-533.94, -255.76] |
+| Single-positive diagnosis | false absent | 76 | 3968 | 188/723 | 252/729 | 47.38 | 63.51 | +16.13 [+5.49, +30.35] |
+| SkinCon | true present | 1776 | 28800 | 8906/9195 | 6749/9191 | 309.24 | 234.34 | -74.90 [-84.13, -65.86] |
+| SkinCon | false present | 1776 | 28800 | 428/720 | 220/790 | 14.86 | 7.64 | -7.22 [-10.87, -3.53] |
+| SkinCon | true absent | 1776 | 28800 | 16702/18584 | 13101/18514 | 579.93 | 454.90 | -125.03 [-137.05, -113.12] |
+| SkinCon | false absent | 1776 | 28800 | 16/301 | 76/305 | 0.56 | 2.64 | +2.08 [+0.66, +3.68] |
+| IU-Xray | true present | 469 | 9600 | 597/1287 | 658/1296 | 62.19 | 68.54 | +6.35 [+1.93, +11.86] |
+| IU-Xray | false present | 469 | 9600 | 0/36 | 1/42 | 0.00 | 0.10 | +0.10 [+0.00, +0.32] |
+| IU-Xray | true absent | 469 | 9600 | 8087/8228 | 6712/8222 | 842.40 | 699.17 | -143.23 [-167.16, -120.27] |
+| IU-Xray | false absent | 469 | 9600 | 24/49 | 0/40 | 2.50 | 0.00 | -2.50 [-6.80, +0.00] |
+
+### Matched accounting of the difference
+
+Let A, B be the number of rewarded mentions per 1,000 v4 replies under the v4 and v6 rules respectively, and C, D the corresponding rates on v6 replies. Each uses the same frozen measurements for a given case, concept and sign. The scoring term averages B−A and D−C. The response term averages C−A and D−B. Their sum is D−A. The residual is the live change minus D−A. The two terms share the interaction equally. This is an accounting identity on the recorded streams. It cannot identify the effect of changing rewards on a newly trained policy.
+
+| Training panel | Claim | Scoring term | Response term | Residual | Common bank change |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Derm7pt | true present | +60.21 [+42.91, +78.77] | +23.49 [+16.86, +30.72] | -1.04 [-6.61, +5.36] | +83.70 [+62.45, +106.10] |
+| Derm7pt | false present | +19.87 [+11.92, +28.61] | +12.40 [+7.68, +17.43] | -0.05 [-0.40, +0.23] | +32.27 [+20.34, +44.71] |
+| Derm7pt | true absent | -70.21 [-103.74, -38.00] | -73.15 [-84.18, -62.63] | +1.46 [-9.17, +10.09] | -143.36 [-178.00, -110.32] |
+| Derm7pt | false absent | +5.13 [-0.17, +10.45] | +2.66 [+1.08, +4.47] | +1.02 [-3.52, +5.68] | +7.79 [+1.62, +14.15] |
+| Free diagnosis | true present | +98.44 [+69.96, +129.57] | +42.45 [+29.89, +56.18] | +0.47 [-8.46, +10.52] | +140.89 [+104.52, +179.80] |
+| Free diagnosis | false present | +34.40 [+20.69, +49.29] | +21.80 [+13.36, +30.79] | +0.05 [-0.42, +0.51] | +56.20 [+35.40, +78.13] |
+| Free diagnosis | true absent | -162.03 [-219.99, -105.86] | -146.30 [-166.96, -126.05] | -0.31 [-19.68, +15.00] | -308.33 [-367.71, -251.99] |
+| Free diagnosis | false absent | +3.67 [-4.42, +11.83] | +5.44 [+2.33, +9.00] | +2.03 [-5.77, +10.29] | +9.11 [-0.55, +18.87] |
+| Direct checklist | true present | +21.98 [+14.92, +29.24] | +4.53 [+2.93, +6.28] | -2.55 [-6.28, +1.45] | +26.51 [+18.80, +34.61] |
+| Direct checklist | false present | +5.34 [+2.72, +8.09] | +2.99 [+1.72, +4.36] | -0.16 [-0.42, +0.00] | +8.33 [+4.85, +12.02] |
+| Direct checklist | true absent | +21.61 [+10.37, +32.99] | +0.00 [-0.23, +0.34] | +3.23 [-0.78, +7.41] | +21.61 [+10.29, +33.00] |
+| Direct checklist | false absent | +6.59 [+2.90, +10.83] | -0.13 [-0.31, +0.00] | +0.00 [-1.67, +1.67] | +6.46 [+2.76, +10.70] |
+| Single-positive diagnosis | true present | +45.87 [+17.39, +81.36] | +26.46 [+12.89, +43.18] | -5.80 [-16.99, +1.67] | +72.33 [+35.63, +117.44] |
+| Single-positive diagnosis | false present | +54.69 [+16.41, +99.49] | +30.75 [+8.19, +57.08] | -0.50 [-2.32, +0.72] | +85.43 [+27.05, +152.51] |
+| Single-positive diagnosis | true absent | -218.25 [-366.28, -76.74] | -178.43 [-224.79, -132.38] | +3.02 [-16.32, +24.58] | -396.67 [-535.79, -258.69] |
+| Single-positive diagnosis | false absent | +6.30 [+0.00, +14.99] | +8.32 [+2.55, +15.31] | +1.51 [+0.00, +4.60] | +14.62 [+4.21, +28.51] |
+| SkinCon | true present | -74.97 [-84.05, -66.15] | +0.17 [-0.46, +0.92] | -0.10 [-2.30, +2.10] | -74.79 [-83.94, -65.85] |
+| SkinCon | false present | -8.23 [-11.80, -4.66] | +0.66 [+0.12, +1.24] | +0.35 [+0.00, +0.96] | -7.57 [-11.26, -3.84] |
+| SkinCon | true absent | -123.63 [-135.59, -112.15] | +0.12 [-0.12, +0.37] | -1.53 [-4.39, +1.37] | -123.51 [-135.51, -111.96] |
+| SkinCon | false absent | +1.41 [+0.26, +2.66] | +0.47 [+0.14, +0.89] | +0.21 [+0.00, +0.63] | +1.87 [+0.52, +3.43] |
+| IU-Xray | true present | +6.35 [+1.74, +11.93] | -0.00 [-0.31, +0.31] | +0.00 [-2.49, +2.49] | +6.35 [+1.90, +11.88] |
+| IU-Xray | false present | +0.10 [+0.00, +0.32] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.10 [+0.00, +0.32] |
+| IU-Xray | true absent | -140.68 [-164.62, -117.63] | -0.05 [-0.16, +0.00] | -2.50 [-6.71, +0.00] | -140.73 [-164.62, -117.68] |
+| IU-Xray | false absent | -2.50 [-6.80, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | -2.50 [-6.80, +0.00] |
+
+The intervals are 2.5th and 97.5th percentiles from 10,000 paired resamples with seed 2027. Each draw keeps both streams and all questions, repetitions and mentions of an included unit. The unit is a Derm7pt case, SkinCon content group or IU-Xray study. The calculations condition on the observed training trajectories. Results are descriptive, with no resampling of optimizer runs or adjustment for multiple comparisons.
+
+### Cross-scoring and replay sensitivity
+
+| Training panel | Claim | A | B | C | D | v4 sign disagreements | v6 sign disagreements |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | true present | 142.97 | 190.49 | 153.78 | 226.67 | 342 | 188 |
+| Derm7pt | false present | 3.59 | 12.14 | 4.66 | 35.86 | 1 | 9 |
+| Derm7pt | true absent | 1284.35 | 1193.88 | 1190.94 | 1140.99 | 200 | 540 |
+| Derm7pt | false absent | 15.49 | 19.27 | 16.80 | 23.28 | 40 | 149 |
+| Free diagnosis | true present | 199.22 | 276.51 | 220.52 | 340.10 | 233 | 110 |
+| Free diagnosis | false present | 4.74 | 19.48 | 6.88 | 60.94 | 1 | 6 |
+| Free diagnosis | true absent | 2027.97 | 1825.57 | 1841.30 | 1719.64 | 154 | 398 |
+| Free diagnosis | false absent | 19.79 | 20.78 | 22.55 | 28.91 | 40 | 117 |
+| Direct checklist | true present | 86.72 | 104.48 | 87.03 | 113.23 | 109 | 78 |
+| Direct checklist | false present | 2.45 | 4.79 | 2.45 | 10.78 | 0 | 3 |
+| Direct checklist | true absent | 540.73 | 562.19 | 540.57 | 562.34 | 46 | 142 |
+| Direct checklist | false absent | 11.20 | 17.76 | 11.04 | 17.66 | 0 | 32 |
+| Single-positive diagnosis | true present | 8.82 | 39.57 | 20.16 | 81.15 | 6 | 29 |
+| Single-positive diagnosis | false present | 1.01 | 25.96 | 2.02 | 86.44 | 1 | 3 |
+| Single-positive diagnosis | true absent | 2200.60 | 1923.39 | 1963.21 | 1803.93 | 31 | 59 |
+| Single-positive diagnosis | false absent | 45.61 | 49.14 | 51.16 | 60.23 | 7 | 13 |
+| SkinCon | true present | 310.24 | 234.55 | 309.69 | 235.45 | 43 | 96 |
+| SkinCon | false present | 14.86 | 5.73 | 14.62 | 7.29 | 0 | 10 |
+| SkinCon | true absent | 579.41 | 455.59 | 579.34 | 455.90 | 95 | 131 |
+| SkinCon | false absent | 0.56 | 1.49 | 0.56 | 2.43 | 0 | 6 |
+| IU-Xray | true present | 63.02 | 69.48 | 63.12 | 69.38 | 8 | 8 |
+| IU-Xray | false present | 0.00 | 0.10 | 0.00 | 0.10 | 0 | 0 |
+| IU-Xray | true absent | 842.40 | 701.67 | 842.29 | 701.67 | 0 | 24 |
+| IU-Xray | false absent | 2.50 | 0.00 | 2.50 | 0.00 | 0 | 0 |
+
+A sign disagreement means the replay and original live reward differ on whether the paid score exceeds zero. The frozen batched reference path and live batches can differ numerically. The residual keeps those discrepancies visible. Disease prompts from Derm1M lack explicit negative labels and are outside the paired reference bank.
+
+The v4 history had 8 format-invalid and 0 length-capped responses out of 153,600. The v6 history had 8 format-invalid and 0 length-capped responses out of 153,600. Rounded validity percentages in earlier training notes may display 100.00% when a small nonzero count is present. Ordered group digest 0528b8a3ea4bd9535551c11851baf12e2d9fe0de54d7d43cee4f527dd93eb0b2. Local aggregate SHA-256 a4d9ecd5292b93b4f086acea59665e8e3c0556f2d639dfebc2938842815f856d.
