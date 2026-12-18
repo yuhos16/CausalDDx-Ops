@@ -41,3 +41,9 @@ The current eight-worker collection continues. Keep the predeclared assertion sc
 After the remaining TASK-009 phases, run only q9_cvc_noflip_acl_v4. Keep the faithfulness gate, clinical penalty, parent credit, duplicate penalty, training order and verifier intact. Compare it with the full policy and the existing joint removal. Then produce the four clean tables, seed appendix and figures with source and label checks. The two older comparisons do not by themselves identify the isolated flip effect. Keep historical results intact and release GPUs between the final export and any future GPU work.
 
 Task SHA-256 0eb66af6a6f78a22de91a6525e20cf718aa9157981d2602ece7433dd50a82638. Feedback SHA-256 045bccb9bbe2cd3fb543cd7451e370c84bd28ad386ccf2aed48ab9f07f4b3ea6. Publication policy SHA-256 38ca399761a77c7d71b14c4aedd76102b1cb74d78b3a7f576355b8617fed4093.
+
+## Register the publication-only change before the assertion label join · 2026-12-18T06:33:12Z
+
+Controller 010 changed the scope of the publication figures before scoring. The published verifier series comprises Occlusion V-PMI, DermLIP and the locked raw CVC-PRM. The originally planned centered margin and all checks remain in the internal report. The rendering-only commit ac470ed1fe992d4a23f2c2ac1eb3c2b185d7a122 changes no prediction, score, label, interval or exclusion code. The pre-existing hashes are retained. New Figure 3 renderer SHA-256 ce7a2a4affdd85b66ebfe0066ca15504d184fe54b297b3db80577aca7f502aa3. New Figure 4 renderer SHA-256 1e190a83dd659f7146772c84f0e270b1549991365a870b3fdd01643b522c5b31.
+
+On synthetic plots, removing all values from the exploration series left the displayed Figure 3 PDF byte-identical. The spatial publication inventory contained four figures, with the restricted photo review in a separate non-publication directory. No research result was inferred from the layout checks.
