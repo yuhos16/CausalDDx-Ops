@@ -283,3 +283,7 @@ All eight evaluation ranks are launching for medgemma_4b at the 1,800-update end
 ## Pair first answers and diagnostic evidence for mg4_outcome_acl_1800_s1200 · 2026-12-18T23:55:25Z
 
 The fixed comparisons use SFT, the parent at step 600 and the outcome-only policy at the same budget where applicable. The mg4_outcome_acl_1800_s1200 first answer audit measured Joint 151/395 and true present 159/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-011_clinical_mg4.md).
+
+## Verify mg4_outcome_acl_1800_s1800 clinical endpoints · 2026-12-19T00:08:58Z
+
+The MedGemma-4B Outcome-GRPO 1800 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-011_scaling_1800.md).
