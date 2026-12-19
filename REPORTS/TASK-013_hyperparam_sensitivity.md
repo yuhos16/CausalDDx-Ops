@@ -57,3 +57,7 @@ The screened development monitor reproduced 88.89% positive F1 and 89.57% specif
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_q9_cvc_beta050_acl_v4. Adapter SHA-256 is 60fb3ff46f1bfef2cc79250fa464e2bc4d9b38f5dfecb057799c14be99ce7a63.
+
+## Start q9_cvc_flip050_acl_v4 · 2026-12-19T20:06:44Z
+
+The 70-hour guard registered q9_cvc_flip050_acl_v4 at 2026-12-19T20:06:42.368836+00:00 with registered training source 26820b43d36cb2bce69da0aedadb86e124ba86f2. The launch revision is daa994e98ed83987e63e9e44beded023e0d9b84d. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25 and flip coefficient 0.5 where enabled. This comparison changes lambda_flip, run in the full training command.
