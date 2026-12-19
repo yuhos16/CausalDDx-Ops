@@ -380,3 +380,7 @@ The next scheduled MedGemma risk ablation started at 2026-12-19T16:21:34.751348+
 ## Audit eight-card utilization through 2026-12-19T16:49Z · 2026-12-19T16:49:58Z
 
 On all eight cards the latest time-weighted hour spans 64.76–74.22% utilization. The longest sampled interval continuously below 70% on any card was 197.00 s. The lowest complete rolling hour since TASK-013 monitoring began was 61.93%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 4989.79 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-013_gpu.md).
+
+## mg4_cvc_norisk_acl_v4 step=179 elapsed=0.552h · 2026-12-19T16:55:30Z
+
+Verified 179 optimizer updates and 45,824 sampled responses. Mean training accuracy was 75.65%, with 2 invalid traces and 1 at the token limit. The ranks generated 2,921,983 tokens. Mean update time was 9.74 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
