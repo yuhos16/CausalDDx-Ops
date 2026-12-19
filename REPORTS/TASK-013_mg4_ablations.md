@@ -284,3 +284,7 @@ The screened development monitor reproduced 88.09% positive F1 and 89.57% specif
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_mg4_cvc_nogate_acl_v4. Adapter SHA-256 is 298caf7e284ec64ffc4efd94f33b6d03222b17a55eec366e5c9213ac23d650b3.
+
+## Start mg4_cvc_norisk_acl_v4 · 2026-12-19T16:21:36Z
+
+The 70-hour guard registered mg4_cvc_norisk_acl_v4 at 2026-12-19T16:21:34.751348+00:00 with registered training source 26820b43d36cb2bce69da0aedadb86e124ba86f2. The launch revision is daa994e98ed83987e63e9e44beded023e0d9b84d. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25 and flip coefficient 0.25 where enabled. This comparison changes mode, run in the full training command.
