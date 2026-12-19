@@ -238,3 +238,7 @@ A gradient norm of 25.0796 at update 208 of the MedGemma ablation without flip r
 ## mg4_cvc_noflip_acl_v4 step=396 elapsed=1.080h · 2026-12-19T13:42:14Z
 
 Verified 396 optimizer updates and 101,376 sampled responses. Mean training accuracy was 77.42%, with 16 invalid traces and 0 at the token limit. The ranks generated 6,367,337 tokens. Mean update time was 8.99 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
+
+## mg4_cvc_noflip_acl_v4 step=400 elapsed=1.101h · 2026-12-19T13:43:30Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 77.47%, with 16 invalid traces and 0 at the token limit. The ranks generated 6,433,175 tokens. Mean update time was 8.98 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
