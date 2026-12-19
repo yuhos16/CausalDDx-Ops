@@ -187,3 +187,7 @@ One PathVQA JPEG associated with eight questions raised a truncated-read warning
 ## Collect matched external VQA decisions for MedGemma-4B · 2026-12-19T09:24:21Z
 
 Eight workers started with the same 7,780 input questions per policy. Each prompt has an identical image and instruction across every policy within its style. Guard d7_t012_ood_mg4 began at 2026-12-19T09:24:19.238797+00:00. [Details](TASK-012_horizontal_and_ood.md).
+
+## Seal all external predictions before checking reference answers · 2026-12-19T09:39:31Z
+
+Checked 155,600 predictions from 160 shards, including input IDs and order, recomputed prompt SHA-256, policy revisions, lengths, task membership and paired coverage. Seal SHA-256 4cc09e3919f06ecdce326bd11b3981530eb8e08f83f907c018c31ab0afe9fa42. [Details](TASK-012_horizontal_and_ood.md).
