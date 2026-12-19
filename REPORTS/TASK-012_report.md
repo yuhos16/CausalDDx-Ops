@@ -27,3 +27,7 @@ All 110 concept amplitudes were set on training representations. The ratio is re
 ## Check forced-answer recovery, edit size and agreement on visual instructions · 2026-12-19T05:11:35Z
 
 After seeing the primary tables, we identified two limits on interpretation. At 600 updates the wording-matched forced answer reproduced the original diagnosis on 87.09% of valid original Qwen answers and 37.72% of MedGemma answers. Across the two policies, 411 of 413 case-policy pairs with two concordant starting annotations involved injection of an absent finding. The same case may count in both policies. Changes in the model answer do not, by themselves, validate its explanation. [Details](TASK-012_faithfulness_audit.md).
+
+## Recover all primary effects from disjoint intervention groups · 2026-12-19T05:15:05Z
+
+A read-only CPU replay of the existing predictions recovered every original count and unrounded effect from its disjoint cells. It covers all 12 policies, all 12 visual contrasts and 132 cells. It does not change the earlier tables or ledger. These exploratory results follow the primary results. The percentages use the original reference diagnosis throughout. [Details](TASK-012_faithfulness_audit.md).

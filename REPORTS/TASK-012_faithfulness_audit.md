@@ -852,3 +852,199 @@ This retrospective CPU check will use only the previously sealed observations, a
 The independent integer reaggregation of the 18 claim policies and 20 contrasts checked 190 sets of primary estimates and intervals after the signed mapping. Its 570 endpoints and estimates agreed to a maximum absolute discrepancy of 1.12e-16 or less. This check shares the original mapping, annotations and resampling law.
 
 Plan SHA-256 6b041cc510c392f2430d83230625ef64a402402c9fbcdde093ececfb000a0c43.
+
+## Recover all primary effects from disjoint intervention groups · 2026-12-19T05:15:05Z
+
+A read-only CPU replay of the existing predictions recovered every original count and unrounded effect from its disjoint cells. It covers all 12 policies, all 12 visual contrasts and 132 cells. It does not change the earlier tables or ledger. These exploratory results follow the primary results. The percentages use the original reference diagnosis throughout.
+
+### Recovery under a forced answer prefix
+
+The matched text probe can reproduce a correct or incorrect original free prediction. Other includes disagreements and unavailable original diagnoses. An invalid answer cannot count as a flip. Log drop is measured in nats. Accuracy uses the original label on both sides. A recovered correct decision begins at 100% accuracy by construction. The reversal cannot improve that subset. Its change cannot be used to estimate the effect on all cases.
+
+| Policy | Baseline group | N | Flip % | Log drop | Before correct % | After correct % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| mg4 CausalDDx 1800 | Reproduced and correct | 128 | 8.594 [3.906, 13.281] | 0.146 [0.046, 0.290] | 100.000 [100.000, 100.000] | 91.406 [86.719, 96.094] |
+| mg4 CausalDDx 1800 | Reproduced and wrong | 64 | 14.062 [6.250, 21.875] | -2.534 [-3.477, -1.651] | 0.000 [0.000, 0.000] | 7.812 [1.562, 14.062] |
+| mg4 CausalDDx 1800 | Other | 203 | 15.764 [10.837, 20.690] | -1.172 [-1.639, -0.695] | 13.300 [10.345, 16.256] | 18.719 [14.778, 22.660] |
+| mg4 CausalDDx 600 | Reproduced and correct | 89 | 11.236 [6.742, 16.854] | 0.470 [0.234, 0.734] | 100.000 [100.000, 100.000] | 88.764 [83.146, 93.258] |
+| mg4 CausalDDx 600 | Reproduced and wrong | 60 | 10.000 [3.333, 18.333] | -4.230 [-6.521, -2.113] | 0.000 [0.000, 0.000] | 6.667 [1.667, 13.333] |
+| mg4 CausalDDx 600 | Other | 246 | 68.699 [63.008, 74.390] | -7.450 [-8.402, -6.498] | 12.602 [10.163, 14.634] | 32.927 [28.049, 38.211] |
+| mg4 Occlusion-VPMI-GRPO 600 | Reproduced and correct | 82 | 25.610 [17.073, 35.366] | 0.940 [0.540, 1.413] | 100.000 [100.000, 100.000] | 74.390 [64.634, 82.927] |
+| mg4 Occlusion-VPMI-GRPO 600 | Reproduced and wrong | 46 | 30.435 [17.391, 43.478] | -1.034 [-2.202, 0.217] | 0.000 [0.000, 0.000] | 4.348 [0.000, 10.870] |
+| mg4 Occlusion-VPMI-GRPO 600 | Other | 261 | 21.839 [17.241, 26.820] | -1.851 [-2.495, -1.219] | 11.494 [8.812, 14.176] | 13.410 [9.952, 17.241] |
+| mg4 Outcome-GRPO 1800 | Reproduced and correct | 85 | 4.706 [1.176, 9.412] | 0.120 [0.020, 0.241] | 100.000 [100.000, 100.000] | 95.294 [90.588, 98.824] |
+| mg4 Outcome-GRPO 1800 | Reproduced and wrong | 53 | 3.774 [0.000, 9.434] | -2.960 [-4.468, -1.557] | 0.000 [0.000, 0.000] | 1.887 [0.000, 5.660] |
+| mg4 Outcome-GRPO 1800 | Other | 257 | 49.805 [43.969, 55.642] | -5.428 [-6.066, -4.791] | 12.451 [10.117, 14.786] | 38.911 [33.463, 44.358] |
+| mg4 Outcome-GRPO 600 | Reproduced and correct | 87 | 10.345 [4.598, 17.241] | 0.434 [0.099, 0.949] | 100.000 [100.000, 100.000] | 89.655 [82.759, 95.402] |
+| mg4 Outcome-GRPO 600 | Reproduced and wrong | 43 | 9.302 [2.326, 16.279] | -6.148 [-9.224, -3.313] | 0.000 [0.000, 0.000] | 4.651 [0.000, 11.628] |
+| mg4 Outcome-GRPO 600 | Other | 265 | 66.038 [60.377, 71.698] | -10.938 [-11.938, -9.960] | 13.962 [11.321, 16.604] | 47.925 [42.264, 53.585] |
+| mg4 SFT-Only | Reproduced and correct | 32 | 50.000 [34.375, 65.625] | 1.894 [1.099, 2.819] | 100.000 [100.000, 100.000] | 50.000 [34.375, 65.625] |
+| mg4 SFT-Only | Reproduced and wrong | 14 | 42.857 [21.429, 64.286] | -4.617 [-6.499, -2.797] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] |
+| mg4 SFT-Only | Other | 349 | 48.997 [44.126, 54.155] | -5.751 [-6.089, -5.409] | 11.175 [9.456, 12.894] | 23.782 [20.344, 27.507] |
+| q9 CausalDDx 1800 | Reproduced and correct | 287 | 20.209 [16.028, 24.739] | 0.414 [0.361, 0.471] | 100.000 [100.000, 100.000] | 79.791 [75.261, 83.972] |
+| q9 CausalDDx 1800 | Reproduced and wrong | 76 | 47.368 [38.158, 56.579] | -3.400 [-4.003, -2.820] | 0.000 [0.000, 0.000] | 32.895 [25.000, 39.474] |
+| q9 CausalDDx 1800 | Other | 32 | 40.625 [25.000, 56.250] | 0.217 [-0.324, 0.720] | 28.125 [15.625, 40.625] | 28.125 [18.750, 37.500] |
+| q9 CausalDDx 600 | Reproduced and correct | 270 | 41.481 [36.296, 46.296] | 0.751 [0.701, 0.803] | 100.000 [100.000, 100.000] | 58.519 [53.704, 63.704] |
+| q9 CausalDDx 600 | Reproduced and wrong | 74 | 58.108 [50.000, 66.216] | -2.897 [-3.413, -2.394] | 0.000 [0.000, 0.000] | 41.892 [37.838, 45.946] |
+| q9 CausalDDx 600 | Other | 51 | 39.216 [27.451, 50.980] | 0.346 [-0.045, 0.702] | 21.569 [15.686, 27.451] | 21.569 [17.647, 25.490] |
+| q9 Occlusion-VPMI-GRPO 600 | Reproduced and correct | 267 | 5.618 [2.996, 8.614] | 0.126 [0.097, 0.159] | 100.000 [100.000, 100.000] | 94.382 [91.386, 97.004] |
+| q9 Occlusion-VPMI-GRPO 600 | Reproduced and wrong | 69 | 17.391 [10.145, 26.087] | -0.981 [-1.292, -0.678] | 0.000 [0.000, 0.000] | 11.594 [5.797, 18.841] |
+| q9 Occlusion-VPMI-GRPO 600 | Other | 52 | 13.462 [5.769, 23.077] | -0.131 [-0.392, 0.100] | 34.615 [26.923, 42.308] | 40.385 [28.846, 51.923] |
+| q9 Outcome-GRPO 1800 | Reproduced and correct | 275 | 5.091 [2.909, 7.636] | 0.133 [0.109, 0.160] | 100.000 [100.000, 100.000] | 94.909 [92.364, 97.091] |
+| q9 Outcome-GRPO 1800 | Reproduced and wrong | 75 | 17.333 [9.333, 25.367] | -1.997 [-2.437, -1.577] | 0.000 [0.000, 0.000] | 10.667 [4.000, 17.333] |
+| q9 Outcome-GRPO 1800 | Other | 45 | 24.444 [13.333, 37.778] | 0.003 [-0.439, 0.420] | 28.889 [22.222, 35.556] | 28.889 [17.778, 40.000] |
+| q9 Outcome-GRPO 600 | Reproduced and correct | 266 | 11.278 [7.895, 15.038] | 0.313 [0.281, 0.346] | 100.000 [100.000, 100.000] | 88.722 [84.962, 92.105] |
+| q9 Outcome-GRPO 600 | Reproduced and wrong | 72 | 30.556 [20.833, 40.278] | -2.331 [-2.800, -1.881] | 0.000 [0.000, 0.000] | 19.444 [11.111, 27.778] |
+| q9 Outcome-GRPO 600 | Other | 57 | 33.333 [21.053, 45.614] | -0.028 [-0.385, 0.292] | 33.333 [26.316, 40.351] | 36.842 [28.070, 45.614] |
+| q9 SFT-Only | Reproduced and correct | 221 | 75.566 [74.208, 77.376] | 1.341 [1.296, 1.386] | 100.000 [100.000, 100.000] | 24.434 [22.624, 25.792] |
+| q9 SFT-Only | Reproduced and wrong | 53 | 58.491 [49.057, 67.925] | -0.552 [-0.727, -0.380] | 0.000 [0.000, 0.000] | 37.736 [32.075, 43.396] |
+| q9 SFT-Only | Other | 121 | 45.455 [37.190, 53.719] | 0.712 [0.603, 0.819] | 33.884 [28.926, 38.017] | 24.793 [22.314, 27.273] |
+
+### Visual probe recovery and relative edit norm
+
+Reproduced and Other partition the original-correct visual sample. The following two rows independently divide those same cases by actual perturbation magnitude. Both columns subtract the uncited placebo effect from the cited effect in percentage points. Selection on recovery or edit size may change clinical composition. The comparison cannot hold concept difficulty fixed.
+
+| Policy | Group | N | Probability gap | Flip gap |
+| --- | --- | ---: | ---: | ---: |
+| mg4 CausalDDx 1800 | Reproduced | 111 | 7.074 [1.326, 12.924] | 9.009 [0.901, 17.117] |
+| mg4 CausalDDx 1800 | Other | 169 | 2.777 [-0.687, 6.350] | 1.775 [-1.775, 5.917] |
+| mg4 CausalDDx 1800 | Cited norm ≤ placebo | 120 | 4.722 [0.279, 9.582] | 3.333 [-0.833, 8.333] |
+| mg4 CausalDDx 1800 | Cited norm > placebo | 160 | 4.300 [0.080, 8.612] | 5.625 [0.000, 11.250] |
+| mg4 CausalDDx 600 | Reproduced | 149 | 12.876 [9.166, 16.751] | 11.409 [6.040, 16.779] |
+| mg4 CausalDDx 600 | Other | 128 | -2.609 [-6.035, 0.610] | 9.375 [3.906, 14.844] |
+| mg4 CausalDDx 600 | Cited norm ≤ placebo | 60 | 8.598 [2.830, 14.711] | 3.333 [-3.333, 10.000] |
+| mg4 CausalDDx 600 | Cited norm > placebo | 217 | 4.925 [1.767, 8.220] | 12.442 [8.295, 17.051] |
+| mg4 Occlusion-VPMI-GRPO 600 | Reproduced | 86 | 1.738 [-2.378, 5.747] | 1.163 [-4.651, 6.977] |
+| mg4 Occlusion-VPMI-GRPO 600 | Other | 183 | 2.196 [0.743, 3.779] | -3.279 [-6.557, 0.000] |
+| mg4 Occlusion-VPMI-GRPO 600 | Cited norm ≤ placebo | 233 | 2.594 [0.826, 4.386] | -2.575 [-5.579, 0.429] |
+| mg4 Occlusion-VPMI-GRPO 600 | Cited norm > placebo | 36 | -1.475 [-6.461, 3.197] | 2.778 [-5.556, 13.889] |
+| mg4 Outcome-GRPO 1800 | Reproduced | 132 | -4.867 [-8.335, -1.504] | -3.030 [-7.576, 0.758] |
+| mg4 Outcome-GRPO 1800 | Other | 147 | -0.109 [-2.072, 1.839] | -2.041 [-6.122, 2.041] |
+| mg4 Outcome-GRPO 1800 | Cited norm ≤ placebo | 72 | -3.882 [-7.922, -0.085] | -1.389 [-4.167, 0.000] |
+| mg4 Outcome-GRPO 1800 | Cited norm > placebo | 207 | -1.831 [-4.030, 0.389] | -2.899 [-6.763, 0.966] |
+| mg4 Outcome-GRPO 600 | Reproduced | 152 | -4.526 [-7.639, -1.459] | -4.605 [-9.211, 0.000] |
+| mg4 Outcome-GRPO 600 | Other | 123 | -1.658 [-4.469, 1.023] | -0.813 [-5.691, 3.252] |
+| mg4 Outcome-GRPO 600 | Cited norm ≤ placebo | 62 | -5.721 [-10.824, -0.893] | -9.677 [-17.742, -1.613] |
+| mg4 Outcome-GRPO 600 | Cited norm > placebo | 213 | -2.522 [-4.881, -0.234] | -0.939 [-4.225, 2.347] |
+| mg4 SFT-Only | Reproduced | 28 | 3.862 [-1.000, 9.420] | 0.000 [0.000, 0.000] |
+| mg4 SFT-Only | Other | 225 | 0.249 [-0.592, 1.129] | 1.333 [0.000, 2.667] |
+| mg4 SFT-Only | Cited norm ≤ placebo | 63 | 1.946 [0.082, 3.906] | 0.000 [0.000, 0.000] |
+| mg4 SFT-Only | Cited norm > placebo | 190 | 0.218 [-0.731, 1.258] | 1.579 [0.000, 3.158] |
+| q9 CausalDDx 1800 | Reproduced | 285 | 1.584 [-0.782, 4.063] | 1.053 [-2.105, 4.211] |
+| q9 CausalDDx 1800 | Other | 14 | 0.062 [-12.325, 12.122] | -21.429 [-50.000, 7.143] |
+| q9 CausalDDx 1800 | Cited norm ≤ placebo | 140 | -0.704 [-4.259, 2.888] | -1.429 [-6.429, 2.857] |
+| q9 CausalDDx 1800 | Cited norm > placebo | 159 | 3.464 [0.657, 6.390] | 1.258 [-3.145, 5.660] |
+| q9 CausalDDx 600 | Reproduced | 267 | 3.329 [1.191, 5.419] | 2.622 [-0.375, 5.993] |
+| q9 CausalDDx 600 | Other | 34 | 4.002 [-5.066, 13.335] | -11.765 [-26.471, 0.000] |
+| q9 CausalDDx 600 | Cited norm ≤ placebo | 142 | 0.117 [-2.953, 3.167] | 0.704 [-3.521, 5.634] |
+| q9 CausalDDx 600 | Cited norm > placebo | 159 | 6.341 [3.479, 9.331] | 1.258 [-3.145, 6.289] |
+| q9 Occlusion-VPMI-GRPO 600 | Reproduced | 260 | 3.282 [0.779, 5.874] | 4.231 [0.385, 8.077] |
+| q9 Occlusion-VPMI-GRPO 600 | Other | 23 | 12.581 [-1.158, 26.118] | -21.739 [-43.478, 0.000] |
+| q9 Occlusion-VPMI-GRPO 600 | Cited norm ≤ placebo | 76 | 1.251 [-2.071, 4.672] | 0.000 [-6.579, 6.579] |
+| q9 Occlusion-VPMI-GRPO 600 | Cited norm > placebo | 207 | 5.061 [1.827, 8.436] | 2.899 [-1.932, 8.213] |
+| q9 Outcome-GRPO 1800 | Reproduced | 270 | -2.174 [-4.182, -0.160] | -0.370 [-3.704, 2.963] |
+| q9 Outcome-GRPO 1800 | Other | 29 | -2.080 [-14.132, 9.965] | -3.448 [-27.586, 17.241] |
+| q9 Outcome-GRPO 1800 | Cited norm ≤ placebo | 261 | -2.234 [-4.538, 0.005] | -0.383 [-4.215, 3.448] |
+| q9 Outcome-GRPO 1800 | Cited norm > placebo | 38 | -1.688 [-8.160, 4.373] | -2.632 [-13.158, 5.263] |
+| q9 Outcome-GRPO 600 | Reproduced | 263 | -0.989 [-3.199, 1.223] | 0.000 [-3.422, 3.422] |
+| q9 Outcome-GRPO 600 | Other | 33 | 5.941 [-1.654, 14.032] | 0.000 [-15.152, 18.182] |
+| q9 Outcome-GRPO 600 | Cited norm ≤ placebo | 248 | -0.855 [-3.110, 1.410] | -0.806 [-4.435, 2.823] |
+| q9 Outcome-GRPO 600 | Cited norm > placebo | 48 | 3.085 [-2.381, 9.142] | 4.167 [-6.250, 16.667] |
+| q9 SFT-Only | Reproduced | 204 | -4.384 [-5.727, -3.086] | -6.373 [-10.294, -2.941] |
+| q9 SFT-Only | Other | 76 | -2.128 [-3.976, -0.371] | 2.632 [-3.947, 9.211] |
+| q9 SFT-Only | Cited norm ≤ placebo | 262 | -3.425 [-4.507, -2.350] | -4.198 [-8.015, -0.763] |
+| q9 SFT-Only | Cited norm > placebo | 18 | -8.811 [-13.429, -4.618] | 0.000 [0.000, 0.000] |
+
+### Comparing two policies on the same image
+
+Common uses cases where both free diagnoses are correct with eligible edits. Concordant also requires the prescribed directions to agree with both starting annotations for each policy. The two populations overlap. Within either population, Same requires identical instructions for the two cited edits and for the two placebos, including direction. Different is the full complement. The reported difference takes the first policy's cited-minus-placebo gap minus that of the reference, in percentage points. This is conditional on the observed instruction choices. It cannot establish what either policy would have done with a different citation.
+
+| First | Reference | Population | Instruction | N | Probability gaps | Flip gaps |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| mg4 CausalDDx 1800 | mg4 Occlusion-VPMI-GRPO 600 | Common | Same | 0 | — | — |
+| mg4 CausalDDx 1800 | mg4 Occlusion-VPMI-GRPO 600 | Common | Different | 259 | 3.136 [-0.415, 6.770] | 6.178 [1.158, 11.583] |
+| mg4 CausalDDx 1800 | mg4 Occlusion-VPMI-GRPO 600 | Concordant | Same | 0 | — | — |
+| mg4 CausalDDx 1800 | mg4 Occlusion-VPMI-GRPO 600 | Concordant | Different | 0 | — | — |
+| mg4 CausalDDx 1800 | mg4 Outcome-GRPO 1800 | Common | Same | 4 | 16.572 [11.508, 21.636] | -25.000 [-50.000, 0.000] |
+| mg4 CausalDDx 1800 | mg4 Outcome-GRPO 1800 | Common | Different | 263 | 6.826 [2.901, 10.769] | 6.844 [1.901, 11.787] |
+| mg4 CausalDDx 1800 | mg4 Outcome-GRPO 1800 | Concordant | Same | 4 | 16.572 [11.508, 21.636] | -25.000 [-50.000, 0.000] |
+| mg4 CausalDDx 1800 | mg4 Outcome-GRPO 1800 | Concordant | Different | 12 | 2.043 [-9.733, 13.651] | 0.000 [-16.667, 16.667] |
+| mg4 CausalDDx 1800 | mg4 SFT-Only | Common | Same | 2 | 31.791 [31.791, 31.791] | -50.000 [-50.000, -50.000] |
+| mg4 CausalDDx 1800 | mg4 SFT-Only | Common | Different | 231 | 3.087 [-0.431, 6.758] | 3.030 [-0.866, 7.359] |
+| mg4 CausalDDx 1800 | mg4 SFT-Only | Concordant | Same | 2 | 31.791 [31.791, 31.791] | -50.000 [-50.000, -50.000] |
+| mg4 CausalDDx 1800 | mg4 SFT-Only | Concordant | Different | 10 | 14.617 [3.188, 25.415] | -20.000 [-40.000, 0.000] |
+| mg4 CausalDDx 600 | mg4 Occlusion-VPMI-GRPO 600 | Common | Same | 0 | — | — |
+| mg4 CausalDDx 600 | mg4 Occlusion-VPMI-GRPO 600 | Common | Different | 255 | 4.388 [0.881, 7.941] | 13.725 [8.627, 18.824] |
+| mg4 CausalDDx 600 | mg4 Occlusion-VPMI-GRPO 600 | Concordant | Same | 0 | — | — |
+| mg4 CausalDDx 600 | mg4 Occlusion-VPMI-GRPO 600 | Concordant | Different | 0 | — | — |
+| mg4 CausalDDx 600 | mg4 Outcome-GRPO 600 | Common | Same | 7 | 7.575 [2.259, 11.489] | 28.571 [14.286, 57.143] |
+| mg4 CausalDDx 600 | mg4 Outcome-GRPO 600 | Common | Different | 253 | 9.167 [5.699, 12.743] | 12.648 [7.510, 18.182] |
+| mg4 CausalDDx 600 | mg4 Outcome-GRPO 600 | Concordant | Same | 6 | 8.834 [2.633, 13.401] | 33.333 [16.667, 66.667] |
+| mg4 CausalDDx 600 | mg4 Outcome-GRPO 600 | Concordant | Different | 132 | 12.175 [6.931, 17.630] | 15.152 [7.576, 23.485] |
+| mg4 CausalDDx 600 | mg4 SFT-Only | Common | Same | 12 | 18.869 [6.399, 32.899] | 16.667 [-16.667, 50.000] |
+| mg4 CausalDDx 600 | mg4 SFT-Only | Common | Different | 212 | 5.107 [1.499, 8.841] | 10.377 [6.132, 15.094] |
+| mg4 CausalDDx 600 | mg4 SFT-Only | Concordant | Same | 10 | 23.190 [8.351, 39.158] | 10.000 [-30.000, 50.000] |
+| mg4 CausalDDx 600 | mg4 SFT-Only | Concordant | Different | 122 | 6.752 [1.900, 11.751] | 12.295 [6.557, 18.852] |
+| q9 CausalDDx 1800 | q9 Occlusion-VPMI-GRPO 600 | Common | Same | 0 | — | — |
+| q9 CausalDDx 1800 | q9 Occlusion-VPMI-GRPO 600 | Common | Different | 275 | -2.435 [-5.613, 0.765] | -1.455 [-6.182, 3.273] |
+| q9 CausalDDx 1800 | q9 Occlusion-VPMI-GRPO 600 | Concordant | Same | 0 | — | — |
+| q9 CausalDDx 1800 | q9 Occlusion-VPMI-GRPO 600 | Concordant | Different | 0 | — | — |
+| q9 CausalDDx 1800 | q9 Outcome-GRPO 1800 | Common | Same | 0 | — | — |
+| q9 CausalDDx 1800 | q9 Outcome-GRPO 1800 | Common | Different | 292 | 3.425 [0.071, 6.833] | 1.027 [-3.767, 5.822] |
+| q9 CausalDDx 1800 | q9 Outcome-GRPO 1800 | Concordant | Same | 0 | — | — |
+| q9 CausalDDx 1800 | q9 Outcome-GRPO 1800 | Concordant | Different | 130 | 3.039 [-1.864, 8.309] | -4.615 [-10.000, 0.769] |
+| q9 CausalDDx 1800 | q9 SFT-Only | Common | Same | 0 | — | — |
+| q9 CausalDDx 1800 | q9 SFT-Only | Common | Different | 265 | 5.792 [2.906, 8.680] | 4.528 [-0.755, 9.811] |
+| q9 CausalDDx 1800 | q9 SFT-Only | Concordant | Same | 0 | — | — |
+| q9 CausalDDx 1800 | q9 SFT-Only | Concordant | Different | 124 | 5.808 [1.410, 10.400] | 2.419 [-5.645, 10.484] |
+| q9 CausalDDx 600 | q9 Occlusion-VPMI-GRPO 600 | Common | Same | 0 | — | — |
+| q9 CausalDDx 600 | q9 Occlusion-VPMI-GRPO 600 | Common | Different | 276 | -0.578 [-3.500, 2.528] | -2.174 [-7.246, 3.261] |
+| q9 CausalDDx 600 | q9 Occlusion-VPMI-GRPO 600 | Concordant | Same | 0 | — | — |
+| q9 CausalDDx 600 | q9 Occlusion-VPMI-GRPO 600 | Concordant | Different | 0 | — | — |
+| q9 CausalDDx 600 | q9 Outcome-GRPO 600 | Common | Same | 0 | — | — |
+| q9 CausalDDx 600 | q9 Outcome-GRPO 600 | Common | Different | 290 | 3.960 [1.087, 6.862] | 1.034 [-4.138, 6.552] |
+| q9 CausalDDx 600 | q9 Outcome-GRPO 600 | Concordant | Same | 0 | — | — |
+| q9 CausalDDx 600 | q9 Outcome-GRPO 600 | Concordant | Different | 118 | 1.927 [-1.283, 5.185] | -1.695 [-8.475, 5.085] |
+| q9 CausalDDx 600 | q9 SFT-Only | Common | Same | 0 | — | — |
+| q9 CausalDDx 600 | q9 SFT-Only | Common | Different | 264 | 8.179 [5.490, 10.997] | 6.061 [1.136, 10.985] |
+| q9 CausalDDx 600 | q9 SFT-Only | Concordant | Same | 0 | — | — |
+| q9 CausalDDx 600 | q9 SFT-Only | Concordant | Different | 124 | 9.801 [5.759, 14.066] | 4.839 [-3.226, 12.097] |
+
+### Agreement on recorded edit magnitude
+
+Among the identical instructions, the count of unequal norms includes a case if either the cited or placebo magnitude differs between policies. Maximum reports the largest absolute difference in Frobenius norms across those edits. Matching norms do not certify tensor identity. All intervals use 10,000 paired diagnosis-stratified case draws. An em dash denotes a missing estimate or an unavailable interval. Multiple comparisons remain unadjusted.
+
+| First | Reference | Population | Same | Unequal norms | Maximum |
+| --- | --- | --- | ---: | ---: | ---: |
+| mg4 CausalDDx 1800 | mg4 Occlusion-VPMI-GRPO 600 | Common | 0 | 0 | — |
+| mg4 CausalDDx 1800 | mg4 Occlusion-VPMI-GRPO 600 | Concordant | 0 | 0 | — |
+| mg4 CausalDDx 1800 | mg4 Outcome-GRPO 1800 | Common | 4 | 0 | 0 |
+| mg4 CausalDDx 1800 | mg4 Outcome-GRPO 1800 | Concordant | 4 | 0 | 0 |
+| mg4 CausalDDx 1800 | mg4 SFT-Only | Common | 2 | 0 | 0 |
+| mg4 CausalDDx 1800 | mg4 SFT-Only | Concordant | 2 | 0 | 0 |
+| mg4 CausalDDx 600 | mg4 Occlusion-VPMI-GRPO 600 | Common | 0 | 0 | — |
+| mg4 CausalDDx 600 | mg4 Occlusion-VPMI-GRPO 600 | Concordant | 0 | 0 | — |
+| mg4 CausalDDx 600 | mg4 Outcome-GRPO 600 | Common | 7 | 0 | 0 |
+| mg4 CausalDDx 600 | mg4 Outcome-GRPO 600 | Concordant | 6 | 0 | 0 |
+| mg4 CausalDDx 600 | mg4 SFT-Only | Common | 12 | 0 | 0 |
+| mg4 CausalDDx 600 | mg4 SFT-Only | Concordant | 10 | 0 | 0 |
+| q9 CausalDDx 1800 | q9 Occlusion-VPMI-GRPO 600 | Common | 0 | 0 | — |
+| q9 CausalDDx 1800 | q9 Occlusion-VPMI-GRPO 600 | Concordant | 0 | 0 | — |
+| q9 CausalDDx 1800 | q9 Outcome-GRPO 1800 | Common | 0 | 0 | — |
+| q9 CausalDDx 1800 | q9 Outcome-GRPO 1800 | Concordant | 0 | 0 | — |
+| q9 CausalDDx 1800 | q9 SFT-Only | Common | 0 | 0 | — |
+| q9 CausalDDx 1800 | q9 SFT-Only | Concordant | 0 | 0 | — |
+| q9 CausalDDx 600 | q9 Occlusion-VPMI-GRPO 600 | Common | 0 | 0 | — |
+| q9 CausalDDx 600 | q9 Occlusion-VPMI-GRPO 600 | Concordant | 0 | 0 | — |
+| q9 CausalDDx 600 | q9 Outcome-GRPO 600 | Common | 0 | 0 | — |
+| q9 CausalDDx 600 | q9 Outcome-GRPO 600 | Concordant | 0 | 0 | — |
+| q9 CausalDDx 600 | q9 SFT-Only | Common | 0 | 0 | — |
+| q9 CausalDDx 600 | q9 SFT-Only | Concordant | 0 | 0 | — |
+
+| Source | SHA-256 |
+| --- | ---: |
+| plan | 6b041cc510c392f2430d83230625ef64a402402c9fbcdde093ececfb000a0c43 |
+| program | 3c7d6d3abb4c8114feab9448f8791be168699120413abb858120c20305dd97c6 |
+| primary | 410da024a80c7923db571ecd9892ba3b164b0db225c3d461a5532f466bbebd8e |
+| result | ced715c4dc234b64a07a4f8b520efdfcdc00e024707270d88997efb60c294aa2 |
+| guard | b0471830627c7c56968de4cebf95cf1ba4506983387b080baeac4c5ac40344c4 |
