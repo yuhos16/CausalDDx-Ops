@@ -155,3 +155,7 @@ On all eight cards the latest time-weighted hour spans 78.95–81.56% utilizatio
 ## Seal 405412 first answers before the label join · 2026-12-19T09:00:25Z
 
 The four blank-view panels contain 142,176 structured responses in total. Each is paired with a clean greedy Transformers response. MedGemma SFT also supplies a structured and raw attention comparison on all 39,151 questions per style, with clean structured outputs reused where the panels overlap. The registered question identifiers, prompt hashes, token counts, grids and batch order matched across interventions. Test seal 1bf557165adc8cd28ec56cc14fb4fdef25dab06231c4001553aed658f23d4808. Selection 63ec80b2a2832a4f821d7c0b2353c3488bffa2479c36857e61d86d7d0b30e1f4. [Details](TASK-012_horizontal_and_ood.md).
+
+## Pair clinical decoding conditions on q9_sft · 2026-12-19T09:01:44Z
+
+The Qwen3.5-9B source q9_sft_acl_v1 used development-selected alpha 1.0 and the fixed plausibility threshold 0.1. A total of 12 verified clinical records enter the ledger. The paired comparison uses clean greedy decoding in the same Transformers implementation. Specificity changes include both explicit false positives and invalid answers. Their signs are empirical and cannot be deduced from the verifier bound. Score SHA-256 b86d21f9b17a6c78df6f0d2428e27f8098118f451582b25097db1e9e75cd01af. [Details](TASK-012_horizontal_and_ood.md).
