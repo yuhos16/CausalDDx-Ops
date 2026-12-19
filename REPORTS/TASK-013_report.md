@@ -296,3 +296,7 @@ The 70-hour guard registered mg4_cvc_nogate_acl_v4 at 2026-12-19T14:33:07.711201
 ## Seal every receiving decoder before the target join · 2026-12-19T14:33:30Z
 
 All 112 rank files were present and canonical. They contain 5,530 eligible cases among 5,530 assigned slots. The same source inputs had matching SHA-256 digests across recipients and before and after use. The next stage will join the original reference labels for scoring. [Details](TASK-013_reciprocal.md).
+
+## Separate visual instruction choice from decoder response · 2026-12-19T14:34:16Z
+
+All 112 shards passed verification for 5,530 assignments. The 5,530 eligible assignments each generated three answer records. The receiving decoders shared the original, cited and placebo BF16 tensors for each source. We verified their bytes, question tokens, sequence layout and order on every rank. Primary results were already known. We committed this supplementary design and sealed its new responses before joining targets. Neither the policy selection nor any primary estimate changes. [Details](TASK-013_reciprocal.md).
