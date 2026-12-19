@@ -178,3 +178,7 @@ In the prespecified family of 26 structured first-response comparisons, 3 favore
 ## Check image exclusions for both supervised step controls · 2026-12-19T12:34:06Z
 
 We checked 4 comparisons and 76 paired differences on the registered subsets. The original and screened estimates use fixed structured first answers. No model, threshold or test cohort has changed. [Details](TASK-013_exposure.md).
+
+## Verify label text commitments · 2026-12-19T12:34:14Z
+
+All 16 shards matched the source observations and planned edits. The SHA-256 receipt is c179bc3869769fd754b62c5d403a65ff5bdc3bb2c8a9d1df137669f32ebf3096. Each case remains in the archive, including those without eligible edits. [Details](TASK-013_steplabel_control.md).

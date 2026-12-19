@@ -782,3 +782,12 @@ The [clinical protocol](TASK-013_clinical_protocol.md) was recorded before eithe
 Active counts units with unequal contributions to the sufficient statistics. Equal contributions affect neither the numerator nor the denominator under exchange. Exact covers 9 endpoints. The other 17 use 99,999 Monte Carlo assignments with replacement and add the observed assignment to the numerator and denominator. The two-sided comparison counts ties using integer arithmetic. All p-values are adjusted across the same 26 endpoints in the final column. The two prompt diagnostics, the ablation arms and the observational mechanism comparisons lie outside this family.
 
 Results SHA-256 8ac77c4f9406aae3e750a64a8eedb239c970e31ec01c64c8a773ebd4231e9444. Analysis SHA-256 7514f2d792a9489900b3edeee0c6d1165734d441d6047e44c30b3e64b671d177. Guard SHA-256 ed2f1102998c3fcb45a6be4fb803c00a8d3a3bbc2333f2f5956ef71a7a3ce8a8. SkinCon grouping SHA-256 f3f14ccd8bcb79b91323ebf93c06fcd798e678e86ae4a8d3de97b215027c857e. NumPy 1.26.4. The complete run, panel and stream order is in the registered protocol.
+
+## Verify label text commitments · 2026-12-19T12:34:14Z
+
+All 16 shards matched the source observations and planned edits. The SHA-256 receipt is c179bc3869769fd754b62c5d403a65ff5bdc3bb2c8a9d1df137669f32ebf3096. Each case remains in the archive, including those without eligible edits.
+
+| Policy | Paired | Ineligible | Shards |
+| --- | ---: | ---: | ---: |
+| mg4_steplabel_acl_v4 | 395 | 0 | 8 |
+| q9_steplabel_acl_v4 | 395 | 0 | 8 |
