@@ -171,3 +171,7 @@ The MedGemma-4B source mg4_sft_acl_v2 used development-selected alpha 1.0 and th
 ## Pair clinical decoding conditions on mg4_outcome · 2026-12-19T09:02:23Z
 
 The MedGemma-4B source mg4_outcome_acl_v2 used development-selected alpha 0.5 and the fixed plausibility threshold 0.1. A total of 12 verified clinical records enter the ledger. The paired comparison uses clean greedy decoding in the same Transformers implementation. Specificity changes include both explicit false positives and invalid answers. Their signs are empirical and cannot be deduced from the verifier bound. Score SHA-256 b86d21f9b17a6c78df6f0d2428e27f8098118f451582b25097db1e9e75cd01af. [Details](TASK-012_horizontal_and_ood.md).
+
+## Freeze external VQA sources, image screening and all ten policies · 2026-12-19T09:07:57Z
+
+Use the original model, SFT, Outcome, occlusion and CausalDDx policies for both model families. The three RL policies use the locked 600-update adapters, with no inference weight fitting or checkpoint selection. Test data supply questions and images only. We record responses under both the structured and the raw instructions. Generation is greedy, unconstrained, with a 512-token limit. All predictions must be sealed before opening the reference file for scoring. Design SHA-256 444aa5bc45cfd5e52feff7996baacebe40a49053daf8678a59604c55e74aa016. Code a039f0184e0110618d3d179cf41a716662f3990e. [Details](TASK-012_horizontal_and_ood.md).

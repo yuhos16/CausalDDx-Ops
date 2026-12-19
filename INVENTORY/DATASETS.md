@@ -115,3 +115,21 @@ The ACL training views are in `/225045038/CausalDDx/data/corpus_derm7pt_v1/acl_v
 [COCO128](https://docs.ultralytics.com/datasets/detect/coco128/) is an independent natural-scene head-selection set for [VGRefine](https://arxiv.org/html/2603.14323v1). It is linked at `/225045038/CausalDDx/data/COCO128`. All 128 images and 941 boxes were verified. The earlier count of 129 text files included README.txt. Exactly 128 files are box annotations. The loader converts the single grayscale image to RGB in memory.
 
 The executor replayed a deterministic sample of 2,966 training trajectories using each tokenizer. Both mapped 4,884 of 4,884 nonempty findings to sampled token ranges. The training-only clinical lookup accepts the correct answer on all 56,351 prompts. These are interface checks. Generated responses receive separate measured diagnostics.
+
+## Cross-modality test releases · 2026-12-19T09:07:57Z
+
+[PathVQA](https://huggingface.co/datasets/flaviagiammarino/path-vqa/tree/1685832883334b5bb5beaf4e4b333fdeecaa4ad9) at 1685832883334b5bb5beaf4e4b333fdeecaa4ad9. All three official test Parquet shards. 6,719 questions with 858 distinct byte hashes. Test access only for fixed policies and no fitting. Local questions and labels are separate under data/medical_vqa. Receipt SHA-256 b3df2907adca3ac9ff21cf41a800ec3923af5ef1205d0df24f988d2dbdf877db.
+
+[SLAKE](https://huggingface.co/datasets/BoKelvin/SLAKE/tree/a9083ce6c34ac3ffb17671a605962924d8a8f9e9) at a9083ce6c34ac3ffb17671a605962924d8a8f9e9. English test questions and only the referenced source images. 1,061 questions with 96 distinct byte hashes. Test access only for fixed policies and no fitting. Local questions and labels are separate under data/medical_vqa. Receipt SHA-256 c32d92873f73fa8f4a9cc8ebefb7c40cbed6c5828ce37b6a2b7253e57b879d3f.
+
+Both upstream metadata requests encountered connection resets after four attempts. The public endpoint hf-mirror.com returned the same two preregistered commit IDs. An initial mirror request met an HTTP 429 rate limit. The later anonymous download over verified HTTPS matched all five file lengths and Git or LFS checksums at the pinned revisions. Four large objects use LFS SHA-256. The small JSON also has a separate SHA-256 below. Both standard acquisition jobs then verified the on-disk inputs again. Neither benchmark was replaced. No access token was sent to the mirror. Cache guard b43b666ef5ed099ac4c37975c780bb0138090ce592a4fad931d934e890ebb73d. Retrieval script 8e7a40a0519295e5a5b896767d299c00fd37de69bb0ff7a58b7ed1a92e1469f3.
+
+### Source file verification
+
+| Dataset | File | Bytes | SHA-256 |
+| --- | --- | ---: | ---: |
+| PathVQA | data/test-00000-of-00003-e9adadb4799f44d3.parquet | 41249416 | 533175be08e87b9ccf2fc06e2f82e58bb2e9bf2299a4a138cf5311f1d26ac157 |
+| PathVQA | data/test-00001-of-00003-7ea98873fc919813.parquet | 45340847 | 84bde926245c4b136de6ef48b197a0f3f177b3fbcb03b7f3cbfcfcb212f20c50 |
+| PathVQA | data/test-00002-of-00003-1628308435019820.parquet | 69806564 | ae676f41a7ddfc85be8503a731c719e1608da37ddc981de42a10dd2d55a8ee87 |
+| SLAKE | imgs.zip | 212343373 | 44eb7d9214e1ac5b7946e237b669401866df9114fd9a3618c5a84fbffcded0b0 |
+| SLAKE | test.json | 635829 | 6be8f7b4c5a46cdbc713a5210a25b6ed5aa1fd1574c83cefb4f998131f17c2c3 |

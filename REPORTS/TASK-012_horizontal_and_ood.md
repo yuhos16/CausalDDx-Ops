@@ -603,3 +603,63 @@ Each hash covers the concatenated eight rank files in rank order.
 | Blank VCD | Checklist | 295fa00475acfcea34d9e95341e59f325612b06ef89deb9c665820a42eb370e5 |
 | Blank VCD | MedThinkVQA | 15f4463a828298587bccdb3511e7b157689d5aef6ac3bd7378779eb7876aa82c |
 | Blank VCD | SkinCon | 7fb0ea58afb962798ba1c826e4de48bd43cd58ca31df4e297f2489b475d660e7 |
+
+## Freeze external VQA sources, image screening and all ten policies · 2026-12-19T09:07:57Z
+
+Use the original model, SFT, Outcome, occlusion and CausalDDx policies for both model families. The three RL policies use the locked 600-update adapters, with no inference weight fitting or checkpoint selection. Test data supply questions and images only. We record responses under both the structured and the raw instructions. Generation is greedy, unconstrained, with a 512-token limit. All predictions must be sealed before opening the reference file for scoring. Design SHA-256 444aa5bc45cfd5e52feff7996baacebe40a49053daf8678a59604c55e74aa016. Code a039f0184e0110618d3d179cf41a716662f3990e.
+
+Normalize strings by Unicode NFKC, case folding, collapsed whitespace and removal of a single terminal period. The structured answer must be uniquely tagged. The raw answer is the entire completion. No synonyms, fuzzy rescue, category hints or retries. Answer-type fields do not enter the prompt. A blank reference is excluded from scoring and counted. A malformed answer counts as wrong. Only explicit yes or no references define the binary subset. For SLAKE retain the released open and closed designation separately. PathVQA uses the yes or no convention for closed answers. These exact matches do not evaluate semantic equivalence.
+
+Check every external image against the full train and development view banks separately. Flag pHash Hamming distance at most eight or at least eight matched inliers covering at least five percent under the fixed transform screen. Search both query orientations with five or more nearest-neighbor votes at similarity 0.85. Preserve both complete and screened results. Screening cannot verify patient independence or rule out foundation model pretraining exposure. Screen SHA-256 6615ddedd9cb8405a9613e3a1aa9ccb576324e075292b661d498e8175c76c32e. 0 external images had no local features.
+
+Both upstream metadata requests encountered connection resets after four attempts. The public endpoint hf-mirror.com returned the same two preregistered commit IDs. An initial mirror request met an HTTP 429 rate limit. The later anonymous download over verified HTTPS matched all five file lengths and Git or LFS checksums at the pinned revisions. Four large objects use LFS SHA-256. The small JSON also has a separate SHA-256 below. Both standard acquisition jobs then verified the on-disk inputs again. Neither benchmark was replaced. No access token was sent to the mirror. Cache guard b43b666ef5ed099ac4c37975c780bb0138090ce592a4fad931d934e890ebb73d. Retrieval script 8e7a40a0519295e5a5b896767d299c00fd37de69bb0ff7a58b7ed1a92e1469f3.
+
+### Initial acquisition failures retained
+
+| Release | First guard SHA-256 | Diagnostic SHA-256 |
+| --- | ---: | ---: |
+| PathVQA | c4434915dfbde50a91994b5397bc084dab640d546ff9c06d2e5424673475caa0 | c24dae6f8b07f0c217a76c4253dd5d5c8c652fab347ceffcbcb80aebbab2e7e6 |
+| SLAKE | d2a3fbd2d4cf554da43408968b123fed85b1d96b1695257521f4042e085c7d4c | 197c6f345505bf0c3977a072e518a7f0471030b98e4bb27fb8dce832ac98d5c4 |
+
+### Source revisions
+
+| Release | Revision | Receipt SHA-256 |
+| --- | ---: | ---: |
+| [PathVQA](https://huggingface.co/datasets/flaviagiammarino/path-vqa/tree/1685832883334b5bb5beaf4e4b333fdeecaa4ad9) | 1685832883334b5bb5beaf4e4b333fdeecaa4ad9 | b3df2907adca3ac9ff21cf41a800ec3923af5ef1205d0df24f988d2dbdf877db |
+| [SLAKE](https://huggingface.co/datasets/BoKelvin/SLAKE/tree/a9083ce6c34ac3ffb17671a605962924d8a8f9e9) | a9083ce6c34ac3ffb17671a605962924d8a8f9e9 | c32d92873f73fa8f4a9cc8ebefb7c40cbed6c5828ce37b6a2b7253e57b879d3f |
+
+### Local projections
+
+| Panel | Questions | Byte hashes | RGB hashes | Screened questions | Screened hashes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PathVQA | 6719 | 858 | 858 | 6687 | 854 |
+| SLAKE | 1061 | 96 | 96 | 1039 | 94 |
+
+### Separated test artifacts
+
+| Release | Input SHA-256 | Reference SHA-256 |
+| --- | ---: | ---: |
+| PathVQA | 2f5cc1d5d4cad4b8a1e9ac32d05d5a00f5060f4d2d5700618ddc9d4149d94486 | 88611c81712e388aecbaf83361e3f9370dd8e8e020fc3ee8f8dac190ca392204 |
+| SLAKE | 6c3389c75b523d917a5144d0b52f9449d89e15b2b33bb4e7845aa68042e040d4 | c57bc9084bf68d1f8f8c5cf42c69ea4b19cb16e9a2e3a4dd1cdf5f63d16a56ed |
+
+### Screening before outcomes
+
+| Bank | Images | Shared bytes | Shared RGB | pHash queries | Geometry queries | Excluded images | Feature comparisons | Without features |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| development | 1066 | 0 | 0 | 2 | 0 | 2 | 23842032180 | 1 |
+| train | 48496 | 0 | 0 | 4 | 0 | 4 | 1125451534220 | 144 |
+
+### Policy revisions
+
+| Backbone | Method | Revision |
+| --- | --- | ---: |
+| Qwen3.5-9B | Zero-shot | c202236235762e1c871ad0ccb60c8ee5ba337b9a |
+| Qwen3.5-9B | SFT-Only | c202236235762e1c871ad0ccb60c8ee5ba337b9a+58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd |
+| Qwen3.5-9B | Outcome-GRPO | c202236235762e1c871ad0ccb60c8ee5ba337b9a+22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e |
+| Qwen3.5-9B | Occlusion-VPMI-GRPO | c202236235762e1c871ad0ccb60c8ee5ba337b9a+37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3 |
+| Qwen3.5-9B | CausalDDx | c202236235762e1c871ad0ccb60c8ee5ba337b9a+e290149202bef876ae3f750a2c97426c5431fcf111f178c4c5dd7b0a098d7f77 |
+| MedGemma-4B | Zero-shot | 290cda5eeccbee130f987c4ad74a59ae6f196408 |
+| MedGemma-4B | SFT-Only | 290cda5eeccbee130f987c4ad74a59ae6f196408+4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535 |
+| MedGemma-4B | Outcome-GRPO | 290cda5eeccbee130f987c4ad74a59ae6f196408+567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 |
+| MedGemma-4B | Occlusion-VPMI-GRPO | 290cda5eeccbee130f987c4ad74a59ae6f196408+f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98 |
+| MedGemma-4B | CausalDDx | 290cda5eeccbee130f987c4ad74a59ae6f196408+25b624cc2f29b9fc57da8cdf0e6150b2f877fa4164d4f28bebd520c319be43ad |
