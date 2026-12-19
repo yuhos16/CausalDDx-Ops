@@ -328,3 +328,7 @@ The [portable CPU kit](https://github.com/yuhos16/CausalDDx/tree/a74a78c4a9862d0
 ## mg4_cvc_nogate_acl_v4 step=400 elapsed=1.082h · 2026-12-19T15:38:57Z
 
 Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 77.83%, with 16 invalid traces and 1 at the token limit. The ranks generated 6,242,058 tokens. Mean update time was 8.91 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
+
+## Account for fitted policies, sampling and verification · 2026-12-19T15:48:26Z
+
+We recovered 159.719 GPU hours for 35 disjoint jobs and bounded one interrupted job separately. At 16 draws, sampling plus verification occupied 3.048 times the same-policy sampling reservation on Qwen and 3.035 times on MedGemma. Compared with a vote over those exact candidates, the net changes were −1 and 0 correct answers on Qwen, +1 and +1 on MedGemma for Derm7pt and MedThinkVQA respectively. All four paired intervals included zero. [Details](TASK-013_policy_budget.md).
