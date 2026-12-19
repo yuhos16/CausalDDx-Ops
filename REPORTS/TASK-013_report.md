@@ -54,3 +54,7 @@ Design 6bcc951aaa5944705f70099434aaec3bb54288bb45a6f4a5f7d3f921b48eb19c. Signed 
 ## Start q9_steplabel_acl_v4 · 2026-12-19T09:47:03Z
 
 The 70-hour guard registered q9_steplabel_acl_v4 at 2026-12-19T09:47:00.761937+00:00 under revision 26820b43d36cb2bce69da0aedadb86e124ba86f2. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25 and flip coefficient 0.25 where enabled. This comparison changes cvc_signal, editor, mode, run, split_cvc, v4_fit, v4_sha256 in the full training command. [Details](TASK-013_steplabel_control.md).
+
+## Prespecify clinical endpoints and paired directions · 2026-12-19T09:47:56Z
+
+The seven new terminal adapters will use the same generation and scoring protocol. The primary structured analysis counts invalid first answers as errors. Raw prompting and the separately labeled constrained retry are diagnostics. Each contrast uses the left policy minus the right policy across the three protocols. We will keep every estimate regardless of sign. Each 95% interval uses 10,000 paired draws at seed 2027. Judgment of tuning is excluded. Revision 5ec8b474cc2cb1ce159e0bbe69544f169924e4c0. [Details](TASK-013_clinical_protocol.md).
