@@ -80,3 +80,17 @@ Cross-backbone analysis plan SHA-256 b50274afd5b959efc4372afe693f5ad5c093b5ca4ef
 | scripts/paired_acl.py | f9d540cec487ddb0acd33761d681ad2e0ffba03e05d1e70ccaad15e05bb7640c |
 | scripts/compare_findings.py | bb6b5eb4ebf7df6fb1852c1dc260de0d871e0b22c3900a41bb355389f77f604d |
 | scripts/compare_endpoints.py | c8055171c517546e1913668120ae3942f01b51b32474d8ad2b5e7cdf3d6048fc |
+
+## Verify the eight-policy resampling and exchange code · 2026-12-19T14:23:32Z
+
+The complete-case bootstrap and exchange programs are fixed at 62dfdd2915996dfc30afaed8b07dc27dcac7de7b. We verified the five earlier policy archives against 35 benchmark input and output records. The two joint bootstrap implementations agreed on an isolated artificial cohort. All 104 artificial exchanges matched an independent check counting exact ties. The independent checker SHA-256 is 6dd29fba08ee66d55b1c3c5876745b4bb101630b9b20972b2d78f53ded30a5a4. No synthetic case enters an estimate. All clinical, step-level and primary comparisons remain fixed.
+
+| Preflight | SHA-256 |
+| --- | ---: |
+| scripts/controlled_interactions.py | bb0a13d1b4a6fee8d07e91255287141b0441260eaf46df477d8e1b0eb77bfb57 |
+| tests/test_controlled_interactions.py | 1939eca524d5503c9832c0d22def0d0c34b522ae4f9b0b697f753b7cee77db87 |
+| candidate_interactions | f819ffd4e6fa5fa30de1b6f553b19295c7c3920f1ad499ccb42a0101ef3b1106 |
+| architecture_prior | ec6ff2da94edd6820385f1e8fbb9d6619ed22470e5acd098b7b4370d4909cd30 |
+| architecture_fixture | c4d6891eb8441791b037e930d6021a10bfcf4df0d74322ec9f75ce91d56b7c03 |
+| architecture_exchanges | e77cd6c515351c0935e660afdb0cc2401c386355bffc4843b7240f2626ef4d11 |
+| story_testdir_final | 5946103ad77897713fe8c2dda0d6050d77e32cf2dc44302fc5fc367efffbece7 |
