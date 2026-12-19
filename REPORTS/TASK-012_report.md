@@ -219,3 +219,112 @@ On all eight cards the latest time-weighted hour spans 61.32–63.18% utilizatio
 ## Reconcile intervention and generalization GPU hours · 2026-12-19T09:45:12Z
 
 The 17 completed workloads used 35.676 GPU-hours including 0.0 wall seconds from prior attempts. Local compatibility failures added 0.000 GPU-hours. Total measured allocation was 35.676 GPU-hours with 908.4 wall seconds between guards. At least 100.000% of each completed job was sampled on every card. Startup and shutdown count as allocated time. [Details](TASK-012_compute.md).
+
+## Close intervention and generalization comparisons · 2026-12-19T09:45:29Z
+
+The intervention and generalization study has finished. We used the two existing RL families with their fixed adapters and a single training seed. Interventions, prompt styles and decoding controls were compared at fixed budgets. No policy selection or clinical tuning was performed on test predictions. Previously seen clinical benchmarks remain retrospective comparisons.
+
+### Dependence on reported findings
+
+These CausalDDx rows give the change in a forced greedy diagnosis under polarity inversion, mean log-probability drop in nats and the visual probability gap in percentage points. Text rows use paired restatements. Visual rows condition on originally correct decisions with an eligible intervention and placebo. The [full audit](TASK-012_faithfulness_audit.md) includes verbatim continuations, all control policies and paired differences on common support. A change in a model response alone cannot establish clinical causation or the validity of a generated explanation.
+
+| Model | Step | Text N | Flip % | Log drop | Visual N | Cited minus placebo |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma-4B | 1800 | 395 | 13.165 [10.127, 16.456] | -0.965 [-1.280, -0.661] | 280 | 4.481 [1.260, 7.704] |
+| MedGemma-4B | 600 | 395 | 46.835 [42.278, 51.392] | -5.177 [-5.920, -4.475] | 277 | 5.721 [2.914, 8.597] |
+| Qwen3.5-9B | 1800 | 395 | 27.089 [22.785, 31.392] | -0.336 [-0.530, -0.151] | 299 | 1.512 [-0.829, 3.924] |
+| Qwen3.5-9B | 600 | 395 | 44.304 [39.494, 49.114] | 0.015 [-0.160, 0.177] | 301 | 3.405 [1.235, 5.599] |
+
+### Understanding the intervention differences
+
+Most of the observed MedGemma flips at 600 updates arose where the matched forced answer had already failed to reproduce the free diagnosis. In this subset, a polarity reversal could change an already incorrect forced answer. The visual annotation check also shows very little evidence about erasing two genuinely present findings. At 600 updates the 411 annotation-concordant injections and two erasures count case-policy pairs, with overlap of cases possible across policies. The last column checks the subset in which the cited edit had no larger norm than its placebo.
+
+| Family | Steps | Text recovery % | Text flips | Outside recovery | Paired erasures | Paired injections | Visual gap, cited norm ≤ placebo |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | 600 | 87.089 [83.797, 90.127] | 175 | 20 | 0 | 207 | 0.117 [-2.953, 3.167] |
+| Qwen3.5-9B | 1800 | 91.899 [89.114, 94.430] | 107 | 13 | 0 | 203 | -0.704 [-4.259, 2.888] |
+| MedGemma-4B | 600 | 37.722 [33.671, 42.025] | 185 | 169 | 2 | 204 | 8.598 [2.830, 14.711] |
+| MedGemma-4B | 1800 | 48.608 [44.051, 53.165] | 52 | 32 | 0 | 21 | 4.722 [0.279, 9.582] |
+
+### Shared-input controls
+
+The paired Outcome comparisons often involved different instructions. Same counts agreement on the cited concept, uncited control and direction before crossing. The follow-up held each source's visual inputs fixed and applied both decoders on every shared eligible case. The table uses cases both original policies diagnosed correctly. Entries report probability differences in percentage points. Decoder compares answering policies at fixed inputs. Source compares the two sources of edits at fixed decoder. Both average equally across the other factor. Their sum recovers the repeated self contrast. Interaction is the difference between decoder contrasts at the two sources. The full report includes all 12 comparisons, alternate populations, flip contrasts and repeated self discrepancies. This exploratory follow-up was registered after seeing the original comparisons. It cannot separate instruction choice from the difficulty or magnitude of the chosen edits.
+
+| Family | Steps | Common | Same | Decoder | Source | Repeated self | Interaction |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | 600 | 290 | 0 | -0.075 [-0.775, 0.655] | 4.035 [1.162, 6.912] | 3.960 [1.087, 6.862] | 1.272 [0.017, 2.571] |
+| Qwen3.5-9B | 1800 | 292 | 0 | 0.735 [-0.075, 1.539] | 2.690 [-0.463, 5.935] | 3.425 [0.071, 6.833] | 1.032 [-0.789, 2.884] |
+| MedGemma-4B | 600 | 260 | 7 | -0.615 [-1.891, 0.602] | 9.740 [6.513, 13.115] | 9.124 [5.773, 12.647] | 0.810 [-1.862, 3.576] |
+| MedGemma-4B | 1800 | 267 | 4 | -2.451 [-4.142, -0.827] | 9.423 [5.683, 13.265] | 6.972 [3.081, 10.882] | 0.355 [-3.110, 3.780] |
+
+In the original common-correct subset at 600 updates, both mean decoder contrasts include zero. Both source contrasts are positive with paired intervals excluding zero. This supports a difference in which edits are chosen. It does not establish that the learned decoder responds more strongly to the same edits. All 4,713 repeated self cases reproduced every recorded greedy choice and reference score. The three-thread aggregate reproduced exactly under three and five OpenBLAS threads. One-thread accumulation differed by up to 7.11e-15.
+
+The numerical audit also found 4 of 395 Qwen and 7 of 395 MedGemma top labels differed between shared cached prefixes and separate teacher-forced sequences for the same unedited questions. The older normalized shortlists reproduced exactly. The results are specific to the respective scoring implementations and input layouts.
+
+### Factual support in generated observations
+
+These percentages pool matched signed occurrences. Positive hallucination uses matched presences as its denominator. The complete report includes all 18 arms, phrasing and polarity coverage, uncertainty on the counts, 20 paired contrasts and case-weighted sensitivities. The evaluation is conditional on finding a unique checklist phrase. An unmatched statement is unscored. At 600 updates, CausalDDx had higher pooled precision than Outcome for both families. Qwen made 104 matched presence claims against Outcome's 322. MedGemma made 211 against 221. At 1,800 updates MedGemma CausalDDx made only 30 matched presence claims. Overall precision cannot establish better support for positive claims. The [shared checklist audit](TASK-012_shared_claims.md) aligns each forecast with the same annotated lesion and concept, reports all 20 original comparisons, and retains cases with omissions and contradictions in the coverage accounting.
+
+| Model | Step | Matched | Precision | Present precision | Absent precision | Positive hallucination |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | 600 | 1185 | 86.33 [84.47, 88.10] | 67.31 [58.18, 75.96] | 88.16 [86.41, 89.88] | 32.69 [24.04, 41.82] |
+| Qwen3.5-9B | 1200 | 1185 | 86.41 [84.64, 88.19] | 70.79 [61.33, 79.75] | 87.68 [85.93, 89.43] | 29.21 [20.25, 38.67] |
+| Qwen3.5-9B | 1800 | 1185 | 85.99 [84.22, 87.76] | 67.39 [58.00, 76.60] | 87.56 [85.81, 89.28] | 32.61 [23.40, 42.00] |
+| MedGemma-4B | 600 | 1042 | 85.70 [83.48, 87.82] | 71.09 [64.43, 77.40] | 89.41 [87.10, 91.62] | 28.91 [22.60, 35.57] |
+| MedGemma-4B | 1200 | 802 | 88.78 [86.48, 91.04] | 64.18 [52.86, 75.34] | 91.02 [88.75, 93.19] | 35.82 [24.66, 47.14] |
+| MedGemma-4B | 1800 | 675 | 89.93 [87.50, 92.26] | 53.33 [35.00, 70.83] | 91.63 [89.37, 93.79] | 46.67 [29.17, 65.00] |
+
+On shared pairs, each policy clearly declared one sign after collapsing repetition. Both policies determine eligibility. Atomic precision differences at 600 steps were small and both intervals include zero. Among the 128 positive findings shared by both Qwen policies, CausalDDx correctly reported 57 and Outcome reported 80. The sign-based sensitivity and specificity below condition on the reference annotation. These are retrospective differences in percentage points using the same paired lesion draws. An interval restricted to zero can result from identical predictions in this subset.
+
+| Model | Step | Shared | Annotated positive | Precision difference | Sensitivity difference | Specificity difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | 600 | 669 | 128 | +1.20 [-1.07, +3.50] | -17.97 [-25.55, -10.94] | +5.73 [+3.66, +7.86] |
+| Qwen3.5-9B | 1200 | 364 | 77 | -3.30 [-6.44, -0.27] | -27.27 [-38.03, -16.90] | +3.14 [+1.05, +5.54] |
+| Qwen3.5-9B | 1800 | 361 | 67 | -0.28 [-3.21, +2.66] | -4.48 [-17.39, +8.20] | +0.68 [-1.37, +2.80] |
+| MedGemma-4B | 600 | 425 | 52 | +0.47 [-0.47, +1.43] | +1.92 [+0.00, +6.52] | +0.27 [-0.55, +1.28] |
+| MedGemma-4B | 1200 | 336 | 29 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| MedGemma-4B | 1800 | 298 | 23 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+
+### Learned spatial editing and global linear steering
+
+Each difference is FiLM minus global linear steering in percentage points with a paired 95% interval. The decoder margin subtracts the cyclic wrong-concept rate within each method. The [mechanism audit](TASK-012_stage1_vs_linear_steering.md) includes direction, perturbation size and annotated spatial comparisons. Held-out directions differ in their treatment of the seen concept subspace. Both backbones retain more co-occurring positives under FiLM, including positives correctly detected at baseline. Both also show fewer target flips on unseen SkinCon. A second implementation reproduced all 208 paired clinical editor contrasts and 416 interval endpoints to within 1.12e-16.
+
+| Model | Domain | Stratum | Probe flip | Peer retention | Selective flip | Decoder margin |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Derm7pt | seen | -0.28 [-0.56, -0.05] | +47.85 [+45.79, +49.92] | +30.50 [+26.26, +34.80] | +84.63 [+80.92, +88.22] |
+| MedGemma-4B | SkinCon | seen | -0.39 [-0.47, -0.31] | +35.20 [+34.54, +35.87] | +59.19 [+57.79, +60.57] | +32.96 [+31.88, +34.07] |
+| MedGemma-4B | SkinCon | unseen | -47.80 [-49.14, -46.43] | +30.81 [+29.69, +31.93] | -7.60 [-9.40, -5.81] | -10.42 [-12.34, -8.58] |
+| Qwen3.5-9B | Derm7pt | seen | -1.16 [-1.76, -0.65] | +47.11 [+44.89, +49.30] | +31.54 [+27.29, +35.86] | +77.67 [+74.98, +80.32] |
+| Qwen3.5-9B | SkinCon | seen | -1.31 [-1.50, -1.13] | +36.42 [+35.72, +37.14] | +59.15 [+57.73, +60.58] | +34.11 [+33.08, +35.14] |
+| Qwen3.5-9B | SkinCon | unseen | -51.33 [-52.77, -49.89] | +30.90 [+29.92, +31.92] | -5.54 [-7.71, -3.34] | -14.31 [-15.65, -12.99] |
+
+### Clinical and external comparisons
+
+The diagnostic status below refers to compatibility with the installed inference stack. Only complete clinical evaluations entered the ledger.
+
+| Reference | Status | Rows | Evaluation, failure or inspection SHA-256 |
+| --- | --- | ---: | ---: |
+| Lingshu-7B | COMPLETED | 16 | fb081440da6879f3826afd587176a148c2ee01137cfc442cee372a7883da4768 |
+| Hulu-Med-7B | UNAVAILABLE | 0 | fa8f9659c71deb60ed65fa5ed8c0789c7cbc68fe007fb4b4cc6e7de527b16a53 |
+| LLaVA-Med-v1.5-Mistral-7B | UNAVAILABLE | 0 | 7c322bf9c658873b444035314943dff7f2317dba5d7fe7e413e719fb53f3fd8b |
+
+The matched contrastive analysis contains 74 rows from 405,412 clinical responses. Development selected blank-view contrast weights of 1.0 and 1.0 for Qwen SFT and Outcome, then 1.0 and 0.5 for MedGemma. We recorded both the underlying clean decoder and the MedGemma attention-head control.
+
+The external comparison shows structured exact match percentages at the locked 600-update RL budget. The last two columns give CausalDDx differences in percentage points with intervals clustered by RGB image. The [horizontal comparison](TASK-012_horizontal_and_ood.md) provides raw prompts, missing references, screening, strata and the matched inference controls. Exact matches of short phrases do not establish clinical equivalence. We cannot rule out external image or phrase exposure during backbone pretraining.
+
+| Panel | Model | N | Zero-shot | SFT | Outcome | Occlusion | CausalDDx | vs Outcome | vs Zero-shot |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| PathVQA | MedGemma-4B | 6719 | 34.04 | 10.66 | 17.89 | 15.61 | 13.71 | -4.18 [-4.82, -3.54] | -20.33 [-21.49, -19.19] |
+| PathVQA | Qwen3.5-9B | 6719 | 37.68 | 31.06 | 31.09 | 30.75 | 30.66 | -0.43 [-1.04, +0.19] | -7.02 [-7.90, -6.15] |
+| SLAKE | MedGemma-4B | 1061 | 58.25 | 22.34 | 28.56 | 24.03 | 24.60 | -3.96 [-5.91, -1.98] | -33.65 [-36.86, -30.51] |
+| SLAKE | Qwen3.5-9B | 1061 | 49.58 | 42.04 | 45.62 | 44.77 | 41.66 | -3.96 [-6.06, -1.88] | -7.92 [-10.97, -4.91] |
+
+Both structured CausalDDx policies scored below zero-shot on these datasets. The paired intervals exclude zero in all four comparisons. Excluding the six flagged images preserved the direction. In the MedGemma PathVQA comparison, 1,149 of the 1,550 lost zero-shot matches became invalid answers and 401 became valid errors. In the Qwen PathVQA comparison, only three of 751 lost matches became invalid. Raw prompting produced a different pattern for MedGemma. These findings warrant a negative transfer caveat in the text. They do not justify switching the declared prompt, method or checkpoint. The horizontal report retains 36 complete error transition matrices and the two post-seal replays.
+
+### Integrity and allocation
+
+A second aggregation path checked all 270 published horizontal rows. It reread 639,314 first generations and checked 581 numeric estimates with scikit-learn 1.6.1. The largest absolute difference from the eight-decimal CSV was 4.995e-09 on the unit scale. Clinical scores shared the locked answer extractor. The external VQA audit also reconstructed parsing, missing references and image exclusions independently. These checks cover point estimates and counts. The primary replay recalculated paired intervals separately.
+
+All 1,366 prior ledger rows are byte-identical. The 294 new rows replayed from local receipts, bringing the total to 1,660. Ledger SHA-256 9bf98e4075f7e7f6fed3648351ff9f729df8743d5276194d62b44e2d11fe7b94. We verified 59 guard records, 61 pinned files and 8 report and inventory files. Reconciliation SHA-256 23548b807022f71a803d05178ddbb6cb30dfbdba60045188049b84bccc56160a. The [resource audit](TASK-012_compute.md) reconciled 35.676 allocated GPU-hours against guarded intervals. The [utilization report](TASK-012_gpu.md) retains actual measurements.
+
+The existing paper tree passed its byte-for-byte check. No files in that tree have been replaced. The queued TASK-013 starts with the supervised step-label controls. Its final phase will replace the publication tree after all prespecified comparisons pass verification.
