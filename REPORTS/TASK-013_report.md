@@ -512,3 +512,7 @@ Verified 385 optimizer updates and 98,560 sampled responses. Mean training accur
 ## q9_cvc_flip050_acl_v4 step=400 elapsed=1.160h · 2026-12-19T21:17:02Z
 
 Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 81.63%, with 5 invalid traces and 0 at the token limit. The ranks generated 6,416,751 tokens. Mean update time was 9.63 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-013_hyperparam_sensitivity.md).
+
+## q9_cvc_flip050_acl_v4 step=592 elapsed=1.643h · 2026-12-19T21:46:03Z
+
+Verified 592 optimizer updates and 151,552 sampled responses. Mean training accuracy was 82.31%, with 8 invalid traces and 0 at the token limit. The ranks generated 9,490,637 tokens. Mean update time was 9.39 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-013_hyperparam_sensitivity.md).
