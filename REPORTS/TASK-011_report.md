@@ -535,3 +535,7 @@ On all eight cards the latest time-weighted hour spans 69.04–78.27% utilizatio
 ## Reconcile new GPU allocations across all policy budgets · 2026-12-19T04:54:21Z
 
 Four continuations used 82.896 GPU-hours and eight fixed clinical evaluations used 14.152. Differential development used 2.011 and new inference comparisons used 30.994 GPU-hours. Total allocation was 130.053 GPU-hours on eight cards, with another 757.7 wall seconds between guards. The least-covered job and device had 100.000% of its time sampled. [Details](TASK-011_compute.md).
+
+## Compare blind and candidate verification with measured costs · 2026-12-19T04:54:33Z
+
+All 198 decision rows, 300 paired comparisons and 200 first-answer rows passed a second replay. We read the same development targets, verified the selected weights and reconstructed each choice from the sealed responses. No test comparison selected a policy, budget, sampling setting or coefficient. [Details](TASK-011_hypothesis_tts.md).
