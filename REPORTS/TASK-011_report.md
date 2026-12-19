@@ -375,3 +375,7 @@ Development on 573 screened cases. Eight ranks will compute paired visual and an
 ## Seal all screened development branches before fitting · 2026-12-19T00:54:40Z
 
 Verified the metadata, ordered identities, free assessments and intervention pairs across every rank for 3 policies. The aggregate SHA-256 is 9bd2c486e18a9322346f6139194390dc76fbe579e9de88c8bb6c14c36fa36516. The blind draw counts include both methods. They exclude reused historical draws. The branch counts cover all candidates even if the final assessment rejected the candidate. [Details](TASK-011_hypothesis_tts.md).
+
+## Freeze screened development weights for every inference budget · 2026-12-19T00:54:53Z
+
+The fit is frozen for every policy before differential test generation. All candidates and both score components came from the screened development shard receipt 9bd2c486e18a9322346f6139194390dc76fbe579e9de88c8bb6c14c36fa36516. The complete parameter SHA-256 is dc617027dc94a886d7f3a4bde159bf62983c87270112e4574c93bf8a41174c58. [Details](TASK-011_hypothesis_tts.md).

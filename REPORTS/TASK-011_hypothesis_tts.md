@@ -55,3 +55,18 @@ Verified the metadata, ordered identities, free assessments and intervention pai
 | q9 | 600 | 1327 | 0 | 0 | 0 | 3 |
 | mg4 | 600 | 1327 | 0 | 0 | 0 | 3 |
 | mg4 | 1200 | 1327 | 0 | 0 | 0 | 3 |
+
+## Freeze screened development weights for every inference budget · 2026-12-19T00:54:53Z
+
+The fit is frozen for every policy before differential test generation. All candidates and both score components came from the screened development shard receipt 9bd2c486e18a9322346f6139194390dc76fbe579e9de88c8bb6c14c36fa36516. The complete parameter SHA-256 is dc617027dc94a886d7f3a4bde159bf62983c87270112e4574c93bf8a41174c58.
+
+| Family | Updates | Rule | Visual | Flip | Derm7pt / 181 | SkinCon / 301 | IU-Xray / 91 | Mean domain Acc % |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9 | 600 | prior | 0.0 | 0.0 | 124 | 268 | 89 | 85.116 |
+| q9 | 600 | selected | 1.0 | 4.0 | 124 | 273 | 89 | 85.669 |
+| mg4 | 600 | prior | 0.0 | 0.0 | 87 | 272 | 88 | 78.378 |
+| mg4 | 600 | selected | 0.0 | 0.0 | 87 | 272 | 88 | 78.378 |
+| mg4 | 1200 | prior | 0.0 | 0.0 | 84 | 267 | 88 | 77.272 |
+| mg4 | 1200 | selected | 1.0 | 1.0 | 86 | 268 | 88 | 77.751 |
+
+These are in-sample selection values. A zero coefficient is retained if selected. All 25 candidates, including the prior-only rule, remain available for independent replay. Evidence quality, branch diversity and inference cost are reported separately from accuracy.
