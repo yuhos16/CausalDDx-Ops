@@ -540,3 +540,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## Bind first responses for weights · 2026-12-19T22:02:26Z
 
 The weights analysis covers 5 policies with 395 original structured responses each. Design SHA-256 17f3ddf074034a9484e03c574c23d548bb5c2c74694e2246273ac0d73f561872. The checklist mapping was sealed as 106c8bc50deb7520b2027dcbfe8fa2c4bc1ee4995bcf777b4aef8fff84adfe4d. [Details](TASK-013_hyperparam_sensitivity.md).
+
+## Measure weights text interventions · 2026-12-19T22:02:45Z
+
+Eight rank workers are processing 1,185 original responses under the 70-hour guard d7_t013_faith_weights_text. The preselected design is 17f3ddf074034a9484e03c574c23d548bb5c2c74694e2246273ac0d73f561872. Each rank checks the source, policy identity, and prompt token count before continuing. All earlier records remain frozen. [Details](TASK-013_hyperparam_sensitivity.md).

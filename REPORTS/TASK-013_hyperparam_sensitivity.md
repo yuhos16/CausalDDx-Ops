@@ -597,3 +597,7 @@ The weights analysis covers 5 policies with 395 original structured responses ea
 | q9_cvc_flip050_acl_v4 | 600 | 089db36e5e50fc781f05d622ce61bbc07d1394c22ae01235233c159672d485ac | 5be94d04bccf8d432c37aec50e04e643e0a4486876b409caa77e902b81733da0 |
 | q9_cvc_noflip_acl_v4 | 600 | bd763e10d830ed940db45d80c220cc4ccf124d3065a8989befadd2f0b5a266e9 | a2ea41cfd10b0b11b98aa13ba9f4b24b4386b991337c6ef009169a2f1d29d372 |
 | q9_outcome_acl_v2 | 600 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | bd93e07dc2adc2a5530324f03d6b748707a4152ae7de52713752a8410556a017 |
+
+## Measure weights text interventions · 2026-12-19T22:02:45Z
+
+Eight rank workers are processing 1,185 original responses under the 70-hour guard d7_t013_faith_weights_text. The preselected design is 17f3ddf074034a9484e03c574c23d548bb5c2c74694e2246273ac0d73f561872. Each rank checks the source, policy identity, and prompt token count before continuing. All earlier records remain frozen.
