@@ -721,3 +721,18 @@ Left revision 290cda5eeccbee130f987c4ad74a59ae6f196408+25b624cc2f29b9fc57da8cdf0
 | Fitzpatrick17k | Acc | 3000 | 3000 | 76.53 | 75.73 | +0.80 [+0.10, +1.47] |
 | Fitzpatrick17k | BAcc | 3000 | 3000 | 76.53 | 75.73 | +0.80 [+0.11, +1.48] |
 | Fitzpatrick17k | Sensitivity | 3000 | 3000 | 65.20 | 65.27 | -0.07 [-1.07, +0.94] |
+
+## Bind first responses for ablation · 2026-12-19T18:17:15Z
+
+The ablation analysis covers 8 policies with 395 original structured responses each. Design SHA-256 033dc579ff65a3a9f63ee9e1ebf4bc246e2b9360407b92c029da1dc36fd0ab6d. The checklist mapping was sealed as 2e1c39c8a32d2890af58d04e5a6a64fda5e1945edff8916be2d6128c765d7771.
+
+| Policy | Updates | Adapter SHA-256 | Prediction SHA-256 |
+| --- | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | 600 | 25b624cc2f29b9fc57da8cdf0e6150b2f877fa4164d4f28bebd520c319be43ad | 8da03bad2c8db1a165d4ef502c1a9cad45026be75a19345d7aa12fcf56740d94 |
+| mg4_cvc_noflip_acl_v4 | 600 | 6fc64416e28e7cc6987529d137aa548711204dc6c0f11f174e06926e4ab8b2d3 | a967c87c7d36ac68b40fe6ff8de320eea50391bd0296e7d751478fc4d4fc7704 |
+| mg4_cvc_nogate_acl_v4 | 600 | 298caf7e284ec64ffc4efd94f33b6d03222b17a55eec366e5c9213ac23d650b3 | cb729c3af0d7d11af8d8135929e64a46d6d5aa381729f8b734c430d051754279 |
+| mg4_cvc_norisk_acl_v4 | 600 | 0d8098923315ea033c8e08809110507b6228b610e7819543689a94888dbb552d | 3de2970a3e86c21a772c1bdea6017fec5db7d724e583be43cb1dd68fd4226936 |
+| q9_cvc_acl_v4 | 600 | e290149202bef876ae3f750a2c97426c5431fcf111f178c4c5dd7b0a098d7f77 | aea1157f7b42342f73f860e2336ddd2527c1dca098a2202132cf55c6e6c3b961 |
+| q9_cvc_noflip_acl_v4 | 600 | bd763e10d830ed940db45d80c220cc4ccf124d3065a8989befadd2f0b5a266e9 | a2ea41cfd10b0b11b98aa13ba9f4b24b4386b991337c6ef009169a2f1d29d372 |
+| q9_cvc_nogate_acl_v4 | 600 | e75b3478dddc78934ac7b040e3e68573ebc63b3db18e191125f6fead14aff388 | d4782082e00b72f5b1c64092b41b83d3ad2a316099c4f66580d99b33e1c86968 |
+| q9_cvc_norisk_acl_v4 | 600 | bd46188ea6a72c8ec67749b81b59868badc9ffe6a807435c5effbc8f675fdeac | 272f30ae8b2eef524071ad1f3c7b8f91a535efd30784d98e24127b08d607b4b2 |

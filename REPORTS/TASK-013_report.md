@@ -424,3 +424,7 @@ MedGemma-4B with CausalDDx without risk produced 78,302 responses to 39,151 ques
 ## Pair clinical outcomes for mg4_cvc_norisk_acl_v4 · 2026-12-19T18:16:51Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 10c8710dec29b8a9bf15d62bc19dba64d6bbfdc1dba5c5f0c3af37038a0ae563. [Details](TASK-013_mg4_ablations.md).
+
+## Bind first responses for ablation · 2026-12-19T18:17:15Z
+
+The ablation analysis covers 8 policies with 395 original structured responses each. Design SHA-256 033dc579ff65a3a9f63ee9e1ebf4bc246e2b9360407b92c029da1dc36fd0ab6d. The checklist mapping was sealed as 2e1c39c8a32d2890af58d04e5a6a64fda5e1945edff8916be2d6128c765d7771. [Details](TASK-013_mg4_ablations.md).
