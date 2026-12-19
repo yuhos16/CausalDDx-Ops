@@ -681,3 +681,7 @@ A separate integer XOR and bit-count implementation checked every external image
 | public_pixels | 2e10f4175406ac92b96d2c8e9149521e19c087b2556eb972b42749bd659bc1b4 | e05966763614d9a5076b27161f927dd6674219ba9995eceb24f050631b7602db | ffaedd7782081efca5c499a12cebad45cdc13dbfa6460170cffbb25468274cc0 |
 | public_rgb | 4a05634c396b1a86a8ae93dda38bd7589561c1f575f81eb0ded647055c9391cb | 293134010b3445efa3bdf402aded8d434193bdfae2d3fb44403eb3af40b8d22f | 349a9d2cce2b135a54c7a63a0d33cb12f92a2630aef3f4ee23bd3fd95b789087 |
 | public_hamming | 3c11890d8f2ac4c345a357637d4995afd6994595c9db9af1dff2f016296b99b0 | 7930081a7be8edb759db3f542c57eb75646acb93b8d365044aa15e93f333a04a | 710be8cf5d9e19e175cf5993402b31700f7b2354dcf48e044d55df7439406a12 |
+
+## Collect matched external VQA decisions for MedGemma-4B · 2026-12-19T09:24:21Z
+
+Eight workers started with the same 7,780 input questions per policy. Each prompt has an identical image and instruction across every policy within its style. Guard d7_t012_ood_mg4 began at 2026-12-19T09:24:19.238797+00:00.
