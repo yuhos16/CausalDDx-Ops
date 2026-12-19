@@ -158,3 +158,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## Verify first answers for mg4_steplabel_acl_v4 · 2026-12-19T12:31:34Z
 
 MedGemma-4B with Step-Label-GRPO produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,581 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-013_steplabel_control.md).
+
+## Bind first responses for label · 2026-12-19T12:31:55Z
+
+The label analysis covers 6 policies with 395 original structured responses each. Design SHA-256 903e8b29e492cf74ef94387cfeded148683e371d833da69df466d97803cd0a93. The checklist mapping was sealed as afd14f65256cce0fa722c067ab42be0a31d7f69798cde1d004958e6a3a0abaa4. [Details](TASK-013_steplabel_control.md).
