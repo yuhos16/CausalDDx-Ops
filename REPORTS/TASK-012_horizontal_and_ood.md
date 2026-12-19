@@ -775,3 +775,89 @@ The paired differences are percentage points. We resampled RGB image clusters wi
 | raw | screened | CausalDDx | SFT-Only | 854 | 6687 | 193 | 170 | 2294 | +0.34 [-0.18, +0.87] |
 | raw | screened | CausalDDx | Outcome-GRPO | 854 | 6687 | 92 | 71 | 2044 | +0.31 [-0.06, +0.70] |
 | raw | screened | CausalDDx | Occlusion-VPMI-GRPO | 854 | 6687 | 136 | 109 | 2678 | +0.40 [-0.05, +0.85] |
+
+## Report PathVQA first answers for MedGemma-4B · 2026-12-19T09:40:38Z
+
+The full input list contains 6,719 questions with 0 missing references. The complete scored set has 6,719 decisions on 858 distinct RGB images per method and style. Screening retains 6,687 decisions on 854 images. Nested subsets can overlap. Exact match rates and binary metrics are percentages. A flag means at least one percent of answers could not be parsed under the declared rules. No positive transfer or noninferiority is presumed. Open strings can be valid but wrong.
+
+The paired differences are percentage points. We resampled RGB image clusters with replacement 10,000 times at seed 2027. All questions on the same image stay together and the estimand weights individual questions. Intervals describe sampling uncertainty at fixed weights without multiplicity correction. The complete numeric artifact also includes the raw prompt contrasts, modality strata and screened subgroups. Prediction digest 19d130ff68d34bc892df4289b5721086df2fa10f21c360a3817306b1819a87a7. Score SHA-256 ab8419902cb20c4c517b10da4f88a14da231d0c2f1c4f643961623844b82b386.
+
+### First answers
+
+| Style | Subset | Policy | N | Exact | Acc | BAcc | Macro F1 | Invalid | At cap | Both | Flag |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| structured | official | Zero-shot | 6719 | 2287 | 34.04 | — | — | 201 | 18 | 18 | yes |
+| structured | official | SFT-Only | 6719 | 716 | 10.66 | — | — | 1880 | 0 | 0 | yes |
+| structured | official | Outcome-GRPO | 6719 | 1202 | 17.89 | — | — | 1303 | 1 | 1 | yes |
+| structured | official | Occlusion-VPMI-GRPO | 6719 | 1049 | 15.61 | — | — | 1761 | 249 | 249 | yes |
+| structured | official | CausalDDx | 6719 | 921 | 13.71 | — | — | 1711 | 0 | 0 | yes |
+| structured | closed | Zero-shot | 3362 | 2159 | 64.22 | 63.39 | 63.67 | 34 | 9 | 9 | yes |
+| structured | closed | SFT-Only | 3362 | 714 | 21.24 | 20.00 | 24.40 | 1880 | 0 | 0 | yes |
+| structured | closed | Outcome-GRPO | 3362 | 1199 | 35.66 | 34.49 | 41.44 | 1302 | 1 | 1 | yes |
+| structured | closed | Occlusion-VPMI-GRPO | 3362 | 1046 | 31.11 | 30.67 | 40.68 | 1659 | 147 | 147 | yes |
+| structured | closed | CausalDDx | 3362 | 920 | 27.36 | 26.63 | 35.07 | 1709 | 0 | 0 | yes |
+| structured | open | Zero-shot | 3357 | 128 | 3.81 | — | — | 167 | 9 | 9 | yes |
+| structured | open | SFT-Only | 3357 | 2 | 0.06 | — | — | 0 | 0 | 0 | — |
+| structured | open | Outcome-GRPO | 3357 | 3 | 0.09 | — | — | 1 | 0 | 0 | — |
+| structured | open | Occlusion-VPMI-GRPO | 3357 | 3 | 0.09 | — | — | 102 | 102 | 102 | yes |
+| structured | open | CausalDDx | 3357 | 1 | 0.03 | — | — | 2 | 0 | 0 | — |
+| structured | screened | Zero-shot | 6687 | 2274 | 34.01 | — | — | 199 | 18 | 18 | yes |
+| structured | screened | SFT-Only | 6687 | 712 | 10.65 | — | — | 1872 | 0 | 0 | yes |
+| structured | screened | Outcome-GRPO | 6687 | 1196 | 17.89 | — | — | 1298 | 1 | 1 | yes |
+| structured | screened | Occlusion-VPMI-GRPO | 6687 | 1045 | 15.63 | — | — | 1750 | 249 | 249 | yes |
+| structured | screened | CausalDDx | 6687 | 914 | 13.67 | — | — | 1706 | 0 | 0 | yes |
+| raw | official | Zero-shot | 6719 | 2148 | 31.97 | — | — | 112 | 6 | 1 | yes |
+| raw | official | SFT-Only | 6719 | 2256 | 33.58 | — | — | 18 | 53 | 0 | — |
+| raw | official | Outcome-GRPO | 6719 | 2210 | 32.89 | — | — | 65 | 20 | 0 | — |
+| raw | official | Occlusion-VPMI-GRPO | 6719 | 2155 | 32.07 | — | — | 149 | 84 | 0 | yes |
+| raw | official | CausalDDx | 6719 | 2220 | 33.04 | — | — | 54 | 11 | 0 | — |
+| raw | closed | Zero-shot | 3362 | 2146 | 63.83 | 62.88 | 63.82 | 112 | 1 | 1 | yes |
+| raw | closed | SFT-Only | 3362 | 2253 | 67.01 | 67.02 | 67.10 | 18 | 0 | 0 | — |
+| raw | closed | Outcome-GRPO | 3362 | 2210 | 65.73 | 66.52 | 66.30 | 65 | 0 | 0 | yes |
+| raw | closed | Occlusion-VPMI-GRPO | 3362 | 2155 | 64.10 | 65.41 | 65.09 | 149 | 0 | 0 | yes |
+| raw | closed | CausalDDx | 3362 | 2220 | 66.03 | 66.70 | 66.53 | 54 | 0 | 0 | yes |
+| raw | open | Zero-shot | 3357 | 2 | 0.06 | — | — | 0 | 5 | 0 | — |
+| raw | open | SFT-Only | 3357 | 3 | 0.09 | — | — | 0 | 53 | 0 | — |
+| raw | open | Outcome-GRPO | 3357 | 0 | 0.00 | — | — | 0 | 20 | 0 | — |
+| raw | open | Occlusion-VPMI-GRPO | 3357 | 0 | 0.00 | — | — | 0 | 84 | 0 | — |
+| raw | open | CausalDDx | 3357 | 0 | 0.00 | — | — | 0 | 11 | 0 | — |
+| raw | screened | Zero-shot | 6687 | 2136 | 31.94 | — | — | 111 | 6 | 1 | yes |
+| raw | screened | SFT-Only | 6687 | 2242 | 33.53 | — | — | 18 | 53 | 0 | — |
+| raw | screened | Outcome-GRPO | 6687 | 2197 | 32.85 | — | — | 65 | 20 | 0 | — |
+| raw | screened | Occlusion-VPMI-GRPO | 6687 | 2141 | 32.02 | — | — | 148 | 84 | 0 | yes |
+| raw | screened | CausalDDx | 6687 | 2207 | 33.00 | — | — | 54 | 11 | 0 | — |
+
+### Paired differences
+
+| Style | Subset | Policy | Reference | Images | N | Rescued | Harmed | Changed | Acc difference [95%] |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| structured | official | SFT-Only | Zero-shot | 858 | 6719 | 138 | 1709 | 5646 | -23.38 [-24.58, -22.20] |
+| structured | official | CausalDDx | Zero-shot | 858 | 6719 | 184 | 1550 | 5475 | -20.33 [-21.49, -19.19] |
+| structured | official | CausalDDx | SFT-Only | 858 | 6719 | 382 | 177 | 4066 | +3.05 [+2.40, +3.73] |
+| structured | official | CausalDDx | Outcome-GRPO | 858 | 6719 | 129 | 410 | 3744 | -4.18 [-4.82, -3.54] |
+| structured | official | CausalDDx | Occlusion-VPMI-GRPO | 858 | 6719 | 305 | 433 | 4721 | -1.91 [-2.67, -1.11] |
+| structured | closed | SFT-Only | Zero-shot | 839 | 3362 | 137 | 1582 | 2376 | -42.98 [-44.98, -40.94] |
+| structured | closed | CausalDDx | Zero-shot | 839 | 3362 | 184 | 1423 | 2176 | -36.85 [-38.83, -34.85] |
+| structured | closed | CausalDDx | SFT-Only | 839 | 3362 | 382 | 176 | 1419 | +6.13 [+4.80, +7.45] |
+| structured | closed | CausalDDx | Outcome-GRPO | 839 | 3362 | 129 | 408 | 1204 | -8.30 [-9.57, -7.04] |
+| structured | closed | CausalDDx | Occlusion-VPMI-GRPO | 839 | 3362 | 305 | 431 | 1808 | -3.75 [-5.25, -2.18] |
+| structured | open | SFT-Only | Zero-shot | 849 | 3357 | 1 | 127 | 3270 | -3.75 [-4.49, -3.06] |
+| structured | open | CausalDDx | Zero-shot | 849 | 3357 | 0 | 127 | 3299 | -3.78 [-4.52, -3.08] |
+| structured | open | CausalDDx | SFT-Only | 849 | 3357 | 0 | 1 | 2647 | -0.03 [-0.09, +0.00] |
+| structured | open | CausalDDx | Outcome-GRPO | 849 | 3357 | 0 | 2 | 2540 | -0.06 [-0.15, +0.00] |
+| structured | open | CausalDDx | Occlusion-VPMI-GRPO | 849 | 3357 | 0 | 2 | 2913 | -0.06 [-0.15, +0.00] |
+| structured | screened | SFT-Only | Zero-shot | 854 | 6687 | 137 | 1699 | 5619 | -23.36 [-24.57, -22.20] |
+| structured | screened | CausalDDx | Zero-shot | 854 | 6687 | 183 | 1543 | 5452 | -20.34 [-21.51, -19.20] |
+| structured | screened | CausalDDx | SFT-Only | 854 | 6687 | 379 | 177 | 4048 | +3.02 [+2.35, +3.70] |
+| structured | screened | CausalDDx | Outcome-GRPO | 854 | 6687 | 127 | 409 | 3729 | -4.22 [-4.86, -3.57] |
+| structured | screened | CausalDDx | Occlusion-VPMI-GRPO | 854 | 6687 | 301 | 432 | 4697 | -1.96 [-2.73, -1.20] |
+| raw | official | SFT-Only | Zero-shot | 858 | 6719 | 483 | 375 | 4241 | +1.61 [+0.80, +2.44] |
+| raw | official | CausalDDx | Zero-shot | 858 | 6719 | 527 | 455 | 4378 | +1.07 [+0.22, +1.94] |
+| raw | official | CausalDDx | SFT-Only | 858 | 6719 | 159 | 195 | 2757 | -0.54 [-1.07, -0.01] |
+| raw | official | CausalDDx | Outcome-GRPO | 858 | 6719 | 71 | 61 | 2052 | +0.15 [-0.17, +0.47] |
+| raw | official | CausalDDx | Occlusion-VPMI-GRPO | 858 | 6719 | 207 | 142 | 3041 | +0.97 [+0.45, +1.49] |
+| raw | screened | SFT-Only | Zero-shot | 854 | 6687 | 480 | 374 | 4222 | +1.59 [+0.77, +2.41] |
+| raw | screened | CausalDDx | Zero-shot | 854 | 6687 | 524 | 453 | 4359 | +1.06 [+0.19, +1.93] |
+| raw | screened | CausalDDx | SFT-Only | 854 | 6687 | 158 | 193 | 2746 | -0.52 [-1.05, +0.00] |
+| raw | screened | CausalDDx | Outcome-GRPO | 854 | 6687 | 71 | 61 | 2043 | +0.15 [-0.17, +0.48] |
+| raw | screened | CausalDDx | Occlusion-VPMI-GRPO | 854 | 6687 | 207 | 141 | 3027 | +0.99 [+0.46, +1.51] |
