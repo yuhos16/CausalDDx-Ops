@@ -242,3 +242,7 @@ Verified 396 optimizer updates and 101,376 sampled responses. Mean training accu
 ## mg4_cvc_noflip_acl_v4 step=400 elapsed=1.101h · 2026-12-19T13:43:30Z
 
 Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 77.47%, with 16 invalid traces and 0 at the token limit. The ranks generated 6,433,175 tokens. Mean update time was 8.98 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
+
+## Audit eight-card utilization through 2026-12-19T13:47Z · 2026-12-19T13:47:19Z
+
+On all eight cards the latest time-weighted hour spans 70.48–81.11% utilization. The longest sampled interval continuously below 70% on any card was 197.00 s. The lowest complete rolling hour since TASK-013 monitoring began was 61.93%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 4006.53 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-013_gpu.md).
