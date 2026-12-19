@@ -408,3 +408,7 @@ Verified 597 optimizer updates and 152,832 sampled responses. Mean training accu
 ## mg4_cvc_norisk_acl_v4 step=600 elapsed=1.655h · 2026-12-19T18:01:51Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 77.99%, with 7 invalid traces and 3 at the token limit. The ranks generated 9,900,595 tokens. Mean update time was 9.17 seconds. Highest policy allocation was 32.91 GiB. Status COMPLETED. [Details](TASK-013_mg4_ablations.md).
+
+## Start mg4_cvc_norisk_acl_v4 clinical evaluation · 2026-12-19T18:02:05Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-013_mg4_ablations.md).
