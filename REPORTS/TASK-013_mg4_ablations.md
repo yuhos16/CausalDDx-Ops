@@ -278,3 +278,9 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 0 pending queues reconciled. Order 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Adapter 298caf7e284ec64ffc4efd94f33b6d03222b17a55eec366e5c9213ac23d650b3. Snapshot d7a2c41d8080c998dd7e527fa826238e793e7d46eafce9bf09e8024fce00ccfc across 13 files. Audit 72b1ef52a225d9e767d7690e6d61dd117eb2e4c6660555c27ddfa9d321f3f983. Signed rank receipts 9bfd0e97cdde2b3d9b549e7c4f109b67ed52c3632756eda397d79eb3624342ad.
 
 The screened development monitor reproduced 88.09% positive F1 and 89.57% specificity on SkinCon. The checklist values were 52.22% and 89.77%. The endpoint remains step 600. The audited training log has 0 flip-eligible responses and 0 attenuated responses.
+
+## Start mg4_cvc_nogate_acl_v4 clinical evaluation · 2026-12-19T16:07:38Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_mg4_cvc_nogate_acl_v4. Adapter SHA-256 is 298caf7e284ec64ffc4efd94f33b6d03222b17a55eec366e5c9213ac23d650b3.
