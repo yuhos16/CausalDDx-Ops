@@ -162,3 +162,7 @@ MedGemma-4B with Step-Label-GRPO produced 78,302 responses to 39,151 questions i
 ## Bind first responses for label · 2026-12-19T12:31:55Z
 
 The label analysis covers 6 policies with 395 original structured responses each. Design SHA-256 903e8b29e492cf74ef94387cfeded148683e371d833da69df466d97803cd0a93. The checklist mapping was sealed as afd14f65256cce0fa722c067ab42be0a31d7f69798cde1d004958e6a3a0abaa4. [Details](TASK-013_steplabel_control.md).
+
+## Measure label text interventions · 2026-12-19T12:32:13Z
+
+Eight rank workers are processing 790 original responses under the 70-hour guard d7_t013_faith_label_text. The preselected design is 903e8b29e492cf74ef94387cfeded148683e371d833da69df466d97803cd0a93. Each rank checks the source, policy identity, and prompt token count before continuing. All earlier records remain frozen. [Details](TASK-013_steplabel_control.md).

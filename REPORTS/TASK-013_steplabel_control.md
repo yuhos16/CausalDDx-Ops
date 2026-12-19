@@ -553,3 +553,7 @@ The label analysis covers 6 policies with 395 original structured responses each
 | q9_cvc_acl_v4 | 600 | e290149202bef876ae3f750a2c97426c5431fcf111f178c4c5dd7b0a098d7f77 | aea1157f7b42342f73f860e2336ddd2527c1dca098a2202132cf55c6e6c3b961 |
 | q9_outcome_acl_v2 | 600 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | bd93e07dc2adc2a5530324f03d6b748707a4152ae7de52713752a8410556a017 |
 | q9_steplabel_acl_v4 | 600 | c04272f65857d128f47927f0d4cf9e185ca853801accdaf672cc8212ef99e4d0 | c8a2bef89dc2dc4dbc95e91928db0b35d28db9ce59fe5a19842b42de6358f7a0 |
+
+## Measure label text interventions · 2026-12-19T12:32:13Z
+
+Eight rank workers are processing 790 original responses under the 70-hour guard d7_t013_faith_label_text. The preselected design is 903e8b29e492cf74ef94387cfeded148683e371d833da69df466d97803cd0a93. Each rank checks the source, policy identity, and prompt token count before continuing. All earlier records remain frozen.
