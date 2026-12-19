@@ -371,3 +371,7 @@ Development on 573 screened cases. Eight ranks will elicit candidate-conditioned
 ## Start mg4 at 1200 updates for val_verify · 2026-12-19T00:52:46Z
 
 Development on 573 screened cases. Eight ranks will compute paired visual and answer interventions. The 70-hour guard is d7_t011_mg4_1200_val_verify. [Details](TASK-011_inference_jobs.md).
+
+## Seal all screened development branches before fitting · 2026-12-19T00:54:40Z
+
+Verified the metadata, ordered identities, free assessments and intervention pairs across every rank for 3 policies. The aggregate SHA-256 is 9bd2c486e18a9322346f6139194390dc76fbe579e9de88c8bb6c14c36fa36516. The blind draw counts include both methods. They exclude reused historical draws. The branch counts cover all candidates even if the final assessment rejected the candidate. [Details](TASK-011_hypothesis_tts.md).

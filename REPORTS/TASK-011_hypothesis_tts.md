@@ -45,3 +45,13 @@ Rerun one structured greedy answer in an independent two-task job to obtain its 
 Before appending inference rows, run a separate CPU calculation from sealed inputs. Reuse the registered data readers, answer parser and resampling stream. Independently reconstruct all nested decisions, ordered shortlists, dissent flags and the 33 rules per panel. Check the points with scikit-learn and recompute all 50 paired comparisons per panel from sampled class contingency tables. The agreement tolerance on unrounded rates and intervals is 2e-12.
 
 Time each component under its own eight-card guard. Include model loading, all original images, generation and verification when applicable. The ratio compares both test panels together. Report separate development time and the cost of obtaining all 16 draws. A prefix of 16 has no independent measured cost. Historical clinical endpoints and paired analyses have already been reported. The comparison is prospective with respect to new inference and cannot be called an unseen benchmark.
+
+## Seal all screened development branches before fitting · 2026-12-19T00:54:40Z
+
+Verified the metadata, ordered identities, free assessments and intervention pairs across every rank for 3 policies. The aggregate SHA-256 is 9bd2c486e18a9322346f6139194390dc76fbe579e9de88c8bb6c14c36fa36516. The blind draw counts include both methods. They exclude reused historical draws. The branch counts cover all candidates even if the final assessment rejected the candidate.
+
+| Family | Updates | Branches | New high-temperature draws | New standard draws | Greedy | Jobs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9 | 600 | 1327 | 0 | 0 | 0 | 3 |
+| mg4 | 600 | 1327 | 0 | 0 | 0 | 3 |
+| mg4 | 1200 | 1327 | 0 | 0 | 0 | 3 |
