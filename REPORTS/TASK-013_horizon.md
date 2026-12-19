@@ -18,3 +18,7 @@ The horizon analysis covers 12 policies with 395 original structured responses e
 | q9_outcome_acl_1800_s1200 | 1200 | a78e98280817a57a9ae740a2b7c6d534d9f54f8b313efe3f0d4697b807c99eab | 9b81ed6a2ea0745d0b755240b49448b1f37bd656303ca91a79aec86dfadd521a |
 | q9_outcome_acl_1800_s1800 | 1800 | 6b8d770e8735276fb4b870e7ab000c1332a8fc335ac1d1d88b8eb8a4c86db6fb | 954836b6a6409a2dc27a6a99af14a05bfad530f082d9e5e94a5af0d252475750 |
 | q9_outcome_acl_v2 | 600 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | bd93e07dc2adc2a5530324f03d6b748707a4152ae7de52713752a8410556a017 |
+
+## Measure horizon text interventions · 2026-12-19T22:07:28Z
+
+Eight rank workers are processing 1,580 original responses under the 70-hour guard d7_t013_faith_horizon_text. The preselected design is ceedbfac6a78b601bf14a50f0db12cefdcb18a1ea6322f5f39709c4eb6015d39. Each rank checks the source, policy identity, and prompt token count before continuing. All earlier records remain frozen.
