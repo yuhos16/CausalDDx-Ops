@@ -113,3 +113,9 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 0 pending queues reconciled. Order 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Adapter f3eef2831968991eafa6fe6312cbb1b3a11c8d14ea8f9d9707970b490d105d4a. Snapshot fee40c1cc8fbe5c7bcc6c66b8db9b187ce6d9f7a5ee687c9818826f8c40163e5 across 13 files. Audit 9713836ce8cba433a5d3146cf474f176b4f6e18e03bedd82f2fe6769423d81e4. Signed rank receipts 6476af27d92afca9f97ac795fd2d172ed6ec902b765c569d9fa3320847def697.
 
 The CPU replay matched all 251,597 signed rewards. First occurrences included 102,188 supported statements, 12,740 contradictions and 136,589 unknowns. Another 80 mentions received the duplicate penalty. The explicit rule attenuated 916 positive terminal advantages. Applying the mean rule to the same sampled groups would have attenuated 237. Only the explicit trigger fired on 692 responses and only the mean trigger on 13. This comparison holds the observed samples fixed. It cannot recover a policy trained with the other rule. No visual verification, flip reward or development loader was used.
+
+## Start q9_steplabel_acl_v4 clinical evaluation · 2026-12-19T12:04:11Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_q9_steplabel_acl_v4. Adapter SHA-256 is c04272f65857d128f47927f0d4cf9e185ca853801accdaf672cc8212ef99e4d0.
