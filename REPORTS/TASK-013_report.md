@@ -284,3 +284,7 @@ Eight ranks started at 2026-12-19T14:26:53.289228+00:00. No target join is permi
 ## Pair clinical outcomes for mg4_cvc_noflip_acl_v4 · 2026-12-19T14:27:24Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 2c24af5d61ad1adfcc53ae72deecd930e89443f373435bc32b5684cde0ff1da0. [Details](TASK-013_mg4_ablations.md).
+
+## Scope of the response to the independent audit · 2026-12-19T14:32:16Z
+
+We received the [independent review](../AUDITS/EXTERNAL_AUDIT_REPORT.md) while running the component study. This reply will recheck three questions with the original files. All results below are retrospective diagnostics on previously seen outcomes. The review already gives several expected answers. The following specification fixes the scope of the reanalysis before we calculate its new contrasts. It has no role in choosing a policy, threshold, prompt, reported seed or training horizon. We will not relabel cases, generate new predictions or change any registered table, guard, checkpoint or historical ledger entry. [Details](TASK-013_external_audit_response.md).
