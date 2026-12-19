@@ -155,3 +155,7 @@ Eight ranks started at 2026-12-19T07:34:52.824253+00:00. The design digest is c5
 ## Collect test decoding responses for mg4_outcome · 2026-12-19T08:34:20Z
 
 Eight ranks started at 2026-12-19T08:34:18.233336+00:00. The design digest is c545c63ee3cbc181c22bf4d3e46af4617a1678172812507ed6b968518c95f675. The input split and policy are fixed before request generation. No test outcomes enter this process.
+
+## Seal 405412 first answers before the label join · 2026-12-19T09:00:25Z
+
+The four blank-view panels contain 142,176 structured responses in total. Each is paired with a clean greedy Transformers response. MedGemma SFT also supplies a structured and raw attention comparison on all 39,151 questions per style, with clean structured outputs reused where the panels overlap. The registered question identifiers, prompt hashes, token counts, grids and batch order matched across interventions. Test seal 1bf557165adc8cd28ec56cc14fb4fdef25dab06231c4001553aed658f23d4808. Selection 63ec80b2a2832a4f821d7c0b2353c3488bffa2479c36857e61d86d7d0b30e1f4.

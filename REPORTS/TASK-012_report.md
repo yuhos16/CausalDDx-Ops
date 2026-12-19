@@ -151,3 +151,7 @@ Eight ranks started at 2026-12-19T08:34:18.233336+00:00. The design digest is c5
 ## Audit eight-card utilization through 2026-12-19T08:56Z · 2026-12-19T08:56:40Z
 
 On all eight cards the latest time-weighted hour spans 78.95–81.56% utilization. The longest sampled interval continuously below 70% on any card was 301.99 s. The lowest complete rolling hour since TASK-012 monitoring began was 65.99%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 1075.05 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-012_gpu.md).
+
+## Seal 405412 first answers before the label join · 2026-12-19T09:00:25Z
+
+The four blank-view panels contain 142,176 structured responses in total. Each is paired with a clean greedy Transformers response. MedGemma SFT also supplies a structured and raw attention comparison on all 39,151 questions per style, with clean structured outputs reused where the panels overlap. The registered question identifiers, prompt hashes, token counts, grids and batch order matched across interventions. Test seal 1bf557165adc8cd28ec56cc14fb4fdef25dab06231c4001553aed658f23d4808. Selection 63ec80b2a2832a4f821d7c0b2353c3488bffa2479c36857e61d86d7d0b30e1f4. [Details](TASK-012_horizontal_and_ood.md).
