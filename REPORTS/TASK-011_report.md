@@ -499,3 +499,7 @@ Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will 
 ## Seal all differential test outputs before label joins · 2026-12-19T04:49:41Z
 
 Verified the metadata, ordered identities, free assessments and intervention pairs across every rank for 3 policies. The aggregate SHA-256 is 6b091856ac3f91bf82a490188f8a1d96eedecebfe9f9478c509194e093eabe12. The blind draw counts include both methods. They exclude reused historical draws. The branch counts cover all candidates even if the final assessment rejected the candidate. [Details](TASK-011_hypothesis_tts.md).
+
+## Qwen3.5-9B at 600 updates on Derm7pt · 2026-12-19T04:50:35Z
+
+Among 395 cases, accuracy was 75.95% for greedy, 72.15% for the prior and 72.66% for hypothesis verification. Compared with prior alone, verification rescued 4 cases and harmed 2. Its accuracy difference from standard blind verification at 16 draws was -2.53 [-5.06, +0.00] pp. [Details](TASK-011_differential_q9_600.md).
