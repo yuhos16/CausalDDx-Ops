@@ -304,3 +304,7 @@ All 112 shards passed verification for 5,530 assignments. The 5,530 eligible ass
 ## mg4_cvc_nogate_acl_v4 step=3 elapsed=0.068h · 2026-12-19T14:37:57Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 78.91%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,603 tokens. Mean update time was 14.22 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
+
+## Audit eight-card utilization through 2026-12-19T14:49Z · 2026-12-19T14:49:45Z
+
+On all eight cards the latest time-weighted hour spans 64.58–70.19% utilization. The longest sampled interval continuously below 70% on any card was 197.00 s. The lowest complete rolling hour since TASK-013 monitoring began was 61.93%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 4006.53 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-013_gpu.md).
