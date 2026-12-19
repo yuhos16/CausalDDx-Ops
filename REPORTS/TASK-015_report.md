@@ -47,3 +47,7 @@ All eight ranks will replay intact SFT logits and measure both edit directions a
 ## Freeze the training-only reader selection and both calibration rules · 2026-12-19T23:08:43Z
 
 Both families completed 78,012 training questions each. The two fresh intact SFT binary reads matched exactly on every query. The archived values from prior processes can differ as detailed below. Each decision used the unrounded arithmetic mean of present and absent AUC on Derm7pt and SkinCon. The gain compares the higher of the two additive candidates to support alone. The last column gives the deployed weight in the enhanced policy. The matched control always uses zero. Both calibration artifacts and warm-start recipes are fixed. [Details](TASK-015_esft_verifier_audit.md).
+
+## Start Qwen held-out reader measurements · 2026-12-19T23:08:58Z
+
+All eight ranks will replay intact SFT logits and measure both edit directions at 34,380 positions. The reader inputs are frozen. This stage has no access to held-out answer keys. Job d7_t015_reader_test_q9 began at 2026-12-19T23:08:56.846964+00:00.
