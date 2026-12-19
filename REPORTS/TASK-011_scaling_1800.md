@@ -953,3 +953,129 @@ The clinical matrix scores seven Derm7pt criteria separately from diagnosis. IU-
 | V–VI | 207 | 18 | 30 | 0 | 33 | 126 | 0 | 37.50 | 79.25 |
 
 Invalid responses are recorded separately. They reduce recall in the corresponding class. An explicit false negative is a malignant case assigned the benign label. The 207 V–VI cases form the prespecified subgroup. The two other strata are descriptive.
+
+## Verify all eight clinical extensions and paired budget contrasts · 2026-12-19T00:38:31Z
+
+The 8 fixed endpoints cover 313,208 questions and 626,416 unconstrained responses in two styles. 0 of eight endpoints have at least one structured unparsed rate of 1% or higher. Every first response remains in the analysis. All 200 new ledger rows and the preceding 968 rows were reconciled. The selection receipt preceded these clinical runs. We retain both budgets independently of clinical outcomes.
+
+## Fixed training trajectories
+
+Step 0 is the shared SFT checkpoint. Points at 600 use the registered primary policies. The continuations use the same within-backbone initialization and prompt order as their own parent. All tables report percentages except explicit counts. Invalid answers lower class recall. The 207 DDI V–VI cases form a nested group. We count their failures only once in the total. Pair-level details are in [Qwen3.5-9B](TASK-011_clinical_q9.md) and [MedGemma-4B](TASK-011_clinical_mg4.md).
+
+### Qwen3.5-9B
+
+| Method | Updates | Acc | BAcc | Macro F1 | Mel. sens. | Checklist F1+ | Checklist spec. |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SFT | 0 | 70.89 | 44.28 | 44.54 | 53.47 | 47.87 | 97.53 |
+| Outcome-GRPO | 600 | 74.94 | 57.20 | 55.76 | 60.40 | 61.98 | 89.21 |
+| CausalDDx | 600 | 76.20 | 60.73 | 58.18 | 62.38 | 57.75 | 93.42 |
+| Outcome-GRPO | 1200 | 75.19 | 59.07 | 58.06 | 60.40 | 63.48 | 89.59 |
+| CausalDDx | 1200 | 73.92 | 58.33 | 56.83 | 56.44 | 55.84 | 94.72 |
+| Outcome-GRPO | 1800 | 75.70 | 59.86 | 57.11 | 60.40 | 63.64 | 90.17 |
+| CausalDDx | 1800 | 75.70 | 59.87 | 58.21 | 62.38 | 57.52 | 94.87 |
+
+| Method | Updates | SkinCon F1+ | Unseen F1+ | DDI BAcc | DDI V–VI BAcc | DDI V–VI sens. | Fitz BAcc | MedThinkVQA Acc | IU F1+ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SFT | 0 | 62.30 | 30.95 | 59.23 | 55.23 | 70.83 | 74.77 | 42.64 | 86.67 |
+| Outcome-GRPO | 600 | 62.85 | 28.28 | 64.85 | 59.04 | 58.33 | 77.67 | 43.33 | 86.02 |
+| CausalDDx | 600 | 62.85 | 29.01 | 64.95 | 58.02 | 50.00 | 78.27 | 45.14 | 86.02 |
+| Outcome-GRPO | 1200 | 62.86 | 31.07 | 62.34 | 53.18 | 54.17 | 78.03 | 43.06 | 86.02 |
+| CausalDDx | 1200 | 63.55 | 31.08 | 62.29 | 56.31 | 60.42 | 78.97 | 44.03 | 86.02 |
+| Outcome-GRPO | 1800 | 64.35 | 32.12 | 64.66 | 57.15 | 58.33 | 78.30 | 42.36 | 86.02 |
+| CausalDDx | 1800 | 62.93 | 31.22 | 61.64 | 54.32 | 58.33 | 78.83 | 43.75 | 86.02 |
+
+| Method | Updates | Joint / 395 | With positive / 395 | Absence only / 395 | True positive / 699 | False positive / 2,066 | Repeated / 395 | Invalid / 39,151 | Invalid at least 1% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SFT | 0 | 140 | 25 | 115 | 136 | 37 | 0 | 0 | none |
+| Outcome-GRPO | 600 | 162 | 56 | 106 | 222 | 100 | 0 | 1 | none |
+| CausalDDx | 600 | 218 | 31 | 187 | 70 | 34 | 0 | 0 | none |
+| Outcome-GRPO | 1200 | 156 | 43 | 113 | 209 | 71 | 0 | 1 | none |
+| CausalDDx | 1200 | 209 | 25 | 184 | 63 | 26 | 0 | 1 | none |
+| Outcome-GRPO | 1800 | 160 | 37 | 123 | 167 | 50 | 0 | 1 | none |
+| CausalDDx | 1800 | 208 | 25 | 183 | 62 | 30 | 0 | 0 | none |
+
+| Method | Updates | I–II sens. | Spec. | BAcc | III–IV sens. | Spec. | BAcc | V–VI sens. | Spec. | BAcc |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SFT | 0 | 79.59 | 38.99 | 59.29 | 78.38 | 46.71 | 62.54 | 70.83 | 39.62 | 55.23 |
+| Outcome-GRPO | 600 | 75.51 | 49.06 | 62.28 | 77.03 | 65.87 | 71.45 | 58.33 | 59.75 | 59.04 |
+| CausalDDx | 600 | 73.47 | 47.17 | 60.32 | 75.68 | 72.46 | 74.07 | 50.00 | 66.04 | 58.02 |
+| Outcome-GRPO | 1200 | 77.55 | 44.65 | 61.10 | 81.08 | 59.28 | 70.18 | 54.17 | 52.20 | 53.18 |
+| CausalDDx | 1200 | 73.47 | 44.65 | 59.06 | 75.68 | 64.07 | 69.87 | 60.42 | 52.20 | 56.31 |
+| Outcome-GRPO | 1800 | 77.55 | 49.69 | 63.62 | 82.43 | 59.28 | 70.86 | 58.33 | 55.97 | 57.15 |
+| CausalDDx | 1800 | 75.51 | 43.40 | 59.45 | 78.38 | 59.88 | 69.13 | 58.33 | 50.31 | 54.32 |
+
+
+The following contrasts use CausalDDx minus Outcome at a common step or the later checkpoint minus step 600 within a method. Numbers are percentage points with paired 95% intervals. Within each backbone the comparison uses the same cases and groupings for both policies.
+
+| Contrast | BAcc | Mel. sens. | Joint | Joint with positive | True positive coverage | F1+ | Spec. |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CausalDDx − Outcome at 600 | +3.53 [+0.74, +6.41] | +1.98 [-1.98, +5.94] | +14.18 [+9.11, +19.24] | -6.33 [-9.62, -3.29] | -21.75 [-24.58, -19.01] | -4.22 [-6.70, -1.97] | +4.21 [+3.21, +5.24] |
+| CausalDDx − Outcome at 1200 | -0.74 [-3.16, +2.15] | -3.96 [-8.91, +0.00] | +13.42 [+8.10, +18.48] | -4.56 [-7.85, -1.52] | -20.89 [-23.71, -18.09] | -7.64 [-10.64, -4.83] | +5.13 [+4.08, +6.24] |
+| CausalDDx − Outcome at 1800 | +0.02 [-4.08, +3.94] | +1.98 [-1.98, +5.94] | +12.15 [+6.84, +17.22] | -3.04 [-6.08, +0.00] | -15.02 [-17.86, -12.20] | -6.12 [-8.96, -3.45] | +4.70 [+3.65, +5.76] |
+| Outcome 1200 − 600 | +1.87 [-0.30, +4.72] | +0.00 [-3.96, +3.96] | -1.52 [-5.32, +2.28] | -3.29 [-6.08, -0.51] | -1.86 [-4.22, +0.57] | +1.50 [-0.41, +3.41] | +0.39 [-0.48, +1.24] |
+| Outcome 1800 − 600 | +2.66 [+0.12, +5.99] | +0.00 [-3.96, +3.96] | -0.51 [-4.30, +3.29] | -4.81 [-7.85, -1.77] | -7.87 [-10.32, -5.37] | +1.67 [-0.10, +3.44] | +0.97 [+0.10, +1.84] |
+| CausalDDx 1200 − 600 | -2.40 [-5.90, +1.41] | -5.94 [-10.89, -1.98] | -2.28 [-4.30, -0.25] | -1.52 [-3.04, -0.25] | -1.00 [-1.76, -0.29] | -1.91 [-3.51, -0.36] | +1.31 [+0.76, +1.89] |
+| CausalDDx 1800 − 600 | -0.86 [-3.82, +2.38] | +0.00 [+0.00, +0.00] | -2.53 [-4.56, -0.51] | -1.52 [-3.04, -0.25] | -1.14 [-1.98, -0.43] | -0.23 [-2.02, +1.54] | +1.45 [+0.72, +2.21] |
+
+### MedGemma-4B
+
+| Method | Updates | Acc | BAcc | Macro F1 | Mel. sens. | Checklist F1+ | Checklist spec. |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SFT | 0 | 64.05 | 43.96 | 38.13 | 22.77 | 48.59 | 93.56 |
+| Outcome-GRPO | 600 | 69.62 | 55.62 | 54.40 | 52.48 | 54.26 | 91.19 |
+| CausalDDx | 600 | 70.13 | 59.88 | 57.24 | 57.43 | 52.39 | 92.64 |
+| Outcome-GRPO | 1200 | 70.38 | 53.01 | 53.18 | 50.50 | 54.02 | 93.42 |
+| CausalDDx | 1200 | 70.38 | 56.18 | 55.34 | 56.44 | 54.68 | 91.77 |
+| Outcome-GRPO | 1800 | 70.63 | 56.36 | 54.12 | 57.43 | 53.82 | 92.16 |
+| CausalDDx | 1800 | 70.89 | 59.27 | 57.20 | 50.50 | 48.13 | 94.58 |
+
+| Method | Updates | SkinCon F1+ | Unseen F1+ | DDI BAcc | DDI V–VI BAcc | DDI V–VI sens. | Fitz BAcc | MedThinkVQA Acc | IU F1+ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SFT | 0 | 56.60 | 21.50 | 59.24 | 57.90 | 54.17 | 72.37 | 44.17 | 85.11 |
+| Outcome-GRPO | 600 | 59.97 | 25.85 | 61.97 | 54.91 | 37.50 | 76.77 | 44.31 | 83.33 |
+| CausalDDx | 600 | 49.82 | 10.61 | 64.19 | 55.35 | 33.33 | 76.53 | 44.44 | 83.33 |
+| Outcome-GRPO | 1200 | 63.00 | 23.50 | 63.28 | 55.21 | 43.75 | 78.00 | 44.31 | 84.21 |
+| CausalDDx | 1200 | 56.11 | 14.22 | 63.07 | 58.69 | 37.50 | 77.53 | 43.75 | 83.87 |
+| Outcome-GRPO | 1800 | 58.45 | 18.12 | 62.74 | 56.05 | 41.67 | 76.70 | 42.92 | 84.54 |
+| CausalDDx | 1800 | 55.71 | 17.40 | 64.94 | 58.37 | 37.50 | 77.10 | 43.89 | 83.33 |
+
+| Method | Updates | Joint / 395 | With positive / 395 | Absence only / 395 | True positive / 699 | False positive / 2,066 | Repeated / 395 | Invalid / 39,151 | Invalid at least 1% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SFT | 0 | 144 | 13 | 131 | 95 | 42 | 1 | 0 | none |
+| Outcome-GRPO | 600 | 144 | 27 | 117 | 125 | 95 | 0 | 0 | none |
+| CausalDDx | 600 | 102 | 57 | 45 | 150 | 61 | 1 | 0 | none |
+| Outcome-GRPO | 1200 | 151 | 33 | 118 | 159 | 79 | 0 | 0 | none |
+| CausalDDx | 1200 | 7 | 1 | 6 | 43 | 24 | 0 | 0 | none |
+| Outcome-GRPO | 1800 | 149 | 31 | 118 | 140 | 68 | 0 | 0 | none |
+| CausalDDx | 1800 | 8 | 1 | 7 | 15 | 14 | 1 | 0 | none |
+
+| Method | Updates | I–II sens. | Spec. | BAcc | III–IV sens. | Spec. | BAcc | V–VI sens. | Spec. | BAcc |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SFT | 0 | 42.86 | 69.81 | 56.33 | 63.51 | 59.28 | 61.40 | 54.17 | 61.64 | 57.90 |
+| Outcome-GRPO | 600 | 48.98 | 70.44 | 59.71 | 66.22 | 69.46 | 67.84 | 37.50 | 72.33 | 54.91 |
+| CausalDDx | 600 | 55.10 | 69.18 | 62.14 | 68.92 | 73.65 | 71.29 | 33.33 | 77.36 | 55.35 |
+| Outcome-GRPO | 1200 | 55.10 | 66.67 | 60.88 | 68.92 | 72.46 | 70.69 | 43.75 | 66.67 | 55.21 |
+| CausalDDx | 1200 | 44.90 | 72.96 | 58.93 | 63.51 | 73.05 | 68.28 | 37.50 | 79.87 | 58.69 |
+| Outcome-GRPO | 1800 | 53.06 | 70.44 | 61.75 | 64.86 | 70.66 | 67.76 | 41.67 | 70.44 | 56.05 |
+| CausalDDx | 1800 | 46.94 | 74.21 | 60.58 | 68.92 | 74.85 | 71.88 | 37.50 | 79.25 | 58.37 |
+
+
+The following contrasts use CausalDDx minus Outcome at a common step or the later checkpoint minus step 600 within a method. Numbers are percentage points with paired 95% intervals. Within each backbone the comparison uses the same cases and groupings for both policies.
+
+| Contrast | BAcc | Mel. sens. | Joint | Joint with positive | True positive coverage | F1+ | Spec. |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CausalDDx − Outcome at 600 | +4.26 [-1.57, +10.26] | +4.95 [+0.00, +10.89] | -10.63 [-16.20, -5.06] | +7.59 [+4.30, +10.89] | +3.58 [+0.15, +6.96] | -1.87 [-3.99, +0.16] | +1.45 [+0.69, +2.25] |
+| CausalDDx − Outcome at 1200 | +3.17 [-3.18, +9.74] | +5.94 [+0.99, +11.88] | -36.46 [-41.27, -31.65] | -8.10 [-10.89, -5.57] | -16.60 [-19.51, -13.70] | +0.66 [-1.86, +3.22] | -1.65 [-2.83, -0.53] |
+| CausalDDx − Outcome at 1800 | +2.90 [-3.05, +8.87] | -6.93 [-11.88, -1.98] | -35.70 [-40.51, -30.89] | -7.59 [-10.13, -5.06] | -17.88 [-20.96, -14.92] | -5.69 [-8.59, -2.98] | +2.42 [+1.50, +3.34] |
+| Outcome 1200 − 600 | -2.61 [-6.79, +0.85] | -1.98 [-5.94, +1.98] | +1.77 [-1.77, +5.57] | +1.52 [-1.01, +3.80] | +4.86 [+2.90, +6.82] | -0.24 [-2.21, +1.72] | +2.23 [+1.40, +3.11] |
+| Outcome 1800 − 600 | +0.74 [-4.22, +5.87] | +4.95 [+0.00, +10.89] | +1.27 [-2.03, +4.56] | +1.01 [-1.01, +3.04] | +2.15 [-0.14, +4.35] | -0.44 [-2.45, +1.61] | +0.97 [+0.10, +1.89] |
+| CausalDDx 1200 − 600 | -3.70 [-9.40, +1.48] | -0.99 [-4.95, +1.98] | -24.05 [-28.35, -19.75] | -14.18 [-17.47, -10.89] | -15.31 [-17.34, -13.28] | +2.30 [+0.36, +4.29] | -0.87 [-1.61, -0.14] |
+| CausalDDx 1800 − 600 | -0.62 [-6.19, +4.75] | -6.93 [-11.88, -2.97] | -23.80 [-28.11, -19.49] | -14.18 [-17.47, -11.14] | -19.31 [-21.76, -16.87] | -4.26 [-6.57, -2.15] | +1.94 [+1.23, +2.69] |
+
+### Reproducibility
+
+Every point is a first structured response. Joint requires a correct diagnosis, a valid trace and at least three distinct supported criteria with no contradictory or unsupported criterion. The positive subset requires at least one true positive. A repeated criterion contributes once. Intervals use 10,000 paired draws with seed 2027. They measure evaluation uncertainty for one training seed. No adjustment for multiple comparisons was applied. The analysis checks 22 paired comparisons across 14 distinct policies. The 28 recorded fields represent 26 endpoints. DDI V–VI sensitivity and balanced accuracy each have two interval calculations for the same point estimate. The main comparison resamples the submitted cases, and the skin tone analysis preserves the positive and negative counts within tone. The two intervals are dependent and do not represent additional clinical evidence. The plots use a separate vertical scale per trajectory and a common horizontal scale per forest plot.
+
+The six-page local vector PDF is at outputs/scaling/fig_training_scaling_1800.pdf. Its SHA-256 is dd59952332f5537b57054cc06234f9d162c5b3411a5b2caf042662e5214c6ed9. The trajectory source digest is 0a891fa0d9ab5edf6ac747ba36c2b722500cb86dae94f8b14a8a0b5f4b59c560 and the clinical ledger digest is 4380444224dbdb332cfe4fd7aeaba887ec1e52d79d985bfc6b060af89cfc4785. No binary figure was added to either repository.
+
+We independently recomputed 696 standard metrics in 192 rows using scikit-learn and the frozen extractor. The largest absolute difference was 1.11e-16. Every printed eight-place value matched. This includes raw outputs and secondary closed responses alongside the main structured first responses. The separate joint trace audit covers the eight remaining rows. The checker `scripts/verify_first_answers.py` has SHA-256 f68b89ac334a5f031dacb5ac527817cd84e9cb2c0652c58ccd9fa470300a9d34.

@@ -319,3 +319,7 @@ The MedGemma-4B CausalDDx 1800 evaluation verified 78,302 generated responses, 5
 ## Pair first answers and diagnostic evidence for mg4_cvc_acl_1800_s1800 · 2026-12-19T00:37:40Z
 
 The fixed comparisons use SFT, the parent at step 600 and the outcome-only policy at the same budget where applicable. The mg4_cvc_acl_1800_s1800 first answer audit measured Joint 8/395 and true present 15/699. 1/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-011_clinical_mg4.md).
+
+## Verify all eight clinical extensions and paired budget contrasts · 2026-12-19T00:38:31Z
+
+The 8 fixed endpoints cover 313,208 questions and 626,416 unconstrained responses in two styles. 0 of eight endpoints have at least one structured unparsed rate of 1% or higher. Every first response remains in the analysis. All 200 new ledger rows and the preceding 968 rows were reconciled. The selection receipt preceded these clinical runs. We retain both budgets independently of clinical outcomes. [Details](TASK-011_scaling_1800.md).
