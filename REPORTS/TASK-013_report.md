@@ -576,3 +576,7 @@ We checked 4 comparisons and 76 paired differences on the registered subsets. Th
 ## Reconcile initial draws for all seven controls · 2026-12-19T22:12:50Z
 
 All seven comparisons used their registered SFT snapshot in both initial batches. We verified 64 ordered training prompts and 512 response slots for each comparison. The same full-policy stream is reused within each backbone. [Details](TASK-013_initial_draws.md).
+
+## Reconcile clipping thresholds and finite optimizer states across all seven controls · 2026-12-19T22:14:32Z
+
+The complete check includes all 4,200 updates in training order. All seven policies saw the same prompt group at step 208. Each run retained its own sampled responses. We rechecked 84 ZeRO-2 shards at steps 200, 400 and 600. Every shard recorded a global clipping threshold of 1.0 and a matching optimizer step. The step 200 receipt for the MedGemma ablation without flip reward matched the earlier check. [Details](TASK-013_optimization.md).
