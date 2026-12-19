@@ -552,3 +552,7 @@ All 24 shards matched the source observations and planned edits. The SHA-256 rec
 ## Estimate weight sensitivity on fixed answers · 2026-12-19T22:06:44Z
 
 This section reports weight sensitivity on 395 fixed lesion queries per policy. We verified 4 registered paired contrasts using 10,000 class-stratified lesion draws and reproduced every estimate in a second CPU pass with a different thread count. We retain the 600-update method at both weights 0.25. The summary SHA-256 is a78f2f2eb405b535e500fb4751dd39c7d7e285397eb962a906814cae16697b76. [Details](TASK-013_hyperparam_sensitivity.md).
+
+## Bind first responses for horizon · 2026-12-19T22:07:08Z
+
+The horizon analysis covers 12 policies with 395 original structured responses each. Design SHA-256 ceedbfac6a78b601bf14a50f0db12cefdcb18a1ea6322f5f39709c4eb6015d39. The horizon supplement adds text interventions only. [Details](TASK-013_horizon.md).
