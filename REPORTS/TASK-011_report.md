@@ -303,3 +303,7 @@ The MedGemma-4B CausalDDx 1200 evaluation verified 78,302 generated responses, 5
 ## Start mg4_cvc_acl_1800_s1800 clinical evaluation · 2026-12-19T00:23:20Z
 
 All eight evaluation ranks are launching for medgemma_4b at the 1,800-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will have explicit false negatives and invalid predictions listed separately. [Details](TASK-011_scaling_1800.md).
+
+## Pair first answers and diagnostic evidence for mg4_cvc_acl_1800_s1200 · 2026-12-19T00:23:46Z
+
+The fixed comparisons use SFT, the parent at step 600 and the outcome-only policy at the same budget where applicable. The mg4_cvc_acl_1800_s1200 first answer audit measured Joint 7/395 and true present 43/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-011_clinical_mg4.md).

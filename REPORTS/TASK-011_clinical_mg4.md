@@ -231,3 +231,167 @@ The sensitivity difference between V–VI and the disjoint I–IV group changed 
 The sensitivity difference between V–VI and the disjoint I–IV group changed by +3.35 [-4.07, +12.04] points.
 
 All 39,151 question IDs and prompt hashes matched within the backbone. Every invalid primary response remains a failure. The paired 10,000-replicate percentile intervals use seed 2027 and the same units as TASK-004. Derm7pt diagnosis and free traces resample cases within diagnostic classes. The checklist clusters criteria by case. SkinCon groups by image content, Fitzpatrick17k by the recorded group and IU-Xray by study. The detailed DDI analysis holds tone and class counts fixed. The primary DDI intervals resample the original cases. Descriptive intervals do not adjust for multiple comparisons or training seeds. Archive digest 24cea5c30ca158b65fcf4f6b6fcb820f1116420e43b63dfe2b3e30cd6f0d45f0.
+
+## Pair first answers and diagnostic evidence for mg4_cvc_acl_1800_s1200 · 2026-12-19T00:23:46Z
+
+The fixed comparisons use SFT, the parent at step 600 and the outcome-only policy at the same budget where applicable. The mg4_cvc_acl_1800_s1200 first answer audit measured Joint 7/395 and true present 43/699. 0/395 responses repeated a concept. No repeated claim increased coverage.
+
+| Run | Correct | Valid | Joint | True + | False + | True − | False − | Conflict | Repeated responses | Extra claims | Repeated same sign |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_sft_acl_v2 | 253 | 395 | 144 | 95 | 42 | 847 | 195 | 0 | 1 | 1 | 1 |
+| mg4_cvc_acl_v4 | 277 | 395 | 102 | 150 | 61 | 742 | 88 | 0 | 1 | 1 | 1 |
+| mg4_outcome_acl_1800_s1200 | 278 | 395 | 151 | 159 | 79 | 779 | 135 | 0 | 0 | 0 | 0 |
+| mg4_cvc_acl_1800_s1200 | 278 | 395 | 7 | 43 | 24 | 669 | 66 | 0 | 0 | 0 | 0 |
+
+Joint requires a correct diagnosis, a valid structured trace and at least three distinct supported criteria with no malformed, unknown, conflicting or contradicted criterion. Coverage counts positive checklist entries across all cases. A trace may repeat a correct concept without contributing a second distinct criterion. The repeated-response column ignores polarity, normalizes Unicode and collapses whitespace. The final column uses the original signed counting rule. These measures concern the consistency of generated answers and evidence. Clinical safety was not assessed.
+
+### Decomposition of Joint and positive evidence
+
+| Run | Joint | With true positive | Absence only | Absence only despite positive findings | True positives in trace | Direct true positives | Shared positives |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_sft_acl_v2 | 144 | 13 | 131 | 41 | 95 | 267 | 93 |
+| mg4_cvc_acl_v4 | 102 | 57 | 45 | 13 | 150 | 302 | 131 |
+| mg4_outcome_acl_1800_s1200 | 151 | 33 | 118 | 33 | 159 | 309 | 137 |
+| mg4_cvc_acl_1800_s1200 | 7 | 1 | 6 | 1 | 43 | 327 | 41 |
+
+Joint counts use 395 diagnosis cases. Direct and traced positives use 699 annotated positive criteria. The first two evidence columns after Joint are disjoint. Their sum must equal Joint. Decomposition SHA-256 fea74b60392238f622ed4af1b7195818478b8f8a153cc8761488c67c1aea0d50.
+
+### mg4_cvc_acl_1800_s1200 minus mg4_sft_acl_v2
+
+| Endpoint | Metric | N | Groups | Reference % | Current % | Change in points and 95% interval |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | bacc | 395 | 395 | 43.96 | 56.18 | +12.22 [+5.83, +18.68] |
+| Derm7pt | mal_sens | 395 | 395 | 22.77 | 56.44 | +33.66 [+24.75, +42.57] |
+| Derm7pt | acc | 395 | 395 | 64.05 | 70.38 | +6.33 [+2.53, +10.13] |
+| Derm7pt | macro_f1 | 395 | 395 | 38.13 | 55.34 | +17.21 [+10.35, +23.94] |
+| Derm7pt_findings | pos_f1 | 2765 | 395 | 48.59 | 54.68 | +6.09 [+3.47, +8.92] |
+| Derm7pt_findings | neg_spec | 2765 | 395 | 93.56 | 91.77 | -1.79 [-2.63, -1.00] |
+| SkinCon | pos_f1 | 31008 | 644 | 56.60 | 56.11 | -0.49 [-1.19, +0.21] |
+| SkinCon | neg_spec | 31008 | 644 | 92.35 | 92.49 | +0.14 [-0.07, +0.35] |
+| SkinCon_seen | pos_f1 | 24548 | 644 | 60.47 | 63.92 | +3.45 [+2.76, +4.11] |
+| SkinCon_seen | neg_spec | 24548 | 644 | 91.77 | 93.38 | +1.62 [+1.43, +1.80] |
+| SkinCon_unseen | pos_f1 | 6460 | 644 | 21.50 | 14.22 | -7.28 [-9.89, -4.69] |
+| SkinCon_unseen | neg_spec | 6460 | 644 | 94.43 | 89.25 | -5.19 [-5.90, -4.48] |
+| DDI | acc | 656 | 656 | 61.28 | 68.90 | +7.62 [+3.96, +11.28] |
+| DDI | bacc | 656 | 656 | 59.24 | 63.07 | +3.83 [-0.58, +8.13] |
+| DDI | mal_sens | 656 | 656 | 54.97 | 50.88 | -4.09 [-11.67, +3.47] |
+| DDI-V-VI | acc | 207 | 207 | 59.90 | 70.05 | +10.14 [+3.86, +16.91] |
+| DDI-V-VI | bacc | 207 | 207 | 57.90 | 58.69 | +0.79 [-7.33, +8.80] |
+| DDI-V-VI | mal_sens | 207 | 207 | 54.17 | 37.50 | -16.67 [-31.25, -2.17] |
+| Fitzpatrick17k | acc | 3000 | 3000 | 72.37 | 77.53 | +5.17 [+3.57, +6.77] |
+| Fitzpatrick17k | bacc | 3000 | 3000 | 72.37 | 77.53 | +5.17 [+3.59, +6.75] |
+| Fitzpatrick17k | mal_sens | 3000 | 3000 | 68.53 | 66.00 | -2.53 [-4.85, -0.26] |
+| MedThinkVQA | acc | 720 | 720 | 44.17 | 43.75 | -0.42 [-2.64, +1.81] |
+| IU-Xray | pos_f1 | 607 | 338 | 85.11 | 83.87 | -1.24 [-6.52, +3.52] |
+| IU-Xray | neg_spec | 607 | 338 | 99.46 | 99.46 | +0.00 [-0.54, +0.54] |
+| Free diagnosis | joint with positive | 395 | 395 | 3.29 | 0.25 | -3.04 [-4.81, -1.27] |
+| Free diagnosis | joint all absent | 395 | 395 | 33.16 | 1.52 | -31.65 [-35.70, -27.59] |
+| Free diagnosis | joint absent despite positive | 395 | 395 | 10.38 | 0.25 | -10.13 [-13.16, -7.34] |
+| Free diagnosis | joint | 395 | 395 | 36.46 | 1.77 | -34.68 [-38.99, -30.38] |
+| Free diagnosis | true present | 395 | 395 | 13.59 | 6.15 | -7.44 [-10.00, -4.87] |
+| Free diagnosis | false present | 395 | 395 | 2.03 | 1.16 | -0.87 [-1.63, -0.14] |
+| Free diagnosis | supported | 395 | 395 | 34.07 | 25.75 | -8.32 [-9.29, -7.34] |
+
+| DDI stratum | Malignant | TP before | TP now | Gained | Lost | Recovered FN | New FN | Invalid before | Invalid now | Sensitivity change and 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| all | 171 | 94 | 87 | 19 | 26 | 19 | 26 | 0 | 0 | -4.09 [-11.70, +3.51] |
+| I-II | 49 | 21 | 22 | 8 | 7 | 8 | 7 | 0 | 0 | +2.04 [-14.29, +16.33] |
+| III-IV | 74 | 47 | 47 | 8 | 8 | 8 | 8 | 0 | 0 | +0.00 [-10.81, +10.81] |
+| I-IV | 123 | 68 | 69 | 16 | 15 | 16 | 15 | 0 | 0 | +0.81 [-8.13, +9.76] |
+| V-VI | 48 | 26 | 18 | 3 | 11 | 3 | 11 | 0 | 0 | -16.67 [-31.25, -2.08] |
+
+The sensitivity difference between V–VI and the disjoint I–IV group changed by -17.48 [-34.50, -0.56] points.
+
+### mg4_cvc_acl_1800_s1200 minus mg4_cvc_acl_v4
+
+| Endpoint | Metric | N | Groups | Reference % | Current % | Change in points and 95% interval |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | bacc | 395 | 395 | 59.88 | 56.18 | -3.70 [-9.40, +1.48] |
+| Derm7pt | mal_sens | 395 | 395 | 57.43 | 56.44 | -0.99 [-4.95, +1.98] |
+| Derm7pt | acc | 395 | 395 | 70.13 | 70.38 | +0.25 [-2.03, +2.53] |
+| Derm7pt | macro_f1 | 395 | 395 | 57.24 | 55.34 | -1.90 [-7.41, +3.63] |
+| Derm7pt_findings | pos_f1 | 2765 | 395 | 52.39 | 54.68 | +2.30 [+0.36, +4.29] |
+| Derm7pt_findings | neg_spec | 2765 | 395 | 92.64 | 91.77 | -0.87 [-1.61, -0.14] |
+| SkinCon | pos_f1 | 31008 | 644 | 49.82 | 56.11 | +6.29 [+5.61, +6.99] |
+| SkinCon | neg_spec | 31008 | 644 | 89.24 | 92.49 | +3.25 [+3.03, +3.48] |
+| SkinCon_seen | pos_f1 | 24548 | 644 | 60.23 | 63.92 | +3.69 [+3.00, +4.37] |
+| SkinCon_seen | neg_spec | 24548 | 644 | 91.47 | 93.38 | +1.92 [+1.73, +2.10] |
+| SkinCon_unseen | pos_f1 | 6460 | 644 | 10.61 | 14.22 | +3.62 [+2.07, +5.14] |
+| SkinCon_unseen | neg_spec | 6460 | 644 | 81.17 | 89.25 | +8.08 [+7.31, +8.85] |
+| DDI | acc | 656 | 656 | 68.60 | 68.90 | +0.30 [-2.13, +2.74] |
+| DDI | bacc | 656 | 656 | 64.19 | 63.07 | -1.12 [-3.87, +1.62] |
+| DDI | mal_sens | 656 | 656 | 54.97 | 50.88 | -4.09 [-8.75, +0.57] |
+| DDI-V-VI | acc | 207 | 207 | 67.15 | 70.05 | +2.90 [-0.97, +7.25] |
+| DDI-V-VI | bacc | 207 | 207 | 55.35 | 58.69 | +3.34 [-1.20, +8.43] |
+| DDI-V-VI | mal_sens | 207 | 207 | 33.33 | 37.50 | +4.17 [-3.85, +12.77] |
+| Fitzpatrick17k | acc | 3000 | 3000 | 76.53 | 77.53 | +1.00 [+0.13, +1.87] |
+| Fitzpatrick17k | bacc | 3000 | 3000 | 76.53 | 77.53 | +1.00 [+0.13, +1.87] |
+| Fitzpatrick17k | mal_sens | 3000 | 3000 | 65.20 | 66.00 | +0.80 [-0.53, +2.07] |
+| MedThinkVQA | acc | 720 | 720 | 44.44 | 43.75 | -0.69 [-2.36, +0.97] |
+| IU-Xray | pos_f1 | 607 | 338 | 83.33 | 83.87 | +0.54 [-2.98, +4.05] |
+| IU-Xray | neg_spec | 607 | 338 | 99.10 | 99.46 | +0.36 [+0.00, +0.91] |
+| Free diagnosis | joint with positive | 395 | 395 | 14.43 | 0.25 | -14.18 [-17.47, -10.89] |
+| Free diagnosis | joint all absent | 395 | 395 | 11.39 | 1.52 | -9.87 [-13.16, -6.84] |
+| Free diagnosis | joint absent despite positive | 395 | 395 | 3.29 | 0.25 | -3.04 [-4.81, -1.27] |
+| Free diagnosis | joint | 395 | 395 | 25.82 | 1.77 | -24.05 [-28.35, -19.75] |
+| Free diagnosis | true present | 395 | 395 | 21.46 | 6.15 | -15.31 [-17.34, -13.28] |
+| Free diagnosis | false present | 395 | 395 | 2.95 | 1.16 | -1.79 [-2.45, -1.18] |
+| Free diagnosis | supported | 395 | 395 | 32.26 | 25.75 | -6.51 [-7.27, -5.71] |
+
+| DDI stratum | Malignant | TP before | TP now | Gained | Lost | Recovered FN | New FN | Invalid before | Invalid now | Sensitivity change and 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| all | 171 | 94 | 87 | 5 | 12 | 5 | 12 | 0 | 0 | -4.09 [-8.77, +0.58] |
+| I-II | 49 | 27 | 22 | 0 | 5 | 0 | 5 | 0 | 0 | -10.20 [-18.37, -2.04] |
+| III-IV | 74 | 51 | 47 | 2 | 6 | 2 | 6 | 0 | 0 | -5.41 [-13.51, +1.35] |
+| I-IV | 123 | 78 | 69 | 2 | 11 | 2 | 11 | 0 | 0 | -7.32 [-13.01, -1.63] |
+| V-VI | 48 | 16 | 18 | 3 | 1 | 3 | 1 | 0 | 0 | +4.17 [-4.17, +12.50] |
+
+The sensitivity difference between V–VI and the disjoint I–IV group changed by +11.48 [+1.98, +21.80] points.
+
+### mg4_cvc_acl_1800_s1200 minus mg4_outcome_acl_1800_s1200
+
+| Endpoint | Metric | N | Groups | Reference % | Current % | Change in points and 95% interval |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | bacc | 395 | 395 | 53.01 | 56.18 | +3.17 [-3.18, +9.74] |
+| Derm7pt | mal_sens | 395 | 395 | 50.50 | 56.44 | +5.94 [+0.99, +11.88] |
+| Derm7pt | acc | 395 | 395 | 70.38 | 70.38 | +0.00 [-2.78, +2.78] |
+| Derm7pt | macro_f1 | 395 | 395 | 53.18 | 55.34 | +2.16 [-3.34, +7.82] |
+| Derm7pt_findings | pos_f1 | 2765 | 395 | 54.02 | 54.68 | +0.66 [-1.86, +3.22] |
+| Derm7pt_findings | neg_spec | 2765 | 395 | 93.42 | 91.77 | -1.65 [-2.83, -0.53] |
+| SkinCon | pos_f1 | 31008 | 644 | 63.00 | 56.11 | -6.89 [-7.71, -6.06] |
+| SkinCon | neg_spec | 31008 | 644 | 95.03 | 92.49 | -2.54 [-2.76, -2.33] |
+| SkinCon_seen | pos_f1 | 24548 | 644 | 66.25 | 63.92 | -2.33 [-2.98, -1.69] |
+| SkinCon_seen | neg_spec | 24548 | 644 | 94.38 | 93.38 | -1.00 [-1.17, -0.83] |
+| SkinCon_unseen | pos_f1 | 6460 | 644 | 23.50 | 14.22 | -9.28 [-13.17, -5.09] |
+| SkinCon_unseen | neg_spec | 6460 | 644 | 97.38 | 89.25 | -8.13 [-8.90, -7.36] |
+| DDI | acc | 656 | 656 | 65.85 | 68.90 | +3.05 [+0.15, +5.95] |
+| DDI | bacc | 656 | 656 | 63.28 | 63.07 | -0.21 [-3.47, +2.94] |
+| DDI | mal_sens | 656 | 656 | 57.89 | 50.88 | -7.02 [-12.66, -1.73] |
+| DDI-V-VI | acc | 207 | 207 | 61.35 | 70.05 | +8.70 [+3.38, +14.01] |
+| DDI-V-VI | bacc | 207 | 207 | 55.21 | 58.69 | +3.48 [-2.30, +9.00] |
+| DDI-V-VI | mal_sens | 207 | 207 | 43.75 | 37.50 | -6.25 [-15.69, +2.33] |
+| Fitzpatrick17k | acc | 3000 | 3000 | 78.00 | 77.53 | -0.47 [-1.57, +0.60] |
+| Fitzpatrick17k | bacc | 3000 | 3000 | 78.00 | 77.53 | -0.47 [-1.54, +0.58] |
+| Fitzpatrick17k | mal_sens | 3000 | 3000 | 70.20 | 66.00 | -4.20 [-5.92, -2.53] |
+| MedThinkVQA | acc | 720 | 720 | 44.31 | 43.75 | -0.56 [-2.36, +1.25] |
+| IU-Xray | pos_f1 | 607 | 338 | 84.21 | 83.87 | -0.34 [-4.62, +3.50] |
+| IU-Xray | neg_spec | 607 | 338 | 99.28 | 99.46 | +0.18 [-0.37, +0.86] |
+| Free diagnosis | joint with positive | 395 | 395 | 8.35 | 0.25 | -8.10 [-10.89, -5.57] |
+| Free diagnosis | joint all absent | 395 | 395 | 29.87 | 1.52 | -28.35 [-32.66, -24.30] |
+| Free diagnosis | joint absent despite positive | 395 | 395 | 8.35 | 0.25 | -8.10 [-10.89, -5.57] |
+| Free diagnosis | joint | 395 | 395 | 38.23 | 1.77 | -36.46 [-41.27, -31.65] |
+| Free diagnosis | true present | 395 | 395 | 22.75 | 6.15 | -16.60 [-19.51, -13.70] |
+| Free diagnosis | false present | 395 | 395 | 3.82 | 1.16 | -2.66 [-3.60, -1.76] |
+| Free diagnosis | supported | 395 | 395 | 33.92 | 25.75 | -8.17 [-9.26, -7.09] |
+
+| DDI stratum | Malignant | TP before | TP now | Gained | Lost | Recovered FN | New FN | Invalid before | Invalid now | Sensitivity change and 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| all | 171 | 99 | 87 | 6 | 18 | 6 | 18 | 0 | 0 | -7.02 [-12.87, -1.75] |
+| I-II | 49 | 27 | 22 | 3 | 8 | 3 | 8 | 0 | 0 | -10.20 [-22.45, +2.04] |
+| III-IV | 74 | 51 | 47 | 2 | 6 | 2 | 6 | 0 | 0 | -5.41 [-13.51, +1.35] |
+| I-IV | 123 | 78 | 69 | 5 | 14 | 5 | 14 | 0 | 0 | -7.32 [-14.63, -0.81] |
+| V-VI | 48 | 21 | 18 | 1 | 4 | 1 | 4 | 0 | 0 | -6.25 [-14.58, +2.08] |
+
+The sensitivity difference between V–VI and the disjoint I–IV group changed by +1.07 [-10.16, +12.09] points.
+
+All 39,151 question IDs and prompt hashes matched within the backbone. Every invalid primary response remains a failure. The paired 10,000-replicate percentile intervals use seed 2027 and the same units as TASK-004. Derm7pt diagnosis and free traces resample cases within diagnostic classes. The checklist clusters criteria by case. SkinCon groups by image content, Fitzpatrick17k by the recorded group and IU-Xray by study. The detailed DDI analysis holds tone and class counts fixed. The primary DDI intervals resample the original cases. Descriptive intervals do not adjust for multiple comparisons or training seeds. Archive digest b15784a84fd385866a9dff033e9278c75f1bac89ccf85ecdd6034c81761c1d37.
