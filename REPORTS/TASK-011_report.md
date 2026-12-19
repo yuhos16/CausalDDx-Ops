@@ -495,3 +495,7 @@ On all eight cards the latest time-weighted hour spans 67.44–74.82% utilizatio
 ## Start mg4 at 1200 updates for standard_verify · 2026-12-19T04:32:48Z
 
 Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will run the prespecified nested sampling condition. The 70-hour guard is d7_t011_mg4_1200_standard_verify. [Details](TASK-011_inference_jobs.md).
+
+## Seal all differential test outputs before label joins · 2026-12-19T04:49:41Z
+
+Verified the metadata, ordered identities, free assessments and intervention pairs across every rank for 3 policies. The aggregate SHA-256 is 6b091856ac3f91bf82a490188f8a1d96eedecebfe9f9478c509194e093eabe12. The blind draw counts include both methods. They exclude reused historical draws. The branch counts cover all candidates even if the final assessment rejected the candidate. [Details](TASK-011_hypothesis_tts.md).

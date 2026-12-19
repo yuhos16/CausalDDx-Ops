@@ -172,3 +172,13 @@ The following paired percentile ranges compare each fixed alternative with the r
 | q9_600 | 4, 1 | 85.45 | 0 | +0.332 | -0.515 | +1.217 |
 | q9_600 | 4, 2 | 85.37 | 0 | +0.259 | -0.737 | +1.217 |
 | q9_600 | 4, 4 | 85.56 | 0 | +0.443 | -0.589 | +1.512 |
+
+## Seal all differential test outputs before label joins · 2026-12-19T04:49:41Z
+
+Verified the metadata, ordered identities, free assessments and intervention pairs across every rank for 3 policies. The aggregate SHA-256 is 6b091856ac3f91bf82a490188f8a1d96eedecebfe9f9478c509194e093eabe12. The blind draw counts include both methods. They exclude reused historical draws. The branch counts cover all candidates even if the final assessment rejected the candidate.
+
+| Family | Updates | Branches | New high-temperature draws | New standard draws | Greedy | Jobs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9 | 600 | 4065 | 35680 | 0 | 1115 | 7 |
+| mg4 | 600 | 4065 | 35680 | 0 | 1115 | 7 |
+| mg4 | 1200 | 4065 | 35680 | 35680 | 1115 | 10 |
