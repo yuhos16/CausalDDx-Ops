@@ -38,3 +38,9 @@ In each row, N counts cases. Cited, placebo and direction count exact agreements
 The Qwen supervised and full policies had no identical cited concept among their 293 common correct answers. The MedGemma policies shared all three choices on 82 of 259 cases. This selection difference motivated the control. All primary results retain their own populations.
 
 Overlap receipt 35fe0cdacaf1b6e43d89c02d27bb801c05eec681a87b9794de2e7d57756d1a6d. Primary summary 55330598b1563a9625f045234e93d9c438dc6a38cfda8e37bc91bae11a64f7a0. Source 939a26f3944f5128ed4d64b2ae18309d7973a2ec. The preflight used disposable test inputs to verify all 112 file commitments, the two-way layout and rejection of a changed tensor fingerprint. No test calculation is included as evidence.
+
+## Lock all six sources and fourteen visual cells · 2026-12-19T12:47:24Z
+
+Each source supplies its own decoder and the decoder of each compared policy. For each family the supervised decoder receives three sources, the full and outcome-only decoders two each. All eight workers will verify the assignment and preserve the individual edits. The current training and its clinical evaluation finish first.
+
+Assignment SHA-256 de5a4302ac99e21299cd3696a4c14acfee01f91785fd9e53022e57abf2175a53. Guard SHA-256 874870c501a5ab2a63f198f79550bf8bf9989132901150c659cb6c7222bc2ed6.

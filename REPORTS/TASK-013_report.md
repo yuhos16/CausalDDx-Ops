@@ -210,3 +210,7 @@ The supervised and visual policies rarely issued the same intervention. A compar
 ## Audit eight-card utilization through 2026-12-19T12:47Z · 2026-12-19T12:47:10Z
 
 On all eight cards the latest time-weighted hour spans 63.88–68.70% utilization. The longest sampled interval continuously below 70% on any card was 197.00 s. The lowest complete rolling hour since TASK-013 monitoring began was 63.78%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 928.95 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-013_gpu.md).
+
+## Lock all six sources and fourteen visual cells · 2026-12-19T12:47:24Z
+
+Each source supplies its own decoder and the decoder of each compared policy. For each family the supervised decoder receives three sources, the full and outcome-only decoders two each. All eight workers will verify the assignment and preserve the individual edits. The current training and its clinical evaluation finish first. [Details](TASK-013_reciprocal.md).
