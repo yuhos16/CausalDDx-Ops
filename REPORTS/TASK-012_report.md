@@ -51,3 +51,7 @@ All 20 comparisons were recomputed on shared lesion and criterion pairs. The tab
 ## Audit the spatial and linear edits with common readouts · 2026-12-19T05:47:30Z
 
 Both policies use identical test features, sign choices, readout coefficients, prompt templates, verbalizers and cyclic alternative concepts. The comparison covers 33,773 checklist and SkinCon queries per backbone. Both directions were sealed before opening the labels. The separately frozen decoder was queried for the unedited input and four edit conditions in each direction. These are interventions on model representations with no patient outcome interpretation. [Details](TASK-012_stage1_vs_linear_steering.md).
+
+## Score identical visual tensors with the assigned decoders · 2026-12-19T05:47:48Z
+
+Eight ranks started at 2026-12-19T05:47:43.951095+00:00. Each worker checks the input hash both before and after every receiving adapter. Completed receipts are immutable and incomplete ranks can replay the original assignment. [Details](TASK-012_faithfulness_audit.md).

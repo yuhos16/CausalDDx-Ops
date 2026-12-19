@@ -1070,3 +1070,7 @@ The 36 assignments are locked. Each of the 12 sources supplies a within-policy r
 The supplemental analysis uses CausalDDx as the first decoder and instruction source in each comparison. A positive decoder difference means a larger cited-minus-placebo effect when CausalDDx answers. A positive instruction difference means a larger effect when CausalDDx chooses the edits. They are differences on the model output scale.
 
 Design SHA-256 3ab9a7a9e52df456973bd057ab3b4a837bd3c01520ede12848292db023f985a5. Prior visual seal 1bc9dc8fbc0e77478a6073be3e3e50c36fa0dd6978b014fe04b24c2c66ceb3ea. Guard SHA-256 ab3abb12b68c5d8d7b7effc0685eb6d39bceb77711d572db2a93f8a07e2606e0. Code c0b9af489899026d2339fb763f4580c756d7def4.
+
+## Score identical visual tensors with the assigned decoders · 2026-12-19T05:47:48Z
+
+Eight ranks started at 2026-12-19T05:47:43.951095+00:00. Each worker checks the input hash both before and after every receiving adapter. Completed receipts are immutable and incomplete ranks can replay the original assignment.
