@@ -346,3 +346,7 @@ The new study will compare support alone and SFT-read edits on the sealed traini
 The four new policies join the 12 original policies in the transfer matrix. Raw first answers remain primary for all seven datasets. A separate structured diagnostic is scheduled only for VQA-RAD. There is no cross-department evaluation output or result-based selection for the five added benchmarks. Prior engineering preparation inspected public source metadata, documentation, file schemas and aggregate counts, including modality and option counts from an existing local OmniMedVQA source. We distinguish a prospective evaluation of fixed policies from a claim that no source was ever present or inspected. The two previously scored benchmarks remain retrospective.
 
 Directive SHA-256 14838cbc050ea1cb5d528ce8e3ec156fd22c5111ca61cb974229d6a822b88495. Task SHA-256 34656236b7b60b6f6bfc4f0de69d7c9a0fd9e11460a7b9a501311bac2420e8d4.
+
+## mg4_cvc_nogate_acl_v4 step=600 elapsed=1.555h · 2026-12-19T16:07:26Z
+
+Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 78.66%, with 17 invalid traces and 1 at the token limit. The ranks generated 9,382,843 tokens. Mean update time was 8.71 seconds. Highest policy allocation was 33.16 GiB. Status COMPLETED. [Details](TASK-013_mg4_ablations.md).
