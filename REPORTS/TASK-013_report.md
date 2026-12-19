@@ -444,3 +444,7 @@ Across the 52 clinical comparisons, both backbones showed adjusted evidence in t
 ## q9_cvc_beta050_acl_v4 step=3 elapsed=0.070h · 2026-12-19T18:21:00Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 80.60%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,404 tokens. Mean update time was 14.97 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-013_hyperparam_sensitivity.md).
+
+## q9_cvc_beta050_acl_v4 step=178 elapsed=0.551h · 2026-12-19T18:49:49Z
+
+Verified 178 optimizer updates and 45,568 sampled responses. Mean training accuracy was 80.33%, with 1 invalid traces and 0 at the token limit. The ranks generated 2,809,687 tokens. Mean update time was 9.81 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-013_hyperparam_sensitivity.md).
