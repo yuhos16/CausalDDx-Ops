@@ -843,3 +843,197 @@ Each shared opportunity requires an unambiguous sign from both policies. Gains c
 | guard design | 79584b6372ce9cb01b9da44ae5e05e135c29f3f7065d727b4db8d03af3871dd9 |
 | guard score | 0307ac2cc1e63161ec40db18a621ed901d63a4466a597abcb913b1e3f666620a |
 | guard verify | 741ac437a9561b097beebe9d56ab7d4201ee731bee4206d0adc576ace9972a4e |
+
+## Compare matched component effects across the two fitted models · 2026-12-19T18:20:23Z
+
+Across the 52 clinical comparisons, both backbones showed adjusted evidence in the positive direction for 0 comparisons and in the negative direction for 3. The signs differed among 2 comparisons with adjusted evidence in both. Qwen alone met the threshold in 2, MedGemma alone in 11, and neither met it in 34. A test passing on only one model does not establish that its effect differs from the other model. Both models are fixed at one common training seed.
+
+### Evidence after correction in both backbones
+
+| Component | Panel | Metric | Qwen | MedGemma | Adjusted evidence |
+| --- | --- | --- | ---: | ---: | ---: |
+| Flip | SkinCon | Neg. Spec. | +0.24 [+0.15, +0.32] | -1.50 [-1.69, -1.30] | Opposite |
+| Gating and flip | SkinCon | Pos F1 | -0.94 [-1.33, -0.54] | -3.16 [-3.61, -2.70] | Both negative |
+| Gating and flip | SkinCon | Neg. Spec. | -0.42 [-0.51, -0.33] | -1.77 [-1.93, -1.60] | Both negative |
+| Clinical risk | Derm7pt_findings | Neg. Spec. | -1.21 [-1.77, -0.67] | -1.45 [-2.10, -0.82] | Both negative |
+| Clinical risk | SkinCon | Neg. Spec. | +0.27 [+0.19, +0.35] | -1.47 [-1.65, -1.30] | Opposite |
+
+### Matched effects on the 13 clinical columns
+
+Flip compares the full method with the flip reward removed. Gating and flip compares the full method with both terms disabled. Gating without flip compares the two policies without a flip reward, with gating first. Clinical risk compares the full method with its malignant false-negative cost removed. The first two effect columns are these within-backbone differences in percentage points. The third subtracts the MedGemma difference from the Qwen difference on the same cases. We use structured first responses and retain invalid answers as errors.
+
+Each estimate has a pointwise 95% interval. The same 10,000 draws are shared across all eight policies within each endpoint. The original and joint comparisons agree before rounding on all point estimates. Sampling frequencies and direct selection of the original observations yielded identical results. The 52 differences between backbones are descriptive. The final column refers to the two within-backbone exchange tests after correcting all 104 p-values. An unresolved test provides no evidence for equivalence.
+
+| Component | Panel | Metric | N | Groups | Qwen [95% CI] | MedGemma [95% CI] | Qwen minus MedGemma [95% CI] | Adjusted evidence |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Flip | Derm7pt | BAcc | 395 | 395 | +2.41 [+0.00, +5.00] | -2.95 [-7.44, +1.03] | +5.36 [+0.79, +10.27] | Neither |
+| Flip | Derm7pt | Mel. Sens. | 395 | 395 | +0.00 [+0.00, +0.00] | +6.93 [+1.98, +12.87] | -6.93 [-12.87, -1.98] | Neither |
+| Flip | Derm7pt_findings | Pos F1 | 2765 | 395 | +0.88 [-0.35, +2.09] | +5.38 [+3.08, +7.89] | -4.51 [-7.22, -1.97] | MedGemma only |
+| Flip | Derm7pt_findings | Neg. Spec. | 2765 | 395 | +0.39 [-0.05, +0.83] | -2.27 [-3.16, -1.42] | +2.66 [+1.76, +3.59] | MedGemma only |
+| Flip | SkinCon | Pos F1 | 31008 | 644 | +0.63 [+0.25, +1.02] | -3.63 [-4.15, -3.12] | +4.26 [+3.61, +4.92] | MedGemma only |
+| Flip | SkinCon_unseen | Pos F1 | 6460 | 644 | -0.82 [-2.74, +0.79] | -4.57 [-5.82, -3.33] | +3.75 [+1.45, +5.85] | MedGemma only |
+| Flip | SkinCon | Neg. Spec. | 31008 | 644 | +0.24 [+0.15, +0.32] | -1.50 [-1.69, -1.30] | +1.73 [+1.53, +1.95] | Opposite |
+| Flip | DDI | BAcc | 656 | 656 | -0.14 [-1.93, +1.51] | +0.34 [-2.65, +3.35] | -0.48 [-3.82, +2.72] | Neither |
+| Flip | DDI-V-VI | Mal. Sens. | 207 | 207 | -4.17 [-10.64, +0.00] | -2.08 [-12.77, +8.93] | -2.08 [-13.04, +8.70] | Neither |
+| Flip | Fitzpatrick17k | BAcc | 3000 | 3000 | +0.13 [-0.57, +0.86] | -0.43 [-1.28, +0.42] | +0.57 [-0.54, +1.69] | Neither |
+| Flip | MedThinkVQA | Acc | 720 | 720 | +1.11 [-0.14, +2.36] | +0.69 [-0.69, +2.09] | +0.42 [-1.53, +2.36] | Neither |
+| Flip | IU-Xray | Pos F1 | 607 | 338 | +0.00 [+0.00, +0.00] | -0.88 [-3.05, +0.00] | +0.88 [+0.00, +3.05] | Neither |
+| Flip | IU-Xray | Neg. Spec. | 607 | 338 | +0.00 [+0.00, +0.00] | -0.18 [-0.55, +0.00] | +0.18 [+0.00, +0.55] | Neither |
+| Gating and flip | Derm7pt | BAcc | 395 | 395 | +3.97 [+0.49, +7.39] | +4.70 [+1.23, +8.76] | -0.74 [-5.76, +4.08] | Neither |
+| Gating and flip | Derm7pt | Mel. Sens. | 395 | 395 | +3.96 [+0.99, +7.92] | +2.97 [-0.99, +7.92] | +0.99 [-4.95, +6.93] | Neither |
+| Gating and flip | Derm7pt_findings | Pos F1 | 2765 | 395 | +1.54 [-0.32, +3.37] | -1.57 [-3.12, -0.09] | +3.11 [+0.77, +5.48] | Neither |
+| Gating and flip | Derm7pt_findings | Neg. Spec. | 2765 | 395 | +0.19 [-0.49, +0.85] | +0.34 [-0.25, +0.95] | -0.15 [-1.08, +0.76] | Neither |
+| Gating and flip | SkinCon | Pos F1 | 31008 | 644 | -0.94 [-1.33, -0.54] | -3.16 [-3.61, -2.70] | +2.22 [+1.63, +2.81] | Both negative |
+| Gating and flip | SkinCon_unseen | Pos F1 | 6460 | 644 | +0.51 [-1.47, +2.82] | -0.94 [-1.70, -0.12] | +1.46 [-0.61, +3.80] | Neither |
+| Gating and flip | SkinCon | Neg. Spec. | 31008 | 644 | -0.42 [-0.51, -0.33] | -1.77 [-1.93, -1.60] | +1.35 [+1.17, +1.54] | Both negative |
+| Gating and flip | DDI | BAcc | 656 | 656 | +0.79 [-1.52, +3.04] | +1.51 [-1.16, +4.16] | -0.72 [-4.25, +2.80] | Neither |
+| Gating and flip | DDI-V-VI | Mal. Sens. | 207 | 207 | -4.17 [-12.77, +3.85] | -2.08 [-11.37, +7.14] | -2.08 [-13.16, +8.57] | Neither |
+| Gating and flip | Fitzpatrick17k | BAcc | 3000 | 3000 | +0.13 [-0.59, +0.88] | +0.10 [-0.73, +0.95] | +0.03 [-1.06, +1.15] | Neither |
+| Gating and flip | MedThinkVQA | Acc | 720 | 720 | +0.97 [-0.28, +2.22] | +0.69 [-0.83, +2.09] | +0.28 [-1.67, +2.22] | Neither |
+| Gating and flip | IU-Xray | Pos F1 | 607 | 338 | +0.00 [+0.00, +0.00] | -1.77 [-4.76, +0.00] | +1.77 [+0.00, +4.76] | Neither |
+| Gating and flip | IU-Xray | Neg. Spec. | 607 | 338 | +0.00 [+0.00, +0.00] | -0.36 [-0.91, +0.00] | +0.36 [+0.00, +0.91] | Neither |
+| Gating without flip | Derm7pt | BAcc | 395 | 395 | +1.56 [-1.41, +4.31] | +7.66 [+3.03, +12.66] | -6.10 [-11.59, -0.71] | Neither |
+| Gating without flip | Derm7pt | Mel. Sens. | 395 | 395 | +3.96 [+0.99, +7.92] | -3.96 [-9.90, +1.98] | +7.92 [+0.99, +14.85] | Neither |
+| Gating without flip | Derm7pt_findings | Pos F1 | 2765 | 395 | +0.66 [-1.21, +2.47] | -6.95 [-9.70, -4.46] | +7.62 [+4.45, +11.10] | MedGemma only |
+| Gating without flip | Derm7pt_findings | Neg. Spec. | 2765 | 395 | -0.19 [-0.88, +0.47] | +2.61 [+1.84, +3.42] | -2.81 [-3.85, -1.80] | MedGemma only |
+| Gating without flip | SkinCon | Pos F1 | 31008 | 644 | -1.57 [-2.06, -1.08] | +0.47 [-0.10, +1.05] | -2.04 [-2.76, -1.31] | Qwen only |
+| Gating without flip | SkinCon_unseen | Pos F1 | 6460 | 644 | +1.34 [-1.24, +4.25] | +3.62 [+2.38, +4.93] | -2.29 [-5.05, +0.75] | MedGemma only |
+| Gating without flip | SkinCon | Neg. Spec. | 31008 | 644 | -0.66 [-0.76, -0.55] | -0.27 [-0.48, -0.07] | -0.38 [-0.61, -0.16] | Qwen only |
+| Gating without flip | DDI | BAcc | 656 | 656 | +0.93 [-1.26, +3.11] | +1.17 [-1.54, +3.94] | -0.24 [-3.34, +2.94] | Neither |
+| Gating without flip | DDI-V-VI | Mal. Sens. | 207 | 207 | +0.00 [-8.33, +8.33] | +0.00 [-11.63, +11.76] | +0.00 [-11.63, +11.63] | Neither |
+| Gating without flip | Fitzpatrick17k | BAcc | 3000 | 3000 | +0.00 [-0.71, +0.74] | +0.53 [-0.32, +1.36] | -0.53 [-1.61, +0.60] | Neither |
+| Gating without flip | MedThinkVQA | Acc | 720 | 720 | -0.14 [-0.69, +0.28] | +0.00 [-1.39, +1.25] | -0.14 [-1.53, +1.25] | Neither |
+| Gating without flip | IU-Xray | Pos F1 | 607 | 338 | +0.00 [+0.00, +0.00] | -0.90 [-3.16, +0.00] | +0.90 [+0.00, +3.16] | Neither |
+| Gating without flip | IU-Xray | Neg. Spec. | 607 | 338 | +0.00 [+0.00, +0.00] | -0.18 [-0.55, +0.00] | +0.18 [+0.00, +0.55] | Neither |
+| Clinical risk | Derm7pt | BAcc | 395 | 395 | -1.04 [-5.02, +2.26] | +4.90 [-1.52, +11.62] | -5.94 [-12.67, +0.41] | Neither |
+| Clinical risk | Derm7pt | Mel. Sens. | 395 | 395 | +1.98 [-1.98, +5.94] | +11.88 [+5.94, +18.81] | -9.90 [-17.82, -1.98] | MedGemma only |
+| Clinical risk | Derm7pt_findings | Pos F1 | 2765 | 395 | +1.24 [-0.28, +2.80] | +4.00 [+1.87, +6.37] | -2.76 [-5.69, -0.03] | MedGemma only |
+| Clinical risk | Derm7pt_findings | Neg. Spec. | 2765 | 395 | -1.21 [-1.77, -0.67] | -1.45 [-2.10, -0.82] | +0.24 [-0.54, +1.04] | Both negative |
+| Clinical risk | SkinCon | Pos F1 | 31008 | 644 | +0.61 [+0.24, +1.00] | -3.25 [-3.71, -2.79] | +3.86 [+3.28, +4.45] | MedGemma only |
+| Clinical risk | SkinCon_unseen | Pos F1 | 6460 | 644 | -1.61 [-3.77, +0.17] | -3.26 [-4.61, -1.91] | +1.65 [-0.87, +3.91] | MedGemma only |
+| Clinical risk | SkinCon | Neg. Spec. | 31008 | 644 | +0.27 [+0.19, +0.35] | -1.47 [-1.65, -1.30] | +1.74 [+1.56, +1.93] | Opposite |
+| Clinical risk | DDI | BAcc | 656 | 656 | +1.70 [-0.00, +3.31] | -1.74 [-4.05, +0.52] | +3.44 [+0.57, +6.23] | Neither |
+| Clinical risk | DDI-V-VI | Mal. Sens. | 207 | 207 | -2.08 [-6.98, +0.00] | -4.17 [-12.77, +3.77] | +2.08 [-6.67, +11.54] | Neither |
+| Clinical risk | Fitzpatrick17k | BAcc | 3000 | 3000 | -0.43 [-1.07, +0.20] | +0.80 [+0.12, +1.51] | -1.23 [-2.19, -0.31] | Neither |
+| Clinical risk | MedThinkVQA | Acc | 720 | 720 | +0.14 [-0.97, +1.25] | -0.14 [-0.97, +0.69] | +0.28 [-1.11, +1.81] | Neither |
+| Clinical risk | IU-Xray | Pos F1 | 607 | 338 | +0.00 [+0.00, +0.00] | -0.88 [-3.05, +0.00] | +0.88 [+0.00, +3.05] | Neither |
+| Clinical risk | IU-Xray | Neg. Spec. | 607 | 338 | +0.00 [+0.00, +0.00] | -0.18 [-0.55, +0.00] | +0.18 [+0.00, +0.55] | Neither |
+
+### Whole-unit exchanges
+
+The rates in the first and second columns are percentages. Active counts units that can change a score contribution under a swap. MC denotes Monte Carlo. Tail counts include ties. For Monte Carlo we add one to the displayed tail and draw counts when calculating p. Holm adjustment uses a single family of 104 tests. The multiplicity adjustment affects the test decisions only. Its validity assumes exchangeability within the original analysis units under each sharp null. One fitted model per condition limits the inference to these policies.
+
+| Component | Panel | Metric | Family | First | Second | Active | Method | Tail | Draws | p | Holm p |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Flip | Derm7pt | BAcc | Qwen | 60.730 | 58.321 | 12 | Exact | 428 | 4096 | 0.104492188 | 1 |
+| Flip | Derm7pt | BAcc | MedGemma | 59.883 | 62.838 | 22 | MC | 20808 | 99999 | 0.20809 | 1 |
+| Flip | Derm7pt | Mel. Sens. | Qwen | 62.376 | 62.376 | 0 | Exact | 1 | 1 | 1 | 1 |
+| Flip | Derm7pt | Mel. Sens. | MedGemma | 57.426 | 50.495 | 9 | Exact | 20 | 512 | 0.0390625 | 1 |
+| Flip | Derm7pt_findings | Pos F1 | Qwen | 57.751 | 56.876 | 45 | MC | 16282 | 99999 | 0.16283 | 1 |
+| Flip | Derm7pt_findings | Pos F1 | MedGemma | 52.385 | 47.003 | 95 | MC | 1 | 99999 | 2e-05 | 0.0017 |
+| Flip | Derm7pt_findings | Neg. Spec. | Qwen | 93.417 | 93.030 | 22 | MC | 13323 | 99999 | 0.13324 | 1 |
+| Flip | Derm7pt_findings | Neg. Spec. | MedGemma | 92.643 | 94.918 | 56 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Flip | SkinCon | Pos F1 | Qwen | 62.851 | 62.224 | 150 | MC | 129 | 99999 | 0.0013 | 0.1053 |
+| Flip | SkinCon | Pos F1 | MedGemma | 49.817 | 53.450 | 429 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Flip | SkinCon_unseen | Pos F1 | Qwen | 29.008 | 29.829 | 19 | MC | 42266 | 99999 | 0.42267 | 1 |
+| Flip | SkinCon_unseen | Pos F1 | MedGemma | 10.607 | 15.174 | 391 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Flip | SkinCon | Neg. Spec. | Qwen | 94.359 | 94.121 | 132 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Flip | SkinCon | Neg. Spec. | MedGemma | 89.235 | 90.732 | 416 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Flip | DDI | BAcc | Qwen | 64.949 | 65.088 | 30 | MC | 91239 | 99999 | 0.9124 | 1 |
+| Flip | DDI | BAcc | MedGemma | 64.186 | 63.845 | 70 | MC | 84513 | 99999 | 0.84514 | 1 |
+| Flip | DDI-V-VI | Mal. Sens. | Qwen | 50.000 | 54.167 | 2 | Exact | 2 | 4 | 0.5 | 1 |
+| Flip | DDI-V-VI | Mal. Sens. | MedGemma | 33.333 | 35.417 | 7 | Exact | 128 | 128 | 1 | 1 |
+| Flip | Fitzpatrick17k | BAcc | Qwen | 78.267 | 78.133 | 118 | MC | 78438 | 99999 | 0.78439 | 1 |
+| Flip | Fitzpatrick17k | BAcc | MedGemma | 76.533 | 76.967 | 171 | MC | 36012 | 99999 | 0.36013 | 1 |
+| Flip | MedThinkVQA | Acc | Qwen | 45.139 | 44.028 | 22 | MC | 13262 | 99999 | 0.13263 | 1 |
+| Flip | MedThinkVQA | Acc | MedGemma | 44.444 | 43.750 | 29 | MC | 45901 | 99999 | 0.45902 | 1 |
+| Flip | IU-Xray | Pos F1 | Qwen | 86.022 | 86.022 | 0 | Exact | 1 | 1 | 1 | 1 |
+| Flip | IU-Xray | Pos F1 | MedGemma | 83.333 | 84.211 | 1 | Exact | 2 | 2 | 1 | 1 |
+| Flip | IU-Xray | Neg. Spec. | Qwen | 99.640 | 99.640 | 0 | Exact | 1 | 1 | 1 | 1 |
+| Flip | IU-Xray | Neg. Spec. | MedGemma | 99.101 | 99.281 | 1 | Exact | 2 | 2 | 1 | 1 |
+| Gating and flip | Derm7pt | BAcc | Qwen | 60.730 | 56.765 | 19 | MC | 3256 | 99999 | 0.03257 | 1 |
+| Gating and flip | Derm7pt | BAcc | MedGemma | 59.883 | 55.179 | 17 | Exact | 1910 | 131072 | 0.0145721436 | 1 |
+| Gating and flip | Derm7pt | Mel. Sens. | Qwen | 62.376 | 58.416 | 4 | Exact | 2 | 16 | 0.125 | 1 |
+| Gating and flip | Derm7pt | Mel. Sens. | MedGemma | 57.426 | 54.455 | 5 | Exact | 12 | 32 | 0.375 | 1 |
+| Gating and flip | Derm7pt_findings | Pos F1 | Qwen | 57.751 | 56.213 | 83 | MC | 11626 | 99999 | 0.11627 | 1 |
+| Gating and flip | Derm7pt_findings | Pos F1 | MedGemma | 52.385 | 53.957 | 68 | MC | 4169 | 99999 | 0.0417 | 1 |
+| Gating and flip | Derm7pt_findings | Neg. Spec. | Qwen | 93.417 | 93.224 | 42 | MC | 66509 | 99999 | 0.6651 | 1 |
+| Gating and flip | Derm7pt_findings | Neg. Spec. | MedGemma | 92.643 | 92.304 | 41 | MC | 34934 | 99999 | 0.34935 | 1 |
+| Gating and flip | SkinCon | Pos F1 | Qwen | 62.851 | 63.791 | 183 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Gating and flip | SkinCon | Pos F1 | MedGemma | 49.817 | 52.979 | 399 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Gating and flip | SkinCon_unseen | Pos F1 | Qwen | 29.008 | 28.493 | 35 | MC | 69332 | 99999 | 0.69333 | 1 |
+| Gating and flip | SkinCon_unseen | Pos F1 | MedGemma | 10.607 | 11.551 | 216 | MC | 785 | 99999 | 0.00786 | 0.61308 |
+| Gating and flip | SkinCon | Neg. Spec. | Qwen | 94.359 | 94.776 | 165 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Gating and flip | SkinCon | Neg. Spec. | MedGemma | 89.235 | 91.004 | 381 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Gating and flip | DDI | BAcc | Qwen | 64.949 | 64.160 | 45 | MC | 50565 | 99999 | 0.50566 | 1 |
+| Gating and flip | DDI | BAcc | MedGemma | 64.186 | 62.676 | 62 | MC | 27839 | 99999 | 0.2784 | 1 |
+| Gating and flip | DDI-V-VI | Mal. Sens. | Qwen | 50.000 | 54.167 | 4 | Exact | 10 | 16 | 0.625 | 1 |
+| Gating and flip | DDI-V-VI | Mal. Sens. | MedGemma | 33.333 | 35.417 | 5 | Exact | 32 | 32 | 1 | 1 |
+| Gating and flip | Fitzpatrick17k | BAcc | Qwen | 78.267 | 78.133 | 130 | MC | 79151 | 99999 | 0.79152 | 1 |
+| Gating and flip | Fitzpatrick17k | BAcc | MedGemma | 76.533 | 76.433 | 165 | MC | 87495 | 99999 | 0.87496 | 1 |
+| Gating and flip | MedThinkVQA | Acc | Qwen | 45.139 | 44.167 | 19 | MC | 16733 | 99999 | 0.16734 | 1 |
+| Gating and flip | MedThinkVQA | Acc | MedGemma | 44.444 | 43.750 | 29 | MC | 46052 | 99999 | 0.46053 | 1 |
+| Gating and flip | IU-Xray | Pos F1 | Qwen | 86.022 | 86.022 | 0 | Exact | 1 | 1 | 1 | 1 |
+| Gating and flip | IU-Xray | Pos F1 | MedGemma | 83.333 | 85.106 | 2 | Exact | 2 | 4 | 0.5 | 1 |
+| Gating and flip | IU-Xray | Neg. Spec. | Qwen | 99.640 | 99.640 | 0 | Exact | 1 | 1 | 1 | 1 |
+| Gating and flip | IU-Xray | Neg. Spec. | MedGemma | 99.101 | 99.460 | 2 | Exact | 2 | 4 | 0.5 | 1 |
+| Gating without flip | Derm7pt | BAcc | Qwen | 58.321 | 56.765 | 11 | Exact | 680 | 2048 | 0.33203125 | 1 |
+| Gating without flip | Derm7pt | BAcc | MedGemma | 62.838 | 55.179 | 27 | MC | 495 | 99999 | 0.00496 | 0.39184 |
+| Gating without flip | Derm7pt | Mel. Sens. | Qwen | 62.376 | 58.416 | 4 | Exact | 2 | 16 | 0.125 | 1 |
+| Gating without flip | Derm7pt | Mel. Sens. | MedGemma | 50.495 | 54.455 | 10 | Exact | 352 | 1024 | 0.34375 | 1 |
+| Gating without flip | Derm7pt_findings | Pos F1 | Qwen | 56.876 | 56.213 | 86 | MC | 48159 | 99999 | 0.4816 | 1 |
+| Gating without flip | Derm7pt_findings | Pos F1 | MedGemma | 47.003 | 53.957 | 112 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Gating without flip | Derm7pt_findings | Neg. Spec. | Qwen | 93.030 | 93.224 | 44 | MC | 67244 | 99999 | 0.67245 | 1 |
+| Gating without flip | Derm7pt_findings | Neg. Spec. | MedGemma | 94.918 | 92.304 | 58 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Gating without flip | SkinCon | Pos F1 | Qwen | 62.224 | 63.791 | 219 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Gating without flip | SkinCon | Pos F1 | MedGemma | 53.450 | 52.979 | 449 | MC | 10880 | 99999 | 0.10881 | 1 |
+| Gating without flip | SkinCon_unseen | Pos F1 | Qwen | 29.829 | 28.493 | 46 | MC | 34969 | 99999 | 0.3497 | 1 |
+| Gating without flip | SkinCon_unseen | Pos F1 | MedGemma | 15.174 | 11.551 | 359 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Gating without flip | SkinCon | Neg. Spec. | Qwen | 94.121 | 94.776 | 193 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Gating without flip | SkinCon | Neg. Spec. | MedGemma | 90.732 | 91.004 | 425 | MC | 1145 | 99999 | 0.01146 | 0.88242 |
+| Gating without flip | DDI | BAcc | Qwen | 65.088 | 64.160 | 33 | MC | 39253 | 99999 | 0.39254 | 1 |
+| Gating without flip | DDI | BAcc | MedGemma | 63.845 | 62.676 | 60 | MC | 43068 | 99999 | 0.43069 | 1 |
+| Gating without flip | DDI-V-VI | Mal. Sens. | Qwen | 54.167 | 54.167 | 4 | Exact | 16 | 16 | 1 | 1 |
+| Gating without flip | DDI-V-VI | Mal. Sens. | MedGemma | 35.417 | 35.417 | 8 | Exact | 256 | 256 | 1 | 1 |
+| Gating without flip | Fitzpatrick17k | BAcc | Qwen | 78.133 | 78.133 | 124 | MC | 99999 | 99999 | 1 | 1 |
+| Gating without flip | Fitzpatrick17k | BAcc | MedGemma | 76.967 | 76.433 | 168 | MC | 24572 | 99999 | 0.24573 | 1 |
+| Gating without flip | MedThinkVQA | Acc | Qwen | 44.028 | 44.167 | 3 | Exact | 8 | 8 | 1 | 1 |
+| Gating without flip | MedThinkVQA | Acc | MedGemma | 43.750 | 43.750 | 24 | MC | 99999 | 99999 | 1 | 1 |
+| Gating without flip | IU-Xray | Pos F1 | Qwen | 86.022 | 86.022 | 0 | Exact | 1 | 1 | 1 | 1 |
+| Gating without flip | IU-Xray | Pos F1 | MedGemma | 84.211 | 85.106 | 1 | Exact | 2 | 2 | 1 | 1 |
+| Gating without flip | IU-Xray | Neg. Spec. | Qwen | 99.640 | 99.640 | 0 | Exact | 1 | 1 | 1 | 1 |
+| Gating without flip | IU-Xray | Neg. Spec. | MedGemma | 99.281 | 99.460 | 1 | Exact | 2 | 2 | 1 | 1 |
+| Clinical risk | Derm7pt | BAcc | Qwen | 60.730 | 61.771 | 17 | Exact | 80514 | 131072 | 0.614273071 | 1 |
+| Clinical risk | Derm7pt | BAcc | MedGemma | 59.883 | 54.983 | 40 | MC | 16481 | 99999 | 0.16482 | 1 |
+| Clinical risk | Derm7pt | Mel. Sens. | Qwen | 62.376 | 60.396 | 4 | Exact | 10 | 16 | 0.625 | 1 |
+| Clinical risk | Derm7pt | Mel. Sens. | MedGemma | 57.426 | 45.545 | 12 | Exact | 2 | 4096 | 0.00048828125 | 0.0400390625 |
+| Clinical risk | Derm7pt_findings | Pos F1 | Qwen | 57.751 | 56.510 | 61 | MC | 10821 | 99999 | 0.10822 | 1 |
+| Clinical risk | Derm7pt_findings | Pos F1 | MedGemma | 52.385 | 48.384 | 83 | MC | 39 | 99999 | 0.0004 | 0.0332 |
+| Clinical risk | Derm7pt_findings | Neg. Spec. | Qwen | 93.417 | 94.627 | 35 | MC | 2 | 99999 | 3e-05 | 0.00252 |
+| Clinical risk | Derm7pt_findings | Neg. Spec. | MedGemma | 92.643 | 94.095 | 42 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Clinical risk | SkinCon | Pos F1 | Qwen | 62.851 | 62.236 | 154 | MC | 157 | 99999 | 0.00158 | 0.1264 |
+| Clinical risk | SkinCon | Pos F1 | MedGemma | 49.817 | 53.062 | 410 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Clinical risk | SkinCon_unseen | Pos F1 | Qwen | 29.008 | 30.617 | 26 | MC | 12043 | 99999 | 0.12044 | 1 |
+| Clinical risk | SkinCon_unseen | Pos F1 | MedGemma | 10.607 | 13.869 | 377 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Clinical risk | SkinCon | Neg. Spec. | Qwen | 94.359 | 94.087 | 131 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Clinical risk | SkinCon | Neg. Spec. | MedGemma | 89.235 | 90.704 | 400 | MC | 0 | 99999 | 1e-05 | 0.00104 |
+| Clinical risk | DDI | BAcc | Qwen | 64.949 | 63.249 | 34 | MC | 4591 | 99999 | 0.04592 | 1 |
+| Clinical risk | DDI | BAcc | MedGemma | 64.186 | 65.924 | 38 | MC | 15489 | 99999 | 0.1549 | 1 |
+| Clinical risk | DDI-V-VI | Mal. Sens. | Qwen | 50.000 | 52.083 | 1 | Exact | 2 | 2 | 1 | 1 |
+| Clinical risk | DDI-V-VI | Mal. Sens. | MedGemma | 33.333 | 37.500 | 4 | Exact | 10 | 16 | 0.625 | 1 |
+| Clinical risk | Fitzpatrick17k | BAcc | Qwen | 78.267 | 78.700 | 97 | MC | 22171 | 99999 | 0.22172 | 1 |
+| Clinical risk | Fitzpatrick17k | BAcc | MedGemma | 76.533 | 75.733 | 112 | MC | 2908 | 99999 | 0.02909 | 1 |
+| Clinical risk | MedThinkVQA | Acc | Qwen | 45.139 | 45.000 | 17 | Exact | 131072 | 131072 | 1 | 1 |
+| Clinical risk | MedThinkVQA | Acc | MedGemma | 44.444 | 44.583 | 9 | Exact | 512 | 512 | 1 | 1 |
+| Clinical risk | IU-Xray | Pos F1 | Qwen | 86.022 | 86.022 | 0 | Exact | 1 | 1 | 1 | 1 |
+| Clinical risk | IU-Xray | Pos F1 | MedGemma | 83.333 | 84.211 | 1 | Exact | 2 | 2 | 1 | 1 |
+| Clinical risk | IU-Xray | Neg. Spec. | Qwen | 99.640 | 99.640 | 0 | Exact | 1 | 1 | 1 | 1 |
+| Clinical risk | IU-Xray | Neg. Spec. | MedGemma | 99.101 | 99.281 | 1 | Exact | 2 | 2 | 1 | 1 |
+
+The independent check reread 313,208 structured answers, rebuilt every analysis unit and verified all 104 probability calculations against integer counts. Plan SHA-256 b50274afd5b959efc4372afe693f5ad5c093b5ca4efaa07aabf2e216bf299c62. Joint receipt SHA-256 ac20efd180f397af786f30e8d5f9a655ccc69915b538b99b4a96677359f1b0ed. Audit guards follow.
+
+| Check | SHA-256 |
+| --- | ---: |
+| components | a149e7db67c9a473022adf62fb0777677d5af9b99437be184424350f139a5267 |
+| components_replay | 71d678e3cd2444441a10af030f9c68485624f04940295675f3c1ff4b45e41ed7 |
+| components_counts | 18331ddfba1743aaaadc96b031f93f1ca6c0fb2a5a759c916eff9420c8b75b09 |

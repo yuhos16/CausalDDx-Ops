@@ -436,3 +436,7 @@ This section reports symmetric component effects on 395 fixed lesion queries per
 ## Check image exclusions for the matched MedGemma ablations · 2026-12-19T18:18:55Z
 
 We checked 4 comparisons and 76 paired differences on the registered subsets. The original and screened estimates use fixed structured first answers. No model, threshold or test cohort has changed. [Details](TASK-013_exposure.md).
+
+## Compare matched component effects across the two fitted models · 2026-12-19T18:20:23Z
+
+Across the 52 clinical comparisons, both backbones showed adjusted evidence in the positive direction for 0 comparisons and in the negative direction for 3. The signs differed among 2 comparisons with adjusted evidence in both. Qwen alone met the threshold in 2, MedGemma alone in 11, and neither met it in 34. A test passing on only one model does not establish that its effect differs from the other model. Both models are fixed at one common training seed. [Details](TASK-013_mg4_ablations.md).
