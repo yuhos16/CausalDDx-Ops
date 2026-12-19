@@ -35,3 +35,7 @@ A read-only CPU replay of the existing predictions recovered every original coun
 ## Hold the visual inputs fixed across recipients of each instruction · 2026-12-19T05:16:01Z
 
 The existing audit found little natural overlap in visual instructions. Among 600-update policies with both original answers correct, Qwen CausalDDx and Outcome used the same cited concept, uncited concept and direction in 0 of 290 cases. MedGemma shared these choices in 7 of 260. A diagonal comparison therefore mixes what the policy cites with its response to an edit. Both the primary results and this limitation were known before the following supplemental design. [Details](TASK-012_faithfulness_audit.md).
+
+## Lock all reciprocal assignments before scoring · 2026-12-19T05:21:41Z
+
+The 36 assignments are locked. Each of the 12 sources supplies a within-policy replay. The 24 additional assignments reuse those same physical inputs for the other policies in the original comparisons. The intervention command for a case comes from the source policy only. The decoder receives the same question and no generated observation prefix. There are 14,220 case slots before applying the original eligibility flags. [Details](TASK-012_faithfulness_audit.md).

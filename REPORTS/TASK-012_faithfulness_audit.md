@@ -1062,3 +1062,11 @@ For every comparison, the first policy is CausalDDx and the second is the origin
 To describe the two-factor comparison, average the two fixed-source decoder differences with equal weights, then separately average the two fixed-decoder instruction differences. On each case these two marginal contrasts must add to the repeated self comparison. Also show the difference between the two decoder contrasts. All contrasts use the original endpoints in percentage points. They are exploratory, conditional on the observed cases and one training seed. No multiple-testing adjustment is implied. A contrast between instructions may reflect edit magnitude, direction or concept difficulty. None of these measurements identifies a clinical cause or proves that generating an explanation caused a decision.
 
 Crossed plan SHA-256 d2887db785009b06dccab5d46939713a476ea1aa66f3d4f93711db824621bc0a.
+
+## Lock all reciprocal assignments before scoring · 2026-12-19T05:21:41Z
+
+The 36 assignments are locked. Each of the 12 sources supplies a within-policy replay. The 24 additional assignments reuse those same physical inputs for the other policies in the original comparisons. The intervention command for a case comes from the source policy only. The decoder receives the same question and no generated observation prefix. There are 14,220 case slots before applying the original eligibility flags.
+
+The supplemental analysis uses CausalDDx as the first decoder and instruction source in each comparison. A positive decoder difference means a larger cited-minus-placebo effect when CausalDDx answers. A positive instruction difference means a larger effect when CausalDDx chooses the edits. They are differences on the model output scale.
+
+Design SHA-256 3ab9a7a9e52df456973bd057ab3b4a837bd3c01520ede12848292db023f985a5. Prior visual seal 1bc9dc8fbc0e77478a6073be3e3e50c36fa0dd6978b014fe04b24c2c66ceb3ea. Guard SHA-256 ab3abb12b68c5d8d7b7effc0685eb6d39bceb77711d572db2a93f8a07e2606e0. Code c0b9af489899026d2339fb763f4580c756d7def4.
