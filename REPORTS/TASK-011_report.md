@@ -315,3 +315,7 @@ On all eight cards the latest time-weighted hour spans 67.40–69.06% utilizatio
 ## Verify mg4_cvc_acl_1800_s1800 clinical endpoints · 2026-12-19T00:36:58Z
 
 The MedGemma-4B CausalDDx 1800 evaluation verified 78,302 generated responses, 56 shards and 24 score rows. All structured unparsed rates are below 1%. [Details](TASK-011_scaling_1800.md).
+
+## Pair first answers and diagnostic evidence for mg4_cvc_acl_1800_s1800 · 2026-12-19T00:37:40Z
+
+The fixed comparisons use SFT, the parent at step 600 and the outcome-only policy at the same budget where applicable. The mg4_cvc_acl_1800_s1800 first answer audit measured Joint 8/395 and true present 15/699. 1/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-011_clinical_mg4.md).
