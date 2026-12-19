@@ -7,3 +7,7 @@ The [paired observation study](TASK-012_faithfulness_audit.md) starts with two f
 ## Collect text interventions · 2026-12-19T04:56:23Z
 
 Eight ranks started at 2026-12-19T04:56:21.492559+00:00. The observation test measures sensitivity to polarity changes under matched wording and saves a separate continuation with the original observation tags. All interventions share their original image and question. No Stage 1 operator is loaded. [Details](TASK-012_faithfulness_audit.md).
+
+## Collect visual interventions · 2026-12-19T05:02:18Z
+
+Eight ranks started at 2026-12-19T05:02:16.746094+00:00. The text-only edits are sealed under SHA-256 f0d42d2a31dca7ffe189ce4421bd40227b60d752033b45bd1a90bdf14ce4da9c. The second path measures changes to the answer after edits to the visual input. It uses the original question with no generated rationale. Eligibility has no access to clinical targets. [Details](TASK-012_faithfulness_audit.md).

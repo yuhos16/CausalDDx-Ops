@@ -52,3 +52,9 @@ Source fefbc5587bc2ffab69ce50fbc50e4548b9cee8fd. Four test configurations {'derm
 ## Collect text interventions · 2026-12-19T04:56:23Z
 
 Eight ranks started at 2026-12-19T04:56:21.492559+00:00. The observation test measures sensitivity to polarity changes under matched wording and saves a separate continuation with the original observation tags. All interventions share their original image and question. No Stage 1 operator is loaded.
+
+## Collect visual interventions · 2026-12-19T05:02:18Z
+
+Eight ranks started at 2026-12-19T05:02:16.746094+00:00. The text-only edits are sealed under SHA-256 f0d42d2a31dca7ffe189ce4421bd40227b60d752033b45bd1a90bdf14ce4da9c. The second path measures changes to the answer after edits to the visual input. It uses the original question with no generated rationale. Eligibility has no access to clinical targets.
+
+Before opening targets for this study, we will cross-check the unedited probability path against the existing full-sequence likelihoods for the two shared 600-step CausalDDx adapters. This engineering check uses every eligible shared Derm7pt case, including incorrect diagnoses. It will report differences across all five log scores, normalized probabilities and top choices. We retain the registered scoring rules, thresholds and populations. Prior benchmark results are known.
