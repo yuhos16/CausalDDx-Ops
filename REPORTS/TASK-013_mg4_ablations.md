@@ -234,3 +234,7 @@ Left revision 290cda5eeccbee130f987c4ad74a59ae6f196408+25b624cc2f29b9fc57da8cdf0
 | Fitzpatrick17k | Acc | 3000 | 3000 | 76.53 | 76.97 | -0.43 [-1.27, +0.43] |
 | Fitzpatrick17k | BAcc | 3000 | 3000 | 76.53 | 76.97 | -0.43 [-1.27, +0.41] |
 | Fitzpatrick17k | Sensitivity | 3000 | 3000 | 65.20 | 68.67 | -3.47 [-4.81, -2.16] |
+
+## Start mg4_cvc_nogate_acl_v4 · 2026-12-19T14:33:09Z
+
+The 70-hour guard registered mg4_cvc_nogate_acl_v4 at 2026-12-19T14:33:07.711201+00:00 with registered training source 26820b43d36cb2bce69da0aedadb86e124ba86f2. The launch revision is 62dfdd2915996dfc30afaed8b07dc27dcac7de7b. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25 and flip coefficient 0.25 where enabled. This comparison changes mode, run in the full training command.
