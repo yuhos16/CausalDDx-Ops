@@ -59,3 +59,7 @@ Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will 
 ## Start q9 at 600 updates for hot_outcome · 2026-12-19T01:33:54Z
 
 Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will run the prespecified nested sampling condition. The 70-hour guard is d7_t011_q9_600_hot_outcome.
+
+## Start q9 at 600 updates for hot_verify · 2026-12-19T01:44:58Z
+
+Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will run the prespecified nested sampling condition. The 70-hour guard is d7_t011_q9_600_hot_verify.
