@@ -82,3 +82,7 @@ We will check all 12 registered clinical contrasts and the two historical Causal
 ## Check image exclusions for the two historical CausalDDx comparisons · 2026-12-19T09:56:23Z
 
 We checked 2 comparisons and 38 paired differences on the registered subsets. The original and screened estimates use fixed structured first answers. No model, threshold or test cohort has changed. [Details](TASK-013_exposure.md).
+
+## Distinguish matching prompts from matching sampled responses · 2026-12-19T10:10:10Z
+
+The starting adapters, prompt slots and group seed schedule agree. Realized draws can differ before any learned policy change. This is a retrospective implementation check prompted by the first Qwen training logs. The first supervised and original Qwen streams were already visible. We will also apply it to all seven arms irrespective of their final results. No development or test answers enter this replay. [Details](TASK-013_initial_draws.md).
