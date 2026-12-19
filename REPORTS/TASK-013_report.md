@@ -256,3 +256,7 @@ All five upcoming external benchmarks will use the raw benchmark prompt for the 
 For the separate seven-benchmark comparison, raw prompts will also be used on SLAKE and PathVQA. We will reuse their sealed raw answers for the ten available policies and obtain only raw responses for the two additional external references. Both original styles and every historical entry remain intact. Only raw results will enter the new primary ledger block and draft table. This gives the same prompt condition across twelve models per release. The VQA-RAD secondary comparison stays separate.
 
 The observation that structured answers often fail on earlier external benchmarks motivates the specification. A format comparison alone cannot rule out other causes of performance changes. No new external inference or scoring has begun. Feedback SHA-256 72839e211c27aec15d70254af460a6521049ff34c876519540943ed118a0c56a.
+
+## mg4_cvc_noflip_acl_v4 step=600 elapsed=1.578h · 2026-12-19T14:12:16Z
+
+Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 78.30%, with 18 invalid traces and 0 at the token limit. The ranks generated 9,696,389 tokens. Mean update time was 8.77 seconds. Highest policy allocation was 32.65 GiB. Status COMPLETED. [Details](TASK-013_mg4_ablations.md).

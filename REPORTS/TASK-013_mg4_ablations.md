@@ -43,3 +43,11 @@ Verified 400 optimizer updates and 102,400 sampled responses. Mean training accu
 Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. Adapter f9639790cb323d2638b56520af560b874ca3ef2ae5ceb7da4a4b260bfbf7b65f. Snapshot 53ee445af973e336bf2655b97dea899e843370fc84eb7e8745481176cea2f1ec across 17 files. Audit 9067e18b9fb20291ed21d16a98a975bf2286547cd18718d239b40ecd6e8ac9e5. Signed rank receipts 84728a213dba0e28b1ade20ea55a36df991925f5e7be4d46dafc55d9a7cabafd.
 
 The screened development monitor reproduced 87.54% positive F1 and 87.73% specificity on SkinCon. The checklist values were 54.80% and 86.76%. The endpoint remains step 600. The audited training log has 0 flip-eligible responses and 5,675 attenuated responses.
+
+## mg4_cvc_noflip_acl_v4 step=600 elapsed=1.578h · 2026-12-19T14:12:16Z
+
+Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 78.30%, with 18 invalid traces and 0 at the token limit. The ranks generated 9,696,389 tokens. Mean update time was 8.77 seconds. Highest policy allocation was 32.65 GiB. Status COMPLETED.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 0 pending queues reconciled. Order 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Adapter 6fc64416e28e7cc6987529d137aa548711204dc6c0f11f174e06926e4ab8b2d3. Snapshot 0b56df8705c567bbb8f8d5a44ac2b2d2d46ff9aebd897bedce969f6ef42a0428 across 13 files. Audit 6b20083266ba2f3df7726bdf3e337151259a7363efd5d9b919f71f9341c5aa44. Signed rank receipts f747ea4bdc24c8a632f8bf5c3a03e8ba73e28a7f156b7c8e8490f2202478d0ec.
+
+The screened development monitor reproduced 87.77% positive F1 and 88.96% specificity on SkinCon. The checklist values were 45.86% and 93.33%. The endpoint remains step 600. The audited training log has 0 flip-eligible responses and 6,906 attenuated responses.
