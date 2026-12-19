@@ -115,3 +115,7 @@ Eight ranks started at 2026-12-19T06:28:29.970369+00:00. The design digest is c5
 ## Lock four development strengths and the COCO head ranking · 2026-12-19T06:30:12Z
 
 All 4,584 development responses were sealed before choosing the four strengths. The MedGemma attention reference used 126 COCO pairs. Its layer sixteen mask type is sliding attention. Head ranking used 40 full-context candidates. Selected layer and head pairs below use zero-based coordinates. The applied intervention layer number is one-based. Accuracy is in percent with the number of unparsed responses in parentheses. [Details](TASK-012_horizontal_and_ood.md).
+
+## Collect test decoding responses for q9_sft · 2026-12-19T06:30:26Z
+
+Eight ranks started at 2026-12-19T06:30:25.132234+00:00. The design digest is c545c63ee3cbc181c22bf4d3e46af4617a1678172812507ed6b968518c95f675. The input split and policy are fixed before request generation. No test outcomes enter this process. [Details](TASK-012_horizontal_and_ood.md).
