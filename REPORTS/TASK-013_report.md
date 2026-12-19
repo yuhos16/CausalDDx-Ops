@@ -194,3 +194,7 @@ All 16 shards matched the source observations and planned edits. The SHA-256 rec
 ## Start mg4_cvc_noflip_acl_v4 · 2026-12-19T12:36:36Z
 
 The 70-hour guard registered mg4_cvc_noflip_acl_v4 at 2026-12-19T12:36:34.425280+00:00 with registered training source 26820b43d36cb2bce69da0aedadb86e124ba86f2. The launch revision is 84e7af9512de72d6b2770d502e98c67243766260. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25 and flip coefficient 0.25 where enabled. This comparison changes mode, run in the full training command. [Details](TASK-013_mg4_ablations.md).
+
+## Estimate matched supervised step labels on fixed answers · 2026-12-19T12:37:24Z
+
+This section reports matched supervised step labels on 395 fixed lesion queries per policy. We verified 4 registered paired contrasts using 10,000 class-stratified lesion draws and reproduced every estimate in a second CPU pass with a different thread count. We retain the 600-update method at both weights 0.25. The summary SHA-256 is 55330598b1563a9625f045234e93d9c438dc6a38cfda8e37bc91bae11a64f7a0. [Details](TASK-013_steplabel_control.md).

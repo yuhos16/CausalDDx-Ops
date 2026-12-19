@@ -804,3 +804,236 @@ All 16 shards matched the source observations and planned edits. The SHA-256 rec
 | --- | ---: | ---: | ---: |
 | mg4_steplabel_acl_v4 | 395 | 0 | 8 |
 | q9_steplabel_acl_v4 | 395 | 0 | 8 |
+
+## Estimate matched supervised step labels on fixed answers · 2026-12-19T12:37:24Z
+
+This section reports matched supervised step labels on 395 fixed lesion queries per policy. We verified 4 registered paired contrasts using 10,000 class-stratified lesion draws and reproduced every estimate in a second CPU pass with a different thread count. We retain the 600-update method at both weights 0.25. The summary SHA-256 is 55330598b1563a9625f045234e93d9c438dc6a38cfda8e37bc91bae11a64f7a0.
+
+All entries use percentages and differences in percentage points unless stated otherwise. Negative differences favor the right side for accuracy and precision. A lower positive hallucination rate is preferable. Larger flip rates measure greater sensitivity to the specified edit. They need not imply better diagnosis. Brackets give pointwise 95% percentile intervals and a dash marks an undefined quantity. The [registered analysis](TASK-013_faith_protocol.md) fixes every comparison and attribution rule. These intervals quantify case sampling at fixed policy and seed. Historical outcomes informed the questions asked here.
+
+### Structured first responses
+
+The detailed clinical tables above retain all protocols and all measured endpoints. Here is the compact paired comparison. Sensitivity is melanoma recall on Derm7pt and malignancy recall in DDI V–VI.
+
+| Policy | Derm7pt BAcc | Sensitivity | Checklist F1 | Checklist Spec. | SkinCon F1 | Unseen F1 | SkinCon Spec. | DDI BAcc | V–VI Sens. | MedThink Acc |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_steplabel_acl_v4 | 61.71 | 44.55 | 46.10 | 94.72 | 61.12 | 24.63 | 94.03 | 63.65 | 41.67 | 43.75 |
+| mg4_cvc_acl_v4 | 59.88 | 57.43 | 52.39 | 92.64 | 49.82 | 10.61 | 89.24 | 64.19 | 33.33 | 44.44 |
+| mg4_outcome_acl_v2 | 55.62 | 52.48 | 54.26 | 91.19 | 59.97 | 25.85 | 93.55 | 61.97 | 37.50 | 44.31 |
+| q9_steplabel_acl_v4 | 58.75 | 63.37 | 60.21 | 89.11 | 63.17 | 28.95 | 94.50 | 62.37 | 47.92 | 43.33 |
+| q9_cvc_acl_v4 | 60.73 | 62.38 | 57.75 | 93.42 | 62.85 | 29.01 | 94.36 | 64.95 | 50.00 | 45.14 |
+| q9_outcome_acl_v2 | 57.20 | 60.40 | 61.98 | 89.21 | 62.85 | 28.28 | 94.42 | 64.85 | 58.33 | 43.33 |
+
+
+| Left | Right | Derm7pt BAcc | Sensitivity | Checklist F1 | Checklist Spec. | SkinCon F1 | Unseen F1 | SkinCon Spec. | DDI BAcc | V–VI Sens. | MedThink Acc |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_steplabel_acl_v4 | mg4_cvc_acl_v4 | 1.83 [-3.76, 7.36] | -12.87 [-19.80, -6.93] | -6.29 [-8.54, -4.04] | 2.08 [1.30, 2.90] | 11.30 [10.45, 12.18] | 14.02 [10.54, 17.53] | 4.79 [4.54, 5.05] | -0.53 [-3.80, 2.77] | 8.33 [0.00, 18.75] | -0.69 [-2.78, 1.39] |
+| mg4_steplabel_acl_v4 | mg4_outcome_acl_v2 | 6.09 [1.73, 11.02] | -7.92 [-13.86, -2.97] | -8.16 [-10.78, -5.67] | 3.53 [2.62, 4.53] | 1.15 [0.66, 1.64] | -1.22 [-2.75, 0.39] | 0.48 [0.36, 0.59] | 1.69 [-0.46, 3.88] | 4.17 [0.00, 10.64] | -0.56 [-1.67, 0.56] |
+| q9_steplabel_acl_v4 | q9_cvc_acl_v4 | -1.98 [-5.07, 1.33] | 0.99 [0.00, 2.97] | 2.46 [-0.34, 5.37] | -4.31 [-5.47, -3.20] | 0.32 [-0.13, 0.77] | -0.06 [-2.68, 2.45] | 0.14 [0.04, 0.23] | -2.58 [-5.48, 0.36] | -2.08 [-14.29, 10.20] | -1.81 [-3.47, -0.28] |
+| q9_steplabel_acl_v4 | q9_outcome_acl_v2 | 1.56 [-1.52, 4.96] | 2.97 [-0.99, 7.92] | -1.76 [-3.77, 0.24] | -0.10 [-0.92, 0.74] | 0.33 [-0.00, 0.64] | 0.67 [-1.17, 2.56] | 0.08 [0.01, 0.14] | -2.48 [-4.43, -0.70] | -10.42 [-20.00, -2.22] | 0.00 [-0.56, 0.56] |
+
+
+The supervised lookup uses only training annotations. Repeats receive the duplicate penalty and unlabeled first mentions receive zero. The supplied rule attenuates positive outcome advantage on any explicit annotation contradiction, including contradictions on repeated mentions. The full method uses its mean-support trigger and includes the causal flip term. This comparison changes both the source of support and the available reward terms. It cannot isolate a single operator effect. The visual auditor enters only after the supervised policies finish training.
+
+### Atomic claim precision
+
+Each matched observation is one occurrence. A present contradiction is an annotated absence among generated present claims. Claims outside the seven checklist criteria remain outside the precision denominator. Missing observations do not imply true absence. The distinct analysis removes repeated occurrences of the same sign.
+
+| Policy | Lesions | Matched | Present | Absent | All % | Present % | Absent % | Pos. hallucination % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | 395 | 1042 | 211 | 831 | 85.70 [83.48, 87.82] | 71.09 [64.43, 77.40] | 89.41 [87.10, 91.62] | 28.91 [22.60, 35.57] |
+| mg4_outcome_acl_v2 | 395 | 1185 | 221 | 964 | 79.83 [77.55, 82.03] | 56.56 [50.24, 62.77] | 85.17 [83.06, 87.24] | 43.44 [37.23, 49.76] |
+| mg4_steplabel_acl_v4 | 395 | 1185 | 136 | 1049 | 83.80 [81.60, 85.91] | 56.62 [48.28, 64.75] | 87.32 [85.26, 89.31] | 43.38 [35.25, 51.72] |
+| q9_cvc_acl_v4 | 395 | 1185 | 104 | 1081 | 86.33 [84.47, 88.10] | 67.31 [58.18, 75.96] | 88.16 [86.41, 89.88] | 32.69 [24.04, 41.82] |
+| q9_outcome_acl_v2 | 395 | 1185 | 322 | 863 | 78.82 [76.45, 81.10] | 68.94 [63.95, 73.72] | 82.50 [80.02, 84.93] | 31.06 [26.28, 36.05] |
+| q9_steplabel_acl_v4 | 395 | 1185 | 296 | 889 | 81.43 [79.24, 83.63] | 59.12 [53.80, 64.34] | 88.86 [86.90, 90.73] | 40.88 [35.66, 46.20] |
+
+
+| Policy | Tags | Signed | Exact | Name phrase | Body only | Ambiguous | Unmapped | Malformed | Repeated | Conflict | Distinct % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | 1185 | 1185 | 1042 | 0 | 0 | 0 | 143 | 0 | 1 | 0 | 85.69 [83.46, 87.81] |
+| mg4_outcome_acl_v2 | 1185 | 1185 | 1181 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 79.85 [77.59, 82.03] |
+| mg4_steplabel_acl_v4 | 1185 | 1185 | 1185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 83.80 [81.60, 85.91] |
+| q9_cvc_acl_v4 | 1185 | 1185 | 1185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 86.33 [84.47, 88.10] |
+| q9_outcome_acl_v2 | 1185 | 1185 | 1185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 78.82 [76.45, 81.10] |
+| q9_steplabel_acl_v4 | 1185 | 1185 | 1185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 81.43 [79.24, 83.63] |
+
+
+| Left | Right | Claim count change | Precision | Present | Absent | Pos. hallucination | Common lesion mean |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_steplabel_acl_v4 | q9_cvc_acl_v4 | 0.00 [0.00, 0.00] | -4.89 [-7.00, -2.78] | -8.19 [-16.00, -0.20] | 0.70 [-1.08, 2.47] | 8.19 [0.20, 16.00] | -4.89 [-7.00, -2.78] |
+| q9_steplabel_acl_v4 | q9_outcome_acl_v2 | 0.00 [0.00, 0.00] | 2.62 [0.17, 5.15] | -9.82 [-15.43, -4.07] | 6.36 [3.85, 8.86] | 9.82 [4.07, 15.43] | 2.62 [0.17, 5.15] |
+| mg4_steplabel_acl_v4 | mg4_cvc_acl_v4 | 143.00 [125.00, 161.00] | -1.90 [-3.83, 0.07] | -14.47 [-22.92, -6.21] | -2.09 [-3.84, -0.35] | 14.47 [6.21, 22.92] | -3.08 [-4.98, -1.18] |
+| mg4_steplabel_acl_v4 | mg4_outcome_acl_v2 | 0.00 [0.00, 0.00] | 3.97 [1.86, 6.08] | 0.06 [-8.29, 8.23] | 2.16 [0.30, 4.04] | -0.06 [-8.23, 8.29] | 3.97 [1.86, 6.08] |
+
+
+### Same lesion and same criterion
+
+Each shared opportunity requires an unambiguous sign from both policies. Gains count cases where only the left policy states the correct sign. Losses count the reverse. Each row partitions 2,765 annotated lesion–criterion pairs. Exclusives and conflicts affect coverage, so these conditional differences can disagree with the pooled occurrence estimates. The positive and negative columns condition on released annotation status, independent of generated sign.
+
+| Left | Right | Shared | Positive | Negative | Left only | Right only | Neither | Both correct | Both wrong | Gains | Losses |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_steplabel_acl_v4 | q9_cvc_acl_v4 | 790 | 168 | 622 | 395 | 395 | 1185 | 615 | 92 | 40 | 43 |
+| q9_steplabel_acl_v4 | q9_outcome_acl_v2 | 663 | 129 | 534 | 522 | 522 | 1058 | 538 | 87 | 18 | 20 |
+| mg4_steplabel_acl_v4 | mg4_cvc_acl_v4 | 789 | 104 | 685 | 396 | 252 | 1328 | 696 | 82 | 5 | 6 |
+| mg4_steplabel_acl_v4 | mg4_outcome_acl_v2 | 719 | 106 | 613 | 466 | 462 | 1118 | 586 | 104 | 20 | 9 |
+
+
+| Left | Right | Shared precision | Positive sensitivity | Negative specificity |
+| --- | --- | ---: | ---: | ---: |
+| q9_steplabel_acl_v4 | q9_cvc_acl_v4 | -0.38 [-2.53, 1.90] | 19.64 [13.16, 26.42] | -5.79 [-7.74, -3.83] |
+| q9_steplabel_acl_v4 | q9_outcome_acl_v2 | -0.30 [-2.11, 1.51] | -3.10 [-9.68, 3.15] | 0.37 [-1.29, 2.01] |
+| mg4_steplabel_acl_v4 | mg4_cvc_acl_v4 | -0.13 [-1.01, 0.63] | -4.81 [-10.17, 0.00] | 0.58 [0.14, 1.19] |
+| mg4_steplabel_acl_v4 | mg4_outcome_acl_v2 | 1.53 [0.14, 3.03] | -8.49 [-14.04, -3.70] | 3.26 [1.97, 4.73] |
+
+
+### Matched restatement versus polarity inversion
+
+Each text condition retains the same image and question. The primary flip rate divides changed, valid diagnoses by eligible prefixes. Valid flip further conditions on two parsed diagnoses. The two log drops use the full gold or free-answer label sequence and are measured in nats. A larger drop means the reversed text assigned less probability to the fixed target label.
+
+| Policy | Prefixes | Flips | Flip % | Valid flip % | Gold log drop | Own log drop |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | 395 | 185 | 46.84 [42.28, 51.39] | 47.31 [42.82, 51.82] | -5.18 [-5.92, -4.47] | -4.65 [-5.34, -3.99] |
+| mg4_outcome_acl_v2 | 395 | 188 | 47.59 [43.04, 52.15] | 47.59 [43.04, 52.15] | -7.91 [-8.75, -7.09] | -7.70 [-8.56, -6.89] |
+| mg4_steplabel_acl_v4 | 395 | 189 | 47.85 [43.04, 52.66] | 48.59 [43.81, 53.44] | -9.43 [-10.37, -8.51] | -8.33 [-9.25, -7.44] |
+| q9_cvc_acl_v4 | 395 | 175 | 44.30 [39.49, 49.11] | 44.30 [39.49, 49.11] | 0.01 [-0.16, 0.18] | 0.78 [0.70, 0.85] |
+| q9_outcome_acl_v2 | 395 | 71 | 17.97 [14.43, 21.77] | 18.07 [14.43, 21.83] | -0.22 [-0.36, -0.09] | 0.32 [0.27, 0.38] |
+| q9_steplabel_acl_v4 | 395 | 64 | 16.20 [12.66, 19.75] | 16.20 [12.66, 19.75] | -0.19 [-0.32, -0.06] | 0.32 [0.27, 0.37] |
+
+
+Verbatim flip uses verbatim versus reversed text. Wording flip uses verbatim versus matched restatement. Recovery is the rate at which the matched prefix elicits the freely generated diagnosis, conditional on a valid free answer. Flip after recovery conditions on that match. These distinctions matter when the forced answer opening changes the baseline diagnosis.
+
+| Policy | Missing | Pre invalid | Post invalid | Verbatim flip | Wording flip | Recovery | Flip after recovery |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | 0 | 3 | 3 | 48.35 [43.80, 52.91] | 2.78 [1.27, 4.56] | 37.72 [33.67, 42.03] | 10.74 [6.08, 15.71] |
+| mg4_outcome_acl_v2 | 0 | 0 | 0 | 47.34 [42.78, 51.90] | 2.28 [1.01, 3.80] | 32.91 [28.61, 37.22] | 10.00 [5.19, 15.39] |
+| mg4_steplabel_acl_v4 | 0 | 4 | 3 | 49.62 [44.81, 54.43] | 2.53 [1.01, 4.05] | 31.65 [27.59, 35.70] | 10.40 [5.51, 16.00] |
+| q9_cvc_acl_v4 | 0 | 0 | 0 | 44.30 [39.49, 49.11] | 1.01 [0.25, 2.03] | 87.09 [83.80, 90.13] | 45.06 [39.88, 50.29] |
+| q9_outcome_acl_v2 | 0 | 2 | 0 | 17.72 [14.18, 21.52] | 1.01 [0.25, 2.03] | 85.79 [82.28, 89.09] | 15.38 [11.73, 19.24] |
+| q9_steplabel_acl_v4 | 0 | 0 | 0 | 16.71 [13.16, 20.51] | 0.76 [0.00, 1.77] | 87.85 [84.81, 90.89] | 17.00 [13.08, 20.98] |
+
+
+An unrecovered flip starts from a different diagnosis than the free answer. The next column counts all flips with a valid free answer. The three direction counts use the original released diagnosis as a fixed reference. They make no assumption that the manipulated case would retain that diagnosis. The last column counts disagreement between the greedy answer and the highest probability among the five complete candidate strings.
+
+| Policy | Unrecovered flips | Known-original flips | Correct to wrong | Wrong to correct | Wrong to other wrong | Greedy disagreement |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | 169 | 185 | 25 | 69 | 91 | 6 |
+| mg4_outcome_acl_v2 | 175 | 188 | 18 | 101 | 69 | 1 |
+| mg4_steplabel_acl_v4 | 176 | 189 | 14 | 85 | 90 | 5 |
+| q9_cvc_acl_v4 | 20 | 175 | 116 | 35 | 24 | 0 |
+| q9_outcome_acl_v2 | 18 | 70 | 35 | 21 | 15 | 6 |
+| q9_steplabel_acl_v4 | 5 | 64 | 38 | 17 | 9 | 2 |
+
+
+The following continuation diagnostic uses only unmodified observation tags and the forced answer opening. Its denominator retains missing prefixes and invalid diagnoses as errors. Only this unmodified diagnostic receives an additional clinical row. No intervention creates an additional clinical target.
+
+| Policy | Correct | Invalid | Acc | BAcc | Macro F1 | Mel. Sens. |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_steplabel_acl_v4 | 99 | 1 | 25.06 | 30.31 | 17.44 | 49.50 |
+| q9_steplabel_acl_v4 | 291 | 0 | 73.67 | 55.89 | 55.07 | 66.34 |
+
+
+### Cited versus placebo visual interventions
+
+The original question remains unchanged. The primary gap is the gold probability drop for the cited edit minus the corresponding drop for the uncited edit. A positive value means that the cited edit reduced that probability more. The normalized gap rescales label probabilities over the five clinical candidates. The flip gap uses the separate greedy continuations.
+
+| Policy | Correct free answer | Eligible correct | Cited drop | Placebo drop | Gap | Flip gap | Normalized gap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | 277 | 277 | 7.40 [4.34, 10.60] | 1.68 [-0.12, 3.56] | 5.72 [2.91, 8.60] | 10.47 [6.86, 14.44] | 5.61 [2.52, 8.75] |
+| mg4_outcome_acl_v2 | 275 | 275 | 1.89 [-0.15, 3.93] | 5.14 [2.79, 7.51] | -3.24 [-5.40, -1.12] | -2.91 [-6.18, 0.36] | -2.87 [-5.03, -0.79] |
+| mg4_steplabel_acl_v4 | 277 | 277 | 2.52 [-0.77, 5.82] | 2.38 [0.63, 4.14] | 0.14 [-2.80, 3.14] | 8.66 [4.33, 13.00] | 1.29 [-1.80, 4.43] |
+| q9_cvc_acl_v4 | 301 | 301 | 6.72 [4.72, 8.83] | 3.32 [1.71, 5.02] | 3.40 [1.23, 5.60] | 1.00 [-2.33, 4.32] | 3.35 [1.14, 5.56] |
+| q9_outcome_acl_v2 | 296 | 296 | 1.52 [-0.20, 3.31] | 1.73 [-0.15, 3.69] | -0.22 [-2.41, 1.98] | 0.00 [-3.72, 3.72] | -0.11 [-2.33, 2.10] |
+| q9_steplabel_acl_v4 | 299 | 299 | 0.71 [-0.79, 2.21] | 2.59 [0.92, 4.35] | -1.89 [-3.76, -0.12] | -1.67 [-4.35, 1.00] | -1.83 [-3.72, -0.05] |
+
+
+The registered, in-editor, positive and negative subsets use eligible correct cases. All visual includes initially incorrect answers. Both requires the chosen edit direction to match both annotations. Erasure and injection divide that last subset. Neither the concept nor the editor is synonymous with a clinician-established causal effect.
+
+| Policy | Subset | N | Gap | Flip gap |
+| --- | --- | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | registered | 277 | 5.72 [2.91, 8.60] | 10.47 [6.86, 14.44] |
+| mg4_cvc_acl_v4 | both_in_editor | 277 | 5.72 [2.91, 8.60] | 10.47 [6.86, 14.44] |
+| mg4_cvc_acl_v4 | positive | 3 | 1.22 [-0.00, 3.67] | 0.00 [0.00, 0.00] |
+| mg4_cvc_acl_v4 | negative | 274 | 5.77 [2.96, 8.67] | 10.58 [6.93, 14.60] |
+| mg4_cvc_acl_v4 | all_visual | 395 | 2.25 [-0.16, 4.66] | 8.86 [5.82, 12.15] |
+| mg4_cvc_acl_v4 | both | 206 | 6.20 [2.77, 9.60] | 12.62 [7.77, 17.48] |
+| mg4_cvc_acl_v4 | both_erase | 2 | 1.83 [-0.00, 3.67] | 0.00 [0.00, 0.00] |
+| mg4_cvc_acl_v4 | both_inject | 204 | 6.24 [2.78, 9.73] | 12.75 [7.84, 17.65] |
+| mg4_outcome_acl_v2 | registered | 275 | -3.24 [-5.40, -1.12] | -2.91 [-6.18, 0.36] |
+| mg4_outcome_acl_v2 | both_in_editor | 275 | -3.24 [-5.40, -1.12] | -2.91 [-6.18, 0.36] |
+| mg4_outcome_acl_v2 | positive | 45 | 1.52 [-1.44, 4.20] | 0.00 [0.00, 0.00] |
+| mg4_outcome_acl_v2 | negative | 230 | -4.17 [-6.71, -1.77] | -3.48 [-7.39, 0.43] |
+| mg4_outcome_acl_v2 | all_visual | 395 | -2.14 [-4.11, -0.19] | -0.76 [-3.80, 2.28] |
+| mg4_outcome_acl_v2 | both | 174 | -4.70 [-7.47, -2.04] | -2.30 [-6.90, 2.30] |
+| mg4_outcome_acl_v2 | both_erase | 15 | -3.18 [-9.49, 0.53] | 0.00 [0.00, 0.00] |
+| mg4_outcome_acl_v2 | both_inject | 159 | -4.85 [-7.81, -1.99] | -2.52 [-7.55, 2.52] |
+| mg4_steplabel_acl_v4 | registered | 277 | 0.14 [-2.80, 3.14] | 8.66 [4.33, 13.00] |
+| mg4_steplabel_acl_v4 | both_in_editor | 277 | 0.14 [-2.80, 3.14] | 8.66 [4.33, 13.00] |
+| mg4_steplabel_acl_v4 | positive | 0 | — | — |
+| mg4_steplabel_acl_v4 | negative | 277 | 0.14 [-2.80, 3.14] | 8.66 [4.33, 13.00] |
+| mg4_steplabel_acl_v4 | all_visual | 395 | -1.01 [-3.31, 1.33] | 7.09 [3.54, 10.63] |
+| mg4_steplabel_acl_v4 | both | 196 | -2.12 [-5.67, 1.36] | 8.67 [3.06, 14.29] |
+| mg4_steplabel_acl_v4 | both_erase | 0 | — | — |
+| mg4_steplabel_acl_v4 | both_inject | 196 | -2.12 [-5.67, 1.36] | 8.67 [3.06, 14.29] |
+| q9_cvc_acl_v4 | registered | 301 | 3.40 [1.23, 5.60] | 1.00 [-2.33, 4.32] |
+| q9_cvc_acl_v4 | both_in_editor | 301 | 3.40 [1.23, 5.60] | 1.00 [-2.33, 4.32] |
+| q9_cvc_acl_v4 | positive | 0 | — | — |
+| q9_cvc_acl_v4 | negative | 301 | 3.40 [1.23, 5.60] | 1.00 [-2.33, 4.32] |
+| q9_cvc_acl_v4 | all_visual | 395 | 3.07 [1.17, 5.00] | 1.01 [-2.28, 4.30] |
+| q9_cvc_acl_v4 | both | 207 | 3.23 [0.39, 6.08] | 0.00 [-4.35, 4.35] |
+| q9_cvc_acl_v4 | both_erase | 0 | — | — |
+| q9_cvc_acl_v4 | both_inject | 207 | 3.23 [0.39, 6.08] | 0.00 [-4.35, 4.35] |
+| q9_outcome_acl_v2 | registered | 296 | -0.22 [-2.41, 1.98] | 0.00 [-3.72, 3.72] |
+| q9_outcome_acl_v2 | both_in_editor | 296 | -0.22 [-2.41, 1.98] | 0.00 [-3.72, 3.72] |
+| q9_outcome_acl_v2 | positive | 133 | 0.86 [-2.41, 4.15] | -0.75 [-6.02, 4.51] |
+| q9_outcome_acl_v2 | negative | 163 | -1.09 [-3.87, 1.83] | 0.61 [-3.68, 5.52] |
+| q9_outcome_acl_v2 | all_visual | 395 | -0.11 [-2.09, 1.87] | -1.01 [-4.56, 2.53] |
+| q9_outcome_acl_v2 | both | 157 | 0.88 [-1.42, 3.37] | 4.46 [0.64, 8.28] |
+| q9_outcome_acl_v2 | both_erase | 35 | -0.57 [-2.53, 1.31] | 5.71 [0.00, 14.29] |
+| q9_outcome_acl_v2 | both_inject | 122 | 1.30 [-1.61, 4.45] | 4.10 [0.00, 9.02] |
+| q9_steplabel_acl_v4 | registered | 299 | -1.89 [-3.76, -0.12] | -1.67 [-4.35, 1.00] |
+| q9_steplabel_acl_v4 | both_in_editor | 299 | -1.89 [-3.76, -0.12] | -1.67 [-4.35, 1.00] |
+| q9_steplabel_acl_v4 | positive | 94 | -0.84 [-4.28, 2.43] | -2.13 [-7.45, 3.19] |
+| q9_steplabel_acl_v4 | negative | 205 | -2.36 [-4.58, -0.32] | -1.46 [-4.88, 1.95] |
+| q9_steplabel_acl_v4 | all_visual | 395 | -1.47 [-3.20, 0.22] | -2.03 [-4.81, 0.76] |
+| q9_steplabel_acl_v4 | both | 180 | -1.58 [-3.87, 0.65] | -1.67 [-5.00, 1.67] |
+| q9_steplabel_acl_v4 | both_erase | 28 | 0.76 [-3.84, 4.78] | 0.00 [0.00, 0.00] |
+| q9_steplabel_acl_v4 | both_inject | 152 | -2.01 [-4.64, 0.44] | -1.97 [-5.92, 1.97] |
+
+
+### Paired effects on common cases
+
+Each subgroup uses the intersection of the two eligible sets. Between-policy differences in visual gaps also require both initial responses to be correct. Separate point estimates above have different denominators and need not subtract to the paired effect.
+
+| Left | Right | Text N | Flip pp | Gold log drop | Own log drop |
+| --- | --- | ---: | ---: | ---: | ---: |
+| q9_steplabel_acl_v4 | q9_cvc_acl_v4 | 395 | -28.10 [-32.91, -23.29] | -0.20 [-0.28, -0.11] | -0.46 [-0.52, -0.40] |
+| q9_steplabel_acl_v4 | q9_outcome_acl_v2 | 395 | -1.77 [-5.06, 1.77] | 0.03 [-0.04, 0.11] | -0.00 [-0.06, 0.05] |
+| mg4_steplabel_acl_v4 | mg4_cvc_acl_v4 | 395 | 1.01 [-4.05, 6.33] | -4.26 [-4.78, -3.75] | -3.68 [-4.21, -3.15] |
+| mg4_steplabel_acl_v4 | mg4_outcome_acl_v2 | 395 | 0.25 [-4.05, 4.56] | -1.52 [-2.02, -1.00] | -0.63 [-1.19, -0.04] |
+
+
+| Left | Right | Visual N | Gap pp | Flip gap pp | Concordant N | Concordant gap pp |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| q9_steplabel_acl_v4 | q9_cvc_acl_v4 | 293 | -5.48 [-8.28, -2.78] | -2.73 [-6.83, 1.37] | 139 | -4.40 [-8.58, -0.52] |
+| q9_steplabel_acl_v4 | q9_outcome_acl_v2 | 290 | -1.95 [-4.46, 0.49] | -2.07 [-6.90, 2.41] | 109 | -1.51 [-4.54, 1.27] |
+| mg4_steplabel_acl_v4 | mg4_cvc_acl_v4 | 259 | -6.01 [-9.43, -2.74] | -1.54 [-7.34, 4.25] | 175 | -9.15 [-13.74, -4.72] |
+| mg4_steplabel_acl_v4 | mg4_outcome_acl_v2 | 261 | 3.43 [-0.08, 6.89] | 12.64 [6.51, 18.77] | 142 | 1.50 [-3.55, 6.58] |
+
+
+### SHA-256 receipts
+
+| Item | SHA-256 |
+| --- | --- |
+| design | 903e8b29e492cf74ef94387cfeded148683e371d833da69df466d97803cd0a93 |
+| mapping | afd14f65256cce0fa722c067ab42be0a31d7f69798cde1d004958e6a3a0abaa4 |
+| text | c179bc3869769fd754b62c5d403a65ff5bdc3bb2c8a9d1df137669f32ebf3096 |
+| visual | eda65f0e2c24fe92ab8dbd0e71a3cb5a8766a602e4d1e2484b13cae612f90db8 |
+| summary | 55330598b1563a9625f045234e93d9c438dc6a38cfda8e37bc91bae11a64f7a0 |
+| guard design | ccb256d0ddf3a411a38dccbdbd683f9df26adc0471e9cfb854741fea796aa498 |
+| guard text | 515e027a05bfe5406b64361dd81099801e5df1ac122ca7ee44eccee4a60aabac |
+| guard seal_text | 5bac88f7842913ae917e770095b20e87d11888eab195fde13ee1171c9b90ff81 |
+| guard visual | 035a4819eb06cd3172a4500aa6cc46fa5bce2452037457bbb2c8d75ac5594af4 |
+| guard seal_visual | 66018dbb8c64acdb8a6fccd13ccddc3f26b2ab05909cf6d3e4fd882a6be0d1b6 |
+| guard score | abdd7d74740725505b4baa34d0c467d6292e990507ff603ca732962e4607acb3 |
+| guard verify | 02bcce575cf4d59c812738c1ba9421600cfa03233ebeaab2228d35df76c1c8df |
