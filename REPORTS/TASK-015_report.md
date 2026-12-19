@@ -67,3 +67,7 @@ Reopened both directions and the intact readout at 34,380 held-out questions per
 ## Audit held-out SFT edits with frozen training decisions · 2026-12-19T23:27:45Z
 
 All 68,760 model–question pairs were matched to the sealed original inputs and explicit labels. SkinCon seen and unseen are subsets. The deployed score in the following rows comes from the training decision, including support alone whenever the additive comparison failed its gate. The effect is the difference in mean within-polarity AUC. No row changes the method, thresholds or training horizon. [Details](TASK-015_esft_verifier_audit.md).
+
+## Lock all four 600-step launches and verify training isolation · 2026-12-19T23:28:57Z
+
+The paired configurations reproduce the same 19,200 ordered training prompts and initial adapters. Each uses 32 prompts per update with eight sampled responses per prompt, 600 updates and seed 2027. The held-out reader results have no role in these settings. The earlier calibration commitment is unchanged. The support-only control never loads an editor. Both new modes share one implementation, with no validation-based checkpoint selection. [Details](TASK-015_enhanced_and_sonly.md).
