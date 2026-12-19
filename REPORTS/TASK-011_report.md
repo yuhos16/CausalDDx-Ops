@@ -419,3 +419,7 @@ Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will 
 ## Start mg4 at 600 updates for test_prior · 2026-12-19T02:11:53Z
 
 Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will score all five answer priors. The 70-hour guard is d7_t011_mg4_600_test_prior. [Details](TASK-011_inference_jobs.md).
+
+## Start mg4 at 600 updates for test_draw · 2026-12-19T02:15:07Z
+
+Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will evaluate three or four hypotheses. The 70-hour guard is d7_t011_mg4_600_test_draw. [Details](TASK-011_inference_jobs.md).
