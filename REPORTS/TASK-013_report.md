@@ -524,3 +524,7 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 ## Start q9_cvc_flip050_acl_v4 clinical evaluation · 2026-12-19T21:48:02Z
 
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-013_hyperparam_sensitivity.md).
+
+## Audit eight-card utilization through 2026-12-19T21:50Z · 2026-12-19T21:50:29Z
+
+On all eight cards the latest time-weighted hour spans 80.59–86.54% utilization. The longest sampled interval continuously below 70% on any card was 197.00 s. The lowest complete rolling hour since TASK-013 monitoring began was 61.93%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 9472.07 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-013_gpu.md).
