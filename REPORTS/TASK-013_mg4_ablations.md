@@ -519,3 +519,11 @@ Left revision 290cda5eeccbee130f987c4ad74a59ae6f196408+6fc64416e28e7cc6987529d13
 | Fitzpatrick17k | Acc | 3000 | 3000 | 76.97 | 76.43 | +0.53 [-0.33, +1.37] |
 | Fitzpatrick17k | BAcc | 3000 | 3000 | 76.97 | 76.43 | +0.53 [-0.33, +1.36] |
 | Fitzpatrick17k | Sensitivity | 3000 | 3000 | 68.67 | 66.40 | +2.27 [+0.92, +3.64] |
+
+## mg4_cvc_norisk_acl_v4 step=3 elapsed=0.068h · 2026-12-19T16:26:30Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.17%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,535 tokens. Mean update time was 14.91 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter baf5219d7d1ed1eedceeed519b332bbaf8f248fbe62534579301737b8ae860a7. Snapshot ac3badf27ff105b1515958c90e6a3d96ddf5ea9ac7540ccabf81c1853259e255 across 17 files. Audit dd29b9a2c48f1b5dbe97a13caa9c70b416a24f09dd00e9fc87b3ccfc3e1134a7. Signed rank receipts 007a348bcf99dd0c829500043751a0fec6a3c1317b75a62c3f8216893f0c778a.
+
+The screened development monitor reproduced 87.86% positive F1 and 88.34% specificity on SkinCon. The checklist values were 46.01% and 91.71%. The endpoint remains step 600. The audited training log has 608 flip-eligible responses and 123 attenuated responses.

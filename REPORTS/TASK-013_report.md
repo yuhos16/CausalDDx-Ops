@@ -366,3 +366,7 @@ MedGemma-4B with CausalDDx without gate and flip produced 78,302 responses to 39
 ## Pair clinical outcomes for mg4_cvc_nogate_acl_v4 · 2026-12-19T16:22:28Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 e4ec5764ff357ba7b8d970a2bdbe76cfbc5e4c0f5cf7a4258a0dd5c57226512b. [Details](TASK-013_mg4_ablations.md).
+
+## mg4_cvc_norisk_acl_v4 step=3 elapsed=0.068h · 2026-12-19T16:26:30Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.17%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,535 tokens. Mean update time was 14.91 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
