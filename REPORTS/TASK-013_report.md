@@ -206,3 +206,7 @@ Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy w
 ## Measure overlap in the chosen edits and register a reciprocal visual comparison · 2026-12-19T12:46:58Z
 
 The supervised and visual policies rarely issued the same intervention. A comparison on common correct diagnoses can therefore reflect both the evidence selected and the response to that evidence. We have seen all primary clinical and mechanistic results, including the direction of the gaps. This is a retrospective control. Its results do not participate in method choice. [Details](TASK-013_reciprocal.md).
+
+## Audit eight-card utilization through 2026-12-19T12:47Z · 2026-12-19T12:47:10Z
+
+On all eight cards the latest time-weighted hour spans 63.88–68.70% utilization. The longest sampled interval continuously below 70% on any card was 197.00 s. The lowest complete rolling hour since TASK-013 monitoring began was 63.78%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 928.95 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-013_gpu.md).
