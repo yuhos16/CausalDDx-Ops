@@ -332,3 +332,7 @@ Verified 400 optimizer updates and 102,400 sampled responses. Mean training accu
 ## Account for fitted policies, sampling and verification · 2026-12-19T15:48:26Z
 
 We recovered 159.719 GPU hours for 35 disjoint jobs and bounded one interrupted job separately. At 16 draws, sampling plus verification occupied 3.048 times the same-policy sampling reservation on Qwen and 3.035 times on MedGemma. Compared with a vote over those exact candidates, the net changes were −1 and 0 correct answers on Qwen, +1 and +1 on MedGemma for Derm7pt and MedThinkVQA respectively. All four paired intervals included zero. [Details](TASK-013_policy_budget.md).
+
+## Audit eight-card utilization through 2026-12-19T15:49Z · 2026-12-19T15:49:50Z
+
+On all eight cards the latest time-weighted hour spans 70.79–82.44% utilization. The longest sampled interval continuously below 70% on any card was 197.00 s. The lowest complete rolling hour since TASK-013 monitoring began was 61.93%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 4989.79 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-013_gpu.md).
