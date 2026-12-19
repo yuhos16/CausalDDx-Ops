@@ -362,3 +362,7 @@ The 70-hour guard registered mg4_cvc_norisk_acl_v4 at 2026-12-19T16:21:34.751348
 ## Verify first answers for mg4_cvc_nogate_acl_v4 · 2026-12-19T16:21:49Z
 
 MedGemma-4B with CausalDDx without gate and flip produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,509 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-013_mg4_ablations.md).
+
+## Pair clinical outcomes for mg4_cvc_nogate_acl_v4 · 2026-12-19T16:22:28Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 e4ec5764ff357ba7b8d970a2bdbe76cfbc5e4c0f5cf7a4258a0dd5c57226512b. [Details](TASK-013_mg4_ablations.md).
