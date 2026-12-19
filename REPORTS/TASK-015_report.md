@@ -39,3 +39,7 @@ The first Qwen training replay stopped before it wrote any score file. Earlier b
 ## Start Qwen training reader measurements · 2026-12-19T22:29:38Z
 
 All eight ranks will replay intact SFT logits and measure both edit directions at 78,012 positions. The reader inputs are frozen. This stage has no access to held-out answer keys. Job d7_t015_reader_train_q9_paired began at 2026-12-19T22:29:36.214080+00:00.
+
+## Start MedGemma training reader measurements · 2026-12-19T22:49:45Z
+
+All eight ranks will replay intact SFT logits and measure both edit directions at 78,012 positions. The reader inputs are frozen. This stage has no access to held-out answer keys. Job d7_t015_reader_train_mg4 began at 2026-12-19T22:49:44.073097+00:00.
