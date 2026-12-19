@@ -1093,3 +1093,108 @@ The paired differences are percentage points. We resampled RGB image clusters wi
 | raw | screened | CausalDDx | SFT-Only | 94 | 1039 | 12 | 32 | 289 | -1.92 [-3.32, -0.57] |
 | raw | screened | CausalDDx | Outcome-GRPO | 94 | 1039 | 9 | 2 | 156 | +0.67 [+0.09, +1.32] |
 | raw | screened | CausalDDx | Occlusion-VPMI-GRPO | 94 | 1039 | 23 | 15 | 379 | +0.77 [-0.30, +1.89] |
+
+## Separate invalid decisions and valid errors on all 155600 external first answers · 2026-12-19T09:42:39Z
+
+Structured CausalDDx scored lower than zero-shot on both external datasets and both backbones. On MedGemma, 1,707 of the 1,711 invalid PathVQA responses and all 115 invalid SLAKE responses had a nonempty answer outside the required yes/no vocabulary. None of those invalid responses hit the length cap. Qwen had nine and zero invalid responses, respectively. There is no uniform evidence of preserved cross-modality performance.
+
+This is a descriptive audit motivated by the observed discrepancy. All 155,600 first responses retained their published correctness and validity. No output was recoded, repaired or dropped. No prompt was selected based on these test results. The use of a clinical trace template in a new task can affect both format and content.
+
+### Attribution of the errors
+
+Wrong means a valid string that failed exact matching. Cap counts invalid responses that reached the generation limit. No tag, malformed delimiters, empty text and outside yes/no are mutually exclusive invalid outcomes. The last three columns partition outside yes/no into literal present or absent, a phrase starting with yes or no, and the remainder. The same rules cover all ten policies and both templates. Nonempty open responses are judged by strict string match.
+
+| Dataset | Model | Policy | Prompt | N | Correct | Wrong | Invalid | Cap | No tag | Malformed | Empty | Outside yes/no | Present or absent | Long yes/no | Other |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| PathVQA | Qwen3.5-9B | Zero-shot | raw | 6719 | 2798 | 3921 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| PathVQA | Qwen3.5-9B | Zero-shot | structured | 6719 | 2532 | 4097 | 90 | 83 | 83 | 0 | 0 | 7 | 0 | 0 | 7 |
+| PathVQA | Qwen3.5-9B | SFT | raw | 6719 | 2194 | 4525 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| PathVQA | Qwen3.5-9B | SFT | structured | 6719 | 2087 | 4613 | 19 | 1 | 16 | 0 | 0 | 3 | 0 | 0 | 3 |
+| PathVQA | Qwen3.5-9B | Outcome | raw | 6719 | 2196 | 4523 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| PathVQA | Qwen3.5-9B | Outcome | structured | 6719 | 2089 | 4618 | 12 | 0 | 8 | 0 | 0 | 4 | 0 | 0 | 4 |
+| PathVQA | Qwen3.5-9B | Occlusion | raw | 6719 | 2191 | 4528 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| PathVQA | Qwen3.5-9B | Occlusion | structured | 6719 | 2066 | 4622 | 31 | 0 | 27 | 0 | 0 | 4 | 0 | 0 | 4 |
+| PathVQA | Qwen3.5-9B | CausalDDx | raw | 6719 | 2218 | 4501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| PathVQA | Qwen3.5-9B | CausalDDx | structured | 6719 | 2060 | 4650 | 9 | 0 | 7 | 0 | 0 | 2 | 0 | 0 | 2 |
+| PathVQA | MedGemma-4B | Zero-shot | raw | 6719 | 2148 | 4459 | 112 | 1 | 0 | 0 | 0 | 112 | 0 | 14 | 98 |
+| PathVQA | MedGemma-4B | Zero-shot | structured | 6719 | 2287 | 4231 | 201 | 18 | 20 | 176 | 0 | 5 | 0 | 0 | 5 |
+| PathVQA | MedGemma-4B | SFT | raw | 6719 | 2256 | 4445 | 18 | 0 | 0 | 0 | 0 | 18 | 0 | 17 | 1 |
+| PathVQA | MedGemma-4B | SFT | structured | 6719 | 716 | 4123 | 1880 | 0 | 0 | 0 | 0 | 1880 | 454 | 4 | 1422 |
+| PathVQA | MedGemma-4B | Outcome | raw | 6719 | 2210 | 4444 | 65 | 0 | 0 | 0 | 0 | 65 | 0 | 64 | 1 |
+| PathVQA | MedGemma-4B | Outcome | structured | 6719 | 1202 | 4214 | 1303 | 1 | 2 | 0 | 0 | 1301 | 288 | 5 | 1008 |
+| PathVQA | MedGemma-4B | Occlusion | raw | 6719 | 2155 | 4415 | 149 | 0 | 0 | 0 | 0 | 149 | 0 | 148 | 1 |
+| PathVQA | MedGemma-4B | Occlusion | structured | 6719 | 1049 | 3909 | 1761 | 249 | 249 | 0 | 0 | 1512 | 415 | 6 | 1091 |
+| PathVQA | MedGemma-4B | CausalDDx | raw | 6719 | 2220 | 4445 | 54 | 0 | 0 | 0 | 0 | 54 | 0 | 51 | 3 |
+| PathVQA | MedGemma-4B | CausalDDx | structured | 6719 | 921 | 4087 | 1711 | 0 | 1 | 3 | 0 | 1707 | 247 | 4 | 1456 |
+| SLAKE | Qwen3.5-9B | Zero-shot | raw | 1061 | 655 | 406 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SLAKE | Qwen3.5-9B | Zero-shot | structured | 1061 | 526 | 515 | 20 | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SLAKE | Qwen3.5-9B | SFT | raw | 1061 | 572 | 489 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SLAKE | Qwen3.5-9B | SFT | structured | 1061 | 446 | 615 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SLAKE | Qwen3.5-9B | Outcome | raw | 1061 | 576 | 485 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SLAKE | Qwen3.5-9B | Outcome | structured | 1061 | 484 | 577 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SLAKE | Qwen3.5-9B | Occlusion | raw | 1061 | 571 | 490 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SLAKE | Qwen3.5-9B | Occlusion | structured | 1061 | 475 | 585 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SLAKE | Qwen3.5-9B | CausalDDx | raw | 1061 | 579 | 482 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SLAKE | Qwen3.5-9B | CausalDDx | structured | 1061 | 442 | 619 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SLAKE | MedGemma-4B | Zero-shot | raw | 1061 | 331 | 719 | 11 | 0 | 0 | 0 | 0 | 11 | 0 | 8 | 3 |
+| SLAKE | MedGemma-4B | Zero-shot | structured | 1061 | 618 | 438 | 5 | 2 | 3 | 2 | 0 | 0 | 0 | 0 | 0 |
+| SLAKE | MedGemma-4B | SFT | raw | 1061 | 365 | 695 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |
+| SLAKE | MedGemma-4B | SFT | structured | 1061 | 237 | 690 | 134 | 1 | 1 | 0 | 0 | 133 | 41 | 0 | 92 |
+| SLAKE | MedGemma-4B | Outcome | raw | 1061 | 338 | 722 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |
+| SLAKE | MedGemma-4B | Outcome | structured | 1061 | 303 | 649 | 109 | 0 | 0 | 0 | 0 | 109 | 57 | 0 | 52 |
+| SLAKE | MedGemma-4B | Occlusion | raw | 1061 | 337 | 712 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 |
+| SLAKE | MedGemma-4B | Occlusion | structured | 1061 | 255 | 704 | 102 | 9 | 9 | 0 | 0 | 93 | 19 | 0 | 74 |
+| SLAKE | MedGemma-4B | CausalDDx | raw | 1061 | 345 | 714 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 |
+| SLAKE | MedGemma-4B | CausalDDx | structured | 1061 | 261 | 685 | 115 | 0 | 0 | 0 | 0 | 115 | 38 | 0 | 77 |
+
+### Paired outcomes
+
+Entries count questions. The first letter refers to the source and the second to the destination. C means correct, W valid but wrong and I invalid. CW plus CI recovers all lost matches. WC plus IC recovers all gains. The within-policy row changes only the prompt and the associated stopping rule. It is descriptive and does not measure clinical validity.
+
+| Dataset | Model | Source | Destination | CC | CW | CI | WC | WW | WI | IC | IW | II |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| PathVQA | Qwen3.5-9B | CausalDDx raw | CausalDDx structured | 1868 | 344 | 6 | 192 | 4306 | 3 | 0 | 0 | 0 |
+| PathVQA | Qwen3.5-9B | Zero-shot structured | CausalDDx structured | 1781 | 748 | 3 | 275 | 3817 | 5 | 4 | 85 | 1 |
+| PathVQA | Qwen3.5-9B | Zero-shot raw | CausalDDx raw | 2011 | 787 | 0 | 207 | 3714 | 0 | 0 | 0 | 0 |
+| PathVQA | Qwen3.5-9B | Outcome structured | CausalDDx structured | 1841 | 248 | 0 | 217 | 4401 | 0 | 2 | 1 | 9 |
+| PathVQA | Qwen3.5-9B | Outcome raw | CausalDDx raw | 2125 | 71 | 0 | 93 | 4430 | 0 | 0 | 0 | 0 |
+| PathVQA | Qwen3.5-9B | Occlusion structured | CausalDDx structured | 1831 | 235 | 0 | 218 | 4404 | 0 | 11 | 11 | 9 |
+| PathVQA | Qwen3.5-9B | Occlusion raw | CausalDDx raw | 2081 | 110 | 0 | 137 | 4391 | 0 | 0 | 0 | 0 |
+| PathVQA | Qwen3.5-9B | SFT structured | CausalDDx structured | 1776 | 311 | 0 | 280 | 4333 | 0 | 4 | 6 | 9 |
+| PathVQA | Qwen3.5-9B | SFT raw | CausalDDx raw | 2023 | 171 | 0 | 195 | 4330 | 0 | 0 | 0 | 0 |
+| PathVQA | MedGemma-4B | CausalDDx raw | CausalDDx structured | 651 | 433 | 1136 | 251 | 3643 | 551 | 19 | 11 | 24 |
+| PathVQA | MedGemma-4B | Zero-shot structured | CausalDDx structured | 737 | 401 | 1149 | 173 | 3509 | 549 | 11 | 177 | 13 |
+| PathVQA | MedGemma-4B | Zero-shot raw | CausalDDx raw | 1693 | 423 | 32 | 452 | 3989 | 18 | 75 | 33 | 4 |
+| PathVQA | MedGemma-4B | Outcome structured | CausalDDx structured | 792 | 73 | 337 | 64 | 3933 | 217 | 65 | 81 | 1157 |
+| PathVQA | MedGemma-4B | Outcome raw | CausalDDx raw | 2149 | 59 | 2 | 58 | 4381 | 5 | 13 | 5 | 47 |
+| PathVQA | MedGemma-4B | Occlusion structured | CausalDDx structured | 616 | 121 | 312 | 86 | 3645 | 178 | 219 | 321 | 1221 |
+| PathVQA | MedGemma-4B | Occlusion raw | CausalDDx raw | 2013 | 136 | 6 | 151 | 4262 | 2 | 56 | 47 | 46 |
+| PathVQA | MedGemma-4B | SFT structured | CausalDDx structured | 539 | 53 | 124 | 134 | 3869 | 120 | 248 | 165 | 1467 |
+| PathVQA | MedGemma-4B | SFT raw | CausalDDx raw | 2061 | 175 | 20 | 156 | 4269 | 20 | 3 | 1 | 14 |
+| SLAKE | Qwen3.5-9B | CausalDDx raw | CausalDDx structured | 408 | 171 | 0 | 34 | 448 | 0 | 0 | 0 | 0 |
+| SLAKE | Qwen3.5-9B | Zero-shot structured | CausalDDx structured | 371 | 155 | 0 | 69 | 446 | 0 | 2 | 18 | 0 |
+| SLAKE | Qwen3.5-9B | Zero-shot raw | CausalDDx raw | 535 | 120 | 0 | 44 | 362 | 0 | 0 | 0 | 0 |
+| SLAKE | Qwen3.5-9B | Outcome structured | CausalDDx structured | 407 | 77 | 0 | 35 | 542 | 0 | 0 | 0 | 0 |
+| SLAKE | Qwen3.5-9B | Outcome raw | CausalDDx raw | 564 | 12 | 0 | 15 | 470 | 0 | 0 | 0 | 0 |
+| SLAKE | Qwen3.5-9B | Occlusion structured | CausalDDx structured | 395 | 80 | 0 | 47 | 538 | 0 | 0 | 1 | 0 |
+| SLAKE | Qwen3.5-9B | Occlusion raw | CausalDDx raw | 549 | 22 | 0 | 30 | 460 | 0 | 0 | 0 | 0 |
+| SLAKE | Qwen3.5-9B | SFT structured | CausalDDx structured | 387 | 59 | 0 | 55 | 560 | 0 | 0 | 0 | 0 |
+| SLAKE | Qwen3.5-9B | SFT raw | CausalDDx raw | 550 | 22 | 0 | 29 | 460 | 0 | 0 | 0 | 0 |
+| SLAKE | MedGemma-4B | CausalDDx raw | CausalDDx structured | 188 | 63 | 94 | 73 | 622 | 19 | 0 | 0 | 2 |
+| SLAKE | MedGemma-4B | Zero-shot structured | CausalDDx structured | 244 | 275 | 99 | 14 | 408 | 16 | 3 | 2 | 0 |
+| SLAKE | MedGemma-4B | Zero-shot raw | CausalDDx raw | 288 | 42 | 1 | 50 | 668 | 1 | 7 | 4 | 0 |
+| SLAKE | MedGemma-4B | Outcome structured | CausalDDx structured | 221 | 60 | 22 | 26 | 616 | 7 | 14 | 9 | 86 |
+| SLAKE | MedGemma-4B | Outcome raw | CausalDDx raw | 336 | 2 | 0 | 9 | 712 | 1 | 0 | 0 | 1 |
+| SLAKE | MedGemma-4B | Occlusion structured | CausalDDx structured | 198 | 32 | 25 | 46 | 642 | 16 | 17 | 11 | 74 |
+| SLAKE | MedGemma-4B | Occlusion raw | CausalDDx raw | 322 | 15 | 0 | 13 | 699 | 0 | 10 | 0 | 2 |
+| SLAKE | MedGemma-4B | SFT structured | CausalDDx structured | 203 | 29 | 5 | 35 | 647 | 8 | 23 | 9 | 102 |
+| SLAKE | MedGemma-4B | SFT raw | CausalDDx raw | 333 | 32 | 0 | 12 | 682 | 1 | 0 | 0 | 1 |
+
+On PathVQA, 1,149 previously correct structured zero-shot MedGemma answers became invalid under structured CausalDDx and 401 became valid errors. On SLAKE the corresponding counts were 99 and 275. In the Qwen comparison only 3 of 751 lost PathVQA matches and none of 155 lost SLAKE matches became invalid. Thus the losses include both output-vocabulary failures and changes in valid predictions. We cannot infer that changing a parser would repair them.
+
+| Check | Result SHA-256 | CPU program SHA-256 | Guard SHA-256 |
+| --- | --- | --- | --- |
+| answer_form | 2b3c7d51a5f1b11fae61c9d56b44447cbac3ccd73c09deedd7c9c729a072920f | 14ffb0d315b4771c22caad24e575ff6cb28f41c8f21283897a45b1c2e7ebec5a | a1dd97d9b5c8d69571aa38481b8a9b031bfc1903a938d0e02595823901fb2c01 |
+| answer_split | b28e8b6cd106c4572cd88f7d5c6aa56b462281a9b97da4ef3abe9db2beba232a | 4b73a34192aa89b5e0f16879ae6b64760dadb218332ca0b71af7128f1b6b2719 | 53968e8054d3d0acc04246568ce9c8275b9d7bf7dd070709f393f37bd1203181 |
+
+Input seal 4cc09e3919f06ecdce326bd11b3981530eb8e08f83f907c018c31ab0afe9fa42. Score audit ab8419902cb20c4c517b10da4f88a14da231d0c2f1c4f643961623844b82b386. The second parsing implementation 260e42e15dc7808dec0efd9b9e79aa5203289cb4a5fde1966da556370564e3df agreed on validity and exact matches for every item. Both guarded replays produced identical transition matrices.
