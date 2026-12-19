@@ -492,3 +492,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## q9_cvc_flip050_acl_v4 step=3 elapsed=0.069h · 2026-12-19T20:11:41Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.25%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,355 tokens. Mean update time was 14.91 seconds. Highest policy allocation was 41.83 GiB. Status RUNNING. [Details](TASK-013_hyperparam_sensitivity.md).
+
+## q9_cvc_flip050_acl_v4 step=172 elapsed=0.551h · 2026-12-19T20:40:27Z
+
+Verified 172 optimizer updates and 44,032 sampled responses. Mean training accuracy was 80.50%, with 0 invalid traces and 0 at the token limit. The ranks generated 2,709,128 tokens. Mean update time was 10.18 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-013_hyperparam_sensitivity.md).
