@@ -191,3 +191,7 @@ Eight workers started with the same 7,780 input questions per policy. Each promp
 ## Seal all external predictions before checking reference answers · 2026-12-19T09:39:31Z
 
 Checked 155,600 predictions from 160 shards, including input IDs and order, recomputed prompt SHA-256, policy revisions, lengths, task membership and paired coverage. Seal SHA-256 4cc09e3919f06ecdce326bd11b3981530eb8e08f83f907c018c31ab0afe9fa42. [Details](TASK-012_horizontal_and_ood.md).
+
+## Report PathVQA first answers for Qwen3.5-9B · 2026-12-19T09:40:24Z
+
+The full input list contains 6,719 questions with 0 missing references. The complete scored set has 6,719 decisions on 858 distinct RGB images per method and style. Screening retains 6,687 decisions on 854 images. Nested subsets can overlap. Exact match rates and binary metrics are percentages. A flag means at least one percent of answers could not be parsed under the declared rules. No positive transfer or noninferiority is presumed. Open strings can be valid but wrong. [Details](TASK-012_horizontal_and_ood.md).
