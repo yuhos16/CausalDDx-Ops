@@ -585,3 +585,15 @@ Left revision c202236235762e1c871ad0ccb60c8ee5ba337b9a+bd763e10d830ed940db45d80c
 | Fitzpatrick17k | Acc | 3000 | 3000 | 78.13 | 78.27 | -0.13 [-0.83, +0.60] |
 | Fitzpatrick17k | BAcc | 3000 | 3000 | 78.13 | 78.27 | -0.13 [-0.84, +0.59] |
 | Fitzpatrick17k | Sensitivity | 3000 | 3000 | 70.67 | 70.40 | +0.27 [-0.87, +1.40] |
+
+## Bind first responses for weights · 2026-12-19T22:02:26Z
+
+The weights analysis covers 5 policies with 395 original structured responses each. Design SHA-256 17f3ddf074034a9484e03c574c23d548bb5c2c74694e2246273ac0d73f561872. The checklist mapping was sealed as 106c8bc50deb7520b2027dcbfe8fa2c4bc1ee4995bcf777b4aef8fff84adfe4d.
+
+| Policy | Updates | Adapter SHA-256 | Prediction SHA-256 |
+| --- | ---: | ---: | ---: |
+| q9_cvc_acl_v4 | 600 | e290149202bef876ae3f750a2c97426c5431fcf111f178c4c5dd7b0a098d7f77 | aea1157f7b42342f73f860e2336ddd2527c1dca098a2202132cf55c6e6c3b961 |
+| q9_cvc_beta050_acl_v4 | 600 | 60fb3ff46f1bfef2cc79250fa464e2bc4d9b38f5dfecb057799c14be99ce7a63 | 66020890fc122707feac1f888acc919d3c111e73c355a7b637e8141536098f22 |
+| q9_cvc_flip050_acl_v4 | 600 | 089db36e5e50fc781f05d622ce61bbc07d1394c22ae01235233c159672d485ac | 5be94d04bccf8d432c37aec50e04e643e0a4486876b409caa77e902b81733da0 |
+| q9_cvc_noflip_acl_v4 | 600 | bd763e10d830ed940db45d80c220cc4ccf124d3065a8989befadd2f0b5a266e9 | a2ea41cfd10b0b11b98aa13ba9f4b24b4386b991337c6ef009169a2f1d29d372 |
+| q9_outcome_acl_v2 | 600 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | bd93e07dc2adc2a5530324f03d6b748707a4152ae7de52713752a8410556a017 |
