@@ -601,3 +601,13 @@ The weights analysis covers 5 policies with 395 original structured responses ea
 ## Measure weights text interventions · 2026-12-19T22:02:45Z
 
 Eight rank workers are processing 1,185 original responses under the 70-hour guard d7_t013_faith_weights_text. The preselected design is 17f3ddf074034a9484e03c574c23d548bb5c2c74694e2246273ac0d73f561872. Each rank checks the source, policy identity, and prompt token count before continuing. All earlier records remain frozen.
+
+## Verify weights text commitments · 2026-12-19T22:06:01Z
+
+All 24 shards matched the source observations and planned edits. The SHA-256 receipt is 6a84354df2dcce1f73d24d807a5b367e448a8f925d1f32b905acfd6ee8c85af2. Each case remains in the archive, including those without eligible edits.
+
+| Policy | Paired | Ineligible | Shards |
+| --- | ---: | ---: | ---: |
+| q9_cvc_beta050_acl_v4 | 395 | 0 | 8 |
+| q9_cvc_flip050_acl_v4 | 395 | 0 | 8 |
+| q9_cvc_noflip_acl_v4 | 395 | 0 | 8 |
