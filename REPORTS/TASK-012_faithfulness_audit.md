@@ -48,3 +48,7 @@ Source fefbc5587bc2ffab69ce50fbc50e4548b9cee8fd. Four test configurations {'derm
 | q9_outcome_acl_1800_s1800 | 1800 | 6b8d770e8735276fb4b870e7ab000c1332a8fc335ac1d1d88b8eb8a4c86db6fb | 954836b6a6409a2dc27a6a99af14a05bfad530f082d9e5e94a5af0d252475750 |
 | q9_outcome_acl_v2 | 600 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | bd93e07dc2adc2a5530324f03d6b748707a4152ae7de52713752a8410556a017 |
 | q9_sft_acl_v1 | 0 | 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd | b9b8df564b34023926ad97075fb0a6a626f4fef0b7094e45cd7b31209b6844fe |
+
+## Collect text interventions · 2026-12-19T04:56:23Z
+
+Eight ranks started at 2026-12-19T04:56:21.492559+00:00. The observation test measures sensitivity to polarity changes under matched wording and saves a separate continuation with the original observation tags. All interventions share their original image and question. No Stage 1 operator is loaded.
