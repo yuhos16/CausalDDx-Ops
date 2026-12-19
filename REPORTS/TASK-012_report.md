@@ -139,3 +139,7 @@ Eight ranks started at 2026-12-19T07:03:03.536833+00:00. The design digest is c5
 ## Collect test decoding responses for mg4_sft · 2026-12-19T07:34:54Z
 
 Eight ranks started at 2026-12-19T07:34:52.824253+00:00. The design digest is c545c63ee3cbc181c22bf4d3e46af4617a1678172812507ed6b968518c95f675. The input split and policy are fixed before request generation. No test outcomes enter this process. [Details](TASK-012_horizontal_and_ood.md).
+
+## Audit eight-card utilization through 2026-12-19T07:56Z · 2026-12-19T07:56:35Z
+
+On all eight cards the latest time-weighted hour spans 75.38–78.92% utilization. The longest sampled interval continuously below 70% on any card was 301.99 s. The lowest complete rolling hour since TASK-012 monitoring began was 65.99%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 1075.05 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-012_gpu.md).
