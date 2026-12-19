@@ -79,3 +79,7 @@ Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will 
 ## Start mg4 at 600 updates for greedy_cvc · 2026-12-19T02:33:32Z
 
 Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will measure the cost of independent greedy inference. The 70-hour guard is d7_t011_mg4_600_greedy_cvc.
+
+## Start mg4 at 600 updates for hot_cvc · 2026-12-19T02:36:25Z
+
+Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will run the prespecified nested sampling condition. The 70-hour guard is d7_t011_mg4_600_hot_cvc.
