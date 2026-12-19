@@ -260,3 +260,7 @@ The observation that structured answers often fail on earlier external benchmark
 ## mg4_cvc_noflip_acl_v4 step=600 elapsed=1.578h · 2026-12-19T14:12:16Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 78.30%, with 18 invalid traces and 0 at the token limit. The ranks generated 9,696,389 tokens. Mean update time was 8.77 seconds. Highest policy allocation was 32.65 GiB. Status COMPLETED. [Details](TASK-013_mg4_ablations.md).
+
+## Start mg4_cvc_noflip_acl_v4 clinical evaluation · 2026-12-19T14:12:28Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-013_mg4_ablations.md).
