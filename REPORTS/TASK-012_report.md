@@ -67,3 +67,7 @@ A second implementation directly counted the polarity and peer events from the 3
 ## Cross the same unedited, cited and placebo tensors with both decoders · 2026-12-19T06:04:02Z
 
 The eight workers completed all 288 shards. Of 14,220 source, decoder and case combinations, 14,139 were eligible and yielded three answers each. All recipients of a source shared verified BF16 tensor contents, input tokens, sequence lengths, case order and batch boundaries. The new seal preceded the target join. Earlier clinical results were already known. The study leaves the primary tables and leaderboard unchanged. [Details](TASK-012_faithfulness_audit.md).
+
+## Validate three local medical references · 2026-12-19T06:04:49Z
+
+The compatibility audit checked the three specified local model paths. 1 of three passed structural and native input checks. Each eligible reference must also render all views and generate successfully before any result is admitted. A failed or partial run cannot stand in for a clinical score. No reference received an adapter or a clinical calibration pass. [Details](TASK-012_horizontal_and_ood.md).
