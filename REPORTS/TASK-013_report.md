@@ -202,3 +202,7 @@ This section reports matched supervised step labels on 395 fixed lesion queries 
 ## mg4_cvc_noflip_acl_v4 step=3 elapsed=0.068h · 2026-12-19T12:41:21Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 78.91%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,622 tokens. Mean update time was 14.18 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
+
+## Measure overlap in the chosen edits and register a reciprocal visual comparison · 2026-12-19T12:46:58Z
+
+The supervised and visual policies rarely issued the same intervention. A comparison on common correct diagnoses can therefore reflect both the evidence selected and the response to that evidence. We have seen all primary clinical and mechanistic results, including the direction of the gaps. This is a retrospective control. Its results do not participate in method choice. [Details](TASK-013_reciprocal.md).
