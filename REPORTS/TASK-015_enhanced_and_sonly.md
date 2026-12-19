@@ -27,3 +27,31 @@ Reader release 87e6cfbf00bab2f2e92bb1bf64c6a8ab46a5c6e4. Policy release 1e2911a7
 ## Start q9_cvc_enh_v1 · 2026-12-19T23:29:19Z
 
 The 70-hour guard registered q9_cvc_enh_v1 at 2026-12-19T23:29:17.197572+00:00 with registered training source 1e2911a7d1812f3b196843067f83b79cdd6b3178. The launch revision is 1e2911a7d1812f3b196843067f83b79cdd6b3178. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25 and flip coefficient 0.5 where enabled. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f.
+
+## Register clinical estimates and the eight paired comparisons · 2026-12-19T23:30:30Z
+
+Each new policy will be measured on the seven locked clinical panels. Each response is scored at its first answer. We report the raw and structured prompts and the separate structured closed-label retry. Structured first answers are primary on these retrospective panels. The prior [clinical protocol](TASK-013_clinical_protocol.md) defines cluster resampling, handling of invalid responses and stratification. Every signed difference below is left minus right, with a marginal 95% percentile interval from 10,000 paired draws at seed 2027. No contrast changes the deployed model or the final paper tables. The future transfer study has its own raw-first protocol.
+
+| Left | Right |
+| --- | --- |
+| q9_cvc_enh_v1 | q9_outcome_acl_v2 |
+| q9_cvc_enh_v1 | q9_steplabel_acl_v4 |
+| q9_cvc_enh_v1 | q9_cvc_acl_v4 |
+| mg4_cvc_enh_v1 | mg4_outcome_acl_v2 |
+| mg4_cvc_enh_v1 | mg4_steplabel_acl_v4 |
+| mg4_cvc_enh_v1 | mg4_cvc_acl_v4 |
+| q9_cvc_enh_v1 | q9_sonly_v1 |
+| mg4_cvc_enh_v1 | mg4_sonly_v1 |
+
+### Locked historical endpoints
+
+| Run | Base revision and adapter SHA-256 |
+| --- | --- |
+| mg4_cvc_acl_v4 | 290cda5eeccbee130f987c4ad74a59ae6f196408+25b624cc2f29b9fc57da8cdf0e6150b2f877fa4164d4f28bebd520c319be43ad |
+| mg4_outcome_acl_v2 | 290cda5eeccbee130f987c4ad74a59ae6f196408+567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 |
+| mg4_steplabel_acl_v4 | 290cda5eeccbee130f987c4ad74a59ae6f196408+f3eef2831968991eafa6fe6312cbb1b3a11c8d14ea8f9d9707970b490d105d4a |
+| q9_cvc_acl_v4 | c202236235762e1c871ad0ccb60c8ee5ba337b9a+e290149202bef876ae3f750a2c97426c5431fcf111f178c4c5dd7b0a098d7f77 |
+| q9_outcome_acl_v2 | c202236235762e1c871ad0ccb60c8ee5ba337b9a+22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e |
+| q9_steplabel_acl_v4 | c202236235762e1c871ad0ccb60c8ee5ba337b9a+c04272f65857d128f47927f0d4cf9e185ca853801accdaf672cc8212ef99e4d0 |
+
+Clinical release c2812b64b2fefa7af0d0d5c76b574e8c8de6a656. Regression checks passed 1,546 times for the ACL cohort. Evaluator a1fc0befc6264ca6b8d7f42dff12f8afaf9dc88c44dd04c9c6614482c74dcb5a. Primary scoring 778a95a5202dc034db419985c0a60dfd340940306633765b0241a2556df1955f. Paired inference f9d540cec487ddb0acd33761d681ad2e0ffba03e05d1e70ccaad15e05bb7640c.
