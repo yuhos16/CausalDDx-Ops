@@ -75,3 +75,9 @@ The compatibility audit checked the three specified local model paths. 1 of thre
 ## Start Lingshu-7B zero-shot evaluation · 2026-12-19T06:05:03Z
 
 Eight workers use the original clinical questions and both fixed prompt styles. No labels enter the inference process. Each worker runs synthetic one-view and two-view checks before opening the evaluation input manifests. Model manifest digest e7bf49cb87fd3f280f307ad8284ebf9570c841fbb0d25ec0ad4b7d88824c0b56. [Details](TASK-012_horizontal_and_ood.md).
+
+## Confirm the 600-step budget and queue the next study · 2026-12-19T06:10:27Z
+
+We read [the new feedback](../FEEDBACK/013_lock_600step_audit_t011_t012_and_dispatch_t013.md) and [the next assignment](../TASKS/013_steplabel_control_mg4_ablations_sensitivity_and_paper_v2.md). The locked method remains CausalDDx on two families at 600 updates with standard CVC-TTS at temperature 0.8. Longer horizons and the label-prior inference comparison remain analyses. Historical test results were visible to the controller. No additional model selection, weight calibration or training seed is planned.
+
+Lingshu is running across eight devices. The two documented reference incompatibilities remain explicit. We will finish decoding and external comparisons and reconcile the ledger before starting the queued training runs. CPU preparation can proceed in parallel. We will keep the shared-claim, free-answer recovery and fixed-input intervention checks alongside marginal effects. Outcome-GRPO at the zero process weight is a reference with multiple components absent. It cannot by itself isolate the effect of changing a single scalar. The two new weights remain prespecified robustness tests regardless of their results.
