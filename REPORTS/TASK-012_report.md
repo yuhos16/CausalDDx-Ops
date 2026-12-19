@@ -91,3 +91,7 @@ CPU preflight recovered the exact 19,200 ordered training slots, 56,351 prompt m
 ## Score Lingshu-7B on the seven fixed clinical tasks · 2026-12-19T06:23:30Z
 
 The 56 output shards contain 78,302 first responses. Unparsed totals are 966 of 39,151 structured answers and 12 of 39,151 raw answers. The 207 dark skin tone DDI cases overlap the overall DDI sample. The subset is excluded from these totals. Unparsed responses count as errors. We report all fixed endpoints, including any above the format review threshold. [Details](TASK-012_horizontal_and_ood.md).
+
+## Freeze blank-view contrasts and the matched MedGemma head protocol · 2026-12-19T06:23:55Z
+
+Four frozen SFT or Outcome adapters will each use one strength from 0.5 and 1.0. The selection criterion is mean domain accuracy on the 573 screened development items with ties favoring 0.5. Count all unparsed decisions as errors. Clinical test answers and sample scores play no role. Both initial policies use step 2,643. Both Outcome policies use step 600. The seven-panel MedGemma attention baseline uses only the SFT weights. [Details](TASK-012_horizontal_and_ood.md).

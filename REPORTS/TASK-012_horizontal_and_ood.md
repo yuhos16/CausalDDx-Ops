@@ -89,3 +89,20 @@ Clinical scores are percentages. Malignant sensitivity is melanoma recall for De
 | SkinCon | f77494d057816799f96bf3dc36d1f7bec7bf8551fe37dc25b2f800a6c74f5340 | bbdb3e56a0b8af2a2637bac13a4a88196e5e9fcc42442fff8b95f0aac3f4fa14 | 498e1cae3d02d034b23af2d3ad7dc1b00186edd1be275a482b18933d58b26276 |
 
 The input-only seal has SHA-256 ff25945eba2eb2dea37c3a6ca84e4ed32459cc49d8c55783b28adb564338fbd9. The complete outcome record is fb081440da6879f3826afd587176a148c2ee01137cfc442cee372a7883da4768. The staged code inventory pins the model by its local file digest.
+
+## Freeze blank-view contrasts and the matched MedGemma head protocol · 2026-12-19T06:23:55Z
+
+Four frozen SFT or Outcome adapters will each use one strength from 0.5 and 1.0. The selection criterion is mean domain accuracy on the 573 screened development items with ties favoring 0.5. Count all unparsed decisions as errors. Clinical test answers and sample scores play no role. Both initial policies use step 2,643. Both Outcome policies use step 600. The seven-panel MedGemma attention baseline uses only the SFT weights.
+
+[Leng et al.](https://arxiv.org/pdf/2311.16922) supply the clean-image plausibility cutoff. We use beta 0.1. We substitute a blank normalized image for the noisy contrast view and take the greedy maximum of clean logits plus alpha times clean minus blank. The two branches receive the same output tokens. This adaptation tests a particular contrast and decoding rule. It does not imply a direction of effect on specificity. Each arm includes clean Transformers generation on exactly the same inputs and batch ordering.
+
+[VGRefine](https://openreview.net/pdf?id=yTHTv6djD4#page=57) supplies the attention comparison. Following the prior Qwen protocol, select the twenty full-context heads with lowest average KL on the identical 126 COCO128 image and label pairs. Use their mean attention to suppress the lower half of image values for question tokens at decoder layer sixteen. Retain native masks and the original cache. The two architectures have different attention stacks. Both use raw and structured prompts across all seven panels. The blank-view intervention uses the structured prompts on diagnosis, checklist, DDI, MedThinkVQA and SkinCon. All new clinical predictions are sealed before scoring.
+
+Program revision a039f0184e0110618d3d179cf41a716662f3990e. Plan c545c63ee3cbc181c22bf4d3e46af4617a1678172812507ed6b968518c95f675. Development screen 27f8c8ca95f3a8151ab672a879a270001a0e5bf7202448b1a3fa13e564c773be. COCO manifest 4cc53f2e9209fd1b0c64d24ede918a10b832247d7a4a9e9b162c12a642b1c189. Qwen selection 53bba835fc54037c96ba1a3ce8b17eb15778b0a19d2d7eb996a049492b22e824.
+
+| Arm | Source policy | Model and adapter revision |
+| --- | --- | ---: |
+| mg4_outcome | mg4_outcome_acl_v2 | 290cda5eeccbee130f987c4ad74a59ae6f196408+567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 |
+| mg4_sft | mg4_sft_acl_v2 | 290cda5eeccbee130f987c4ad74a59ae6f196408+4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535 |
+| q9_outcome | q9_outcome_acl_v2 | c202236235762e1c871ad0ccb60c8ee5ba337b9a+22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e |
+| q9_sft | q9_sft_acl_v1 | c202236235762e1c871ad0ccb60c8ee5ba337b9a+58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd |
