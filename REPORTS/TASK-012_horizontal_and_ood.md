@@ -122,3 +122,20 @@ Eight ranks started at 2026-12-19T06:27:09.595604+00:00. The design digest is c5
 ## Collect dev decoding responses for mg4_outcome · 2026-12-19T06:28:32Z
 
 Eight ranks started at 2026-12-19T06:28:29.970369+00:00. The design digest is c545c63ee3cbc181c22bf4d3e46af4617a1678172812507ed6b968518c95f675. The input split and policy are fixed before request generation. No test outcomes enter this process.
+
+## Lock four development strengths and the COCO head ranking · 2026-12-19T06:30:12Z
+
+All 4,584 development responses were sealed before choosing the four strengths. The MedGemma attention reference used 126 COCO pairs. Its layer sixteen mask type is sliding attention. Head ranking used 40 full-context candidates. Selected layer and head pairs below use zero-based coordinates. The applied intervention layer number is one-based. Accuracy is in percent with the number of unparsed responses in parentheses.
+
+| Arm | Alpha | Derm7pt / 181 | SkinCon / 301 | IU-Xray / 91 | Mean | Locked |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_outcome | 0.5 | 68.508 (1) | 88.040 (0) | 95.604 (0) | 84.0509 | yes |
+| mg4_outcome | 1.0 | 66.298 (1) | 88.040 (0) | 95.604 (0) | 83.3142 |  |
+| mg4_sft | 0.5 | 63.536 (0) | 89.037 (0) | 97.802 (0) | 83.4582 |  |
+| mg4_sft | 1.0 | 65.746 (0) | 88.040 (0) | 96.703 (0) | 83.4963 | yes |
+| q9_outcome | 0.5 | 69.613 (0) | 88.704 (0) | 97.802 (0) | 85.3733 |  |
+| q9_outcome | 1.0 | 70.166 (1) | 88.704 (0) | 97.802 (0) | 85.5574 | yes |
+| q9_sft | 0.5 | 66.851 (0) | 88.704 (0) | 98.901 (0) | 84.8187 |  |
+| q9_sft | 1.0 | 68.508 (0) | 87.375 (0) | 98.901 (0) | 84.9283 | yes |
+
+Selected heads [[23, 3], [17, 1], [5, 5], [23, 2], [5, 2], [17, 0], [23, 7], [5, 3], [17, 5], [29, 6], [5, 4], [17, 3], [29, 5], [29, 7], [17, 2], [23, 0], [23, 1], [23, 6], [29, 4], [11, 4]]. Development seal 5eefd1a4f74f4fea04b89de2f4a17c2f5968355e2b0f673f094d4d408bf828ad. Selection f6834d6dc6794e5ccb5e24de671e0c658e4f923774b629c228f23bfe050e0ad7. Calibration 63ec80b2a2832a4f821d7c0b2353c3488bffa2479c36857e61d86d7d0b30e1f4. Any later result uses these immutable records.
