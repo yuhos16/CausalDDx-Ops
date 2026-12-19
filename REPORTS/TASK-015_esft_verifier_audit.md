@@ -141,3 +141,115 @@ Each duplicate intact read agreed exactly within the current batch. This table c
 | MedGemma · Derm7pt | 2765 | 0 | 0.00000000 | 0.0 | 0 | 0 |
 | MedGemma · SkinCon | 31008 | 0 | 0.00000000 | 0.0 | 0 | 0 |
 | MedGemma · IU-Xray | 607 | 0 | 0.00000000 | 0.0 | 0 | 0 |
+
+## Audit held-out SFT edits with frozen training decisions · 2026-12-19T23:27:45Z
+
+All 68,760 model–question pairs were matched to the sealed original inputs and explicit labels. SkinCon seen and unseen are subsets. The deployed score in the following rows comes from the training decision, including support alone whenever the additive comparison failed its gate. The effect is the difference in mean within-polarity AUC. No row changes the method, thresholds or training horizon.
+
+| Panel | Deployed score | Support | Deployed | Difference |
+| --- | --- | ---: | ---: | ---: |
+| Qwen · Derm7pt | support | 0.849422 | 0.849422 | 0.000000 |
+| Qwen · SkinCon | support | 0.962957 | 0.962957 | 0.000000 |
+| Qwen · SkinCon seen | support | 0.968067 | 0.968067 | 0.000000 |
+| Qwen · SkinCon unseen | support | 0.890899 | 0.890899 | 0.000000 |
+| Qwen · IU-Xray | support | 0.966541 | 0.966541 | 0.000000 |
+| MedGemma · Derm7pt | support | 0.815166 | 0.815166 | 0.000000 |
+| MedGemma · SkinCon | support | 0.949282 | 0.949282 | 0.000000 |
+| MedGemma · SkinCon seen | support | 0.957674 | 0.957674 | 0.000000 |
+| MedGemma · SkinCon unseen | support | 0.826281 | 0.826281 | 0.000000 |
+| MedGemma · IU-Xray | support | 0.975437 | 0.975437 | 0.000000 |
+
+### Held-out results
+
+| Panel | Margin | Queries | q | Present AUC | Absent AUC | Pooled AUC | Macro present | Macro absent | Macro pooled | Both classes |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen · Derm7pt | S | 2765 | 0.747197 | 0.851794 | 0.847049 | 0.897290 | 0.840161 | 0.837003 | 0.888499 | 7/7 |
+| Qwen · Derm7pt | Base edit | 2765 | 0.747197 | 0.745940 | 0.705570 | 0.652598 | 0.744464 | 0.690083 | 0.661354 | 7/7 |
+| Qwen · Derm7pt | SFT edit | 2765 | 0.747197 | 0.623386 | 0.803806 | 0.767126 | 0.636993 | 0.807610 | 0.766657 | 7/7 |
+| Qwen · Derm7pt | min(S, base edit) | 2765 | 0.747197 | 0.851796 | 0.846954 | 0.897270 | 0.840161 | 0.837518 | 0.888516 | 7/7 |
+| Qwen · Derm7pt | S + 0.25 SFT edit | 2765 | 0.747197 | 0.844891 | 0.845914 | 0.893406 | 0.834890 | 0.838094 | 0.884344 | 7/7 |
+| Qwen · Derm7pt | S + 0.50 SFT edit | 2765 | 0.747197 | 0.833657 | 0.843646 | 0.887395 | 0.827594 | 0.837651 | 0.878320 | 7/7 |
+| Qwen · Derm7pt | Polarity only | 2765 | 0.747197 | 0.500000 | 0.500000 | 0.747197 | 0.500000 | 0.500000 | 0.747197 | 7/7 |
+| Qwen · SkinCon | S | 31008 | 0.935307 | 0.963319 | 0.962594 | 0.979478 | 0.899584 | 0.898252 | 0.958998 | 48/48 |
+| Qwen · SkinCon | Base edit | 31008 | 0.935307 | 0.836066 | 0.562913 | 0.672170 | 0.674570 | 0.733270 | 0.735060 | 48/48 |
+| Qwen · SkinCon | SFT edit | 31008 | 0.935307 | 0.782841 | 0.693905 | 0.735176 | 0.678996 | 0.811303 | 0.759744 | 48/48 |
+| Qwen · SkinCon | min(S, base edit) | 31008 | 0.935307 | 0.963007 | 0.953865 | 0.970734 | 0.899332 | 0.880501 | 0.955608 | 48/48 |
+| Qwen · SkinCon | S + 0.25 SFT edit | 31008 | 0.935307 | 0.958738 | 0.959009 | 0.974693 | 0.893637 | 0.894540 | 0.954716 | 48/48 |
+| Qwen · SkinCon | S + 0.50 SFT edit | 31008 | 0.935307 | 0.949712 | 0.950037 | 0.967155 | 0.882662 | 0.890628 | 0.949445 | 48/48 |
+| Qwen · SkinCon | Polarity only | 31008 | 0.935307 | 0.500000 | 0.500000 | 0.935307 | 0.500000 | 0.500000 | 0.935307 | 48/48 |
+| Qwen · SkinCon seen | S | 24548 | 0.925330 | 0.968456 | 0.967677 | 0.977929 | 0.901373 | 0.901309 | 0.951953 | 38/38 |
+| Qwen · SkinCon seen | Base edit | 24548 | 0.925330 | 0.864450 | 0.675738 | 0.743158 | 0.722441 | 0.760654 | 0.798334 | 38/38 |
+| Qwen · SkinCon seen | SFT edit | 24548 | 0.925330 | 0.795530 | 0.789353 | 0.811162 | 0.717857 | 0.851346 | 0.821230 | 38/38 |
+| Qwen · SkinCon seen | min(S, base edit) | 24548 | 0.925330 | 0.968327 | 0.966656 | 0.976944 | 0.901204 | 0.905441 | 0.951917 | 38/38 |
+| Qwen · SkinCon seen | S + 0.25 SFT edit | 24548 | 0.925330 | 0.964190 | 0.964785 | 0.973755 | 0.894922 | 0.897096 | 0.947374 | 38/38 |
+| Qwen · SkinCon seen | S + 0.50 SFT edit | 24548 | 0.925330 | 0.954715 | 0.958774 | 0.967948 | 0.882795 | 0.893251 | 0.942186 | 38/38 |
+| Qwen · SkinCon seen | Polarity only | 24548 | 0.925330 | 0.500000 | 0.500000 | 0.925330 | 0.500000 | 0.500000 | 0.925330 | 38/38 |
+| Qwen · SkinCon unseen | S | 6460 | 0.973220 | 0.891595 | 0.890203 | 0.987127 | 0.892785 | 0.886638 | 0.985769 | 10/10 |
+| Qwen · SkinCon unseen | Base edit | 6460 | 0.973220 | 0.550516 | 0.589616 | 0.494185 | 0.492659 | 0.629212 | 0.494617 | 10/10 |
+| Qwen · SkinCon unseen | SFT edit | 6460 | 0.973220 | 0.530385 | 0.654071 | 0.512757 | 0.531323 | 0.659137 | 0.526094 | 10/10 |
+| Qwen · SkinCon unseen | min(S, base edit) | 6460 | 0.973220 | 0.890295 | 0.772539 | 0.971304 | 0.892217 | 0.785727 | 0.969633 | 10/10 |
+| Qwen · SkinCon unseen | S + 0.25 SFT edit | 6460 | 0.973220 | 0.888300 | 0.888320 | 0.984608 | 0.888750 | 0.884826 | 0.982615 | 10/10 |
+| Qwen · SkinCon unseen | S + 0.50 SFT edit | 6460 | 0.973220 | 0.881381 | 0.883734 | 0.979868 | 0.882158 | 0.880660 | 0.977029 | 10/10 |
+| Qwen · SkinCon unseen | Polarity only | 6460 | 0.973220 | 0.500000 | 0.500000 | 0.973220 | 0.500000 | 0.500000 | 0.973220 | 10/10 |
+| Qwen · IU-Xray | S | 607 | 0.915980 | 0.965916 | 0.967167 | 0.993287 | 0.837237 | 0.871101 | 0.941906 | 6/13 |
+| Qwen · IU-Xray | Base edit | 607 | 0.915980 | 0.424355 | 0.971611 | 0.941163 | 0.633180 | 0.715497 | 0.630000 | 6/13 |
+| Qwen · IU-Xray | SFT edit | 607 | 0.915980 | 0.526590 | 0.933982 | 0.948308 | 0.513565 | 0.656683 | 0.860245 | 6/13 |
+| Qwen · IU-Xray | min(S, base edit) | 607 | 0.915980 | 0.960467 | 0.965704 | 0.992151 | 0.888731 | 0.814278 | 0.943079 | 6/13 |
+| Qwen · IU-Xray | S + 0.25 SFT edit | 607 | 0.915980 | 0.966497 | 0.963800 | 0.992888 | 0.831782 | 0.773158 | 0.942381 | 6/13 |
+| Qwen · IU-Xray | S + 0.50 SFT edit | 607 | 0.915980 | 0.966850 | 0.963359 | 0.992695 | 0.834499 | 0.705980 | 0.938740 | 6/13 |
+| Qwen · IU-Xray | Polarity only | 607 | 0.915980 | 0.500000 | 0.500000 | 0.915980 | 0.500000 | 0.500000 | 0.526005 | 6/13 |
+| MedGemma · Derm7pt | S | 2765 | 0.747197 | 0.815535 | 0.814797 | 0.876734 | 0.793313 | 0.790544 | 0.867218 | 7/7 |
+| MedGemma · Derm7pt | Base edit | 2765 | 0.747197 | 0.529688 | 0.539944 | 0.366597 | 0.562560 | 0.546282 | 0.391667 | 7/7 |
+| MedGemma · Derm7pt | SFT edit | 2765 | 0.747197 | 0.512044 | 0.679408 | 0.627549 | 0.606026 | 0.681995 | 0.681909 | 7/7 |
+| MedGemma · Derm7pt | min(S, base edit) | 2765 | 0.747197 | 0.815507 | 0.761399 | 0.859782 | 0.793265 | 0.738934 | 0.847315 | 7/7 |
+| MedGemma · Derm7pt | S + 0.25 SFT edit | 2765 | 0.747197 | 0.812910 | 0.812760 | 0.874991 | 0.791083 | 0.790721 | 0.866256 | 7/7 |
+| MedGemma · Derm7pt | S + 0.50 SFT edit | 2765 | 0.747197 | 0.809095 | 0.810253 | 0.872238 | 0.788403 | 0.790186 | 0.864952 | 7/7 |
+| MedGemma · Derm7pt | Polarity only | 2765 | 0.747197 | 0.500000 | 0.500000 | 0.747197 | 0.500000 | 0.500000 | 0.747197 | 7/7 |
+| MedGemma · SkinCon | S | 31008 | 0.935307 | 0.949791 | 0.948773 | 0.965625 | 0.847275 | 0.845779 | 0.944012 | 48/48 |
+| MedGemma · SkinCon | Base edit | 31008 | 0.935307 | 0.760634 | 0.632160 | 0.700007 | 0.678803 | 0.727673 | 0.708057 | 48/48 |
+| MedGemma · SkinCon | SFT edit | 31008 | 0.935307 | 0.696586 | 0.602519 | 0.710249 | 0.642257 | 0.687159 | 0.754495 | 48/48 |
+| MedGemma · SkinCon | min(S, base edit) | 31008 | 0.935307 | 0.945080 | 0.934850 | 0.949305 | 0.842644 | 0.815110 | 0.933411 | 48/48 |
+| MedGemma · SkinCon | S + 0.25 SFT edit | 31008 | 0.935307 | 0.948955 | 0.948465 | 0.967015 | 0.845917 | 0.846392 | 0.947518 | 48/48 |
+| MedGemma · SkinCon | S + 0.50 SFT edit | 31008 | 0.935307 | 0.946374 | 0.946140 | 0.966672 | 0.842062 | 0.844756 | 0.949807 | 48/48 |
+| MedGemma · SkinCon | Polarity only | 31008 | 0.935307 | 0.500000 | 0.500000 | 0.935307 | 0.500000 | 0.500000 | 0.935307 | 48/48 |
+| MedGemma · SkinCon seen | S | 24548 | 0.925330 | 0.958559 | 0.956788 | 0.964893 | 0.850785 | 0.846584 | 0.936401 | 38/38 |
+| MedGemma · SkinCon seen | Base edit | 24548 | 0.925330 | 0.754339 | 0.678676 | 0.732268 | 0.685639 | 0.742392 | 0.724355 | 38/38 |
+| MedGemma · SkinCon seen | SFT edit | 24548 | 0.925330 | 0.682457 | 0.626419 | 0.695865 | 0.660373 | 0.689560 | 0.733658 | 38/38 |
+| MedGemma · SkinCon seen | min(S, base edit) | 24548 | 0.925330 | 0.953097 | 0.951779 | 0.956401 | 0.848096 | 0.837632 | 0.933849 | 38/38 |
+| MedGemma · SkinCon seen | S + 0.25 SFT edit | 24548 | 0.925330 | 0.957084 | 0.956384 | 0.965978 | 0.848928 | 0.846470 | 0.939787 | 38/38 |
+| MedGemma · SkinCon seen | S + 0.50 SFT edit | 24548 | 0.925330 | 0.954221 | 0.954183 | 0.965423 | 0.844799 | 0.844230 | 0.942085 | 38/38 |
+| MedGemma · SkinCon seen | Polarity only | 24548 | 0.925330 | 0.500000 | 0.500000 | 0.925330 | 0.500000 | 0.500000 | 0.925330 | 38/38 |
+| MedGemma · SkinCon unseen | S | 6460 | 0.973220 | 0.822159 | 0.830402 | 0.975702 | 0.833935 | 0.842717 | 0.972933 | 10/10 |
+| MedGemma · SkinCon unseen | Base edit | 6460 | 0.973220 | 0.677550 | 0.699167 | 0.646143 | 0.652823 | 0.671743 | 0.646123 | 10/10 |
+| MedGemma · SkinCon unseen | SFT edit | 6460 | 0.973220 | 0.572062 | 0.672388 | 0.846520 | 0.573416 | 0.678033 | 0.833677 | 10/10 |
+| MedGemma · SkinCon unseen | min(S, base edit) | 6460 | 0.973220 | 0.825535 | 0.754035 | 0.929283 | 0.821928 | 0.729529 | 0.931746 | 10/10 |
+| MedGemma · SkinCon unseen | S + 0.25 SFT edit | 6460 | 0.973220 | 0.829697 | 0.838334 | 0.978557 | 0.834475 | 0.846096 | 0.976897 | 10/10 |
+| MedGemma · SkinCon unseen | S + 0.50 SFT edit | 6460 | 0.973220 | 0.831574 | 0.843699 | 0.980088 | 0.831664 | 0.846752 | 0.979149 | 10/10 |
+| MedGemma · SkinCon unseen | Polarity only | 6460 | 0.973220 | 0.500000 | 0.500000 | 0.973220 | 0.500000 | 0.500000 | 0.973220 | 10/10 |
+| MedGemma · IU-Xray | S | 607 | 0.915980 | 0.973533 | 0.977342 | 0.994830 | 0.828577 | 0.834502 | 0.954007 | 6/13 |
+| MedGemma · IU-Xray | Base edit | 607 | 0.915980 | 0.821502 | 0.940436 | 0.976594 | 0.583504 | 0.673443 | 0.803058 | 6/13 |
+| MedGemma · IU-Xray | SFT edit | 607 | 0.915980 | 0.497955 | 0.953855 | 0.949241 | 0.800006 | 0.692861 | 0.741075 | 6/13 |
+| MedGemma · IU-Xray | min(S, base edit) | 607 | 0.915980 | 0.972634 | 0.977571 | 0.994507 | 0.838497 | 0.806724 | 0.949757 | 6/13 |
+| MedGemma · IU-Xray | S + 0.25 SFT edit | 607 | 0.915980 | 0.973991 | 0.974485 | 0.994492 | 0.838421 | 0.824643 | 0.954078 | 6/13 |
+| MedGemma · IU-Xray | S + 0.50 SFT edit | 607 | 0.915980 | 0.973462 | 0.969989 | 0.994002 | 0.838655 | 0.795714 | 0.953216 | 6/13 |
+| MedGemma · IU-Xray | Polarity only | 607 | 0.915980 | 0.500000 | 0.500000 | 0.915980 | 0.500000 | 0.500000 | 0.526005 | 6/13 |
+
+### Reproducibility
+
+Scoring and a fresh CPU replay used the same sealed archive. Original held-out source cbd4a9f1dd368c0875606aede59750011c300c2d9baf9d23928b2160fc981836. New two-family seal 6e93c85fcb7c4d53cfe086c02d323198b7a751306d5b2de453d6c88369ae6964. Held-out table 2e53422541660b4d50d7597f28a4d93178979b2f49c2c962f3b24770fac0308f. Training decisions 63206edef588bbf4c9abcd7f409739ed25c8e7c44c5409f4772710e07c1a1d09.
+
+| Guard | SHA-256 |
+| --- | ---: |
+| candidate_readout_pair | 038d14ed889527f1bd8b2fe73389ecf899710d52672119d610db7f0c5c5ae640 |
+| check_replay | a5f261dc4b0421c57b2d3be2291ba014a05a7f735cb90d9472c00b0b8d2d8599 |
+| reader_fit_mg4 | deb6b4f9330da99fc9142d4fd522e7de99aa76f8903780901608d12543c1ec61 |
+| reader_fit_q9 | 2d5252cf6a2119d03a2751125d3f33f0ac19b46ca69fc21feb3f75fd8b0694cf |
+| reader_replay | 7056c6c470b6e0cf7b0594edb9814563d076421f41c0a2b27d24a69309731970 |
+| reader_score | f18680132fca18ed4426d63a436d296e48725a8ceb4e3d088c2b01b2b6efc75f |
+| reader_seal | 98a2ebba883dd660ec2a115cfa5e90901701b016900bd2329f80c8fd003ce863 |
+| reader_test_mg4 | 968c6450a3fe6691da8dd04b94a58d2fb5e8662a09ec06f9702c187f588ff37c |
+| reader_test_q9 | 7481505b2812c49363aea653e2313cfe6179a94b527dae1a082f4639c21e01a3 |
+| reader_train_mg4 | 0c026c2833517c2c0a4983894ec30819cb1ce7a88b8e6b5b2db5441dfc55c3c1 |
+| reader_train_q9_paired | fe2c291ed1f277de5b848bed00a17e76bf70bc251e8f6620e790fe9b65eb9af2 |
+| reader_verify_mg4 | a09aa56131bac91532346d7bc8ed26fcb992218579fc5b0061ceaca6632ab3f7 |
+| reader_verify_q9 | 54d2765619219d24fb207e40b1c8431624be28edc82f0b519d34cdb497f6687a |

@@ -63,3 +63,7 @@ On all eight cards the latest time-weighted hour spans 78.67–81.69% utilizatio
 ## Seal both families before held-out label joins · 2026-12-19T23:27:01Z
 
 Reopened both directions and the intact readout at 34,380 held-out questions per family. All sixteen completion markers and their prediction shards agree with the locked training decisions. No answer join has been executed for this comparison. [Details](TASK-015_esft_verifier_audit.md).
+
+## Audit held-out SFT edits with frozen training decisions · 2026-12-19T23:27:45Z
+
+All 68,760 model–question pairs were matched to the sealed original inputs and explicit labels. SkinCon seen and unseen are subsets. The deployed score in the following rows comes from the training decision, including support alone whenever the additive comparison failed its gate. The effect is the difference in mean within-polarity AUC. No row changes the method, thresholds or training horizon. [Details](TASK-015_esft_verifier_audit.md).
