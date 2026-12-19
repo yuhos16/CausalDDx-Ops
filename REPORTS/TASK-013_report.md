@@ -246,3 +246,13 @@ Verified 400 optimizer updates and 102,400 sampled responses. Mean training accu
 ## Audit eight-card utilization through 2026-12-19T13:47Z · 2026-12-19T13:47:19Z
 
 On all eight cards the latest time-weighted hour spans 70.48–81.11% utilization. The longest sampled interval continuously below 70% on any card was 197.00 s. The lowest complete rolling hour since TASK-013 monitoring began was 61.93%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 4006.53 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-013_gpu.md).
+
+## Lock the native prompt for cross-department transfer before acquisition · 2026-12-19T13:59:42Z
+
+We received [FEEDBACK-015](../FEEDBACK/015_audit_t012_t013a_and_t014_prompt_prespec.md) during the MedGemma component controls. The review clears the step 208 excursion and retains the order of the remaining controls, sensitivity analysis, paper export and transfer evaluation. The current policies, training schedules and clinical endpoints are unchanged.
+
+All five upcoming external benchmarks will use the raw benchmark prompt for the primary endpoint. Only VQA-RAD will additionally receive a structured diagnostic prompt. No structured generations are scheduled on MMMU-Med, MedXpertQA-MM, PMC-VQA or OmniMedVQA. Retain the native wording, all supplied answer choices and all images. Count unparsed first answers as errors without retries.
+
+For the separate seven-benchmark comparison, raw prompts will also be used on SLAKE and PathVQA. We will reuse their sealed raw answers for the ten available policies and obtain only raw responses for the two additional external references. Both original styles and every historical entry remain intact. Only raw results will enter the new primary ledger block and draft table. This gives the same prompt condition across twelve models per release. The VQA-RAD secondary comparison stays separate.
+
+The observation that structured answers often fail on earlier external benchmarks motivates the specification. A format comparison alone cannot rule out other causes of performance changes. No new external inference or scoring has begun. Feedback SHA-256 72839e211c27aec15d70254af460a6521049ff34c876519540943ed118a0c56a.
