@@ -488,3 +488,7 @@ Qwen3.5-9B with CausalDDx process weight 0.50 produced 78,302 responses to 39,15
 ## Pair clinical outcomes for q9_cvc_beta050_acl_v4 · 2026-12-19T20:07:38Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 d1e793f6f3d709f344198c466ef6433a22ae09125a1902d76b81ec265e92a174. [Details](TASK-013_hyperparam_sensitivity.md).
+
+## q9_cvc_flip050_acl_v4 step=3 elapsed=0.069h · 2026-12-19T20:11:41Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.25%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,355 tokens. Mean update time was 14.91 seconds. Highest policy allocation was 41.83 GiB. Status RUNNING. [Details](TASK-013_hyperparam_sensitivity.md).
