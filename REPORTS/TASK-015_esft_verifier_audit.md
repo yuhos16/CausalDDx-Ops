@@ -124,3 +124,20 @@ Each duplicate intact read agreed exactly within the current batch. This table c
 | MedGemma | cvc_enh cache | a4f4c6e92d4cd85249c4e7d20df69829cc3ccb4220b3db102dfc6ee90f52b604 |
 | MedGemma | s_only training recipe | f4b3761f7314a1a77ed6c720bd26c4c389b47552f113e3163adc0e87fa411747 |
 | MedGemma | s_only cache | a4f4c6e92d4cd85249c4e7d20df69829cc3ccb4220b3db102dfc6ee90f52b604 |
+
+## Seal both families before held-out label joins · 2026-12-19T23:27:01Z
+
+Reopened both directions and the intact readout at 34,380 held-out questions per family. All sixteen completion markers and their prediction shards agree with the locked training decisions. No answer join has been executed for this comparison.
+
+Historical seal cbd4a9f1dd368c0875606aede59750011c300c2d9baf9d23928b2160fc981836. Training decisions 63206edef588bbf4c9abcd7f409739ed25c8e7c44c5409f4772710e07c1a1d09. New held-out seal 6e93c85fcb7c4d53cfe086c02d323198b7a751306d5b2de453d6c88369ae6964.
+
+Each duplicate intact read agreed exactly within the current batch. This table compares the current intact read against the historical read, separately from the intervention contrast. Positive uses a strict threshold of zero. The last column counts changes in whether the readout was exactly zero.
+
+| Panel | N | Different | Mean absolute | Max absolute | Positive changed | Zero changed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen · Derm7pt | 2765 | 0 | 0.00000000 | 0.0 | 0 | 0 |
+| Qwen · SkinCon | 31008 | 0 | 0.00000000 | 0.0 | 0 | 0 |
+| Qwen · IU-Xray | 607 | 0 | 0.00000000 | 0.0 | 0 | 0 |
+| MedGemma · Derm7pt | 2765 | 0 | 0.00000000 | 0.0 | 0 | 0 |
+| MedGemma · SkinCon | 31008 | 0 | 0.00000000 | 0.0 | 0 | 0 |
+| MedGemma · IU-Xray | 607 | 0 | 0.00000000 | 0.0 | 0 | 0 |

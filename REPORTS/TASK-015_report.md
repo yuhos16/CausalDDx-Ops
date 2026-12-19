@@ -59,3 +59,7 @@ All eight ranks will replay intact SFT logits and measure both edit directions a
 ## Audit eight-card utilization through 2026-12-19T23:23Z · 2026-12-19T23:23:24Z
 
 On all eight cards the latest time-weighted hour spans 78.67–81.69% utilization. The longest sampled interval continuously below 70% on any card was 218.88 s. The lowest complete rolling hour since TASK-015 monitoring began was 78.17%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 0.00 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-015_gpu.md).
+
+## Seal both families before held-out label joins · 2026-12-19T23:27:01Z
+
+Reopened both directions and the intact readout at 34,380 held-out questions per family. All sixteen completion markers and their prediction shards agree with the locked training decisions. No answer join has been executed for this comparison. [Details](TASK-015_esft_verifier_audit.md).
