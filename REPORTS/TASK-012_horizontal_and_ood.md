@@ -33,3 +33,59 @@ Local manifest digests cover verified weight, tokenizer and configuration file b
 ## Start Lingshu-7B zero-shot evaluation · 2026-12-19T06:05:03Z
 
 Eight workers use the original clinical questions and both fixed prompt styles. No labels enter the inference process. Each worker runs synthetic one-view and two-view checks before opening the evaluation input manifests. Model manifest digest e7bf49cb87fd3f280f307ad8284ebf9570c841fbb0d25ec0ad4b7d88824c0b56.
+
+## Score Lingshu-7B on the seven fixed clinical tasks · 2026-12-19T06:23:30Z
+
+The 56 output shards contain 78,302 first responses. Unparsed totals are 966 of 39,151 structured answers and 12 of 39,151 raw answers. The 207 dark skin tone DDI cases overlap the overall DDI sample. The subset is excluded from these totals. Unparsed responses count as errors. We report all fixed endpoints, including any above the format review threshold.
+
+Clinical scores are percentages. Malignant sensitivity is melanoma recall for Derm7pt. Macro F1 on the three finding panels is the average finding-level positive F1. A dash marks inapplicable endpoints.
+
+| Panel | Split | Style | n | Acc | BAcc | Macro F1 | Malignant sensitivity | Negative specificity | Positive F1 |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| DDI | full_ood_656 | raw | 656 | 73.48 | 61.24 | 62.05 | 35.67 | — | — |
+| DDI | V-VI | raw | 207 | 68.12 | 57.43 | 57.07 | 37.50 | — | — |
+| DDI | full_ood_656 | structured | 656 | 71.95 | 63.24 | 63.51 | 45.03 | — | — |
+| DDI | V-VI | structured | 207 | 67.15 | 63.35 | 60.49 | 56.25 | — | — |
+| Derm7pt | official_test_diagnosis | raw | 395 | 47.09 | 41.19 | 35.07 | 59.41 | — | — |
+| Derm7pt | official_test_diagnosis | structured | 395 | 55.44 | 43.77 | 36.39 | 32.67 | — | — |
+| Derm7pt_findings | official_test_checklist | raw | 2765 | 71.68 | — | 33.26 | — | 82.43 | 41.61 |
+| Derm7pt_findings | official_test_checklist | structured | 2765 | 66.69 | — | 44.52 | — | 67.13 | 49.81 |
+| Fitzpatrick17k | ood_3k | raw | 3000 | 77.00 | 77.00 | 76.90 | 70.27 | — | — |
+| Fitzpatrick17k | ood_3k | structured | 3000 | 74.10 | 74.10 | 74.31 | 69.27 | — | — |
+| IU-Xray | test_explicit | raw | 607 | 93.74 | — | 42.47 | — | 97.12 | 60.42 |
+| IU-Xray | test_explicit | structured | 607 | 76.77 | — | 26.42 | — | 80.76 | 19.43 |
+| MedThinkVQA | test | raw | 720 | 41.25 | — | — | — | — | — |
+| MedThinkVQA | test | structured | 720 | 37.22 | — | — | — | — | — |
+| SkinCon | test_content_grouped | raw | 31008 | 76.10 | — | 17.67 | — | 76.38 | 28.04 |
+| SkinCon | test_content_grouped | structured | 31008 | 69.50 | — | 15.74 | — | 69.12 | 24.12 |
+
+| Panel | Split | Style | n | Invalid | Capped | Both | Invalid % | 1% review |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| DDI | full_ood_656 | raw | 656 | 0 | 0 | 0 | 0.000 | below |
+| DDI | V-VI | raw | 207 | 0 | 0 | 0 | 0.000 | below |
+| DDI | full_ood_656 | structured | 656 | 3 | 0 | 0 | 0.457 | below |
+| DDI | V-VI | structured | 207 | 0 | 0 | 0 | 0.000 | below |
+| Derm7pt | official_test_diagnosis | raw | 395 | 12 | 0 | 0 | 3.038 | review |
+| Derm7pt | official_test_diagnosis | structured | 395 | 8 | 0 | 0 | 2.025 | review |
+| Derm7pt_findings | official_test_checklist | raw | 2765 | 0 | 0 | 0 | 0.000 | below |
+| Derm7pt_findings | official_test_checklist | structured | 2765 | 20 | 1 | 1 | 0.723 | below |
+| Fitzpatrick17k | ood_3k | raw | 3000 | 0 | 0 | 0 | 0.000 | below |
+| Fitzpatrick17k | ood_3k | structured | 3000 | 22 | 17 | 17 | 0.733 | below |
+| IU-Xray | test_explicit | raw | 607 | 0 | 0 | 0 | 0.000 | below |
+| IU-Xray | test_explicit | structured | 607 | 124 | 91 | 91 | 20.428 | review |
+| MedThinkVQA | test | raw | 720 | 0 | 0 | 0 | 0.000 | below |
+| MedThinkVQA | test | structured | 720 | 63 | 42 | 42 | 8.750 | review |
+| SkinCon | test_content_grouped | raw | 31008 | 0 | 0 | 0 | 0.000 | below |
+| SkinCon | test_content_grouped | structured | 31008 | 726 | 602 | 602 | 2.341 | review |
+
+| Panel | Inputs SHA-256 | Predictions SHA-256 | Targets SHA-256 |
+| --- | ---: | ---: | ---: |
+| DDI | 092069a7bb16a23435b924ccd4e7ae33f14ef0b2c86da3374a09e99a40d88948 | 496258ff47b9c7ee56437189bdc345799b43d7f478f30806cd2629156e2d30c7 | 2c54cb02b1c7079462d663e3731a126a355752c2234c101d5663061ffa298aa9 |
+| Derm7pt | a4287bb8f62ad35e26e7fc2b05720ab3de5ff8c9b655b3d702cf66a90e6bb263 | 2bf4641387c988bbd6a7eb65f78cf332cec24d562e500221e2dfefc32affd631 | e53568bbe5d7bca741472cf9c6a0d4b2e0539316e4f94db38e52f6b863c90616 |
+| Derm7pt_findings | f8fd8930b2a0af83608c5e8950850d99919e231688001aa696564d6c401096b6 | 20b76e11e43ab3fa480072e29423dc637f4a12fa6fc5706731fd8e90dd8cb1cd | 274790f31c870f7cce3f40c5a8c15f9a0d70fcea4a12ff9a57f9cb91c75bd4ee |
+| Fitzpatrick17k | 0b08c724f5835dd310d5e5c6aed42dc83f55335812d9046d4b6f71cf290c2bba | 024987efd5fef7f0aafcd7568e3732d496c3cddea2933569e015c490dccf851a | 8f611e37db15eb739ae11766b7e04a2e1e495d3e07eb386f35a69ccf304f582c |
+| IU-Xray | ccd054dd99b8550ce1644f9d3716ea4833abbefd4b08688f1917b52c5a6fdb4a | ce78f7d1260cb3f8ead2dc9130fdfb4420beac9dd2a4b9b2985940e78a934aa8 | de9b3db404b5911a83cc63af9414735be68bbbdf82f3fe51383cb7987ed6f4b5 |
+| MedThinkVQA | c58f059f8d6f49c9868eebe07373cf5e5e6b321e0a5aa50e830363061a4755a4 | d64f241b8d5993aa870bdf6a0d935daf55c73520cbce9d49a2a619a3cf4d3e4e | ab34fd900b411b5ee25f6472b0b45453a589645a65b2e4532e10fa2550f254c4 |
+| SkinCon | f77494d057816799f96bf3dc36d1f7bec7bf8551fe37dc25b2f800a6c74f5340 | bbdb3e56a0b8af2a2637bac13a4a88196e5e9fcc42442fff8b95f0aac3f4fa14 | 498e1cae3d02d034b23af2d3ad7dc1b00186edd1be275a482b18933d58b26276 |
+
+The input-only seal has SHA-256 ff25945eba2eb2dea37c3a6ca84e4ed32459cc49d8c55783b28adb564338fbd9. The complete outcome record is fb081440da6879f3826afd587176a148c2ee01137cfc442cee372a7883da4768. The staged code inventory pins the model by its local file digest.
