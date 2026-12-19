@@ -238,3 +238,11 @@ Left revision 290cda5eeccbee130f987c4ad74a59ae6f196408+25b624cc2f29b9fc57da8cdf0
 ## Start mg4_cvc_nogate_acl_v4 · 2026-12-19T14:33:09Z
 
 The 70-hour guard registered mg4_cvc_nogate_acl_v4 at 2026-12-19T14:33:07.711201+00:00 with registered training source 26820b43d36cb2bce69da0aedadb86e124ba86f2. The launch revision is 62dfdd2915996dfc30afaed8b07dc27dcac7de7b. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25 and flip coefficient 0.25 where enabled. This comparison changes mode, run in the full training command.
+
+## mg4_cvc_nogate_acl_v4 step=3 elapsed=0.068h · 2026-12-19T14:37:57Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 78.91%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,603 tokens. Mean update time was 14.22 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter f9d80636dd044e4959a53748e499280be9fb4fff724964527a42a79c5a94632a. Snapshot c218fe334c54b31e922cbc683708432a3fd2b4b48afa24f70e627fffacf8dee7 across 17 files. Audit 18ca090811a1344d540defb8a9d7292d635c7e3910123cf8aed4c2cccd15e115. Signed rank receipts fe52b93b64dc0096d02b083fe5aedd161430e796449a4af5e3d7d69daf446eb4.
+
+The screened development monitor reproduced 87.14% positive F1 and 87.73% specificity on SkinCon. The checklist values were 45.93% and 91.60%. The endpoint remains step 600. The audited training log has 0 flip-eligible responses and 0 attenuated responses.

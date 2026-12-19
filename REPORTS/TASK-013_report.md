@@ -300,3 +300,7 @@ All 112 rank files were present and canonical. They contain 5,530 eligible cases
 ## Separate visual instruction choice from decoder response · 2026-12-19T14:34:16Z
 
 All 112 shards passed verification for 5,530 assignments. The 5,530 eligible assignments each generated three answer records. The receiving decoders shared the original, cited and placebo BF16 tensors for each source. We verified their bytes, question tokens, sequence layout and order on every rank. Primary results were already known. We committed this supplementary design and sealed its new responses before joining targets. Neither the policy selection nor any primary estimate changes. [Details](TASK-013_reciprocal.md).
+
+## mg4_cvc_nogate_acl_v4 step=3 elapsed=0.068h · 2026-12-19T14:37:57Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 78.91%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,603 tokens. Mean update time was 14.22 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
