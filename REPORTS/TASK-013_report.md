@@ -484,3 +484,7 @@ The 70-hour guard registered q9_cvc_flip050_acl_v4 at 2026-12-19T20:06:42.368836
 ## Verify first answers for q9_cvc_beta050_acl_v4 · 2026-12-19T20:06:57Z
 
 Qwen3.5-9B with CausalDDx process weight 0.50 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,638 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-013_hyperparam_sensitivity.md).
+
+## Pair clinical outcomes for q9_cvc_beta050_acl_v4 · 2026-12-19T20:07:38Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 d1e793f6f3d709f344198c466ef6433a22ae09125a1902d76b81ec265e92a174. [Details](TASK-013_hyperparam_sensitivity.md).
