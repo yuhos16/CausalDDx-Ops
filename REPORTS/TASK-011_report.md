@@ -339,3 +339,7 @@ Recomputed the change in each method gap on 10,000 paired resamples. The 12 poli
 ## Start q9 at 600 updates for val_draw · 2026-12-19T00:40:52Z
 
 Development on 573 screened cases. Eight ranks will elicit candidate-conditioned evidence. The 70-hour guard is d7_t011_q9_600_val_draw. [Details](TASK-011_inference_jobs.md).
+
+## Repeat fixed training contrasts after whole-image exclusions · 2026-12-19T00:42:09Z
+
+Applying the frozen image exclusions changed the 36 matched gaps by at most 1.14 percentage points. In the restricted sets, 23 of 36 gap intervals and 13 of 24 intervals on changes in the gap excluded zero. This is a sensitivity check on overlapping samples. Neither count represents independent replication. [Details](TASK-011_robustness.md).
