@@ -1063,3 +1063,116 @@ Question comparison protocol SHA-256 d7caa6c808ee919b58e9455015fd0aa1a1993310d78
 | story_testdir_report | 1dc8d6b9875f1d3b4730cbcfdf7fbf66f4dcb87be627338e9b827934c47cdd2f |
 | scripts/controlled_checklist.py | 9e5eb5da3260995768c6ed0370c81b252e985f884ae5e4dc68cb8f71b6b297ab |
 | tests/test_controlled_checklist.py | 29fd6a82fad79f025ec23eee3cbe89bb7afa37da79361c12de62142a307f9d09 |
+
+## Compare volunteered and directly requested signs on identical positions · 2026-12-19T13:04:24Z
+
+The two tasks use the same lesions and reference findings. A claim comes from a diagnostic explanation. A direct answer responds to a separate question about that finding. Both use the structured first response. One position means one lesion and one of the seven annotated findings. Step-Label minus CausalDDx is the between-policy direction below. Positive values in the last two columns favor a direct answer.
+
+### Shared positions, paired differences in percentage points
+
+| Family | Outcome | Claims | Direct questions | Step-Label direct minus claim | CausalDDx direct minus claim |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Qwen | Accuracy | -0.38 [-2.53, +1.90] | -1.27 [-3.54, +0.89] | -0.13 [-1.52, +1.27] | +0.76 [-0.38, +1.90] |
+| Qwen | Sensitivity | +19.64 [+13.16, +26.42] | +18.45 [+11.95, +25.16] | +0.00 [-4.09, +4.09] | +1.19 [-1.95, +4.60] |
+| Qwen | Specificity | -5.79 [-7.74, -3.83] | -6.59 [-8.62, -4.63] | -0.16 [-1.60, +1.27] | +0.64 [-0.49, +1.78] |
+| MedGemma | Accuracy | -0.13 [-1.01, +0.63] | -0.38 [-1.39, +0.63] | +0.51 [-0.51, +1.52] | +0.76 [-0.25, +1.77] |
+| MedGemma | Sensitivity | -4.81 [-10.17, +0.00] | -9.62 [-15.84, -4.42] | -2.88 [-8.57, +2.68] | +1.92 [-2.65, +6.54] |
+| MedGemma | Specificity | +0.58 [+0.14, +1.19] | +1.02 [+0.30, +1.78] | +1.02 [+0.29, +1.91] | +0.58 [-0.29, +1.48] |
+
+All intervals are pointwise 95% intervals from 10,000 diagnosis-stratified paired draws of whole lesions. Comparisons share lesions and the selection depends on both policies. Lower accuracy on a set of volunteered claims can coexist with higher accuracy under a direct question. These comparisons cannot attribute a difference solely to question wording.
+
+### How the precision denominators change
+
+| Family | Method | Signed | Unmapped | Matched | Supported | Precision (%) | Repeats | Conflicts | Distinct | Supported distinct |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen | Step-Label | 1185 | 0 | 1185 | 965 | 81.43 | 0 | 0 | 1185 | 965 |
+| Qwen | CausalDDx | 1185 | 0 | 1185 | 1023 | 86.33 | 0 | 0 | 1185 | 1023 |
+| MedGemma | Step-Label | 1185 | 0 | 1185 | 993 | 83.80 | 0 | 0 | 1185 | 993 |
+| MedGemma | CausalDDx | 1185 | 143 | 1042 | 893 | 85.70 | 1 | 0 | 1041 | 892 |
+
+The first two answer columns below show supported claims over distinct unambiguous claims. A dash means the policy did not make an unambiguous claim there. The last two columns give correct direct answers out of N. Invalid responses stay in the denominator. Each family partitions 2,765 positions.
+
+| Family | Mentioned by | N | Positive | Negative | Step-Label claims | CausalDDx claims | Step-Label direct | CausalDDx direct |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen | Both | 790 | 168 | 622 | 655/790 | 658/790 | 654 | 664 |
+| Qwen | Step-Label only | 395 | 106 | 289 | 310/395 | — | 311 | 320 |
+| Qwen | CausalDDx only | 395 | 30 | 365 | — | 365/395 | 358 | 364 |
+| Qwen | Neither | 1185 | 395 | 790 | — | — | 916 | 921 |
+| MedGemma | Both | 789 | 104 | 685 | 701/789 | 702/789 | 705 | 708 |
+| MedGemma | Step-Label only | 396 | 106 | 290 | 292/396 | — | 298 | 302 |
+| MedGemma | CausalDDx only | 252 | 134 | 118 | — | 190/252 | 180 | 184 |
+| MedGemma | Neither | 1328 | 355 | 973 | — | — | 1016 | 1022 |
+
+Qwen made 1,185 matched claims per policy without repetition. Of the 58 extra supported claims for CausalDDx, 3 came from the 790 common positions and 55 from the two different sets of 395 exclusive positions. Those sets can differ in prevalence and difficulty. On MedGemma the full policy had 143 unmapped signed claims, one repeat and a smaller matched denominator. It yielded 893 supported claims versus 993 for Step-Label. Higher precision among matched claims need not imply more supported findings.
+
+### All direct questions
+
+These values recover the existing first-response clinical estimates on 699 positive and 2,066 negative findings per policy.
+
+| Family | Method | True positive | True negative | Invalid | Positive F1 (%) | Negative specificity (%) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen | Step-Label | 398 | 1841 | 0 | 60.21 | 89.11 |
+| Qwen | CausalDDx | 339 | 1930 | 0 | 57.75 | 93.42 |
+| MedGemma | Step-Label | 242 | 1957 | 0 | 46.10 | 94.72 |
+| MedGemma | CausalDDx | 302 | 1914 | 0 | 52.39 | 92.64 |
+
+### Common positions under both response tasks
+
+Rates are percentages. N counts positions and cases counts distinct lesions. Each outcome uses a common denominator across its four columns. Sensitivity conditions on positive reference findings. Specificity conditions on negative reference findings.
+
+| Family | Outcome | N | Cases | Step-Label claims | CausalDDx claims | Step-Label direct | CausalDDx direct |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen | Accuracy | 790 | 395 | 82.91 | 83.29 | 82.78 | 84.05 |
+| Qwen | Sensitivity | 168 | 143 | 61.31 | 41.67 | 61.31 | 42.86 |
+| Qwen | Specificity | 622 | 370 | 88.75 | 94.53 | 88.59 | 95.18 |
+| MedGemma | Accuracy | 789 | 395 | 88.85 | 88.97 | 89.35 | 89.73 |
+| MedGemma | Sensitivity | 104 | 88 | 34.62 | 39.42 | 31.73 | 41.35 |
+| MedGemma | Specificity | 685 | 379 | 97.08 | 96.50 | 98.10 | 97.08 |
+
+### Paired counts
+
+First only means the first named method or response task is correct and the second is wrong. Second only is the reverse. The four counts sum to N. The first-only count minus the second-only count divided by N recovers the signed difference. Valid counts the bootstrap draws with a defined denominator.
+
+| Family | Outcome | Comparison | N | Both correct | First only | Second only | Both wrong | Valid | Difference (pp) and 95% CI |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen | Accuracy | Claim, Step-Label minus CausalDDx | 790 | 615 | 40 | 43 | 92 | 10000 | -0.38 [-2.53, +1.90] |
+| Qwen | Accuracy | Direct, Step-Label minus CausalDDx | 790 | 617 | 37 | 47 | 89 | 10000 | -1.27 [-3.54, +0.89] |
+| Qwen | Accuracy | Step-Label, direct minus claim | 790 | 638 | 16 | 17 | 119 | 10000 | -0.13 [-1.52, +1.27] |
+| Qwen | Accuracy | CausalDDx, direct minus claim | 790 | 649 | 15 | 9 | 117 | 10000 | +0.76 [-0.38, +1.90] |
+| Qwen | Sensitivity | Claim, Step-Label minus CausalDDx | 168 | 67 | 36 | 3 | 62 | 10000 | +19.64 [+13.16, +26.42] |
+| Qwen | Sensitivity | Direct, Step-Label minus CausalDDx | 168 | 68 | 35 | 4 | 61 | 10000 | +18.45 [+11.95, +25.16] |
+| Qwen | Sensitivity | Step-Label, direct minus claim | 168 | 97 | 6 | 6 | 59 | 10000 | +0.00 [-4.09, +4.09] |
+| Qwen | Sensitivity | CausalDDx, direct minus claim | 168 | 67 | 5 | 3 | 93 | 10000 | +1.19 [-1.95, +4.60] |
+| Qwen | Specificity | Claim, Step-Label minus CausalDDx | 622 | 548 | 4 | 40 | 30 | 10000 | -5.79 [-7.74, -3.83] |
+| Qwen | Specificity | Direct, Step-Label minus CausalDDx | 622 | 549 | 2 | 43 | 28 | 10000 | -6.59 [-8.62, -4.63] |
+| Qwen | Specificity | Step-Label, direct minus claim | 622 | 541 | 10 | 11 | 60 | 10000 | -0.16 [-1.60, +1.27] |
+| Qwen | Specificity | CausalDDx, direct minus claim | 622 | 582 | 10 | 6 | 24 | 10000 | +0.64 [-0.49, +1.78] |
+| MedGemma | Accuracy | Claim, Step-Label minus CausalDDx | 789 | 696 | 5 | 6 | 82 | 10000 | -0.13 [-1.01, +0.63] |
+| MedGemma | Accuracy | Direct, Step-Label minus CausalDDx | 789 | 698 | 7 | 10 | 74 | 10000 | -0.38 [-1.39, +0.63] |
+| MedGemma | Accuracy | Step-Label, direct minus claim | 789 | 694 | 11 | 7 | 77 | 10000 | +0.51 [-0.51, +1.52] |
+| MedGemma | Accuracy | CausalDDx, direct minus claim | 789 | 697 | 11 | 5 | 76 | 10000 | +0.76 [-0.25, +1.77] |
+| MedGemma | Sensitivity | Claim, Step-Label minus CausalDDx | 104 | 35 | 1 | 6 | 62 | 10000 | -4.81 [-10.17, +0.00] |
+| MedGemma | Sensitivity | Direct, Step-Label minus CausalDDx | 104 | 33 | 0 | 10 | 61 | 10000 | -9.62 [-15.84, -4.42] |
+| MedGemma | Sensitivity | Step-Label, direct minus claim | 104 | 30 | 3 | 6 | 65 | 10000 | -2.88 [-8.57, +2.68] |
+| MedGemma | Sensitivity | CausalDDx, direct minus claim | 104 | 39 | 4 | 2 | 59 | 10000 | +1.92 [-2.65, +6.54] |
+| MedGemma | Specificity | Claim, Step-Label minus CausalDDx | 685 | 661 | 4 | 0 | 20 | 10000 | +0.58 [+0.14, +1.19] |
+| MedGemma | Specificity | Direct, Step-Label minus CausalDDx | 685 | 665 | 7 | 0 | 13 | 10000 | +1.02 [+0.30, +1.78] |
+| MedGemma | Specificity | Step-Label, direct minus claim | 685 | 664 | 8 | 1 | 12 | 10000 | +1.02 [+0.29, +1.91] |
+| MedGemma | Specificity | CausalDDx, direct minus claim | 685 | 658 | 7 | 3 | 17 | 10000 | +0.58 [-0.29, +1.48] |
+
+An independent count verified the common positions, changed decisions and clinical totals directly from the locked records. The same claim extractor and answer parser are used throughout. The earlier clinical and free-response estimates are unchanged.
+
+| Artifact | SHA-256 |
+| --- | ---: |
+| design | 903e8b29e492cf74ef94387cfeded148683e371d833da69df466d97803cd0a93 |
+| mapping | afd14f65256cce0fa722c067ab42be0a31d7f69798cde1d004958e6a3a0abaa4 |
+| summary | 55330598b1563a9625f045234e93d9c438dc6a38cfda8e37bc91bae11a64f7a0 |
+| q9_steplabel_acl_v4 | a318ec72eea570edd0334216821cb51214387877a983e2f0fb8052ddfe2679b9 |
+| mg4_steplabel_acl_v4 | c783c3c6c7af7f03b3d93dc2ea9c3e376e9561e25e09a1edc35883b05fedb888 |
+| questions | 348a9ecad8e9d671320fb0b1d5bc3e133e299b68701b3955ba5c0679fc63f02e |
+| questions_verify | e881ad964ff8f36cbe1c7e7966fda154428280bc1947950d4113e129e3ca2c6f |
+| questions_counts | 6e90f87d68a1d3ed3e094d560569921326f305a99c321d938fd631d9abc14290 |
+| program | 9e5eb5da3260995768c6ed0370c81b252e985f884ae5e4dc68cb8f71b6b297ab |
+| result | 297321566ecab4057dc4d98772a6f128058053e9a8133f39709cb6e6fa70b690 |
+| counts | c6cb91df397d5877cac4e9405b1be8a84fb88ae7e061b96c1a1460d244d8a9ce |
+| draws | a3002ed9af00c6179b51aec3a8326d70b7426b417ad94d74852d8578f88af3ac |

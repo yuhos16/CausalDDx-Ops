@@ -218,3 +218,7 @@ Each source supplies its own decoder and the decoder of each compared policy. Fo
 ## Define a common set of findings for diagnostic claims and direct answers · 2026-12-19T13:03:34Z
 
 The existing supervised and full policies differ in which findings they mention and in how often they declare a finding present. This retrospective diagnostic asks whether the differences in sensitivity and specificity persist when both policies answer the corresponding direct question on the same lesion. The primary per-mention precision, common-position results and clinical checklist scores were already available. This protocol precedes the new linkage of the two tasks. [Details](TASK-013_steplabel_control.md).
+
+## Compare volunteered and directly requested signs on identical positions · 2026-12-19T13:04:24Z
+
+The two tasks use the same lesions and reference findings. A claim comes from a diagnostic explanation. A direct answer responds to a separate question about that finding. Both use the structured first response. One position means one lesion and one of the seven annotated findings. Step-Label minus CausalDDx is the between-policy direction below. Positive values in the last two columns favor a direct answer. [Details](TASK-013_steplabel_control.md).
