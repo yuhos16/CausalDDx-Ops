@@ -527,3 +527,7 @@ Among 720 cases, accuracy was 44.58% for greedy, 41.25% for the prior and 41.25%
 ## Compare fixed verification decisions under the archived development screen · 2026-12-19T04:52:56Z
 
 The historical development screen left Qwen decisions identical. On MedGemma, replacing the archived flip weight of 0.5 by its previously recorded screened value of zero changed 9 of 4,460 official verification decisions. That rescued 3 wrong answers and lost 4 correct ones. These are decisions pooled across two temperatures and the admitted budgets. The same cases recur. No labels enter the weight choice and no weights were fitted during this replay. [Details](TASK-011_robustness.md).
+
+## Audit eight-card utilization through 2026-12-19T04:51Z · 2026-12-19T04:54:12Z
+
+On all eight cards the latest time-weighted hour spans 69.04–78.27% utilization. The longest sampled interval continuously below 70% on any card was 382.68 s. The lowest complete rolling hour since TASK-011 monitoring began was 51.39%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 9008.23 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-011_gpu.md).
