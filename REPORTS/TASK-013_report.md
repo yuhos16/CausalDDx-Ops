@@ -528,3 +528,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoi
 ## Audit eight-card utilization through 2026-12-19T21:50Z · 2026-12-19T21:50:29Z
 
 On all eight cards the latest time-weighted hour spans 80.59–86.54% utilization. The longest sampled interval continuously below 70% on any card was 197.00 s. The lowest complete rolling hour since TASK-013 monitoring began was 61.93%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 9472.07 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-013_gpu.md).
+
+## Verify first answers for q9_cvc_flip050_acl_v4 · 2026-12-19T22:01:24Z
+
+Qwen3.5-9B with CausalDDx flip weight 0.50 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,301 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-013_hyperparam_sensitivity.md).
