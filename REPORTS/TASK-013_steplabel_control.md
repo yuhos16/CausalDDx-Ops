@@ -61,3 +61,11 @@ The trigger columns include all responses, including contradictions on repeated 
 | Model | Training checkpoint audit SHA-256 | Ordered rank receipts SHA-256 |
 | --- | --- | --- |
 | Qwen3.5-9B | e491904e3275e5c170f3864e13848fb451c9330eecaf8515c0c37e80bfdbe2c8 | 866f1b050e860a8cc13ae71c85e0d00b80bb7f48aa59e13c88bdce4957e0926d |
+
+## q9_steplabel_acl_v4 step=400 elapsed=0.807h · 2026-12-19T10:36:01Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 82.41%, with 5 invalid traces and 0 at the token limit. The ranks generated 6,010,493 tokens. Mean update time was 6.90 seconds. Highest policy allocation was 42.20 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. Adapter 45f4cb88a4bda5e66b378c7aab1e342113498dfa3f132966bb0488dd828a05e7. Snapshot 2884b24a55b30f3d70b615b8e64dbe73916d22274be8047d384dcc93e5f4c937 across 17 files. Audit b0b241d2c43d6e05f511f873f42c92d494b1c8c27c55c7fa4b1df879724645da. Signed rank receipts 4e8a333729f1fc98e6ece4a28f424d5a1224fee92d23cfde563190889db407ed.
+
+The CPU replay matched all 162,937 signed rewards. First occurrences included 72,089 supported statements, 4,636 contradictions and 86,192 unknowns. Another 20 mentions received the duplicate penalty. The explicit rule attenuated 286 positive terminal advantages. Applying the mean rule to the same sampled groups would have attenuated 42. Only the explicit trigger fired on 250 responses and only the mean trigger on 6. This comparison holds the observed samples fixed. It cannot recover a policy trained with the other rule. No visual verification, flip reward or development loader was used.

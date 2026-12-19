@@ -94,3 +94,7 @@ Verified 200 optimizer updates and 51,200 sampled responses. Mean training accur
 ## Check the supervised gate on fixed training responses · 2026-12-19T10:19:47Z
 
 This retrospective check follows inspection of the first 200 Qwen updates. The two trigger rules fired different numbers of times. For this prefix we now check the direction of credit as well. We will repeat the same calculation for each complete 600-update supervised stream. The 200-update observations overlap the complete Qwen stream. [Details](TASK-013_steplabel_control.md).
+
+## q9_steplabel_acl_v4 step=400 elapsed=0.807h · 2026-12-19T10:36:01Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 82.41%, with 5 invalid traces and 0 at the token limit. The ranks generated 6,010,493 tokens. Mean update time was 6.90 seconds. Highest policy allocation was 42.20 GiB. Status RUNNING. [Details](TASK-013_steplabel_control.md).
