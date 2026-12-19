@@ -35,3 +35,7 @@ All eight ranks will replay intact SFT logits and measure both edit directions a
 ## Register exact within-execution binary replay before scoring · 2026-12-19T22:29:04Z
 
 The first Qwen training replay stopped before it wrote any score file. Earlier binary log odds from a different process were not always equal to the live values. A guarded training-only check found the differences below on the same 2,387 training questions, with the same rank assignment, frozen adapter, feature records, binary prompts, batch budget and weights. Positive changes count changes in the predicate log odds > 0, including exact zeros. This diagnosis does not identify a specific kernel as the cause. [Details](TASK-015_esft_verifier_audit.md).
+
+## Start Qwen training reader measurements · 2026-12-19T22:29:38Z
+
+All eight ranks will replay intact SFT logits and measure both edit directions at 78,012 positions. The reader inputs are frozen. This stage has no access to held-out answer keys. Job d7_t015_reader_train_q9_paired began at 2026-12-19T22:29:36.214080+00:00.
