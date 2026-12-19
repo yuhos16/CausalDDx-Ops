@@ -280,3 +280,7 @@ MedGemma-4B with CausalDDx without flip produced 78,302 responses to 39,151 ques
 ## Run the registered intervention transfer · 2026-12-19T14:26:55Z
 
 Eight ranks started at 2026-12-19T14:26:53.289228+00:00. No target join is permitted until the transfer outputs are sealed. [Details](TASK-013_reciprocal.md).
+
+## Pair clinical outcomes for mg4_cvc_noflip_acl_v4 · 2026-12-19T14:27:24Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 2c24af5d61ad1adfcc53ae72deecd930e89443f373435bc32b5684cde0ff1da0. [Details](TASK-013_mg4_ablations.md).
