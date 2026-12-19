@@ -118,3 +118,7 @@ Eight ranks started at 2026-12-19T06:25:46.567466+00:00. The design digest is c5
 ## Collect dev decoding responses for mg4_sft · 2026-12-19T06:27:11Z
 
 Eight ranks started at 2026-12-19T06:27:09.595604+00:00. The design digest is c545c63ee3cbc181c22bf4d3e46af4617a1678172812507ed6b968518c95f675. The input split and policy are fixed before request generation. No test outcomes enter this process.
+
+## Collect dev decoding responses for mg4_outcome · 2026-12-19T06:28:32Z
+
+Eight ranks started at 2026-12-19T06:28:29.970369+00:00. The design digest is c545c63ee3cbc181c22bf4d3e46af4617a1678172812507ed6b968518c95f675. The input split and policy are fixed before request generation. No test outcomes enter this process.
