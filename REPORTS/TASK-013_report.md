@@ -520,3 +520,7 @@ Verified 592 optimizer updates and 151,552 sampled responses. Mean training accu
 ## q9_cvc_flip050_acl_v4 step=600 elapsed=1.670h · 2026-12-19T21:47:48Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 82.37%, with 8 invalid traces and 0 at the token limit. The ranks generated 9,614,941 tokens. Mean update time was 9.38 seconds. Highest policy allocation was 42.23 GiB. Status COMPLETED. [Details](TASK-013_hyperparam_sensitivity.md).
+
+## Start q9_cvc_flip050_acl_v4 clinical evaluation · 2026-12-19T21:48:02Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-013_hyperparam_sensitivity.md).
