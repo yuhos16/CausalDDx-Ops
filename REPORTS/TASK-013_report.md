@@ -560,3 +560,7 @@ The horizon analysis covers 12 policies with 395 original structured responses e
 ## Measure horizon text interventions · 2026-12-19T22:07:28Z
 
 Eight rank workers are processing 1,580 original responses under the 70-hour guard d7_t013_faith_horizon_text. The preselected design is ceedbfac6a78b601bf14a50f0db12cefdcb18a1ea6322f5f39709c4eb6015d39. Each rank checks the source, policy identity, and prompt token count before continuing. All earlier records remain frozen. [Details](TASK-013_horizon.md).
+
+## Verify horizon text commitments · 2026-12-19T22:10:33Z
+
+All 32 shards matched the source observations and planned edits. The SHA-256 receipt is 159b5c2e3333535f939d3d1d608644561b06aaedcf548bdbb53d0f4ab6de568e. Each case remains in the archive, including those without eligible edits. [Details](TASK-013_horizon.md).
