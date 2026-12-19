@@ -19,3 +19,7 @@ Both intervention paths cover twelve fixed policies with 395 source cases per po
 ## Match the realized visual perturbation on training cases · 2026-12-19T05:08:53Z
 
 The global linear control adds the same vector to every projected visual token. Its direction is the unit vector from the average negative training representation to the average positive one. Each image contributes its mean token vector once. Check all 341 paired Derm7pt and 1,968 SkinCon training IDs against the locked training corpus. Seven checklist and 38 seen SkinCon findings use the full explicit annotations on those training IDs, matching the original editor. [Details](TASK-012_stage1_vs_linear_steering.md).
+
+## Lock global amplitudes before the paired audit · 2026-12-19T05:10:33Z
+
+All 110 concept amplitudes were set on training representations. The ratio is realized linear RMS divided by realized FiLM RMS on the same training examples. It can differ from one after rounding. Both models keep their exact gallery and frozen classifier identities. Calibration SHA-256 a5d657b498d4ec2ae7ab86b0d258081225ff996fd170bfaff2ea821a782283b1. [Details](TASK-012_stage1_vs_linear_steering.md).
