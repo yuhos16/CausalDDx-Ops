@@ -440,3 +440,7 @@ We checked 4 comparisons and 76 paired differences on the registered subsets. Th
 ## Compare matched component effects across the two fitted models · 2026-12-19T18:20:23Z
 
 Across the 52 clinical comparisons, both backbones showed adjusted evidence in the positive direction for 0 comparisons and in the negative direction for 3. The signs differed among 2 comparisons with adjusted evidence in both. Qwen alone met the threshold in 2, MedGemma alone in 11, and neither met it in 34. A test passing on only one model does not establish that its effect differs from the other model. Both models are fixed at one common training seed. [Details](TASK-013_mg4_ablations.md).
+
+## q9_cvc_beta050_acl_v4 step=3 elapsed=0.070h · 2026-12-19T18:21:00Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 80.60%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,404 tokens. Mean update time was 14.97 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-013_hyperparam_sensitivity.md).

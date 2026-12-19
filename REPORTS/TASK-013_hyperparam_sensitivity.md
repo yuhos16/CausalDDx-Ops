@@ -3,3 +3,11 @@
 ## Start q9_cvc_beta050_acl_v4 · 2026-12-19T18:16:06Z
 
 The 70-hour guard registered q9_cvc_beta050_acl_v4 at 2026-12-19T18:16:04.503132+00:00 with registered training source 26820b43d36cb2bce69da0aedadb86e124ba86f2. The launch revision is daa994e98ed83987e63e9e44beded023e0d9b84d. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.5 and flip coefficient 0.25 where enabled. This comparison changes run, step_beta in the full training command.
+
+## q9_cvc_beta050_acl_v4 step=3 elapsed=0.070h · 2026-12-19T18:21:00Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 80.60%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,404 tokens. Mean update time was 14.97 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter 5228ac8dcd0f9e3252f1b1255c3a080767697fc3cdb58375043139ae96859247. Snapshot 4254534df5287d5d587d7f9ccb55807a008eedae49cd06a3989fde5602332abc across 17 files. Audit a55d4f9fca8a90adf1275d52acfb9f90f690898a6db36f1730f94e964fcd332d. Signed rank receipts 395964afa8e8d27f0d79b9a1f9fa97b804b538d5dad75c633b93e6ab5f16a909.
+
+The screened development monitor reproduced 89.13% positive F1 and 90.80% specificity on SkinCon. The checklist values were 42.49% and 96.88%. The endpoint remains step 600. The audited training log has 619 flip-eligible responses and 105 attenuated responses.
