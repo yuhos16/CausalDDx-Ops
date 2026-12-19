@@ -51,3 +51,7 @@ Both families completed 78,012 training questions each. The two fresh intact SFT
 ## Start Qwen held-out reader measurements · 2026-12-19T23:08:58Z
 
 All eight ranks will replay intact SFT logits and measure both edit directions at 34,380 positions. The reader inputs are frozen. This stage has no access to held-out answer keys. Job d7_t015_reader_test_q9 began at 2026-12-19T23:08:56.846964+00:00.
+
+## Start MedGemma held-out reader measurements · 2026-12-19T23:18:14Z
+
+All eight ranks will replay intact SFT logits and measure both edit directions at 34,380 positions. The reader inputs are frozen. This stage has no access to held-out answer keys. Job d7_t015_reader_test_mg4 began at 2026-12-19T23:18:11.357832+00:00.
