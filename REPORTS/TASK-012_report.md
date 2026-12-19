@@ -15,3 +15,7 @@ Eight ranks started at 2026-12-19T05:02:16.746094+00:00. The text-only edits are
 ## Compare polarity inversion and visual edits and audit signed factual claims · 2026-12-19T05:08:33Z
 
 Both intervention paths cover twelve fixed policies with 395 source cases per policy. All 4,740 source decisions were checked against the original scoring archive. The two seals cover 192 independent files. A separate 18-policy replay covers 7,110 structured first answers with the same phrase-matching rule. The ledger adds only the twelve clinical continuations using the original observation tags. The changes under intervention have no corresponding new patient labels. [Details](TASK-012_faithfulness_audit.md).
+
+## Match the realized visual perturbation on training cases · 2026-12-19T05:08:53Z
+
+The global linear control adds the same vector to every projected visual token. Its direction is the unit vector from the average negative training representation to the average positive one. Each image contributes its mean token vector once. Check all 341 paired Derm7pt and 1,968 SkinCon training IDs against the locked training corpus. Seven checklist and 38 seen SkinCon findings use the full explicit annotations on those training IDs, matching the original editor. [Details](TASK-012_stage1_vs_linear_steering.md).
