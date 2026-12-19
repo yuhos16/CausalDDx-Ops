@@ -55,3 +55,7 @@ Both policies use identical test features, sign choices, readout coefficients, p
 ## Score identical visual tensors with the assigned decoders · 2026-12-19T05:47:48Z
 
 Eight ranks started at 2026-12-19T05:47:43.951095+00:00. Each worker checks the input hash both before and after every receiving adapter. Completed receipts are immutable and incomplete ranks can replay the original assignment. [Details](TASK-012_faithfulness_audit.md).
+
+## Audit eight-card utilization through 2026-12-19T05:56Z · 2026-12-19T05:56:31Z
+
+On all eight cards the latest time-weighted hour spans 77.06–80.29% utilization. The longest sampled interval continuously below 70% on any card was 244.49 s. The lowest complete rolling hour since TASK-012 monitoring began was 76.79%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 0.00 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-012_gpu.md).
