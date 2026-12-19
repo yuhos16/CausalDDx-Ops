@@ -118,3 +118,7 @@ Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy w
 ## mg4_steplabel_acl_v4 step=200 elapsed=0.388h · 2026-12-19T11:22:44Z
 
 Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 76.57%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,094,430 tokens. Mean update time was 6.41 seconds. Highest policy allocation was 32.63 GiB. Status RUNNING. [Details](TASK-013_steplabel_control.md).
+
+## mg4_steplabel_acl_v4 step=400 elapsed=0.737h · 2026-12-19T11:43:42Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 77.91%, with 5 invalid traces and 0 at the token limit. The ranks generated 6,164,550 tokens. Mean update time was 6.34 seconds. Highest policy allocation was 32.63 GiB. Status RUNNING. [Details](TASK-013_steplabel_control.md).
