@@ -95,3 +95,140 @@ For each measure the same draw supplies all six policies. A positive difference 
 | mg4 | SkinCon | Specificity | 1800 | +3.09 | +3.08 [+2.80, +3.36] |
 
 All intervals use 10,000 paired draws with seed 2027. No adjustment applies to these exploratory checks. Inclusion is fixed from image IDs and the archived input reviews. Patient independence cannot be verified. The primary result receipt is 0d44aad8738faed17603e0e04c1bd4766c86b84cbab23c0696a433b28c330ede. The restricted replay is 2c9d88542492d347f150ef6780feb4b22037b5cb9927557276cd6ef8bb1d93b8. Two passes reproduced the same values. No leaderboard rows or evaluation settings changed.
+
+## Compare fixed verification decisions under the archived development screen · 2026-12-19T04:52:56Z
+
+The historical development screen left Qwen decisions identical. On MedGemma, replacing the archived flip weight of 0.5 by its previously recorded screened value of zero changed 9 of 4,460 official verification decisions. That rescued 3 wrong answers and lost 4 correct ones. These are decisions pooled across two temperatures and the admitted budgets. The same cases recur. No labels enter the weight choice and no weights were fitted during this replay.
+
+### Fixed decisions
+
+Temperatures refer to 16 draws and the CausalDDx voter. The screened variant uses the earlier development screen. Candidate verification and the prior are held fixed across both versions of the blind vote. A row of 342 diagnoses applies the historical conservative Derm7pt image exclusions to all six rules. Rates are percentages.
+
+| Family | Updates | Panel | Cases | Rule | BAcc | Mel. sens. | Accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9 | 600 | Derm7pt | 395 | Prior | 58.28 | 66.34 | — |
+| q9 | 600 | Derm7pt | 395 | Hypothesis | 59.21 | 64.36 | — |
+| q9 | 600 | Derm7pt | 395 | T0.8 | 58.26 | 62.38 | — |
+| q9 | 600 | Derm7pt | 395 | T1.1 | 59.22 | 61.39 | — |
+| q9 | 600 | Derm7pt | 395 | Screened T0.8 | 58.26 | 62.38 | — |
+| q9 | 600 | Derm7pt | 395 | Screened T1.1 | 59.22 | 61.39 | — |
+| q9 | 600 | Derm7pt | 342 | Prior | 59.85 | 67.78 | — |
+| q9 | 600 | Derm7pt | 342 | Hypothesis | 60.87 | 65.56 | — |
+| q9 | 600 | Derm7pt | 342 | T0.8 | 59.48 | 64.44 | — |
+| q9 | 600 | Derm7pt | 342 | T1.1 | 60.51 | 63.33 | — |
+| q9 | 600 | Derm7pt | 342 | Screened T0.8 | 59.48 | 64.44 | — |
+| q9 | 600 | Derm7pt | 342 | Screened T1.1 | 60.51 | 63.33 | — |
+| q9 | 600 | MedThinkVQA | 720 | Prior | — | — | 40.00 |
+| q9 | 600 | MedThinkVQA | 720 | Hypothesis | — | — | 39.86 |
+| q9 | 600 | MedThinkVQA | 720 | T0.8 | — | — | 44.86 |
+| q9 | 600 | MedThinkVQA | 720 | T1.1 | — | — | 45.28 |
+| q9 | 600 | MedThinkVQA | 720 | Screened T0.8 | — | — | 44.86 |
+| q9 | 600 | MedThinkVQA | 720 | Screened T1.1 | — | — | 45.28 |
+| mg4 | 600 | Derm7pt | 395 | Prior | 45.82 | 74.26 | — |
+| mg4 | 600 | Derm7pt | 395 | Hypothesis | 45.82 | 74.26 | — |
+| mg4 | 600 | Derm7pt | 395 | T0.8 | 59.38 | 57.43 | — |
+| mg4 | 600 | Derm7pt | 395 | T1.1 | 57.42 | 57.43 | — |
+| mg4 | 600 | Derm7pt | 395 | Screened T0.8 | 59.38 | 57.43 | — |
+| mg4 | 600 | Derm7pt | 395 | Screened T1.1 | 57.42 | 57.43 | — |
+| mg4 | 600 | Derm7pt | 342 | Prior | 44.80 | 73.33 | — |
+| mg4 | 600 | Derm7pt | 342 | Hypothesis | 44.80 | 73.33 | — |
+| mg4 | 600 | Derm7pt | 342 | T0.8 | 59.53 | 56.67 | — |
+| mg4 | 600 | Derm7pt | 342 | T1.1 | 57.30 | 56.67 | — |
+| mg4 | 600 | Derm7pt | 342 | Screened T0.8 | 59.53 | 56.67 | — |
+| mg4 | 600 | Derm7pt | 342 | Screened T1.1 | 57.30 | 56.67 | — |
+| mg4 | 600 | MedThinkVQA | 720 | Prior | — | — | 41.67 |
+| mg4 | 600 | MedThinkVQA | 720 | Hypothesis | — | — | 41.67 |
+| mg4 | 600 | MedThinkVQA | 720 | T0.8 | — | — | 44.72 |
+| mg4 | 600 | MedThinkVQA | 720 | T1.1 | — | — | 44.44 |
+| mg4 | 600 | MedThinkVQA | 720 | Screened T0.8 | — | — | 44.86 |
+| mg4 | 600 | MedThinkVQA | 720 | Screened T1.1 | — | — | 44.44 |
+| mg4 | 1200 | Derm7pt | 395 | Prior | 43.72 | 71.29 | — |
+| mg4 | 1200 | Derm7pt | 395 | Hypothesis | 44.22 | 71.29 | — |
+| mg4 | 1200 | Derm7pt | 395 | T0.8 | 55.63 | 56.44 | — |
+| mg4 | 1200 | Derm7pt | 395 | T1.1 | 55.73 | 57.43 | — |
+| mg4 | 1200 | Derm7pt | 395 | Screened T0.8 | 55.63 | 56.44 | — |
+| mg4 | 1200 | Derm7pt | 395 | Screened T1.1 | 55.73 | 57.43 | — |
+| mg4 | 1200 | Derm7pt | 342 | Prior | 42.72 | 70.00 | — |
+| mg4 | 1200 | Derm7pt | 342 | Hypothesis | 43.26 | 70.00 | — |
+| mg4 | 1200 | Derm7pt | 342 | T0.8 | 55.17 | 55.56 | — |
+| mg4 | 1200 | Derm7pt | 342 | T1.1 | 55.28 | 56.67 | — |
+| mg4 | 1200 | Derm7pt | 342 | Screened T0.8 | 55.17 | 55.56 | — |
+| mg4 | 1200 | Derm7pt | 342 | Screened T1.1 | 55.28 | 56.67 | — |
+| mg4 | 1200 | MedThinkVQA | 720 | Prior | — | — | 41.25 |
+| mg4 | 1200 | MedThinkVQA | 720 | Hypothesis | — | — | 41.25 |
+| mg4 | 1200 | MedThinkVQA | 720 | T0.8 | — | — | 44.17 |
+| mg4 | 1200 | MedThinkVQA | 720 | T1.1 | — | — | 43.19 |
+| mg4 | 1200 | MedThinkVQA | 720 | Screened T0.8 | — | — | 44.17 |
+| mg4 | 1200 | MedThinkVQA | 720 | Screened T1.1 | — | — | 42.92 |
+
+### Paired contrasts
+
+Gains subtract the named comparator. Rescue and harm count transitions into and out of a correct answer. Changed also counts wrong-to-wrong switches. Paired 95% intervals are in percentage points. The two Derm7pt samples overlap.
+
+| Family | Updates | Panel | Cases | Difference | Rescue | Harm | Changed | BAcc | Mel. sens. | Accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9 | 600 | Derm7pt | 395 | Hypothesis minus Prior | 4 | 2 | 9 | +0.93 [-0.61, +3.33] | -1.98 [-4.95, +0.00] | — |
+| q9 | 600 | Derm7pt | 395 | Hypothesis minus T0.8 | 10 | 20 | 35 | +0.95 [-3.98, +5.74] | +1.98 [-1.98, +5.94] | — |
+| q9 | 600 | Derm7pt | 395 | Hypothesis minus T1.1 | 11 | 20 | 36 | -0.01 [-5.47, +5.25] | +2.97 [-0.99, +6.93] | — |
+| q9 | 600 | Derm7pt | 395 | Hypothesis minus Screened T0.8 | 10 | 20 | 35 | +0.95 [-3.98, +5.74] | +1.98 [-1.98, +5.94] | — |
+| q9 | 600 | Derm7pt | 395 | Hypothesis minus Screened T1.1 | 11 | 20 | 36 | -0.01 [-5.47, +5.25] | +2.97 [-0.99, +6.93] | — |
+| q9 | 600 | Derm7pt | 395 | Screened T0.8 minus T0.8 | 0 | 0 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | — |
+| q9 | 600 | Derm7pt | 395 | Screened T1.1 minus T1.1 | 0 | 0 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | — |
+| q9 | 600 | Derm7pt | 342 | Hypothesis minus Prior | 3 | 2 | 8 | +1.02 [-0.78, +3.75] | -2.22 [-5.56, +0.00] | — |
+| q9 | 600 | Derm7pt | 342 | Hypothesis minus T0.8 | 9 | 17 | 31 | +1.39 [-3.98, +6.54] | +1.11 [-2.22, +5.56] | — |
+| q9 | 600 | Derm7pt | 342 | Hypothesis minus T1.1 | 10 | 18 | 33 | +0.37 [-5.44, +5.92] | +2.22 [-2.22, +6.67] | — |
+| q9 | 600 | Derm7pt | 342 | Hypothesis minus Screened T0.8 | 9 | 17 | 31 | +1.39 [-3.98, +6.54] | +1.11 [-2.22, +5.56] | — |
+| q9 | 600 | Derm7pt | 342 | Hypothesis minus Screened T1.1 | 10 | 18 | 33 | +0.37 [-5.44, +5.92] | +2.22 [-2.22, +6.67] | — |
+| q9 | 600 | Derm7pt | 342 | Screened T0.8 minus T0.8 | 0 | 0 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | — |
+| q9 | 600 | Derm7pt | 342 | Screened T1.1 minus T1.1 | 0 | 0 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | — |
+| q9 | 600 | MedThinkVQA | 720 | Hypothesis minus Prior | 5 | 6 | 17 | — | — | -0.14 [-1.11, +0.69] |
+| q9 | 600 | MedThinkVQA | 720 | Hypothesis minus T0.8 | 30 | 66 | 178 | — | — | -5.00 [-7.50, -2.50] |
+| q9 | 600 | MedThinkVQA | 720 | Hypothesis minus T1.1 | 27 | 66 | 171 | — | — | -5.42 [-7.92, -2.92] |
+| q9 | 600 | MedThinkVQA | 720 | Hypothesis minus Screened T0.8 | 30 | 66 | 178 | — | — | -5.00 [-7.50, -2.50] |
+| q9 | 600 | MedThinkVQA | 720 | Hypothesis minus Screened T1.1 | 27 | 66 | 171 | — | — | -5.42 [-7.92, -2.92] |
+| q9 | 600 | MedThinkVQA | 720 | Screened T0.8 minus T0.8 | 0 | 0 | 0 | — | — | +0.00 [+0.00, +0.00] |
+| q9 | 600 | MedThinkVQA | 720 | Screened T1.1 minus T1.1 | 0 | 0 | 0 | — | — | +0.00 [+0.00, +0.00] |
+| mg4 | 600 | Derm7pt | 395 | Hypothesis minus Prior | 0 | 0 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | — |
+| mg4 | 600 | Derm7pt | 395 | Hypothesis minus T0.8 | 28 | 116 | 160 | -13.57 [-21.25, -6.02] | +16.83 [+8.91, +25.74] | — |
+| mg4 | 600 | Derm7pt | 395 | Hypothesis minus T1.1 | 30 | 116 | 163 | -11.61 [-19.26, -4.15] | +16.83 [+8.91, +25.74] | — |
+| mg4 | 600 | Derm7pt | 395 | Hypothesis minus Screened T0.8 | 28 | 116 | 161 | -13.57 [-21.25, -6.02] | +16.83 [+8.91, +25.74] | — |
+| mg4 | 600 | Derm7pt | 395 | Hypothesis minus Screened T1.1 | 30 | 116 | 163 | -11.61 [-19.26, -4.15] | +16.83 [+8.91, +25.74] | — |
+| mg4 | 600 | Derm7pt | 395 | Screened T0.8 minus T0.8 | 0 | 0 | 1 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | — |
+| mg4 | 600 | Derm7pt | 395 | Screened T1.1 minus T1.1 | 0 | 0 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | — |
+| mg4 | 600 | Derm7pt | 342 | Hypothesis minus Prior | 0 | 0 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | — |
+| mg4 | 600 | Derm7pt | 342 | Hypothesis minus T0.8 | 24 | 100 | 137 | -14.72 [-22.77, -7.07] | +16.67 [+7.78, +25.56] | — |
+| mg4 | 600 | Derm7pt | 342 | Hypothesis minus T1.1 | 26 | 100 | 140 | -12.50 [-20.48, -4.85] | +16.67 [+7.78, +25.56] | — |
+| mg4 | 600 | Derm7pt | 342 | Hypothesis minus Screened T0.8 | 24 | 100 | 138 | -14.72 [-22.77, -7.07] | +16.67 [+7.78, +25.56] | — |
+| mg4 | 600 | Derm7pt | 342 | Hypothesis minus Screened T1.1 | 26 | 100 | 140 | -12.50 [-20.48, -4.85] | +16.67 [+7.78, +25.56] | — |
+| mg4 | 600 | Derm7pt | 342 | Screened T0.8 minus T0.8 | 0 | 0 | 1 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | — |
+| mg4 | 600 | Derm7pt | 342 | Screened T1.1 minus T1.1 | 0 | 0 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | — |
+| mg4 | 600 | MedThinkVQA | 720 | Hypothesis minus Prior | 0 | 0 | 0 | — | — | +0.00 [+0.00, +0.00] |
+| mg4 | 600 | MedThinkVQA | 720 | Hypothesis minus T0.8 | 54 | 76 | 208 | — | — | -3.06 [-6.11, +0.00] |
+| mg4 | 600 | MedThinkVQA | 720 | Hypothesis minus T1.1 | 55 | 75 | 206 | — | — | -2.78 [-5.83, +0.28] |
+| mg4 | 600 | MedThinkVQA | 720 | Hypothesis minus Screened T0.8 | 53 | 76 | 207 | — | — | -3.19 [-6.11, -0.27] |
+| mg4 | 600 | MedThinkVQA | 720 | Hypothesis minus Screened T1.1 | 56 | 76 | 207 | — | — | -2.78 [-5.83, +0.28] |
+| mg4 | 600 | MedThinkVQA | 720 | Screened T0.8 minus T0.8 | 1 | 0 | 1 | — | — | +0.14 [+0.00, +0.42] |
+| mg4 | 600 | MedThinkVQA | 720 | Screened T1.1 minus T1.1 | 1 | 1 | 3 | — | — | +0.00 [-0.42, +0.42] |
+| mg4 | 1200 | Derm7pt | 395 | Hypothesis minus Prior | 1 | 0 | 2 | +0.50 [+0.00, +1.50] | +0.00 [+0.00, +0.00] | — |
+| mg4 | 1200 | Derm7pt | 395 | Hypothesis minus T0.8 | 30 | 122 | 170 | -11.41 [-19.19, -3.97] | +14.85 [+6.93, +22.77] | — |
+| mg4 | 1200 | Derm7pt | 395 | Hypothesis minus T1.1 | 30 | 122 | 169 | -11.51 [-19.26, -3.99] | +13.86 [+4.95, +22.77] | — |
+| mg4 | 1200 | Derm7pt | 395 | Hypothesis minus Screened T0.8 | 30 | 122 | 170 | -11.41 [-19.19, -3.97] | +14.85 [+6.93, +22.77] | — |
+| mg4 | 1200 | Derm7pt | 395 | Hypothesis minus Screened T1.1 | 30 | 122 | 169 | -11.51 [-19.26, -3.99] | +13.86 [+4.95, +22.77] | — |
+| mg4 | 1200 | Derm7pt | 395 | Screened T0.8 minus T0.8 | 0 | 0 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | — |
+| mg4 | 1200 | Derm7pt | 395 | Screened T1.1 minus T1.1 | 0 | 0 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | — |
+| mg4 | 1200 | Derm7pt | 342 | Hypothesis minus Prior | 1 | 0 | 2 | +0.54 [+0.00, +1.62] | +0.00 [+0.00, +0.00] | — |
+| mg4 | 1200 | Derm7pt | 342 | Hypothesis minus T0.8 | 26 | 103 | 144 | -11.91 [-19.88, -4.36] | +14.44 [+5.56, +23.33] | — |
+| mg4 | 1200 | Derm7pt | 342 | Hypothesis minus T1.1 | 26 | 103 | 143 | -12.03 [-19.96, -4.50] | +13.33 [+4.44, +23.33] | — |
+| mg4 | 1200 | Derm7pt | 342 | Hypothesis minus Screened T0.8 | 26 | 103 | 144 | -11.91 [-19.88, -4.36] | +14.44 [+5.56, +23.33] | — |
+| mg4 | 1200 | Derm7pt | 342 | Hypothesis minus Screened T1.1 | 26 | 103 | 143 | -12.03 [-19.96, -4.50] | +13.33 [+4.44, +23.33] | — |
+| mg4 | 1200 | Derm7pt | 342 | Screened T0.8 minus T0.8 | 0 | 0 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | — |
+| mg4 | 1200 | Derm7pt | 342 | Screened T1.1 minus T1.1 | 0 | 0 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | — |
+| mg4 | 1200 | MedThinkVQA | 720 | Hypothesis minus Prior | 3 | 3 | 7 | — | — | +0.00 [-0.69, +0.69] |
+| mg4 | 1200 | MedThinkVQA | 720 | Hypothesis minus T0.8 | 59 | 80 | 207 | — | — | -2.92 [-6.11, +0.28] |
+| mg4 | 1200 | MedThinkVQA | 720 | Hypothesis minus T1.1 | 61 | 75 | 208 | — | — | -1.94 [-5.14, +1.25] |
+| mg4 | 1200 | MedThinkVQA | 720 | Hypothesis minus Screened T0.8 | 60 | 81 | 209 | — | — | -2.92 [-6.11, +0.28] |
+| mg4 | 1200 | MedThinkVQA | 720 | Hypothesis minus Screened T1.1 | 63 | 75 | 210 | — | — | -1.67 [-4.86, +1.53] |
+| mg4 | 1200 | MedThinkVQA | 720 | Screened T0.8 minus T0.8 | 1 | 1 | 2 | — | — | +0.00 [-0.42, +0.42] |
+| mg4 | 1200 | MedThinkVQA | 720 | Screened T1.1 minus T1.1 | 0 | 2 | 2 | — | — | -0.28 [-0.69, +0.00] |
+
+All intervals use 10,000 paired draws with seed 2027. No adjustment applies to these exploratory checks. Inclusion is fixed from image IDs and the archived input reviews. Patient independence cannot be verified. The primary result receipt is 6b091856ac3f91bf82a490188f8a1d96eedecebfe9f9478c509194e093eabe12. The restricted replay is 20fd6bb335346950b9f8bb3c6d69bd947dd7e208d4c3ff0b3052f76bf592f2d6. Two passes reproduced the same values. No leaderboard rows or evaluation settings changed.

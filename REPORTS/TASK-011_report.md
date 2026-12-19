@@ -523,3 +523,7 @@ Among 395 cases, accuracy was 70.63% for greedy, 46.84% for the prior and 47.09%
 ## MedGemma-4B at 1200 updates on MedThinkVQA · 2026-12-19T04:51:39Z
 
 Among 720 cases, accuracy was 44.58% for greedy, 41.25% for the prior and 41.25% for hypothesis verification. Compared with prior alone, verification rescued 3 cases and harmed 3. Its accuracy difference from standard blind verification at 16 draws was -2.92 [-6.11, +0.28] pp. [Details](TASK-011_differential_mg4_1200.md).
+
+## Compare fixed verification decisions under the archived development screen · 2026-12-19T04:52:56Z
+
+The historical development screen left Qwen decisions identical. On MedGemma, replacing the archived flip weight of 0.5 by its previously recorded screened value of zero changed 9 of 4,460 official verification decisions. That rescued 3 wrong answers and lost 4 correct ones. These are decisions pooled across two temperatures and the admitted budgets. The same cases recur. No labels enter the weight choice and no weights were fitted during this replay. [Details](TASK-011_robustness.md).
