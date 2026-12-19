@@ -74,3 +74,7 @@ Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy w
 ## Register the publication inputs and independent rendering checks · 2026-12-19T09:51:41Z
 
 The final release will retain the original 600-update policies, use both backbones and keep every first response. Three main tables, eleven supporting tables and five figures have fixed layouts. We will also supply a six-equation method fragment. Code revision ea8beedbef2980ef429fdbec1f9a6b70f344400c. Writing charter 39eeb8cad7e1c6c72039ae71310f6231d33bdafe1cc07a7a5ec37a3ce0c554d7. [Details](TASK-013_camera_ready_v2_manifest.md).
+
+## Preserve the clinical denominators and register prior image exclusions · 2026-12-19T09:55:42Z
+
+We will check all 12 registered clinical contrasts and the two historical CausalDDx minus Outcome-GRPO contrasts on previously frozen input subsets. The seven new policies have no test responses at registration. The two historical contrasts are retrospective and were already known. This supplement cannot change the primary denominators, selection or leaderboard. [Details](TASK-013_exposure.md).
