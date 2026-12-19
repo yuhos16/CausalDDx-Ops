@@ -568,3 +568,7 @@ All 32 shards matched the source observations and planned edits. The SHA-256 rec
 ## Estimate observed training horizons on fixed answers · 2026-12-19T22:11:23Z
 
 This section reports observed training horizons on 395 fixed lesion queries per policy. We verified 14 registered paired contrasts using 10,000 class-stratified lesion draws and reproduced every estimate in a second CPU pass with a different thread count. We retain the 600-update method at both weights 0.25. The summary SHA-256 is 9b5fedde71d21f1254ee0e2f1b1fba29bc18635b75048b14bf1e45f81aa86a96. [Details](TASK-013_horizon.md).
+
+## Check image exclusions for both fixed Qwen weight variations · 2026-12-19T22:12:18Z
+
+We checked 4 comparisons and 76 paired differences on the registered subsets. The original and screened estimates use fixed structured first answers. No model, threshold or test cohort has changed. [Details](TASK-013_exposure.md).
