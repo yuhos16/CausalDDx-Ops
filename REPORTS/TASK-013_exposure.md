@@ -87,3 +87,107 @@ The full and restricted differences are in percentage points. The two policy col
 | Fitzpatrick17k | Reviewed | BAcc | 2753 | 2753 | -0.23 [-1.28, +0.78] | 76.47 | 76.66 | -0.18 [-1.26, +0.88] | 0 | 0 |
 
 The DDI V–VI subgroup is unchanged by this review. Sensitivity refers to melanoma on Derm7pt and malignant lesions on DDI. Analysis SHA-256 027ac8f90807d7035fc9fdba7005735631ba164603675bedf30ca45e1ceb313c. Guard 419fdcd117e697e3151fd30b95cbe380dd3a9c64b3f24a71a654ba7d08ce65a8.
+
+## Check image exclusions for both supervised step controls · 2026-12-19T12:34:06Z
+
+We checked 4 comparisons and 76 paired differences on the registered subsets. The original and screened estimates use fixed structured first answers. No model, threshold or test cohort has changed.
+
+The full and restricted differences are in percentage points. The two policy columns give restricted levels in percent. The final two columns count restricted invalid decisions. N counts questions and clusters count bootstrap units. All differences use left minus right with 10,000 paired draws.
+
+### q9_steplabel_acl_v4 minus q9_cvc_acl_v4
+
+| Panel | Exclusion | Metric | N | Clusters | Full difference [95% CI] | Left | Right | Restricted difference [95% CI] | Invalid left | Invalid right |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Diagnosis | Frozen train | BAcc | 386 | 386 | -1.98 [-5.07, +1.33] | 58.51 | 60.50 | -2.00 [-5.14, +1.48] | 0 | 0 |
+| Diagnosis | Frozen train | Sens. | 386 | 386 | +0.99 [+0.00, +2.97] | 62.63 | 61.62 | +1.01 [+0.00, +3.03] | 0 | 0 |
+| Diagnosis | Conservative | BAcc | 342 | 342 | -1.98 [-5.07, +1.33] | 59.35 | 61.44 | -2.09 [-5.40, +1.59] | 0 | 0 |
+| Diagnosis | Conservative | Sens. | 342 | 342 | +0.99 [+0.00, +2.97] | 65.56 | 64.44 | +1.11 [+0.00, +3.33] | 0 | 0 |
+| Diagnosis | Single-view exclusion | BAcc | 393 | 393 | -1.98 [-5.07, +1.33] | 58.65 | 60.71 | -2.06 [-5.15, +1.25] | 0 | 0 |
+| Diagnosis | Single-view exclusion | Sens. | 393 | 393 | +0.99 [+0.00, +2.97] | 64.00 | 63.00 | +1.00 [+0.00, +3.00] | 0 | 0 |
+| Checklist | Frozen train | Pos F1 | 2702 | 386 | +2.46 [-0.34, +5.37] | 60.19 | 57.74 | +2.45 [-0.41, +5.46] | 0 | 0 |
+| Checklist | Frozen train | Spec. | 2702 | 386 | -4.31 [-5.47, -3.20] | 89.09 | 93.45 | -4.37 [-5.52, -3.25] | 0 | 0 |
+| Checklist | Conservative | Pos F1 | 2394 | 342 | +2.46 [-0.34, +5.37] | 60.09 | 58.61 | +1.48 [-1.42, +4.49] | 0 | 0 |
+| Checklist | Conservative | Spec. | 2394 | 342 | -4.31 [-5.47, -3.20] | 89.10 | 93.43 | -4.33 [-5.59, -3.12] | 0 | 0 |
+| Checklist | Single-view exclusion | Pos F1 | 2751 | 393 | +2.46 [-0.34, +5.37] | 60.14 | 57.78 | +2.36 [-0.48, +5.26] | 0 | 0 |
+| Checklist | Single-view exclusion | Spec. | 2751 | 393 | -4.31 [-5.47, -3.20] | 89.05 | 93.38 | -4.33 [-5.49, -3.22] | 0 | 0 |
+| SkinCon | Reviewed | Pos F1 | 28896 | 600 | +0.32 [-0.13, +0.77] | 63.09 | 62.57 | +0.52 [+0.07, +0.99] | 0 | 0 |
+| SkinCon | Reviewed | Spec. | 28896 | 600 | +0.14 [+0.04, +0.23] | 94.54 | 94.37 | +0.17 [+0.08, +0.27] | 0 | 0 |
+| SkinCon unseen | Reviewed | Pos F1 | 6020 | 600 | -0.06 [-2.68, +2.45] | 28.82 | 28.41 | +0.41 [-2.22, +3.10] | 0 | 0 |
+| SkinCon seen | Reviewed | Pos F1 | 22876 | 600 | +0.28 [-0.18, +0.73] | 65.73 | 65.27 | +0.46 [+0.01, +0.94] | 0 | 0 |
+| DDI | Reviewed | BAcc | 654 | 654 | -2.58 [-5.48, +0.36] | 62.49 | 65.08 | -2.59 [-5.50, +0.35] | 0 | 0 |
+| DDI V–VI | Reviewed | Sens. | 207 | 207 | -2.08 [-14.29, +10.20] | 47.92 | 50.00 | -2.08 [-14.29, +10.20] | 0 | 0 |
+| Fitzpatrick17k | Reviewed | BAcc | 2753 | 2753 | -0.80 [-1.81, +0.23] | 77.96 | 78.47 | -0.51 [-1.52, +0.52] | 0 | 0 |
+
+### q9_steplabel_acl_v4 minus q9_outcome_acl_v2
+
+| Panel | Exclusion | Metric | N | Clusters | Full difference [95% CI] | Left | Right | Restricted difference [95% CI] | Invalid left | Invalid right |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Diagnosis | Frozen train | BAcc | 386 | 386 | +1.56 [-1.52, +4.96] | 58.51 | 57.40 | +1.11 [-1.93, +4.48] | 0 | 1 |
+| Diagnosis | Frozen train | Sens. | 386 | 386 | +2.97 [-0.99, +7.92] | 62.63 | 59.60 | +3.03 [-1.01, +8.08] | 0 | 1 |
+| Diagnosis | Conservative | BAcc | 342 | 342 | +1.56 [-1.52, +4.96] | 59.35 | 58.62 | +0.73 [-2.38, +4.31] | 0 | 1 |
+| Diagnosis | Conservative | Sens. | 342 | 342 | +2.97 [-0.99, +7.92] | 65.56 | 62.22 | +3.33 [-1.11, +8.89] | 0 | 1 |
+| Diagnosis | Single-view exclusion | BAcc | 393 | 393 | +1.56 [-1.52, +4.96] | 58.65 | 57.09 | +1.56 [-1.54, +5.05] | 0 | 1 |
+| Diagnosis | Single-view exclusion | Sens. | 393 | 393 | +2.97 [-0.99, +7.92] | 64.00 | 61.00 | +3.00 [-1.00, +8.00] | 0 | 1 |
+| Checklist | Frozen train | Pos F1 | 2702 | 386 | -1.76 [-3.77, +0.24] | 60.19 | 62.02 | -1.84 [-3.86, +0.20] | 0 | 0 |
+| Checklist | Frozen train | Spec. | 2702 | 386 | -0.10 [-0.92, +0.74] | 89.09 | 89.34 | -0.25 [-1.05, +0.55] | 0 | 0 |
+| Checklist | Conservative | Pos F1 | 2394 | 342 | -1.76 [-3.77, +0.24] | 60.09 | 62.20 | -2.11 [-4.31, +0.03] | 0 | 0 |
+| Checklist | Conservative | Spec. | 2394 | 342 | -0.10 [-0.92, +0.74] | 89.10 | 89.44 | -0.34 [-1.23, +0.55] | 0 | 0 |
+| Checklist | Single-view exclusion | Pos F1 | 2751 | 393 | -1.76 [-3.77, +0.24] | 60.14 | 61.91 | -1.77 [-3.78, +0.19] | 0 | 0 |
+| Checklist | Single-view exclusion | Spec. | 2751 | 393 | -0.10 [-0.92, +0.74] | 89.05 | 89.15 | -0.10 [-0.93, +0.73] | 0 | 0 |
+| SkinCon | Reviewed | Pos F1 | 28896 | 600 | +0.33 [+0.00, +0.64] | 63.09 | 62.78 | +0.31 [-0.03, +0.66] | 0 | 0 |
+| SkinCon | Reviewed | Spec. | 28896 | 600 | +0.08 [+0.01, +0.14] | 94.54 | 94.46 | +0.08 [+0.01, +0.15] | 0 | 0 |
+| SkinCon unseen | Reviewed | Pos F1 | 6020 | 600 | +0.67 [-1.17, +2.56] | 28.82 | 28.17 | +0.65 [-1.34, +2.71] | 0 | 0 |
+| SkinCon seen | Reviewed | Pos F1 | 22876 | 600 | +0.24 [-0.07, +0.55] | 65.73 | 65.50 | +0.23 [-0.09, +0.57] | 0 | 0 |
+| DDI | Reviewed | BAcc | 654 | 654 | -2.48 [-4.43, -0.70] | 62.49 | 64.97 | -2.48 [-4.42, -0.70] | 0 | 0 |
+| DDI V–VI | Reviewed | Sens. | 207 | 207 | -10.42 [-20.00, -2.22] | 47.92 | 58.33 | -10.42 [-20.00, -2.22] | 0 | 0 |
+| Fitzpatrick17k | Reviewed | BAcc | 2753 | 2753 | -0.20 [-0.90, +0.50] | 77.96 | 77.96 | +0.00 [-0.72, +0.71] | 0 | 0 |
+
+### mg4_steplabel_acl_v4 minus mg4_cvc_acl_v4
+
+| Panel | Exclusion | Metric | N | Clusters | Full difference [95% CI] | Left | Right | Restricted difference [95% CI] | Invalid left | Invalid right |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Diagnosis | Frozen train | BAcc | 386 | 386 | +1.83 [-3.76, +7.36] | 61.75 | 59.77 | +1.98 [-3.84, +7.63] | 0 | 0 |
+| Diagnosis | Frozen train | Sens. | 386 | 386 | -12.87 [-19.80, -6.93] | 43.43 | 56.57 | -13.13 [-20.20, -7.07] | 0 | 0 |
+| Diagnosis | Conservative | BAcc | 342 | 342 | +1.83 [-3.76, +7.36] | 62.22 | 59.96 | +2.26 [-4.06, +8.44] | 0 | 0 |
+| Diagnosis | Conservative | Sens. | 342 | 342 | -12.87 [-19.80, -6.93] | 43.33 | 56.67 | -13.33 [-20.00, -6.67] | 0 | 0 |
+| Diagnosis | Single-view exclusion | BAcc | 393 | 393 | +1.83 [-3.76, +7.36] | 61.61 | 59.73 | +1.88 [-3.73, +7.33] | 0 | 0 |
+| Diagnosis | Single-view exclusion | Sens. | 393 | 393 | -12.87 [-19.80, -6.93] | 45.00 | 58.00 | -13.00 [-20.00, -7.00] | 0 | 0 |
+| Checklist | Frozen train | Pos F1 | 2702 | 386 | -6.29 [-8.54, -4.04] | 45.87 | 51.90 | -6.03 [-8.35, -3.78] | 0 | 0 |
+| Checklist | Frozen train | Spec. | 2702 | 386 | +2.08 [+1.30, +2.90] | 94.69 | 92.56 | +2.13 [+1.34, +2.99] | 0 | 0 |
+| Checklist | Conservative | Pos F1 | 2394 | 342 | -6.29 [-8.54, -4.04] | 45.65 | 51.54 | -5.88 [-8.36, -3.43] | 0 | 0 |
+| Checklist | Conservative | Spec. | 2394 | 342 | +2.08 [+1.30, +2.90] | 94.61 | 92.42 | +2.19 [+1.36, +3.07] | 0 | 0 |
+| Checklist | Single-view exclusion | Pos F1 | 2751 | 393 | -6.29 [-8.54, -4.04] | 46.27 | 52.44 | -6.17 [-8.43, -3.91] | 0 | 0 |
+| Checklist | Single-view exclusion | Spec. | 2751 | 393 | +2.08 [+1.30, +2.90] | 94.74 | 92.65 | +2.09 [+1.32, +2.91] | 0 | 0 |
+| SkinCon | Reviewed | Pos F1 | 28896 | 600 | +11.30 [+10.45, +12.18] | 60.72 | 49.59 | +11.13 [+10.25, +12.00] | 0 | 0 |
+| SkinCon | Reviewed | Spec. | 28896 | 600 | +4.79 [+4.54, +5.05] | 93.97 | 89.24 | +4.74 [+4.46, +5.00] | 0 | 0 |
+| SkinCon unseen | Reviewed | Pos F1 | 6020 | 600 | +14.02 [+10.54, +17.53] | 24.65 | 10.47 | +14.18 [+10.40, +17.82] | 0 | 0 |
+| SkinCon seen | Reviewed | Pos F1 | 22876 | 600 | +4.39 [+3.72, +5.05] | 64.12 | 59.89 | +4.23 [+3.56, +4.90] | 0 | 0 |
+| DDI | Reviewed | BAcc | 654 | 654 | -0.53 [-3.80, +2.77] | 63.70 | 64.23 | -0.54 [-3.81, +2.79] | 0 | 0 |
+| DDI V–VI | Reviewed | Sens. | 207 | 207 | +8.33 [+0.00, +18.75] | 41.67 | 33.33 | +8.33 [+0.00, +18.75] | 0 | 0 |
+| Fitzpatrick17k | Reviewed | BAcc | 2753 | 2753 | -0.70 [-1.77, +0.41] | 75.75 | 76.47 | -0.73 [-1.86, +0.44] | 0 | 0 |
+
+### mg4_steplabel_acl_v4 minus mg4_outcome_acl_v2
+
+| Panel | Exclusion | Metric | N | Clusters | Full difference [95% CI] | Left | Right | Restricted difference [95% CI] | Invalid left | Invalid right |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Diagnosis | Frozen train | BAcc | 386 | 386 | +6.09 [+1.73, +11.02] | 61.75 | 55.47 | +6.28 [+1.81, +11.29] | 0 | 0 |
+| Diagnosis | Frozen train | Sens. | 386 | 386 | -7.92 [-13.86, -2.97] | 43.43 | 51.52 | -8.08 [-14.14, -3.03] | 0 | 0 |
+| Diagnosis | Conservative | BAcc | 342 | 342 | +6.09 [+1.73, +11.02] | 62.22 | 55.60 | +6.62 [+1.84, +11.96] | 0 | 0 |
+| Diagnosis | Conservative | Sens. | 342 | 342 | -7.92 [-13.86, -2.97] | 43.33 | 52.22 | -8.89 [-15.56, -3.33] | 0 | 0 |
+| Diagnosis | Single-view exclusion | BAcc | 393 | 393 | +6.09 [+1.73, +11.02] | 61.61 | 55.42 | +6.19 [+1.81, +11.14] | 0 | 0 |
+| Diagnosis | Single-view exclusion | Sens. | 393 | 393 | -7.92 [-13.86, -2.97] | 45.00 | 53.00 | -8.00 [-14.00, -3.00] | 0 | 0 |
+| Checklist | Frozen train | Pos F1 | 2702 | 386 | -8.16 [-10.78, -5.67] | 45.87 | 53.85 | -7.98 [-10.68, -5.53] | 0 | 0 |
+| Checklist | Frozen train | Spec. | 2702 | 386 | +3.53 [+2.62, +4.53] | 94.69 | 91.22 | +3.47 [+2.56, +4.47] | 0 | 0 |
+| Checklist | Conservative | Pos F1 | 2394 | 342 | -8.16 [-10.78, -5.67] | 45.65 | 53.88 | -8.22 [-11.07, -5.56] | 0 | 0 |
+| Checklist | Conservative | Spec. | 2394 | 342 | +3.53 [+2.62, +4.53] | 94.61 | 91.07 | +3.54 [+2.55, +4.57] | 0 | 0 |
+| Checklist | Single-view exclusion | Pos F1 | 2751 | 393 | -8.16 [-10.78, -5.67] | 46.27 | 54.32 | -8.05 [-10.69, -5.52] | 0 | 0 |
+| Checklist | Single-view exclusion | Spec. | 2751 | 393 | +3.53 [+2.62, +4.53] | 94.74 | 91.19 | +3.55 [+2.63, +4.54] | 0 | 0 |
+| SkinCon | Reviewed | Pos F1 | 28896 | 600 | +1.15 [+0.66, +1.64] | 60.72 | 59.70 | +1.02 [+0.55, +1.51] | 0 | 0 |
+| SkinCon | Reviewed | Spec. | 28896 | 600 | +0.48 [+0.36, +0.59] | 93.97 | 93.52 | +0.45 [+0.34, +0.57] | 0 | 0 |
+| SkinCon unseen | Reviewed | Pos F1 | 6020 | 600 | -1.22 [-2.75, +0.39] | 24.65 | 25.81 | -1.16 [-2.81, +0.57] | 0 | 0 |
+| SkinCon seen | Reviewed | Pos F1 | 22876 | 600 | +1.69 [+1.19, +2.20] | 64.12 | 62.59 | +1.53 [+1.04, +2.05] | 0 | 0 |
+| DDI | Reviewed | BAcc | 654 | 654 | +1.69 [-0.46, +3.88] | 63.70 | 62.01 | +1.69 [-0.44, +3.87] | 0 | 0 |
+| DDI V–VI | Reviewed | Sens. | 207 | 207 | +4.17 [+0.00, +10.64] | 41.67 | 37.50 | +4.17 [+0.00, +10.64] | 0 | 0 |
+| Fitzpatrick17k | Reviewed | BAcc | 2753 | 2753 | -0.93 [-1.71, -0.17] | 75.75 | 76.66 | -0.91 [-1.70, -0.12] | 0 | 0 |
+
+The DDI V–VI subgroup is unchanged by this review. Sensitivity refers to melanoma on Derm7pt and malignant lesions on DDI. Analysis SHA-256 12597ac365aea1dc27384ff970e6f744a0c371297fd253128692a20ba5a08fde. Guard 46131e28abba596d923916a3129d88ec170a2068e133d25cf8a6f5d779fb2a0f.

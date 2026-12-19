@@ -174,3 +174,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## Check all 26 supervised comparisons under paired exchanges · 2026-12-19T12:33:08Z
 
 In the prespecified family of 26 structured first-response comparisons, 3 favored the full policy and 4 favored the supervised control at Holm-adjusted p ≤ 0.05. Effects below are **CausalDDx minus Step-Label-GRPO** in percentage points. The confidence intervals reverse the supervised contrasts above. They remain pointwise 95% intervals. [Details](TASK-013_steplabel_control.md).
+
+## Check image exclusions for both supervised step controls · 2026-12-19T12:34:06Z
+
+We checked 4 comparisons and 76 paired differences on the registered subsets. The original and screened estimates use fixed structured first answers. No model, threshold or test cohort has changed. [Details](TASK-013_exposure.md).
