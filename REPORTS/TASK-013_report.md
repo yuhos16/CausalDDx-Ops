@@ -198,3 +198,7 @@ The 70-hour guard registered mg4_cvc_noflip_acl_v4 at 2026-12-19T12:36:34.425280
 ## Estimate matched supervised step labels on fixed answers · 2026-12-19T12:37:24Z
 
 This section reports matched supervised step labels on 395 fixed lesion queries per policy. We verified 4 registered paired contrasts using 10,000 class-stratified lesion draws and reproduced every estimate in a second CPU pass with a different thread count. We retain the 600-update method at both weights 0.25. The summary SHA-256 is 55330598b1563a9625f045234e93d9c438dc6a38cfda8e37bc91bae11a64f7a0. [Details](TASK-013_steplabel_control.md).
+
+## mg4_cvc_noflip_acl_v4 step=3 elapsed=0.068h · 2026-12-19T12:41:21Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 78.91%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,622 tokens. Mean update time was 14.18 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
