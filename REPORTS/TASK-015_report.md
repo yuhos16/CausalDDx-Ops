@@ -27,3 +27,7 @@ Reader code 7a38e863d1d829a92ffc9ef4a766766ffa904464. Training split eaae2a153d1
 | --- | ---: | ---: | ---: | ---: |
 | q9 | 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd | c0c4a7b9e5b10aeb2d1befb5680437f753fb1f963579ae4890c1241c9db901a2 | 96 | 8cad2557b4a1dddb6100bb3b9f3216af8fb5ae1697ea171a18aa350b16fe6662 |
 | mg4 | 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535 | ca5228bff651d9756b12a8d3e51f7e6471067464175916f7fcf6cc386d5391da | 96 | 7972f45f6f834ee970f3074f133de215d83042fb3da2cd8a418e399f98c0ead4 |
+
+## Start Qwen training reader measurements · 2026-12-19T22:23:14Z
+
+All eight ranks will replay intact SFT logits and measure both edit directions at 78,012 positions. The reader inputs are frozen. This stage has no access to held-out answer keys. Job d7_t015_reader_train_q9 began at 2026-12-19T22:23:12.300723+00:00.
