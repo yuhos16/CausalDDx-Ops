@@ -596,3 +596,107 @@ The 20 verified eight-card jobs used 97.506 GPU-hours including 0.0 wall seconds
 ## Seal the complete local paper release · 2026-12-19T22:20:56Z
 
 We regenerated 65 files from 38 SHA-256 commitments and confirmed 3,193 printed values. The maximum absolute difference at the registered precision is **0.00**. There were zero excluded labels, zero missing values in print and zero cropped words. The release manifest SHA-256 is 344dc0aa94dc6421ceffcfc2cb5b70f64fd0ace73dce491e9b69d6421a9357ba. [Details](TASK-013_camera_ready_v2_manifest.md).
+
+## Close the seven controls and the consolidated publication · 2026-12-19T22:22:11Z
+
+The seven preregistered comparisons completed 4,200 updates with 1,075,200 sampled training responses and 548,114 clinical first responses. The two primary policies remain at 600 updates, with process and flip weights of 0.25. The supervised comparison, component studies and weight changes are diagnostics. We made no test-driven changes to the policies or decoding rules.
+
+### Clinical contrasts
+
+Each entry shows left minus right in percentage points with its pointwise 95% interval from 10,000 paired draws. The table uses the structured first response. Invalid answers remain in the denominator. These comparisons reflect case sampling at a single training seed. They do not estimate training-seed uncertainty. The separate [supervised analysis](TASK-013_steplabel_control.md) covers the 26 registered clinical endpoints on both backbones. With two-sided paired exchanges and Holm adjustment at 0.05, 3 comparisons favored the full policy and 4 favored the supervised control. This supplementary check assumes exchangeability of the fixed response vectors within sampling units. All confidence intervals here are pointwise.
+
+| Family | Left | Right | Derm7pt BAcc | Melanoma sensitivity | Checklist positive F1 | Checklist specificity | DDI BAcc |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | Step-Label-GRPO | CausalDDx | -1.98 [-5.07, +1.33] | +0.99 [+0.00, +2.97] | +2.46 [-0.34, +5.37] | -4.31 [-5.47, -3.20] | -2.58 [-5.48, +0.36] |
+| Qwen3.5-9B | Step-Label-GRPO | Outcome-GRPO | +1.56 [-1.52, +4.96] | +2.97 [-0.99, +7.92] | -1.76 [-3.77, +0.24] | -0.10 [-0.92, +0.74] | -2.48 [-4.43, -0.70] |
+| MedGemma-4B | Step-Label-GRPO | CausalDDx | +1.83 [-3.76, +7.36] | -12.87 [-19.80, -6.93] | -6.29 [-8.54, -4.04] | +2.08 [+1.30, +2.90] | -0.53 [-3.80, +2.77] |
+| MedGemma-4B | Step-Label-GRPO | Outcome-GRPO | +6.09 [+1.73, +11.02] | -7.92 [-13.86, -2.97] | -8.16 [-10.78, -5.67] | +3.53 [+2.62, +4.53] | +1.69 [-0.46, +3.88] |
+| MedGemma-4B | CausalDDx | w/o Causal Flip | -2.95 [-7.36, +0.96] | +6.93 [+1.98, +12.87] | +5.38 [+3.04, +7.91] | -2.27 [-3.18, -1.42] | +0.34 [-2.68, +3.33] |
+| MedGemma-4B | CausalDDx | w/o Faithfulness Gating and Causal Flip | +4.70 [+1.32, +8.72] | +2.97 [-0.99, +7.92] | -1.57 [-3.15, -0.09] | +0.34 [-0.25, +0.96] | +1.51 [-1.15, +4.14] |
+| MedGemma-4B | w/o Causal Flip | w/o Faithfulness Gating and Causal Flip | +7.66 [+2.99, +12.61] | -3.96 [-9.90, +1.98] | -6.95 [-9.70, -4.46] | +2.61 [+1.84, +3.43] | +1.17 [-1.56, +3.99] |
+| MedGemma-4B | CausalDDx | w/o Clinical Risk Penalty | +4.90 [-1.37, +11.65] | +11.88 [+5.94, +18.81] | +4.00 [+1.83, +6.33] | -1.45 [-2.12, -0.83] | -1.74 [-4.07, +0.55] |
+| Qwen3.5-9B | Process weight 0.50 | CausalDDx | -1.59 [-5.18, +2.39] | -0.99 [-4.98, +2.97] | -2.64 [-4.52, -0.83] | +1.98 [+1.38, +2.65] | +1.05 [-0.92, +2.97] |
+| Qwen3.5-9B | Outcome-GRPO | CausalDDx | -3.53 [-6.50, -0.73] | -1.98 [-5.94, +1.98] | +4.22 [+1.97, +6.70] | -4.21 [-5.24, -3.21] | -0.10 [-3.01, +2.77] |
+| Qwen3.5-9B | Flip weight 0.50 | CausalDDx | +1.70 [-2.88, +6.64] | -1.98 [-4.95, +0.00] | -3.51 [-5.11, -1.93] | +0.87 [+0.30, +1.47] | -1.65 [-4.04, +0.86] |
+| Qwen3.5-9B | w/o Causal Flip | CausalDDx | -2.41 [-5.00, +0.00] | +0.00 [+0.00, +0.00] | -0.88 [-2.09, +0.34] | -0.39 [-0.84, +0.05] | +0.14 [-1.53, +1.90] |
+
+All seven panels, subgroup counts, raw prompts, conditional retries and paired intervals appear in [Step-Label-GRPO](TASK-013_steplabel_control.md), [MedGemma ablations](TASK-013_mg4_ablations.md) and [Qwen weight sensitivity](TASK-013_hyperparam_sensitivity.md). The difference between the two no-flip variants isolates the gate conditional on disabling the flip term. Comparing the full policy against Outcome-GRPO changes several components together. The zero point for the process weight is therefore contextual. The zero point for the flip weight disables that reward.
+
+The [component analysis](TASK-013_mg4_ablations.md) pairs all eight fitted policies on the same cases for four contrasts across 13 endpoints. After correcting the 104 within-backbone tests together, 0 of 52 comparisons supported the positive direction in both models, 3 supported the negative direction in both, and 2 supported opposite directions. Another 13 met the threshold on one backbone only. The remaining 34 met it on neither. The differences between backbones have separate descriptive intervals. Absence of evidence on one backbone does not show an interaction.
+
+### Statements and interventions
+
+| Family | Left | Right | All claims | Shared n | Shared precision | Inversion n / flip | Visual n / gap |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | Step-Label-GRPO | CausalDDx | -4.89 [-7.00, -2.78] | 790 | -0.38 [-2.53, +1.90] | 395 / -28.10 [-32.91, -23.29] | 293 / -5.48 [-8.28, -2.78] |
+| Qwen3.5-9B | Step-Label-GRPO | Outcome-GRPO | +2.62 [+0.17, +5.15] | 663 | -0.30 [-2.11, +1.51] | 395 / -1.77 [-5.06, +1.77] | 290 / -1.95 [-4.46, +0.49] |
+| MedGemma-4B | Step-Label-GRPO | CausalDDx | -1.90 [-3.83, +0.07] | 789 | -0.13 [-1.01, +0.63] | 395 / +1.01 [-4.05, +6.33] | 259 / -6.01 [-9.43, -2.74] |
+| MedGemma-4B | Step-Label-GRPO | Outcome-GRPO | +3.97 [+1.86, +6.08] | 719 | +1.53 [+0.14, +3.03] | 395 / +0.25 [-4.05, +4.56] | 261 / +3.43 [-0.08, +6.89] |
+| MedGemma-4B | CausalDDx | w/o Causal Flip | +2.16 [+0.50, +3.82] | 1034 | +0.87 [-0.58, +2.36] | — | — |
+| MedGemma-4B | CausalDDx | w/o Faithfulness Gating and Causal Flip | -3.41 [-4.99, -1.84] | 799 | -0.38 [-1.24, +0.38] | — | — |
+| MedGemma-4B | w/o Causal Flip | w/o Faithfulness Gating and Causal Flip | -5.57 [-7.32, -3.85] | 799 | +0.00 [-0.99, +1.00] | — | — |
+| MedGemma-4B | CausalDDx | w/o Clinical Risk Penalty | +2.10 [+0.62, +3.61] | 1033 | +1.06 [-0.29, +2.40] | — | — |
+| Qwen3.5-9B | Process weight 0.50 | CausalDDx | +2.68 [+1.30, +4.10] | 910 | +0.00 [-0.78, +0.78] | 395 / -8.35 [-12.15, -4.81] | — |
+| Qwen3.5-9B | Outcome-GRPO | CausalDDx | -7.51 [-9.96, -5.15] | 669 | -1.20 [-3.50, +1.07] | 395 / -26.33 [-31.39, -21.27] | — |
+| Qwen3.5-9B | Flip weight 0.50 | CausalDDx | +0.17 [-0.51, +0.93] | 1185 | +0.17 [-0.51, +0.93] | 395 / +3.80 [+0.51, +7.09] | — |
+| Qwen3.5-9B | w/o Causal Flip | CausalDDx | -0.08 [-0.68, +0.51] | 1185 | -0.08 [-0.68, +0.51] | 395 / -1.52 [-4.30, +1.27] | — |
+
+All-claim precision weights the statements each policy actually makes. Shared precision restricts both policies to the same lesion and concept pairs. The tested cases and claims depend on model output. Inversion flip measures sensitivity to changing a stated polarity. The visual gap compares cited and placebo interventions using the frozen external editor. Larger sensitivity does not establish that an explanation is true. Each intervention cell gives its paired case count and effect. A dash indicates an unmeasured or undefined comparison. Only the supervised contrasts include visual interventions in this block. The weight contrasts include text interventions. The three component controls contribute atomic and shared claim comparisons. The initial local summary stopped on an unmeasured visual field. This report follows the registered measurement sets and retains the signed estimates and published tables unchanged. The [horizon study](TASK-013_horizon.md) also reports 1,200-step checkpoints to separate early and late changes.
+
+The [input overlap sensitivity](TASK-013_exposure.md) applies the frozen image review to the 12 registered comparisons and two historical comparisons. Its 266 paired intervals reuse the same responses and partly overlapping cases. The earlier review includes images removed from later training pools. It cannot establish patient independence. The official comparisons retain the full panels.
+
+### Supervision and training checks
+
+| Family | Aligned | Agree | Contradict | Unknown | Repeat | Explicit trigger | Mean trigger | Only explicit | Only mean |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | 242950 | 109124 | 5987 | 127816 | 23 | 312 | 43 | 276 | 7 |
+| MedGemma-4B | 251597 | 102188 | 12740 | 136589 | 80 | 916 | 237 | 692 | 13 |
+
+The [training support replay](TASK-013_steplabel_control.md) matched 19,200 prompt visits per policy. Derm1M accounts for half of those visits and lies outside the three-source binary label table. Additional nonzero step scores on such cases do not establish factual correctness. The last four columns count positive advantages attenuated under either rule on the same sampled supervised traces. The explicit rule uses any annotated contradiction, including repeated mentions. The mean rule is a replay using label scores. Its counts cannot recover how a separately trained policy would behave. The supervised comparison also omits the learned editor and causal flip reward. Under the registered group size, scaling and attenuation, a contradictory first mention in the supervised stream always receives a negative sum of its local term and the terminal contribution. This algebraic check concerns an isolated claim before clipping. It does not determine training gradients or clinical effects. The [faithfulness protocol](TASK-013_faith_protocol.md) specifies intervention eligibility and paired units. The [clinical protocol](TASK-013_clinical_protocol.md) covers parsing and resampling.
+
+| Family | Control | Invalid training responses | Snapshots | Clinical intervals | Adapter SHA-256 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | Step-Label-GRPO | 5 | 4 | 144 | c04272f65857d128f47927f0d4cf9e185ca853801accdaf672cc8212ef99e4d0 |
+| MedGemma-4B | Step-Label-GRPO | 8 | 4 | 144 | f3eef2831968991eafa6fe6312cbb1b3a11c8d14ea8f9d9707970b490d105d4a |
+| MedGemma-4B | w/o Causal Flip | 18 | 6 | 72 | 6fc64416e28e7cc6987529d137aa548711204dc6c0f11f174e06926e4ab8b2d3 |
+| MedGemma-4B | w/o Faithfulness Gating and Causal Flip | 17 | 5 | 144 | 298caf7e284ec64ffc4efd94f33b6d03222b17a55eec366e5c9213ac23d650b3 |
+| MedGemma-4B | w/o Clinical Risk Penalty | 7 | 7 | 72 | 0d8098923315ea033c8e08809110507b6228b610e7819543689a94888dbb552d |
+| Qwen3.5-9B | Process weight 0.50 | 7 | 6 | 144 | 60fb3ff46f1bfef2cc79250fa464e2bc4d9b38f5dfecb057799c14be99ce7a63 |
+| Qwen3.5-9B | Flip weight 0.50 | 8 | 7 | 144 | 089db36e5e50fc781f05d622ce61bbc07d1394c22ae01235233c159672d485ac |
+
+For the [paired comparison of the two question types](TASK-013_steplabel_control.md), we held the lesion and finding fixed. A position enters only if both diagnostic explanations state its polarity without contradiction. Sensitivity and specificity refer to the annotated findings in that selected set. Each difference is Step-Label minus CausalDDx in percentage points.
+
+| Family | Outcome | Positions | Claims in explanations | Direct questions |
+| --- | --- | ---: | ---: | ---: |
+| Qwen | Accuracy | 790 | -0.38 [-2.53, +1.90] | -1.27 [-3.54, +0.89] |
+| Qwen | Sensitivity | 168 | +19.64 [+13.16, +26.42] | +18.45 [+11.95, +25.16] |
+| Qwen | Specificity | 622 | -5.79 [-7.74, -3.83] | -6.59 [-8.62, -4.63] |
+| MedGemma | Accuracy | 789 | -0.13 [-1.01, +0.63] | -0.38 [-1.39, +0.63] |
+| MedGemma | Sensitivity | 104 | -4.81 [-10.17, +0.00] | -9.62 [-15.84, -4.42] |
+| MedGemma | Specificity | 685 | +0.58 [+0.14, +1.19] | +1.02 [+0.30, +1.78] |
+
+The sensitivity contrast on direct questions has opposite signs across the two backbones. Within Qwen, 55 of the 58 additional supported claims under the full method come from the two distinct sets of exclusive mentions. These sets differ in prevalence. Within MedGemma the full method has 143 unmapped signed claims and fewer supported claims in total. Precision alone does not account for coverage.
+
+The [supplementary input crossover](TASK-013_reciprocal.md) compares the supervised policy with the full and outcome-only adapters on identical visual tensors. Its 14 cells separate decoder response from citation and edit choice, conditional on these frozen policies. The retrospective comparisons retain the primary estimates and have no role in model selection.
+
+The [gradient check](TASK-013_optimization.md) includes the update 208 excursion in the MedGemma run without flip reward. All reported global norms are before clipping. We verified the saved threshold and the finite optimizer state on 84 partitions across the seven controls. A five-snapshot check around the excursion included the additional saves at 187 and 396. All steps remain in the analysis.
+
+The [snapshot-zero check](TASK-013_initial_draws.md) compares responses from the same SFT initialization. Identical schedules and configured seeds do not guarantee identical samples. Every terminal policy matched the reconstructed master weights. We checked each recorded snapshot, including optimizer shards, random states and pending rollout queues at intermediate saves. Training used order 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5 and plan 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be. The [compute audit](TASK-013_compute.md) reconciled 97.506 GPU-hours across 20 guarded jobs including one reciprocal inference pass. The [utilization report](TASK-013_gpu.md) retains card-level measurements during work and transitions.
+
+### Independent review and historical selection
+
+The [audit reply](TASK-013_external_audit_response.md) rechecks all 137,520 assertions and 391,510 structured first answers. Across the three Qwen training pairs, full minus Outcome changes occurrence precision by +8.83 [+6.24, +11.39] points, the fraction of all reference positives correctly stated by -19.74 [-22.94, -16.67] and the corresponding negative fraction by +11.75 [+10.28, +13.27]. These intervals include case and matched stream resampling. Omitted criteria are listed separately from explicit negative statements. The sign pattern for coverage reverses on the single MedGemma pair. The unedited support component has the higher pooled AUC point estimate on all four main verification panels on both backbones. This comparison holds the generated scores fixed and cannot estimate the training contribution of editing.
+
+The new contrasts do not change the primary configuration or existing threshold rules. Prior results informed the choice among earlier methods, the emphasis on one training seed and retention of the training horizon. Comparisons on those previously examined panels are retrospective and do not establish prospective clinical benefit.
+
+The [isolated CPU replay](TASK-013_cpu_reproduction.md) validates the source in a fresh Git archive and an independent environment with 57 pinned packages. It passes 1,379 tests without private data and all 1,381 with the eleven authorized training files. These tests cover implementation behavior. Clinical reproduction also requires the model and dataset assets.
+
+The [matched cost reconstruction](TASK-013_policy_budget.md) counts 159.719 GPU hours across 35 historical jobs. An interrupted evaluation has a separate upper envelope. The 16-draw test job with verification took 3.048 times the sampling reservation on Qwen and 3.035 times on MedGemma. The paired accuracy intervals for verification against same-policy majority voting include zero at all five budgets in each of the four comparisons. This accounting overlaps prior summaries and the supervised controls. It must remain separate from the current task total.
+
+### Publication and ledger
+
+The [release manifest](TASK-013_camera_ready_v2_manifest.md) covers 65 local files with 14 tables, six equations and five figures. We verified 3,193 printed measurements with zero differences at the requested precision. The [visual replay](TASK-013_visual_replay.md) checks the spatial examples. The earlier publication remains byte-identical in its separate archive. The combined document has 20 pages and SHA-256 f7f3f87bb3670ade91a53b1eee3f87bd3e1aacb66d09dda55ca6713de366a9f6. No raw photographs, weights or rendered files were sent to either Git repository.
+
+We replayed all 168 clinical rows and nine observation-continuation diagnostics. The previous 1,660 rows are unchanged. The ledger now contains 1,837 rows with SHA-256 caf3f2b07b858f25ad270a543b31cbe4f46977c42d4f801a70ec716de7e731ff. The completion record signs 194 guards, 56 files and 17 supporting reports. Receipt 512d582689656a17a73f4ef67f666dfa1d665cd21cb0ef1ff39622aac8247dd5. Source revision daa994e98ed83987e63e9e44beded023e0d9b84d.
+
+Under [FEEDBACK-016](../FEEDBACK/016_address_external_audit_dispatch_task015_before_task014.md), the next study compares a training-fold SFT reader and contrastive reward against a matched support-only control before cross-department transfer. The four new policies will join the original twelve in a separate evaluation. All sealed tables, policies and operating points remain fixed.
