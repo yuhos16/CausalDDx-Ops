@@ -353,3 +353,156 @@ Each hash covers the concatenated eight rank files in rank order.
 | Blank VCD | Checklist | 6520136b4676492782d0a7d7db57939da804c49fe992b174b8f56155912eb112 |
 | Blank VCD | MedThinkVQA | 377d9a53484676e0ff3a3254c5fd7ca2059df97bb7d9e05e69ecdf687f0b68b8 |
 | Blank VCD | SkinCon | 921c34ee20da89bc9aafdf0c54ea014773b25e89d89d6b6bcaa01c96b33a64d0 |
+
+## Pair clinical decoding conditions on mg4_sft · 2026-12-19T09:02:10Z
+
+The MedGemma-4B source mg4_sft_acl_v2 used development-selected alpha 1.0 and the fixed plausibility threshold 0.1. A total of 38 verified clinical records enter the ledger. The paired comparison uses clean greedy decoding in the same Transformers implementation. Specificity changes include both explicit false positives and invalid answers. Their signs are empirical and cannot be deduced from the verifier bound. Score SHA-256 b86d21f9b17a6c78df6f0d2428e27f8098118f451582b25097db1e9e75cd01af.
+
+### First answers
+
+Rates are percentages. The flag indicates at least 1% unparsed. Invalid answers count as errors. Finding panels use positive F1 and negative specificity. The held-out names and skin tone subgroup are nested.
+
+| Method | Panel | Style | N | Acc | BAcc | Macro F1 | Mal. sens. | Pos F1 | Neg. spec. | Invalid | Capped | Both | Flag |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Clean HF | DDI | raw | 656 | 50.61 | 37.26 | 44.65 | 9.36 | — | — | 250 | 18 | 18 | yes |
+| Clean HF | DDI V–VI | raw | 207 | 40.10 | 29.74 | 40.25 | 10.42 | — | — | 109 | 10 | 10 | yes |
+| Clean HF | DDI | structured | 656 | 61.59 | 59.44 | 56.91 | 54.97 | — | — | 0 | 0 | 0 |  |
+| Clean HF | DDI V–VI | structured | 207 | 61.35 | 59.57 | 55.86 | 56.25 | — | — | 0 | 0 | 0 |  |
+| Clean HF | Derm7pt | raw | 395 | 1.77 | 3.37 | 4.07 | 0.00 | — | — | 370 | 0 | 0 | yes |
+| Clean HF | Derm7pt | structured | 395 | 63.80 | 43.76 | 37.83 | 21.78 | — | — | 0 | 0 | 0 |  |
+| Clean HF | Checklist | raw | 2765 | 78.16 | — | 40.47 | — | 45.59 | 92.35 | 0 | 0 | 0 |  |
+| Clean HF | Checklist | structured | 2765 | 79.53 | — | 40.76 | — | 48.45 | 93.56 | 0 | 0 | 0 |  |
+| Clean HF | Fitzpatrick17k | raw | 3000 | 38.83 | 38.83 | 39.64 | 8.80 | — | — | 1085 | 335 | 328 | yes |
+| Clean HF | Fitzpatrick17k | structured | 3000 | 71.93 | 71.93 | 71.89 | 68.20 | — | — | 0 | 0 | 0 |  |
+| Clean HF | IU-Xray | raw | 607 | 97.53 | — | 54.95 | — | 84.21 | 99.28 | 0 | 0 | 0 |  |
+| Clean HF | IU-Xray | structured | 607 | 97.69 | — | 55.51 | — | 85.11 | 99.46 | 0 | 0 | 0 |  |
+| Clean HF | MedThinkVQA | raw | 720 | 28.89 | — | — | — | — | — | 279 | 0 | 0 | yes |
+| Clean HF | MedThinkVQA | structured | 720 | 44.17 | — | — | — | — | — | 0 | 0 | 0 |  |
+| Clean HF | SkinCon | raw | 31008 | 92.47 | — | 27.44 | — | 58.72 | 93.15 | 6 | 0 | 0 |  |
+| Clean HF | SkinCon unseen | raw | 6460 | 95.57 | — | — | — | 28.50 | 97.30 | 3 | — | — |  |
+| Clean HF | SkinCon | structured | 31008 | 91.74 | — | 24.60 | — | 56.54 | 92.35 | 0 | 0 | 0 |  |
+| Clean HF | SkinCon unseen | structured | 6460 | 92.82 | — | — | — | 20.82 | 94.40 | 0 | — | — |  |
+| Blank VCD | DDI | structured | 656 | 63.72 | 61.46 | 58.93 | 56.73 | — | — | 0 | 0 | 0 |  |
+| Blank VCD | DDI V–VI | structured | 207 | 63.29 | 56.47 | 54.96 | 43.75 | — | — | 0 | 0 | 0 |  |
+| Blank VCD | Derm7pt | structured | 395 | 66.84 | 50.36 | 42.81 | 40.59 | — | — | 0 | 0 | 0 |  |
+| Blank VCD | Checklist | structured | 2765 | 73.27 | — | 54.78 | — | 58.97 | 72.36 | 0 | 0 | 0 |  |
+| Blank VCD | MedThinkVQA | structured | 720 | 43.33 | — | — | — | — | — | 0 | 0 | 0 |  |
+| Blank VCD | SkinCon | structured | 31008 | 86.35 | — | 22.79 | — | 45.04 | 86.34 | 0 | 0 | 0 |  |
+| Blank VCD | SkinCon unseen | structured | 6460 | 79.92 | — | — | — | 12.66 | 80.63 | 0 | — | — |  |
+| VGRefine | DDI | raw | 656 | 49.70 | 36.45 | 43.69 | 8.77 | — | — | 253 | 20 | 20 | yes |
+| VGRefine | DDI V–VI | raw | 207 | 39.61 | 29.42 | 39.73 | 10.42 | — | — | 108 | 11 | 11 | yes |
+| VGRefine | DDI | structured | 656 | 62.20 | 60.05 | 57.50 | 55.56 | — | — | 0 | 0 | 0 |  |
+| VGRefine | DDI V–VI | structured | 207 | 60.87 | 59.98 | 55.82 | 58.33 | — | — | 0 | 0 | 0 |  |
+| VGRefine | Derm7pt | raw | 395 | 2.03 | 4.62 | 5.17 | 0.00 | — | — | 369 | 0 | 0 | yes |
+| VGRefine | Derm7pt | structured | 395 | 63.80 | 43.76 | 37.76 | 21.78 | — | — | 0 | 0 | 0 |  |
+| VGRefine | Checklist | raw | 2765 | 78.16 | — | 41.00 | — | 46.07 | 92.11 | 0 | 0 | 0 |  |
+| VGRefine | Checklist | structured | 2765 | 79.13 | — | 39.69 | — | 47.21 | 93.42 | 0 | 0 | 0 |  |
+| VGRefine | Fitzpatrick17k | raw | 3000 | 38.33 | 38.33 | 39.04 | 8.20 | — | — | 1104 | 341 | 335 | yes |
+| VGRefine | Fitzpatrick17k | structured | 3000 | 72.53 | 72.53 | 72.50 | 68.93 | — | — | 0 | 0 | 0 |  |
+| VGRefine | IU-Xray | raw | 607 | 97.53 | — | 54.95 | — | 84.21 | 99.28 | 0 | 0 | 0 |  |
+| VGRefine | IU-Xray | structured | 607 | 97.53 | — | 54.95 | — | 84.21 | 99.28 | 0 | 0 | 0 |  |
+| VGRefine | MedThinkVQA | raw | 720 | 28.47 | — | — | — | — | — | 276 | 0 | 0 | yes |
+| VGRefine | MedThinkVQA | structured | 720 | 44.17 | — | — | — | — | — | 0 | 0 | 0 |  |
+| VGRefine | SkinCon | raw | 31008 | 92.44 | — | 27.12 | — | 58.62 | 93.10 | 7 | 0 | 0 |  |
+| VGRefine | SkinCon unseen | raw | 6460 | 95.53 | — | — | — | 28.64 | 97.23 | 3 | — | — |  |
+| VGRefine | SkinCon | structured | 31008 | 91.75 | — | 24.71 | — | 56.57 | 92.36 | 0 | 0 | 0 |  |
+| VGRefine | SkinCon unseen | structured | 6460 | 92.93 | — | — | — | 21.34 | 94.50 | 0 | — | — |  |
+
+### Effect relative to the matched clean control
+
+Structured answers. Intervals are paired percentage point changes over 10,000 case, image or study resamples under the original endpoint definitions. Derm7pt diagnostic draws preserve class counts. These intervals describe case variation at fixed weights.
+
+| Method | Panel | N | Units | Acc | BAcc | Mal. sens. | Pos F1 | Neg. spec. |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Blank VCD | DDI | 656 | 656 | +2.13 [-1.68, +6.10] | +2.01 [-2.76, +6.74] | +1.75 [-6.78, +10.06] | — | — |
+| Blank VCD | DDI V–VI | 207 | 207 | +1.93 [-5.31, +9.18] | -3.11 [-12.04, +5.79] | -12.50 [-28.85, +3.92] | — | — |
+| Blank VCD | Derm7pt | 395 | 395 | +3.04 [+0.00, +6.08] | +6.60 [+1.96, +11.68] | +18.81 [+10.89, +26.73] | — | — |
+| Blank VCD | Checklist | 2765 | 395 | — | — | — | +10.52 [+6.17, +15.18] | -21.20 [-23.88, -18.63] |
+| Blank VCD | MedThinkVQA | 720 | 720 | -0.83 [-3.06, +1.39] | — | — | — | — |
+| Blank VCD | SkinCon | 31008 | 644 | — | — | — | -11.49 [-12.40, -10.61] | -6.01 [-6.36, -5.66] |
+| Blank VCD | SkinCon seen | 24548 | 644 | — | — | — | -7.71 [-8.60, -6.85] | -3.87 [-4.17, -3.57] |
+| Blank VCD | SkinCon unseen | 6460 | 644 | — | — | — | -8.16 [-11.57, -4.68] | -13.77 [-14.80, -12.76] |
+| VGRefine | DDI | 656 | 656 | +0.61 [-0.30, +1.52] | +0.60 [-0.50, +1.75] | +0.58 [-1.25, +2.58] | — | — |
+| VGRefine | DDI V–VI | 207 | 207 | -0.48 [-2.42, +0.97] | +0.41 [-1.30, +3.04] | +2.08 [+0.00, +6.98] | — | — |
+| VGRefine | Derm7pt | 395 | 395 | +0.00 [-0.76, +0.76] | +0.00 [-0.27, +0.27] | +0.00 [+0.00, +0.00] | — | — |
+| VGRefine | Checklist | 2765 | 395 | — | — | — | -1.24 [-2.23, -0.34] | -0.15 [-0.34, +0.00] |
+| VGRefine | Fitzpatrick17k | 3000 | 3000 | +0.60 [+0.23, +0.97] | +0.60 [+0.23, +0.98] | +0.73 [+0.20, +1.29] | — | — |
+| VGRefine | IU-Xray | 607 | 338 | — | — | — | -0.90 [-3.20, +0.00] | -0.18 [-0.56, +0.00] |
+| VGRefine | MedThinkVQA | 720 | 720 | +0.00 [-0.69, +0.69] | — | — | — | — |
+| VGRefine | SkinCon | 31008 | 644 | — | — | — | +0.03 [-0.16, +0.21] | +0.01 [-0.05, +0.07] |
+| VGRefine | SkinCon seen | 24548 | 644 | — | — | — | -0.06 [-0.24, +0.11] | -0.01 [-0.07, +0.04] |
+| VGRefine | SkinCon unseen | 6460 | 644 | — | — | — | +0.52 [-0.07, +1.36] | +0.10 [-0.06, +0.27] |
+
+### Negative transitions
+
+Gains and losses include parse changes. Explicit false positives and invalid calls are disjoint counts.
+
+| Method | Panel | Negatives | Clean FP | New FP | Clean invalid | New invalid | Present to absent | Absent to present | Gains | Losses |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Blank VCD | Checklist | 2066 | 133 | 571 | 0 | 0 | 0 | 438 | 0 | 438 |
+| Blank VCD | SkinCon | 29002 | 2219 | 3963 | 0 | 0 | 242 | 1986 | 242 | 1986 |
+| Blank VCD | SkinCon seen | 22715 | 1867 | 2745 | 0 | 0 | 204 | 1082 | 204 | 1082 |
+| Blank VCD | SkinCon unseen | 6287 | 352 | 1218 | 0 | 0 | 38 | 904 | 38 | 904 |
+| VGRefine | Checklist | 2066 | 133 | 136 | 0 | 0 | 0 | 3 | 0 | 3 |
+| VGRefine | SkinCon | 29002 | 2219 | 2216 | 0 | 0 | 36 | 33 | 36 | 33 |
+| VGRefine | SkinCon seen | 22715 | 1867 | 1870 | 0 | 0 | 20 | 23 | 20 | 23 |
+| VGRefine | SkinCon unseen | 6287 | 352 | 346 | 0 | 0 | 16 | 10 | 16 | 10 |
+
+### Structured diagnostic traces
+
+Joint uses exact checklist names. The numerator requires correct diagnosis and three supported observations. Direct refers to separate checklist questions. Repeat counts cases.
+
+| Method | Correct / 395 | Valid / 395 | Joint / 395 | Joint with positive | True positive / 699 | False positive / 2066 | Direct TP / 699 | Repeat / 395 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Clean HF | 252 | 395 | 143 | 13 | 99 | 42 | 266 | 0 |
+| Blank VCD | 264 | 395 | 139 | 33 | 244 | 187 | 531 | 1 |
+| VGRefine | 252 | 395 | 145 | 14 | 94 | 41 | 258 | 0 |
+
+### Paired trace changes
+
+Entries are differences in percentage points against clean decoding with 95% paired intervals.
+
+| Method | Joint | Joint with positive | True positive coverage | Direct sensitivity |
+| --- | ---: | ---: | ---: | ---: |
+| Blank VCD | -1.01 [-5.06, +3.04] | +5.06 [+2.28, +8.10] | +20.74 [+17.53, +24.07] | +37.91 [+33.33, +42.65] |
+| VGRefine | +0.51 [+0.00, +1.27] | +0.25 [+0.00, +0.76] | -0.72 [-1.63, +0.15] | -1.14 [-2.14, -0.28] |
+
+### Check of the inference backend
+
+The previous vLLM results use the same input IDs and prompt hashes. Different backend numerics can change greedy tokens. Changed counts are based on extracted decisions.
+
+| Panel | N | Changed | Previous Acc | Clean Acc | Previous invalid | Clean invalid |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| DDI | 656 | 14 | 61.28 | 61.59 | 0 | 0 |
+| Derm7pt | 395 | 5 | 64.05 | 63.80 | 0 | 0 |
+| Checklist | 2765 | 25 | 79.57 | 79.53 | 0 | 0 |
+| Fitzpatrick17k | 3000 | 71 | 72.37 | 71.93 | 0 | 0 |
+| IU-Xray | 607 | 0 | 97.69 | 97.69 | 0 | 0 |
+| MedThinkVQA | 720 | 23 | 44.17 | 44.17 | 0 | 0 |
+| SkinCon | 31008 | 90 | 91.75 | 91.74 | 0 | 0 |
+
+### Local outputs
+
+Each hash covers the concatenated eight rank files in rank order.
+
+| Method | Panel | Output SHA-256 |
+| --- | --- | ---: |
+| Clean HF | DDI | 46cda69dc3d69015a25e714cb004636a8c7688005590495c70ab0f56e3e2f288 |
+| Clean HF | Derm7pt | 120e29b8d68d902e14e5e22eebefb698a4e3b23c89c4ad63319b25b7f62ca6a7 |
+| Clean HF | Checklist | fb0337455852c3974f71c1b6c0b050407fc9a895662044b860334741b99ceb08 |
+| Clean HF | Fitzpatrick17k | a3c7730ab896ad53b740ce7a0d712627d3673515bebd5a6d1d0040365ac6d026 |
+| Clean HF | IU-Xray | 97eb12adeb540af7d79c205172d8b97fd6bf3a8da005447563b07ed48f7f2576 |
+| Clean HF | MedThinkVQA | 4049a9a4f497aec7a6724b28c2c7d89f4b5c6425b33e8f83e183da859d327724 |
+| Clean HF | SkinCon | b5842bcfd79fdd9d365a374bfe8fc0697fad532316ed0df8079f5ff2116676b5 |
+| Blank VCD | DDI | 73d2aafdf8489bfae15a88e47d1c980bc8a29bb8873c8c37dcd85f0a0c4e685f |
+| Blank VCD | Derm7pt | b9a4a4184a73586492356f0b2a8357bce2c8a73bc0367765173e99be421af364 |
+| Blank VCD | Checklist | db4884621a663657ef387c6b2a4ddae69102b5a42bac4b6b72eea1d739db7b9f |
+| Blank VCD | MedThinkVQA | cedc65b5a2835f2fb3b608af6abf0965478aa3a1ed3d9aaa6c9c8f728c0b75ec |
+| Blank VCD | SkinCon | 970173ae98cd670a848cd60ed56575b4395c08d6be24164b17f8d66123321e70 |
+| VGRefine | DDI | 9c9ce154d806c6d09b4297b96934c4e61096f065aa55e1ddd922250bb2501bf7 |
+| VGRefine | Derm7pt | 490c7fb5a9d93e2af9d8dd9d4bd733cd0dd7345cca9792db8830183330ef11d8 |
+| VGRefine | Checklist | 14bff8c03323ab0d2bcbe54aecab5cd517d539420d6cd3cd6d7bd9c21c3cabd9 |
+| VGRefine | Fitzpatrick17k | 66292a4f553a073fa9e1c74b18b5d069bcec03a6ac918f9091d5e7aa08424f84 |
+| VGRefine | IU-Xray | 1882290e14ac0e031885753ab8f5fc8851202e6bccfa8c00df07816f8c7db666 |
+| VGRefine | MedThinkVQA | 67a61bff3aaa301528f35703b617207adbd569ae1bcd59a982366274d7a41969 |
+| VGRefine | SkinCon | 7cd6cf2f5bd1a77f5cb4ced363051254cd140428a994cb757ce28bb75076b7dd |
