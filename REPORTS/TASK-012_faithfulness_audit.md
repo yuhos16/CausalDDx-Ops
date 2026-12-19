@@ -1405,3 +1405,28 @@ Repeated self contrast minus original self contrast on every matching analysis p
 | guard_visual | 9a4fcca043fdc509af3cd889a5703ded3b8c0dff8b5fdc7c1ba70ee86b136783 |
 | guard_seal | e33230d804815ab84331287a07e60c6609231bfde0ad02556ab3428c651e1169 |
 | guard_results | 0f18ed959a64ee361c98d842c657aede7d3592d0171ef7f24379413ecba619e3 |
+
+## Round the locked visual effects once from the original probabilities · 2026-12-19T06:49:35Z
+
+For the two-decimal paper export, the Qwen3.5-9B visual gap is **+3.40 [+1.23, +5.60] pp**. The three-decimal display in the earlier report is correct at that precision. Rounding its display again changes the point and lower limit by 0.01 pp. Please use the underlying probability values for Tables 2b and 2c. The main policies, estimates, 10,000 paired draws and all historical scores stay fixed.
+
+The first three numeric estimates below show eight decimal places for inspection. The last column rounds each endpoint directly from the corresponding full source. All changes are percentage points. The initial visual gap uses eligible cases with a correct free diagnosis for the full method. The crossover uses common-correct cases for the full and outcome-only methods at 600 steps. The decoder and source components sum to the paired difference before rounding. Component intervals do not add. Positive peer preservation compares the spatial and global edits on Derm7pt with the original positive-peer denominator.
+
+| Family | Estimate | N | Point | Lower | Upper | Paper value and 95% CI |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| q9 | Visual gap | 301 | +3.40462696 | +1.23470599 | +5.59861059 | +3.40 [+1.23, +5.60] |
+| q9 | Paired visual difference | 290 | +3.95984140 | +1.08672197 | +6.86187602 | +3.96 [+1.09, +6.86] |
+| q9 | Fixed-input decoder difference | 290 | -0.07472157 | -0.77547568 | +0.65468728 | -0.07 [-0.78, +0.65] |
+| q9 | Fixed-decoder source difference | 290 | +4.03456297 | +1.16151869 | +6.91203246 | +4.03 [+1.16, +6.91] |
+| q9 | Positive peer preservation | 4194 | +47.11492608 | +44.88547693 | +49.29650272 | +47.11 [+44.89, +49.30] |
+| mg4 | Visual gap | 277 | +5.72074177 | +2.91447253 | +8.59681367 | +5.72 [+2.91, +8.60] |
+| mg4 | Paired visual difference | 260 | +9.12443035 | +5.77287422 | +12.64725958 | +9.12 [+5.77, +12.65] |
+| mg4 | Fixed-input decoder difference | 260 | -0.61547939 | -1.89051074 | +0.60249900 | -0.62 [-1.89, +0.60] |
+| mg4 | Fixed-decoder source difference | 260 | +9.73990974 | +6.51325017 | +13.11483562 | +9.74 [+6.51, +13.11] |
+| mg4 | Positive peer preservation | 4194 | +47.85407725 | +45.78864590 | +49.92224853 | +47.85 [+45.79, +49.92] |
+
+| Source | SHA-256 |
+| --- | --- |
+| Interventions | 410da024a80c7923db571ecd9892ba3b164b0db225c3d461a5532f466bbebd8e |
+| Crossover | 806527b7c45399c111b1aaf63eeec46b722e434d00e98822f5343df482624f1a |
+| Matched editors | 92a45170ce936138fd3f81f337d9e0a5354fa3f0811a16c8d79994c2aae7d476 |
