@@ -507,3 +507,7 @@ Among 395 cases, accuracy was 75.95% for greedy, 72.15% for the prior and 72.66%
 ## Qwen3.5-9B at 600 updates on MedThinkVQA · 2026-12-19T04:50:47Z
 
 Among 720 cases, accuracy was 45.14% for greedy, 40.00% for the prior and 39.86% for hypothesis verification. Compared with prior alone, verification rescued 5 cases and harmed 6. Its accuracy difference from standard blind verification at 16 draws was -5.00 [-7.50, -2.50] pp. [Details](TASK-011_differential_q9_600.md).
+
+## MedGemma-4B at 600 updates on Derm7pt · 2026-12-19T04:51:01Z
+
+Among 395 cases, accuracy was 69.87% for greedy, 47.59% for the prior and 47.59% for hypothesis verification. Compared with prior alone, verification rescued 0 cases and harmed 0. Its accuracy difference from standard blind verification at 16 draws was -22.28 [-26.84, -17.72] pp. [Details](TASK-011_differential_mg4_600.md).
