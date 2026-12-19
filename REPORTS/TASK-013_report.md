@@ -272,3 +272,7 @@ We will compare the same component contrasts on both backbones using the same ev
 ## Verify the eight-policy resampling and exchange code · 2026-12-19T14:23:32Z
 
 The complete-case bootstrap and exchange programs are fixed at 62dfdd2915996dfc30afaed8b07dc27dcac7de7b. We verified the five earlier policy archives against 35 benchmark input and output records. The two joint bootstrap implementations agreed on an isolated artificial cohort. All 104 artificial exchanges matched an independent check counting exact ties. The independent checker SHA-256 is 6dd29fba08ee66d55b1c3c5876745b4bb101630b9b20972b2d78f53ded30a5a4. No synthetic case enters an estimate. All clinical, step-level and primary comparisons remain fixed. [Details](TASK-013_mg4_ablations.md).
+
+## Verify first answers for mg4_cvc_noflip_acl_v4 · 2026-12-19T14:26:38Z
+
+MedGemma-4B with CausalDDx without flip produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,727 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-013_mg4_ablations.md).
