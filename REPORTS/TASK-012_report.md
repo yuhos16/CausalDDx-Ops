@@ -31,3 +31,7 @@ After seeing the primary tables, we identified two limits on interpretation. At 
 ## Recover all primary effects from disjoint intervention groups · 2026-12-19T05:15:05Z
 
 A read-only CPU replay of the existing predictions recovered every original count and unrounded effect from its disjoint cells. It covers all 12 policies, all 12 visual contrasts and 132 cells. It does not change the earlier tables or ledger. These exploratory results follow the primary results. The percentages use the original reference diagnosis throughout. [Details](TASK-012_faithfulness_audit.md).
+
+## Hold the visual inputs fixed across recipients of each instruction · 2026-12-19T05:16:01Z
+
+The existing audit found little natural overlap in visual instructions. Among 600-update policies with both original answers correct, Qwen CausalDDx and Outcome used the same cited concept, uncited concept and direction in 0 of 290 cases. MedGemma shared these choices in 7 of 260. A diagonal comparison therefore mixes what the policy cites with its response to an edit. Both the primary results and this limitation were known before the following supplemental design. [Details](TASK-012_faithfulness_audit.md).
