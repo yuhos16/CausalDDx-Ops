@@ -572,3 +572,7 @@ This section reports observed training horizons on 395 fixed lesion queries per 
 ## Check image exclusions for both fixed Qwen weight variations · 2026-12-19T22:12:18Z
 
 We checked 4 comparisons and 76 paired differences on the registered subsets. The original and screened estimates use fixed structured first answers. No model, threshold or test cohort has changed. [Details](TASK-013_exposure.md).
+
+## Reconcile initial draws for all seven controls · 2026-12-19T22:12:50Z
+
+All seven comparisons used their registered SFT snapshot in both initial batches. We verified 64 ordered training prompts and 512 response slots for each comparison. The same full-policy stream is reused within each backbone. [Details](TASK-013_initial_draws.md).
