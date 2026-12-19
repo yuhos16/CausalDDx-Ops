@@ -264,3 +264,7 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 ## Start mg4_cvc_noflip_acl_v4 clinical evaluation · 2026-12-19T14:12:28Z
 
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-013_mg4_ablations.md).
+
+## Pair component effects on the same clinical cases across both backbones · 2026-12-19T14:14:53Z
+
+We will compare the same component contrasts on both backbones using the same evaluation cases. This secondary analysis asks whether a component has supporting evidence in both models and whether the effects differ between these two fixed models. Earlier Qwen results and full-model results are known. We fixed this plan during generation of the first new MedGemma ablation, before scoring that arm and before training the two remaining MedGemma ablations. We will retain the original clinical estimates as primary. No new sampling from any policy, change of training or model selection follows from this audit. [Details](TASK-013_mg4_ablations.md).

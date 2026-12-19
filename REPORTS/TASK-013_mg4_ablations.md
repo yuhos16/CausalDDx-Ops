@@ -57,3 +57,26 @@ The screened development monitor reproduced 87.77% positive F1 and 88.96% specif
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_mg4_cvc_noflip_acl_v4. Adapter SHA-256 is 6fc64416e28e7cc6987529d137aa548711204dc6c0f11f174e06926e4ab8b2d3.
+
+## Pair component effects on the same clinical cases across both backbones · 2026-12-19T14:14:53Z
+
+We will compare the same component contrasts on both backbones using the same evaluation cases. This secondary analysis asks whether a component has supporting evidence in both models and whether the effects differ between these two fixed models. Earlier Qwen results and full-model results are known. We fixed this plan during generation of the first new MedGemma ablation, before scoring that arm and before training the two remaining MedGemma ablations. We will retain the original clinical estimates as primary. No new sampling from any policy, change of training or model selection follows from this audit.
+
+Use the structured first responses at seed 2027 and 600 steps, including invalid responses as errors. For each backbone, use four differences in order. (1) Full minus without flip. (2) Full minus without gating and flip. (3) Without flip minus without gating and flip. (4) Full minus without the malignant false-negative cost. The third comparison estimates the effect of gating when the flip term is absent. It does not identify a general main effect of gating. The first and third differences sum to the second by construction. Require that equality in every resample.
+
+For every contrast retain all 13 columns of the clinical table. Use Derm7pt balanced accuracy and melanoma sensitivity, checklist positive F1 and negative specificity, SkinCon positive F1, unseen positive F1 and negative specificity, DDI balanced accuracy and malignant sensitivity in tones V and VI, Fitzpatrick17k balanced accuracy, MedThinkVQA accuracy, and IU-Xray positive F1 and negative specificity. Use the same membership, answer parser and aggregation units as the primary estimates. Every evaluated first response stays in its prespecified denominator.
+
+For each endpoint, bootstrap the same analysis units across all eight fixed policies in each of 10,000 draws with seed 2027. Stratify Derm7pt diagnoses by reference diagnosis. Draw whole lesions, linked image groups or studies in the other panels using the primary units. Recompute nonlinear scores from counts in every draw. Report the two within-backbone changes and their difference, Qwen minus MedGemma, in percentage points with pointwise percentile intervals. The joint draw sequence may differ from that of a dedicated two-policy bootstrap. Require matching unrounded points. These 52 interaction intervals are descriptive. No decision on heterogeneity will be based on unadjusted intervals.
+
+For the 104 within-backbone differences, use the same two-sided whole-unit exchange test as for the supervised control. Enumerate through 17 active units. Otherwise use 99,999 Monte Carlo draws with the observed allocation included in the denominator of 100,000 and in the numerator. Include ties. Initialize the stream with [2027, family index, contrast index, clinical column index], all indices starting at zero and Qwen first. Adjust the 104 tests together using Holm at 0.05. Report support in both models only if both adjusted tests pass in the same direction. Keep opposite effects, support in one backbone and unresolved comparisons visible. Exchangeability is an assumption under a sharp null for the paired outputs. With one training seed, this analysis cannot establish stability over training runs or infer a population of model architectures.
+
+Cross-backbone analysis plan SHA-256 b50274afd5b959efc4372afe693f5ad5c093b5ca4efaa07aabf2e216bf299c62.
+
+| Existing code | SHA-256 |
+| --- | ---: |
+| scripts/controlled_multiplicity.py | 7514f2d792a9489900b3edeee0c6d1165734d441d6047e44c30b3e64b671d177 |
+| scripts/controlled_clinical.py | 48521c96da5ec41cad646cada649931090b95d8f9d48b8b650af7aac1a050631 |
+| scripts/controlled_faith.py | a3ae6356d5d9600ef3cf04123f85ff5e6b8596d0efb83f7f022a8009a1960bcc |
+| scripts/paired_acl.py | f9d540cec487ddb0acd33761d681ad2e0ffba03e05d1e70ccaad15e05bb7640c |
+| scripts/compare_findings.py | bb6b5eb4ebf7df6fb1852c1dc260de0d871e0b22c3900a41bb355389f77f604d |
+| scripts/compare_endpoints.py | c8055171c517546e1913668120ae3942f01b51b32474d8ad2b5e7cdf3d6048fc |
