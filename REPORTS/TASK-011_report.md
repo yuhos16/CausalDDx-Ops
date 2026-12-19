@@ -383,3 +383,7 @@ The fit is frozen for every policy before differential test generation. All cand
 ## Assess how often development resampling recovers each coefficient pair · 2026-12-19T00:55:14Z
 
 Across policies, 21.01% to 55.87% of the 10,000 paired development resamples recovered the original choice after applying its tie rule. Every production decision was already frozen. The full diagnostic SHA-256 is 4252028e69c1041f55f1dcb2f2c130ed34b09cb1bcee3d71fec71ecd1dc27242. [Details](TASK-011_hypothesis_tts.md).
+
+## Start q9 at 600 updates for test_prior · 2026-12-19T00:55:30Z
+
+Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will score all five answer priors. The 70-hour guard is d7_t011_q9_600_test_prior. [Details](TASK-011_inference_jobs.md).

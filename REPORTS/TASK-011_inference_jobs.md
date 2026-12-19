@@ -35,3 +35,7 @@ Development on 573 screened cases. Eight ranks will elicit candidate-conditioned
 ## Start mg4 at 1200 updates for val_verify · 2026-12-19T00:52:46Z
 
 Development on 573 screened cases. Eight ranks will compute paired visual and answer interventions. The 70-hour guard is d7_t011_mg4_1200_val_verify.
+
+## Start q9 at 600 updates for test_prior · 2026-12-19T00:55:30Z
+
+Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will score all five answer priors. The 70-hour guard is d7_t011_q9_600_test_prior.
