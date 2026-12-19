@@ -19,3 +19,45 @@ Verified 200 optimizer updates and 51,200 sampled responses. Mean training accur
 Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. Adapter ee8416a9a332c61cd283fbf21fe586e573c30d581029f739cdb50d81ba918a2f. Snapshot 51f9630eb75b95a6703071c418c049ae94609cc22a20652c6ed4bc885dbcf4cf across 17 files. Audit e491904e3275e5c170f3864e13848fb451c9330eecaf8515c0c37e80bfdbe2c8. Signed rank receipts 866f1b050e860a8cc13ae71c85e0d00b80bb7f48aa59e13c88bdce4957e0926d.
 
 The CPU replay matched all 81,463 signed rewards. First occurrences included 35,414 supported statements, 2,940 contradictions and 43,100 unknowns. Another 9 mentions received the duplicate penalty. The explicit rule attenuated 248 positive terminal advantages. Applying the mean rule to the same sampled groups would have attenuated 38. Only the explicit trigger fired on 213 responses and only the mean trigger on 3. This comparison holds the observed samples fixed. It cannot recover a policy trained with the other rule. No visual verification, flip reward or development loader was used.
+
+## Check the supervised gate on fixed training responses · 2026-12-19T10:19:47Z
+
+This retrospective check follows inspection of the first 200 Qwen updates. The two trigger rules fired different numbers of times. For this prefix we now check the direction of credit as well. We will repeat the same calculation for each complete 600-update supervised stream. The 200-update observations overlap the complete Qwen stream.
+
+Qwen3.5-9B had 1,209 contradicted first mentions in responses with correct final answers. Of these, 278 kept positive combined credit without a gate, 225 with the mean gate and 0 with the explicit trigger.
+
+For each first mention with a signed training label and a contradictory polarity, we add the normalized terminal advantage to that observation's own local term. The fixed group comprises eight responses to the same prompt. The off calculation preserves local rewards and removes attenuation. The mean calculation uses the sign and size of the mean of all supervised step scores, including repeat penalties and zeros. The explicit trigger uses −1 if any annotated statement is contradicted. Both operate on positive outcome advantage only.
+
+The explicit sign is guaranteed by the settings. Across eight draws the standardized terminal value is at most √7. For standardized values, the sum of the other seven equals the negative of the chosen value. Cauchy–Schwarz bounds their sum of squares below by one seventh of its square, and the total is at most eight. Attenuation therefore caps the positive part at √7/(1 + exp(3)) = 0.125477. All local scores fall in [−1, 1], so their population standard deviation is at most one. A first contradiction scores −1, hence its uncentered local term is at most −0.25/(1 + 0.25) = −0.20. The sum is at most -0.074523. A repeat scores −0.5 and need not satisfy this bound. A continuous verifier need not satisfy it either.
+
+The calculation uses one position per aligned observation to separate its local term. Real token overlap, policy ratios, clipping, the KL term and the optimizer may change the eventual update. A sign guarantee does not prove correct annotations, improve accuracy by itself or identify an alternative training trajectory. The receipts are from training only.
+
+### Counts of contradictory first mentions
+
+Each column counts claims. Positive and negative exclude absolute values at most 1e−8, which appear under near zero. Correctness is agreement of the final answer with the training target. Positive terminal means above the group average using integer tenths of a reward unit before attenuation. The answer, terminal and data-source partitions each sum to the same total.
+
+| Model | Stratum | N | Off positive | Mean positive | Explicit positive | Explicit negative | Off near zero | Mean near zero | Explicit near zero |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | all | 2940 | 281 | 228 | 0 | 2940 | 0 | 0 | 0 |
+| Qwen3.5-9B | correct | 1209 | 278 | 225 | 0 | 1209 | 0 | 0 | 0 |
+| Qwen3.5-9B | incorrect | 1731 | 3 | 3 | 0 | 1731 | 0 | 0 | 0 |
+| Qwen3.5-9B | positive_terminal | 285 | 281 | 228 | 0 | 285 | 0 | 0 | 0 |
+| Qwen3.5-9B | nonpositive_terminal | 2655 | 0 | 0 | 0 | 2655 | 0 | 0 | 0 |
+| Qwen3.5-9B | Derm7pt | 2507 | 281 | 228 | 0 | 2507 | 0 | 0 | 0 |
+| Qwen3.5-9B | SkinCon | 404 | 0 | 0 | 0 | 404 | 0 | 0 | 0 |
+| Qwen3.5-9B | IU-Xray | 29 | 0 | 0 | 0 | 29 | 0 | 0 | 0 |
+| Qwen3.5-9B | Derm1M | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Trigger counts by response
+
+The trigger columns include all responses, including contradictions on repeated mentions. Roundoff counts exact ties classified as positive in the actual floating-point reduction. The last two columns count affected trigger decisions.
+
+| Model | Updates | Groups | Responses | Explicit | Mean | Roundoff | Explicit affected | Mean affected |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | 200 | 6400 | 51200 | 248 | 38 | 0 | 0 | 0 |
+
+[Replay code](https://github.com/yuhos16/CausalDDx/blob/84e7af9512de72d6b2770d502e98c67243766260/scripts/controlled_gate_replay.py) 59c40959c153048d3ac669b4beb2a797f844cc2dba646ee583d44dc42c6c18ad. Result SHA-256 7561e8e6736c0ff1959476a6d5a8e334949bd36fe1be1943a4604b8ec862e164. Guard SHA-256 1b8db1e8a6b0f2ec86b13392815e3a9baef842ab317c8d9d14f4e21ad9f480bd.
+
+| Model | Training checkpoint audit SHA-256 | Ordered rank receipts SHA-256 |
+| --- | --- | --- |
+| Qwen3.5-9B | e491904e3275e5c170f3864e13848fb451c9330eecaf8515c0c37e80bfdbe2c8 | 866f1b050e860a8cc13ae71c85e0d00b80bb7f48aa59e13c88bdce4957e0926d |
