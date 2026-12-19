@@ -312,3 +312,7 @@ On all eight cards the latest time-weighted hour spans 64.58–70.19% utilizatio
 ## What the verifier, explanations and parser support · 2026-12-19T14:59:27Z
 
 We reproduced all 137,520 signed scores on two backbones and reviewed 391,510 structured first answers. The unedited support component has a higher point estimate of pooled ROC-AUC than the complete uncalibrated score on each of the four main panels on both backbones. Across three Qwen runs, CausalDDx improves precision on the statements it makes while explicitly identifying fewer of the reference positives than Outcome-GRPO. The reversal does not hold on the single MedGemma pair. No test result in this reply changes a policy, threshold, endpoint, seed, table entry or voting rule. [Details](TASK-013_external_audit_response.md).
+
+## mg4_cvc_nogate_acl_v4 step=186 elapsed=0.553h · 2026-12-19T15:07:10Z
+
+Verified 186 optimizer updates and 47,616 sampled responses. Mean training accuracy was 76.39%, with 4 invalid traces and 0 at the token limit. The ranks generated 2,896,875 tokens. Mean update time was 9.38 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
