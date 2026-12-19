@@ -55,3 +55,11 @@ Each new policy will be measured on the seven locked clinical panels. Each respo
 | q9_steplabel_acl_v4 | c202236235762e1c871ad0ccb60c8ee5ba337b9a+c04272f65857d128f47927f0d4cf9e185ca853801accdaf672cc8212ef99e4d0 |
 
 Clinical release c2812b64b2fefa7af0d0d5c76b574e8c8de6a656. Regression checks passed 1,546 times for the ACL cohort. Evaluator a1fc0befc6264ca6b8d7f42dff12f8afaf9dc88c44dd04c9c6614482c74dcb5a. Primary scoring 778a95a5202dc034db419985c0a60dfd340940306633765b0241a2556df1955f. Paired inference f9d540cec487ddb0acd33761d681ad2e0ffba03e05d1e70ccaad15e05bb7640c.
+
+## q9_cvc_enh_v1 step=3 elapsed=0.068h · 2026-12-19T23:34:00Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 80.99%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,460 tokens. Mean update time was 13.04 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter 042daa82ee3e97e459d9692d382d821d7a48ec9c5f2b78dd0385474f9b2277c5. Snapshot 456c0c8e266a077339e1723365d66d9b625021d5c61021032f316c53f79bc61c across 17 files. Audit 28af422123306182ba84674cf523c2a44841859f651755a987a2adc4927936cc. Signed rank receipts 68522492348349046618728cde69ceb57d071536e921d101b32f640df462b68f.
+
+The independent receipt calculation verified 1,272 directed observations, 0 duplicate penalties, 41 attenuated responses and 322 cited and placebo comparisons. Positive contrast bonuses occurred on 291 responses. Training accessed no validation loader.
