@@ -99,3 +99,7 @@ Four frozen SFT or Outcome adapters will each use one strength from 0.5 and 1.0.
 ## Collect dev decoding responses for q9_sft · 2026-12-19T06:24:10Z
 
 Eight ranks started at 2026-12-19T06:24:08.725298+00:00. The design digest is c545c63ee3cbc181c22bf4d3e46af4617a1678172812507ed6b968518c95f675. The input split and policy are fixed before request generation. No test outcomes enter this process. [Details](TASK-012_horizontal_and_ood.md).
+
+## Collect dev decoding responses for q9_outcome · 2026-12-19T06:25:48Z
+
+Eight ranks started at 2026-12-19T06:25:46.567466+00:00. The design digest is c545c63ee3cbc181c22bf4d3e46af4617a1678172812507ed6b968518c95f675. The input split and policy are fixed before request generation. No test outcomes enter this process. [Details](TASK-012_horizontal_and_ood.md).
