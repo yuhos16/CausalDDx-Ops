@@ -230,3 +230,7 @@ Verified 187 optimizer updates and 47,872 sampled responses. Mean training accur
 ## mg4_cvc_noflip_acl_v4 step=200 elapsed=0.596h · 2026-12-19T13:13:08Z
 
 Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 76.25%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,176,789 tokens. Mean update time was 9.30 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
+
+## Check the finite gradient excursion at update 208 · 2026-12-19T13:19:30Z
+
+A gradient norm of 25.0796 at update 208 of the MedGemma ablation without flip reward returned to 0.0656 on the next step. Three of 256 answers were invalid at 208 and none at 209. No measurement was dropped, retried or used to tune the run. The latest completed checkpoint was step 200. Its four ZeRO-2 optimizer shards recorded a global clipping threshold of 1.0. This check covers only the first 230 logged updates. Later checkpoints will be checked separately. [Details](TASK-013_optimization.md).
