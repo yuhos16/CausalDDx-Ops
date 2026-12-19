@@ -182,3 +182,7 @@ We checked 4 comparisons and 76 paired differences on the registered subsets. Th
 ## Verify label text commitments · 2026-12-19T12:34:14Z
 
 All 16 shards matched the source observations and planned edits. The SHA-256 receipt is c179bc3869769fd754b62c5d403a65ff5bdc3bb2c8a9d1df137669f32ebf3096. Each case remains in the archive, including those without eligible edits. [Details](TASK-013_steplabel_control.md).
+
+## Measure label visual interventions · 2026-12-19T12:34:33Z
+
+Eight rank workers are processing 790 original responses under the 70-hour guard d7_t013_faith_label_visual. The preselected design is 903e8b29e492cf74ef94387cfeded148683e371d833da69df466d97803cd0a93. Each rank checks the source, policy identity, and prompt token count before continuing. All earlier records remain frozen. [Details](TASK-013_steplabel_control.md).
