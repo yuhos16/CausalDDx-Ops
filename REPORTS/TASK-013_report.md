@@ -150,3 +150,7 @@ Qwen3.5-9B with Step-Label-GRPO produced 78,302 responses to 39,151 questions in
 ## Start mg4_steplabel_acl_v4 clinical evaluation · 2026-12-19T12:17:29Z
 
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-013_steplabel_control.md).
+
+## Pair clinical outcomes for q9_steplabel_acl_v4 · 2026-12-19T12:17:57Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 a318ec72eea570edd0334216821cb51214387877a983e2f0fb8052ddfe2679b9. [Details](TASK-013_steplabel_control.md).
