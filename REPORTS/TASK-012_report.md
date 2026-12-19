@@ -11,3 +11,7 @@ Eight ranks started at 2026-12-19T04:56:21.492559+00:00. The observation test me
 ## Collect visual interventions · 2026-12-19T05:02:18Z
 
 Eight ranks started at 2026-12-19T05:02:16.746094+00:00. The text-only edits are sealed under SHA-256 f0d42d2a31dca7ffe189ce4421bd40227b60d752033b45bd1a90bdf14ce4da9c. The second path measures changes to the answer after edits to the visual input. It uses the original question with no generated rationale. Eligibility has no access to clinical targets. [Details](TASK-012_faithfulness_audit.md).
+
+## Compare polarity inversion and visual edits and audit signed factual claims · 2026-12-19T05:08:33Z
+
+Both intervention paths cover twelve fixed policies with 395 source cases per policy. All 4,740 source decisions were checked against the original scoring archive. The two seals cover 192 independent files. A separate 18-policy replay covers 7,110 structured first answers with the same phrase-matching rule. The ledger adds only the twelve clinical continuations using the original observation tags. The changes under intervention have no corresponding new patient labels. [Details](TASK-012_faithfulness_audit.md).
