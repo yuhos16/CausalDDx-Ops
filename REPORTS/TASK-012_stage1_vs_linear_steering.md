@@ -311,3 +311,32 @@ The previous single-direction archive supplies an independent check. The paired 
 | guard steering_pair | c0341d7c760dd2e668dd5cf85b9e91375cc2fe23fc391e1d386f98ce2c059558 |
 | guard steering_seal | 2da7556f38e325b23377427bfa5828b95a04df9ae0e9af58d499eebd75c1ab11 |
 | guard steering_score | 3ad74d3774ab0c080c2b44db19e80ea69000fcacc6064cfb1ee69fe29019f640 |
+
+## Check clinical editor counts and paired intervals from each rank · 2026-12-19T05:59:23Z
+
+A second implementation directly counted the polarity and peer events from the 32 sealed clinical readout shards. Across 67,546 target queries, all paired event totals agreed. The maximum difference across 208 rate contrasts and their 416 interval endpoints was 1.11e-16. This includes the original and exclusion-sensitive cohorts on both model families.
+
+The Derm7pt peer result also holds when restricting to co-occurring positives recognized before the intervention. The FiLM retention advantage in that subset was 39.98 percentage points for Qwen and 41.28 points for MedGemma. On the ten unseen SkinCon targets, FiLM flipped the probe less often than global steering. Its decoder response after subtracting the cyclic control was also lower by 14.31 and 10.42 points respectively. The transfer comparison combines the direction construction with the learned editor. Local retention on seen data alone does not establish unseen efficacy.
+
+### Event counts on the full cohorts
+
+Each cell gives the FiLM numerator, the linear numerator and their common denominator. The target rate conditions on a correct unedited probe. Positive peers use one event per annotated co-occurring positive, including initially missed findings. Detected peers further require the peer to have been classified correctly before editing. The decoder denominator uses the unedited log-odds sign.
+
+| Family | Domain | Names | Target flip | Positive peers retained | Detected peers retained | Decoder flip |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| q9 | Derm7pt | seen | 2,134 / 2,159 / 2,159 | 4,120 / 2,144 / 4,194 | 2,256 / 1,342 / 2,286 | 1,580 / 723 / 1,581 |
+| q9 | SkinCon | seen | 22,836 / 23,139 / 23,139 | 72,281 / 45,185 / 74,395 | 48,581 / 28,511 / 49,513 | 14,151 / 7,737 / 14,214 |
+| q9 | SkinCon | unseen | 2,677 / 5,866 / 6,213 | 19,108 / 12,962 / 19,887 | 13,060 / 9,373 / 13,279 | 4,119 / 4,121 / 4,227 |
+| mg4 | Derm7pt | seen | 2,130 / 2,136 / 2,136 | 4,121 / 2,114 / 4,194 | 2,159 / 1,260 / 2,178 | 911 / 245 / 1,028 |
+| mg4 | SkinCon | seen | 23,163 / 23,253 / 23,253 | 72,156 / 45,969 / 74,395 | 50,340 / 30,366 / 51,515 | 12,409 / 7,333 / 15,729 |
+| mg4 | SkinCon | unseen | 2,127 / 5,108 / 6,236 | 18,800 / 12,672 / 19,887 | 13,485 / 9,887 / 13,815 | 3,060 / 3,368 / 3,599 |
+
+For each model we recovered reference labels by lesion and concept, selected deletion for true presences and injection for true absences, counted both methods in nested loops and summed within image groups. We redrew group indices using the original seed 2027, summing the selected integer counts directly. After sorting the 10,000 paired differences, linear interpolation at the 2.5th and 97.5th percentiles reproduced every reported interval. The check shares the original data, cohort masks, group definitions and saved predictions. It does not independently validate annotations or model outputs.
+
+Local verification program SHA-256 49b589c494f1cc69038928acb3d745ae84f89be5a4454f3f368b9ea539f03b48
+
+Source SHA-256 92a45170ce936138fd3f81f337d9e0a5354fa3f0811a16c8d79994c2aae7d476
+
+Second calculation SHA-256 3691599977d680c8e2539aeb951fa65e74a6c7e166f7156b8f0bda698b4b5b72
+
+Guard SHA-256 4fe5ef19bd2c2a81f6b1e0fadbe20b8a56420cf7ccdb5e6e398af1c0c1c3482b

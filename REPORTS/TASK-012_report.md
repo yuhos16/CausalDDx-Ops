@@ -59,3 +59,7 @@ Eight ranks started at 2026-12-19T05:47:43.951095+00:00. Each worker checks the 
 ## Audit eight-card utilization through 2026-12-19T05:56Z · 2026-12-19T05:56:31Z
 
 On all eight cards the latest time-weighted hour spans 77.06–80.29% utilization. The longest sampled interval continuously below 70% on any card was 244.49 s. The lowest complete rolling hour since TASK-012 monitoring began was 76.79%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 0.00 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-012_gpu.md).
+
+## Check clinical editor counts and paired intervals from each rank · 2026-12-19T05:59:23Z
+
+A second implementation directly counted the polarity and peer events from the 32 sealed clinical readout shards. Across 67,546 target queries, all paired event totals agreed. The maximum difference across 208 rate contrasts and their 416 interval endpoints was 1.11e-16. This includes the original and exclusion-sensitive cohorts on both model families. [Details](TASK-012_stage1_vs_linear_steering.md).
