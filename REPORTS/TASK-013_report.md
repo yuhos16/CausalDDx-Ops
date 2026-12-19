@@ -142,3 +142,7 @@ Qwen3.5-9B matched 43.30% of full-policy first mentions and 47.39% of supervised
 ## Reconcile the supervised gate replay on both complete training streams · 2026-12-19T12:05:51Z
 
 These final counts contain all 600 updates per supervised model. They include the earlier 200-update Qwen prefix. The alternative trigger rules are offline calculations on these same training responses. The visual policies use different observations, scores and an additional flip reward. Their test differences cannot be attributed to the gate alone. [Details](TASK-013_steplabel_control.md).
+
+## Verify first answers for q9_steplabel_acl_v4 · 2026-12-19T12:17:13Z
+
+Qwen3.5-9B with Step-Label-GRPO produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,002 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-013_steplabel_control.md).
