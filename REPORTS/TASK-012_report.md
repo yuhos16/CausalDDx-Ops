@@ -175,3 +175,7 @@ The MedGemma-4B source mg4_outcome_acl_v2 used development-selected alpha 0.5 an
 ## Freeze external VQA sources, image screening and all ten policies · 2026-12-19T09:07:57Z
 
 Use the original model, SFT, Outcome, occlusion and CausalDDx policies for both model families. The three RL policies use the locked 600-update adapters, with no inference weight fitting or checkpoint selection. Test data supply questions and images only. We record responses under both the structured and the raw instructions. Generation is greedy, unconstrained, with a 512-token limit. All predictions must be sealed before opening the reference file for scoring. Design SHA-256 444aa5bc45cfd5e52feff7996baacebe40a49053daf8678a59604c55e74aa016. Code a039f0184e0110618d3d179cf41a716662f3990e. [Details](TASK-012_horizontal_and_ood.md).
+
+## Collect matched external VQA decisions for Qwen3.5-9B · 2026-12-19T09:08:14Z
+
+Eight workers started with the same 7,780 input questions per policy. Each prompt has an identical image and instruction across every policy within its style. Guard d7_t012_ood_q9 began at 2026-12-19T09:08:12.571298+00:00. [Details](TASK-012_horizontal_and_ood.md).

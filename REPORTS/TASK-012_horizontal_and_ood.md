@@ -663,3 +663,7 @@ Both upstream metadata requests encountered connection resets after four attempt
 | MedGemma-4B | Outcome-GRPO | 290cda5eeccbee130f987c4ad74a59ae6f196408+567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 |
 | MedGemma-4B | Occlusion-VPMI-GRPO | 290cda5eeccbee130f987c4ad74a59ae6f196408+f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98 |
 | MedGemma-4B | CausalDDx | 290cda5eeccbee130f987c4ad74a59ae6f196408+25b624cc2f29b9fc57da8cdf0e6150b2f877fa4164d4f28bebd520c319be43ad |
+
+## Collect matched external VQA decisions for Qwen3.5-9B · 2026-12-19T09:08:14Z
+
+Eight workers started with the same 7,780 input questions per policy. Each prompt has an identical image and instruction across every policy within its style. Guard d7_t012_ood_q9 began at 2026-12-19T09:08:12.571298+00:00.
