@@ -416,3 +416,7 @@ All eight evaluation ranks are launching for medgemma_4b at the 600-update endpo
 ## Start q9_cvc_beta050_acl_v4 · 2026-12-19T18:16:06Z
 
 The 70-hour guard registered q9_cvc_beta050_acl_v4 at 2026-12-19T18:16:04.503132+00:00 with registered training source 26820b43d36cb2bce69da0aedadb86e124ba86f2. The launch revision is daa994e98ed83987e63e9e44beded023e0d9b84d. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.5 and flip coefficient 0.25 where enabled. This comparison changes run, step_beta in the full training command. [Details](TASK-013_hyperparam_sensitivity.md).
+
+## Verify first answers for mg4_cvc_norisk_acl_v4 · 2026-12-19T18:16:20Z
+
+MedGemma-4B with CausalDDx without risk produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,313 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-013_mg4_ablations.md).
