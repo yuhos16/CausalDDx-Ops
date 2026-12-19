@@ -443,3 +443,7 @@ Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will 
 ## Start mg4 at 600 updates for hot_outcome · 2026-12-19T02:45:46Z
 
 Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will run the prespecified nested sampling condition. The 70-hour guard is d7_t011_mg4_600_hot_outcome. [Details](TASK-011_inference_jobs.md).
+
+## Start mg4 at 600 updates for hot_verify · 2026-12-19T02:54:57Z
+
+Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will run the prespecified nested sampling condition. The 70-hour guard is d7_t011_mg4_600_hot_verify. [Details](TASK-011_inference_jobs.md).
