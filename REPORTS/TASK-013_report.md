@@ -1,0 +1,52 @@
+# TASK-013 · Supervised step labels, matched component ablations and sensitivity
+
+## Registered protocol · 2026-12-19T09:46:43Z
+
+The two 600-update policies and standard CVC-TTS at temperature 0.8 remain locked. All seven controls use seed 2027, 32 prompts, eight responses per prompt, learning rate 5e-6, KL coefficient 0.02 and an identical training order. Each initialization is the terminal SFT adapter at step 2,643. The MedGemma alias resolves to that physical adapter. The adapter hashes are 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd and 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535. No endpoint selection, additional seeds or test-dependent tuning. Historical reference measurements were already known.
+
+The full-policy commands were reconstructed from their guards, then compared argument by argument. The weight columns show configured values. A disabled flip term always contributes zero. The only two sensitivity experiments double one coordinate. Outcome-GRPO changes several components at once and is a contextual baseline at zero process weight. It cannot isolate the effect of that scalar.
+
+| Run | Mode | Process weight | Flip weight | Changed resolved arguments |
+| --- | --- | ---: | ---: | ---: |
+| q9_steplabel_acl_v4 | step_label | 0.25 | 0.25 | cvc_signal, editor, mode, run, split_cvc, v4_fit, v4_sha256 |
+| mg4_steplabel_acl_v4 | step_label | 0.25 | 0.25 | balance_cvc, cvc_signal, editor, mode, run, split_cvc, v4_fit, v4_sha256 |
+| mg4_cvc_noflip_acl_v4 | cvc_no_flip | 0.25 | 0.25 | mode, run |
+| mg4_cvc_nogate_acl_v4 | cvc_no_gate_flip | 0.25 | 0.25 | mode, run |
+| mg4_cvc_norisk_acl_v4 | cvc_no_risk | 0.25 | 0.25 | mode, run |
+| q9_cvc_beta050_acl_v4 | cvc | 0.5 | 0.25 | run, step_beta |
+| q9_cvc_flip050_acl_v4 | cvc | 0.25 | 0.5 | lambda_flip, run |
+
+The order 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5 and schedule 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be match all 19,200 positions. The visits are 9,600 Derm1M, 4,800 Derm7pt, 3,600 SkinCon and 1,200 IU-Xray.
+
+### Explicit finding control
+
+We reconstructed the Stage 1 training bank separately from the policy loader. A key joins dataset and case ID with the normalized concept. Prompt variants sharing a case have identical training image lists. Unknown labels receive zero on the first occurrence. Repeats receive −0.5 regardless of sign. The 44,910 Derm1M prompts have no entries in this table. Only explicit annotations count, including in the 469 chest studies.
+
+| Source | Cases | Concepts | Absent | Present |
+| --- | ---: | ---: | ---: | ---: |
+| Derm7pt | 341 | 7 | 1809 | 578 |
+| SkinCon | 1968 | 38 | 69241 | 5543 |
+| IU-Xray | 469 | 13 | 716 | 125 |
+
+First annotated statements receive +1 for agreement and −1 for contradiction. The supervised control keeps the risk term, format reward, partial credit, group normalization, uncentered process damping 0.25 and sigmoid slope 3. It loads no editor or calibration. Its training workers skip the entire development loader, validation and best-checkpoint selection. Training reads contain no evaluation images, reference rows or predictions. The same locked prompt and SFT provenance is checked.
+
+The requested any-contradiction rule supplies −1 to the gate if any explicit signed observation is wrong, even on a repeated mention. Unsupported statements alone cannot trigger it. The locked visual implementation gates on negative mean step support. Both attenuate only positive terminal advantage. We will count observed trigger differences on the same label-control traces. This distinction and the missing flip reward limit a single-component interpretation.
+
+We will use all fixed first answers, keep parse failures in the denominator, seal generated responses before joining labels and calculate paired intervals on 10,000 draws. Part A additionally replays claim precision, polarity inversions and cited versus placebo interventions with the frozen external auditor. The supervised control is not trained with that auditor. Parts B and C will replay atomic precision, and Part C will include polarity flips. After reconciliation only the locked main method and canonical metrics enter the consolidated paper package.
+
+### CPU implementation checks
+
+Both installed tokenizers processed the first three scheduled training batches and controlled text mutations. These 1,536 unit-test responses contained 2,800 aligned observations. A separate computation checked the localized advantages at all 98,800 token positions, including 39,264 inside observation spans, within an absolute tolerance of 1e-8. These are tests of the code, excluded from every model estimate. The preflight access checks and replay ran on CPU.
+
+A separate training-only audit checked the bytes of all 304 projected feature shards and reproduced the 19,200 prompt assignments on each backbone. We exercised the loader and scoring path on previously saved Outcome-GRPO training queues immediately after updates 3, 200 and 400. For each token we compared automatic differentiation of the clipped objective to its analytic derivative with the KL term, at the sampled log probability and at shifts of ±0.35 to exercise both clipping branches. Absolute tolerance was 2e-13 plus a relative tolerance of 1e-12. Input and padding positions had zero gradient. No parameters were changed. These historical queues have no role in estimating the control's performance.
+
+| Model | Responses | Aligned steps | Response tokens | Derivatives | Masked positions | Feature manifest digest |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | 768 | 1206 | 44837 | 134511 | 247771 | 70eb30a5372b20e337e849ed6d29512b03d1b5ee61cf6d72495a640c053fff85 |
+| MedGemma-4B | 768 | 1259 | 45857 | 137571 | 352031 | 9e68108122c22a2464d3e3a07bd4d038615ed80141c07c02fab16ba8389d63eb |
+
+Archive guard SHA-256 11dfbe7f59c882a1ee6791168dc4aeba024ca0cd1afb79df9063a76abba1817b. Training replay log SHA-256 b24c64a7f13a31098ae9d193e5409a46ad71137d7da91ea2598f8c3f56c3eda1.
+
+### Integrity record
+
+Design 6bcc951aaa5944705f70099434aaec3bb54288bb45a6f4a5f7d3f921b48eb19c. Signed labels 8b412c48d0d274d8258e9dc4e712af1ffb03e457f5dba0e3ebb4fd8f00025a39. Prompt mapping b9b41a34b009157c0099d1f173d468b2c667d728c20089f8c61c2cf0a9d48e4d. Training fold eaae2a153d1492d0cc0eae2474eecdb58210b2be6cabb584dc1d29365e0148ea. Program revision 26820b43d36cb2bce69da0aedadb86e124ba86f2. The ACL regression suite passed 1,180 checks. The three other configurations each omitted the cache-specific test. All 1,660 previous ledger rows remain byte-identical, SHA-256 9bf98e4075f7e7f6fed3648351ff9f729df8743d5276194d62b44e2d11fe7b94. Current publication charter 39eeb8cad7e1c6c72039ae71310f6231d33bdafe1cc07a7a5ec37a3ce0c554d7.
