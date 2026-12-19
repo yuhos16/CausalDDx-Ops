@@ -743,3 +743,42 @@ Left revision 290cda5eeccbee130f987c4ad74a59ae6f196408+f3eef2831968991eafa6fe631
 | Fitzpatrick17k | Acc | 3000 | 3000 | 75.83 | 76.77 | -0.93 [-1.70, -0.17] |
 | Fitzpatrick17k | BAcc | 3000 | 3000 | 75.83 | 76.77 | -0.93 [-1.71, -0.17] |
 | Fitzpatrick17k | Sensitivity | 3000 | 3000 | 65.53 | 66.47 | -0.93 [-2.11, +0.26] |
+
+## Check all 26 supervised comparisons under paired exchanges · 2026-12-19T12:33:08Z
+
+In the prespecified family of 26 structured first-response comparisons, 3 favored the full policy and 4 favored the supervised control at Holm-adjusted p ≤ 0.05. Effects below are **CausalDDx minus Step-Label-GRPO** in percentage points. The confidence intervals reverse the supervised contrasts above. They remain pointwise 95% intervals.
+
+The [clinical protocol](TASK-013_clinical_protocol.md) was recorded before either supervised evaluation. This supplement assumes independent exchangeability of the two response vectors within each sampling unit. The null is stronger than equal expected scores. The analysis conditions on the two realized pairs of adapters and this cohort. It cannot resolve training-seed variation or isolate one reward component. A large p-value does not establish equivalence.
+
+| Family | Endpoint | Metric | N | Units | Active | Full % | Step % | Difference in pp and 95% CI | Method | Tail | Swaps | p | Holm p |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | Derm7pt | bacc | 395 | 395 | 14 | 60.73 | 58.75 | +1.98 [-1.33, +5.07] | Exact | 4230 | 16384 | 0.25817871 | 1 |
+| Qwen3.5-9B | Derm7pt | mal_sens | 395 | 395 | 1 | 62.38 | 63.37 | -0.99 [-2.97, -0.00] | Exact | 2 | 2 | 1 | 1 |
+| Qwen3.5-9B | Derm7pt_findings | pos_f1 | 2765 | 395 | 172 | 57.75 | 60.21 | -2.46 [-5.37, +0.34] | MC | 8230 | 99999 | 0.08231 | 1 |
+| Qwen3.5-9B | Derm7pt_findings | neg_spec | 2765 | 395 | 96 | 93.42 | 89.11 | +4.31 [+3.20, +5.47] | MC | 0 | 99999 | 0.00001 | 0.00026 |
+| Qwen3.5-9B | SkinCon | pos_f1 | 31008 | 644 | 184 | 62.85 | 63.17 | -0.32 [-0.77, +0.13] | MC | 16281 | 99999 | 0.16282 | 1 |
+| Qwen3.5-9B | SkinCon_unseen | pos_f1 | 6460 | 644 | 46 | 29.01 | 28.95 | +0.06 [-2.45, +2.68] | MC | 99993 | 99999 | 0.99994 | 1 |
+| Qwen3.5-9B | SkinCon | neg_spec | 31008 | 644 | 154 | 94.36 | 94.50 | -0.14 [-0.23, -0.04] | MC | 447 | 99999 | 0.00448 | 0.08512 |
+| Qwen3.5-9B | DDI | bacc | 656 | 656 | 81 | 64.95 | 62.37 | +2.58 [-0.36, +5.48] | MC | 8225 | 99999 | 0.08226 | 1 |
+| Qwen3.5-9B | DDI-V-VI | mal_sens | 207 | 207 | 9 | 50.00 | 47.92 | +2.08 [-10.20, +14.29] | Exact | 512 | 512 | 1 | 1 |
+| Qwen3.5-9B | Fitzpatrick17k | bacc | 3000 | 3000 | 240 | 78.27 | 77.47 | +0.80 [-0.23, +1.81] | MC | 13747 | 99999 | 0.13748 | 1 |
+| Qwen3.5-9B | MedThinkVQA | acc | 720 | 720 | 33 | 45.14 | 43.33 | +1.81 [+0.28, +3.47] | MC | 3479 | 99999 | 0.0348 | 0.6264 |
+| Qwen3.5-9B | IU-Xray | pos_f1 | 607 | 338 | 1 | 86.02 | 87.23 | -1.21 [-4.37, -0.00] | Exact | 2 | 2 | 1 | 1 |
+| Qwen3.5-9B | IU-Xray | neg_spec | 607 | 338 | 0 | 99.64 | 99.64 | +0.00 [-0.00, -0.00] | Exact | 1 | 1 | 1 | 1 |
+| MedGemma-4B | Derm7pt | bacc | 395 | 395 | 36 | 59.88 | 61.71 | -1.83 [-7.36, +3.76] | MC | 54428 | 99999 | 0.54429 | 1 |
+| MedGemma-4B | Derm7pt | mal_sens | 395 | 395 | 13 | 57.43 | 44.55 | +12.87 [+6.93, +19.80] | Exact | 2 | 8192 | 0.00024414 | 0.00488281 |
+| MedGemma-4B | Derm7pt_findings | pos_f1 | 2765 | 395 | 104 | 52.39 | 46.10 | +6.29 [+4.04, +8.54] | MC | 0 | 99999 | 0.00001 | 0.00026 |
+| MedGemma-4B | Derm7pt_findings | neg_spec | 2765 | 395 | 60 | 92.64 | 94.72 | -2.08 [-2.90, -1.30] | MC | 0 | 99999 | 0.00001 | 0.00026 |
+| MedGemma-4B | SkinCon | pos_f1 | 31008 | 644 | 563 | 49.82 | 61.12 | -11.30 [-12.18, -10.45] | MC | 0 | 99999 | 0.00001 | 0.00026 |
+| MedGemma-4B | SkinCon_unseen | pos_f1 | 6460 | 644 | 478 | 10.61 | 24.63 | -14.02 [-17.53, -10.54] | MC | 0 | 99999 | 0.00001 | 0.00026 |
+| MedGemma-4B | SkinCon | neg_spec | 31008 | 644 | 549 | 89.24 | 94.03 | -4.79 [-5.05, -4.54] | MC | 0 | 99999 | 0.00001 | 0.00026 |
+| MedGemma-4B | DDI | bacc | 656 | 656 | 91 | 64.19 | 63.65 | +0.53 [-2.77, +3.80] | MC | 75160 | 99999 | 0.75161 | 1 |
+| MedGemma-4B | DDI-V-VI | mal_sens | 207 | 207 | 6 | 33.33 | 41.67 | -8.33 [-18.75, -0.00] | Exact | 14 | 64 | 0.21875 | 1 |
+| MedGemma-4B | Fitzpatrick17k | bacc | 3000 | 3000 | 279 | 76.53 | 75.83 | +0.70 [-0.41, +1.77] | MC | 23108 | 99999 | 0.23109 | 1 |
+| MedGemma-4B | MedThinkVQA | acc | 720 | 720 | 61 | 44.44 | 43.75 | +0.69 [-1.39, +2.78] | MC | 60742 | 99999 | 0.60743 | 1 |
+| MedGemma-4B | IU-Xray | pos_f1 | 607 | 338 | 1 | 83.33 | 84.21 | -0.88 [-3.11, -0.00] | Exact | 2 | 2 | 1 | 1 |
+| MedGemma-4B | IU-Xray | neg_spec | 607 | 338 | 1 | 99.10 | 99.28 | -0.18 [-0.55, -0.00] | Exact | 2 | 2 | 1 | 1 |
+
+Active counts units with unequal contributions to the sufficient statistics. Equal contributions affect neither the numerator nor the denominator under exchange. Exact covers 9 endpoints. The other 17 use 99,999 Monte Carlo assignments with replacement and add the observed assignment to the numerator and denominator. The two-sided comparison counts ties using integer arithmetic. All p-values are adjusted across the same 26 endpoints in the final column. The two prompt diagnostics, the ablation arms and the observational mechanism comparisons lie outside this family.
+
+Results SHA-256 8ac77c4f9406aae3e750a64a8eedb239c970e31ec01c64c8a773ebd4231e9444. Analysis SHA-256 7514f2d792a9489900b3edeee0c6d1165734d441d6047e44c30b3e64b671d177. Guard SHA-256 ed2f1102998c3fcb45a6be4fb803c00a8d3a3bbc2333f2f5956ef71a7a3ce8a8. SkinCon grouping SHA-256 f3f14ccd8bcb79b91323ebf93c06fcd798e678e86ae4a8d3de97b215027c857e. NumPy 1.26.4. The complete run, panel and stream order is in the registered protocol.

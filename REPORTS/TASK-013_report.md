@@ -170,3 +170,7 @@ Eight rank workers are processing 790 original responses under the 70-hour guard
 ## Pair clinical outcomes for mg4_steplabel_acl_v4 · 2026-12-19T12:32:28Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 c783c3c6c7af7f03b3d93dc2ea9c3e376e9561e25e09a1edc35883b05fedb888. [Details](TASK-013_steplabel_control.md).
+
+## Check all 26 supervised comparisons under paired exchanges · 2026-12-19T12:33:08Z
+
+In the prespecified family of 26 structured first-response comparisons, 3 favored the full policy and 4 favored the supervised control at Holm-adjusted p ≤ 0.05. Effects below are **CausalDDx minus Step-Label-GRPO** in percentage points. The confidence intervals reverse the supervised contrasts above. They remain pointwise 95% intervals. [Details](TASK-013_steplabel_control.md).
