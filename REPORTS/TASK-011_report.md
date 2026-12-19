@@ -463,3 +463,7 @@ Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will 
 ## Audit eight-card utilization through 2026-12-19T03:28Z · 2026-12-19T03:28:48Z
 
 On all eight cards the latest time-weighted hour spans 69.44–75.64% utilization. The longest sampled interval continuously below 70% on any card was 382.68 s. The lowest complete rolling hour since TASK-011 monitoring began was 51.39%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 9008.23 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-011_gpu.md).
+
+## Start mg4 at 1200 updates for greedy_cvc · 2026-12-19T03:35:30Z
+
+Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will measure the cost of independent greedy inference. The 70-hour guard is d7_t011_mg4_1200_greedy_cvc. [Details](TASK-011_inference_jobs.md).
