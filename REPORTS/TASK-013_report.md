@@ -548,3 +548,7 @@ Eight rank workers are processing 1,185 original responses under the 70-hour gua
 ## Verify weights text commitments · 2026-12-19T22:06:01Z
 
 All 24 shards matched the source observations and planned edits. The SHA-256 receipt is 6a84354df2dcce1f73d24d807a5b367e448a8f925d1f32b905acfd6ee8c85af2. Each case remains in the archive, including those without eligible edits. [Details](TASK-013_hyperparam_sensitivity.md).
+
+## Estimate weight sensitivity on fixed answers · 2026-12-19T22:06:44Z
+
+This section reports weight sensitivity on 395 fixed lesion queries per policy. We verified 4 registered paired contrasts using 10,000 class-stratified lesion draws and reproduced every estimate in a second CPU pass with a different thread count. We retain the 600-update method at both weights 0.25. The summary SHA-256 is a78f2f2eb405b535e500fb4751dd39c7d7e285397eb962a906814cae16697b76. [Details](TASK-013_hyperparam_sensitivity.md).
