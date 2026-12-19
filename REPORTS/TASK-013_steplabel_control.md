@@ -1037,3 +1037,29 @@ Each subgroup uses the intersection of the two eligible sets. Between-policy dif
 | guard seal_visual | 66018dbb8c64acdb8a6fccd13ccddc3f26b2ab05909cf6d3e4fd882a6be0d1b6 |
 | guard score | abdd7d74740725505b4baa34d0c467d6292e990507ff603ca732962e4607acb3 |
 | guard verify | 02bcce575cf4d59c812738c1ba9421600cfa03233ebeaab2228d35df76c1c8df |
+
+## Define a common set of findings for diagnostic claims and direct answers · 2026-12-19T13:03:34Z
+
+The existing supervised and full policies differ in which findings they mention and in how often they declare a finding present. This retrospective diagnostic asks whether the differences in sensitivity and specificity persist when both policies answer the corresponding direct question on the same lesion. The primary per-mention precision, common-position results and clinical checklist scores were already available. This protocol precedes the new linkage of the two tasks.
+
+Use only Step-Label-GRPO and CausalDDx at 600 updates on each backbone. Reuse the 395 signed diagnostic responses and the 2,765 direct checklist responses per policy. Use the structured first response throughout, without retries. Match lesions and canonical concepts exactly. Reject a change to an adapter, question, prediction, mapping, target or assignment. Do not generate a new response.
+
+For the primary diagnostic comparison keep the positions where both diagnostic explanations have one unambiguous polarity. Collapse repeated identical mentions. Missing and conflicting positions do not enter this comparison. Compare precision over all occurrences with correctness over unambiguous distinct positions and the intersection. Retain the unambiguous positions unique to each method and those covered by neither. Report counts on every partition and verify that they exactly recover the matched and supported totals. For the direct checklist retain all responses, count unparsed answers as errors, and reproduce the published positive F1 and negative specificity.
+
+On the intersection report accuracy, sensitivity among annotated positives and specificity among annotated negatives. Compare Step-Label-GRPO minus CausalDDx separately for claims in diagnostic explanations and answers to direct questions. Within each policy compare the direct answers minus the claims. Show the paired correct-to-incorrect and incorrect-to-correct counts for each comparison. Use the same 10,000 diagnosis-stratified lesion bootstrap draws as the existing shared-position analysis with seed 2027. Keep all seven positions together. Record finite draws. Withhold the interval if any resample has an undefined denominator or fewer than two distinct lesions inform the original point estimate. Report pointwise 95% percentile intervals with no adjustment. No new significance test or clinical leaderboard entry.
+
+Eligibility depends on both models and reflects a selected subset of findings. The tasks have different questions and output constraints. These comparisons cannot isolate the effect of wording or establish a causal pathway. They condition on one training seed. Nothing in the analysis changes policies, ranking, training, decoding or the paper tables.
+
+Question comparison protocol SHA-256 d7caa6c808ee919b58e9455015fd0aa1a1993310d78f0cab722a052989c14299.
+
+| Artifact | SHA-256 |
+| --- | ---: |
+| design | 903e8b29e492cf74ef94387cfeded148683e371d833da69df466d97803cd0a93 |
+| mapping | afd14f65256cce0fa722c067ab42be0a31d7f69798cde1d004958e6a3a0abaa4 |
+| summary | 55330598b1563a9625f045234e93d9c438dc6a38cfda8e37bc91bae11a64f7a0 |
+| q9_steplabel_acl_v4 | a318ec72eea570edd0334216821cb51214387877a983e2f0fb8052ddfe2679b9 |
+| mg4_steplabel_acl_v4 | c783c3c6c7af7f03b3d93dc2ea9c3e376e9561e25e09a1edc35883b05fedb888 |
+| candidate_questions | e384a5c38d0e009c504160fe317f2d33b908615aeff725d4a952132e7279057d |
+| story_testdir_report | 1dc8d6b9875f1d3b4730cbcfdf7fbf66f4dcb87be627338e9b827934c47cdd2f |
+| scripts/controlled_checklist.py | 9e5eb5da3260995768c6ed0370c81b252e985f884ae5e4dc68cb8f71b6b297ab |
+| tests/test_controlled_checklist.py | 29fd6a82fad79f025ec23eee3cbe89bb7afa37da79361c12de62142a307f9d09 |

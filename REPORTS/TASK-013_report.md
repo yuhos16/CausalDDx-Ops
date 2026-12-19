@@ -214,3 +214,7 @@ On all eight cards the latest time-weighted hour spans 63.88–68.70% utilizatio
 ## Lock all six sources and fourteen visual cells · 2026-12-19T12:47:24Z
 
 Each source supplies its own decoder and the decoder of each compared policy. For each family the supervised decoder receives three sources, the full and outcome-only decoders two each. All eight workers will verify the assignment and preserve the individual edits. The current training and its clinical evaluation finish first. [Details](TASK-013_reciprocal.md).
+
+## Define a common set of findings for diagnostic claims and direct answers · 2026-12-19T13:03:34Z
+
+The existing supervised and full policies differ in which findings they mention and in how often they declare a finding present. This retrospective diagnostic asks whether the differences in sensitivity and specificity persist when both policies answer the corresponding direct question on the same lesion. The primary per-mention precision, common-position results and clinical checklist scores were already available. This protocol precedes the new linkage of the two tasks. [Details](TASK-013_steplabel_control.md).
