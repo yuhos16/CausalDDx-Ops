@@ -70,3 +70,7 @@ Figure 1 will use the designated held-out case with all its original limitations
 ## q9_steplabel_acl_v4 step=3 elapsed=0.046h · 2026-12-19T09:50:23Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.12%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,438 tokens. Mean update time was 8.56 seconds. Highest policy allocation was 41.80 GiB. Status RUNNING. [Details](TASK-013_steplabel_control.md).
+
+## Register the publication inputs and independent rendering checks · 2026-12-19T09:51:41Z
+
+The final release will retain the original 600-update policies, use both backbones and keep every first response. Three main tables, eleven supporting tables and five figures have fixed layouts. We will also supply a six-equation method fragment. Code revision ea8beedbef2980ef429fdbec1f9a6b70f344400c. Writing charter 39eeb8cad7e1c6c72039ae71310f6231d33bdafe1cc07a7a5ec37a3ce0c554d7. [Details](TASK-013_camera_ready_v2_manifest.md).
