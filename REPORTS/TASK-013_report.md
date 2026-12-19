@@ -58,3 +58,7 @@ The 70-hour guard registered q9_steplabel_acl_v4 at 2026-12-19T09:47:00.761937+0
 ## Prespecify clinical endpoints and paired directions · 2026-12-19T09:47:56Z
 
 The seven new terminal adapters will use the same generation and scoring protocol. The primary structured analysis counts invalid first answers as errors. Raw prompting and the separately labeled constrained retry are diagnostics. Each contrast uses the left policy minus the right policy across the three protocols. We will keep every estimate regardless of sign. Each 95% interval uses 10,000 paired draws at seed 2027. Judgment of tuning is excluded. Revision 5ec8b474cc2cb1ce159e0bbe69544f169924e4c0. [Details](TASK-013_clinical_protocol.md).
+
+## Register checklist, polarity and visual comparisons · 2026-12-19T09:49:03Z
+
+The four sections below use 395 fixed Derm7pt diagnosis queries per policy. All new comparisons use unmodified structured first answers. The checkpoint choices were fixed in advance. Historical test outcomes were available when the controller asked these questions. These comparisons are diagnostic and will leave the primary method and operating points unchanged. Code revision 2549373561da7dbb4e0ddca9d7cf982baac824ff. [Details](TASK-013_faith_protocol.md).
