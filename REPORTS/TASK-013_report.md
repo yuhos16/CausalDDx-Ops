@@ -66,3 +66,7 @@ The four sections below use 395 fixed Derm7pt diagnosis queries per policy. All 
 ## Preserve the original illustration and register spatial gate maps · 2026-12-19T09:50:04Z
 
 Figure 1 will use the designated held-out case with all its original limitations. The symptomatic observation in the illustration is the blue-whitish veil. The first unambiguous citation in the full method's trace refers to vessels. We retain the observed -60.42 pp visual gap, the text flip and the negative calibrated finding reward. The unedited case has three matched and supported observations. The [earlier note](TASK-012_faithfulness_audit.md) distinguishes the three measurements. Case audit SHA-256 78c24d2d3b62bab6c762d5d142fa1e015e0842ace24fb8f1f5d6f3f611dc2824. [Details](TASK-013_visual_replay.md).
+
+## q9_steplabel_acl_v4 step=3 elapsed=0.046h · 2026-12-19T09:50:23Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.12%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,438 tokens. Mean update time was 8.56 seconds. Highest policy allocation was 41.80 GiB. Status RUNNING. [Details](TASK-013_steplabel_control.md).
