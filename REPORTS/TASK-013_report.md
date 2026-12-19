@@ -62,3 +62,7 @@ The seven new terminal adapters will use the same generation and scoring protoco
 ## Register checklist, polarity and visual comparisons · 2026-12-19T09:49:03Z
 
 The four sections below use 395 fixed Derm7pt diagnosis queries per policy. All new comparisons use unmodified structured first answers. The checkpoint choices were fixed in advance. Historical test outcomes were available when the controller asked these questions. These comparisons are diagnostic and will leave the primary method and operating points unchanged. Code revision 2549373561da7dbb4e0ddca9d7cf982baac824ff. [Details](TASK-013_faith_protocol.md).
+
+## Preserve the original illustration and register spatial gate maps · 2026-12-19T09:50:04Z
+
+Figure 1 will use the designated held-out case with all its original limitations. The symptomatic observation in the illustration is the blue-whitish veil. The first unambiguous citation in the full method's trace refers to vessels. We retain the observed -60.42 pp visual gap, the text flip and the negative calibrated finding reward. The unedited case has three matched and supported observations. The [earlier note](TASK-012_faithfulness_audit.md) distinguishes the three measurements. Case audit SHA-256 78c24d2d3b62bab6c762d5d142fa1e015e0842ace24fb8f1f5d6f3f611dc2824. [Details](TASK-013_visual_replay.md).
