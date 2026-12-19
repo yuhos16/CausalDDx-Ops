@@ -106,3 +106,7 @@ Program revision a039f0184e0110618d3d179cf41a716662f3990e. Plan c545c63ee3cbc181
 | mg4_sft | mg4_sft_acl_v2 | 290cda5eeccbee130f987c4ad74a59ae6f196408+4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535 |
 | q9_outcome | q9_outcome_acl_v2 | c202236235762e1c871ad0ccb60c8ee5ba337b9a+22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e |
 | q9_sft | q9_sft_acl_v1 | c202236235762e1c871ad0ccb60c8ee5ba337b9a+58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd |
+
+## Collect dev decoding responses for q9_sft · 2026-12-19T06:24:10Z
+
+Eight ranks started at 2026-12-19T06:24:08.725298+00:00. The design digest is c545c63ee3cbc181c22bf4d3e46af4617a1678172812507ed6b968518c95f675. The input split and policy are fixed before request generation. No test outcomes enter this process.

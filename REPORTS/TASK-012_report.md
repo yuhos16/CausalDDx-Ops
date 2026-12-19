@@ -95,3 +95,7 @@ The 56 output shards contain 78,302 first responses. Unparsed totals are 966 of 
 ## Freeze blank-view contrasts and the matched MedGemma head protocol · 2026-12-19T06:23:55Z
 
 Four frozen SFT or Outcome adapters will each use one strength from 0.5 and 1.0. The selection criterion is mean domain accuracy on the 573 screened development items with ties favoring 0.5. Count all unparsed decisions as errors. Clinical test answers and sample scores play no role. Both initial policies use step 2,643. Both Outcome policies use step 600. The seven-panel MedGemma attention baseline uses only the SFT weights. [Details](TASK-012_horizontal_and_ood.md).
+
+## Collect dev decoding responses for q9_sft · 2026-12-19T06:24:10Z
+
+Eight ranks started at 2026-12-19T06:24:08.725298+00:00. The design digest is c545c63ee3cbc181c22bf4d3e46af4617a1678172812507ed6b968518c95f675. The input split and policy are fixed before request generation. No test outcomes enter this process. [Details](TASK-012_horizontal_and_ood.md).
