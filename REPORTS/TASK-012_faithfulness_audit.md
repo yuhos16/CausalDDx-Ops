@@ -1430,3 +1430,21 @@ The first three numeric estimates below show eight decimal places for inspection
 | Interventions | 410da024a80c7923db571ecd9892ba3b164b0db225c3d461a5532f466bbebd8e |
 | Crossover | 806527b7c45399c111b1aaf63eeec46b722e434d00e98822f5343df482624f1a |
 | Matched editors | 92a45170ce936138fd3f81f337d9e0a5354fa3f0811a16c8d79994c2aae7d476 |
+
+## Distinguish the illustrated finding from the first cited visual edit · 2026-12-19T06:55:31Z
+
+The designated example has a **-60.42 pp cited-minus-placebo gap**, opposite the positive aggregate mean. Please separate the blue-whitish veil illustration from the first-citation visual audit in Fig. 1. We retained the originally chosen example and all conditional results. No further case search or generation was run.
+
+This retrospective case has the released diagnosis “other” and all seven reference criteria absent. Each method used its own saved first trace and the same paired clinical and dermoscopic views. Only the full method had a correct free diagnosis. A matched text reversal changes all signed observations. It cannot identify a single responsible concept. The Occlusion policy also changes its answer, starting from an incorrect diagnosis.
+
+| Policy | Free answer | Veil question | Correct direct of 7 | Supported / matched | Unmatched tags | Restated | Reversed |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Outcome-GRPO | melanoma | present | 6 | 2/3 | 0 | melanoma | melanoma |
+| Occlusion-VPMI-GRPO | melanoma | present | 6 | 0/1 | 2 | melanoma | other |
+| CausalDDx | other | absent | 7 | 3/3 | 0 | other | melanoma |
+
+The visual audit edits the first unambiguous concept in the full method's trace, namely dotted or linear irregular vessels. Its seeded placebo is irregular pigmentation. Both edits inject a finding annotated absent. In the forced question-only test, the probability of the complete reference label is 67.0135% before editing, 98.1853% after the cited edit and 37.7627% after the placebo edit. The greedy labels are other, other and melanoma, respectively. The gap equals placebo probability minus cited probability. This observation contributes to the registered 301-case visual estimate. The two incorrect free diagnoses fall outside their policies' primary visual sets.
+
+The earlier veil example concerns a different score. In that finding probe, injecting the veil reduces the binary absence probability from 0.407333 to 0.000380. The calibrated step score is -0.127428. Neither the sign of that score nor the observed clinical response supports a claim that removing evidence of the veil drives this diagnosis.
+
+The fixed numerical case asset has SHA-256 cebecf188cf63cba9cc669ca368f06706517e2462a4207ce37d83b40eb36b4a7. Original intervention seals dc041cd1515d48cae1500d39d165ea8b5549bed0c5a22e0f465d3566022e5636. Claim assignment 7470e59d5c39894f11fbfe3c4f0297e236f541b65d90a4b50665b42a7515f046. The reproducible per-case audit has SHA-256 78c24d2d3b62bab6c762d5d142fa1e015e0842ace24fb8f1f5d6f3f611dc2824. The source photograph remains restricted to the server. No row or eligibility threshold changed.

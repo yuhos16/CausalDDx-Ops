@@ -123,3 +123,7 @@ Eight ranks started at 2026-12-19T06:30:25.132234+00:00. The design digest is c5
 ## Round the locked visual effects once from the original probabilities · 2026-12-19T06:49:35Z
 
 For the two-decimal paper export, the Qwen3.5-9B visual gap is **+3.40 [+1.23, +5.60] pp**. The three-decimal display in the earlier report is correct at that precision. Rounding its display again changes the point and lower limit by 0.01 pp. Please use the underlying probability values for Tables 2b and 2c. The main policies, estimates, 10,000 paired draws and all historical scores stay fixed. [Details](TASK-012_faithfulness_audit.md).
+
+## Distinguish the illustrated finding from the first cited visual edit · 2026-12-19T06:55:31Z
+
+The designated example has a **-60.42 pp cited-minus-placebo gap**, opposite the positive aggregate mean. Please separate the blue-whitish veil illustration from the first-citation visual audit in Fig. 1. We retained the originally chosen example and all conditional results. No further case search or generation was run. [Details](TASK-012_faithfulness_audit.md).
