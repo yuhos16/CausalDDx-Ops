@@ -138,3 +138,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoi
 ## Measure where the training label lookup can assign signed credit · 2026-12-19T12:04:47Z
 
 Qwen3.5-9B matched 43.30% of full-policy first mentions and 47.39% of supervised first mentions. Derm1M accounted for 150,608 of 150,711 unmatched full-policy first mentions (99.93%) and 4,839 of 7,555 attenuated full-policy training responses (64.05%). MedGemma-4B matched 39.26% of full-policy first mentions and 45.69% of supervised first mentions. Derm1M accounted for 162,562 of 168,697 unmatched full-policy first mentions (96.36%) and 7,926 of 11,701 attenuated full-policy training responses (67.74%). [Details](TASK-013_steplabel_control.md).
+
+## Reconcile the supervised gate replay on both complete training streams · 2026-12-19T12:05:51Z
+
+These final counts contain all 600 updates per supervised model. They include the earlier 200-update Qwen prefix. The alternative trigger rules are offline calculations on these same training responses. The visual policies use different observations, scores and an additional flip reward. Their test differences cannot be attributed to the gate alone. [Details](TASK-013_steplabel_control.md).

@@ -205,3 +205,56 @@ The archived full-policy keys case-fold and trim HTML-decoded names. The supervi
 | MedGemma-4B | Step-Label-GRPO | 9713836ce8cba433a5d3146cf474f176b4f6e18e03bedd82f2fe6769423d81e4 | 6476af27d92afca9f97ac795fd2d172ed6ec902b765c569d9fa3320847def697 |
 
 Audit SHA-256 405b4ba80b44b624fba74a563961d9864750605edf52162e324b0e810d32915e. Code SHA-256 ca2aa709a2b64fbce34fc807067cfe9af2a6321ad5f8beab6011341778c0b8e3. Guard SHA-256 1ab17c65b3bce6a6030a68519ce1f5d72cceb5f89247d52fe29791cc9f3fe22e.
+
+## Reconcile the supervised gate replay on both complete training streams · 2026-12-19T12:05:51Z
+
+These final counts contain all 600 updates per supervised model. They include the earlier 200-update Qwen prefix. The alternative trigger rules are offline calculations on these same training responses. The visual policies use different observations, scores and an additional flip reward. Their test differences cannot be attributed to the gate alone.
+
+Qwen3.5-9B had 2,470 contradicted first mentions in responses with correct final answers. Of these, 337 kept positive combined credit without a gate, 284 with the mean gate and 0 with the explicit trigger. MedGemma-4B had 5,248 contradicted first mentions in responses with correct final answers. Of these, 1,090 kept positive combined credit without a gate, 772 with the mean gate and 0 with the explicit trigger.
+
+For each first mention with a signed training label and a contradictory polarity, we add the normalized terminal advantage to that observation's own local term. The fixed group comprises eight responses to the same prompt. The off calculation preserves local rewards and removes attenuation. The mean calculation uses the sign and size of the mean of all supervised step scores, including repeat penalties and zeros. The explicit trigger uses −1 if any annotated statement is contradicted. Both operate on positive outcome advantage only.
+
+The explicit sign is guaranteed by the settings. Across eight draws the standardized terminal value is at most √7. For standardized values, the sum of the other seven equals the negative of the chosen value. Cauchy–Schwarz bounds their sum of squares below by one seventh of its square, and the total is at most eight. Attenuation therefore caps the positive part at √7/(1 + exp(3)) = 0.125477. All local scores fall in [−1, 1], so their population standard deviation is at most one. A first contradiction scores −1, hence its uncentered local term is at most −0.25/(1 + 0.25) = −0.20. The sum is at most -0.074523. A repeat scores −0.5 and need not satisfy this bound. A continuous verifier need not satisfy it either.
+
+The calculation uses one position per aligned observation to separate its local term. Real token overlap, policy ratios, clipping, the KL term and the optimizer may change the eventual update. A sign guarantee does not prove correct annotations, improve accuracy by itself or identify an alternative training trajectory. The receipts are from training only.
+
+### Counts of contradictory first mentions
+
+Each column counts claims. Positive and negative exclude absolute values at most 1e−8, which appear under near zero. Correctness is agreement of the final answer with the training target. Positive terminal means above the group average using integer tenths of a reward unit before attenuation. The answer, terminal and data-source partitions each sum to the same total.
+
+| Model | Stratum | N | Off positive | Mean positive | Explicit positive | Explicit negative | Off near zero | Mean near zero | Explicit near zero |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | all | 5987 | 340 | 287 | 0 | 5987 | 0 | 0 | 0 |
+| Qwen3.5-9B | correct | 2470 | 337 | 284 | 0 | 2470 | 0 | 0 | 0 |
+| Qwen3.5-9B | incorrect | 3517 | 3 | 3 | 0 | 3517 | 0 | 0 | 0 |
+| Qwen3.5-9B | positive_terminal | 350 | 340 | 287 | 0 | 350 | 0 | 0 | 0 |
+| Qwen3.5-9B | nonpositive_terminal | 5637 | 0 | 0 | 0 | 5637 | 0 | 0 | 0 |
+| Qwen3.5-9B | Derm7pt | 4931 | 340 | 287 | 0 | 4931 | 0 | 0 | 0 |
+| Qwen3.5-9B | SkinCon | 983 | 0 | 0 | 0 | 983 | 0 | 0 | 0 |
+| Qwen3.5-9B | IU-Xray | 73 | 0 | 0 | 0 | 73 | 0 | 0 | 0 |
+| Qwen3.5-9B | Derm1M | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| MedGemma-4B | all | 12740 | 1132 | 812 | 0 | 12740 | 0 | 0 | 0 |
+| MedGemma-4B | correct | 5248 | 1090 | 772 | 0 | 5248 | 0 | 0 | 0 |
+| MedGemma-4B | incorrect | 7492 | 42 | 40 | 0 | 7492 | 0 | 0 | 0 |
+| MedGemma-4B | positive_terminal | 1150 | 1132 | 812 | 0 | 1150 | 0 | 0 | 0 |
+| MedGemma-4B | nonpositive_terminal | 11590 | 0 | 0 | 0 | 11590 | 0 | 0 | 0 |
+| MedGemma-4B | Derm7pt | 11201 | 1132 | 812 | 0 | 11201 | 0 | 0 | 0 |
+| MedGemma-4B | SkinCon | 1378 | 0 | 0 | 0 | 1378 | 0 | 0 | 0 |
+| MedGemma-4B | IU-Xray | 161 | 0 | 0 | 0 | 161 | 0 | 0 | 0 |
+| MedGemma-4B | Derm1M | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Trigger counts by response
+
+The trigger columns include all responses, including contradictions on repeated mentions. Roundoff counts exact ties classified as positive in the actual floating-point reduction. The last two columns count affected trigger decisions.
+
+| Model | Updates | Groups | Responses | Explicit | Mean | Roundoff | Explicit affected | Mean affected |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | 600 | 19200 | 153600 | 312 | 43 | 6 | 0 | 0 |
+| MedGemma-4B | 600 | 19200 | 153600 | 916 | 237 | 9 | 0 | 0 |
+
+[Replay code](https://github.com/yuhos16/CausalDDx/blob/84e7af9512de72d6b2770d502e98c67243766260/scripts/controlled_gate_replay.py) 59c40959c153048d3ac669b4beb2a797f844cc2dba646ee583d44dc42c6c18ad. Result SHA-256 e0751c06a7e7b00f9c452ba67537761ef10de56310f15552a181afbc90d9dff4. Guard SHA-256 3c65b1d9f9ec8d2a979f4bb62a25b37d1ca43cbdcb1bd886d08e063a119e9728.
+
+| Model | Training checkpoint audit SHA-256 | Ordered rank receipts SHA-256 |
+| --- | --- | --- |
+| Qwen3.5-9B | 682c371a3d31cc23335e9ceebf1201d1aea460342a3f010415494294d013dd07 | 04144a9b48d1a235fd9908c62e1575a19b5f7b946c9529168412372e121b0d90 |
+| MedGemma-4B | 9713836ce8cba433a5d3146cf474f176b4f6e18e03bedd82f2fe6769423d81e4 | 6476af27d92afca9f97ac795fd2d172ed6ec902b765c569d9fa3320847def697 |
