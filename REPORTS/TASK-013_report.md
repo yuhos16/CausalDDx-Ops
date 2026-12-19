@@ -146,3 +146,7 @@ These final counts contain all 600 updates per supervised model. They include th
 ## Verify first answers for q9_steplabel_acl_v4 · 2026-12-19T12:17:13Z
 
 Qwen3.5-9B with Step-Label-GRPO produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,002 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-013_steplabel_control.md).
+
+## Start mg4_steplabel_acl_v4 clinical evaluation · 2026-12-19T12:17:29Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-013_steplabel_control.md).
