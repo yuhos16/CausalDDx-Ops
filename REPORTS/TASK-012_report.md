@@ -203,3 +203,7 @@ The full input list contains 6,719 questions with 0 missing references. The comp
 ## Report SLAKE first answers for Qwen3.5-9B · 2026-12-19T09:40:51Z
 
 The full input list contains 1,061 questions with 0 missing references. The complete scored set has 1,061 decisions on 96 distinct RGB images per method and style. Screening retains 1,039 decisions on 94 images. Nested subsets can overlap. Exact match rates and binary metrics are percentages. A flag means at least one percent of answers could not be parsed under the declared rules. No positive transfer or noninferiority is presumed. Open strings can be valid but wrong. [Details](TASK-012_horizontal_and_ood.md).
+
+## Report SLAKE first answers for MedGemma-4B · 2026-12-19T09:41:05Z
+
+The full input list contains 1,061 questions with 0 missing references. The complete scored set has 1,061 decisions on 96 distinct RGB images per method and style. Screening retains 1,039 decisions on 94 images. Nested subsets can overlap. Exact match rates and binary metrics are percentages. A flag means at least one percent of answers could not be parsed under the declared rules. No positive transfer or noninferiority is presumed. Open strings can be valid but wrong. [Details](TASK-012_horizontal_and_ood.md).
