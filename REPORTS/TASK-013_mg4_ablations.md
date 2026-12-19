@@ -736,3 +736,110 @@ The ablation analysis covers 8 policies with 395 original structured responses e
 | q9_cvc_noflip_acl_v4 | 600 | bd763e10d830ed940db45d80c220cc4ccf124d3065a8989befadd2f0b5a266e9 | a2ea41cfd10b0b11b98aa13ba9f4b24b4386b991337c6ef009169a2f1d29d372 |
 | q9_cvc_nogate_acl_v4 | 600 | e75b3478dddc78934ac7b040e3e68573ebc63b3db18e191125f6fead14aff388 | d4782082e00b72f5b1c64092b41b83d3ad2a316099c4f66580d99b33e1c86968 |
 | q9_cvc_norisk_acl_v4 | 600 | bd46188ea6a72c8ec67749b81b59868badc9ffe6a807435c5effbc8f675fdeac | 272f30ae8b2eef524071ad1f3c7b8f91a535efd30784d98e24127b08d607b4b2 |
+
+## Estimate symmetric component effects on fixed answers · 2026-12-19T18:17:58Z
+
+This section reports symmetric component effects on 395 fixed lesion queries per policy. We verified 8 registered paired contrasts using 10,000 class-stratified lesion draws and reproduced every estimate in a second CPU pass with a different thread count. We retain the 600-update method at both weights 0.25. The summary SHA-256 is 46eb437067ecee994155cdfed2d95e2c15c8398d0199a87437ec547a13846bcd.
+
+All entries use percentages and differences in percentage points unless stated otherwise. Negative differences favor the right side for accuracy and precision. A lower positive hallucination rate is preferable. Larger flip rates measure greater sensitivity to the specified edit. They need not imply better diagnosis. Brackets give pointwise 95% percentile intervals and a dash marks an undefined quantity. The [registered analysis](TASK-013_faith_protocol.md) fixes every comparison and attribution rule. These intervals quantify case sampling at fixed policy and seed. Historical outcomes informed the questions asked here.
+
+### Structured first responses
+
+The detailed clinical tables above retain all protocols and all measured endpoints. Here is the compact paired comparison. Sensitivity is melanoma recall on Derm7pt and malignancy recall in DDI V–VI.
+
+| Policy | Derm7pt BAcc | Sensitivity | Checklist F1 | Checklist Spec. | SkinCon F1 | Unseen F1 | SkinCon Spec. | DDI BAcc | V–VI Sens. | MedThink Acc |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | 59.88 | 57.43 | 52.39 | 92.64 | 49.82 | 10.61 | 89.24 | 64.19 | 33.33 | 44.44 |
+| mg4_cvc_noflip_acl_v4 | 62.84 | 50.50 | 47.00 | 94.92 | 53.45 | 15.17 | 90.73 | 63.85 | 35.42 | 43.75 |
+| mg4_cvc_nogate_acl_v4 | 55.18 | 54.46 | 53.96 | 92.30 | 52.98 | 11.55 | 91.00 | 62.68 | 35.42 | 43.75 |
+| mg4_cvc_norisk_acl_v4 | 54.98 | 45.54 | 48.38 | 94.09 | 53.06 | 13.87 | 90.70 | 65.92 | 37.50 | 44.58 |
+
+
+| Left | Right | Derm7pt BAcc | Sensitivity | Checklist F1 | Checklist Spec. | SkinCon F1 | Unseen F1 | SkinCon Spec. | DDI BAcc | V–VI Sens. | MedThink Acc |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | mg4_cvc_noflip_acl_v4 | -2.95 [-7.36, 0.96] | 6.93 [1.98, 12.87] | 5.38 [3.04, 7.91] | -2.27 [-3.18, -1.42] | -3.63 [-4.15, -3.13] | -4.57 [-5.81, -3.29] | -1.50 [-1.69, -1.30] | 0.34 [-2.68, 3.33] | -2.08 [-13.04, 8.89] | 0.69 [-0.83, 2.22] |
+| mg4_cvc_acl_v4 | mg4_cvc_nogate_acl_v4 | 4.70 [1.32, 8.72] | 2.97 [-0.99, 7.92] | -1.57 [-3.15, -0.09] | 0.34 [-0.25, 0.96] | -3.16 [-3.62, -2.70] | -0.94 [-1.70, -0.13] | -1.77 [-1.93, -1.61] | 1.51 [-1.15, 4.14] | -2.08 [-11.36, 7.14] | 0.69 [-0.83, 2.22] |
+| mg4_cvc_noflip_acl_v4 | mg4_cvc_nogate_acl_v4 | 7.66 [2.99, 12.61] | -3.96 [-9.90, 1.98] | -6.95 [-9.70, -4.46] | 2.61 [1.84, 3.43] | 0.47 [-0.10, 1.06] | 3.62 [2.38, 4.91] | -0.27 [-0.48, -0.07] | 1.17 [-1.56, 3.99] | 0.00 [-11.76, 12.07] | 0.00 [-1.39, 1.39] |
+| mg4_cvc_acl_v4 | mg4_cvc_norisk_acl_v4 | 4.90 [-1.37, 11.65] | 11.88 [5.94, 18.81] | 4.00 [1.83, 6.33] | -1.45 [-2.12, -0.83] | -3.25 [-3.70, -2.77] | -3.26 [-4.58, -1.90] | -1.47 [-1.65, -1.29] | -1.74 [-4.07, 0.55] | -4.17 [-12.77, 3.92] | -0.14 [-0.97, 0.69] |
+
+
+The full policy minus the no-flip policy estimates the flip contrast. Subtracting the policy without gate and flip from the policy without flip isolates the gate at zero flip. Full minus the policy without risk tests the malignant false-negative penalty. The full versus joint removal comparison combines two changes. These are fixed-seed estimates. Signs and intervals can differ between architectures.
+
+### Atomic claim precision
+
+Each matched observation is one occurrence. A present contradiction is an annotated absence among generated present claims. Claims outside the seven checklist criteria remain outside the precision denominator. Missing observations do not imply true absence. The distinct analysis removes repeated occurrences of the same sign.
+
+| Policy | Lesions | Matched | Present | Absent | All % | Present % | Absent % | Pos. hallucination % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | 395 | 1042 | 211 | 831 | 85.70 [83.48, 87.82] | 71.09 [64.43, 77.40] | 89.41 [87.10, 91.62] | 28.91 [22.60, 35.57] |
+| mg4_cvc_noflip_acl_v4 | 395 | 1185 | 173 | 1012 | 83.54 [81.35, 85.74] | 75.14 [68.36, 81.61] | 84.98 [82.67, 87.25] | 24.86 [18.39, 31.64] |
+| mg4_cvc_nogate_acl_v4 | 395 | 799 | 68 | 731 | 89.11 [86.73, 91.38] | 64.71 [52.27, 76.56] | 91.38 [89.10, 93.53] | 35.29 [23.44, 47.73] |
+| mg4_cvc_norisk_acl_v4 | 395 | 1177 | 187 | 990 | 83.60 [81.36, 85.71] | 73.26 [66.46, 79.79] | 85.56 [83.25, 87.81] | 26.74 [20.21, 33.54] |
+| q9_cvc_acl_v4 | 395 | 1185 | 104 | 1081 | 86.33 [84.47, 88.10] | 67.31 [58.18, 75.96] | 88.16 [86.41, 89.88] | 32.69 [24.04, 41.82] |
+| q9_cvc_noflip_acl_v4 | 395 | 1185 | 99 | 1086 | 86.24 [84.47, 88.02] | 67.68 [58.51, 76.53] | 87.94 [86.20, 89.66] | 32.32 [23.47, 41.49] |
+| q9_cvc_nogate_acl_v4 | 395 | 1185 | 101 | 1084 | 86.58 [84.81, 88.27] | 69.31 [60.19, 78.12] | 88.19 [86.49, 89.87] | 30.69 [21.88, 39.81] |
+| q9_cvc_norisk_acl_v4 | 395 | 1185 | 91 | 1094 | 86.58 [84.81, 88.27] | 71.43 [61.90, 80.41] | 87.84 [86.13, 89.55] | 28.57 [19.59, 38.10] |
+
+
+| Policy | Tags | Signed | Exact | Name phrase | Body only | Ambiguous | Unmapped | Malformed | Repeated | Conflict | Distinct % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | 1185 | 1185 | 1042 | 0 | 0 | 0 | 143 | 0 | 1 | 0 | 85.69 [83.46, 87.81] |
+| mg4_cvc_noflip_acl_v4 | 1185 | 1185 | 1185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 83.54 [81.35, 85.74] |
+| mg4_cvc_nogate_acl_v4 | 1185 | 1185 | 799 | 0 | 0 | 0 | 386 | 0 | 0 | 0 | 89.11 [86.73, 91.38] |
+| mg4_cvc_norisk_acl_v4 | 1185 | 1185 | 1177 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 83.60 [81.36, 85.71] |
+| q9_cvc_acl_v4 | 1185 | 1185 | 1185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 86.33 [84.47, 88.10] |
+| q9_cvc_noflip_acl_v4 | 1185 | 1185 | 1185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 86.24 [84.47, 88.02] |
+| q9_cvc_nogate_acl_v4 | 1185 | 1185 | 1185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 86.58 [84.81, 88.27] |
+| q9_cvc_norisk_acl_v4 | 1185 | 1185 | 1185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 86.58 [84.81, 88.27] |
+
+
+| Left | Right | Claim count change | Precision | Present | Absent | Pos. hallucination | Common lesion mean |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | mg4_cvc_noflip_acl_v4 | -143.00 [-161.00, -125.00] | 2.16 [0.50, 3.82] | -4.05 [-8.74, 0.51] | 4.43 [3.09, 5.84] | 4.05 [-0.51, 8.74] | 3.33 [1.73, 4.98] |
+| mg4_cvc_acl_v4 | mg4_cvc_nogate_acl_v4 | 243.00 [225.00, 261.00] | -3.41 [-4.99, -1.84] | 6.38 [-3.34, 16.03] | -1.97 [-3.18, -0.80] | -6.38 [-16.03, 3.34] | -2.49 [-4.01, -1.01] |
+| mg4_cvc_noflip_acl_v4 | mg4_cvc_nogate_acl_v4 | 386.00 [380.00, 391.00] | -5.57 [-7.32, -3.85] | 10.44 [0.93, 19.87] | -6.40 [-8.04, -4.81] | -10.44 [-19.87, -0.93] | -5.82 [-7.51, -4.14] |
+| mg4_cvc_acl_v4 | mg4_cvc_norisk_acl_v4 | -135.00 [-152.00, -118.00] | 2.10 [0.62, 3.61] | -2.17 [-6.21, 1.96] | 3.85 [2.59, 5.20] | 2.17 [-1.96, 6.21] | 3.21 [1.77, 4.73] |
+| q9_cvc_acl_v4 | q9_cvc_noflip_acl_v4 | 0.00 [0.00, 0.00] | 0.08 [-0.51, 0.68] | -0.37 [-4.32, 3.52] | 0.22 [-0.11, 0.60] | 0.37 [-3.52, 4.32] | 0.08 [-0.51, 0.68] |
+| q9_cvc_acl_v4 | q9_cvc_nogate_acl_v4 | 0.00 [0.00, 0.00] | -0.25 [-1.01, 0.42] | -2.00 [-6.72, 2.52] | -0.03 [-0.49, 0.42] | 2.00 [-2.52, 6.72] | -0.25 [-1.01, 0.42] |
+| q9_cvc_noflip_acl_v4 | q9_cvc_nogate_acl_v4 | 0.00 [0.00, 0.00] | -0.34 [-1.01, 0.34] | -1.63 [-6.15, 2.68] | -0.25 [-0.69, 0.15] | 1.63 [-2.68, 6.15] | -0.34 [-1.01, 0.34] |
+| q9_cvc_acl_v4 | q9_cvc_norisk_acl_v4 | 0.00 [0.00, 0.00] | -0.25 [-0.93, 0.34] | -4.12 [-8.56, -0.24] | 0.32 [-0.08, 0.75] | 4.12 [0.24, 8.56] | -0.25 [-0.93, 0.34] |
+
+
+### Same lesion and same criterion
+
+Each shared opportunity requires an unambiguous sign from both policies. Gains count cases where only the left policy states the correct sign. Losses count the reverse. Each row partitions 2,765 annotated lesion–criterion pairs. Exclusives and conflicts affect coverage, so these conditional differences can disagree with the pooled occurrence estimates. The positive and negative columns condition on released annotation status, independent of generated sign.
+
+| Left | Right | Shared | Positive | Negative | Left only | Right only | Neither | Both correct | Both wrong | Gains | Losses |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | mg4_cvc_noflip_acl_v4 | 1034 | 237 | 797 | 7 | 151 | 1573 | 850 | 123 | 35 | 26 |
+| mg4_cvc_acl_v4 | mg4_cvc_nogate_acl_v4 | 799 | 107 | 692 | 242 | 0 | 1724 | 705 | 83 | 4 | 7 |
+| mg4_cvc_noflip_acl_v4 | mg4_cvc_nogate_acl_v4 | 799 | 107 | 692 | 386 | 0 | 1580 | 704 | 79 | 8 | 8 |
+| mg4_cvc_acl_v4 | mg4_cvc_norisk_acl_v4 | 1033 | 237 | 796 | 8 | 144 | 1580 | 853 | 129 | 31 | 20 |
+| q9_cvc_acl_v4 | q9_cvc_noflip_acl_v4 | 1185 | 198 | 987 | 0 | 0 | 1580 | 1016 | 156 | 7 | 6 |
+| q9_cvc_acl_v4 | q9_cvc_nogate_acl_v4 | 1185 | 198 | 987 | 0 | 0 | 1580 | 1014 | 150 | 9 | 12 |
+| q9_cvc_noflip_acl_v4 | q9_cvc_nogate_acl_v4 | 1185 | 198 | 987 | 0 | 0 | 1580 | 1015 | 152 | 7 | 11 |
+| q9_cvc_acl_v4 | q9_cvc_norisk_acl_v4 | 1185 | 198 | 987 | 0 | 0 | 1580 | 1016 | 152 | 7 | 10 |
+
+
+| Left | Right | Shared precision | Positive sensitivity | Negative specificity |
+| --- | --- | ---: | ---: | ---: |
+| mg4_cvc_acl_v4 | mg4_cvc_noflip_acl_v4 | 0.87 [-0.58, 2.36] | 14.35 [10.00, 19.12] | -3.14 [-4.41, -2.01] |
+| mg4_cvc_acl_v4 | mg4_cvc_nogate_acl_v4 | -0.38 [-1.24, 0.38] | 0.00 [-3.67, 3.74] | -0.43 [-1.17, 0.29] |
+| mg4_cvc_noflip_acl_v4 | mg4_cvc_nogate_acl_v4 | 0.00 [-0.99, 1.00] | -6.54 [-12.15, -1.71] | 1.01 [0.30, 1.83] |
+| mg4_cvc_acl_v4 | mg4_cvc_norisk_acl_v4 | 1.06 [-0.29, 2.40] | 12.24 [8.23, 16.60] | -2.26 [-3.34, -1.25] |
+| q9_cvc_acl_v4 | q9_cvc_noflip_acl_v4 | 0.08 [-0.51, 0.68] | 1.52 [-0.51, 3.85] | -0.20 [-0.79, 0.31] |
+| q9_cvc_acl_v4 | q9_cvc_nogate_acl_v4 | -0.25 [-1.01, 0.42] | 0.00 [-2.75, 2.76] | -0.30 [-0.99, 0.31] |
+| q9_cvc_noflip_acl_v4 | q9_cvc_nogate_acl_v4 | -0.34 [-1.01, 0.34] | -1.52 [-4.21, 1.02] | -0.10 [-0.71, 0.51] |
+| q9_cvc_acl_v4 | q9_cvc_norisk_acl_v4 | -0.25 [-0.93, 0.34] | 2.53 [0.00, 5.29] | -0.81 [-1.41, -0.30] |
+
+
+### SHA-256 receipts
+
+| Item | SHA-256 |
+| --- | --- |
+| design | 033dc579ff65a3a9f63ee9e1ebf4bc246e2b9360407b92c029da1dc36fd0ab6d |
+| mapping | 2e1c39c8a32d2890af58d04e5a6a64fda5e1945edff8916be2d6128c765d7771 |
+| summary | 46eb437067ecee994155cdfed2d95e2c15c8398d0199a87437ec547a13846bcd |
+| guard design | 79584b6372ce9cb01b9da44ae5e05e135c29f3f7065d727b4db8d03af3871dd9 |
+| guard score | 0307ac2cc1e63161ec40db18a621ed901d63a4466a597abcb913b1e3f666620a |
+| guard verify | 741ac437a9561b097beebe9d56ab7d4201ee731bee4206d0adc576ace9972a4e |
