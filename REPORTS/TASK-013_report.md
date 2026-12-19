@@ -392,3 +392,7 @@ Verified 200 optimizer updates and 51,200 sampled responses. Mean training accur
 ## mg4_cvc_norisk_acl_v4 step=385 elapsed=1.103h · 2026-12-19T17:28:39Z
 
 Verified 385 optimizer updates and 98,560 sampled responses. Mean training accuracy was 77.05%, with 5 invalid traces and 3 at the token limit. The ranks generated 6,361,986 tokens. Mean update time was 9.46 seconds. Highest policy allocation was 32.91 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
+
+## mg4_cvc_norisk_acl_v4 step=400 elapsed=1.150h · 2026-12-19T17:31:30Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 77.09%, with 5 invalid traces and 3 at the token limit. The ranks generated 6,607,685 tokens. Mean update time was 9.43 seconds. Highest policy allocation was 32.91 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
