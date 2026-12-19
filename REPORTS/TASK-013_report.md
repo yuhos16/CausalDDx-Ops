@@ -508,3 +508,7 @@ On all eight cards the latest time-weighted hour spans 77.31–82.97% utilizatio
 ## q9_cvc_flip050_acl_v4 step=385 elapsed=1.114h · 2026-12-19T21:14:14Z
 
 Verified 385 optimizer updates and 98,560 sampled responses. Mean training accuracy was 81.59%, with 5 invalid traces and 0 at the token limit. The ranks generated 6,171,566 tokens. Mean update time was 9.65 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-013_hyperparam_sensitivity.md).
+
+## q9_cvc_flip050_acl_v4 step=400 elapsed=1.160h · 2026-12-19T21:17:02Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 81.63%, with 5 invalid traces and 0 at the token limit. The ranks generated 6,416,751 tokens. Mean update time was 9.63 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-013_hyperparam_sensitivity.md).
