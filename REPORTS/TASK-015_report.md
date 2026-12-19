@@ -55,3 +55,7 @@ All eight ranks will replay intact SFT logits and measure both edit directions a
 ## Start MedGemma held-out reader measurements · 2026-12-19T23:18:14Z
 
 All eight ranks will replay intact SFT logits and measure both edit directions at 34,380 positions. The reader inputs are frozen. This stage has no access to held-out answer keys. Job d7_t015_reader_test_mg4 began at 2026-12-19T23:18:11.357832+00:00.
+
+## Audit eight-card utilization through 2026-12-19T23:23Z · 2026-12-19T23:23:24Z
+
+On all eight cards the latest time-weighted hour spans 78.67–81.69% utilization. The longest sampled interval continuously below 70% on any card was 218.88 s. The lowest complete rolling hour since TASK-015 monitoring began was 78.17%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 0.00 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-015_gpu.md).
