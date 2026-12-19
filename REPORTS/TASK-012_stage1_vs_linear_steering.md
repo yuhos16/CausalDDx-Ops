@@ -133,3 +133,181 @@ All 110 concept amplitudes were set on training representations. The ratio is re
 | mg4 | SkinCon | White(Hypopigmentation) | 167 | 6.963155 | 1.000089 |
 | mg4 | SkinCon | Xerosis | 23 | 11.965611 | 1.000061 |
 | mg4 | SkinCon | Yellow | 151 | 7.132757 | 0.999958 |
+
+## Audit the spatial and linear edits with common readouts · 2026-12-19T05:47:30Z
+
+Both policies use identical test features, sign choices, readout coefficients, prompt templates, verbalizers and cyclic alternative concepts. The comparison covers 33,773 checklist and SkinCon queries per backbone. Both directions were sealed before opening the labels. The separately frozen decoder was queried for the unedited input and four edit conditions in each direction. These are interventions on model representations with no patient outcome interpretation.
+
+### Paired differences
+
+Every entry subtracts the linear result from the FiLM result in percentage points. The interval is a paired 95% percentile interval from 10,000 draws with seed 2027. Resample paired cases on Derm7pt and content groups on SkinCon. Qwen3.5-9B is abbreviated q9 and MedGemma-4B mg4. A positive difference favors the higher rate for FiLM. More wrong-concept crossings weaken the evidence for specificity. The final column compares the two target-minus-control crossing margins.
+
+| Family | Domain | Names | Probe flip | Positive peers preserved | Selective flip | Decoder margin |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| q9 | Derm7pt | seen | -1.16 [-1.76, -0.65] | +47.11 [+44.89, +49.30] | +31.54 [+27.29, +35.86] | +77.67 [+74.98, +80.32] |
+| q9 | SkinCon | seen | -1.31 [-1.50, -1.13] | +36.42 [+35.72, +37.14] | +59.15 [+57.73, +60.58] | +34.11 [+33.08, +35.14] |
+| q9 | SkinCon | unseen | -51.33 [-52.77, -49.89] | +30.90 [+29.92, +31.92] | -5.54 [-7.71, -3.34] | -14.31 [-15.65, -12.99] |
+| mg4 | Derm7pt | seen | -0.28 [-0.56, -0.05] | +47.85 [+45.79, +49.92] | +30.50 [+26.26, +34.80] | +84.63 [+80.92, +88.22] |
+| mg4 | SkinCon | seen | -0.39 [-0.47, -0.31] | +35.20 [+34.54, +35.87] | +59.19 [+57.79, +60.57] | +32.96 [+31.88, +34.07] |
+| mg4 | SkinCon | unseen | -47.80 [-49.14, -46.43] | +30.81 [+29.69, +31.93] | -7.60 [-9.40, -5.81] | -10.42 [-12.34, -8.58] |
+
+
+| Family | Domain | Names | Erase | Inject | Detected positives preserved | Target decoder flip | Wrong decoder flip |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| q9 | Derm7pt | seen | +0.00 [+0.00, +0.00] | -1.41 [-2.12, -0.80] | +39.98 [+36.10, +43.68] | +54.21 [+51.42, +56.97] | -23.47 [-25.67, -21.35] |
+| q9 | SkinCon | seen | +0.00 [+0.00, +0.00] | -1.38 [-1.58, -1.19] | +40.53 [+39.65, +41.43] | +45.12 [+44.32, +45.92] | +11.01 [+10.33, +11.67] |
+| q9 | SkinCon | unseen | -20.99 [-31.25, -11.27] | -51.73 [-53.18, -50.27] | +27.77 [+26.68, +28.88] | -0.05 [-0.56, +0.47] | +14.27 [+12.98, +15.53] |
+| mg4 | Derm7pt | seen | +0.00 [+0.00, +0.00] | -0.34 [-0.68, -0.06] | +41.28 [+37.29, +45.27] | +64.79 [+61.77, +67.92] | -19.84 [-22.46, -17.13] |
+| mg4 | SkinCon | seen | +0.00 [+0.00, +0.00] | -0.41 [-0.50, -0.32] | +38.77 [+37.97, +39.59] | +32.27 [+31.22, +33.31] | -0.69 [-1.31, -0.07] |
+| mg4 | SkinCon | unseen | -16.47 [-25.93, -7.81] | -48.24 [-49.56, -46.85] | +26.04 [+24.98, +27.15] | -8.56 [-9.82, -7.30] | +1.86 [+0.36, +3.41] |
+
+### Independent frozen readouts
+
+All rates are percentages with counts. Analyze flips only when the original probe decision is correct. Erase and inject correspond to originally positive and negative labels. Positive peers count all other annotated positives once per edit. Preservation means that the peer classification stayed unchanged, including previous errors. Detected peers restrict this to correct positive peers. Selective flip requires at least one such peer, a successful target flip and retention of every detected positive peer.
+
+The held-out rows use ten SkinCon names that did not supply any training labels to either editor. The independent probes can have supervision on those names. Matched edit size does not equate the functional form, direction learner or optimization history of the two systems.
+
+| Family | Domain | Names | Edit | Flip | Erase | Inject | Positive peers | Detected peers | Selective flip |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9 | Derm7pt | seen | FiLM | 98.84 (2,134/2,159) | 100.00 (381/381) | 98.59 (1,753/1,778) | 98.24 (4,120/4,194) | 98.69 (2,256/2,286) | 97.76 (874/894) |
+| q9 | Derm7pt | seen | Linear | 100.00 (2,159/2,159) | 100.00 (381/381) | 100.00 (1,778/1,778) | 51.12 (2,144/4,194) | 58.71 (1,342/2,286) | 66.22 (592/894) |
+| q9 | SkinCon | seen | FiLM | 98.69 (22,836/23,139) | 100.00 (1,255/1,255) | 98.62 (21,581/21,884) | 97.16 (72,281/74,395) | 98.12 (48,581/49,513) | 94.80 (20,948/22,098) |
+| q9 | SkinCon | seen | Linear | 100.00 (23,139/23,139) | 100.00 (1,255/1,255) | 100.00 (21,884/21,884) | 60.74 (45,185/74,395) | 57.58 (28,511/49,513) | 35.64 (7,876/22,098) |
+| q9 | SkinCon | unseen | FiLM | 43.09 (2,677/6,213) | 79.01 (64/81) | 42.61 (2,613/6,132) | 96.08 (19,108/19,887) | 98.35 (13,060/13,279) | 41.86 (2,495/5,960) |
+| q9 | SkinCon | unseen | Linear | 94.41 (5,866/6,213) | 100.00 (81/81) | 94.34 (5,785/6,132) | 65.18 (12,962/19,887) | 70.59 (9,373/13,279) | 47.40 (2,825/5,960) |
+| mg4 | Derm7pt | seen | FiLM | 99.72 (2,130/2,136) | 100.00 (363/363) | 99.66 (1,767/1,773) | 98.26 (4,121/4,194) | 99.13 (2,159/2,178) | 98.67 (893/905) |
+| mg4 | Derm7pt | seen | Linear | 100.00 (2,136/2,136) | 100.00 (363/363) | 100.00 (1,773/1,773) | 50.41 (2,114/4,194) | 57.85 (1,260/2,178) | 68.18 (617/905) |
+| mg4 | SkinCon | seen | FiLM | 99.61 (23,163/23,253) | 100.00 (1,305/1,305) | 99.59 (21,858/21,948) | 96.99 (72,156/74,395) | 97.72 (50,340/51,515) | 94.72 (21,129/22,306) |
+| mg4 | SkinCon | seen | Linear | 100.00 (23,253/23,253) | 100.00 (1,305/1,305) | 100.00 (21,948/21,948) | 61.79 (45,969/74,395) | 58.95 (30,366/51,515) | 35.54 (7,927/22,306) |
+| mg4 | SkinCon | unseen | FiLM | 34.11 (2,127/6,236) | 77.65 (66/85) | 33.51 (2,061/6,151) | 94.53 (18,800/19,887) | 97.61 (13,485/13,815) | 32.67 (1,961/6,003) |
+| mg4 | SkinCon | unseen | Linear | 81.91 (5,108/6,236) | 94.12 (80/85) | 81.74 (5,028/6,151) | 63.72 (12,672/19,887) | 71.57 (9,887/13,815) | 40.26 (2,417/6,003) |
+
+### Decoder specificity
+
+Use present-versus-absent log odds under the original frozen Stage 1 decoder. Count a crossing only when the original log odds were strictly on the correct side and the edited score is strictly on the opposite side. Apply the target's requested direction to the next concept in case-insensitive alphabetical order with wraparound. The query does not change.
+
+| Family | Domain | Names | Edit | Target | Cyclic | Erase | Cyclic erase | Inject | Cyclic inject |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9 | Derm7pt | seen | FiLM | 99.94 (1,580/1,581) | 3.10 (49/1,581) | 100.00 (638/638) | 1.41 (9/638) | 99.89 (942/943) | 4.24 (40/943) |
+| q9 | Derm7pt | seen | Linear | 45.73 (723/1,581) | 26.57 (420/1,581) | 18.34 (117/638) | 20.22 (129/638) | 64.26 (606/943) | 30.86 (291/943) |
+| q9 | SkinCon | seen | FiLM | 99.56 (14,151/14,214) | 24.16 (3,434/14,214) | 98.77 (1,692/1,713) | 4.79 (82/1,713) | 99.66 (12,459/12,501) | 26.81 (3,352/12,501) |
+| q9 | SkinCon | seen | Linear | 54.43 (7,737/14,214) | 13.15 (1,869/14,214) | 19.44 (333/1,713) | 2.34 (40/1,713) | 59.23 (7,404/12,501) | 14.63 (1,829/12,501) |
+| q9 | SkinCon | unseen | FiLM | 97.44 (4,119/4,227) | 36.10 (1,526/4,227) | 30.77 (48/156) | 18.59 (29/156) | 100.00 (4,071/4,071) | 36.77 (1,497/4,071) |
+| q9 | SkinCon | unseen | Linear | 97.49 (4,121/4,227) | 21.84 (923/4,227) | 57.05 (89/156) | 9.62 (15/156) | 99.04 (4,032/4,071) | 22.30 (908/4,071) |
+| mg4 | Derm7pt | seen | FiLM | 88.62 (911/1,028) | 5.35 (55/1,028) | 82.69 (492/595) | 1.01 (6/595) | 96.77 (419/433) | 11.32 (49/433) |
+| mg4 | Derm7pt | seen | Linear | 23.83 (245/1,028) | 25.19 (259/1,028) | 15.97 (95/595) | 22.69 (135/595) | 34.64 (150/433) | 28.64 (124/433) |
+| mg4 | SkinCon | seen | FiLM | 78.89 (12,409/15,729) | 16.37 (2,575/15,729) | 70.84 (940/1,327) | 10.40 (138/1,327) | 79.63 (11,469/14,402) | 16.92 (2,437/14,402) |
+| mg4 | SkinCon | seen | Linear | 46.62 (7,333/15,729) | 17.06 (2,684/15,729) | 52.68 (699/1,327) | 27.58 (366/1,327) | 46.06 (6,634/14,402) | 16.09 (2,318/14,402) |
+| mg4 | SkinCon | unseen | FiLM | 85.02 (3,060/3,599) | 26.65 (959/3,599) | 31.29 (46/147) | 10.20 (15/147) | 87.31 (3,014/3,452) | 27.35 (944/3,452) |
+| mg4 | SkinCon | unseen | Linear | 93.58 (3,368/3,599) | 24.78 (892/3,599) | 95.24 (140/147) | 40.82 (60/147) | 93.51 (3,228/3,452) | 24.10 (832/3,452) |
+
+### Other checks
+
+Clean BAcc is the unedited probe average over findings with both labels. The twelve ledger rows repeat the clean BAcc as a readout check. Post-success peer retention has its own method-dependent denominator. Matched erasure and injection margins compare the probe flip rate to the mean over other available same-direction edits on that image. Decoder shifts are mean signed log-odds changes in the intended direction. A dash marks insufficient support.
+
+| Family | Domain | Names | Edit | Clean BAcc % | Positive peers on success % | Matched erase pp (n) | Matched inject pp (n) | Target shift | Cyclic shift |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9 | Derm7pt | seen | FiLM | 68.63 | 98.08 (2,956/3,014) | +97.08 (346) | +97.86 (1770) | +6.627 | +0.016 |
+| q9 | Derm7pt | seen | Linear | 68.63 | 47.64 (1,441/3,025) | +4.64 (346) | +18.52 (1770) | +1.215 | +0.843 |
+| q9 | SkinCon | seen | FiLM | 64.64 | 97.06 (67,349/69,387) | +99.28 (1245) | +98.29 (21884) | +4.956 | +0.310 |
+| q9 | SkinCon | seen | Linear | 64.64 | 60.23 (42,319/70,257) | +50.22 (1245) | +84.22 (21884) | +0.716 | +0.049 |
+| q9 | SkinCon | unseen | FiLM | 70.25 | 95.80 (8,093/8,448) | +62.18 (81) | +38.92 (6132) | +2.939 | +0.522 |
+| q9 | SkinCon | unseen | Linear | 70.25 | 65.67 (11,776/17,931) | +28.40 (81) | +70.91 (6132) | +1.559 | +0.289 |
+| mg4 | Derm7pt | seen | FiLM | 66.25 | 98.06 (2,933/2,991) | +98.19 (327) | +98.03 (1765) | +5.652 | +0.276 |
+| mg4 | Derm7pt | seen | Linear | 66.25 | 48.61 (1,456/2,995) | +3.81 (327) | +10.35 (1765) | +0.878 | +0.658 |
+| mg4 | SkinCon | seen | FiLM | 65.90 | 96.91 (68,109/70,278) | +98.67 (1297) | +99.23 (21948) | +6.458 | +0.992 |
+| mg4 | SkinCon | seen | Linear | 65.90 | 61.26 (43,203/70,519) | +51.29 (1297) | +84.15 (21948) | +3.562 | -0.428 |
+| mg4 | SkinCon | unseen | FiLM | 71.82 | 94.20 (6,463/6,861) | +60.41 (85) | +29.86 (6151) | +6.830 | +1.567 |
+| mg4 | SkinCon | unseen | Linear | 71.82 | 63.23 (9,879/15,625) | +22.63 (85) | +59.82 (6151) | +8.180 | +0.104 |
+
+### Restricted cohorts
+
+Keep all controls, thresholds and training amplitudes fixed. Each estimate is a FiLM-minus-linear difference in percentage points. The exclusions follow the previous review lists.
+
+| Family | Domain | Names | Review | Cases | Groups | Flip | Positive peers | Selective flip | Decoder flip | Decoder margin |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9 | Derm7pt | seen | Derm7pt_conservative | 342 | 342 | -1.34 [-2.03, -0.76] | +46.39 [+43.96, +48.78] | +31.42 [+26.74, +36.09] | +53.65 [+50.63, +56.63] | +77.01 [+74.15, +79.87] |
+| q9 | Derm7pt | seen | Derm7pt_frozen_train | 386 | 386 | -1.19 [-1.81, -0.67] | +47.01 [+44.76, +49.21] | +31.50 [+27.20, +35.82] | +54.05 [+51.20, +56.79] | +77.25 [+74.50, +79.87] |
+| q9 | Derm7pt | seen | Derm7pt_single_view | 393 | 393 | -1.16 [-1.76, -0.66] | +47.10 [+44.87, +49.29] | +31.69 [+27.33, +36.00] | +54.07 [+51.28, +56.87] | +77.57 [+74.86, +80.22] |
+| q9 | SkinCon | seen | SkinCon_restricted | 602 | 600 | -1.35 [-1.55, -1.16] | +36.25 [+35.51, +36.99] | +58.74 [+57.28, +60.16] | +45.01 [+44.16, +45.87] | +33.96 [+32.89, +35.06] |
+| q9 | SkinCon | unseen | SkinCon_restricted | 602 | 600 | -51.81 [-53.29, -50.32] | +30.78 [+29.74, +31.83] | -6.23 [-8.49, -3.96] | +0.00 [-0.53, +0.55] | -14.63 [-16.02, -13.27] |
+| mg4 | Derm7pt | seen | Derm7pt_conservative | 342 | 342 | -0.33 [-0.65, -0.05] | +47.29 [+45.06, +49.56] | +30.58 [+26.03, +35.23] | +65.30 [+62.01, +68.62] | +84.13 [+80.17, +87.97] |
+| mg4 | Derm7pt | seen | Derm7pt_frozen_train | 386 | 386 | -0.29 [-0.58, -0.05] | +47.72 [+45.63, +49.79] | +30.34 [+25.95, +34.66] | +64.51 [+61.47, +67.61] | +84.10 [+80.39, +87.75] |
+| mg4 | Derm7pt | seen | Derm7pt_single_view | 393 | 393 | -0.28 [-0.57, -0.05] | +47.80 [+45.69, +49.88] | +30.52 [+26.13, +34.86] | +64.94 [+61.85, +67.99] | +84.67 [+80.93, +88.24] |
+| mg4 | SkinCon | seen | SkinCon_restricted | 602 | 600 | -0.41 [-0.50, -0.33] | +35.09 [+34.41, +35.79] | +58.80 [+57.39, +60.20] | +32.39 [+31.31, +33.48] | +33.25 [+32.15, +34.38] |
+| mg4 | SkinCon | unseen | SkinCon_restricted | 602 | 600 | -48.10 [-49.47, -46.68] | +30.86 [+29.69, +32.06] | -7.97 [-9.75, -6.10] | -8.34 [-9.67, -7.06] | -10.04 [-11.99, -8.21] |
+
+### Realized test edit sizes
+
+Average over images, concepts and both directions, measuring the root mean square norm per token. The ratio columns summarize concept-wise linear over FiLM ratios. No ratio was used to rescale test edits.
+
+| Family | Domain | Names | FiLM RMS | Linear RMS | Min ratio | Median ratio | Max ratio |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| q9 | Derm7pt | seen | 2.78778 | 2.76969 | 0.98909 | 0.99437 | 0.99674 |
+| q9 | SkinCon | seen | 4.14184 | 4.13859 | 0.98766 | 0.99857 | 1.01562 |
+| q9 | SkinCon | unseen | 3.58542 | 3.57477 | 0.99618 | 0.99696 | 0.99836 |
+| mg4 | Derm7pt | seen | 7.22935 | 7.21343 | 0.98346 | 0.99914 | 1.01420 |
+| mg4 | SkinCon | seen | 12.49006 | 12.48856 | 0.95537 | 0.99883 | 1.01065 |
+| mg4 | SkinCon | unseen | 13.58997 | 13.57995 | 0.99582 | 0.99958 | 1.00430 |
+
+### VGMED spatial support
+
+All VGMED box queries are positive. A global additive vector has a uniform intended spatial profile. Fractional patch coverage gives its exact overlap with the box union. Tied maxima do not supply a unique location. The comparison uses mass inside the box and excess over uniform, in percentage points, with image-level paired intervals. The FiLM gate is the actual spatial multiplier, normalized over valid tokens separately for each direction. No new concept vector is estimated on VGMED.
+
+| Family | Cohort | Queries | Images | Uniform % | Erase gate % | Inject gate % | Erase excess pp | Inject excess pp |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9 | all | 12574 | 12252 | 4.821 | 8.137 | 8.116 | 3.316 [3.170, 3.464] | 3.295 [3.153, 3.441] |
+| q9 | dermoscopy | 1014 | 833 | 11.815 | 29.508 | 29.131 | 17.693 [17.103, 18.280] | 17.316 [16.733, 17.895] |
+| q9 | dermoscopy_restricted | 1012 | 832 | 11.791 | 29.472 | 29.095 | 17.681 [17.102, 18.258] | 17.304 [16.732, 17.869] |
+| q9 | restricted | 12571 | 12250 | 4.817 | 8.128 | 8.107 | 3.311 [3.167, 3.456] | 3.290 [3.149, 3.433] |
+| mg4 | all | 12574 | 12252 | 4.821 | 5.731 | 5.956 | 0.911 [0.783, 1.040] | 1.135 [1.005, 1.268] |
+| mg4 | dermoscopy | 1014 | 833 | 11.815 | 3.386 | 3.563 | -8.429 [-8.911, -7.955] | -8.252 [-8.734, -7.778] |
+| mg4 | dermoscopy_restricted | 1012 | 832 | 11.791 | 3.388 | 3.566 | -8.403 [-8.879, -7.948] | -8.225 [-8.705, -7.770] |
+| mg4 | restricted | 12571 | 12250 | 4.817 | 5.732 | 5.957 | 0.915 [0.790, 1.047] | 1.139 [1.011, 1.273] |
+
+The densest tenth of patches carries exactly 10% of uniform mass. The last three columns compare the archived attention and realized BF16 token-change magnitudes to the same uniform baseline. Attention, gates and edit magnitudes need not peak at the same locations. No diagnosis is inferred from these maps.
+
+| Family | Cohort | Erase top tenth % | Inject top tenth % | Attention excess pp | Erase magnitude excess pp | Inject magnitude excess pp |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| q9 | all | 63.658 | 61.464 | 6.825 [6.569, 7.074] | 3.523 [3.378, 3.670] | 3.556 [3.412, 3.702] |
+| q9 | dermoscopy | 45.569 | 43.830 | 8.117 [7.374, 8.889] | 18.647 [18.084, 19.210] | 18.715 [18.152, 19.275] |
+| q9 | dermoscopy_restricted | 45.561 | 43.822 | 8.081 [7.338, 8.835] | 18.635 [18.081, 19.189] | 18.703 [18.151, 19.253] |
+| q9 | restricted | 63.658 | 61.463 | 6.821 [6.567, 7.078] | 3.517 [3.374, 3.664] | 3.551 [3.408, 3.696] |
+| mg4 | all | 49.358 | 48.061 | 1.650 [1.541, 1.762] | 1.106 [0.976, 1.238] | 1.465 [1.330, 1.604] |
+| mg4 | dermoscopy | 75.254 | 75.583 | -6.137 [-6.377, -5.891] | -8.391 [-8.872, -7.917] | -8.208 [-8.689, -7.733] |
+| mg4 | dermoscopy_restricted | 75.247 | 75.576 | -6.129 [-6.370, -5.891] | -8.364 [-8.841, -7.910] | -8.181 [-8.661, -7.725] |
+| mg4 | restricted | 49.353 | 48.055 | 1.652 [1.542, 1.765] | 1.110 [0.981, 1.244] | 1.470 [1.335, 1.609] |
+
+### Historical replay
+
+The previous single-direction archive supplies an independent check. The paired study uses the newly sealed, common computation for both arms. The table reports disagreements with the earlier FiLM probe and decoder arrays, including numerical differences due to batching if present. All previously published decisions remain unchanged.
+
+| Family | Domain | Cases | Queries | Edited probe disagreements | Decoder sign disagreements | Mean absolute logit difference | Maximum |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9 | Derm7pt | 395 | 2765 | 0/19355 | 5/8295 | 0.0011076 | 0.3750000 |
+| q9 | SkinCon | 646 | 31008 | 51/1488384 | 2199/93024 | 0.0357394 | 0.4375000 |
+| mg4 | Derm7pt | 395 | 2765 | 0/19355 | 0/8295 | 0.0000000 | 0.0000000 |
+| mg4 | SkinCon | 646 | 31008 | 38/1488384 | 0/93024 | 0.0000000 | 0.0000000 |
+
+
+| Family | Domain | Labels SHA-256 | Probe SHA-256 | Old report SHA-256 | Old decoder SHA-256 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| q9 | Derm7pt | 1ce4fd38ed9ce1bb64d7314b7fe1dab0f36e5c40b857038fb1bad344b32d498f | dd45c73b97830b94670f79e2ba8a2a4d272ed4a52c7cc9a6d6d5d8102343ffd6 | 285ec52fe3c5a65a79beaa0c702bd3dc29e7a80d2afd04052c5ea4bf8c7143a2 | 315454f3e2239806819bda4043f2d21211aae2aabe61c3f37388f6faa54acb96 |
+| q9 | SkinCon | 072616dda2c5075444dc78b86ddb997409c8496e15992a303bf9973cb5c288c2 | c1e10e7fdaf4d4107c87482a7cfa4ad5f82f984a2bc7e05ccfc57b5156d56efa | 285ec52fe3c5a65a79beaa0c702bd3dc29e7a80d2afd04052c5ea4bf8c7143a2 | b68931000f488fcd2c347ebfc537996c067d95558fdef0ab653c5d155edde46e |
+| mg4 | Derm7pt | 1ce4fd38ed9ce1bb64d7314b7fe1dab0f36e5c40b857038fb1bad344b32d498f | f558bbb9e584f00de5d6e1478455a779269ade8f1e8c75eaef167690012292c9 | a7047c97d985090bb8e21955a65e216e52eb90cb85a5e241d8bdfdce766b3657 | b4cd1cd3bab49916b8d01e0bd4dcd8004c36dd986cd550ded50d2aa4e1d046a3 |
+| mg4 | SkinCon | 072616dda2c5075444dc78b86ddb997409c8496e15992a303bf9973cb5c288c2 | deb855421fbe263935e6d8c41d62325c98bf8e2febc23ab6248bd9946a85bce8 | a7047c97d985090bb8e21955a65e216e52eb90cb85a5e241d8bdfdce766b3657 | 8f95ea9f63bf83e724eee0196027eb592aec6f270f3cefdaa06c8315332b9d67 |
+
+
+| Receipt | SHA-256 |
+| --- | ---: |
+| fit | a5d657b498d4ec2ae7ab86b0d258081225ff996fd170bfaff2ea821a782283b1 |
+| seal | f2b10e2641edc693d7c7fec52b8d9844e6650a4de24a69647b0c1578910f9f99 |
+| summary | 92a45170ce936138fd3f81f337d9e0a5354fa3f0811a16c8d79994c2aae7d476 |
+| boxes | 4f85aef6922e12662466b79f41d1a240c27740f4ec128faf3a58822c22bf42e6 |
+| images_masks | 242b45560916fb3de47e885074af9068648cf15a449fcde8eae02e5734c67f71 |
+| missing | 1388 |
+| raw | 37c351701ed3fa74c7181478baa1827efb408f97b3ade82a457c008397b4f068 |
+| guard steering_fit | eca2240ad608123535563c51dadbb28a555f1f2bd8094b42f6c8c03a02e5c27a |
+| guard steering_pair | c0341d7c760dd2e668dd5cf85b9e91375cc2fe23fc391e1d386f98ce2c059558 |
+| guard steering_seal | 2da7556f38e325b23377427bfa5828b95a04df9ae0e9af58d499eebd75c1ab11 |
+| guard steering_score | 3ad74d3774ab0c080c2b44db19e80ea69000fcacc6064cfb1ee69fe29019f640 |

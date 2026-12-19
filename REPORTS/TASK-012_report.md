@@ -47,3 +47,7 @@ The original occurrence-level precision comparison shows that the models differ 
 ## Reconcile all shared and omitted checklist opportunities · 2026-12-19T05:40:15Z
 
 All 20 comparisons were recomputed on shared lesion and criterion pairs. The tables retain the sign and outcome of every disagreement, separate annotated positives and negatives, and show both sides of the coverage change. A high precision among a policy's chosen claims can coexist with lower sensitivity on findings addressed by both policies. This analysis does not change the primary support rule. [Details](TASK-012_shared_claims.md).
+
+## Audit the spatial and linear edits with common readouts · 2026-12-19T05:47:30Z
+
+Both policies use identical test features, sign choices, readout coefficients, prompt templates, verbalizers and cyclic alternative concepts. The comparison covers 33,773 checklist and SkinCon queries per backbone. Both directions were sealed before opening the labels. The separately frozen decoder was queried for the unedited input and four edit conditions in each direction. These are interventions on model representations with no patient outcome interpretation. [Details](TASK-012_stage1_vs_linear_steering.md).
