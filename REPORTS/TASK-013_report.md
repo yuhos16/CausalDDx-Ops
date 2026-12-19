@@ -86,3 +86,7 @@ We checked 2 comparisons and 38 paired differences on the registered subsets. Th
 ## Distinguish matching prompts from matching sampled responses · 2026-12-19T10:10:10Z
 
 The starting adapters, prompt slots and group seed schedule agree. Realized draws can differ before any learned policy change. This is a retrospective implementation check prompted by the first Qwen training logs. The first supervised and original Qwen streams were already visible. We will also apply it to all seven arms irrespective of their final results. No development or test answers enter this replay. [Details](TASK-013_initial_draws.md).
+
+## q9_steplabel_acl_v4 step=200 elapsed=0.427h · 2026-12-19T10:13:11Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 81.28%, with 2 invalid traces and 0 at the token limit. The ranks generated 3,009,619 tokens. Mean update time was 6.98 seconds. Highest policy allocation was 42.20 GiB. Status RUNNING. [Details](TASK-013_steplabel_control.md).
