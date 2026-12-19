@@ -467,3 +467,7 @@ On all eight cards the latest time-weighted hour spans 69.44–75.64% utilizatio
 ## Start mg4 at 1200 updates for greedy_cvc · 2026-12-19T03:35:30Z
 
 Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will measure the cost of independent greedy inference. The 70-hour guard is d7_t011_mg4_1200_greedy_cvc. [Details](TASK-011_inference_jobs.md).
+
+## Start mg4 at 1200 updates for hot_cvc · 2026-12-19T03:38:23Z
+
+Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will run the prespecified nested sampling condition. The 70-hour guard is d7_t011_mg4_1200_hot_cvc. [Details](TASK-011_inference_jobs.md).
