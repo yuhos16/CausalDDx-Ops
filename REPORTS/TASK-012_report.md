@@ -71,3 +71,7 @@ The eight workers completed all 288 shards. Of 14,220 source, decoder and case c
 ## Validate three local medical references · 2026-12-19T06:04:49Z
 
 The compatibility audit checked the three specified local model paths. 1 of three passed structural and native input checks. Each eligible reference must also render all views and generate successfully before any result is admitted. A failed or partial run cannot stand in for a clinical score. No reference received an adapter or a clinical calibration pass. [Details](TASK-012_horizontal_and_ood.md).
+
+## Start Lingshu-7B zero-shot evaluation · 2026-12-19T06:05:03Z
+
+Eight workers use the original clinical questions and both fixed prompt styles. No labels enter the inference process. Each worker runs synthetic one-view and two-view checks before opening the evaluation input manifests. Model manifest digest e7bf49cb87fd3f280f307ad8284ebf9570c841fbb0d25ec0ad4b7d88824c0b56. [Details](TASK-012_horizontal_and_ood.md).

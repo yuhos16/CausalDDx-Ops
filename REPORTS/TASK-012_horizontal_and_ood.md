@@ -29,3 +29,7 @@ Hulu-Med configuration and model construction on the meta device succeeded. In t
 | templates | 127b650056d1df089b52fcfdd63bb4054f7ef976f266e4720e6380bc37959b92 | 8f2c0d36c804ec97114789b14053db7645fb3fcaebd21afe315dc5e5f4c12c5b | 8f8638d81198c847307333e088ce100e987810c08839cf8edc1fd0253f8db245 |
 
 Local manifest digests cover verified weight, tokenizer and configuration file bytes. They do not identify an upstream Hub revision. Package versions are {'safetensors': '0.7.0', 'torch': '2.10.0', 'transformers': '5.5.0.dev0', 'vllm': '0.17.1'}. Code revision a039f0184e0110618d3d179cf41a716662f3990e. Inspection SHA-256 7f346b49c43ba74ca20e853cc9c56ab797526a798cff1dfec6328e5c921a39f1. Model inventory SHA-256 e1e13b203c2cd58d45c7166cf9e61669605c76c8894002557ab28c71fa88087e.
+
+## Start Lingshu-7B zero-shot evaluation · 2026-12-19T06:05:03Z
+
+Eight workers use the original clinical questions and both fixed prompt styles. No labels enter the inference process. Each worker runs synthetic one-view and two-view checks before opening the evaluation input manifests. Model manifest digest e7bf49cb87fd3f280f307ad8284ebf9570c841fbb0d25ec0ad4b7d88824c0b56.
