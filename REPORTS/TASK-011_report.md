@@ -387,3 +387,7 @@ Across policies, 21.01% to 55.87% of the 10,000 paired development resamples rec
 ## Start q9 at 600 updates for test_prior · 2026-12-19T00:55:30Z
 
 Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will score all five answer priors. The 70-hour guard is d7_t011_q9_600_test_prior. [Details](TASK-011_inference_jobs.md).
+
+## Start q9 at 600 updates for test_draw · 2026-12-19T00:59:00Z
+
+Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will evaluate three or four hypotheses. The 70-hour guard is d7_t011_q9_600_test_draw. [Details](TASK-011_inference_jobs.md).
