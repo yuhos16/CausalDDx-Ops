@@ -584,3 +584,7 @@ The complete check includes all 4,200 updates in training order. All seven polic
 ## Verify both directional gate channels on the frozen grids · 2026-12-19T22:15:26Z
 
 All 5,530 Derm7pt questions reproduced the archived attention and the normalized token displacements in each direction. We also checked every gate in the existing 25,148 VGMED records. Directional maps sum to one over the original set of image tokens per query. The three display questions are fixed by the prior hash rule. No new score was added. Gate receipt SHA-256 322a25d50f4e4f00b5954a164b0702a7d8b07d1c7243b794c6bc7e255dd46325. [Details](TASK-013_visual_replay.md).
+
+## Audit eight-card utilization through 2026-12-19T22:15Z · 2026-12-19T22:17:31Z
+
+On all eight cards the latest time-weighted hour spans 66.50–69.16% utilization. The longest sampled interval continuously below 70% on any card was 322.50 s. The lowest complete rolling hour since TASK-013 monitoring began was 61.93%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 9472.07 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-013_gpu.md).
