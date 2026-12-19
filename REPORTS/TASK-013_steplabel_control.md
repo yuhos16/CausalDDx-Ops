@@ -795,3 +795,12 @@ All 16 shards matched the source observations and planned edits. The SHA-256 rec
 ## Measure label visual interventions · 2026-12-19T12:34:33Z
 
 Eight rank workers are processing 790 original responses under the 70-hour guard d7_t013_faith_label_visual. The preselected design is 903e8b29e492cf74ef94387cfeded148683e371d833da69df466d97803cd0a93. Each rank checks the source, policy identity, and prompt token count before continuing. All earlier records remain frozen.
+
+## Verify label visual commitments · 2026-12-19T12:36:18Z
+
+All 16 shards matched the source observations and planned edits. The SHA-256 receipt is eda65f0e2c24fe92ab8dbd0e71a3cb5a8766a602e4d1e2484b13cae612f90db8. Each case remains in the archive, including those without eligible edits.
+
+| Policy | Paired | Ineligible | Shards |
+| --- | ---: | ---: | ---: |
+| mg4_steplabel_acl_v4 | 395 | 0 | 8 |
+| q9_steplabel_acl_v4 | 395 | 0 | 8 |
