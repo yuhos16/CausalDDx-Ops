@@ -119,3 +119,89 @@ The CPU replay matched all 251,597 signed rewards. First occurrences included 10
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_q9_steplabel_acl_v4. Adapter SHA-256 is c04272f65857d128f47927f0d4cf9e185ca853801accdaf672cc8212ef99e4d0.
+
+## Measure where the training label lookup can assign signed credit · 2026-12-19T12:04:47Z
+
+Qwen3.5-9B matched 43.30% of full-policy first mentions and 47.39% of supervised first mentions. Derm1M accounted for 150,608 of 150,711 unmatched full-policy first mentions (99.93%) and 4,839 of 7,555 attenuated full-policy training responses (64.05%). MedGemma-4B matched 39.26% of full-policy first mentions and 45.69% of supervised first mentions. Derm1M accounted for 162,562 of 168,697 unmatched full-policy first mentions (96.36%) and 7,926 of 11,701 attenuated full-policy training responses (67.74%).
+
+The comparison uses training data only. Each policy saw 19,200 scheduled prompt visits and generated 153,600 training responses. Derm1M supplied half of all visits. Its positive tags were outside the approved binary lookup. These counts distinguish a choice of supervision from an absence of all metadata. The result measures available scoring signals. Without additional annotations we cannot assess the truth of unmatched observations.
+
+### First mentions per response
+
+Present and absent show matched counts divided by first mentions with that predicted sign. Agreement uses only claims with a matched annotation. The last two columns count those claims with matching and conflicting signs. Repetitions receive the same suppression rule in both policies and are shown separately. All counts condition on the statements the policy generated. They include repeated training visits and are descriptive.
+
+| Model | Training rule | Source | Visits | Responses | First | Repeat | Match | Match % | Present | Absent | Agree | Conflict |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | CausalDDx | Derm7pt | 4800 | 38400 | 76788 | 12 | 76685 | 99.87 | 10127/10159 | 66558/66629 | 69819 | 6866 |
+| Qwen3.5-9B | CausalDDx | SkinCon | 3600 | 28800 | 28800 | 0 | 28800 | 100.00 | 9915/9915 | 18885/18885 | 27779 | 1021 |
+| Qwen3.5-9B | CausalDDx | IU-Xray | 1200 | 9600 | 9600 | 0 | 9600 | 100.00 | 1323/1323 | 8277/8277 | 9515 | 85 |
+| Qwen3.5-9B | CausalDDx | Derm1M | 9600 | 76800 | 150608 | 53 | 0 | 0.00 | 0/150608 | 0/0 | 0 | 0 |
+| Qwen3.5-9B | CausalDDx | All | 19200 | 153600 | 265796 | 65 | 115085 | 43.30 | 21365/172005 | 93720/93791 | 107113 | 7972 |
+| Qwen3.5-9B | Step-Label-GRPO | Derm7pt | 4800 | 38400 | 76783 | 3 | 76711 | 99.91 | 15633/15649 | 61078/61134 | 71780 | 4931 |
+| Qwen3.5-9B | Step-Label-GRPO | SkinCon | 3600 | 28800 | 28800 | 0 | 28800 | 100.00 | 9893/9893 | 18907/18907 | 27817 | 983 |
+| Qwen3.5-9B | Step-Label-GRPO | IU-Xray | 1200 | 9600 | 9600 | 0 | 9600 | 100.00 | 1331/1331 | 8269/8269 | 9527 | 73 |
+| Qwen3.5-9B | Step-Label-GRPO | Derm1M | 9600 | 76800 | 127744 | 20 | 0 | 0.00 | 0/127744 | 0/0 | 0 | 0 |
+| Qwen3.5-9B | Step-Label-GRPO | All | 19200 | 153600 | 242927 | 23 | 115111 | 47.39 | 26857/154617 | 88254/88310 | 109124 | 5987 |
+| MedGemma-4B | CausalDDx | Derm7pt | 4800 | 38400 | 76739 | 58 | 70614 | 92.02 | 11042/12025 | 59572/64714 | 60227 | 10387 |
+| MedGemma-4B | CausalDDx | SkinCon | 3600 | 28800 | 28812 | 0 | 28805 | 99.98 | 10117/10123 | 18688/18689 | 27352 | 1453 |
+| MedGemma-4B | CausalDDx | IU-Xray | 1200 | 9600 | 9602 | 0 | 9599 | 99.97 | 1265/1268 | 8334/8334 | 9419 | 180 |
+| MedGemma-4B | CausalDDx | Derm1M | 9600 | 76800 | 162562 | 146 | 0 | 0.00 | 0/162562 | 0/0 | 0 | 0 |
+| MedGemma-4B | CausalDDx | All | 19200 | 153600 | 277715 | 204 | 109018 | 39.26 | 22424/185978 | 86594/91737 | 96998 | 12020 |
+| MedGemma-4B | Step-Label-GRPO | Derm7pt | 4800 | 38400 | 76789 | 9 | 76528 | 99.66 | 9655/9680 | 66873/67109 | 65327 | 11201 |
+| MedGemma-4B | Step-Label-GRPO | SkinCon | 3600 | 28800 | 28804 | 0 | 28800 | 99.99 | 9928/9931 | 18872/18873 | 27422 | 1378 |
+| MedGemma-4B | Step-Label-GRPO | IU-Xray | 1200 | 9600 | 9600 | 0 | 9600 | 100.00 | 1279/1279 | 8321/8321 | 9439 | 161 |
+| MedGemma-4B | Step-Label-GRPO | Derm1M | 9600 | 76800 | 136324 | 71 | 0 | 0.00 | 0/136324 | 0/0 | 0 | 0 |
+| MedGemma-4B | Step-Label-GRPO | All | 19200 | 153600 | 251517 | 80 | 114928 | 45.69 | 20862/157214 | 94066/94303 | 102188 | 12740 |
+
+### Where no match exists
+
+The first four numeric columns count individual first mentions that lack an exact binary annotation and split their recorded step rewards by sign. Remaining columns count responses. A response with one or more mentions but no matched key is unmatched. Active denotes such a response with at least one nonzero first-mention step reward. Gated counts unmatched responses whose positive terminal advantage was attenuated. A fully unmatched supervised response may still have a clinical reward, a format reward or a repeat penalty. A zero local reward leaves those other contributions intact.
+
+| Model | Training rule | Source | Unmatched mentions | Positive | Zero | Negative | Matched replies | Unmatched replies | Active | Gated | No observation |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | CausalDDx | Derm7pt | 103 | 35 | 0 | 68 | 38399 | 0 | 0 | 0 | 1 |
+| Qwen3.5-9B | CausalDDx | SkinCon | 0 | 0 | 0 | 0 | 28800 | 0 | 0 | 0 | 0 |
+| Qwen3.5-9B | CausalDDx | IU-Xray | 0 | 0 | 0 | 0 | 9600 | 0 | 0 | 0 | 0 |
+| Qwen3.5-9B | CausalDDx | Derm1M | 150608 | 111300 | 0 | 39308 | 0 | 76799 | 76799 | 4839 | 1 |
+| Qwen3.5-9B | CausalDDx | All | 150711 | 111335 | 0 | 39376 | 76799 | 76799 | 76799 | 4839 | 2 |
+| Qwen3.5-9B | Step-Label-GRPO | Derm7pt | 72 | 0 | 72 | 0 | 38398 | 0 | 0 | 0 | 2 |
+| Qwen3.5-9B | Step-Label-GRPO | SkinCon | 0 | 0 | 0 | 0 | 28800 | 0 | 0 | 0 | 0 |
+| Qwen3.5-9B | Step-Label-GRPO | IU-Xray | 0 | 0 | 0 | 0 | 9600 | 0 | 0 | 0 | 0 |
+| Qwen3.5-9B | Step-Label-GRPO | Derm1M | 127744 | 0 | 127744 | 0 | 0 | 76799 | 0 | 0 | 1 |
+| Qwen3.5-9B | Step-Label-GRPO | All | 127816 | 0 | 127816 | 0 | 76798 | 76799 | 0 | 0 | 3 |
+| MedGemma-4B | CausalDDx | Derm7pt | 6125 | 3181 | 0 | 2944 | 38394 | 4 | 4 | 3 | 2 |
+| MedGemma-4B | CausalDDx | SkinCon | 7 | 3 | 0 | 4 | 28798 | 2 | 2 | 1 | 0 |
+| MedGemma-4B | CausalDDx | IU-Xray | 3 | 0 | 0 | 3 | 9599 | 1 | 1 | 1 | 0 |
+| MedGemma-4B | CausalDDx | Derm1M | 162562 | 96549 | 0 | 66013 | 0 | 76800 | 76800 | 7926 | 0 |
+| MedGemma-4B | CausalDDx | All | 168697 | 99733 | 0 | 68964 | 76791 | 76807 | 76807 | 7931 | 2 |
+| MedGemma-4B | Step-Label-GRPO | Derm7pt | 261 | 0 | 261 | 0 | 38398 | 0 | 0 | 0 | 2 |
+| MedGemma-4B | Step-Label-GRPO | SkinCon | 4 | 0 | 4 | 0 | 28799 | 1 | 0 | 0 | 0 |
+| MedGemma-4B | Step-Label-GRPO | IU-Xray | 0 | 0 | 0 | 0 | 9600 | 0 | 0 | 0 | 0 |
+| MedGemma-4B | Step-Label-GRPO | Derm1M | 136324 | 0 | 136324 | 0 | 0 | 76800 | 0 | 0 | 0 |
+| MedGemma-4B | Step-Label-GRPO | All | 136589 | 0 | 136589 | 0 | 76797 | 76801 | 0 | 0 | 2 |
+
+### Same scheduled prompts
+
+For each of the 19,200 visits, each policy samples eight responses. We ask whether any response contains a first mention with a matched training annotation. Matching visits does not pair individual stochastic generations. The prompt sequence, training fold and first-mention definitions are in the [protocol](TASK-013_clinical_protocol.md).
+
+| Model | Source | Visits | Both | Full only | Supervised only | Neither |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3.5-9B | Derm7pt | 4800 | 4800 | 0 | 0 | 0 |
+| Qwen3.5-9B | SkinCon | 3600 | 3600 | 0 | 0 | 0 |
+| Qwen3.5-9B | IU-Xray | 1200 | 1200 | 0 | 0 | 0 |
+| Qwen3.5-9B | Derm1M | 9600 | 0 | 0 | 0 | 9600 |
+| MedGemma-4B | Derm7pt | 4800 | 4800 | 0 | 0 | 0 |
+| MedGemma-4B | SkinCon | 3600 | 3600 | 0 | 0 | 0 |
+| MedGemma-4B | IU-Xray | 1200 | 1200 | 0 | 0 | 0 |
+| MedGemma-4B | Derm1M | 9600 | 0 | 0 | 0 | 9600 |
+
+The archived full-policy keys case-fold and trim HTML-decoded names. The supervised keys additionally normalize Unicode compatibility forms and internal whitespace. All approved annotation keys agree under both encodings. A missed historical key outside Derm1M might reflect an unrecorded spelling. Only the count for Derm1M follows exactly from exclusion of the entire source. The full-policy gate uses a negative mean. The supervised gate uses any explicit annotated contradiction. The full method also enables a flip reward. Changes in score availability cannot isolate either factor.
+
+| Model | Training rule | Training audit SHA-256 | Ordered rank receipts SHA-256 |
+| --- | --- | --- | --- |
+| Qwen3.5-9B | CausalDDx | 26c99634d7825ba989d48c6805def07f910a9e8f650a35f7c224ee4bc81c0fdc | 89111ec58ed44cac5d50cb1bbbabbdbf615800cedffb7fb3c3ebb5c70bf01067 |
+| Qwen3.5-9B | Step-Label-GRPO | 682c371a3d31cc23335e9ceebf1201d1aea460342a3f010415494294d013dd07 | 04144a9b48d1a235fd9908c62e1575a19b5f7b946c9529168412372e121b0d90 |
+| MedGemma-4B | CausalDDx | ae76ea6ba2645e4ac7b9123086f5157ccece1b29688699c60792d5c2fee6782a | bea678da18d8459c76e74637e0993464b2b690867ac6d21c4b20e9c13cee1fc9 |
+| MedGemma-4B | Step-Label-GRPO | 9713836ce8cba433a5d3146cf474f176b4f6e18e03bedd82f2fe6769423d81e4 | 6476af27d92afca9f97ac795fd2d172ed6ec902b765c569d9fa3320847def697 |
+
+Audit SHA-256 405b4ba80b44b624fba74a563961d9864750605edf52162e324b0e810d32915e. Code SHA-256 ca2aa709a2b64fbce34fc807067cfe9af2a6321ad5f8beab6011341778c0b8e3. Guard SHA-256 1ab17c65b3bce6a6030a68519ce1f5d72cceb5f89247d52fe29791cc9f3fe22e.
