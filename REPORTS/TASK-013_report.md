@@ -432,3 +432,7 @@ The ablation analysis covers 8 policies with 395 original structured responses e
 ## Estimate symmetric component effects on fixed answers · 2026-12-19T18:17:58Z
 
 This section reports symmetric component effects on 395 fixed lesion queries per policy. We verified 8 registered paired contrasts using 10,000 class-stratified lesion draws and reproduced every estimate in a second CPU pass with a different thread count. We retain the 600-update method at both weights 0.25. The summary SHA-256 is 46eb437067ecee994155cdfed2d95e2c15c8398d0199a87437ec547a13846bcd. [Details](TASK-013_mg4_ablations.md).
+
+## Check image exclusions for the matched MedGemma ablations · 2026-12-19T18:18:55Z
+
+We checked 4 comparisons and 76 paired differences on the registered subsets. The original and screened estimates use fixed structured first answers. No model, threshold or test cohort has changed. [Details](TASK-013_exposure.md).
