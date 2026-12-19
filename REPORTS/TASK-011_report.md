@@ -403,3 +403,7 @@ Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will 
 ## Start q9 at 600 updates for hot_cvc · 2026-12-19T01:22:48Z
 
 Frozen inference on 395 Derm7pt and 720 MedThinkVQA questions. Eight ranks will run the prespecified nested sampling condition. The 70-hour guard is d7_t011_q9_600_hot_cvc. [Details](TASK-011_inference_jobs.md).
+
+## Audit eight-card utilization through 2026-12-19T01:28Z · 2026-12-19T01:28:35Z
+
+On all eight cards the latest time-weighted hour spans 58.07–60.45% utilization. The longest sampled interval continuously below 70% on any card was 382.68 s. The lowest complete rolling hour since TASK-011 monitoring began was 51.39%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 9008.23 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-011_gpu.md).
