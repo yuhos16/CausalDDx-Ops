@@ -122,3 +122,7 @@ Verified 200 optimizer updates and 51,200 sampled responses. Mean training accur
 ## mg4_steplabel_acl_v4 step=400 elapsed=0.737h · 2026-12-19T11:43:42Z
 
 Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 77.91%, with 5 invalid traces and 0 at the token limit. The ranks generated 6,164,550 tokens. Mean update time was 6.34 seconds. Highest policy allocation was 32.63 GiB. Status RUNNING. [Details](TASK-013_steplabel_control.md).
+
+## Audit eight-card utilization through 2026-12-19T11:47Z · 2026-12-19T11:47:05Z
+
+On all eight cards the latest time-weighted hour spans 71.66–86.89% utilization. The longest sampled interval continuously below 70% on any card was 167.56 s. The lowest complete rolling hour since TASK-013 monitoring began was 71.66%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 0.00 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-013_gpu.md).
