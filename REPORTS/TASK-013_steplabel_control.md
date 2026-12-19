@@ -81,3 +81,11 @@ The CPU replay matched all 242,950 signed rewards. First occurrences included 10
 ## Start mg4_steplabel_acl_v4 · 2026-12-19T10:58:46Z
 
 The 70-hour guard registered mg4_steplabel_acl_v4 at 2026-12-19T10:58:44.417532+00:00 with registered training source 26820b43d36cb2bce69da0aedadb86e124ba86f2. The launch revision is 84e7af9512de72d6b2770d502e98c67243766260. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25 and flip coefficient 0.25 where enabled. This comparison changes balance_cvc, cvc_signal, editor, mode, run, split_cvc, v4_fit, v4_sha256 in the full training command.
+
+## mg4_steplabel_acl_v4 step=3 elapsed=0.037h · 2026-12-19T11:01:42Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.04%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,632 tokens. Mean update time was 7.55 seconds. Highest policy allocation was 29.41 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter 2bb15e83e0a519f307fe6bbb8c92c4d18581c6fbdaa1bb28fbd210e3b8edcc0b. Snapshot 8edcc460d2ed5cdc137a2cf7d3b6c087569933fef34c0f12e77a22eeb9de5af9 across 17 files. Audit 45706394df574f28ad44248a682b6e7568e1dfe10ce5aa4314717e293e703a7f. Signed rank receipts 35ca818988094f2ad91b61bbff78dedb78ba5e8c5b6145527b8d601b293d5847.
+
+The CPU replay matched all 1,293 signed rewards. First occurrences included 488 supported statements, 81 contradictions and 722 unknowns. Another 2 mentions received the duplicate penalty. The explicit rule attenuated 11 positive terminal advantages. Applying the mean rule to the same sampled groups would have attenuated 1. Only the explicit trigger fired on 10 responses and only the mean trigger on 0. This comparison holds the observed samples fixed. It cannot recover a policy trained with the other rule. No visual verification, flip reward or development loader was used.
