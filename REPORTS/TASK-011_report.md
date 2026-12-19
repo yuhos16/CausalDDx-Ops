@@ -531,3 +531,7 @@ The historical development screen left Qwen decisions identical. On MedGemma, re
 ## Audit eight-card utilization through 2026-12-19T04:51Z · 2026-12-19T04:54:12Z
 
 On all eight cards the latest time-weighted hour spans 69.04–78.27% utilization. The longest sampled interval continuously below 70% on any card was 382.68 s. The lowest complete rolling hour since TASK-011 monitoring began was 51.39%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 9008.23 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-011_gpu.md).
+
+## Reconcile new GPU allocations across all policy budgets · 2026-12-19T04:54:21Z
+
+Four continuations used 82.896 GPU-hours and eight fixed clinical evaluations used 14.152. Differential development used 2.011 and new inference comparisons used 30.994 GPU-hours. Total allocation was 130.053 GPU-hours on eight cards, with another 757.7 wall seconds between guards. The least-covered job and device had 100.000% of its time sampled. [Details](TASK-011_compute.md).
