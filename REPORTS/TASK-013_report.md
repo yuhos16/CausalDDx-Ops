@@ -276,3 +276,7 @@ The complete-case bootstrap and exchange programs are fixed at 62dfdd2915996dfc3
 ## Verify first answers for mg4_cvc_noflip_acl_v4 · 2026-12-19T14:26:38Z
 
 MedGemma-4B with CausalDDx without flip produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,727 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-013_mg4_ablations.md).
+
+## Run the registered intervention transfer · 2026-12-19T14:26:55Z
+
+Eight ranks started at 2026-12-19T14:26:53.289228+00:00. No target join is permitted until the transfer outputs are sealed. [Details](TASK-013_reciprocal.md).

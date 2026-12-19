@@ -44,3 +44,7 @@ Overlap receipt 35fe0cdacaf1b6e43d89c02d27bb801c05eec681a87b9794de2e7d57756d1a6d
 Each source supplies its own decoder and the decoder of each compared policy. For each family the supervised decoder receives three sources, the full and outcome-only decoders two each. All eight workers will verify the assignment and preserve the individual edits. The current training and its clinical evaluation finish first.
 
 Assignment SHA-256 de5a4302ac99e21299cd3696a4c14acfee01f91785fd9e53022e57abf2175a53. Guard SHA-256 874870c501a5ab2a63f198f79550bf8bf9989132901150c659cb6c7222bc2ed6.
+
+## Run the registered intervention transfer · 2026-12-19T14:26:55Z
+
+Eight ranks started at 2026-12-19T14:26:53.289228+00:00. No target join is permitted until the transfer outputs are sealed.
