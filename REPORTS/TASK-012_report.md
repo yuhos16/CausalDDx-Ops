@@ -215,3 +215,7 @@ Structured CausalDDx scored lower than zero-shot on both external datasets and b
 ## Audit eight-card utilization through 2026-12-19T09:41Z · 2026-12-19T09:45:05Z
 
 On all eight cards the latest time-weighted hour spans 61.32–63.18% utilization. The longest sampled interval continuously below 70% on any card was 652.12 s. The lowest complete rolling hour since TASK-012 monitoring began was 61.32%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 2100.97 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-012_gpu.md).
+
+## Reconcile intervention and generalization GPU hours · 2026-12-19T09:45:12Z
+
+The 17 completed workloads used 35.676 GPU-hours including 0.0 wall seconds from prior attempts. Local compatibility failures added 0.000 GPU-hours. Total measured allocation was 35.676 GPU-hours with 908.4 wall seconds between guards. At least 100.000% of each completed job was sampled on every card. Startup and shutdown count as allocated time. [Details](TASK-012_compute.md).
