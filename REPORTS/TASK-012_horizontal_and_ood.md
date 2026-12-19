@@ -506,3 +506,100 @@ Each hash covers the concatenated eight rank files in rank order.
 | VGRefine | IU-Xray | 1882290e14ac0e031885753ab8f5fc8851202e6bccfa8c00df07816f8c7db666 |
 | VGRefine | MedThinkVQA | 67a61bff3aaa301528f35703b617207adbd569ae1bcd59a982366274d7a41969 |
 | VGRefine | SkinCon | 7cd6cf2f5bd1a77f5cb4ced363051254cd140428a994cb757ce28bb75076b7dd |
+
+## Pair clinical decoding conditions on mg4_outcome · 2026-12-19T09:02:23Z
+
+The MedGemma-4B source mg4_outcome_acl_v2 used development-selected alpha 0.5 and the fixed plausibility threshold 0.1. A total of 12 verified clinical records enter the ledger. The paired comparison uses clean greedy decoding in the same Transformers implementation. Specificity changes include both explicit false positives and invalid answers. Their signs are empirical and cannot be deduced from the verifier bound. Score SHA-256 b86d21f9b17a6c78df6f0d2428e27f8098118f451582b25097db1e9e75cd01af.
+
+### First answers
+
+Rates are percentages. The flag indicates at least 1% unparsed. Invalid answers count as errors. Finding panels use positive F1 and negative specificity. The held-out names and skin tone subgroup are nested.
+
+| Method | Panel | Style | N | Acc | BAcc | Macro F1 | Mal. sens. | Pos F1 | Neg. spec. | Invalid | Capped | Both | Flag |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Clean HF | DDI | structured | 656 | 66.01 | 62.62 | 60.60 | 55.56 | — | — | 0 | 0 | 0 |  |
+| Clean HF | DDI V–VI | structured | 207 | 63.77 | 55.33 | 54.36 | 39.58 | — | — | 0 | 0 | 0 |  |
+| Clean HF | Derm7pt | structured | 395 | 70.13 | 55.91 | 54.80 | 53.47 | — | — | 0 | 0 | 0 |  |
+| Clean HF | Checklist | structured | 2765 | 80.04 | — | 44.72 | — | 54.46 | 91.14 | 0 | 0 | 0 |  |
+| Clean HF | MedThinkVQA | structured | 720 | 44.31 | — | — | — | — | — | 0 | 0 | 0 |  |
+| Clean HF | SkinCon | structured | 31008 | 92.91 | — | 29.04 | — | 60.22 | 93.60 | 0 | 0 | 0 |  |
+| Clean HF | SkinCon unseen | structured | 6460 | 95.00 | — | — | — | 26.09 | 96.71 | 0 | — | — |  |
+| Blank VCD | DDI | structured | 656 | 66.62 | 64.36 | 61.80 | 59.65 | — | — | 0 | 0 | 0 |  |
+| Blank VCD | DDI V–VI | structured | 207 | 64.73 | 56.68 | 55.57 | 41.67 | — | — | 0 | 0 | 0 |  |
+| Blank VCD | Derm7pt | structured | 395 | 70.13 | 57.00 | 54.68 | 62.38 | — | — | 0 | 0 | 0 |  |
+| Blank VCD | Checklist | structured | 2765 | 78.95 | — | 50.19 | — | 58.90 | 85.48 | 0 | 0 | 0 |  |
+| Blank VCD | MedThinkVQA | structured | 720 | 44.72 | — | — | — | — | — | 0 | 0 | 0 |  |
+| Blank VCD | SkinCon | structured | 31008 | 91.84 | — | 28.72 | — | 57.25 | 92.35 | 0 | 0 | 0 |  |
+| Blank VCD | SkinCon unseen | structured | 6460 | 92.31 | — | — | — | 21.48 | 93.76 | 0 | — | — |  |
+
+### Effect relative to the matched clean control
+
+Structured answers. Intervals are paired percentage point changes over 10,000 case, image or study resamples under the original endpoint definitions. Derm7pt diagnostic draws preserve class counts. These intervals describe case variation at fixed weights.
+
+| Method | Panel | N | Units | Acc | BAcc | Mal. sens. | Pos F1 | Neg. spec. |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Blank VCD | DDI | 656 | 656 | +0.61 [-2.29, +3.51] | +1.74 [-1.51, +4.98] | +4.09 [-1.34, +9.68] | — | — |
+| Blank VCD | DDI V–VI | 207 | 207 | +0.97 [-3.86, +6.28] | +1.36 [-4.01, +7.03] | +2.08 [-7.27, +11.63] | — | — |
+| Blank VCD | Derm7pt | 395 | 395 | +0.00 [-2.53, +2.53] | +1.09 [-4.20, +6.58] | +8.91 [+3.96, +14.85] | — | — |
+| Blank VCD | Checklist | 2765 | 395 | — | — | — | +4.44 [+2.27, +6.76] | -5.66 [-6.82, -4.60] |
+| Blank VCD | MedThinkVQA | 720 | 720 | +0.42 [-1.25, +2.08] | — | — | — | — |
+| Blank VCD | SkinCon | 31008 | 644 | — | — | — | -2.98 [-3.60, -2.36] | -1.25 [-1.41, -1.08] |
+| Blank VCD | SkinCon seen | 24548 | 644 | — | — | — | -1.62 [-2.19, -1.05] | -0.78 [-0.94, -0.62] |
+| Blank VCD | SkinCon unseen | 6460 | 644 | — | — | — | -4.60 [-7.26, -1.86] | -2.94 [-3.43, -2.48] |
+
+### Negative transitions
+
+Gains and losses include parse changes. Explicit false positives and invalid calls are disjoint counts.
+
+| Method | Panel | Negatives | Clean FP | New FP | Clean invalid | New invalid | Present to absent | Absent to present | Gains | Losses |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Blank VCD | Checklist | 2066 | 183 | 300 | 0 | 0 | 0 | 117 | 0 | 117 |
+| Blank VCD | SkinCon | 29002 | 1856 | 2218 | 0 | 0 | 84 | 446 | 84 | 446 |
+| Blank VCD | SkinCon seen | 22715 | 1649 | 1826 | 0 | 0 | 83 | 260 | 83 | 260 |
+| Blank VCD | SkinCon unseen | 6287 | 207 | 392 | 0 | 0 | 1 | 186 | 1 | 186 |
+
+### Structured diagnostic traces
+
+Joint uses exact checklist names. The numerator requires correct diagnosis and three supported observations. Direct refers to separate checklist questions. Repeat counts cases.
+
+| Method | Correct / 395 | Valid / 395 | Joint / 395 | Joint with positive | True positive / 699 | False positive / 2066 | Direct TP / 699 | Repeat / 395 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Clean HF | 277 | 395 | 148 | 28 | 128 | 98 | 330 | 0 |
+| Blank VCD | 277 | 395 | 147 | 47 | 209 | 175 | 417 | 0 |
+
+### Paired trace changes
+
+Entries are differences in percentage points against clean decoding with 95% paired intervals.
+
+| Method | Joint | Joint with positive | True positive coverage | Direct sensitivity |
+| --- | ---: | ---: | ---: | ---: |
+| Blank VCD | -0.25 [-4.56, +4.05] | +4.81 [+1.52, +8.10] | +11.59 [+9.47, +13.78] | +12.45 [+10.22, +14.80] |
+
+### Check of the inference backend
+
+The previous vLLM results use the same input IDs and prompt hashes. Different backend numerics can change greedy tokens. Changed counts are based on extracted decisions.
+
+| Panel | N | Changed | Previous Acc | Clean Acc | Previous invalid | Clean invalid |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| DDI | 656 | 15 | 66.16 | 66.01 | 0 | 0 |
+| Derm7pt | 395 | 4 | 69.62 | 70.13 | 0 | 0 |
+| Checklist | 2765 | 11 | 80.00 | 80.04 | 0 | 0 |
+| MedThinkVQA | 720 | 18 | 44.31 | 44.31 | 0 | 0 |
+| SkinCon | 31008 | 50 | 92.85 | 92.91 | 0 | 0 |
+
+### Local outputs
+
+Each hash covers the concatenated eight rank files in rank order.
+
+| Method | Panel | Output SHA-256 |
+| --- | --- | ---: |
+| Clean HF | DDI | b009e4c6ae43b88432e818aceab883c5e4169ad58227aa053def51b0196ccf8a |
+| Clean HF | Derm7pt | b38c751a52b7a9e40ff39ecd1d5e8bb8641a6b32d550d752f8338710d2692e23 |
+| Clean HF | Checklist | 550300e1385a13f82a13e63ed65a38be20990cc199dca4bbd24b499f4ef36b19 |
+| Clean HF | MedThinkVQA | e63c98e0d9bbd3c0cc9dec5105fc3c8f2ab686dcb4f567f18e6d4d48a5bfdda3 |
+| Clean HF | SkinCon | 4697b6e13a410d69af529b878610c9bdb9600a0eead59b68d3b11f50c615a780 |
+| Blank VCD | DDI | 2fadff5dc62b6999ef7c92106dee71b2a819a3c9149623d88c4f45bd6f0b3c3f |
+| Blank VCD | Derm7pt | 41106c70920eb41c9bb13b76942ab17db413cb8e898ed23ca7325421086efb96 |
+| Blank VCD | Checklist | 295fa00475acfcea34d9e95341e59f325612b06ef89deb9c665820a42eb370e5 |
+| Blank VCD | MedThinkVQA | 15f4463a828298587bccdb3511e7b157689d5aef6ac3bd7378779eb7876aa82c |
+| Blank VCD | SkinCon | 7fb0ea58afb962798ba1c826e4de48bd43cd58ca31df4e297f2489b475d660e7 |
