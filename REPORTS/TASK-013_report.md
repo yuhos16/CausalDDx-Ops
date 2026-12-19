@@ -370,3 +370,9 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## mg4_cvc_norisk_acl_v4 step=3 elapsed=0.068h · 2026-12-19T16:26:30Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.17%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,535 tokens. Mean update time was 14.91 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
+
+## Reattach to the live evaluator and verify the next training handoff · 2026-12-19T16:30:55Z
+
+At reconnection the existing eight-rank clinical job had already written 20,894 responses. It finished without relaunch. We verified all 78,302 records across 56 shards, checked the clinical estimates and recorded the 10,000-draw paired comparisons. The ledger now has 98 new rows and 1,758 rows overall. Pair result e4ec5764ff357ba7b8d970a2bdbe76cfbc5e4c0f5cf7a4258a0dd5c57226512b.
+
+The next scheduled MedGemma risk ablation started at 2026-12-19T16:21:34.751348+00:00. Its first three updates passed the independent recovery check dd29b9a2c48f1b5dbe97a13caa9c70b416a24f09dd00e9fc87b3ccfc3e1134a7. The local guarded relay coordinates the remaining controls through the fixed gate checks, including a feedback check before each stage. It will stop for changed guidance. Relay source SHA-256 274c545e3affce59bf3a23f2b66c02851be43d77e679f8a3c6381d5c76caa5c2. The original 70-hour session boundary remains 2026-12-20T15:59:33Z. This was a conversation interruption with continuous server processes.
