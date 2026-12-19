@@ -292,3 +292,7 @@ We received the [independent review](../AUDITS/EXTERNAL_AUDIT_REPORT.md) while r
 ## Start mg4_cvc_nogate_acl_v4 · 2026-12-19T14:33:09Z
 
 The 70-hour guard registered mg4_cvc_nogate_acl_v4 at 2026-12-19T14:33:07.711201+00:00 with registered training source 26820b43d36cb2bce69da0aedadb86e124ba86f2. The launch revision is 62dfdd2915996dfc30afaed8b07dc27dcac7de7b. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25 and flip coefficient 0.25 where enabled. This comparison changes mode, run in the full training command. [Details](TASK-013_mg4_ablations.md).
+
+## Seal every receiving decoder before the target join · 2026-12-19T14:33:30Z
+
+All 112 rank files were present and canonical. They contain 5,530 eligible cases among 5,530 assigned slots. The same source inputs had matching SHA-256 digests across recipients and before and after use. The next stage will join the original reference labels for scoring. [Details](TASK-013_reciprocal.md).

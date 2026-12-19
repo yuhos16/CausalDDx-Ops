@@ -48,3 +48,9 @@ Assignment SHA-256 de5a4302ac99e21299cd3696a4c14acfee01f91785fd9e53022e57abf2175
 ## Run the registered intervention transfer · 2026-12-19T14:26:55Z
 
 Eight ranks started at 2026-12-19T14:26:53.289228+00:00. No target join is permitted until the transfer outputs are sealed.
+
+## Seal every receiving decoder before the target join · 2026-12-19T14:33:30Z
+
+All 112 rank files were present and canonical. They contain 5,530 eligible cases among 5,530 assigned slots. The same source inputs had matching SHA-256 digests across recipients and before and after use. The next stage will join the original reference labels for scoring.
+
+Assignment de5a4302ac99e21299cd3696a4c14acfee01f91785fd9e53022e57abf2175a53. Matrix aa0548c04f2ddefd0587a0247460b5074f03b089f0343796a1e810d40e02c33c. Inference guard 35dc7bef8cb8ec6edfdb282e428d41006a9728f5d4d7f386c29c275fb9e32362. Seal guard 786a14f2335b13f8d60c3aeb3f3063f9d06234856a23ca613cddf14b7d354200.
