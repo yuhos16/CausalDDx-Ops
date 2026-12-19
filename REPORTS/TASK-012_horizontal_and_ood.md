@@ -667,3 +667,17 @@ Both upstream metadata requests encountered connection resets after four attempt
 ## Collect matched external VQA decisions for Qwen3.5-9B · 2026-12-19T09:08:14Z
 
 Eight workers started with the same 7,780 input questions per policy. Each prompt has an identical image and instruction across every policy within its style. Guard d7_t012_ood_q9 began at 2026-12-19T09:08:12.571298+00:00.
+
+## Recheck all 954 input images and 47,282,148 perceptual distances · 2026-12-19T09:09:59Z
+
+One PathVQA JPEG associated with eight questions raised a truncated-read warning in the TIFF metadata reader. Both passes verified all upstream file hashes and strictly decoded all 954 JPEGs with truncated-image loading disabled. Every image had an end marker and the expected dimensions in two readers. The image that raised the warning had byte-identical RGB values in Pillow and OpenCV. No responses, labels or scores were needed for this audit.
+
+Both libraries returned identical colors on 864 images. The remaining 90 PathVQA images were CMYK. The largest RGB channel difference after conversion was 2 on a 0–255 scale. Using the other conversion changed 11 of their 64-bit perceptual hashes. It added and removed zero flagged images under the original Hamming threshold. The registered Pillow conversion remains unchanged for every policy. This checks the hash filter, without asserting identical model outputs across decoders.
+
+A separate integer XOR and bit-count implementation checked every external image against all 48,496 training views and 1,066 development views. It recovered exactly seven pairs involving six images. Six distances were eight and one was six. None had identical files, identical pixel arrays or verification by the registered geometric criteria. These are conservative flags. We keep the full panels and the fixed sensitivity analysis excluding four PathVQA images (32 questions) and two SLAKE images (22 questions). No patient-independence claim follows. Screen SHA-256 6615ddedd9cb8405a9613e3a1aa9ccb576324e075292b661d498e8175c76c32e. Distance list SHA-256 8691ad3171085d18708fc5be95be13f24e0fff6a822262e38f3f13a54e9fd5ed.
+
+| Check | Program SHA-256 | Guard SHA-256 | Result SHA-256 |
+| --- | ---: | ---: | ---: |
+| public_pixels | 2e10f4175406ac92b96d2c8e9149521e19c087b2556eb972b42749bd659bc1b4 | e05966763614d9a5076b27161f927dd6674219ba9995eceb24f050631b7602db | ffaedd7782081efca5c499a12cebad45cdc13dbfa6460170cffbb25468274cc0 |
+| public_rgb | 4a05634c396b1a86a8ae93dda38bd7589561c1f575f81eb0ded647055c9391cb | 293134010b3445efa3bdf402aded8d434193bdfae2d3fb44403eb3af40b8d22f | 349a9d2cce2b135a54c7a63a0d33cb12f92a2630aef3f4ee23bd3fd95b789087 |
+| public_hamming | 3c11890d8f2ac4c345a357637d4995afd6994595c9db9af1dff2f016296b99b0 | 7930081a7be8edb759db3f542c57eb75646acb93b8d365044aa15e93f333a04a | 710be8cf5d9e19e175cf5993402b31700f7b2354dcf48e044d55df7439406a12 |

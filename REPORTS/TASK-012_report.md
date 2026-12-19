@@ -179,3 +179,7 @@ Use the original model, SFT, Outcome, occlusion and CausalDDx policies for both 
 ## Collect matched external VQA decisions for Qwen3.5-9B · 2026-12-19T09:08:14Z
 
 Eight workers started with the same 7,780 input questions per policy. Each prompt has an identical image and instruction across every policy within its style. Guard d7_t012_ood_q9 began at 2026-12-19T09:08:12.571298+00:00. [Details](TASK-012_horizontal_and_ood.md).
+
+## Recheck all 954 input images and 47,282,148 perceptual distances · 2026-12-19T09:09:59Z
+
+One PathVQA JPEG associated with eight questions raised a truncated-read warning in the TIFF metadata reader. Both passes verified all upstream file hashes and strictly decoded all 954 JPEGs with truncated-image loading disabled. Every image had an end marker and the expected dimensions in two readers. The image that raised the warning had byte-identical RGB values in Pillow and OpenCV. No responses, labels or scores were needed for this audit. [Details](TASK-012_horizontal_and_ood.md).
