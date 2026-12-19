@@ -50,3 +50,7 @@ Archive guard SHA-256 11dfbe7f59c882a1ee6791168dc4aeba024ca0cd1afb79df9063a76abb
 ### Integrity record
 
 Design 6bcc951aaa5944705f70099434aaec3bb54288bb45a6f4a5f7d3f921b48eb19c. Signed labels 8b412c48d0d274d8258e9dc4e712af1ffb03e457f5dba0e3ebb4fd8f00025a39. Prompt mapping b9b41a34b009157c0099d1f173d468b2c667d728c20089f8c61c2cf0a9d48e4d. Training fold eaae2a153d1492d0cc0eae2474eecdb58210b2be6cabb584dc1d29365e0148ea. Program revision 26820b43d36cb2bce69da0aedadb86e124ba86f2. The ACL regression suite passed 1,180 checks. The three other configurations each omitted the cache-specific test. All 1,660 previous ledger rows remain byte-identical, SHA-256 9bf98e4075f7e7f6fed3648351ff9f729df8743d5276194d62b44e2d11fe7b94. Current publication charter 39eeb8cad7e1c6c72039ae71310f6231d33bdafe1cc07a7a5ec37a3ce0c554d7.
+
+## Start q9_steplabel_acl_v4 · 2026-12-19T09:47:03Z
+
+The 70-hour guard registered q9_steplabel_acl_v4 at 2026-12-19T09:47:00.761937+00:00 under revision 26820b43d36cb2bce69da0aedadb86e124ba86f2. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25 and flip coefficient 0.25 where enabled. This comparison changes cvc_signal, editor, mode, run, split_cvc, v4_fit, v4_sha256 in the full training command. [Details](TASK-013_steplabel_control.md).
