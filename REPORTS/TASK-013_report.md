@@ -324,3 +324,7 @@ Verified 200 optimizer updates and 51,200 sampled responses. Mean training accur
 ## Reproduce the CPU test suite in an isolated environment · 2026-12-19T15:18:12Z
 
 The [portable CPU kit](https://github.com/yuhos16/CausalDDx/tree/a74a78c4a9862d02828a3cd3ff40448987d193c6/docs/cpu_replay) reproduces 1,379 tests from a bare source snapshot with no local data and all 1,381 tests with the eleven registered training inputs. This follow-up to the [external audit](TASK-013_external_audit_response.md) leaves the existing study, clinical results and trained checkpoints unchanged. [Details](TASK-013_cpu_reproduction.md).
+
+## mg4_cvc_nogate_acl_v4 step=400 elapsed=1.082h · 2026-12-19T15:38:57Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 77.83%, with 16 invalid traces and 1 at the token limit. The ranks generated 6,242,058 tokens. Mean update time was 8.91 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
