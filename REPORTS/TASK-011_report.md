@@ -519,3 +519,7 @@ Among 720 cases, accuracy was 44.58% for greedy, 41.67% for the prior and 41.67%
 ## MedGemma-4B at 1200 updates on Derm7pt · 2026-12-19T04:51:27Z
 
 Among 395 cases, accuracy was 70.63% for greedy, 46.84% for the prior and 47.09% for hypothesis verification. Compared with prior alone, verification rescued 1 cases and harmed 0. Its accuracy difference from standard blind verification at 16 draws was -23.29 [-28.10, -18.73] pp. [Details](TASK-011_differential_mg4_1200.md).
+
+## MedGemma-4B at 1200 updates on MedThinkVQA · 2026-12-19T04:51:39Z
+
+Among 720 cases, accuracy was 44.58% for greedy, 41.25% for the prior and 41.25% for hypothesis verification. Compared with prior alone, verification rescued 3 cases and harmed 3. Its accuracy difference from standard blind verification at 16 draws was -2.92 [-6.11, +0.28] pp. [Details](TASK-011_differential_mg4_1200.md).

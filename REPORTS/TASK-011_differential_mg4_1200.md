@@ -131,3 +131,135 @@ Subtract the first rule from the second. Intervals cover percentage-point differ
 A second implementation reproduced 13,035 decisions, the candidate lists and the dissent flags from the sealed data, using the common readers and answer parser. It obtained 132 classification rates with scikit-learn. It also reconstructed per-class contingency tables and every paired transition in the same 10,000 resamples. The largest absolute discrepancy in 2,010 scalar checks was 1.42e-14. The independent receipt is b4bd46a6c644ed743f73ed412c88218a604b395425ceb640ea0945b52f88d6dc.
 
 The local response and choice commitments are 4c4bdccd332a78d64de7d002354f7edf66d1240464e3a481f155401b204bd384 and 3d0e1f8b85a3d54324fe0edc466cede49c0e41c50b4d821fcb21c54a94d17739. The label digest is e53568bbe5d7bca741472cf9c6a0d4b2e0539316e4f94db38e52f6b863c90616. These 33 rows keep the observed outcomes at every budget. The original labels and all image data remain local.
+
+## MedGemma-4B at 1200 updates on MedThinkVQA · 2026-12-19T04:51:39Z
+
+Among 720 cases, accuracy was 44.58% for greedy, 41.25% for the prior and 41.25% for hypothesis verification. Compared with prior alone, verification rescued 3 cases and harmed 3. Its accuracy difference from standard blind verification at 16 draws was -2.92 [-6.11, +0.28] pp.
+
+At 16 draws, same-policy disagreement was 29.03% at temperature 0.8 and 31.11% at 1.1. Hypothesis branches disagreed on 29.58% of cases. Dissent requires two distinct valid free answers. Candidate labels alone never count. Invalid decisions count as incorrect. The independent greedy pass agreed with the clinical first response on 708 of 720 cases. The first clinical pass had 315 correct answers and the independent greedy job had 321. These runs remain separate.
+
+Class supports are A 182, B 150, C 131, D 116, E 141. Balanced accuracy and macro F1 apply to answer letters. There is no melanoma endpoint here.
+
+### Fixed inference curves
+
+Percentages and 95% intervals use 10,000 paired stratified draws with seed 2027. Rates describe one seed, with no multiplicity correction. T denotes temperature, with top p 1 at T0.8 and 0.95 at T1.1. The one-draw baseline is stochastic. Greedy is an independent deterministic decode. A dash indicates an inapplicable metric.
+
+| Rule | Correct | Invalid | Acc | BAcc | Macro F1 | Mel. sens. | Disagree |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Greedy | 321 | 0 | 44.58 [40.97, 48.19] | 43.94 [40.35, 47.60] | 43.79 [40.13, 47.43] | — | — |
+| Prior | 297 | 0 | 41.25 [37.64, 44.86] | 41.29 [37.70, 44.90] | 40.81 [37.17, 44.37] | — | — |
+| Hypothesis | 297 | 0 | 41.25 [37.64, 44.72] | 41.29 [37.70, 44.89] | 40.82 [37.25, 44.35] | — | 29.58 [26.25, 33.06] |
+| Outcome Maj T0.8 @1 | 312 | 0 | 43.33 [39.86, 46.94] | 43.18 [39.61, 46.86] | 42.92 [39.32, 46.52] | — | 0.00 [0.00, 0.00] |
+| CausalDDx Maj T0.8 @1 | 317 | 0 | 44.03 [40.56, 47.64] | 43.64 [40.08, 47.32] | 43.43 [39.83, 47.08] | — | 0.00 [0.00, 0.00] |
+| CVC-TTS T0.8 @1 | 317 | 0 | 44.03 [40.56, 47.64] | 43.64 [40.08, 47.32] | 43.43 [39.83, 47.08] | — | 0.00 [0.00, 0.00] |
+| Outcome Maj T0.8 @2 | 312 | 0 | 43.33 [39.86, 46.94] | 43.18 [39.61, 46.86] | 42.92 [39.32, 46.52] | — | 10.56 [8.33, 12.92] |
+| CausalDDx Maj T0.8 @2 | 317 | 0 | 44.03 [40.56, 47.64] | 43.64 [40.08, 47.32] | 43.43 [39.83, 47.08] | — | 11.11 [8.89, 13.47] |
+| CVC-TTS T0.8 @2 | 311 | 0 | 43.19 [39.72, 46.81] | 42.71 [39.15, 46.39] | 42.51 [38.89, 46.16] | — | 11.11 [8.89, 13.47] |
+| Outcome Maj T0.8 @4 | 316 | 0 | 43.89 [40.28, 47.50] | 43.73 [40.16, 47.42] | 43.37 [39.75, 47.03] | — | 17.78 [15.00, 20.69] |
+| CausalDDx Maj T0.8 @4 | 317 | 0 | 44.03 [40.56, 47.78] | 43.63 [40.08, 47.33] | 43.24 [39.64, 46.91] | — | 16.53 [13.89, 19.31] |
+| CVC-TTS T0.8 @4 | 316 | 0 | 43.89 [40.42, 47.50] | 43.52 [40.00, 47.23] | 43.10 [39.50, 46.77] | — | 16.53 [13.89, 19.31] |
+| Outcome Maj T0.8 @8 | 316 | 0 | 43.89 [40.28, 47.50] | 43.72 [40.10, 47.36] | 43.38 [39.72, 46.99] | — | 24.86 [21.67, 28.06] |
+| CausalDDx Maj T0.8 @8 | 320 | 0 | 44.44 [40.83, 48.06] | 43.96 [40.36, 47.64] | 43.76 [40.09, 47.42] | — | 23.19 [20.14, 26.39] |
+| CVC-TTS T0.8 @8 | 321 | 0 | 44.58 [41.11, 48.19] | 44.16 [40.60, 47.85] | 43.90 [40.30, 47.52] | — | 23.19 [20.14, 26.39] |
+| Outcome Maj T0.8 @16 | 317 | 0 | 44.03 [40.42, 47.64] | 43.90 [40.30, 47.54] | 43.59 [39.96, 47.21] | — | 31.67 [28.33, 35.00] |
+| CausalDDx Maj T0.8 @16 | 317 | 0 | 44.03 [40.56, 47.64] | 43.45 [39.87, 47.14] | 43.30 [39.67, 46.98] | — | 29.03 [25.83, 32.50] |
+| CVC-TTS T0.8 @16 | 318 | 0 | 44.17 [40.69, 47.78] | 43.68 [40.12, 47.40] | 43.47 [39.90, 47.17] | — | 29.03 [25.83, 32.50] |
+| Outcome Maj T1.1 @1 | 311 | 0 | 43.19 [39.72, 46.94] | 43.08 [39.51, 46.82] | 42.75 [39.17, 46.42] | — | 0.00 [0.00, 0.00] |
+| CausalDDx Maj T1.1 @1 | 314 | 0 | 43.61 [40.14, 47.22] | 43.11 [39.56, 46.76] | 42.76 [39.19, 46.43] | — | 0.00 [0.00, 0.00] |
+| CVC-TTS T1.1 @1 | 314 | 0 | 43.61 [40.14, 47.22] | 43.11 [39.56, 46.76] | 42.76 [39.19, 46.43] | — | 0.00 [0.00, 0.00] |
+| Outcome Maj T1.1 @2 | 311 | 0 | 43.19 [39.72, 46.94] | 43.08 [39.51, 46.82] | 42.75 [39.17, 46.42] | — | 11.53 [9.31, 13.89] |
+| CausalDDx Maj T1.1 @2 | 314 | 0 | 43.61 [40.14, 47.22] | 43.11 [39.56, 46.76] | 42.76 [39.19, 46.43] | — | 11.81 [9.44, 14.17] |
+| CVC-TTS T1.1 @2 | 316 | 0 | 43.89 [40.42, 47.50] | 43.34 [39.83, 46.98] | 43.09 [39.54, 46.73] | — | 11.81 [9.44, 14.17] |
+| Outcome Maj T1.1 @4 | 317 | 0 | 44.03 [40.42, 47.64] | 43.90 [40.29, 47.62] | 43.57 [39.95, 47.25] | — | 21.25 [18.33, 24.31] |
+| CausalDDx Maj T1.1 @4 | 313 | 0 | 43.47 [40.00, 47.08] | 43.03 [39.47, 46.73] | 42.63 [39.00, 46.30] | — | 18.61 [15.83, 21.53] |
+| CVC-TTS T1.1 @4 | 309 | 0 | 42.92 [39.44, 46.53] | 42.53 [38.98, 46.18] | 42.08 [38.51, 45.72] | — | 18.61 [15.83, 21.53] |
+| Outcome Maj T1.1 @8 | 315 | 0 | 43.75 [40.14, 47.36] | 43.64 [40.00, 47.28] | 43.27 [39.59, 46.88] | — | 27.64 [24.44, 30.97] |
+| CausalDDx Maj T1.1 @8 | 312 | 0 | 43.33 [39.86, 46.94] | 42.85 [39.29, 46.52] | 42.62 [39.04, 46.28] | — | 25.28 [22.22, 28.47] |
+| CVC-TTS T1.1 @8 | 315 | 0 | 43.75 [40.28, 47.36] | 43.37 [39.83, 47.00] | 43.07 [39.47, 46.69] | — | 25.28 [22.22, 28.47] |
+| Outcome Maj T1.1 @16 | 322 | 0 | 44.72 [41.11, 48.33] | 44.57 [40.93, 48.18] | 44.17 [40.49, 47.78] | — | 34.17 [30.69, 37.64] |
+| CausalDDx Maj T1.1 @16 | 311 | 0 | 43.19 [39.72, 46.81] | 42.66 [39.13, 46.33] | 42.46 [38.91, 46.11] | — | 31.11 [27.78, 34.58] |
+| CVC-TTS T1.1 @16 | 311 | 0 | 43.19 [39.72, 46.81] | 42.66 [39.13, 46.33] | 42.46 [38.90, 46.10] | — | 31.11 [27.78, 34.58] |
+
+### Conditional evidence and failure modes
+
+The policy shortlisted the reference answer for 651 of 720 cases at K=4. Of 2880 conditioned responses, 859 endorsed the candidate, 2021 selected another answer and 0 failed parsing. The format was valid in 2880, 2880 had usable evidence and 0 had duplicate findings. Among the 720 selected candidates, 553 had a matching free answer, 167 a conflicting free answer and 0 an invalid answer. 0 had no usable evidence. Only the locked score selected the candidate.
+
+| Temperature | Policy | All 16 valid and equal / 720 | All invalid / 720 | Mixed validity / 720 | Invalid draws / 11520 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 0.8 | Outcome | 491 | 0 | 1 | 2 |
+| 0.8 | CausalDDx | 510 | 0 | 1 | 2 |
+| 1.1 | Outcome | 474 | 0 | 0 | 0 |
+| 1.1 | CausalDDx | 495 | 0 | 1 | 1 |
+
+### Which errors could verification address?
+
+Blind rows start at same-policy majority with 16 draws. The last row starts at the top prior. The four columns from missing to rescued partition the baseline errors. Missing means the reference did not occur among valid draws or shortlisted labels. Excluded means it occurred but could not win even with its highest allowed score and all rivals at their lowest. Remaining includes cases where a win was not ruled out and the final choice was still wrong. Harms started correct. A wrong switch changes between two wrong answers.
+
+| Rule | Base errors | Missing | Excluded | Remaining | Rescued | Harmed | Wrong switch | Fixed | Forced change | Upper count |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Blind T0.8 | 403 | 340 | 26 | 34 | 3 | 2 | 1 | 603 | 0 | 354 |
+| Blind T1.1 | 409 | 331 | 30 | 45 | 3 | 3 | 2 | 592 | 0 | 359 |
+| Hypothesis | 423 | 69 | 338 | 13 | 3 | 3 | 1 | 676 | 0 | 313 |
+
+Fixed counts all cases where the baseline answer cannot change, including all-invalid draws. Forced change counts cases where even the baseline's most favorable score cannot preserve that answer. Upper count is the number of reference answers surviving the interval check, including initially correct cases. It is an optimistic limit with fixed candidates and coefficients. Dependent scores can prevent a win within these separate bounds. A branch can dissent in free text while its prior margin still forces the result. Each observed choice and each paired change was reconciled with the bounds.
+
+### Paired changes
+
+Subtract the first rule from the second. Intervals cover percentage-point differences. Rescues move from incorrect to correct. Harms move in the opposite direction. Changes also include wrong-to-wrong switches. The three counts include the case rates and paired intervals in parentheses.
+
+| Base | Second rule | Rescues | Harms | Changed | Acc | BAcc | Macro F1 | Mel. sens. | Disagree |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Greedy | Prior | 56 (7.78 [5.97, 9.86]) | 80 (11.11 [8.89, 13.47]) | 205 (28.47 [25.28, 31.67]) | -3.33 [-6.39, -0.14] | -2.65 [-5.70, +0.53] | -2.98 [-6.13, +0.28] | — | — |
+| Greedy | Hypothesis | 57 (7.92 [6.11, 10.00]) | 81 (11.25 [9.03, 13.61]) | 207 (28.75 [25.56, 32.08]) | -3.33 [-6.39, -0.14] | -2.65 [-5.75, +0.55] | -2.96 [-6.13, +0.32] | — | — |
+| Prior | Hypothesis | 3 (0.42 [0.00, 0.97]) | 3 (0.42 [0.00, 0.97]) | 7 (0.97 [0.28, 1.67]) | +0.00 [-0.69, +0.69] | +0.00 [-0.66, +0.64] | +0.02 [-0.67, +0.70] | — | — |
+| CausalDDx Maj T0.8 @1 | CVC-TTS T0.8 @1 | 0 (0.00 [0.00, 0.00]) | 0 (0.00 [0.00, 0.00]) | 0 (0.00 [0.00, 0.00]) | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | — | +0.00 [+0.00, +0.00] |
+| Outcome Maj T0.8 @1 | CVC-TTS T0.8 @1 | 29 (4.03 [2.64, 5.56]) | 24 (3.33 [2.08, 4.72]) | 86 (11.94 [9.72, 14.44]) | +0.69 [-1.25, +2.64] | +0.46 [-1.49, +2.45] | +0.51 [-1.47, +2.51] | — | +0.00 [+0.00, +0.00] |
+| CausalDDx Maj T0.8 @2 | CVC-TTS T0.8 @2 | 11 (1.53 [0.69, 2.50]) | 17 (2.36 [1.25, 3.61]) | 38 (5.28 [3.75, 6.94]) | -0.83 [-2.36, +0.56] | -0.93 [-2.45, +0.54] | -0.91 [-2.45, +0.56] | — | +0.00 [+0.00, +0.00] |
+| Outcome Maj T0.8 @2 | CVC-TTS T0.8 @2 | 31 (4.31 [2.92, 5.83]) | 32 (4.44 [3.06, 5.97]) | 97 (13.47 [11.11, 15.97]) | -0.14 [-2.22, +1.94] | -0.47 [-2.63, +1.67] | -0.41 [-2.59, +1.79] | — | +0.56 [-1.94, +3.19] |
+| CausalDDx Maj T0.8 @4 | CVC-TTS T0.8 @4 | 5 (0.69 [0.14, 1.39]) | 6 (0.83 [0.28, 1.53]) | 19 (2.64 [1.53, 3.89]) | -0.14 [-1.11, +0.69] | -0.11 [-1.06, +0.82] | -0.14 [-1.09, +0.79] | — | +0.00 [+0.00, +0.00] |
+| Outcome Maj T0.8 @4 | CVC-TTS T0.8 @4 | 23 (3.19 [1.94, 4.58]) | 23 (3.19 [1.94, 4.44]) | 74 (10.28 [8.06, 12.50]) | +0.00 [-1.81, +1.81] | -0.22 [-2.07, +1.71] | -0.27 [-2.10, +1.64] | — | -1.25 [-4.17, +1.67] |
+| CausalDDx Maj T0.8 @8 | CVC-TTS T0.8 @8 | 5 (0.69 [0.14, 1.39]) | 4 (0.56 [0.14, 1.11]) | 15 (2.08 [1.11, 3.19]) | +0.14 [-0.69, +0.97] | +0.20 [-0.60, +1.03] | +0.14 [-0.70, +1.00] | — | +0.00 [+0.00, +0.00] |
+| Outcome Maj T0.8 @8 | CVC-TTS T0.8 @8 | 25 (3.47 [2.22, 4.86]) | 20 (2.78 [1.67, 4.03]) | 71 (9.86 [7.78, 12.08]) | +0.69 [-1.11, +2.50] | +0.45 [-1.38, +2.27] | +0.52 [-1.29, +2.32] | — | -1.67 [-4.58, +1.25] |
+| CausalDDx Maj T0.8 @16 | CVC-TTS T0.8 @16 | 3 (0.42 [0.00, 0.97]) | 2 (0.28 [0.00, 0.69]) | 6 (0.83 [0.28, 1.53]) | +0.14 [-0.42, +0.69] | +0.23 [-0.36, +0.90] | +0.17 [-0.44, +0.85] | — | +0.00 [+0.00, +0.00] |
+| Outcome Maj T0.8 @16 | CVC-TTS T0.8 @16 | 18 (2.50 [1.39, 3.75]) | 17 (2.36 [1.39, 3.47]) | 60 (8.33 [6.39, 10.42]) | +0.14 [-1.53, +1.67] | -0.22 [-1.86, +1.35] | -0.12 [-1.70, +1.44] | — | -2.64 [-5.42, +0.14] |
+| Greedy | Outcome Maj T0.8 @16 | 20 (2.78 [1.67, 4.03]) | 24 (3.33 [2.08, 4.72]) | 73 (10.14 [8.06, 12.36]) | -0.56 [-2.36, +1.25] | -0.04 [-1.76, +1.71] | -0.19 [-1.95, +1.58] | — | — |
+| Outcome Maj T0.8 @16 | Hypothesis | 64 (8.89 [6.94, 11.11]) | 84 (11.67 [9.44, 14.03]) | 221 (30.69 [27.36, 34.03]) | -2.78 [-5.97, +0.56] | -2.61 [-5.83, +0.67] | -2.77 [-6.08, +0.57] | — | -2.08 [-5.42, +1.39] |
+| Greedy | CausalDDx Maj T0.8 @16 | 7 (0.97 [0.28, 1.81]) | 11 (1.53 [0.69, 2.50]) | 30 (4.17 [2.78, 5.69]) | -0.56 [-1.67, +0.56] | -0.49 [-1.66, +0.67] | -0.49 [-1.70, +0.72] | — | — |
+| CausalDDx Maj T0.8 @16 | Hypothesis | 60 (8.33 [6.39, 10.42]) | 80 (11.11 [8.89, 13.33]) | 209 (29.03 [25.83, 32.36]) | -2.78 [-5.97, +0.42] | -2.16 [-5.29, +1.05] | -2.48 [-5.67, +0.82] | — | +0.56 [-2.78, +4.03] |
+| Greedy | CVC-TTS T0.8 @16 | 8 (1.11 [0.42, 1.94]) | 11 (1.53 [0.69, 2.50]) | 30 (4.17 [2.78, 5.69]) | -0.42 [-1.67, +0.83] | -0.26 [-1.45, +0.93] | -0.31 [-1.55, +0.94] | — | — |
+| CVC-TTS T0.8 @16 | Hypothesis | 59 (8.19 [6.25, 10.28]) | 80 (11.11 [8.89, 13.47]) | 207 (28.75 [25.56, 32.08]) | -2.92 [-6.11, +0.28] | -2.39 [-5.52, +0.81] | -2.65 [-5.86, +0.62] | — | +0.56 [-2.78, +4.03] |
+| CausalDDx Maj T1.1 @1 | CVC-TTS T1.1 @1 | 0 (0.00 [0.00, 0.00]) | 0 (0.00 [0.00, 0.00]) | 0 (0.00 [0.00, 0.00]) | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | — | +0.00 [+0.00, +0.00] |
+| Outcome Maj T1.1 @1 | CVC-TTS T1.1 @1 | 33 (4.58 [3.19, 6.11]) | 30 (4.17 [2.78, 5.69]) | 94 (13.06 [10.69, 15.56]) | +0.42 [-1.81, +2.64] | +0.03 [-2.13, +2.22] | +0.01 [-2.19, +2.25] | — | +0.00 [+0.00, +0.00] |
+| CausalDDx Maj T1.1 @2 | CVC-TTS T1.1 @2 | 13 (1.81 [0.97, 2.78]) | 11 (1.53 [0.69, 2.50]) | 41 (5.69 [4.03, 7.50]) | +0.28 [-1.11, +1.67] | +0.23 [-1.15, +1.59] | +0.33 [-1.07, +1.74] | — | +0.00 [+0.00, +0.00] |
+| Outcome Maj T1.1 @2 | CVC-TTS T1.1 @2 | 32 (4.44 [3.06, 5.97]) | 27 (3.75 [2.36, 5.14]) | 90 (12.50 [10.14, 15.00]) | +0.69 [-1.39, +2.78] | +0.26 [-1.88, +2.38] | +0.34 [-1.80, +2.49] | — | +0.28 [-2.50, +3.06] |
+| CausalDDx Maj T1.1 @4 | CVC-TTS T1.1 @4 | 5 (0.69 [0.14, 1.39]) | 9 (1.25 [0.56, 2.08]) | 17 (2.36 [1.25, 3.47]) | -0.56 [-1.53, +0.42] | -0.50 [-1.58, +0.58] | -0.55 [-1.64, +0.53] | — | +0.00 [+0.00, +0.00] |
+| Outcome Maj T1.1 @4 | CVC-TTS T1.1 @4 | 21 (2.92 [1.81, 4.17]) | 29 (4.03 [2.64, 5.42]) | 83 (11.53 [9.31, 13.89]) | -1.11 [-3.06, +0.83] | -1.37 [-3.34, +0.66] | -1.48 [-3.45, +0.53] | — | -2.64 [-5.83, +0.56] |
+| CausalDDx Maj T1.1 @8 | CVC-TTS T1.1 @8 | 6 (0.83 [0.28, 1.53]) | 3 (0.42 [0.00, 0.97]) | 13 (1.81 [0.97, 2.78]) | +0.42 [-0.42, +1.25] | +0.52 [-0.31, +1.40] | +0.45 [-0.33, +1.29] | — | +0.00 [+0.00, +0.00] |
+| Outcome Maj T1.1 @8 | CVC-TTS T1.1 @8 | 19 (2.64 [1.53, 3.89]) | 19 (2.64 [1.53, 3.89]) | 60 (8.33 [6.39, 10.42]) | +0.00 [-1.67, +1.67] | -0.27 [-1.98, +1.42] | -0.20 [-1.86, +1.43] | — | -2.36 [-5.28, +0.56] |
+| CausalDDx Maj T1.1 @16 | CVC-TTS T1.1 @16 | 3 (0.42 [0.00, 0.97]) | 3 (0.42 [0.00, 0.97]) | 8 (1.11 [0.42, 1.94]) | +0.00 [-0.69, +0.69] | -0.00 [-0.62, +0.59] | +0.00 [-0.59, +0.60] | — | +0.00 [+0.00, +0.00] |
+| Outcome Maj T1.1 @16 | CVC-TTS T1.1 @16 | 14 (1.94 [0.97, 3.06]) | 25 (3.47 [2.22, 4.86]) | 63 (8.75 [6.67, 10.83]) | -1.53 [-3.19, +0.14] | -1.91 [-3.59, -0.26] | -1.71 [-3.39, -0.07] | — | -3.06 [-5.83, -0.14] |
+| Greedy | Outcome Maj T1.1 @16 | 24 (3.33 [2.08, 4.72]) | 23 (3.19 [1.94, 4.44]) | 72 (10.00 [7.92, 12.22]) | +0.14 [-1.67, +1.94] | +0.63 [-1.16, +2.48] | +0.38 [-1.45, +2.24] | — | — |
+| Outcome Maj T1.1 @16 | Hypothesis | 61 (8.47 [6.53, 10.56]) | 86 (11.94 [9.72, 14.31]) | 220 (30.56 [27.22, 33.75]) | -3.47 [-6.67, -0.14] | -3.28 [-6.43, -0.01] | -3.34 [-6.59, -0.02] | — | -4.58 [-7.92, -1.25] |
+| Greedy | CausalDDx Maj T1.1 @16 | 6 (0.83 [0.28, 1.53]) | 16 (2.22 [1.25, 3.33]) | 38 (5.28 [3.75, 6.94]) | -1.39 [-2.64, -0.14] | -1.28 [-2.57, -0.03] | -1.33 [-2.64, -0.05] | — | — |
+| CausalDDx Maj T1.1 @16 | Hypothesis | 64 (8.89 [6.94, 10.97]) | 78 (10.83 [8.61, 13.06]) | 213 (29.58 [26.39, 32.92]) | -1.94 [-5.14, +1.25] | -1.37 [-4.54, +1.82] | -1.63 [-4.84, +1.65] | — | -1.53 [-4.86, +1.94] |
+| Greedy | CVC-TTS T1.1 @16 | 6 (0.83 [0.28, 1.53]) | 16 (2.22 [1.25, 3.33]) | 38 (5.28 [3.75, 6.94]) | -1.39 [-2.64, -0.14] | -1.28 [-2.56, -0.02] | -1.33 [-2.65, -0.06] | — | — |
+| CVC-TTS T1.1 @16 | Hypothesis | 61 (8.47 [6.53, 10.56]) | 75 (10.42 [8.19, 12.64]) | 208 (28.89 [25.69, 32.22]) | -1.94 [-5.14, +1.25] | -1.37 [-4.49, +1.74] | -1.64 [-4.77, +1.56] | — | -1.53 [-4.86, +1.94] |
+| Outcome Maj T0.8 @1 | Outcome Maj T1.1 @1 | 9 (1.25 [0.56, 2.08]) | 10 (1.39 [0.56, 2.36]) | 29 (4.03 [2.64, 5.56]) | -0.14 [-1.39, +0.97] | -0.10 [-1.29, +1.06] | -0.17 [-1.43, +1.06] | — | +0.00 [+0.00, +0.00] |
+| Outcome Maj T0.8 @2 | Outcome Maj T1.1 @2 | 9 (1.25 [0.56, 2.08]) | 10 (1.39 [0.56, 2.36]) | 29 (4.03 [2.64, 5.56]) | -0.14 [-1.39, +0.97] | -0.10 [-1.29, +1.06] | -0.17 [-1.43, +1.06] | — | +0.97 [-0.83, +2.78] |
+| Outcome Maj T0.8 @4 | Outcome Maj T1.1 @4 | 6 (0.83 [0.28, 1.53]) | 5 (0.69 [0.14, 1.39]) | 21 (2.92 [1.81, 4.17]) | +0.14 [-0.69, +0.97] | +0.17 [-0.70, +1.07] | +0.20 [-0.72, +1.16] | — | +3.47 [+1.39, +5.56] |
+| Outcome Maj T0.8 @8 | Outcome Maj T1.1 @8 | 5 (0.69 [0.14, 1.39]) | 6 (0.83 [0.28, 1.53]) | 21 (2.92 [1.81, 4.17]) | -0.14 [-0.97, +0.69] | -0.07 [-0.92, +0.78] | -0.11 [-0.98, +0.77] | — | +2.78 [+0.83, +4.72] |
+| Outcome Maj T0.8 @16 | Outcome Maj T1.1 @16 | 8 (1.11 [0.42, 1.94]) | 3 (0.42 [0.00, 0.97]) | 19 (2.64 [1.53, 3.89]) | +0.69 [-0.14, +1.67] | +0.67 [-0.13, +1.56] | +0.57 [-0.25, +1.44] | — | +2.50 [+0.42, +4.58] |
+| CausalDDx Maj T0.8 @1 | CausalDDx Maj T1.1 @1 | 7 (0.97 [0.28, 1.81]) | 10 (1.39 [0.56, 2.36]) | 29 (4.03 [2.64, 5.56]) | -0.42 [-1.53, +0.69] | -0.53 [-1.73, +0.66] | -0.67 [-1.92, +0.54] | — | +0.00 [+0.00, +0.00] |
+| CausalDDx Maj T0.8 @2 | CausalDDx Maj T1.1 @2 | 7 (0.97 [0.28, 1.81]) | 10 (1.39 [0.56, 2.36]) | 29 (4.03 [2.64, 5.56]) | -0.42 [-1.53, +0.69] | -0.53 [-1.73, +0.66] | -0.67 [-1.92, +0.54] | — | +0.69 [-1.11, +2.50] |
+| CausalDDx Maj T0.8 @4 | CausalDDx Maj T1.1 @4 | 5 (0.69 [0.14, 1.39]) | 9 (1.25 [0.56, 2.08]) | 20 (2.78 [1.67, 4.03]) | -0.56 [-1.53, +0.42] | -0.60 [-1.64, +0.42] | -0.61 [-1.66, +0.40] | — | +2.08 [+0.28, +3.89] |
+| CausalDDx Maj T0.8 @8 | CausalDDx Maj T1.1 @8 | 3 (0.42 [0.00, 0.97]) | 11 (1.53 [0.69, 2.50]) | 25 (3.47 [2.22, 4.86]) | -1.11 [-2.22, -0.14] | -1.11 [-2.17, -0.13] | -1.14 [-2.24, -0.13] | — | +2.08 [+0.42, +3.89] |
+| CausalDDx Maj T0.8 @16 | CausalDDx Maj T1.1 @16 | 2 (0.28 [0.00, 0.69]) | 8 (1.11 [0.42, 1.94]) | 16 (2.22 [1.25, 3.33]) | -0.83 [-1.67, +0.00] | -0.79 [-1.67, +0.03] | -0.84 [-1.75, -0.01] | — | +2.08 [+0.56, +3.75] |
+| CVC-TTS T0.8 @1 | CVC-TTS T1.1 @1 | 7 (0.97 [0.28, 1.81]) | 10 (1.39 [0.56, 2.36]) | 29 (4.03 [2.64, 5.56]) | -0.42 [-1.53, +0.69] | -0.53 [-1.73, +0.66] | -0.67 [-1.92, +0.54] | — | +0.00 [+0.00, +0.00] |
+| CVC-TTS T0.8 @2 | CVC-TTS T1.1 @2 | 11 (1.53 [0.69, 2.50]) | 6 (0.83 [0.28, 1.53]) | 35 (4.86 [3.33, 6.53]) | +0.69 [-0.42, +1.81] | +0.63 [-0.57, +1.86] | +0.58 [-0.54, +1.76] | — | +0.69 [-1.11, +2.50] |
+| CVC-TTS T0.8 @4 | CVC-TTS T1.1 @4 | 3 (0.42 [0.00, 0.97]) | 10 (1.39 [0.56, 2.36]) | 20 (2.78 [1.67, 4.03]) | -0.97 [-1.94, +0.00] | -0.99 [-2.02, -0.02] | -1.02 [-2.04, -0.07] | — | +2.08 [+0.28, +3.89] |
+| CVC-TTS T0.8 @8 | CVC-TTS T1.1 @8 | 2 (0.28 [0.00, 0.69]) | 8 (1.11 [0.42, 1.94]) | 17 (2.36 [1.39, 3.47]) | -0.83 [-1.67, +0.00] | -0.80 [-1.67, +0.00] | -0.83 [-1.75, +0.02] | — | +2.08 [+0.42, +3.89] |
+| CVC-TTS T0.8 @16 | CVC-TTS T1.1 @16 | 2 (0.28 [0.00, 0.69]) | 9 (1.25 [0.56, 2.08]) | 18 (2.50 [1.39, 3.75]) | -0.97 [-1.94, -0.14] | -1.02 [-2.03, -0.11] | -1.01 [-2.01, -0.12] | — | +2.08 [+0.56, +3.75] |
+
+A second implementation reproduced 23,760 decisions, the candidate lists and the dissent flags from the sealed data, using the common readers and answer parser. It obtained 99 classification rates with scikit-learn. It also reconstructed per-class contingency tables and every paired transition in the same 10,000 resamples. The largest absolute discrepancy in 1,728 scalar checks was 2.84e-14. The independent receipt is b4bd46a6c644ed743f73ed412c88218a604b395425ceb640ea0945b52f88d6dc.
+
+The local response and choice commitments are 4c4bdccd332a78d64de7d002354f7edf66d1240464e3a481f155401b204bd384 and f8f19f5db5863cd5b246c5f060cee2b074df4bb97c893ad8c13a68a33e136a4e. The label digest is ab34fd900b411b5ee25f6472b0b45453a589645a65b2e4532e10fa2550f254c4. These 33 rows keep the observed outcomes at every budget. The original labels and all image data remain local.
