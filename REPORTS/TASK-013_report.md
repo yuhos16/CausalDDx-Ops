@@ -472,3 +472,7 @@ On all eight cards the latest time-weighted hour spans 85.38–89.00% utilizatio
 ## q9_cvc_beta050_acl_v4 step=600 elapsed=1.603h · 2026-12-19T19:53:05Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 82.25%, with 7 invalid traces and 0 at the token limit. The ranks generated 9,682,877 tokens. Mean update time was 9.00 seconds. Highest policy allocation was 42.60 GiB. Status COMPLETED. [Details](TASK-013_hyperparam_sensitivity.md).
+
+## Start q9_cvc_beta050_acl_v4 clinical evaluation · 2026-12-19T19:53:19Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-013_hyperparam_sensitivity.md).

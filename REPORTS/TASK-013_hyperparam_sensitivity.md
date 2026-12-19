@@ -51,3 +51,9 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 0 pending queues reconciled. Order 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Adapter 60fb3ff46f1bfef2cc79250fa464e2bc4d9b38f5dfecb057799c14be99ce7a63. Snapshot 74b0a16a85f4bae86acc0099d4ba50ca0f0e06e343b968bfd57aa8be8777eae7 across 13 files. Audit 7db491443dd6d3e572ae5457218dfed8449dbde9c49413d3eb1ab3d72791f00e. Signed rank receipts 4b18b7306ef49811e004031786d480c3cafce41da5a6ec9db5ef2a4f648f5a43.
 
 The screened development monitor reproduced 88.89% positive F1 and 89.57% specificity on SkinCon. The checklist values were 55.64% and 95.05%. The endpoint remains step 600. The audited training log has 126,336 flip-eligible responses and 6,279 attenuated responses.
+
+## Start q9_cvc_beta050_acl_v4 clinical evaluation · 2026-12-19T19:53:19Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_q9_cvc_beta050_acl_v4. Adapter SHA-256 is 60fb3ff46f1bfef2cc79250fa464e2bc4d9b38f5dfecb057799c14be99ce7a63.
