@@ -404,3 +404,7 @@ On all eight cards the latest time-weighted hour spans 69.46–83.67% utilizatio
 ## mg4_cvc_norisk_acl_v4 step=597 elapsed=1.637h · 2026-12-19T18:00:42Z
 
 Verified 597 optimizer updates and 152,832 sampled responses. Mean training accuracy was 77.99%, with 7 invalid traces and 3 at the token limit. The ranks generated 9,851,447 tokens. Mean update time was 9.18 seconds. Highest policy allocation was 32.91 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
+
+## mg4_cvc_norisk_acl_v4 step=600 elapsed=1.655h · 2026-12-19T18:01:51Z
+
+Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 77.99%, with 7 invalid traces and 3 at the token limit. The ranks generated 9,900,595 tokens. Mean update time was 9.17 seconds. Highest policy allocation was 32.91 GiB. Status COMPLETED. [Details](TASK-013_mg4_ablations.md).
