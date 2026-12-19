@@ -63,3 +63,7 @@ On all eight cards the latest time-weighted hour spans 77.06–80.29% utilizatio
 ## Check clinical editor counts and paired intervals from each rank · 2026-12-19T05:59:23Z
 
 A second implementation directly counted the polarity and peer events from the 32 sealed clinical readout shards. Across 67,546 target queries, all paired event totals agreed. The maximum difference across 208 rate contrasts and their 416 interval endpoints was 1.11e-16. This includes the original and exclusion-sensitive cohorts on both model families. [Details](TASK-012_stage1_vs_linear_steering.md).
+
+## Cross the same unedited, cited and placebo tensors with both decoders · 2026-12-19T06:04:02Z
+
+The eight workers completed all 288 shards. Of 14,220 source, decoder and case combinations, 14,139 were eligible and yielded three answers each. All recipients of a source shared verified BF16 tensor contents, input tokens, sequence lengths, case order and batch boundaries. The new seal preceded the target join. Earlier clinical results were already known. The study leaves the primary tables and leaderboard unchanged. [Details](TASK-012_faithfulness_audit.md).
