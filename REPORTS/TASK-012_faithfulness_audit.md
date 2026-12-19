@@ -838,3 +838,17 @@ A retrospective check of all three screened development archives repeated the sa
 | development seal | 9bd2c486e18a9322346f6139194390dc76fbe579e9de88c8bb6c14c36fa36516 |
 | likelihood program | db6d80efaffd6980f301dc7153f8c62aac78a7f67cb3be8a11c4898e97eae9ff |
 | likelihood result | 6db79fb972422721c011f1d41c4b802d464e5f1b92a8c11707aa6fdaa4b1ad08 |
+
+## Check forced-answer recovery, edit size and agreement on visual instructions · 2026-12-19T05:11:35Z
+
+After seeing the primary tables, we identified two limits on interpretation. At 600 updates the wording-matched forced answer reproduced the original diagnosis on 87.09% of valid original Qwen answers and 37.72% of MedGemma answers. Across the two policies, 411 of 413 case-policy pairs with two concordant starting annotations involved injection of an absent finding. The same case may count in both policies. Changes in the model answer do not, by themselves, validate its explanation.
+
+This retrospective CPU check will use only the previously sealed observations, answers and existing annotations. It will leave all primary estimates, signed claim mapping, model choices and prompts fixed. It adds no ledger rows. The check retains all twelve policies and all twelve original paired policy comparisons. Every partition reports all cells, including empty ones. Each point and denominator must reconstruct the published total. Intervals use the original 10,000 case resamples within diagnosis strata with seed 2027, recomputed inside each subset. These are descriptive checks with no multiple comparison correction.
+
+1. For the wording-matched polarity contrast, partition the original text population into correct recovered, incorrect recovered and all other cases. A recovered diagnosis must be valid and match the original free prediction before polarity inversion. Report the flip rate, change in reference log probability and accuracy before and after reversal relative to the unchanged original reference. Conditioning on recovery can select confident cases.
+2. Partition the original-correct visual analysis by recovery of the original answer in the unedited probe. Independently split it by whether the realized cited perturbation norm is at most the placebo norm or larger. Report the existing cited-minus-placebo probability drop and flip contrast. Neither partition adjusts for unmeasured differences in concept difficulty.
+3. The between-policy visual comparisons allow different concepts. On the original common-correct subset and, separately, its annotation-concordant subset, partition each comparison by exact agreement on the cited concept digest, uncited checklist index and direction. Report the original paired difference in probability drop contrasts and in flip contrasts in each group. A shared instruction does not imply identical numerical tensors. Check the stored perturbation norms for the shared instructions. Do not resample any controls or choose a new policy.
+
+The independent integer reaggregation of the 18 claim policies and 20 contrasts checked 190 sets of primary estimates and intervals after the signed mapping. Its 570 endpoints and estimates agreed to a maximum absolute discrepancy of 1.12e-16 or less. This check shares the original mapping, annotations and resampling law.
+
+Plan SHA-256 6b041cc510c392f2430d83230625ef64a402402c9fbcdde093ececfb000a0c43.

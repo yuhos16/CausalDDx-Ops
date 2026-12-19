@@ -23,3 +23,7 @@ The global linear control adds the same vector to every projected visual token. 
 ## Lock global amplitudes before the paired audit · 2026-12-19T05:10:33Z
 
 All 110 concept amplitudes were set on training representations. The ratio is realized linear RMS divided by realized FiLM RMS on the same training examples. It can differ from one after rounding. Both models keep their exact gallery and frozen classifier identities. Calibration SHA-256 a5d657b498d4ec2ae7ab86b0d258081225ff996fd170bfaff2ea821a782283b1. [Details](TASK-012_stage1_vs_linear_steering.md).
+
+## Check forced-answer recovery, edit size and agreement on visual instructions · 2026-12-19T05:11:35Z
+
+After seeing the primary tables, we identified two limits on interpretation. At 600 updates the wording-matched forced answer reproduced the original diagnosis on 87.09% of valid original Qwen answers and 37.72% of MedGemma answers. Across the two policies, 411 of 413 case-policy pairs with two concordant starting annotations involved injection of an absent finding. The same case may count in both policies. Changes in the model answer do not, by themselves, validate its explanation. [Details](TASK-012_faithfulness_audit.md).
