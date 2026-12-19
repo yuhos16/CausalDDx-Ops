@@ -331,3 +331,7 @@ We will generate hypothesis traces for 3 frozen policy budgets. The matched Outc
 ## Start q9 at 600 updates for val_prior · 2026-12-19T00:39:00Z
 
 Development on 573 screened cases. Eight ranks will score all candidate answers. The 70-hour guard is d7_t011_q9_600_val_prior. [Details](TASK-011_inference_jobs.md).
+
+## Measure paired differences in clinical changes across training budgets · 2026-12-19T00:40:43Z
+
+Recomputed the change in each method gap on 10,000 paired resamples. The 12 policies share 39,151 questions each. Every first-answer prediction hash agrees with the fixed trajectory receipt. The analysis changes no selection, vote, raw clinical point or ledger row. [Details](TASK-011_scaling_1800.md).

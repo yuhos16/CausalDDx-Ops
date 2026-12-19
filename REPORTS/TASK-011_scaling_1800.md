@@ -1079,3 +1079,128 @@ Every point is a first structured response. Joint requires a correct diagnosis, 
 The six-page local vector PDF is at outputs/scaling/fig_training_scaling_1800.pdf. Its SHA-256 is dd59952332f5537b57054cc06234f9d162c5b3411a5b2caf042662e5214c6ed9. The trajectory source digest is 0a891fa0d9ab5edf6ac747ba36c2b722500cb86dae94f8b14a8a0b5f4b59c560 and the clinical ledger digest is 4380444224dbdb332cfe4fd7aeaba887ec1e52d79d985bfc6b060af89cfc4785. No binary figure was added to either repository.
 
 We independently recomputed 696 standard metrics in 192 rows using scikit-learn and the frozen extractor. The largest absolute difference was 1.11e-16. Every printed eight-place value matched. This includes raw outputs and secondary closed responses alongside the main structured first responses. The separate joint trace audit covers the eight remaining rows. The checker `scripts/verify_first_answers.py` has SHA-256 f68b89ac334a5f031dacb5ac527817cd84e9cb2c0652c58ccd9fa470300a9d34.
+
+## Measure paired differences in clinical changes across training budgets · 2026-12-19T00:40:43Z
+
+Recomputed the change in each method gap on 10,000 paired resamples. The 12 policies share 39,151 questions each. Every first-answer prediction hash agrees with the fixed trajectory receipt. The analysis changes no selection, vote, raw clinical point or ledger row.
+
+### Interpreting a change in the method gap
+
+For each column, first subtract the 600-step score of the same policy. Then subtract the Outcome-GRPO change from the CausalDDx change. A positive difference in percentage points indicates a larger improvement or smaller decline for CausalDDx. Both methods can decline. The estimate measures a difference in trajectories for a single training seed. A causal interpretation about training algorithms or a claim of convergence would require further assumptions.
+
+In each draw the six policies within a backbone receive the same cases at the same multiplicities. We resample Derm7pt diagnoses within class and retain complete lesion groups for the checklist. We sample SkinCon by image content, IU-Xray by study and the remaining panels by their original groups. Each ratio is recomputed after resampling. We use a fresh shared resampling matrix over all six policies. The earlier two-policy intervals use the same resampling law and can differ slightly in Monte Carlo realization.
+
+### Four Derm7pt endpoints across both backbones and budgets
+
+The first two gaps are CausalDDx minus Outcome-GRPO. The final column gives the change in gap with a Bonferroni sensitivity interval. Its nominal two-sided error rate is 0.05 / 16 for each contrast. The tail resolution is about 16 draws per side. These approximate percentile intervals are descriptive, particularly for a small or discrete endpoint.
+
+| Model | Later step | Dataset | Endpoint | Gap at 600 | Gap later | Difference with adjusted interval |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| Qwen3.5-9B | 1200 | Derm7pt | BAcc | +3.53 | -0.74 | -4.27 [-9.34, +1.12] |
+| Qwen3.5-9B | 1200 | Derm7pt | Mel. sens. | +1.98 | -3.96 | -5.94 [-14.85, +0.99] |
+| Qwen3.5-9B | 1200 | Derm7pt_findings | Pos. F1 | -4.22 | -7.64 | -3.41 [-7.18, +0.40] |
+| Qwen3.5-9B | 1200 | Derm7pt_findings | Spec. | +4.21 | +5.13 | +0.92 [-0.53, +2.40] |
+| Qwen3.5-9B | 1800 | Derm7pt | BAcc | +3.53 | +0.02 | -3.51 [-10.83, +3.09] |
+| Qwen3.5-9B | 1800 | Derm7pt | Mel. sens. | +1.98 | +1.98 | 0.00 [-5.94, +5.94] |
+| Qwen3.5-9B | 1800 | Derm7pt_findings | Pos. F1 | -4.22 | -6.12 | -1.90 [-5.31, +1.54] |
+| Qwen3.5-9B | 1800 | Derm7pt_findings | Spec. | +4.21 | +4.70 | +0.48 [-1.08, +2.11] |
+| MedGemma-4B | 1200 | Derm7pt | BAcc | +4.26 | +3.17 | -1.09 [-12.17, +9.29] |
+| MedGemma-4B | 1200 | Derm7pt | Mel. sens. | +4.95 | +5.94 | +0.99 [-5.94, +7.92] |
+| MedGemma-4B | 1200 | Derm7pt_findings | Pos. F1 | -1.87 | +0.66 | +2.54 [-1.39, +6.75] |
+| MedGemma-4B | 1200 | Derm7pt_findings | Spec. | +1.45 | -1.65 | -3.10 [-5.04, -1.40] |
+| MedGemma-4B | 1800 | Derm7pt | BAcc | +4.26 | +2.90 | -1.36 [-15.34, +11.86] |
+| MedGemma-4B | 1800 | Derm7pt | Mel. sens. | +4.95 | -6.93 | -11.88 [-24.14, -2.97] |
+| MedGemma-4B | 1800 | Derm7pt_findings | Pos. F1 | -1.87 | -5.69 | -3.82 [-8.37, +0.18] |
+| MedGemma-4B | 1800 | Derm7pt_findings | Spec. | +1.45 | +2.42 | +0.97 [-0.45, +2.35] |
+
+The remaining tables use unadjusted paired 95% intervals. The pooled and subgroup estimates overlap, so the additional panels are exploratory. A compatible interval includes zero when the observed direction is uncertain. An improvement within a single arm does not establish differential scaling.
+
+### Qwen3.5-9B from 600 to 1,200 updates
+
+| Dataset | Endpoint | Groups | Outcome change | CausalDDx change | Difference in changes |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Derm7pt | BAcc | 395 | +1.87 [-0.29, +4.68] | -2.40 [-6.04, +1.52] | -4.27 [-7.70, -0.66] |
+| Derm7pt | Mel. sens. | 395 | 0.00 [-3.96, +3.96] | -5.94 [-10.89, -1.98] | -5.94 [-11.88, -0.99] |
+| Derm7pt_findings | Pos. F1 | 395 | +1.50 [-0.42, +3.40] | -1.91 [-3.54, -0.36] | -3.41 [-5.87, -0.96] |
+| Derm7pt_findings | Spec. | 395 | +0.39 [-0.48, +1.25] | +1.31 [+0.77, +1.88] | +0.92 [-0.05, +1.90] |
+| SkinCon | Pos. F1 | 644 | +0.02 [-0.45, +0.48] | +0.70 [+0.24, +1.13] | +0.68 [+0.15, +1.21] |
+| SkinCon | Spec. | 644 | -0.14 [-0.25, -0.04] | +0.13 [+0.03, +0.24] | +0.28 [+0.16, +0.41] |
+| SkinCon_unseen | Pos. F1 | 644 | +2.79 [+0.38, +5.55] | +2.07 [-0.40, +4.94] | -0.72 [-3.39, +1.75] |
+| SkinCon_unseen | Spec. | 644 | -0.22 [-0.42, -0.03] | -0.02 [-0.21, +0.16] | +0.21 [-0.03, +0.43] |
+| DDI | BAcc | 656 | -2.51 [-5.43, +0.51] | -2.66 [-5.46, +0.11] | -0.15 [-3.56, +3.28] |
+| DDI | Mal. sens. | 656 | +1.17 [-3.95, +6.37] | +2.92 [-1.71, +7.74] | +1.75 [-3.98, +7.49] |
+| DDI-V-VI | BAcc | 207 | -5.86 [-12.80, +1.09] | -1.71 [-7.58, +4.56] | +4.15 [-2.42, +11.00] |
+| DDI-V-VI | Mal. sens. | 207 | -4.17 [-16.98, +8.70] | +10.42 [0.00, +21.57] | +14.58 [+3.85, +26.42] |
+| Fitzpatrick17k | BAcc | 3000 | +0.37 [-0.62, +1.37] | +0.70 [-0.23, +1.62] | +0.33 [-0.87, +1.55] |
+| Fitzpatrick17k | Mal. sens. | 3000 | +0.93 [-0.54, +2.40] | +1.13 [-0.33, +2.53] | +0.20 [-1.66, +2.06] |
+| MedThinkVQA | Acc | 720 | -0.28 [-1.39, +0.83] | -1.11 [-2.50, +0.14] | -0.83 [-2.50, +0.83] |
+| IU-Xray | Pos. F1 | 338 | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| IU-Xray | Spec. | 338 | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+
+### Qwen3.5-9B from 600 to 1,800 updates
+
+| Dataset | Endpoint | Groups | Outcome change | CausalDDx change | Difference in changes |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Derm7pt | BAcc | 395 | +2.66 [+0.09, +5.97] | -0.86 [-3.86, +2.43] | -3.51 [-8.30, +1.08] |
+| Derm7pt | Mel. sens. | 395 | 0.00 [-3.96, +3.96] | 0.00 [0.00, 0.00] | 0.00 [-3.96, +3.96] |
+| Derm7pt_findings | Pos. F1 | 395 | +1.67 [-0.08, +3.50] | -0.23 [-2.06, +1.53] | -1.90 [-4.22, +0.33] |
+| Derm7pt_findings | Spec. | 395 | +0.97 [+0.10, +1.83] | +1.45 [+0.72, +2.20] | +0.48 [-0.58, +1.56] |
+| SkinCon | Pos. F1 | 644 | +1.50 [+0.90, +2.12] | +0.07 [-0.46, +0.60] | -1.43 [-2.13, -0.72] |
+| SkinCon | Spec. | 644 | +0.60 [+0.47, +0.73] | -0.08 [-0.20, +0.04] | -0.68 [-0.83, -0.52] |
+| SkinCon_unseen | Pos. F1 | 644 | +3.85 [+1.15, +6.81] | +2.21 [-0.35, +4.98] | -1.63 [-4.29, +0.92] |
+| SkinCon_unseen | Spec. | 644 | +0.16 [-0.06, +0.38] | -0.16 [-0.38, +0.05] | -0.32 [-0.60, -0.05] |
+| DDI | BAcc | 656 | -0.19 [-3.16, +2.87] | -3.31 [-6.02, -0.56] | -3.13 [-6.88, +0.55] |
+| DDI | Mal. sens. | 656 | +2.92 [-2.31, +8.28] | +4.09 [0.00, +8.67] | +1.17 [-5.39, +7.60] |
+| DDI-V-VI | BAcc | 207 | -1.89 [-9.49, +5.76] | -3.69 [-9.30, +2.13] | -1.81 [-10.69, +7.14] |
+| DDI-V-VI | Mal. sens. | 207 | 0.00 [-14.29, +14.29] | +8.33 [0.00, +18.75] | +8.33 [-7.84, +25.00] |
+| Fitzpatrick17k | BAcc | 3000 | +0.63 [-0.34, +1.61] | +0.57 [-0.44, +1.54] | -0.07 [-1.30, +1.12] |
+| Fitzpatrick17k | Mal. sens. | 3000 | +1.07 [-0.40, +2.50] | +2.27 [+0.73, +3.80] | +1.20 [-0.71, +3.05] |
+| MedThinkVQA | Acc | 720 | -0.97 [-2.22, +0.14] | -1.39 [-2.92, +0.14] | -0.42 [-2.22, +1.39] |
+| IU-Xray | Pos. F1 | 338 | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| IU-Xray | Spec. | 338 | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+
+### MedGemma-4B from 600 to 1,200 updates
+
+| Dataset | Endpoint | Groups | Outcome change | CausalDDx change | Difference in changes |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Derm7pt | BAcc | 395 | -2.61 [-6.83, +0.83] | -3.70 [-9.51, +1.52] | -1.09 [-8.29, +5.74] |
+| Derm7pt | Mel. sens. | 395 | -1.98 [-5.94, +1.98] | -0.99 [-4.95, +1.98] | +0.99 [-2.97, +4.95] |
+| Derm7pt_findings | Pos. F1 | 395 | -0.24 [-2.19, +1.67] | +2.30 [+0.40, +4.28] | +2.54 [-0.16, +5.28] |
+| Derm7pt_findings | Spec. | 395 | +2.23 [+1.39, +3.10] | -0.87 [-1.62, -0.15] | -3.10 [-4.29, -1.96] |
+| SkinCon | Pos. F1 | 644 | +3.03 [+2.34, +3.71] | +6.29 [+5.61, +6.98] | +3.27 [+2.41, +4.13] |
+| SkinCon | Spec. | 644 | +1.48 [+1.32, +1.64] | +3.25 [+3.03, +3.48] | +1.77 [+1.52, +2.02] |
+| SkinCon_unseen | Pos. F1 | 644 | -2.35 [-5.70, +0.64] | +3.62 [+2.05, +5.11] | +5.97 [+2.54, +9.64] |
+| SkinCon_unseen | Spec. | 644 | +0.73 [+0.33, +1.13] | +8.08 [+7.31, +8.87] | +7.35 [+6.54, +8.18] |
+| DDI | BAcc | 656 | +1.31 [-1.49, +4.04] | -1.12 [-3.91, +1.58] | -2.43 [-6.46, +1.61] |
+| DDI | Mal. sens. | 656 | +4.68 [0.00, +9.43] | -4.09 [-8.81, +0.57] | -8.77 [-15.68, -1.81] |
+| DDI-V-VI | BAcc | 207 | +0.29 [-4.82, +5.70] | +3.34 [-1.25, +8.21] | +3.05 [-4.93, +10.63] |
+| DDI-V-VI | Mal. sens. | 207 | +6.25 [-2.27, +16.00] | +4.17 [-3.85, +12.77] | -2.08 [-16.67, +11.32] |
+| Fitzpatrick17k | BAcc | 3000 | +1.23 [+0.31, +2.19] | +1.00 [+0.13, +1.87] | -0.23 [-1.46, +1.01] |
+| Fitzpatrick17k | Mal. sens. | 3000 | +3.73 [+2.27, +5.25] | +0.80 [-0.52, +2.09] | -2.93 [-4.88, -0.99] |
+| MedThinkVQA | Acc | 720 | 0.00 [-1.11, +1.11] | -0.69 [-2.36, +0.97] | -0.69 [-2.64, +1.25] |
+| IU-Xray | Pos. F1 | 338 | +0.88 [0.00, +3.09] | +0.54 [-3.08, +4.20] | -0.34 [-4.49, +3.59] |
+| IU-Xray | Spec. | 338 | +0.18 [0.00, +0.55] | +0.36 [0.00, +0.91] | +0.18 [-0.37, +0.87] |
+
+### MedGemma-4B from 600 to 1,800 updates
+
+| Dataset | Endpoint | Groups | Outcome change | CausalDDx change | Difference in changes |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Derm7pt | BAcc | 395 | +0.74 [-4.09, +5.83] | -0.62 [-6.23, +4.69] | -1.36 [-10.38, +7.29] |
+| Derm7pt | Mel. sens. | 395 | +4.95 [0.00, +9.90] | -6.93 [-11.88, -1.98] | -11.88 [-19.80, -4.95] |
+| Derm7pt_findings | Pos. F1 | 395 | -0.44 [-2.46, +1.54] | -4.26 [-6.59, -2.10] | -3.82 [-6.72, -1.03] |
+| Derm7pt_findings | Spec. | 395 | +0.97 [+0.10, +1.88] | +1.94 [+1.22, +2.70] | +0.97 [+0.05, +1.90] |
+| SkinCon | Pos. F1 | 644 | -1.53 [-2.12, -0.94] | +5.89 [+5.29, +6.47] | +7.41 [+6.59, +8.23] |
+| SkinCon | Spec. | 644 | -0.39 [-0.54, -0.24] | +2.70 [+2.49, +2.92] | +3.09 [+2.82, +3.36] |
+| SkinCon_unseen | Pos. F1 | 644 | -7.73 [-10.50, -5.22] | +6.79 [+5.20, +8.30] | +14.53 [+11.05, +18.18] |
+| SkinCon_unseen | Spec. | 644 | -1.88 [-2.34, -1.43] | +9.40 [+8.60, +10.20] | +11.28 [+10.30, +12.27] |
+| DDI | BAcc | 656 | +0.77 [-1.81, +3.39] | +0.76 [-2.10, +3.53] | -0.02 [-3.43, +3.25] |
+| DDI | Mal. sens. | 656 | +1.75 [-2.56, +6.29] | -1.17 [-6.10, +3.57] | -2.92 [-8.62, +2.69] |
+| DDI-V-VI | BAcc | 207 | +1.14 [-2.33, +5.18] | +3.03 [-1.56, +8.01] | +1.89 [-3.29, +7.07] |
+| DDI-V-VI | Mal. sens. | 207 | +4.17 [0.00, +10.64] | +4.17 [-3.77, +12.50] | 0.00 [-8.20, +8.47] |
+| Fitzpatrick17k | BAcc | 3000 | -0.07 [-0.97, +0.86] | +0.57 [-0.32, +1.46] | +0.63 [-0.60, +1.86] |
+| Fitzpatrick17k | Mal. sens. | 3000 | -0.13 [-1.59, +1.31] | -0.27 [-1.65, +1.09] | -0.13 [-2.04, +1.79] |
+| MedThinkVQA | Acc | 720 | -1.39 [-2.92, +0.14] | -0.56 [-2.08, +0.97] | +0.83 [-1.39, +3.06] |
+| IU-Xray | Pos. F1 | 338 | +1.20 [0.00, +4.20] | 0.00 [0.00, 0.00] | -1.20 [-4.20, 0.00] |
+| IU-Xray | Spec. | 338 | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+
+The source is outputs/scaling/paired_budget_changes.json. SHA-256 0d44aad8738faed17603e0e04c1bd4766c86b84cbab23c0696a433b28c330ede. A second read-only replay matched all estimates and bootstrap digests. Registered trajectory SHA-256 0a891fa0d9ab5edf6ac747ba36c2b722500cb86dae94f8b14a8a0b5f4b59c560. No raw response, model state or image is in Git.
