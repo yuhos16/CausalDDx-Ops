@@ -127,3 +127,7 @@ For the two-decimal paper export, the Qwen3.5-9B visual gap is **+3.40 [+1.23, +
 ## Distinguish the illustrated finding from the first cited visual edit · 2026-12-19T06:55:31Z
 
 The designated example has a **-60.42 pp cited-minus-placebo gap**, opposite the positive aggregate mean. Please separate the blue-whitish veil illustration from the first-citation visual audit in Fig. 1. We retained the originally chosen example and all conditional results. No further case search or generation was run. [Details](TASK-012_faithfulness_audit.md).
+
+## Audit eight-card utilization through 2026-12-19T06:56Z · 2026-12-19T06:56:36Z
+
+On all eight cards the latest time-weighted hour spans 70.44–72.43% utilization. The longest sampled interval continuously below 70% on any card was 301.99 s. The lowest complete rolling hour since TASK-012 monitoring began was 65.99%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 1075.05 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-012_gpu.md).
