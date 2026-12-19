@@ -580,3 +580,7 @@ All seven comparisons used their registered SFT snapshot in both initial batches
 ## Reconcile clipping thresholds and finite optimizer states across all seven controls · 2026-12-19T22:14:32Z
 
 The complete check includes all 4,200 updates in training order. All seven policies saw the same prompt group at step 208. Each run retained its own sampled responses. We rechecked 84 ZeRO-2 shards at steps 200, 400 and 600. Every shard recorded a global clipping threshold of 1.0 and a matching optimizer step. The step 200 receipt for the MedGemma ablation without flip reward matched the earlier check. [Details](TASK-013_optimization.md).
+
+## Verify both directional gate channels on the frozen grids · 2026-12-19T22:15:26Z
+
+All 5,530 Derm7pt questions reproduced the archived attention and the normalized token displacements in each direction. We also checked every gate in the existing 25,148 VGMED records. Directional maps sum to one over the original set of image tokens per query. The three display questions are fixed by the prior hash rule. No new score was added. Gate receipt SHA-256 322a25d50f4e4f00b5954a164b0702a7d8b07d1c7243b794c6bc7e255dd46325. [Details](TASK-013_visual_replay.md).
