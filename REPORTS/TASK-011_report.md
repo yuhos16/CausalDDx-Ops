@@ -539,3 +539,36 @@ Four continuations used 82.896 GPU-hours and eight fixed clinical evaluations us
 ## Compare blind and candidate verification with measured costs · 2026-12-19T04:54:33Z
 
 All 198 decision rows, 300 paired comparisons and 200 first-answer rows passed a second replay. We read the same development targets, verified the selected weights and reconstructed each choice from the sealed responses. No test comparison selected a policy, budget, sampling setting or coefficient. [Details](TASK-011_hypothesis_tts.md).
+
+## Close matched budget scaling and differential verification · 2026-12-19T04:54:50Z
+
+Four matched continuations each reached update 1,800 with the same 19,200-slot prefix as their original training. Their 4,800 new updates produced 1,228,800 training responses. We verified 29 continuation checkpoints including all required horizons. All original step-600 sources remain intact. The schedule makes 57,600 visits to 34,851 distinct prompts out of 56,351. It leaves 21,500 disease prompts unused.
+
+### Clinical trajectories
+
+The entries subtract Outcome from CausalDDx at the same number of updates. Differences and their paired 95% intervals are percentage points. Joint credit can come from absent evidence only. The two positive-evidence columns distinguish correctly grounded diagnoses with at least one positive criterion from the overall proportion of positive criteria cited correctly. The checklist uses separate direct questions.
+
+| Family | Updates | BAcc | Mel. sens. | Joint | Joint with positive | Positive coverage | Checklist F1+ | Checklist spec. |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9 | 600 | +3.53 [+0.74, +6.41] | +1.98 [-1.98, +5.94] | +14.18 [+9.11, +19.24] | -6.33 [-9.62, -3.29] | -21.75 [-24.58, -19.01] | -4.22 [-6.70, -1.97] | +4.21 [+3.21, +5.24] |
+| q9 | 1200 | -0.74 [-3.16, +2.15] | -3.96 [-8.91, +0.00] | +13.42 [+8.10, +18.48] | -4.56 [-7.85, -1.52] | -20.89 [-23.71, -18.09] | -7.64 [-10.64, -4.83] | +5.13 [+4.08, +6.24] |
+| q9 | 1800 | +0.02 [-4.08, +3.94] | +1.98 [-1.98, +5.94] | +12.15 [+6.84, +17.22] | -3.04 [-6.08, +0.00] | -15.02 [-17.86, -12.20] | -6.12 [-8.96, -3.45] | +4.70 [+3.65, +5.76] |
+| mg4 | 600 | +4.26 [-1.57, +10.26] | +4.95 [+0.00, +10.89] | -10.63 [-16.20, -5.06] | +7.59 [+4.30, +10.89] | +3.58 [+0.15, +6.96] | -1.87 [-3.99, +0.16] | +1.45 [+0.69, +2.25] |
+| mg4 | 1200 | +3.17 [-3.18, +9.74] | +5.94 [+0.99, +11.88] | -36.46 [-41.27, -31.65] | -8.10 [-10.89, -5.57] | -16.60 [-19.51, -13.70] | +0.66 [-1.86, +3.22] | -1.65 [-2.83, -0.53] |
+| mg4 | 1800 | +2.90 [-3.05, +8.87] | -6.93 [-11.88, -1.98] | -35.70 [-40.51, -30.89] | -7.59 [-10.13, -5.06] | -17.88 [-20.96, -14.92] | -5.69 [-8.59, -2.98] | +2.42 [+1.50, +3.34] |
+
+The separate training-budget analysis reports 68 paired differences of changes, each resampling all six policies on the same cases. Sixteen Derm7pt comparisons include multiplicity-adjusted sensitivity intervals. This analysis was specified before the extended clinical runs. It did not enter any selection. The local replay has SHA-256 0d44aad8738faed17603e0e04c1bd4766c86b84cbab23c0696a433b28c330ede.
+
+Eight fixed endpoints supplied 313,208 questions and 626,416 original responses. 0 of eight endpoints met or exceeded 1% unparsed on at least one panel or the nested subgroup. First-response failures count as errors. The [full trajectory study](TASK-011_scaling_1800.md) provides all absolute rates, both within-policy budget comparisons and DDI subgroup outcomes. The comparisons use one training seed and paired case resampling. Multiple comparisons were not adjusted.
+
+### Development-selected differential verification
+
+The development lock admitted 3 policy budgets. Both primary checkpoints are included. The 573 screened development cases determined eligibility and branch weights. The larger inventory of 697 includes 124 screening exclusions. Historical baseline draws and their original development weights remain unchanged. Each new calibration preceded its test inference. The benchmarks have been examined previously. Both linked studies include 10,000 paired development resamples to assess sensitivity to case selection. The resulting budget and coefficient win frequencies had no effect on any production choice.
+
+Across 6 descriptive comparisons, hypothesis verification improved on its prior in 2. Relative to standard blind verification, 0 accuracy intervals were wholly positive and 3 wholly negative. A lower shared two-panel allocation and higher point accuracy co-occurred in 0 of 6. The [inference study](TASK-011_hypothesis_tts.md) includes all budgets, free-answer disagreement, rescue and harm counts, changes relative to majority and measured allocation.
+
+The [frozen exclusion checks](TASK-011_robustness.md) replayed the paired gaps after excluding flagged images and repeated all admitted comparisons with the previous screened voting weights. The largest shift in the 36 training gaps was 1.14 percentage points. The historical weight sensitivity changed 9 of 4460 pooled MedGemma decisions and none for Qwen. All primary settings are unchanged.
+
+### Reconciliation
+
+The 968 earlier rows remain byte-identical. We appended 398 rows, giving 1366 in total. The ledger SHA-256 is 5a2e720e1b0c6f5fe4f60f4cf437f055ed9d2b736515b8105ff9d4c75222e120. All new eight-device jobs used 130.053 GPU-hours including model startup. [Accounting](TASK-011_compute.md) and [sampling](TASK-011_gpu.md) distinguish this allocation from device utilization. The initial publication tree is unchanged. Verified 126 completed guards, 45 source files and 12 linked reports. Local verification SHA-256 27c2f332f21b5b5dd3ba6d986c3b56450116c63d900412b29afdb840ee43b261. Next is the registered faithfulness and generalization study.
