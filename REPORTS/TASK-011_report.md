@@ -503,3 +503,7 @@ Verified the metadata, ordered identities, free assessments and intervention pai
 ## Qwen3.5-9B at 600 updates on Derm7pt · 2026-12-19T04:50:35Z
 
 Among 395 cases, accuracy was 75.95% for greedy, 72.15% for the prior and 72.66% for hypothesis verification. Compared with prior alone, verification rescued 4 cases and harmed 2. Its accuracy difference from standard blind verification at 16 draws was -2.53 [-5.06, +0.00] pp. [Details](TASK-011_differential_q9_600.md).
+
+## Qwen3.5-9B at 600 updates on MedThinkVQA · 2026-12-19T04:50:47Z
+
+Among 720 cases, accuracy was 45.14% for greedy, 40.00% for the prior and 39.86% for hypothesis verification. Compared with prior alone, verification rescued 5 cases and harmed 6. Its accuracy difference from standard blind verification at 16 draws was -5.00 [-7.50, -2.50] pp. [Details](TASK-011_differential_q9_600.md).
