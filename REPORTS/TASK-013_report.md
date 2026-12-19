@@ -564,3 +564,7 @@ Eight rank workers are processing 1,580 original responses under the 70-hour gua
 ## Verify horizon text commitments · 2026-12-19T22:10:33Z
 
 All 32 shards matched the source observations and planned edits. The SHA-256 receipt is 159b5c2e3333535f939d3d1d608644561b06aaedcf548bdbb53d0f4ab6de568e. Each case remains in the archive, including those without eligible edits. [Details](TASK-013_horizon.md).
+
+## Estimate observed training horizons on fixed answers · 2026-12-19T22:11:23Z
+
+This section reports observed training horizons on 395 fixed lesion queries per policy. We verified 14 registered paired contrasts using 10,000 class-stratified lesion draws and reproduced every estimate in a second CPU pass with a different thread count. We retain the 600-update method at both weights 0.25. The summary SHA-256 is 9b5fedde71d21f1254ee0e2f1b1fba29bc18635b75048b14bf1e45f81aa86a96. [Details](TASK-013_horizon.md).
