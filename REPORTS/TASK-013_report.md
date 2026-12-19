@@ -222,3 +222,7 @@ The existing supervised and full policies differ in which findings they mention 
 ## Compare volunteered and directly requested signs on identical positions · 2026-12-19T13:04:24Z
 
 The two tasks use the same lesions and reference findings. A claim comes from a diagnostic explanation. A direct answer responds to a separate question about that finding. Both use the structured first response. One position means one lesion and one of the seven annotated findings. Step-Label minus CausalDDx is the between-policy direction below. Positive values in the last two columns favor a direct answer. [Details](TASK-013_steplabel_control.md).
+
+## mg4_cvc_noflip_acl_v4 step=187 elapsed=0.552h · 2026-12-19T13:10:36Z
+
+Verified 187 optimizer updates and 47,872 sampled responses. Mean training accuracy was 76.04%, with 1 invalid traces and 0 at the token limit. The ranks generated 2,969,135 tokens. Mean update time was 9.34 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
