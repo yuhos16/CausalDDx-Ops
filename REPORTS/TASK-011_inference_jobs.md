@@ -1,0 +1,5 @@
+# TASK-011 · Start q9 at 600 updates for val_prior
+
+## Start q9 at 600 updates for val_prior · 2026-12-19T00:39:00Z
+
+Development on 573 screened cases. Eight ranks will score all candidate answers. The 70-hour guard is d7_t011_q9_600_val_prior.

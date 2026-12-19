@@ -327,3 +327,7 @@ The 8 fixed endpoints cover 313,208 questions and 626,416 unconstrained response
 ## Register prior scoring, label boundaries and paired sampling controls · 2026-12-19T00:38:44Z
 
 We will generate hypothesis traces for 3 frozen policy budgets. The matched Outcome control uses exactly the same update count. Training, stopping steps and inference settings remain fixed. The full plan SHA-256 is 94367b33bc05e6e8fd04904240930cd5866393faf35e8e02b87c51ca49a6cb4e and the clinical budget selection SHA-256 is 073020f9d1a6f923f71506fb399f10a708add8b3445b73b9cc8270ed90438527. [Details](TASK-011_hypothesis_tts.md).
+
+## Start q9 at 600 updates for val_prior · 2026-12-19T00:39:00Z
+
+Development on 573 screened cases. Eight ranks will score all candidate answers. The 70-hour guard is d7_t011_q9_600_val_prior. [Details](TASK-011_inference_jobs.md).
