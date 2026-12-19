@@ -335,3 +335,7 @@ Development on 573 screened cases. Eight ranks will score all candidate answers.
 ## Measure paired differences in clinical changes across training budgets · 2026-12-19T00:40:43Z
 
 Recomputed the change in each method gap on 10,000 paired resamples. The 12 policies share 39,151 questions each. Every first-answer prediction hash agrees with the fixed trajectory receipt. The analysis changes no selection, vote, raw clinical point or ledger row. [Details](TASK-011_scaling_1800.md).
+
+## Start q9 at 600 updates for val_draw · 2026-12-19T00:40:52Z
+
+Development on 573 screened cases. Eight ranks will elicit candidate-conditioned evidence. The 70-hour guard is d7_t011_q9_600_val_draw. [Details](TASK-011_inference_jobs.md).
