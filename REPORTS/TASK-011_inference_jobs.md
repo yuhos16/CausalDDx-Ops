@@ -11,3 +11,7 @@ Development on 573 screened cases. Eight ranks will elicit candidate-conditioned
 ## Start q9 at 600 updates for val_verify · 2026-12-19T00:43:18Z
 
 Development on 573 screened cases. Eight ranks will compute paired visual and answer interventions. The 70-hour guard is d7_t011_q9_600_val_verify.
+
+## Start mg4 at 600 updates for val_prior · 2026-12-19T00:44:54Z
+
+Development on 573 screened cases. Eight ranks will score all candidate answers. The 70-hour guard is d7_t011_mg4_600_val_prior.
