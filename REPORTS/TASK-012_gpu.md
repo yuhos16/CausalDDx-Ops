@@ -91,3 +91,26 @@ No qualifying gaps.
 Hardware activity does not measure model throughput or clinical quality.
 
 The raw counters remain local. The aggregate SHA-256 is 73ac380c148fc7dba9a10fd54fe92dcaee34afc428b2df87c460ead6035987a1.
+
+## Audit eight-card utilization through 2026-12-19T09:41Z · 2026-12-19T09:45:05Z
+
+On all eight cards the latest time-weighted hour spans 61.32–63.18% utilization. The longest sampled interval continuously below 70% on any card was 652.12 s. The lowest complete rolling hour since TASK-012 monitoring began was 61.32%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 2100.97 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention.
+
+| GPU | Mean % | Lowest hour % | Latest hour % | Longest below 70% (s) | Memory % | 1 s only latest hour % | 10 s only latest hour % | 10 s only longest below 70% (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 72.67 | 61.32 | 61.32 | 652.12 | 50.68 | 61.32 | 63.43 | 660.13 |
+| 1 | 74.04 | 62.34 | 62.34 | 502.57 | 49.70 | 62.34 | 62.80 | 650.12 |
+| 2 | 74.40 | 62.89 | 62.89 | 610.22 | 49.78 | 62.89 | 64.98 | 610.12 |
+| 3 | 73.25 | 62.13 | 62.13 | 484.28 | 48.74 | 62.13 | 63.26 | 630.12 |
+| 4 | 72.87 | 61.82 | 61.82 | 630.81 | 49.52 | 61.82 | 64.01 | 660.12 |
+| 5 | 73.84 | 62.55 | 62.55 | 616.45 | 49.71 | 62.55 | 62.29 | 620.12 |
+| 6 | 73.10 | 61.45 | 61.45 | 641.54 | 49.25 | 61.45 | 63.66 | 650.12 |
+| 7 | 74.22 | 63.18 | 63.18 | 646.54 | 49.77 | 63.18 | 63.81 | 660.13 |
+
+The fine series starts at 2026-12-19T04:56:17Z and ends at 2026-12-19T09:41:15Z. Each sample is weighted by the elapsed interval until the next sample. Exclude gaps above 30 seconds from rolling windows. The largest raw fine interval was 1.57 seconds. The combined series used 0 additional device observations. Its largest interval was 1.57 seconds. The independent one-second and ten-second estimates are also shown without substitution. An unavailable hour is marked with a dash. The table lists gaps over three seconds in the fine series and over thirty seconds in the standard series, with the number and range of readings strictly inside each interval on the same device. Simultaneous readings at an endpoint are excluded.
+
+No qualifying gaps.
+
+Hardware activity does not measure model throughput or clinical quality.
+
+The raw counters remain local. The aggregate SHA-256 is bad17f3b297709a0dc35f8c174f0ffbc30828c2506f4429eebf47b647c1c5f7f.

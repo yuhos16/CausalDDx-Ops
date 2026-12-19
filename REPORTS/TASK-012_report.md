@@ -211,3 +211,7 @@ The full input list contains 1,061 questions with 0 missing references. The comp
 ## Separate invalid decisions and valid errors on all 155600 external first answers · 2026-12-19T09:42:39Z
 
 Structured CausalDDx scored lower than zero-shot on both external datasets and both backbones. On MedGemma, 1,707 of the 1,711 invalid PathVQA responses and all 115 invalid SLAKE responses had a nonempty answer outside the required yes/no vocabulary. None of those invalid responses hit the length cap. Qwen had nine and zero invalid responses, respectively. There is no uniform evidence of preserved cross-modality performance. [Details](TASK-012_horizontal_and_ood.md).
+
+## Audit eight-card utilization through 2026-12-19T09:41Z · 2026-12-19T09:45:05Z
+
+On all eight cards the latest time-weighted hour spans 61.32–63.18% utilization. The longest sampled interval continuously below 70% on any card was 652.12 s. The lowest complete rolling hour since TASK-012 monitoring began was 61.32%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 2100.97 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-012_gpu.md).
