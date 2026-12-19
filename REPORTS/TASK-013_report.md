@@ -316,3 +316,7 @@ We reproduced all 137,520 signed scores on two backbones and reviewed 391,510 st
 ## mg4_cvc_nogate_acl_v4 step=186 elapsed=0.553h · 2026-12-19T15:07:10Z
 
 Verified 186 optimizer updates and 47,616 sampled responses. Mean training accuracy was 76.39%, with 4 invalid traces and 0 at the token limit. The ranks generated 2,896,875 tokens. Mean update time was 9.38 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
+
+## mg4_cvc_nogate_acl_v4 step=200 elapsed=0.599h · 2026-12-19T15:09:51Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 76.55%, with 12 invalid traces and 0 at the token limit. The ranks generated 3,113,126 tokens. Mean update time was 9.33 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-013_mg4_ablations.md).
