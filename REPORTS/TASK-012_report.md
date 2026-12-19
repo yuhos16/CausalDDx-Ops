@@ -43,3 +43,7 @@ The 36 assignments are locked. Each of the 12 sources supplies a within-policy r
 ## Compare signed claims on exactly the same lesion and criterion · 2026-12-19T05:39:55Z
 
 The original occurrence-level precision comparison shows that the models differ in how often they assert a presence. This post-hoc check uses every policy pair from the original claim audit. It asks whether support for observations also differs when both policies address the same concept on the same lesion. The primary analysis, the intervention protocols and the leaderboard remain fixed. [Details](TASK-012_shared_claims.md).
+
+## Reconcile all shared and omitted checklist opportunities · 2026-12-19T05:40:15Z
+
+All 20 comparisons were recomputed on shared lesion and criterion pairs. The tables retain the sign and outcome of every disagreement, separate annotated positives and negatives, and show both sides of the coverage change. A high precision among a policy's chosen claims can coexist with lower sensitivity on findings addressed by both policies. This analysis does not change the primary support rule. [Details](TASK-012_shared_claims.md).
