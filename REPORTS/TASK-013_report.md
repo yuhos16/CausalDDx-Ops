@@ -592,3 +592,7 @@ On all eight cards the latest time-weighted hour spans 66.50–69.16% utilizatio
 ## Reconcile control training and evaluation costs · 2026-12-19T22:17:46Z
 
 The 20 verified eight-card jobs used 97.506 GPU-hours including 0.0 wall seconds from earlier attempts. At least 100.000% of each job was sampled on each device. The guard intervals include model loading and shutdown. There were 1007.7 wall seconds between the first launch and last exit outside those intervals. [Details](TASK-013_compute.md).
+
+## Seal the complete local paper release · 2026-12-19T22:20:56Z
+
+We regenerated 65 files from 38 SHA-256 commitments and confirmed 3,193 printed values. The maximum absolute difference at the registered precision is **0.00**. There were zero excluded labels, zero missing values in print and zero cropped words. The release manifest SHA-256 is 344dc0aa94dc6421ceffcfc2cb5b70f64fd0ace73dce491e9b69d6421a9357ba. [Details](TASK-013_camera_ready_v2_manifest.md).
