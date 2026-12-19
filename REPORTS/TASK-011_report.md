@@ -307,3 +307,7 @@ All eight evaluation ranks are launching for medgemma_4b at the 1,800-update end
 ## Pair first answers and diagnostic evidence for mg4_cvc_acl_1800_s1200 · 2026-12-19T00:23:46Z
 
 The fixed comparisons use SFT, the parent at step 600 and the outcome-only policy at the same budget where applicable. The mg4_cvc_acl_1800_s1200 first answer audit measured Joint 7/395 and true present 43/699. 0/395 responses repeated a concept. No repeated claim increased coverage. [Details](TASK-011_clinical_mg4.md).
+
+## Audit eight-card utilization through 2026-12-19T00:28Z · 2026-12-19T00:28:14Z
+
+On all eight cards the latest time-weighted hour spans 67.40–69.06% utilization. The longest sampled interval continuously below 70% on any card was 382.68 s. The lowest complete rolling hour since TASK-011 monitoring began was 62.54%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 9008.23 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-011_gpu.md).
