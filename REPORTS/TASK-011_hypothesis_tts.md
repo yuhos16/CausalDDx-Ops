@@ -70,3 +70,105 @@ The fit is frozen for every policy before differential test generation. All cand
 | mg4 | 1200 | selected | 1.0 | 1.0 | 86 | 268 | 88 | 77.751 |
 
 These are in-sample selection values. A zero coefficient is retained if selected. All 25 candidates, including the prior-only rule, remain available for independent replay. Evidence quality, branch diversity and inference cost are reported separately from accuracy.
+
+## Assess how often development resampling recovers each coefficient pair · 2026-12-19T00:55:14Z
+
+Across policies, 21.01% to 55.87% of the 10,000 paired development resamples recovered the original choice after applying its tie rule. Every production decision was already frozen. The full diagnostic SHA-256 is 4252028e69c1041f55f1dcb2f2c130ed34b09cb1bcee3d71fec71ecd1dc27242.
+
+The resampling unit is the case. We drew the same number of cases as in each domain, with replacement, separately for all three domains. The seed is 2027. We paired the alternatives on identical cases and kept all checklist items together. There are 840 distinct image paths among all 573 admitted cases. Within five Derm7pt cases two view references share one path. No path occurs in more than one case. We retained the original view inputs. Path uniqueness alone cannot rule out near duplicates.
+
+For each draw, we applied the fixed rule for mean domain accuracy. Gains are relative to the prior alone, in percentage points. The in-draw column averages the gain of each resampled winner on its own draw. The omitted column measures the same decision on the development cases absent from that draw. The last two columns count positive and negative omitted differences. First-place ties include any draws with more than one maximizer, before applying the tie rule. The omitted cases come from the same development set. These diagnostics cannot establish an independent validation or test gain.
+
+| Policy | Original choice | Same choice | Tied first | In-draw pp | Omitted pp | Above | Below |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_1200 | 1, 1 | 2101 | 8785 | +0.654 | +0.045 | 2612 | 1706 |
+| mg4_600 | 0, 0 | 5587 | 5956 | +0.155 | -0.320 | 47 | 3874 |
+| q9_600 | 1, 4 | 2421 | 7134 | +0.702 | +0.049 | 4754 | 3342 |
+
+Both choice columns use visual weight followed by flip weight. Different pairs can predict exactly the same answers. The last column counts wins by any pair reproducing the original choice on all 573 questions.
+
+| Policy | Unique prediction vectors out of 25 | Same coefficients | Same predictions |
+| --- | ---: | ---: | ---: |
+| mg4_1200 | 14 | 2101 | 2101 |
+| mg4_600 | 16 | 5587 | 5587 |
+| q9_600 | 17 | 2421 | 2421 |
+
+The following paired percentile ranges compare each fixed alternative with the reference. Win counts reflect the registered tie rule. The ranges are descriptive, unadjusted for multiple comparisons and selection. They condition on one trained checkpoint per budget.
+
+| Policy | Choice | Full dev % | Wins | Delta pp | 2.5% | 97.5% |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| mg4_1200 | 0, 0 | 77.27 | 243 | +0.000 | +0.000 | +0.000 |
+| mg4_1200 | 0, 0.5 | 77.27 | 0 | +0.000 | +0.000 | +0.000 |
+| mg4_1200 | 0, 1 | 77.38 | 432 | +0.111 | +0.000 | +0.332 |
+| mg4_1200 | 0, 2 | 77.57 | 0 | +0.295 | +0.000 | +0.774 |
+| mg4_1200 | 0, 4 | 77.57 | 0 | +0.295 | +0.000 | +0.774 |
+| mg4_1200 | 0.5, 0 | 77.46 | 449 | +0.184 | +0.000 | +0.552 |
+| mg4_1200 | 0.5, 0.5 | 77.46 | 0 | +0.184 | +0.000 | +0.552 |
+| mg4_1200 | 0.5, 1 | 77.57 | 683 | +0.295 | +0.000 | +0.774 |
+| mg4_1200 | 0.5, 2 | 77.57 | 0 | +0.295 | +0.000 | +0.774 |
+| mg4_1200 | 0.5, 4 | 77.75 | 0 | +0.479 | +0.000 | +1.105 |
+| mg4_1200 | 1, 0 | 77.46 | 0 | +0.184 | +0.000 | +0.552 |
+| mg4_1200 | 1, 0.5 | 77.64 | 1163 | +0.368 | +0.000 | +0.921 |
+| mg4_1200 | 1, 1 | 77.75 | 2101 | +0.479 | +0.000 | +1.105 |
+| mg4_1200 | 1, 2 | 77.75 | 0 | +0.479 | +0.000 | +1.105 |
+| mg4_1200 | 1, 4 | 77.75 | 1215 | +0.479 | -0.184 | +1.289 |
+| mg4_1200 | 2, 0 | 77.46 | 226 | +0.184 | -0.552 | +0.921 |
+| mg4_1200 | 2, 0.5 | 77.64 | 1155 | +0.368 | -0.552 | +1.289 |
+| mg4_1200 | 2, 1 | 77.75 | 2333 | +0.479 | -0.368 | +1.437 |
+| mg4_1200 | 2, 2 | 77.75 | 0 | +0.479 | -0.368 | +1.437 |
+| mg4_1200 | 2, 4 | 77.75 | 0 | +0.479 | -0.368 | +1.437 |
+| mg4_1200 | 4, 0 | 77.27 | 0 | +0.000 | -0.921 | +0.921 |
+| mg4_1200 | 4, 0.5 | 77.46 | 0 | +0.184 | -0.737 | +1.105 |
+| mg4_1200 | 4, 1 | 77.57 | 0 | +0.295 | -0.626 | +1.326 |
+| mg4_1200 | 4, 2 | 77.57 | 0 | +0.295 | -0.626 | +1.326 |
+| mg4_1200 | 4, 4 | 77.57 | 0 | +0.295 | -0.626 | +1.326 |
+| mg4_600 | 0, 0 | 78.38 | 5587 | +0.000 | +0.000 | +0.000 |
+| mg4_600 | 0, 0.5 | 78.01 | 0 | -0.368 | -0.921 | +0.000 |
+| mg4_600 | 0, 1 | 78.19 | 0 | -0.184 | -0.737 | +0.368 |
+| mg4_600 | 0, 2 | 78.27 | 2034 | -0.111 | -0.847 | +0.626 |
+| mg4_600 | 0, 4 | 77.97 | 0 | -0.406 | -1.290 | +0.442 |
+| mg4_600 | 0.5, 0 | 78.01 | 0 | -0.368 | -0.921 | +0.000 |
+| mg4_600 | 0.5, 0.5 | 78.19 | 284 | -0.184 | -0.737 | +0.368 |
+| mg4_600 | 0.5, 1 | 78.19 | 0 | -0.184 | -0.737 | +0.368 |
+| mg4_600 | 0.5, 2 | 78.27 | 0 | -0.111 | -0.847 | +0.626 |
+| mg4_600 | 0.5, 4 | 77.97 | 0 | -0.406 | -1.290 | +0.442 |
+| mg4_600 | 1, 0 | 78.19 | 1489 | -0.184 | -0.921 | +0.552 |
+| mg4_600 | 1, 0.5 | 78.19 | 0 | -0.184 | -0.921 | +0.552 |
+| mg4_600 | 1, 1 | 78.19 | 0 | -0.184 | -0.921 | +0.552 |
+| mg4_600 | 1, 2 | 78.08 | 606 | -0.295 | -1.289 | +0.626 |
+| mg4_600 | 1, 4 | 77.97 | 0 | -0.406 | -1.437 | +0.552 |
+| mg4_600 | 2, 0 | 78.01 | 0 | -0.368 | -1.289 | +0.552 |
+| mg4_600 | 2, 0.5 | 78.01 | 0 | -0.368 | -1.289 | +0.552 |
+| mg4_600 | 2, 1 | 78.01 | 0 | -0.368 | -1.289 | +0.552 |
+| mg4_600 | 2, 2 | 78.08 | 0 | -0.295 | -1.289 | +0.626 |
+| mg4_600 | 2, 4 | 77.97 | 0 | -0.406 | -1.437 | +0.552 |
+| mg4_600 | 4, 0 | 77.64 | 0 | -0.737 | -1.842 | +0.184 |
+| mg4_600 | 4, 0.5 | 77.83 | 0 | -0.552 | -1.473 | +0.368 |
+| mg4_600 | 4, 1 | 77.83 | 0 | -0.552 | -1.473 | +0.368 |
+| mg4_600 | 4, 2 | 77.72 | 0 | -0.663 | -1.695 | +0.258 |
+| mg4_600 | 4, 4 | 77.97 | 0 | -0.406 | -1.437 | +0.552 |
+| q9_600 | 0, 0 | 85.12 | 105 | +0.000 | +0.000 | +0.000 |
+| q9_600 | 0, 0.5 | 85.04 | 34 | -0.073 | -0.737 | +0.590 |
+| q9_600 | 0, 1 | 85.04 | 0 | -0.073 | -0.737 | +0.590 |
+| q9_600 | 0, 2 | 84.97 | 13 | -0.147 | -0.994 | +0.591 |
+| q9_600 | 0, 4 | 85.45 | 533 | +0.332 | -0.626 | +1.290 |
+| q9_600 | 0.5, 0 | 85.23 | 235 | +0.111 | +0.000 | +0.332 |
+| q9_600 | 0.5, 0.5 | 85.15 | 56 | +0.037 | -0.662 | +0.701 |
+| q9_600 | 0.5, 1 | 85.15 | 0 | +0.037 | -0.662 | +0.701 |
+| q9_600 | 0.5, 2 | 85.26 | 97 | +0.148 | -0.773 | +1.033 |
+| q9_600 | 0.5, 4 | 85.56 | 933 | +0.443 | -0.552 | +1.438 |
+| q9_600 | 1, 0 | 85.34 | 590 | +0.221 | +0.000 | +0.554 |
+| q9_600 | 1, 0.5 | 85.26 | 118 | +0.148 | -0.589 | +0.849 |
+| q9_600 | 1, 1 | 85.56 | 1850 | +0.443 | -0.404 | +1.290 |
+| q9_600 | 1, 2 | 85.49 | 728 | +0.370 | -0.589 | +1.292 |
+| q9_600 | 1, 4 | 85.67 | 2421 | +0.554 | -0.478 | +1.585 |
+| q9_600 | 2, 0 | 85.52 | 2287 | +0.406 | -0.111 | +1.033 |
+| q9_600 | 2, 0.5 | 85.45 | 0 | +0.332 | -0.515 | +1.217 |
+| q9_600 | 2, 1 | 85.45 | 0 | +0.332 | -0.515 | +1.217 |
+| q9_600 | 2, 2 | 85.37 | 0 | +0.259 | -0.737 | +1.217 |
+| q9_600 | 2, 4 | 85.56 | 0 | +0.443 | -0.589 | +1.512 |
+| q9_600 | 4, 0 | 85.52 | 0 | +0.406 | -0.111 | +1.033 |
+| q9_600 | 4, 0.5 | 85.45 | 0 | +0.332 | -0.515 | +1.217 |
+| q9_600 | 4, 1 | 85.45 | 0 | +0.332 | -0.515 | +1.217 |
+| q9_600 | 4, 2 | 85.37 | 0 | +0.259 | -0.737 | +1.217 |
+| q9_600 | 4, 4 | 85.56 | 0 | +0.443 | -0.589 | +1.512 |

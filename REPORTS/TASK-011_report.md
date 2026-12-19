@@ -379,3 +379,7 @@ Verified the metadata, ordered identities, free assessments and intervention pai
 ## Freeze screened development weights for every inference budget · 2026-12-19T00:54:53Z
 
 The fit is frozen for every policy before differential test generation. All candidates and both score components came from the screened development shard receipt 9bd2c486e18a9322346f6139194390dc76fbe579e9de88c8bb6c14c36fa36516. The complete parameter SHA-256 is dc617027dc94a886d7f3a4bde159bf62983c87270112e4574c93bf8a41174c58. [Details](TASK-011_hypothesis_tts.md).
+
+## Assess how often development resampling recovers each coefficient pair · 2026-12-19T00:55:14Z
+
+Across policies, 21.01% to 55.87% of the 10,000 paired development resamples recovered the original choice after applying its tie rule. Every production decision was already frozen. The full diagnostic SHA-256 is 4252028e69c1041f55f1dcb2f2c130ed34b09cb1bcee3d71fec71ecd1dc27242. [Details](TASK-011_hypothesis_tts.md).
