@@ -78,3 +78,7 @@ The final release will retain the original 600-update policies, use both backbon
 ## Preserve the clinical denominators and register prior image exclusions · 2026-12-19T09:55:42Z
 
 We will check all 12 registered clinical contrasts and the two historical CausalDDx minus Outcome-GRPO contrasts on previously frozen input subsets. The seven new policies have no test responses at registration. The two historical contrasts are retrospective and were already known. This supplement cannot change the primary denominators, selection or leaderboard. [Details](TASK-013_exposure.md).
+
+## Check image exclusions for the two historical CausalDDx comparisons · 2026-12-19T09:56:23Z
+
+We checked 2 comparisons and 38 paired differences on the registered subsets. The original and screened estimates use fixed structured first answers. No model, threshold or test cohort has changed. [Details](TASK-013_exposure.md).
