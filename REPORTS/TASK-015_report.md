@@ -171,3 +171,7 @@ All eight evaluation ranks are launching for medgemma_4b at the 600-update endpo
 ## Start q9_sonly_v1 · 2026-12-20T03:12:16Z
 
 The 70-hour guard registered q9_sonly_v1 at 2026-12-20T03:12:14.619521+00:00 with registered training source 1e2911a7d1812f3b196843067f83b79cdd6b3178. The launch revision is c2812b64b2fefa7af0d0d5c76b574e8c8de6a656. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25 and flip coefficient 0.5 where enabled. Reader support. The paired intervention flag is False. The training recipe is a2b43d6436d739628117046cc316dea12ab26a9a80acc3391fbba71c11fa316c. [Details](TASK-015_enhanced_and_sonly.md).
+
+## Verify first answers for mg4_cvc_enh_v1 · 2026-12-20T03:12:31Z
+
+MedGemma-4B with CausalDDx-Enhanced produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,240 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-015_enhanced_and_sonly.md).
