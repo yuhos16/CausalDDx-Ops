@@ -122,3 +122,26 @@ Verified 114 optimizer updates and 29,184 sampled responses. Mean training accur
 ## q9_cfbind_v1 step=200 elapsed=0.892h · 2026-12-20T08:23:37Z
 
 Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 78.18%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,043,782 tokens. Mean update time was 15.35 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
+
+## Audit eight-card utilization through 2026-12-20T08:29Z · 2026-12-20T08:29:39Z
+
+On all eight cards the latest time-weighted hour spans 48.33–92.42% utilization. The longest sampled interval continuously below 70% on any card was 143.22 s. The lowest complete rolling hour since TASK-017 monitoring began was 47.95%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 27.81 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention.
+
+| GPU | Mean % | Lowest hour % | Latest hour % | Longest below 70% (s) | Memory % | 1 s only latest hour % | 10 s only latest hour % | 10 s only longest below 70% (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 47.96 | 47.95 | 48.33 | 142.21 | 89.14 | 48.33 | 48.26 | 150.04 |
+| 1 | 48.49 | 48.43 | 48.87 | 143.21 | 89.08 | 48.87 | 49.27 | 150.04 |
+| 2 | 48.71 | 48.69 | 49.08 | 143.20 | 89.06 | 49.08 | 49.68 | 150.04 |
+| 3 | 48.53 | 48.47 | 48.91 | 143.22 | 89.08 | 48.91 | 48.84 | 150.03 |
+| 4 | 90.88 | 90.87 | 91.58 | 104.15 | 89.28 | 91.58 | 90.73 | 170.03 |
+| 5 | 91.62 | 91.60 | 92.33 | 75.11 | 88.58 | 92.33 | 92.72 | 100.01 |
+| 6 | 91.56 | 91.53 | 92.27 | 105.15 | 88.61 | 92.27 | 91.81 | 170.03 |
+| 7 | 91.71 | 91.68 | 92.42 | 109.15 | 88.63 | 92.42 | 91.04 | 170.03 |
+
+The fine series starts at 2026-12-20T07:29:11Z and ends at 2026-12-20T08:29:38Z. Each sample is weighted by the elapsed interval until the next sample. Exclude gaps above 30 seconds from rolling windows. The largest raw fine interval was 1.29 seconds. The combined series used 0 additional device observations. Its largest interval was 1.29 seconds. The independent one-second and ten-second estimates are also shown without substitution. An unavailable hour is marked with a dash. The table lists gaps over three seconds in the fine series and over thirty seconds in the standard series, with the number and range of readings strictly inside each interval on the same device. Simultaneous readings at an endpoint are excluded.
+
+No qualifying gaps.
+
+Hardware activity does not measure model throughput or clinical quality.
+
+The raw counters remain local. The aggregate SHA-256 is 87deed182720034a664e56c7a1e68db7de950b4725e3d941526f2aa32b4b7513.
