@@ -79,3 +79,11 @@ Verified 200 optimizer updates and 51,200 sampled responses. Mean training accur
 Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. Adapter 687b28e8eaea678dcf290b57844baaa82d3c546894150e013b4c2d7f1bdd4345. Snapshot a7676b588d02adc228f953dc99330866a8850ab6b2445695a7f785ab418d05ab across 17 files. Audit 91a0e3afeb1cf49abc29689081d85528d6d40ed16c994c37d9135ee007d05f92. Signed rank receipts 41753264fba372a20fb2fb26d3cbbe2f5c409af49823f20fd438fae39a83d07a.
 
 The independent receipt calculation verified 81,604 directed observations, 14 duplicate penalties, 2,365 attenuated responses and 23,102 cited and placebo comparisons. Positive contrast bonuses occurred on 20,746 responses. Training accessed no validation loader.
+
+## q9_cvc_enh_v1 step=391 elapsed=1.056h · 2026-12-20T00:33:16Z
+
+Verified 391 optimizer updates and 100,096 sampled responses. Mean training accuracy was 82.21%, with 6 invalid traces and 0 at the token limit. The ranks generated 5,994,047 tokens. Mean update time was 9.18 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order cd43051f453df4b966548d2b01a37d3ada62ec366ddf1dc65ff603ad820e1100. Adapter 17e6d358df02abbb5f4c4432d9203422c4d04275353ddcc48be6333a5de81a78. Snapshot 694036138cf118e10e8d01f98a0467cce6b3792a5d1fd591e15f4e094de48234 across 17 files. Audit 9eac67c48d1566fd6553a87a8faedb27347487b34faf4703558efeab1d57f30a. Signed rank receipts 43aacab9412ef058661ed1aff253f0e941d7ba98981033f546119bf2a85fc11e.
+
+The independent receipt calculation verified 161,263 directed observations, 27 duplicate penalties, 3,907 attenuated responses and 45,911 cited and placebo comparisons. Positive contrast bonuses occurred on 41,233 responses. Training accessed no validation loader.
