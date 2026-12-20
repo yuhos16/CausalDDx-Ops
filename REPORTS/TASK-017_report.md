@@ -207,3 +207,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## mg4_cfbind_v1 step=3 elapsed=0.066h · 2026-12-20T10:59:59Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.43%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,616 tokens. Mean update time was 20.24 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
+
+## mg4_cfbind_v1 step=101 elapsed=0.544h · 2026-12-20T11:28:41Z
+
+Verified 101 optimizer updates and 25,856 sampled responses. Mean training accuracy was 73.14%, with 2 invalid traces and 0 at the token limit. The ranks generated 1,571,372 tokens. Mean update time was 17.59 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
