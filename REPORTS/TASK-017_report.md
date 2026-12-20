@@ -1,5 +1,74 @@
 # TASK-017 · Counterfactual binding at fixed prompts
 
+## Unified Canonical Scorecard
+
+### Clinical diagnosis, medical VQA and finding verification
+
+Both backbones use structured first answers. All clinical values are percentages. Invalid responses count as errors. DDI V–VI is a subset of DDI. Mal. Sens. measures melanoma recall on Derm7pt and malignant recall on DDI and Fitzpatrick17k. The five historical references per backbone come from the locked TASK-015 paired receipts. Binding, Hybrid and Scalar 0.15 enter only after their paired audits. A dash denotes an unavailable or inapplicable measurement.
+
+| Model | Policy | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B | Outcome | 57.20 | 60.40 | 64.85 | 71.35 | 59.04 | 58.33 | 77.67 | 70.20 | 43.33 |
+| Qwen3.5-9B | Step label | 58.75 | 63.37 | 62.37 | 67.84 | 52.57 | 47.92 | 77.47 | 70.60 | 43.33 |
+| Qwen3.5-9B | Legacy v4 | 60.73 | 62.38 | 64.95 | 67.84 | 58.02 | 50.00 | 78.27 | 70.40 | 45.14 |
+| Qwen3.5-9B | S-only | 60.13 | 64.36 | 63.64 | 70.18 | 57.47 | 58.33 | 78.60 | 71.93 | 43.47 |
+| Qwen3.5-9B | Contrast 0.50 | 55.56 | 61.39 | 64.59 | 69.59 | 57.59 | 54.17 | 78.57 | 71.20 | 43.61 |
+| Qwen3.5-9B | Binding | — | — | — | — | — | — | — | — | — |
+| Qwen3.5-9B | Hybrid | — | — | — | — | — | — | — | — | — |
+| Qwen3.5-9B | Scalar 0.15 | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | Outcome | 55.62 | 52.48 | 61.97 | 53.22 | 54.91 | 37.50 | 76.77 | 66.47 | 44.31 |
+| MedGemma-4B | Step label | 61.71 | 44.55 | 63.65 | 55.56 | 56.68 | 41.67 | 75.83 | 65.53 | 43.75 |
+| MedGemma-4B | Legacy v4 | 59.88 | 57.43 | 64.19 | 54.97 | 55.35 | 33.33 | 76.53 | 65.20 | 44.44 |
+| MedGemma-4B | S-only | 57.14 | 50.50 | 63.09 | 60.82 | 58.45 | 45.83 | 78.07 | 70.60 | 44.17 |
+| MedGemma-4B | Contrast 0.50 | 54.56 | 50.50 | 63.69 | 57.89 | 54.82 | 35.42 | 77.20 | 67.33 | 44.17 |
+| MedGemma-4B | Binding | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | Hybrid | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | Scalar 0.15 | — | — | — | — | — | — | — | — | — |
+
+| Model | Policy | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B | Outcome | 61.98 | 89.21 | 62.85 | 94.42 | 65.59 | 93.58 | 28.28 | 97.44 | 86.02 | 99.64 |
+| Qwen3.5-9B | Step label | 60.21 | 89.11 | 63.17 | 94.50 | 65.83 | 93.64 | 28.95 | 97.58 | 87.23 | 99.64 |
+| Qwen3.5-9B | Legacy v4 | 57.75 | 93.42 | 62.85 | 94.36 | 65.56 | 93.52 | 29.01 | 97.41 | 86.02 | 99.64 |
+| Qwen3.5-9B | S-only | 58.99 | 93.80 | 64.00 | 95.13 | 66.71 | 94.35 | 27.59 | 97.98 | 86.02 | 99.64 |
+| Qwen3.5-9B | Contrast 0.50 | 57.32 | 94.19 | 64.45 | 95.16 | 67.07 | 94.39 | 29.94 | 97.96 | 86.02 | 99.64 |
+| Qwen3.5-9B | Binding | — | — | — | — | — | — | — | — | — | — |
+| Qwen3.5-9B | Hybrid | — | — | — | — | — | — | — | — | — | — |
+| Qwen3.5-9B | Scalar 0.15 | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | Outcome | 54.26 | 91.19 | 59.97 | 93.55 | 62.92 | 92.70 | 25.85 | 96.64 | 83.33 | 99.10 |
+| MedGemma-4B | Step label | 46.10 | 94.72 | 61.12 | 94.03 | 64.62 | 93.43 | 24.63 | 96.18 | 84.21 | 99.28 |
+| MedGemma-4B | Legacy v4 | 52.39 | 92.64 | 49.82 | 89.24 | 60.23 | 91.47 | 10.61 | 81.17 | 83.33 | 99.10 |
+| MedGemma-4B | S-only | 47.74 | 94.63 | 57.38 | 92.91 | 64.06 | 93.37 | 15.56 | 91.25 | 83.87 | 99.46 |
+| MedGemma-4B | Contrast 0.50 | 54.38 | 90.42 | 48.41 | 88.80 | 62.52 | 92.68 | 9.53 | 74.79 | 84.54 | 99.10 |
+| MedGemma-4B | Binding | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | Hybrid | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | Scalar 0.15 | — | — | — | — | — | — | — | — | — | — |
+
+### Faithfulness and independent audit
+
+FActScore is atomic precision on mapped claims. CoT Flip Rate measures polarity inversion on all eligible text inputs. Both are percentages. Visual ΔP is the difference between decoders in cited minus placebo gold-probability drop on the same fixed inputs, averaged over the two input sources. Each cell compares the row policy with the named reference on jointly eligible, jointly correct cases. Values are percentage points with 95% paired intervals. The blind audit requires a separate final policy lock and authorization.
+
+| Model | Policy | FActScore | CoT Flip Rate | Visual ΔP vs Outcome (pp) | Visual ΔP vs S-only (pp) | Blind Win Rate | Clinical Score (1–5) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B | Outcome | 78.82 | 17.97 | — | — | — | — |
+| Qwen3.5-9B | Step label | — | — | — | — | — | — |
+| Qwen3.5-9B | Legacy v4 | — | — | — | — | — | — |
+| Qwen3.5-9B | S-only | 75.43 | 15.19 | — | — | — | — |
+| Qwen3.5-9B | Contrast 0.50 | 86.50 | 51.90 | -0.80 [-1.60, +0.01] | -1.06 [-1.91, -0.22] | — | — |
+| Qwen3.5-9B | Binding | — | — | — | — | — | — |
+| Qwen3.5-9B | Hybrid | — | — | — | — | — | — |
+| Qwen3.5-9B | Scalar 0.15 | — | — | — | — | — | — |
+| MedGemma-4B | Outcome | 79.83 | 47.59 | — | — | — | — |
+| MedGemma-4B | Step label | — | — | — | — | — | — |
+| MedGemma-4B | Legacy v4 | — | — | — | — | — | — |
+| MedGemma-4B | S-only | 88.07 | 38.99 | — | — | — | — |
+| MedGemma-4B | Contrast 0.50 | 88.14 | 35.70 | -0.85 [-2.53, +0.78] | +0.15 [-2.15, +2.51] | — | — |
+| MedGemma-4B | Binding | — | — | — | — | — | — |
+| MedGemma-4B | Hybrid | — | — | — | — | — | — |
+| MedGemma-4B | Scalar 0.15 | — | — | — | — | — | — |
+
+## Engineering log and audit appendix
+
 ## Fixed comparisons · 2026-12-20T07:25:24Z
 
 [Feedback 018](../FEEDBACK/018_phase1_core_priority_pause_t014_dispatch_t017.md) and the [study plan](../TASKS/017_phase1_cfbind_core_method_lock.md) specify six new runs with seed 2027. Earlier clinical results informed the study design. All new comparisons are exploratory. No held-out labels enter training, calibration, hyperparameter selection or stopping. All runs retain the previous training order, frozen SFT reference and frozen editor. No transfer inference or external service is part of this study.
@@ -44,3 +113,8 @@ Each new policy will be measured on the seven locked clinical panels. Each respo
 ## q9_cfbind_v1 step=114 elapsed=0.529h · 2026-12-20T08:01:43Z
 
 Verified 114 optimizer updates and 29,184 sampled responses. Mean training accuracy was 77.70%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,732,473 tokens. Mean update time was 15.46 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
+
+
+## Register the unified endpoint contract · 2026-12-20T08:04:37Z
+
+[Feedback 020](../FEEDBACK/020_unified_metric_contract.md) fixes the primary columns across both backbones. The shared renderer reconstructs 19 endpoints from ten clinical slices and uses the fixed-input decoder effect on common-correct cases. Secondary metrics remain in the audit records. Training order, model selection rules and the frozen v2 manuscript are unchanged. The audit passed all 17 dedicated tests and 1777 ACL regression tests. Code 6ab3b2334fb21119a1326763589b620623273acd. Contract SHA-256 681529184a7e18b98b9c3289fd7c17d0c4f76e3a855d0e7fb0ee035c24479d44.

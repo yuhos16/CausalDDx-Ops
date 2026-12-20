@@ -1,5 +1,39 @@
 # TASK-018 · Training controls and external reference
 
+## Unified Canonical Scorecard
+
+### A1 · Local training controls
+
+Values are percentages on explicit training findings answered by both readers. These in-sample controls provide no held-out or external comparison. All accounting, missingness and secondary diagnostics appear in the audit appendix.
+
+| Training reader | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon Pos. F1 | SkinCon Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
+| --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B | 76.54 | 94.77 | 63.13 | 91.65 | 97.17 | 99.72 |
+| MedGemma-4B | 61.54 | 91.37 | 59.96 | 90.74 | 94.74 | 99.30 |
+
+### A4 · External clinical reference
+
+A dash means the external service has supplied no measurement. The clinical columns are fixed across reference models, ablations and replications.
+
+| Model | Policy | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| deepseek-flash | Zero-shot | — | — | — | — | — | — | — | — | — |
+
+| Model | Policy | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| deepseek-flash | Zero-shot | — | — | — | — | — | — | — | — | — | — |
+
+### A2 · Blind audit
+
+| Model | Blind Win Rate | Clinical Score (1–5) |
+| --- | --- | --- |
+| Qwen3.5-9B | — | — |
+| MedGemma-4B | — | — |
+
+External processing remains pending direct authorization. The [metric contract](../FEEDBACK/020_unified_metric_contract.md) fixes the endpoints. A separate instruction still needs to identify both final adapters before A2 can begin.
+
+## Engineering log and audit appendix
+
 ## A1 · Frozen local readers · 2026-12-20T07:55:24Z
 
 These in-sample diagnostics use 2,778 labelled training cases. The 341 Derm7pt cases contribute 2,387 explicit findings, the 1,968 SkinCon cases 74,784 and the 469 IU-Xray cases 841. The other chest observations have no binary target. Repeated questions and multiple views do not multiply a case. The 9,600 Derm1M images have no controls here. No external teacher was called. These figures cannot establish generalization or change the policy.
@@ -57,3 +91,8 @@ Code 51bc07715e380ef327d79f60e703303df13a287c. Both support archives were checke
 ## A4 · External reference
 
 No requests or results. No external processing or billing has occurred.
+
+
+## Register the unified endpoint contract · 2026-12-20T08:04:37Z
+
+[Feedback 020](../FEEDBACK/020_unified_metric_contract.md) fixes the primary columns across both backbones. The shared renderer reconstructs 19 endpoints from ten clinical slices and uses the fixed-input decoder effect on common-correct cases. Secondary metrics remain in the audit records. Training order, model selection rules and the frozen v2 manuscript are unchanged. The audit passed all 17 dedicated tests and 1777 ACL regression tests. Code 6ab3b2334fb21119a1326763589b620623273acd. Contract SHA-256 681529184a7e18b98b9c3289fd7c17d0c4f76e3a855d0e7fb0ee035c24479d44.

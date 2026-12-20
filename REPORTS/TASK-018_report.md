@@ -1,5 +1,39 @@
 # TASK-018 · External reference and reader controls
 
+## Unified Canonical Scorecard
+
+### A1 · Local training controls
+
+Values are percentages on explicit training findings answered by both readers. These in-sample controls provide no held-out or external comparison. All accounting, missingness and secondary diagnostics appear in the audit appendix.
+
+| Training reader | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon Pos. F1 | SkinCon Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
+| --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B | 76.54 | 94.77 | 63.13 | 91.65 | 97.17 | 99.72 |
+| MedGemma-4B | 61.54 | 91.37 | 59.96 | 90.74 | 94.74 | 99.30 |
+
+### A4 · External clinical reference
+
+A dash means the external service has supplied no measurement. The clinical columns are fixed across reference models, ablations and replications.
+
+| Model | Policy | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| deepseek-flash | Zero-shot | — | — | — | — | — | — | — | — | — |
+
+| Model | Policy | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| deepseek-flash | Zero-shot | — | — | — | — | — | — | — | — | — | — |
+
+### A2 · Blind audit
+
+| Model | Blind Win Rate | Clinical Score (1–5) |
+| --- | --- | --- |
+| Qwen3.5-9B | — | — |
+| MedGemma-4B | — | — |
+
+External processing remains pending direct authorization. The [metric contract](../FEEDBACK/020_unified_metric_contract.md) fixes the endpoints. A separate instruction still needs to identify both final adapters before A2 can begin.
+
+## Engineering log and audit appendix
+
 ## Local inventory · 2026-12-20T07:36:26Z
 
 [Feedback 019](../FEEDBACK/019_dispatch_task018_offpeak_deepseek_flash_api.md) requests a separate CPU track under a CNY 280 limit. No clinical image has been transmitted and no paid request has been made. The external processing and billing scope is awaiting direct confirmation in the active session. The local binding study continues independently. A2 also requires a separate final-adapter decision.
@@ -38,3 +72,8 @@ Revision b049b5de92071e4c56c52f7d787d615d7674a612. Input check cbdd29b8d94a43bb7
 ## Local controls · 2026-12-20T07:55:24Z
 
 The [A1 training control table](TASK-018_a1_a4_report.md) covers both frozen readers on 78,012 labelled training findings. Of these, 77,539 had non-tied decisions from both readers. All 16 rows passed an independent check. This is a train-only diagnostic and adds no clinical leaderboard entries. No external requests or charges. Direct approval for external processing remains pending.
+
+
+## Register the unified endpoint contract · 2026-12-20T08:04:37Z
+
+[Feedback 020](../FEEDBACK/020_unified_metric_contract.md) fixes the primary columns across both backbones. The shared renderer reconstructs 19 endpoints from ten clinical slices and uses the fixed-input decoder effect on common-correct cases. Secondary metrics remain in the audit records. Training order, model selection rules and the frozen v2 manuscript are unchanged. The audit passed all 17 dedicated tests and 1777 ACL regression tests. Code 6ab3b2334fb21119a1326763589b620623273acd. Contract SHA-256 681529184a7e18b98b9c3289fd7c17d0c4f76e3a855d0e7fb0ee035c24479d44.
