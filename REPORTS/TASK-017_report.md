@@ -255,3 +255,7 @@ MedGemma-4B with CausalDDx-Binding-s2027 produced 78,302 responses to 39,151 que
 ## Pair clinical outcomes for mg4_cfbind_v1 · 2026-12-20T14:09:05Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 c4dceac9e34052187bdafc8e78f3e1959dbc00821a75edcad78184370fcba49c. [Details](TASK-017_cfbind_core.md).
+
+## q9_cfbind_hybrid_v1 step=3 elapsed=0.075h · 2026-12-20T14:12:48Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.12%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,443 tokens. Mean update time was 18.67 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
