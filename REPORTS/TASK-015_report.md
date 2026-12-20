@@ -287,3 +287,7 @@ The eight ranks returned all 112 shards. Of 5,530 assigned slots, 5,530 admit in
 ## Check calibration drift, checklist coverage and fixed-input effects · 2026-12-20T06:43:39Z
 
 Paid SkinCon false-present reward rates were Qwen Enhanced 190/636 (29.87%), MedGemma Enhanced 301/970 (31.03%). Among the four comparisons on the joint-correct cases, 0/4 fixed-input decoder intervals were wholly positive for the gold-probability contrast. These are single-seed, retrospective comparisons. The prespecified transfer study remains separate. [Details](TASK-015_enhanced_and_sonly.md).
+
+## Audit eight-card utilization through 2026-12-20T06:43Z · 2026-12-20T06:43:52Z
+
+On all eight cards the latest time-weighted hour spans 61.12–63.63% utilization. The longest sampled interval continuously below 70% on any card was 392.39 s. The lowest complete rolling hour since TASK-015 monitoring began was 55.13%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 8032.60 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-015_gpu.md).
