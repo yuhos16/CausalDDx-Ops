@@ -291,3 +291,50 @@ Paid SkinCon false-present reward rates were Qwen Enhanced 190/636 (29.87%), Med
 ## Audit eight-card utilization through 2026-12-20T06:43Z · 2026-12-20T06:43:52Z
 
 On all eight cards the latest time-weighted hour spans 61.12–63.63% utilization. The longest sampled interval continuously below 70% on any card was 392.39 s. The lowest complete rolling hour since TASK-015 monitoring began was 55.13%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 8032.60 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-015_gpu.md).
+
+## Close the matched reader and support-only study · 2026-12-20T06:44:57Z
+
+The four scheduled policies each completed 600 updates at seed 2027 with identical prompt order. The two frozen-reader decisions were q9 γ=0.0, mg4 γ=0.0. Only training labels informed these choices and the score coefficients. The [reader audit](TASK-015_esft_verifier_audit.md) includes the held-out estimates measured after those decisions. Neither the held-out estimates nor the following clinical results were used to adjust this recipe.
+
+Paid SkinCon false-present reward rates were Qwen Enhanced 190/636 (29.87%), MedGemma Enhanced 301/970 (31.03%). Among the four comparisons on the joint-correct cases, 0/4 fixed-input decoder intervals were wholly positive for the gold-probability contrast. These are single-seed, retrospective comparisons. The prespecified transfer study remains separate.
+
+### Structured first responses
+
+Percentages on the seven retrospective clinical panels appear below. The [full measurements](TASK-015_enhanced_and_sonly.md) give all prompt protocols, strata, paired differences, 95% intervals and diagnostic controls. The inputs from the older clinical suite have influenced earlier development. Its results cannot establish independent prospective performance.
+
+| Run | Derm7pt BAcc | Checklist Pos F1 | SkinCon Pos F1 | DDI sensitivity | Fitzpatrick BAcc | MedThinkVQA Acc | IU-Xray Pos F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_cvc_enh_v1 | 55.56 | 57.32 | 64.45 | 69.59 | 78.57 | 43.61 | 86.02 |
+| mg4_cvc_enh_v1 | 54.56 | 54.38 | 48.41 | 57.89 | 77.20 | 44.17 | 84.54 |
+| q9_sonly_v1 | 60.13 | 58.99 | 64.00 | 70.18 | 78.60 | 43.47 | 86.02 |
+| mg4_sonly_v1 | 57.14 | 47.74 | 57.38 | 60.82 | 78.07 | 44.17 | 83.87 |
+
+### Matched control and reference clarification
+
+These are enhanced minus support-only differences, in percentage points with unadjusted paired 95% intervals. Across both backbones, the diagnosis intervals include zero. The two backbones show opposite directions on both checklist positive F1 and SkinCon positive F1. One seed does not establish a stable trade-off.
+
+| Enhanced | Support only | Derm7pt BAcc | Checklist Pos F1 | SkinCon Pos F1 | Unseen Pos F1 | DDI V–VI sensitivity |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| q9_cvc_enh_v1 | q9_sonly_v1 | -4.57 [-11.13, +1.70] | -1.68 [-3.30, -0.18] | +0.45 [+0.06, +0.85] | +2.36 [+0.31, +4.80] | -4.17 [-12.77, +3.92] |
+| mg4_cvc_enh_v1 | mg4_sonly_v1 | -2.57 [-6.88, +1.64] | +6.64 [+4.03, +9.37] | -8.97 [-9.71, -8.25] | -6.03 [-8.59, -3.50] | -10.42 [-21.57, +0.00] |
+
+For the internal comparison in Feedback 017, the MedGemma diagnosis difference of -5.32 [-11.13, +0.03] uses the historical CausalDDx reference. The matched support-only difference is -2.57 [-6.88, +1.64]. The analysis does not establish that a particular coefficient caused the historical difference. All four training streams exceeded the 25% target on rewarded false-present SkinCon claims under the paid definition, despite passing calibration on earlier examples.
+
+### Accounting
+
+The training and held-out readers used exact duplicate intact calls within each batch after the archival binary replay discrepancy. The [reader report](TASK-015_esft_verifier_audit.md) gives the original failure and all numerical differences.
+
+The four runs contain 614,400 training responses and 313,208 clinical first responses. The eight clinical pairs contribute 576 interval entries across three readings. The first 1,837 ledger entries remain byte-identical. The 96 new rows bring the total to 1,933. Ledger d8a45a948939a4fc8d88b8ea056502c30d55bb062b2d83713b7daa7a35fb1b34. Local reconciliation 8b3142861665d06d778649736813587f06d44540de13860c95fcada6dd753ab5. Code f99a181ba401e5cfa585b87f7455665933cf6eed. Each row was checked against the signed first-answer replay.
+
+| Run | Adapter SHA-256 | Training receipt digest | Clinical audit SHA-256 | Paired evidence SHA-256 |
+| --- | --- | --- | --- | --- |
+| q9_cvc_enh_v1 | 1cbb4b4130c3e10566296ce32f4680f57c5362fc77237a61cce91582dc22e396 | 921d7ad23686ebe1a9dafb52204a5a7dd2e4b4f38f7c880dd5b6465caf0e8bd3 | 8f4327f07ff10add796ee1086fd5162b769abced3200437a12c44e25eca60ada | cd035b002f9054bf83be27b16f3a15508725699e36647c336c52dd28bc22665b |
+| mg4_cvc_enh_v1 | dfd8dd3589c02b27d877e1f4b65f67083d13b9e2b2429734398095bcb16b4cf2 | dc37799fd59037cea82fa6cdda1228f764625779489777cef9f98a42f6b94368 | c09b70986e7149b613fc3df9e8a357c3f96246584b4905eaccb55496da6a5c87 | 8b84738605b9c4a47bcf9493ffbcb88aefe23df2ac8c10f18dff56971ceccabc |
+| q9_sonly_v1 | 1a27a80dc3d720279cf948be526b6467b398e5fd192330594c9b77d41188c8ab | f3eafeecd0910cee5a2e3e9834622d5e7665f7d8521937b71a16c1e60e946375 | ca1dd76462dcd4fa512bf54cb80d5bc7e064db6b292544cc008bd56579629f23 | bab1ed3773e5c24035b3097e4880961e1a993c937d820699f44734d0b697bcf4 |
+| mg4_sonly_v1 | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 195b8a2153c536b261d859fe6eb0c4c61d1f6c1490e3348301e3237bb1d76631 | a8593de8f67ef2b2ddb3226815d9c37d3cd0376b3f924a0c5d70e8b150e71f52 | 5237733d1cd39116b636d8ec9c888a42eef7fefb647f69767b030cf0ba180c34 |
+
+The initial finalization check stopped on a log length change. The GPU sampler started in the original relay and finished after the reader correction. Its completion message appended 42 bytes. The registered SHA-256 of the original 14,853 bytes still matches. The only suffix is the sampler verification at 06:43:51 UTC, matching both its process status and guarded exit. The reconciliation binds both digests and the exact suffix. No earlier log, measurement or checkpoint was modified during reconciliation.
+
+The [hardware audit](TASK-015_gpu.md) includes start-up and all transitions. Per-device means span 70.29–79.54%. The sampler completed after the intervention checks. Checkpoint binaries, images and patient-level records remain local.
+
+The next study applies the locked raw prompt to the expanded 16-model matrix. Structured prompting on VQA-RAD is a separate diagnostic. Prior input-inventory access has been disclosed. No new transfer scores were acquired or used here. The earlier publication and deployed settings remain unchanged.
