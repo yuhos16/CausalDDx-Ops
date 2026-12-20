@@ -155,3 +155,11 @@ The last complete q9_cfbind_v1 checkpoint was step 200. The CPU audit reproduced
 ## q9_cfbind_v1 step=200 elapsed=0.892h · 2026-12-20T08:53:49Z
 
 Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 78.18%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,043,782 tokens. Mean update time was 15.35 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
+
+## Recheck the first resumed updates · 2026-12-20T09:00:57Z
+
+All four policy ranks loaded the saved optimizer and RNG state and verified 256 adapter tensors each. The CPU replay verified 768 responses at steps 201–203, including the five binding statistics and combined objective against the new rank receipts. Their digest is 9cea247078c4855efeca893d0bb051beef6f5bcbb67fb7f0111f4c1c2709f56c. Live logs reached step 207 at 2026-12-20T09:00:47Z. The recovery pointer remains at the last complete checkpoint, step 200. The six-policy schedule and 70-hour guard are active.
+
+The first resumed update reused the four saved queues. Compared with the archived, uncheckpointed step 201, all 256 prompt positions, signed finding scores, correctness, gates and assignments agreed. The same 114 pairs contributed. The recomputed log probabilities differed on 85 responses, binding records on 89 and scalar contrasts on 67. The total loss changed from 0.017178993 to 0.017331190. Exact checkpoint restoration did not produce a bitwise replay of subsequent computation. The cause of this numerical difference has not been isolated. The recovered branch is the only continuing trajectory. No held-out data informed this decision.
+
+Each GPU supplied 60 one-second observations from 2026-12-20T08:59:54.367000+00:00 through 2026-12-20T09:00:53.423000+00:00. Mean utilization by device 0–7 was 51.6, 51.0, 50.7, 51.1, 95.2, 96.5, 96.7, 96.6 percent. The first four devices generate rollouts and the other four update the policy. These short-window readings are separate from the hourly audit. The recovery checks also passed 151 CPU tests on the current code with the staged forensic modules.

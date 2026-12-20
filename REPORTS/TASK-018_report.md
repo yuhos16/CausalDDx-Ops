@@ -134,3 +134,9 @@ Cumulative verified cost is CNY 13.98858872 across 3,096 settlements. There are 
 ## A1 restart reconciliation · 2026-12-20T08:53:02Z
 
 Rechecked the prior signed prefix and all 5,384 cached responses, including the single-image verification. The ledger recorded 5,401 admissions, CNY 23.44340956 settled and CNY 18.10432000 reserved for 17 unresolved requests. Their final charges are unknown. All remain reserved and excluded from resubmission. No peak-window admissions occurred. Ledger SHA-256 6391646b593ffe18ee3812b319d7733c8bf7a7469f1509a58e4b516c848be1a9 over 3,619,605 bytes. A4 follows A1. A5 depends on TASK-017 and A2 awaits a final adapter lock.
+
+## A1 continuation · 2026-12-20T09:00:57Z
+
+The first 5,400 case identities reproduced the exact admitted set. The connectivity check is separate. After 140 additional settlements the first continuation exited at batch18.py line 96 with RuntimeError and guard exit 3. The stop coincided with a feedback digest refresh. The controller files matched on recheck. The new local sync helpers replace the digest list atomically so readers cannot see a partial list. The guarded continuation reused the same image preparation, request IDs, model and ledger. No new verification call was issued.
+
+As of 2026-12-20T17:00:57.024581+08:00, there were 6,027 settled calls including verification, CNY 26.10151380 settled, 40 open reservations including active requests, and CNY 42.59840000 reserved. The 17 prior unresolved requests and 7 further calls without verified usage remain quarantined. No peak-window admissions occurred. Ledger prefix SHA-256 3a62f1f35c33a173bcebfcbe2cd7e9acbf74a31971b36ddc2f0fa2d3795c1353 over 4,057,271 bytes. A2 remains on hold.
