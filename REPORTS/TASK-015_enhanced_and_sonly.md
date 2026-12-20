@@ -1013,3 +1013,11 @@ Left revision c202236235762e1c871ad0ccb60c8ee5ba337b9a+1cbb4b4130c3e10566296ce32
 | Fitzpatrick17k | Acc | 3000 | 3000 | 78.57 | 78.60 | -0.03 [-0.63, +0.60] |
 | Fitzpatrick17k | BAcc | 3000 | 3000 | 78.57 | 78.60 | -0.03 [-0.64, +0.59] |
 | Fitzpatrick17k | Sensitivity | 3000 | 3000 | 71.20 | 71.93 | -0.73 [-1.74, +0.26] |
+
+## mg4_sonly_v1 step=3 elapsed=0.042h · 2026-12-20T04:55:50Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.17%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,561 tokens. Mean update time was 10.00 seconds. Highest policy allocation was 29.41 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter b77c628b82c1eb723bc20b7e709ce010cd1c9416d7ec24f9ba40c1a7e3a1215a. Snapshot 9f3ae162ee90e6a7c33b11c8e07bdf5c7ae837b25a818d8ee0ca27aa2ad803a6 across 17 files. Audit de7f35e9f545a56399730e61da260044ad3ff9c2571731533ced6b302feea612. Signed rank receipts b9def059376e69285f0be1754d4047310465376476df5812aabfc8316d81dab7.
+
+The independent receipt calculation verified 1,289 directed observations, 2 duplicate penalties, 65 attenuated responses and 0 cited and placebo comparisons. Positive contrast bonuses occurred on 0 responses. Training accessed no validation loader.
