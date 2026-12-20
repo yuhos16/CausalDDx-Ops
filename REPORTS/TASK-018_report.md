@@ -81,3 +81,9 @@ The [A1 training control table](TASK-018_a1_a4_report.md) covers both frozen rea
 ## External processing authorization · 2026-12-20T08:06:55Z
 
 The project lead confirmed TASK-018 data transfer to DeepSeek and the CNY 280 cumulative ceiling in the active session. The amount includes the single-image verification. Only deepseek-flash is eligible. All workers use the restricted Asia/Shanghai windows and the shared reservation ledger. No image or service credential belongs in Git. A1 must begin with one training view before any parallel traffic. A4 follows A1. A5 depends on the candidate runs, and A2 still requires an explicit final adapter lock. Feedback 020 changed the metric contract only.
+
+## Single-image verification · 2026-12-20T08:08:31Z
+
+One metadata-stripped training JPEG reached deepseek-flash via HTTPS during the approved off-peak window. HTTP 200, JSON structure, the thinking signal and token counts passed. Reopening the signed ledger returned the cached response without a second transmission. Usage was 0 cached tokens, 287 cache misses and 40 generated tokens. The recorded cumulative cost is CNY 0.00044700, including this call. No request was issued at peak pricing. No annotation was inferred from the connectivity check.
+
+The [official price schedule](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) lists the off-peak rates. We used the [chat completion endpoint](https://api-docs.deepseek.com/zh-cn/api/create-chat-completion/) with image input, thinking enabled and a capped output. The worker uses no tools or provider redirects. Guard 91a1d4fbc31aaa48498b96f501f64f8fff4d21d9d3a27817e5ea5f7126625585. Signed ledger prefix ca82ed14f701dfccd36e6651b9e681bef7326077f75a649e3e40593f545b4b2d over 666 bytes. All images, keys and responses stay out of Git.
