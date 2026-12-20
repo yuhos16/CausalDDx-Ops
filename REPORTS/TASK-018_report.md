@@ -34,3 +34,7 @@ The [published pricing](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
 | original | 1741 | edf9a0f83f0641d72fbd023f19fade924873b093ba7c8b1fad8bb089387d5bb3 |
 
 Revision b049b5de92071e4c56c52f7d787d615d7674a612. Input check cbdd29b8d94a43bb72c6772702fe5f5c7b0477b2950d87eaf8f799d219de6f2b. Complete log 131b94c044b21ca036e84a9754c8ef6812bd4f94d1ae608f4fc7e5b8815f5171. Mock client guard 4ab32baf69712742313e0f979eb5919bdb2aa1e3216d9cf166f23a3d673051ff.
+
+## Local controls · 2026-12-20T07:55:24Z
+
+The [A1 training control table](TASK-018_a1_a4_report.md) covers both frozen readers on 78,012 labelled training findings. Of these, 77,539 had non-tied decisions from both readers. All 16 rows passed an independent check. This is a train-only diagnostic and adds no clinical leaderboard entries. No external requests or charges. Direct approval for external processing remains pending.
