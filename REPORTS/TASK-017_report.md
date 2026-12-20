@@ -191,3 +191,7 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 ## Start q9_cfbind_v1 clinical evaluation · 2026-12-20T10:41:44Z
 
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-017_cfbind_core.md).
+
+## Start mg4_cfbind_v1 · 2026-12-20T10:55:13Z
+
+The 70-hour guard registered mg4_cfbind_v1 at 2026-12-20T10:55:11.047914+00:00 with registered training source 003fb1209d5004cc7631ce9937c6dbd8a827cd8c. The launch revision is 85bf97fc35f466802b8989e6f84d470d715b262d. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.15. Reader support. The paired intervention flag is True. The training recipe is cd782a93824ed3ab2d91f7723201f23e8688dc0014c983b6a868c77e868b08c6. [Details](TASK-017_cfbind_core.md).
