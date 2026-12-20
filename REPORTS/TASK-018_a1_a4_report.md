@@ -2,14 +2,15 @@
 
 ## Unified Canonical Scorecard
 
-### A1 · Local training controls
+### A1 · Training controls on common answered findings
 
-Values are percentages on explicit training findings answered by both readers. These in-sample controls provide no held-out or external comparison. All accounting, missingness and secondary diagnostics appear in the audit appendix.
+All values are percentages on explicit training annotations with answers from all three readers. The external reader had lower Pos. F1 and Neg. Spec. on each of the three domains. The two local SFT models were trained on these sources. Selective coverage and training exposure preclude conclusions about generalization.
 
 | Training reader | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon Pos. F1 | SkinCon Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- |
-| Qwen3.5-9B | 76.54 | 94.77 | 63.13 | 91.65 | 97.17 | 99.72 |
-| MedGemma-4B | 61.54 | 91.37 | 59.96 | 90.74 | 94.74 | 99.30 |
+| Qwen3.5-9B | 77.37 | 95.01 | 74.45 | 83.10 | 97.67 | 99.85 |
+| MedGemma-4B | 63.10 | 92.44 | 71.92 | 81.15 | 95.35 | 99.55 |
+| deepseek-flash | 54.97 | 60.32 | 61.00 | 67.63 | 69.23 | 97.75 |
 
 ### A4 · External clinical reference
 
@@ -110,3 +111,47 @@ A local construction check reproduced all 39,151 questions in 6,419 requests fro
 A4 uses the original raw question after the case views on Derm7pt diagnosis, DDI, Fitzpatrick17k, IU-Xray and MedThinkVQA. It uses numbered original questions with an ordered JSON response list for 395 checklist cases with seven entries each and 646 SkinCon images with 48 entries each. We use the local pixel budget, strip metadata and re-encode JPEGs. Thinking is enabled at low effort with a 4,096-token completion limit. The registered first-answer extractor handles each answer. Invalid, unfinished and missing answers are errors. No corrective model call is allowed.
 
 All ten historical controls are fixed before data collection. For each backbone they are Outcome, S-only, Contrast 0.50, legacy v4 and Step label. Paired estimates use the same cases, 10,000 resamples and seed 2027. The primary comparison uses each local structured first answer. The local raw prompt is an appendix check. The external and local response formats differ, so these are end-to-end comparisons. The external reference cannot be used for model selection.
+
+## A1 · Training annotation control audit · 2026-12-20T08:32:16Z
+
+Across all three training sources, the intersection comprises 21,093 of 78,012 labelled findings (27.04%). Averaged by pooling those cells, Pos. F1 was 60.52% for deepseek-flash, 75.02% for Qwen and 71.67% for MedGemma. Corresponding Neg. Spec. was 68.26%, 84.71% and 82.78%. All 96 scikit-learn checks agreed with the counting implementation to a maximum error of 0. These are descriptive estimates. The fixed TASK-017 training stream does not consume teacher labels.
+
+Of the 2,778 cases, 2,659 returned a complete schema-valid record. One unresolved training request remains reserved. Incomplete or malformed records and unmentioned findings supply no sign. We did not turn omitted findings into negatives. Outside-gold counts include concepts that lack an explicit annotation for the case. No held-out reference enters this comparison. The preceding two-reader comparison retains its original, larger denominator.
+
+| Source | Cases | Valid | Unsettled | Teacher answered / known | Missing + | Missing − | Common n (%) | Outside gold |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Derm7pt | 341 | 322 | 1 | 1,785/2,387 | 124 | 478 | 1,761 (73.77%) | 2971 |
+| SkinCon | 1968 | 1876 | 0 | 18,738/74,784 | 1582 | 54464 | 18,579 (24.84%) | 4535 |
+| IU-Xray | 469 | 461 | 0 | 753/841 | 38 | 50 | 753 (89.54%) | 3130 |
+| Pooled | 2778 | 2659 | 1 | 21,276/78,012 | 1744 | 54992 | 21,093 (27.04%) | 10636 |
+
+The individual rows score each reader on its own signed answers. The paired rows restrict all readers to the same positions. Coverage depends on the reader and can also depend on case difficulty. The individual rows cannot be compared as if the denominators matched.
+
+| Panel | Reader | Scope | TP | FP | FN | TN | Present precision | Neg. Spec. | Pos. F1 | Macro-F1 | Mean concept Pos. F1 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Derm7pt | Qwen3.5-9B | paired | 318 | 66 | 120 | 1257 | 82.81 | 95.01 | 77.37 | 85.24 | 73.06 |
+| Derm7pt | Qwen3.5-9B | individual | 411 | 95 | 157 | 1709 | 81.23 | 94.73 | 76.54 | 84.83 | 73.61 |
+| Derm7pt | MedGemma-4B | paired | 248 | 100 | 190 | 1223 | 71.26 | 92.44 | 63.10 | 76.25 | 56.13 |
+| Derm7pt | MedGemma-4B | individual | 318 | 160 | 247 | 1642 | 66.53 | 91.12 | 60.98 | 74.98 | 54.38 |
+| Derm7pt | deepseek-flash | paired | 365 | 525 | 73 | 798 | 41.01 | 60.32 | 54.97 | 63.86 | 50.23 |
+| Derm7pt | deepseek-flash | individual | 380 | 530 | 74 | 801 | 41.76 | 60.18 | 55.72 | 64.17 | 50.68 |
+| SkinCon | Qwen3.5-9B | paired | 3803 | 2475 | 135 | 12166 | 60.58 | 83.10 | 74.45 | 82.38 | 47.91 |
+| SkinCon | Qwen3.5-9B | individual | 5199 | 5806 | 319 | 63210 | 47.24 | 91.59 | 62.93 | 79.15 | 35.17 |
+| SkinCon | MedGemma-4B | paired | 3761 | 2760 | 177 | 11881 | 57.68 | 81.15 | 71.92 | 80.46 | 41.00 |
+| SkinCon | MedGemma-4B | individual | 5102 | 6483 | 424 | 62585 | 44.04 | 90.61 | 59.63 | 77.20 | 29.36 |
+| SkinCon | deepseek-flash | paired | 3808 | 4739 | 130 | 9902 | 44.55 | 67.63 | 61.00 | 70.63 | 37.80 |
+| SkinCon | deepseek-flash | individual | 3829 | 4827 | 132 | 9950 | 44.24 | 67.33 | 60.70 | 70.37 | 37.66 |
+| IU-Xray | Qwen3.5-9B | paired | 84 | 1 | 3 | 665 | 98.82 | 99.85 | 97.67 | 98.69 | 97.68 |
+| IU-Xray | Qwen3.5-9B | individual | 120 | 2 | 5 | 714 | 98.36 | 99.72 | 97.17 | 98.34 | 95.24 |
+| IU-Xray | MedGemma-4B | paired | 82 | 3 | 5 | 663 | 96.47 | 99.55 | 95.35 | 97.37 | 82.72 |
+| IU-Xray | MedGemma-4B | individual | 117 | 5 | 8 | 711 | 95.90 | 99.30 | 94.74 | 96.92 | 81.83 |
+| IU-Xray | deepseek-flash | paired | 54 | 15 | 33 | 651 | 78.26 | 97.75 | 69.23 | 82.84 | 47.04 |
+| IU-Xray | deepseek-flash | individual | 54 | 15 | 33 | 651 | 78.26 | 97.75 | 69.23 | 82.84 | 47.04 |
+| Pooled | Qwen3.5-9B | paired | 4205 | 2542 | 258 | 14088 | 62.32 | 84.71 | 75.02 | 82.99 | 62.78 |
+| Pooled | Qwen3.5-9B | individual | 5730 | 5903 | 481 | 65633 | 49.26 | 91.75 | 64.22 | 79.79 | 53.27 |
+| Pooled | MedGemma-4B | paired | 4091 | 2863 | 372 | 13767 | 58.83 | 82.78 | 71.67 | 80.58 | 52.66 |
+| Pooled | MedGemma-4B | individual | 5537 | 6648 | 679 | 64938 | 45.44 | 90.71 | 60.18 | 77.42 | 44.14 |
+| Pooled | deepseek-flash | paired | 4227 | 5279 | 236 | 11351 | 44.47 | 68.26 | 60.52 | 70.49 | 41.61 |
+| Pooled | deepseek-flash | individual | 4263 | 5372 | 239 | 11402 | 44.24 | 67.97 | 60.31 | 70.28 | 41.57 |
+
+All 2,778 request identities were rebuilt from the training inputs and independently matched to a signed ledger prefix. No second call was made for this audit. Request set 48f9c26d46575e8b1bbfcc46e48c999c88bade90665ccf3e9ade32fd36140abd. Guard 3875bf816920c2f1c5e4ceddc4da333f5981d55435f88598244b3659baeaa9bb. Log 35552081d48f403daf5239dcc7eb324c807ba52e2397e0a8ca345be1a7831b20. Replay program a0c79f20e98f480ba336e35b3797831b772f0c9f2158a9fd1f32f1f2d05ef0a1.

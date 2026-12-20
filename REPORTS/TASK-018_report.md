@@ -2,14 +2,15 @@
 
 ## Unified Canonical Scorecard
 
-### A1 · Local training controls
+### A1 · Training controls on common answered findings
 
-Values are percentages on explicit training findings answered by both readers. These in-sample controls provide no held-out or external comparison. All accounting, missingness and secondary diagnostics appear in the audit appendix.
+All values are percentages on explicit training annotations with answers from all three readers. The external reader had lower Pos. F1 and Neg. Spec. on each of the three domains. The two local SFT models were trained on these sources. Selective coverage and training exposure preclude conclusions about generalization.
 
 | Training reader | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon Pos. F1 | SkinCon Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- |
-| Qwen3.5-9B | 76.54 | 94.77 | 63.13 | 91.65 | 97.17 | 99.72 |
-| MedGemma-4B | 61.54 | 91.37 | 59.96 | 90.74 | 94.74 | 99.30 |
+| Qwen3.5-9B | 77.37 | 95.01 | 74.45 | 83.10 | 97.67 | 99.85 |
+| MedGemma-4B | 63.10 | 92.44 | 71.92 | 81.15 | 95.35 | 99.55 |
+| deepseek-flash | 54.97 | 60.32 | 61.00 | 67.63 | 69.23 | 97.75 |
 
 ### A4 · External clinical reference
 
@@ -123,3 +124,9 @@ A local construction check reproduced all 39,151 questions in 6,419 requests fro
 A4 uses the original raw question after the case views on Derm7pt diagnosis, DDI, Fitzpatrick17k, IU-Xray and MedThinkVQA. It uses numbered original questions with an ordered JSON response list for 395 checklist cases with seven entries each and 646 SkinCon images with 48 entries each. We use the local pixel budget, strip metadata and re-encode JPEGs. Thinking is enabled at low effort with a 4,096-token completion limit. The registered first-answer extractor handles each answer. Invalid, unfinished and missing answers are errors. No corrective model call is allowed.
 
 All ten historical controls are fixed before data collection. For each backbone they are Outcome, S-only, Contrast 0.50, legacy v4 and Step label. Paired estimates use the same cases, 10,000 resamples and seed 2027. The primary comparison uses each local structured first answer. The local raw prompt is an appendix check. The external and local response formats differ, so these are end-to-end comparisons. The external reference cannot be used for model selection.
+
+## A1 · Teacher control audit · 2026-12-20T08:32:16Z
+
+The [three-reader training comparison](TASK-018_a1_a4_report.md) includes all 2,778 labelled training cases. Only 21,093 of 78,012 findings had a signed decision from all three readers. The new table uses this common denominator. The previous two-reader results remain in the engineering appendix. The Derm1M training cache is still being collected.
+
+Cumulative verified cost is CNY 13.98858872 across 3,096 settlements. There are 17 open reservations, including the earlier quarantined call. No peak-window reservations. Ledger prefix b98654841979b063ef56dc98de6bfec1bfc98dd3dda884f3e269b2c98b7c0b39 over 2,083,539 bytes.
