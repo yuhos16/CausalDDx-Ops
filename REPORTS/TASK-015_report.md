@@ -251,3 +251,7 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 ## Start mg4_sonly_v1 clinical evaluation · 2026-12-20T06:12:49Z
 
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-015_enhanced_and_sonly.md).
+
+## Audit eight-card utilization through 2026-12-20T06:25Z · 2026-12-20T06:25:15Z
+
+On all eight cards the latest time-weighted hour spans 70.53–74.28% utilization. The longest sampled interval continuously below 70% on any card was 392.39 s. The lowest complete rolling hour since TASK-015 monitoring began was 55.13%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 8032.60 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-015_gpu.md).
