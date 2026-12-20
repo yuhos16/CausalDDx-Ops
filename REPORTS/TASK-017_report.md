@@ -20,3 +20,7 @@ Use the existing support cache and the 0.25 information floor on unmatched conce
 Each run receives seven clinical panels under two fixed prompts, with a separate retry diagnostic. Use 10,000 paired cluster draws, including direct binding versus scalar comparisons. Audit fixed-input visual effects, input sources, inversion, claim precision, calibration drift and template diversity. There is no automatic selection or transfer restart.
 
 The earlier reader receipt is 8b3142861665d06d778649736813587f06d44540de13860c95fcada6dd753ab5. The original 65 manuscript files passed the exact check. All 1,933 previous ledger rows are unchanged at SHA-256 d8a45a948939a4fc8d88b8ea056502c30d55bb062b2d83713b7daa7a35fb1b34.
+
+## Sign train-only calibration and record the false-reward tradeoff · 2026-12-20T07:26:48Z
+
+The two 78,012-query training caches reproduced the strict fits. Only the MedGemma Derm7pt present cell needed a lower cutoff. Its mean supported first credit rose from 0.013937 to 0.265912. The positive-reward rate for contradicted first claims rose from 18.176% to 59.727%, exceeding the earlier 25% limit. This tradeoff follows the prespecified viability rule. It is a training calibration statistic, distinct from a clinical false-positive rate. No other cell changed. [Details](TASK-017_cfbind_core.md).
