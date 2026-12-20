@@ -140,3 +140,9 @@ Rechecked the prior signed prefix and all 5,384 cached responses, including the 
 The first 5,400 case identities reproduced the exact admitted set. The connectivity check is separate. After 140 additional settlements the first continuation exited at batch18.py line 96 with RuntimeError and guard exit 3. The stop coincided with a feedback digest refresh. The controller files matched on recheck. The new local sync helpers replace the digest list atomically so readers cannot see a partial list. The guarded continuation reused the same image preparation, request IDs, model and ledger. No new verification call was issued.
 
 As of 2026-12-20T17:00:57.024581+08:00, there were 6,027 settled calls including verification, CNY 26.10151380 settled, 40 open reservations including active requests, and CNY 42.59840000 reserved. The 17 prior unresolved requests and 7 further calls without verified usage remain quarantined. No peak-window admissions occurred. Ledger prefix SHA-256 3a62f1f35c33a173bcebfcbe2cd7e9acbf74a31971b36ddc2f0fa2d3795c1353 over 4,057,271 bytes. A2 remains on hold.
+
+## Parallel study audit · 2026-12-20T09:09:44Z
+
+Through 2026-12-20T17:09:43.797796+08:00, A1 has 7,365 verified settlements including the initial connection check, CNY 31.63258164 settled and 40 open reservations including active requests. CNY 42.59840000 remains reserved. No peak-window admissions were found. Ledger prefix bcf4982c7833b337c7af5620b4e0202e87e2674e06d31a2ff8d5a3cad9c38854 over 4,955,565 bytes.
+
+A4 collection is queued behind a complete signed A1 cache replay and reproduction of the training controls. The first-answer archive must pass verification before comparisons with the ten registered policies. External rows are counted independently from the 144 TASK-017 rows. No measured clinical rows are available yet for either new study. A2 remains on hold.
