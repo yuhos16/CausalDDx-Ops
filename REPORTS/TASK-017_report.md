@@ -203,3 +203,7 @@ Qwen3.5-9B with CausalDDx-Binding-s2027 produced 78,302 responses to 39,151 ques
 ## Pair clinical outcomes for q9_cfbind_v1 · 2026-12-20T10:56:36Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 9455714d00ea335e6278665b884bae4570db757758a6559dffbf0d00c8121951. [Details](TASK-017_cfbind_core.md).
+
+## mg4_cfbind_v1 step=3 elapsed=0.066h · 2026-12-20T10:59:59Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.43%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,616 tokens. Mean update time was 20.24 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
