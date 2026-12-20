@@ -87,3 +87,15 @@ The project lead confirmed TASK-018 data transfer to DeepSeek and the CNY 280 cu
 One metadata-stripped training JPEG reached deepseek-flash via HTTPS during the approved off-peak window. HTTP 200, JSON structure, the thinking signal and token counts passed. Reopening the signed ledger returned the cached response without a second transmission. Usage was 0 cached tokens, 287 cache misses and 40 generated tokens. The recorded cumulative cost is CNY 0.00044700, including this call. No request was issued at peak pricing. No annotation was inferred from the connectivity check.
 
 The [official price schedule](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) lists the off-peak rates. We used the [chat completion endpoint](https://api-docs.deepseek.com/zh-cn/api/create-chat-completion/) with image input, thinking enabled and a capped output. The worker uses no tools or provider redirects. Guard 91a1d4fbc31aaa48498b96f501f64f8fff4d21d9d3a27817e5ea5f7126625585. Signed ledger prefix ca82ed14f701dfccd36e6651b9e681bef7326077f75a649e3e40593f545b4b2d over 666 bytes. All images, keys and responses stay out of Git.
+
+## Off-peak accounting through 2026-12-20T16:12:29.785649+08:00
+
+The authenticated ledger contains 237 settled calls including the initial verification. The cumulative settled cost is CNY 1.48229340. At this snapshot 19 open reservations hold at most CNY 20.23424000. These reservations count toward admission limits and do not represent paid usage. Replaying the signed records found zero peak-window reservations. Cumulative settled and outstanding exposure remained within all caps at every ledger event.
+
+| Module | Admitted | Rejected | Cache hit | Cache miss | Output | Settled CNY |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 | 256 | 0 | 88320 | 154659 | 331467 | 1.48229340 |
+
+Ledger prefix 4ccc2d144b53348f767ba92c2d446b49e199f6a979c40e6b0d3c842f12e69f30 over 164,365 bytes. Verified at 2026-12-20T08:12:30Z.
+
+The A1 pilot contained four training cases per source. Four of 16 responses reached the 1,536-token ceiling and failed parsing. These remain unscored and were not resubmitted. The batch checks all 16 request IDs against the authenticated cache before processing later cases. Only the completion ceiling changed to 4,096 for the remaining cases. All use low reasoning effort with thinking enabled. The instruction has a numbered list of 45 skin or 13 chest findings. Images are re-encoded to remove metadata, with the longer side capped at 896 pixels. Multiple views belonging to a common training case travel in one request. The prompt omits labels, file names and case identifiers.
