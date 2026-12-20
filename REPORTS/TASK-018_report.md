@@ -30,7 +30,7 @@ A dash means the external service has supplied no measurement. The clinical colu
 | Qwen3.5-9B | — | — |
 | MedGemma-4B | — | — |
 
-External processing remains pending direct authorization. The [metric contract](../FEEDBACK/020_unified_metric_contract.md) fixes the endpoints. A separate instruction still needs to identify both final adapters before A2 can begin.
+The project lead has directly authorized external processing for TASK-018 within the cumulative CNY 280 off-peak limit. The [metric contract](../FEEDBACK/020_unified_metric_contract.md) fixes the endpoints. A separate instruction still needs to identify both final adapters before A2 can begin.
 
 ## Engineering log and audit appendix
 
@@ -77,3 +77,7 @@ The [A1 training control table](TASK-018_a1_a4_report.md) covers both frozen rea
 ## Register the unified endpoint contract · 2026-12-20T08:04:37Z
 
 [Feedback 020](../FEEDBACK/020_unified_metric_contract.md) fixes the primary columns across both backbones. The shared renderer reconstructs 19 endpoints from ten clinical slices and uses the fixed-input decoder effect on common-correct cases. Secondary metrics remain in the audit records. Training order, model selection rules and the frozen v2 manuscript are unchanged. The audit passed all 17 dedicated tests and 1777 ACL regression tests. Code 6ab3b2334fb21119a1326763589b620623273acd. Contract SHA-256 681529184a7e18b98b9c3289fd7c17d0c4f76e3a855d0e7fb0ee035c24479d44.
+
+## External processing authorization · 2026-12-20T08:06:55Z
+
+The project lead confirmed TASK-018 data transfer to DeepSeek and the CNY 280 cumulative ceiling in the active session. The amount includes the single-image verification. Only deepseek-flash is eligible. All workers use the restricted Asia/Shanghai windows and the shared reservation ledger. No image or service credential belongs in Git. A1 must begin with one training view before any parallel traffic. A4 follows A1. A5 depends on the candidate runs, and A2 still requires an explicit final adapter lock. Feedback 020 changed the metric contract only.
