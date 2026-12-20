@@ -821,3 +821,48 @@ The 70-hour guard is d7_clinical_mg4_cfbind_v1. Adapter SHA-256 is c7294a80dba3d
 ## Start q9_cfbind_hybrid_v1 · 2026-12-20T14:07:39Z
 
 The 70-hour guard registered q9_cfbind_hybrid_v1 at 2026-12-20T14:07:37.250693+00:00 with registered training source 003fb1209d5004cc7631ce9937c6dbd8a827cd8c. The launch revision is 85bf97fc35f466802b8989e6f84d470d715b262d. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.1 and binding coefficient 0.15. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f.
+
+## Verify first answers for mg4_cfbind_v1 · 2026-12-20T14:07:54Z
+
+MedGemma-4B with CausalDDx-Binding-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 6,763 invalid responses and the structured prompt yielded 1,776. The structured first-answer invalid rate reached 1% on Derm7pt checklist, SkinCon, IU-Xray. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation.
+
+Percentages below use the same adapters. Melanoma recall is the sensitivity endpoint on Derm7pt. The 207 DDI V–VI cases are already counted in the full sample. Macro F1 on finding questions averages per-finding positive F1.
+
+| Panel | Protocol | N | Invalid | Acc | BAcc | Macro F1 | Sensitivity | Neg. Spec. | Pos. F1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | raw | 395 | 379 | 1.77 | 0.64 | 1.19 | 0.00 | — | — |
+| Derm7pt | structured | 395 | 0 | 57.22 | 28.62 | 23.59 | 1.98 | — | — |
+| Derm7pt | structured-closed-retry | 395 | 0 | 57.22 | 28.62 | 23.59 | 1.98 | — | — |
+| Derm7pt checklist | raw | 2765 | 1209 | 37.29 | — | 26.39 | — | 35.24 | 25.90 |
+| Derm7pt checklist | structured | 2765 | 1183 | 47.12 | — | 12.95 | — | 58.86 | 10.64 |
+| Derm7pt checklist | structured-closed-retry | 2765 | 0 | 60.58 | — | 37.03 | — | 58.86 | 45.72 |
+| SkinCon | raw | 31008 | 3032 | 88.16 | — | 0.78 | — | 94.21 | 0.81 |
+| SkinCon | structured | 31008 | 585 | 90.61 | — | 18.79 | — | 92.91 | 44.11 |
+| SkinCon | structured-closed-retry | 31008 | 0 | 91.23 | — | 19.20 | — | 93.58 | 45.80 |
+| IU-Xray | raw | 607 | 20 | 92.92 | — | 5.35 | — | 100.00 | 27.12 |
+| IU-Xray | structured | 607 | 8 | 96.54 | — | 45.13 | — | 100.00 | 74.07 |
+| IU-Xray | structured-closed-retry | 607 | 0 | 96.54 | — | 45.13 | — | 100.00 | 74.07 |
+| MedThinkVQA | raw | 720 | 579 | 9.44 | — | — | — | — | — |
+| MedThinkVQA | structured | 720 | 0 | 43.06 | — | — | — | — | — |
+| MedThinkVQA | structured-closed-retry | 720 | 0 | 43.06 | — | — | — | — | — |
+| DDI | raw | 656 | 155 | 60.06 | 42.13 | 43.97 | 4.68 | — | — |
+| DDI V–VI | raw | 207 | 59 | 58.94 | 40.55 | 45.03 | 6.25 | — | — |
+| DDI | structured | 656 | 0 | 70.43 | 61.45 | 61.49 | 42.69 | — | — |
+| DDI V–VI | structured | 207 | 0 | 71.98 | 59.94 | 60.09 | 37.50 | — | — |
+| DDI | structured-closed-retry | 656 | 0 | 70.43 | 61.45 | 61.49 | 42.69 | — | — |
+| DDI V–VI | structured-closed-retry | 207 | 0 | 71.98 | 59.94 | 60.09 | 37.50 | — | — |
+| Fitzpatrick17k | raw | 3000 | 1389 | 32.07 | 32.07 | 33.02 | 3.20 | — | — |
+| Fitzpatrick17k | structured | 3000 | 0 | 70.33 | 70.33 | 69.53 | 54.13 | — | — |
+| Fitzpatrick17k | structured-closed-retry | 3000 | 0 | 70.33 | 70.33 | 69.53 | 54.13 | — | — |
+
+The independent replay checked 87 point estimates using scikit-learn 1.6.1. It shared the answer extractor. The largest absolute discrepancy was 1.11e-16 before rounding. Adapter c7294a80dba3d43b26b568e8623d28394c62b2455f9b084501b9698db0f7214c. Prediction set eb48192a44b5f45386abb9574bb56956cf1c24bfca02a14aaabe104b9670bf5a. Clinical replay 01a6b8a083e33421199b3c51175c0c7a5390d5a1ad9e43c947b4ae392b07b7b6.
+
+| Panel | Input SHA-256 | Prediction SHA-256 | Prompt map SHA-256 | Label SHA-256 |
+| --- | --- | --- | --- | --- |
+| Derm7pt | a4287bb8f62ad35e26e7fc2b05720ab3de5ff8c9b655b3d702cf66a90e6bb263 | 547344150feeaec02fad0f1f521f3b623e80dc1a73ce4bbd6a824f5d18d15d1b | 8b50b9e7cb0c6b58370c4173da22cca361559c06b8f939e8d71a467f3fecc7ef | e53568bbe5d7bca741472cf9c6a0d4b2e0539316e4f94db38e52f6b863c90616 |
+| Derm7pt_findings | f8fd8930b2a0af83608c5e8950850d99919e231688001aa696564d6c401096b6 | 6d50151ef29feb9ecfcab46498de6d7ce9874702856e5b7b465d9fcb9a1ae672 | 8b1805aad820342498b9ca9d42827f6afab837c2566ced63e0ffe4e12545fa10 | 274790f31c870f7cce3f40c5a8c15f9a0d70fcea4a12ff9a57f9cb91c75bd4ee |
+| SkinCon | f77494d057816799f96bf3dc36d1f7bec7bf8551fe37dc25b2f800a6c74f5340 | 88baccfa6c1fefddcac5336a0e33bbae685ea88b26c79671f08fbc18c6a6fe5a | 5dcff870dd361fc33c8ffab10cbd1bb3585ffdf1fb98814c5e3c71541670b121 | 498e1cae3d02d034b23af2d3ad7dc1b00186edd1be275a482b18933d58b26276 |
+| IU-Xray | ccd054dd99b8550ce1644f9d3716ea4833abbefd4b08688f1917b52c5a6fdb4a | ddbc32ffb40785a09a49bec64abc1f7e8369014d6043a4ece0a0a9936e6c59b5 | 533b378f84de1aaa0042e26837ee04bd341ddfe112ce9b0dc3c87cb309957d02 | de9b3db404b5911a83cc63af9414735be68bbbdf82f3fe51383cb7987ed6f4b5 |
+| MedThinkVQA | c58f059f8d6f49c9868eebe07373cf5e5e6b321e0a5aa50e830363061a4755a4 | c64ce1e005e8e02a35ec86c2f62b4429dc1136dffc76ea463aad0def8679564e | 23322b1563f623eb648a1f0288b51cfa3add784cdf76b7605dfec7b4798a9f16 | ab34fd900b411b5ee25f6472b0b45453a589645a65b2e4532e10fa2550f254c4 |
+| DDI | 092069a7bb16a23435b924ccd4e7ae33f14ef0b2c86da3374a09e99a40d88948 | 4986a53ae6110565d8e6f624c188cbc2f92991edbff53e681e49bf9328088ff5 | 75152bdc3713deb0e700998648627b56c201eb6354eb41daba30686d6d39871a | 2c54cb02b1c7079462d663e3731a126a355752c2234c101d5663061ffa298aa9 |
+| Fitzpatrick17k | 0b08c724f5835dd310d5e5c6aed42dc83f55335812d9046d4b6f71cf290c2bba | cc29c37f7d40af5f68ee2b48d07ad6dac891b51b37f34e7e10e1276c4c10eef2 | fbbff3f7df62dd698b8c72f1a5e888c526b8d914acb82d6696df6acadca319b0 | 8f611e37db15eb739ae11766b7e04a2e1e495d3e07eb386f35a69ccf304f582c |
