@@ -1228,3 +1228,18 @@ The two enhanced, two support-only and two outcome-only policies share identical
 | --- | --- |
 | assignments.json | d65546e520a868b76c9080c4a8f8a30ed758bdb0679a4228e87da939b04dc493 |
 | design.json | 644fb828f959eae65908191a4be3c1f238a0e0de0349551b6aef4b405f102ba4 |
+
+## Seal the pure text inversion measurements · 2026-12-20T06:32:41Z
+
+The four policies returned 1,580 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers.
+
+| Policy | Eligible | Ineligible |
+| --- | ---: | ---: |
+| mg4_cvc_enh_v1 | 395 | 0 |
+| mg4_sonly_v1 | 395 | 0 |
+| q9_cvc_enh_v1 | 395 | 0 |
+| q9_sonly_v1 | 395 | 0 |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| text.json | ea571adc280712cec73ea648c3b88ee876521dffcbaa7af7b1a53965df825be7 |

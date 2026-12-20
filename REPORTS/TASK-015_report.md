@@ -271,3 +271,7 @@ For each family, compare the enhanced decoder with the support-only decoder and 
 ## Bind six policies to the first structured diagnosis responses · 2026-12-20T06:29:38Z
 
 The two enhanced, two support-only and two outcome-only policies share identical questions within each family. The frozen extraction covers 2,370 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-015_enhanced_and_sonly.md).
+
+## Seal the pure text inversion measurements · 2026-12-20T06:32:41Z
+
+The four policies returned 1,580 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-015_enhanced_and_sonly.md).
