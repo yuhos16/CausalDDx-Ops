@@ -187,3 +187,7 @@ Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy w
 ## Audit eight-card utilization through 2026-12-20T03:25Z · 2026-12-20T03:25:10Z
 
 On all eight cards the latest time-weighted hour spans 61.51–77.08% utilization. The longest sampled interval continuously below 70% on any card was 392.39 s. The lowest complete rolling hour since TASK-015 monitoring began was 55.13%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 6921.45 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-015_gpu.md).
+
+## q9_sonly_v1 step=200 elapsed=0.517h · 2026-12-20T03:43:56Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 81.22%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,061,236 tokens. Mean update time was 8.58 seconds. Highest policy allocation was 42.20 GiB. Status RUNNING. [Details](TASK-015_enhanced_and_sonly.md).

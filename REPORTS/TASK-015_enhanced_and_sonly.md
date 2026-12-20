@@ -839,3 +839,11 @@ Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy w
 Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter 4e941ed0972711858efcb854640c63f42e7d4f46ace50b59fcef4c612d0dcbb1. Snapshot d28cfc94396489551fb275ab4c26eea6ebe8111d930f79727fb3e337401c2767 across 17 files. Audit 30e128ca46c5707b5ca37d5f1b66bbfd9e31c63f120522892313823ec44b1dc9. Signed rank receipts b86f8e7da3729920e85e7ce16732f8839d1c15406393f0ea0fbf3b8d1734dd44.
 
 The independent receipt calculation verified 1,267 directed observations, 0 duplicate penalties, 47 attenuated responses and 0 cited and placebo comparisons. Positive contrast bonuses occurred on 0 responses. Training accessed no validation loader.
+
+## q9_sonly_v1 step=200 elapsed=0.517h · 2026-12-20T03:43:56Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 81.22%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,061,236 tokens. Mean update time was 8.58 seconds. Highest policy allocation was 42.20 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. Adapter c29fd95b15d9112d1f005346f221cc10db5c922dd2587a96c45ad34d02549f4c. Snapshot 13d16a2562301fd0feebf609fedf420d2625c588c2a08822835d2bac0985cc49 across 17 files. Audit f9f163a68c9ea7838de6074ba1937fcbc21fd3b89f6d4e0fedbf30f3f478caf5. Signed rank receipts 08dce41c513929e4cd0b2e70e7707143ad761ef964c21c8e0e9bd70013606569.
+
+The independent receipt calculation verified 83,044 directed observations, 12 duplicate penalties, 1,896 attenuated responses and 0 cited and placebo comparisons. Positive contrast bonuses occurred on 0 responses. Training accessed no validation loader.
