@@ -259,3 +259,7 @@ On all eight cards the latest time-weighted hour spans 70.53–74.28% utilizatio
 ## Verify first answers for mg4_sonly_v1 · 2026-12-20T06:27:09Z
 
 MedGemma-4B with S-Only-GRPO produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,650 invalid responses and the structured prompt yielded 1. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-015_enhanced_and_sonly.md).
+
+## Pair clinical outcomes for mg4_sonly_v1 · 2026-12-20T06:27:43Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 5237733d1cd39116b636d8ec9c888a42eef7fefb647f69767b030cf0ba180c34. [Details](TASK-015_enhanced_and_sonly.md).
