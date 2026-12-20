@@ -263,3 +263,7 @@ MedGemma-4B with S-Only-GRPO produced 78,302 responses to 39,151 questions in 56
 ## Pair clinical outcomes for mg4_sonly_v1 · 2026-12-20T06:27:43Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 5237733d1cd39116b636d8ec9c888a42eef7fefb647f69767b030cf0ba180c34. [Details](TASK-015_enhanced_and_sonly.md).
+
+## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-20T06:29:08Z
+
+For each family, compare the enhanced decoder with the support-only decoder and separately with the outcome-only decoder. Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. Existing outcome-only measurements retain their original file hashes. This retrospective protocol uses only the frozen two-backbone clinical cohort. There is no model selection. [Details](TASK-015_enhanced_and_sonly.md).

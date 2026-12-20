@@ -1191,3 +1191,22 @@ Left revision 290cda5eeccbee130f987c4ad74a59ae6f196408+dfd8dd3589c02b27d877e1f4b
 | Fitzpatrick17k | Acc | 3000 | 3000 | 77.20 | 78.07 | -0.87 [-1.63, -0.10] |
 | Fitzpatrick17k | BAcc | 3000 | 3000 | 77.20 | 78.07 | -0.87 [-1.63, -0.12] |
 | Fitzpatrick17k | Sensitivity | 3000 | 3000 | 67.33 | 70.60 | -3.27 [-4.46, -2.07] |
+
+## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-20T06:29:08Z
+
+For each family, compare the enhanced decoder with the support-only decoder and separately with the outcome-only decoder. Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. Existing outcome-only measurements retain their original file hashes. This retrospective protocol uses only the frozen two-backbone clinical cohort. There is no model selection.
+
+| Left | Right |
+| --- | --- |
+| q9_cvc_enh_v1 | q9_sonly_v1 |
+| q9_cvc_enh_v1 | q9_outcome_acl_v2 |
+| mg4_cvc_enh_v1 | mg4_sonly_v1 |
+| mg4_cvc_enh_v1 | mg4_outcome_acl_v2 |
+
+For each pair A and B measure four cells. Each source chooses its own cited and control interventions according to the existing evaluation rules. Both decoders answer on those exact inputs. Compare the two self cells with the independent own-policy pass. Use A minus B, average the two within-source decoder contrasts, and average the two within-decoder source contrasts. These averages must sum to the self-cell difference. The interaction is the decoder contrast on A inputs minus the decoder contrast on B inputs. Sharing one enhanced self cell per family gives six self cells and eight transfers. The 14 cells have 5,530 total slots in 112 shards. Require matching input digests across the decoders.
+
+The primary visual population contains jointly eligible cases originally diagnosed correctly by both policies. Also report all jointly eligible cases and the concordant subset. The two outcomes are cited minus placebo change in gold-label probability and cited minus placebo answer flip rate. Text inversion uses the existing matched wording baseline with intact vision. Show the answer flip rate including original errors and also conditioning on a correct initial diagnosis. Conditioning can change the population.
+
+Reconstruct seven-criterion opportunities and claim precision from the same traces. Count omitted and contradictory mentions separately. Shared-position denominators require an unambiguous claim by both policies. Estimate uncertainty by resampling lesions within diagnosis strata 10,000 times at seed 2027. Intervals are marginal and do not cover training randomness. Use all contradicted present observations with binary training labels as the paid-error denominator on SkinCon. Check both raw scores and first occurrences separately. No target is used for calibration here.
+
+Release f99a181ba401e5cfa585b87f7455665933cf6eed. ACL tests 1,571. Protocol bddb89abfc38e929150290a4ecbded2c863cda4f592d95c8e286e900244e5e10. Inference 51ed187b8c72a344921d608c0d0f2e0cbff84fbdf37507fdbd5a5a6e3272628f. Readout cc18a964b94b222cb411015599004e14b2d497a3759c243d10b504eedbeb24b4. Independent matrix calculation f93072fd33706ede4d88f72df9a90368069d7b8ff496e5c590e1f67f86a90c1b.
