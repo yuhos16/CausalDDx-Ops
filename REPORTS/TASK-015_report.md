@@ -99,3 +99,7 @@ On all eight cards the latest time-weighted hour spans 69.92–85.47% utilizatio
 ## q9_cvc_enh_v1 step=391 elapsed=1.056h · 2026-12-20T00:33:16Z
 
 Verified 391 optimizer updates and 100,096 sampled responses. Mean training accuracy was 82.21%, with 6 invalid traces and 0 at the token limit. The ranks generated 5,994,047 tokens. Mean update time was 9.18 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-015_enhanced_and_sonly.md).
+
+## q9_cvc_enh_v1 step=400 elapsed=1.078h · 2026-12-20T00:34:36Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 82.23%, with 6 invalid traces and 0 at the token limit. The ranks generated 6,131,923 tokens. Mean update time was 9.17 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-015_enhanced_and_sonly.md).
