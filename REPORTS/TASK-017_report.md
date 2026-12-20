@@ -151,3 +151,7 @@ The raw counters remain local. The aggregate SHA-256 is 87deed182720034a664e56c7
 The new session began at 2026-12-20T08:46:34Z. All eight devices were idle. Four stale guards covered training, clinical scheduling, GPU sampling and A1 collection. The scan found 1,390 guard manifests. Feedback 020 fixes the endpoints. The six-run order, frozen recipes, seed 2027 and 600-step horizon remain unchanged. TASK-014 and TASK-016 remain on hold.
 
 The last complete q9_cfbind_v1 checkpoint was step 200. The CPU audit reproduced the registered snapshot 0e65a862e458fac05289c40c8adb8b86915739bc3e9b6f65fbd632e2f409bdba and audit 7f0b4e6abe4f6f155422257f4907795f8bca3d018dd0b69f95d52c18d52ea013. All four AdamW partitions, RNG archives and pending rank queues passed. The adapter reconstructed from FP32 masters matched bitwise. The local archive retains the pre-restart log through step 291 and 364 rank receipts from steps 201–291. Training will replay these 91 updates starting from the saved queues. Only the recovered trajectory counts. The last pre-restart one-second GPU reading was at 08:46:26 UTC. The restart gap is unobserved. No clinical estimates were added.
+
+## q9_cfbind_v1 step=200 elapsed=0.892h · 2026-12-20T08:53:49Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 78.18%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,043,782 tokens. Mean update time was 15.35 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
