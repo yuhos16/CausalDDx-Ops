@@ -1,0 +1,22 @@
+# TASK-017 · Counterfactual binding at fixed prompts
+
+## Fixed comparisons · 2026-12-20T07:25:24Z
+
+[Feedback 018](../FEEDBACK/018_phase1_core_priority_pause_t014_dispatch_t017.md) and the [study plan](../TASKS/017_phase1_cfbind_core_method_lock.md) specify six new runs with seed 2027. Earlier clinical results informed the study design. All new comparisons are exploratory. No held-out labels enter training, calibration, hyperparameter selection or stopping. All runs retain the previous training order, frozen SFT reference and frozen editor. No transfer inference or external service is part of this study.
+
+Our working hypothesis is that a direct gradient through both edited inputs changes the decoder response at fixed text. A scalar reward also updates shared model weights through the policy gradient. The earlier crossover intervals alone cannot identify a training mechanism.
+
+Use the existing support cache and the 0.25 information floor on unmatched concepts in the three annotated training sources. Keep Derm1M at 1.0. Reduce a failing training cutoff by 0.125 per attempt to a minimum of zero, refitting only that cell against its frozen counterpart on the original temperature grid. Report any resulting tradeoff with the false-reward threshold. The binding term uses margin 0.50 and squared placebo drift weight 0.50. The intact score is detached.
+
+| Run | Binding weight | Scalar weight | Updates |
+| --- | ---: | ---: | ---: |
+| q9_cfbind_v1 | 0.15 | 0.0 | 600 |
+| mg4_cfbind_v1 | 0.15 | 0.0 | 600 |
+| q9_cfbind_hybrid_v1 | 0.15 | 0.1 | 600 |
+| mg4_cfbind_hybrid_v1 | 0.15 | 0.1 | 600 |
+| q9_cvc_enh_f015_v1 | 0.0 | 0.15 | 600 |
+| mg4_cvc_enh_f015_v1 | 0.0 | 0.15 | 600 |
+
+Each run receives seven clinical panels under two fixed prompts, with a separate retry diagnostic. Use 10,000 paired cluster draws, including direct binding versus scalar comparisons. Audit fixed-input visual effects, input sources, inversion, claim precision, calibration drift and template diversity. There is no automatic selection or transfer restart.
+
+The earlier reader receipt is 8b3142861665d06d778649736813587f06d44540de13860c95fcada6dd753ab5. The original 65 manuscript files passed the exact check. All 1,933 previous ledger rows are unchanged at SHA-256 d8a45a948939a4fc8d88b8ea056502c30d55bb062b2d83713b7daa7a35fb1b34.
