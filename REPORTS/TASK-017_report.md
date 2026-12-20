@@ -118,3 +118,7 @@ Verified 114 optimizer updates and 29,184 sampled responses. Mean training accur
 ## Register the unified endpoint contract · 2026-12-20T08:04:37Z
 
 [Feedback 020](../FEEDBACK/020_unified_metric_contract.md) fixes the primary columns across both backbones. The shared renderer reconstructs 19 endpoints from ten clinical slices and uses the fixed-input decoder effect on common-correct cases. Secondary metrics remain in the audit records. Training order, model selection rules and the frozen v2 manuscript are unchanged. The audit passed all 17 dedicated tests and 1777 ACL regression tests. Code 6ab3b2334fb21119a1326763589b620623273acd. Contract SHA-256 681529184a7e18b98b9c3289fd7c17d0c4f76e3a855d0e7fb0ee035c24479d44.
+
+## q9_cfbind_v1 step=200 elapsed=0.892h · 2026-12-20T08:23:37Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 78.18%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,043,782 tokens. Mean update time was 15.35 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
