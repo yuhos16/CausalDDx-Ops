@@ -817,3 +817,7 @@ Across all updates, the mean binding loss was 0.738222, mean placebo minus cited
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_mg4_cfbind_v1. Adapter SHA-256 is c7294a80dba3d43b26b568e8623d28394c62b2455f9b084501b9698db0f7214c.
+
+## Start q9_cfbind_hybrid_v1 · 2026-12-20T14:07:39Z
+
+The 70-hour guard registered q9_cfbind_hybrid_v1 at 2026-12-20T14:07:37.250693+00:00 with registered training source 003fb1209d5004cc7631ce9937c6dbd8a827cd8c. The launch revision is 85bf97fc35f466802b8989e6f84d470d715b262d. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.1 and binding coefficient 0.15. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f.
