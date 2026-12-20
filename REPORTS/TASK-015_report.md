@@ -283,3 +283,7 @@ The four policies returned 1,580 entries including ineligible traces. Each eligi
 ## Seal the full visual crossover before scoring · 2026-12-20T06:42:29Z
 
 The eight ranks returned all 112 shards. Of 5,530 assigned slots, 5,530 admit interventions. The same edited tensor hashes were verified before and after each decoder change. The unit of inference is the lesion. Multiple decoder responses to the same case do not count as independent samples. [Details](TASK-015_enhanced_and_sonly.md).
+
+## Check calibration drift, checklist coverage and fixed-input effects · 2026-12-20T06:43:39Z
+
+Paid SkinCon false-present reward rates were Qwen Enhanced 190/636 (29.87%), MedGemma Enhanced 301/970 (31.03%). Among the four comparisons on the joint-correct cases, 0/4 fixed-input decoder intervals were wholly positive for the gold-probability contrast. These are single-seed, retrospective comparisons. The prespecified transfer study remains separate. [Details](TASK-015_enhanced_and_sonly.md).

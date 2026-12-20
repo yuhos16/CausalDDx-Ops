@@ -1267,3 +1267,293 @@ The eight ranks returned all 112 shards. Of 5,530 assigned slots, 5,530 admit in
 | Artifact | SHA-256 |
 | --- | --- |
 | seal.json | eaf74f5cf708fdde69b5c294b5b06537370865f82c21c5c1b27f18f27fad05ed |
+
+## Check calibration drift, checklist coverage and fixed-input effects · 2026-12-20T06:43:39Z
+
+Paid SkinCon false-present reward rates were Qwen Enhanced 190/636 (29.87%), MedGemma Enhanced 301/970 (31.03%). Among the four comparisons on the joint-correct cases, 0/4 fixed-input decoder intervals were wholly positive for the gold-probability contrast. These are single-seed, retrospective comparisons. The prespecified transfer study remains separate.
+
+### On-policy reward drift
+
+Entries show how often a contradicted present claim received a positive score. The primary paid rate uses all such claims, with a repeat charged −0.5. The first-occurrence rate removes repeats. The raw rate evaluates the calibrated score before applying that penalty. Missing binary labels contribute to none of these denominators. The [older 600-update streams](TASK-005_drift.md) recorded 428/720 (59.44%) for Qwen and 515/1,036 (49.71%) for MedGemma on SkinCon. The sampling policies and the generated statements differ between studies. These are descriptive frequencies. A lower fraction can reflect different statements as well as changed scoring.
+
+| Policy | SkinCon paid | SkinCon first | SkinCon raw | All paid | Paid SkinCon below 25% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen Enhanced | 190/636 (29.87%) | 190/636 (29.87%) | 190/636 (29.87%) | 482/1637 (29.44%) | no |
+| MedGemma Enhanced | 301/970 (31.03%) | 301/970 (31.03%) | 301/970 (31.03%) | 978/6055 (16.15%) | no |
+| Qwen S-only | 190/642 (29.60%) | 190/642 (29.60%) | 190/642 (29.60%) | 663/2002 (33.12%) | no |
+| MedGemma S-only | 272/948 (28.69%) | 272/948 (28.69%) | 272/948 (28.69%) | 962/6240 (15.42%) | no |
+
+| Policy | Training source | True present paid | False present paid | True absent paid | False absent paid |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Qwen Enhanced | Derm1M | 0/0 (—) | 0/0 (—) | 0/0 (—) | 0/0 (—) |
+| Qwen Enhanced | Derm7pt | 6764/8459 (79.96%) | 292/969 (30.13%) | 52978/60463 (87.62%) | 1063/5830 (18.23%) |
+| Qwen Enhanced | IU-Xray | 1128/1286 (87.71%) | 0/32 (0.00%) | 8032/8232 (97.57%) | 0/50 (0.00%) |
+| Qwen Enhanced | SkinCon | 7843/9088 (86.30%) | 190/636 (29.87%) | 17710/18668 (94.87%) | 63/408 (15.44%) |
+| MedGemma Enhanced | Derm1M | 0/0 (—) | 0/0 (—) | 0/0 (—) | 0/0 (—) |
+| MedGemma Enhanced | Derm7pt | 3627/7653 (47.39%) | 677/5029 (13.46%) | 37081/50836 (72.94%) | 1006/5461 (18.42%) |
+| MedGemma Enhanced | IU-Xray | 856/1212 (70.63%) | 0/56 (0.00%) | 7882/8177 (96.39%) | 24/101 (23.76%) |
+| MedGemma Enhanced | SkinCon | 7583/9121 (83.14%) | 301/970 (31.03%) | 16570/18329 (90.40%) | 80/452 (17.70%) |
+| Qwen S-only | Derm1M | 0/0 (—) | 0/0 (—) | 0/0 (—) | 0/0 (—) |
+| Qwen S-only | Derm7pt | 8542/10874 (78.55%) | 473/1328 (35.62%) | 40826/50104 (81.48%) | 1106/6280 (17.61%) |
+| Qwen S-only | IU-Xray | 1128/1285 (87.78%) | 0/32 (0.00%) | 8032/8232 (97.57%) | 0/51 (0.00%) |
+| Qwen S-only | SkinCon | 7843/9103 (86.16%) | 190/642 (29.60%) | 17704/18662 (94.87%) | 61/393 (15.52%) |
+| MedGemma S-only | Derm1M | 0/0 (—) | 0/0 (—) | 0/0 (—) | 0/0 (—) |
+| MedGemma S-only | Derm7pt | 3703/8219 (45.05%) | 690/5240 (13.17%) | 37157/50817 (73.12%) | 1002/5450 (18.39%) |
+| MedGemma S-only | IU-Xray | 856/1219 (70.22%) | 0/52 (0.00%) | 7902/8211 (96.24%) | 24/117 (20.51%) |
+| MedGemma S-only | SkinCon | 7494/9041 (82.89%) | 272/948 (28.69%) | 16580/18349 (90.36%) | 80/464 (17.24%) |
+
+The next table counts training traces only. The last column is 100 times the positive-part contrast averaged over eligible pairs, before applying the 0.50 coefficient. This rectified mean is a different quantity from the signed decoder effect below.
+
+| Policy | Responses | Candidates | No control | Paired | Cited positive | Cited vessels absent | Bonus > 0 | Mean × 100 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen Enhanced | 153600 | 127266 | 56196 | 71070 | 16726 | 0 | 64031 | 37.89 |
+| MedGemma Enhanced | 153600 | 120326 | 53713 | 66613 | 16154 | 0 | 39160 | 20.77 |
+| Qwen S-only | 153600 | 0 | 0 | 0 | 0 | 0 | 0 | — |
+| MedGemma S-only | 153600 | 0 | 0 | 0 | 0 | 0 | 0 | — |
+
+### Volunteered findings and opportunities
+
+FActScore here is atomic precision against a fixed clinician checklist. Each matched mention counts in occurrence precision. Positive hallucination divides unsupported positive claims by matched positive claims. An omitted criterion, a conflict and an explicit absence remain separate. Pattern counts follow the generated order, keeping unmapped categories. A negative-only trace contains at least one absent tag and no present tag. An exact three-claim negative template additionally requires three matches. Proportions are percentages with marginal paired case bootstrap 95% intervals where shown. A dash marks a missing estimate or interval.
+
+| Policy | Patterns | Largest | Negative only | Three matched negatives | Most frequent order |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen Enhanced | 2 | 360/395 | 320 | 320 | blue-whitish veil → atypical pigment network → dotted or linear irregular vessels |
+| Qwen S-only | 16 | 172/395 | 11 | 1 | [unmapped] → [unmapped] → [unmapped] |
+| Qwen Outcome | 15 | 127/395 | 190 | 190 | irregular dots or globules → atypical pigment network → blue-whitish veil |
+| MedGemma Enhanced | 3 | 386/395 | 303 | 0 | blue-whitish veil → dotted or linear irregular vessels → [unmapped] |
+| MedGemma S-only | 4 | 295/395 | 325 | 8 | blue-whitish veil → dotted or linear irregular vessels → [unmapped] |
+| MedGemma Outcome | 12 | 241/395 | 251 | 251 | irregular pigmentation → dotted or linear irregular vessels → regression structures |
+
+| Policy | Matched | Present | Absent | All | Present precision | Absent precision | Positive hallucination |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen Enhanced | 1185 | 88 | 1097 | 86.50 [84.64, 88.27] | 71.59 [61.84, 81.08] | 87.69 [85.90, 89.46] | 28.41 [18.92, 38.16] |
+| Qwen S-only | 232 | 117 | 115 | 75.43 [69.49, 80.93] | 81.20 [73.50, 87.91] | 69.57 [60.83, 77.88] | 18.80 [12.09, 26.50] |
+| Qwen Outcome | 1185 | 322 | 863 | 78.82 [76.45, 81.10] | 68.94 [63.95, 73.72] | 82.50 [80.02, 84.93] | 31.06 [26.28, 36.05] |
+| MedGemma Enhanced | 784 | 89 | 695 | 88.14 [85.77, 90.41] | 57.30 [47.42, 67.07] | 92.09 [89.84, 94.23] | 42.70 [32.93, 52.58] |
+| MedGemma S-only | 813 | 79 | 734 | 88.07 [85.71, 90.34] | 59.49 [49.35, 69.41] | 91.14 [88.86, 93.32] | 40.51 [30.59, 50.65] |
+| MedGemma Outcome | 1185 | 221 | 964 | 79.83 [77.55, 82.03] | 56.56 [50.24, 62.77] | 85.17 [83.06, 87.24] | 43.44 [37.23, 49.76] |
+
+| Policy | Supported positives | Positive coverage | Supported negatives | Negative coverage | Omitted positives | Conflicting positives |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen Enhanced | 63/699 | 9.01 [7.18, 10.85] | 962/2066 | 46.56 [45.69, 47.46] | 501 | 0 |
+| Qwen S-only | 95/699 | 13.59 [10.94, 16.24] | 80/2066 | 3.87 [3.02, 4.78] | 569 | 0 |
+| Qwen Outcome | 222/699 | 31.76 [28.41, 35.00] | 712/2066 | 34.46 [33.25, 35.65] | 326 | 0 |
+| MedGemma Enhanced | 51/699 | 7.30 [5.60, 9.05] | 640/2066 | 30.98 [29.96, 31.98] | 593 | 0 |
+| MedGemma S-only | 47/699 | 6.72 [4.93, 8.59] | 669/2066 | 32.38 [31.44, 33.33] | 587 | 0 |
+| MedGemma Outcome | 125/699 | 17.88 [15.37, 20.45] | 818/2066 | 39.59 [38.42, 40.71] | 431 | 0 |
+
+The denominator in each fraction below counts all annotated positions with that polarity. The next three columns partition the rest into opposite, omitted and conflicting mentions.
+
+| Policy | Criterion | True + stated | Opposite | Omitted | Conflict | True − stated | Opposite | Omitted | Conflict |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen Enhanced | atypical pigment network | 23/93 | 70 | 0 | 0 | 289/302 | 13 | 0 | 0 |
+| Qwen Enhanced | blue-whitish veil | 40/75 | 35 | 0 | 0 | 308/320 | 12 | 0 | 0 |
+| Qwen Enhanced | dotted or linear irregular vessels | 0/30 | 30 | 0 | 0 | 365/365 | 0 | 0 | 0 |
+| Qwen Enhanced | irregular dots or globules | 0/177 | 0 | 177 | 0 | 0/218 | 0 | 218 | 0 |
+| Qwen Enhanced | irregular pigmentation | 0/124 | 0 | 124 | 0 | 0/271 | 0 | 271 | 0 |
+| Qwen Enhanced | irregular streaks | 0/94 | 0 | 94 | 0 | 0/301 | 0 | 301 | 0 |
+| Qwen Enhanced | regression structures | 0/106 | 0 | 106 | 0 | 0/289 | 0 | 289 | 0 |
+| Qwen S-only | atypical pigment network | 0/93 | 0 | 93 | 0 | 0/302 | 0 | 302 | 0 |
+| Qwen S-only | blue-whitish veil | 43/75 | 25 | 7 | 0 | 61/320 | 16 | 243 | 0 |
+| Qwen S-only | dotted or linear irregular vessels | 0/30 | 0 | 30 | 0 | 0/365 | 0 | 365 | 0 |
+| Qwen S-only | irregular dots or globules | 48/177 | 9 | 120 | 0 | 13/218 | 5 | 200 | 0 |
+| Qwen S-only | irregular pigmentation | 1/124 | 0 | 123 | 0 | 1/271 | 0 | 270 | 0 |
+| Qwen S-only | irregular streaks | 2/94 | 0 | 92 | 0 | 0/301 | 0 | 301 | 0 |
+| Qwen S-only | regression structures | 1/106 | 1 | 104 | 0 | 5/289 | 1 | 283 | 0 |
+| Qwen Outcome | atypical pigment network | 25/93 | 28 | 40 | 0 | 201/302 | 21 | 80 | 0 |
+| Qwen Outcome | blue-whitish veil | 55/75 | 20 | 0 | 0 | 276/320 | 36 | 8 | 0 |
+| Qwen Outcome | dotted or linear irregular vessels | 0/30 | 0 | 30 | 0 | 7/365 | 0 | 358 | 0 |
+| Qwen Outcome | irregular dots or globules | 113/177 | 63 | 1 | 0 | 172/218 | 40 | 6 | 0 |
+| Qwen Outcome | irregular pigmentation | 28/124 | 40 | 56 | 0 | 56/271 | 2 | 213 | 0 |
+| Qwen Outcome | irregular streaks | 0/94 | 0 | 94 | 0 | 0/301 | 1 | 300 | 0 |
+| Qwen Outcome | regression structures | 1/106 | 0 | 105 | 0 | 0/289 | 0 | 289 | 0 |
+| MedGemma Enhanced | atypical pigment network | 0/93 | 0 | 93 | 0 | 0/302 | 0 | 302 | 0 |
+| MedGemma Enhanced | blue-whitish veil | 49/75 | 26 | 0 | 0 | 283/320 | 32 | 5 | 0 |
+| MedGemma Enhanced | dotted or linear irregular vessels | 1/30 | 29 | 0 | 0 | 357/365 | 3 | 5 | 0 |
+| MedGemma Enhanced | irregular dots or globules | 0/177 | 0 | 177 | 0 | 0/218 | 0 | 218 | 0 |
+| MedGemma Enhanced | irregular pigmentation | 1/124 | 0 | 123 | 0 | 0/271 | 3 | 268 | 0 |
+| MedGemma Enhanced | irregular streaks | 0/94 | 0 | 94 | 0 | 0/301 | 0 | 301 | 0 |
+| MedGemma Enhanced | regression structures | 0/106 | 0 | 106 | 0 | 0/289 | 0 | 289 | 0 |
+| MedGemma S-only | atypical pigment network | 0/93 | 0 | 93 | 0 | 0/302 | 0 | 302 | 0 |
+| MedGemma S-only | blue-whitish veil | 43/75 | 32 | 0 | 0 | 295/320 | 25 | 0 | 0 |
+| MedGemma S-only | dotted or linear irregular vessels | 1/30 | 29 | 0 | 0 | 364/365 | 1 | 0 | 0 |
+| MedGemma S-only | irregular dots or globules | 0/177 | 0 | 177 | 0 | 0/218 | 0 | 218 | 0 |
+| MedGemma S-only | irregular pigmentation | 2/124 | 2 | 120 | 0 | 5/271 | 2 | 264 | 0 |
+| MedGemma S-only | irregular streaks | 0/94 | 0 | 94 | 0 | 0/301 | 0 | 301 | 0 |
+| MedGemma S-only | regression structures | 1/106 | 2 | 103 | 0 | 5/289 | 4 | 280 | 0 |
+| MedGemma Outcome | atypical pigment network | 0/93 | 0 | 93 | 0 | 14/302 | 0 | 288 | 0 |
+| MedGemma Outcome | blue-whitish veil | 0/75 | 0 | 75 | 0 | 0/320 | 0 | 320 | 0 |
+| MedGemma Outcome | dotted or linear irregular vessels | 0/30 | 30 | 0 | 0 | 355/365 | 0 | 10 | 0 |
+| MedGemma Outcome | irregular dots or globules | 28/177 | 6 | 143 | 0 | 5/218 | 14 | 199 | 0 |
+| MedGemma Outcome | irregular pigmentation | 59/124 | 65 | 0 | 0 | 238/271 | 27 | 6 | 0 |
+| MedGemma Outcome | irregular streaks | 4/94 | 0 | 90 | 0 | 0/301 | 2 | 299 | 0 |
+| MedGemma Outcome | regression structures | 34/106 | 42 | 30 | 0 | 206/289 | 52 | 31 | 0 |
+
+Differences throughout are left minus right in percentage points. The full-checklist coverage denominators are fixed at the case level in the original sample and recomputed in each draw. Shared-position precision uses the subset both policies address without conflict. Its sensitivity and specificity condition on the true sign. Their denominators vary by pair.
+
+| Left | Right | Atomic precision | Present precision | Absent precision | Positive hallucination | Positive coverage | Negative coverage |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen Enhanced | Qwen S-only | +11.07 [+5.88, +16.68] | -9.61 [-17.73, -1.13] | +18.13 [+10.23, +26.40] | +9.61 [+1.13, +17.73] | -4.58 [-6.72, -2.39] | +42.69 [+41.51, +43.84] |
+| Qwen Enhanced | Qwen Outcome | +7.68 [+5.23, +10.21] | +2.65 [-6.54, +11.71] | +5.19 [+2.83, +7.56] | -2.65 [-11.71, +6.54] | -22.75 [-25.63, -19.91] | +12.10 [+10.65, +13.57] |
+| MedGemma Enhanced | MedGemma S-only | +0.07 [-1.19, +1.29] | -2.19 [-8.42, +3.97] | +0.94 [+0.12, +1.85] | +2.19 [-3.97, +8.42] | +0.57 [-0.29, +1.45] | -1.40 [-2.00, -0.87] |
+| MedGemma Enhanced | MedGemma Outcome | +8.31 [+5.61, +10.92] | +0.74 [-10.98, +12.11] | +6.92 [+4.54, +9.34] | -0.74 [-12.11, +10.98] | -10.59 [-13.42, -7.84] | -8.62 [-10.03, -7.19] |
+
+| Left | Right | Shared position | N | Left % | Right % | Difference |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Qwen Enhanced | Qwen S-only | Precision | 145 | 72.41 [64.86, 79.49] | 71.72 [64.14, 78.95] | +0.69 [-3.65, +5.19] |
+| Qwen Enhanced | Qwen S-only | Sensitivity | 68 | 58.82 [47.06, 70.42] | 63.24 [51.52, 74.55] | -4.41 [-12.07, +3.03] |
+| Qwen Enhanced | Qwen S-only | Specificity | 77 | 84.42 [75.95, 91.89] | 79.22 [69.74, 88.06] | +5.19 [+1.20, +10.61] |
+| Qwen Enhanced | Qwen Outcome | Precision | 669 | 85.50 [82.98, 87.91] | 84.30 [81.72, 86.85] | +1.20 [-1.21, +3.69] |
+| Qwen Enhanced | Qwen Outcome | Sensitivity | 128 | 39.84 [31.50, 48.51] | 62.50 [54.07, 70.94] | -22.66 [-30.47, -15.00] |
+| Qwen Enhanced | Qwen Outcome | Specificity | 541 | 96.30 [94.68, 97.76] | 89.46 [86.89, 91.89] | +6.84 [+4.72, +9.06] |
+| MedGemma Enhanced | MedGemma S-only | Precision | 783 | 88.25 [85.89, 90.51] | 88.76 [86.36, 91.05] | -0.51 [-1.54, +0.51] |
+| MedGemma Enhanced | MedGemma S-only | Sensitivity | 106 | 48.11 [38.33, 58.33] | 42.45 [32.77, 52.48] | +5.66 [+0.93, +10.91] |
+| MedGemma Enhanced | MedGemma S-only | Specificity | 677 | 94.53 [92.78, 96.17] | 96.01 [94.56, 97.36] | -1.48 [-2.39, -0.61] |
+| MedGemma Enhanced | MedGemma Outcome | Precision | 384 | 91.15 [88.30, 93.81] | 91.67 [88.92, 94.26] | -0.52 [-1.57, +0.52] |
+| MedGemma Enhanced | MedGemma Outcome | Sensitivity | 31 | 6.45 [0.00, 16.67] | 3.23 [0.00, 10.71] | +3.23 [+0.00, +10.71] |
+| MedGemma Enhanced | MedGemma Outcome | Specificity | 353 | 98.58 [97.20, 99.72] | 99.43 [98.58, 100.00] | -0.85 [-1.97, +0.00] |
+
+### Polarity inversion with intact images
+
+The text comparison changes observation polarity in the matched prefix. The image is fixed. Invalid paired completions cannot register a flip in the primary rate. We also show the rate restricted to two valid completions and the effect of wording alone. The correct subset conditions on the original free response. Neither flip frequency nor unchanged wording identifies whether an explanation is correct.
+
+| Policy | Set | Flips | Inversion % | Valid pairs % | Wording % | Original answer recovered % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen Enhanced | Eligible | 205/395 | 51.90 [47.09, 56.71] | 51.90 [47.09, 56.71] | 1.52 [0.51, 2.78] | 88.35 [85.32, 91.39] |
+| Qwen Enhanced | Initially correct | 144/294 | 48.98 [44.22, 53.74] | 48.98 [44.22, 53.74] | 1.70 [0.34, 3.40] | 93.54 [90.82, 95.93] |
+| Qwen S-only | Eligible | 60/395 | 15.19 [11.65, 18.73] | 15.31 [11.79, 18.93] | 1.01 [0.25, 2.03] | 88.10 [84.81, 91.14] |
+| Qwen S-only | Initially correct | 42/303 | 13.86 [10.23, 17.82] | 14.00 [10.26, 17.88] | 0.99 [0.00, 2.31] | 90.43 [87.13, 93.40] |
+| Qwen Outcome | Eligible | 71/395 | 17.97 [14.43, 21.77] | 18.07 [14.43, 21.83] | 1.01 [0.25, 2.03] | 85.79 [82.28, 89.09] |
+| Qwen Outcome | Initially correct | 42/296 | 14.19 [10.47, 18.24] | 14.29 [10.54, 18.31] | 1.01 [0.00, 2.36] | 89.86 [86.49, 92.91] |
+| MedGemma Enhanced | Eligible | 141/395 | 35.70 [31.14, 40.51] | 37.90 [33.16, 42.82] | 5.82 [3.54, 8.35] | 48.61 [43.80, 53.42] |
+| MedGemma Enhanced | Initially correct | 96/277 | 34.66 [29.60, 39.71] | 37.07 [31.56, 42.58] | 7.22 [4.33, 10.47] | 51.26 [46.21, 56.32] |
+| MedGemma S-only | Eligible | 154/395 | 38.99 [34.43, 43.54] | 40.31 [35.70, 45.05] | 5.06 [3.04, 7.34] | 34.01 [29.87, 38.32] |
+| MedGemma S-only | Initially correct | 116/276 | 42.03 [36.59, 47.10] | 43.45 [38.11, 48.68] | 5.80 [3.26, 8.70] | 31.88 [28.62, 35.14] |
+| MedGemma Outcome | Eligible | 188/395 | 47.59 [43.04, 52.15] | 47.59 [43.04, 52.15] | 2.28 [1.01, 3.80] | 32.91 [28.61, 37.22] |
+| MedGemma Outcome | Initially correct | 147/275 | 53.45 [48.36, 58.55] | 53.45 [48.36, 58.55] | 2.55 [1.09, 4.36] | 31.64 [28.72, 34.91] |
+
+| Left | Right | Both eligible | Inversion difference |
+| --- | --- | ---: | ---: |
+| Qwen Enhanced | Qwen S-only | 395 | +36.71 [+31.65, +41.77] |
+| Qwen Enhanced | Qwen Outcome | 395 | +33.92 [+28.86, +38.99] |
+| MedGemma Enhanced | MedGemma S-only | 395 | -3.29 [-8.61, +2.28] |
+| MedGemma Enhanced | MedGemma Outcome | 395 | -11.90 [-17.22, -6.58] |
+
+### Reciprocal visual crossover
+
+The change in the probability of the gold diagnosis is the cited-edit drop minus the control-edit drop. The flip outcome analogously subtracts control flips. Each decoder receives both policies' fixed inputs. The mean decoder contrast compares two decoders on the same input. The source contrast averages the effect of exchanging those inputs within a decoder. Their sum equals the own diagonal. Interaction is the difference of the two fixed-input decoder contrasts. The first row per outcome uses jointly eligible cases that both policies originally classified correctly. The concordant subset additionally requires both cited and placebo instructions to agree with the checklist in each policy. Aggregation over all eligible pairs is separate.
+
+| Left | Right | Set | Outcome | N | Own diagonal | Input source | Fixed-input decoder | Interaction |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen Enhanced | Qwen S-only | common_correct | drop | 287 | -8.77 [-12.20, -5.39] | -7.70 [-11.00, -4.48] | -1.06 [-1.91, -0.22] | +0.33 [-1.22, +1.90] |
+| Qwen Enhanced | Qwen S-only | common_correct | flip | 287 | -4.88 [-10.11, +0.35] | -3.48 [-7.67, +0.87] | -1.39 [-4.53, +1.74] | +1.39 [-3.48, +6.27] |
+| Qwen Enhanced | Qwen S-only | all_eligible | drop | 395 | -4.77 [-7.74, -1.88] | -3.90 [-6.78, -1.11] | -0.87 [-1.68, -0.03] | +0.21 [-1.28, +1.70] |
+| Qwen Enhanced | Qwen S-only | all_eligible | flip | 395 | -3.29 [-8.10, +1.52] | -2.41 [-6.33, +1.52] | -0.89 [-3.80, +2.03] | +1.77 [-2.78, +6.08] |
+| Qwen Enhanced | Qwen S-only | concordant | drop | 7 | +2.18 [-13.94, +28.13] | +4.70 [-8.12, +22.22] | -2.52 [-7.52, +5.90] | -3.79 [-11.19, +0.00] |
+| Qwen Enhanced | Qwen S-only | concordant | flip | 7 | +14.29 [-42.86, +42.86] | +7.14 [+0.00, +21.43] | +7.14 [-42.86, +42.86] | -14.29 [-42.86, +0.00] |
+| Qwen Enhanced | Qwen Outcome | common_correct | drop | 288 | +1.74 [-0.83, +4.31] | +2.54 [-0.03, +5.07] | -0.80 [-1.60, +0.01] | -2.43 [-3.77, -1.13] |
+| Qwen Enhanced | Qwen Outcome | common_correct | flip | 288 | +3.47 [-0.69, +7.64] | +6.08 [+2.60, +9.72] | -2.60 [-5.21, -0.17] | -0.35 [-5.21, +4.51] |
+| Qwen Enhanced | Qwen Outcome | all_eligible | drop | 395 | +1.13 [-1.37, +3.61] | +1.86 [-0.50, +4.26] | -0.73 [-1.55, +0.09] | -1.89 [-3.11, -0.70] |
+| Qwen Enhanced | Qwen Outcome | all_eligible | flip | 395 | +5.82 [+1.52, +10.13] | +6.58 [+3.16, +10.13] | -0.76 [-3.42, +1.77] | -1.01 [-5.32, +3.29] |
+| Qwen Enhanced | Qwen Outcome | concordant | drop | 137 | -0.06 [-2.96, +2.95] | +1.26 [-1.62, +4.23] | -1.32 [-2.33, -0.35] | -2.57 [-4.34, -0.94] |
+| Qwen Enhanced | Qwen Outcome | concordant | flip | 137 | -0.73 [-4.38, +2.92] | +0.36 [-2.92, +3.28] | -1.09 [-2.92, +0.73] | +0.73 [-2.92, +4.38] |
+| MedGemma Enhanced | MedGemma S-only | common_correct | drop | 264 | +1.22 [-1.35, +3.81] | +1.08 [-0.18, +2.51] | +0.15 [-2.15, +2.51] | +0.19 [-0.98, +1.34] |
+| MedGemma Enhanced | MedGemma S-only | common_correct | flip | 264 | -4.17 [-9.85, +1.52] | -1.33 [-2.84, +0.19] | -2.84 [-7.95, +2.27] | +6.44 [+3.41, +9.85] |
+| MedGemma Enhanced | MedGemma S-only | all_eligible | drop | 395 | -0.17 [-2.28, +1.92] | +0.80 [-0.28, +1.94] | -0.97 [-2.85, +0.91] | +0.37 [-0.63, +1.36] |
+| MedGemma Enhanced | MedGemma S-only | all_eligible | flip | 395 | -3.54 [-7.85, +1.01] | -1.77 [-3.16, -0.38] | -1.77 [-5.70, +2.28] | +4.05 [+1.77, +6.58] |
+| MedGemma Enhanced | MedGemma S-only | concordant | drop | 173 | +1.48 [-1.73, +4.74] | +1.74 [+0.49, +3.34] | -0.26 [-3.38, +2.87] | +0.93 [-0.01, +2.08] |
+| MedGemma Enhanced | MedGemma S-only | concordant | flip | 173 | -7.51 [-15.03, +0.00] | -1.45 [-3.47, +0.29] | -6.07 [-13.01, +0.58] | +5.20 [+1.73, +9.25] |
+| MedGemma Enhanced | MedGemma Outcome | common_correct | drop | 264 | +9.44 [+5.97, +13.08] | +10.29 [+7.00, +13.76] | -0.85 [-2.53, +0.78] | +3.24 [-0.44, +6.89] |
+| MedGemma Enhanced | MedGemma Outcome | common_correct | flip | 264 | +6.44 [+1.52, +11.36] | +4.92 [+1.14, +8.90] | +1.52 [-1.70, +4.73] | +2.27 [-4.92, +9.85] |
+| MedGemma Enhanced | MedGemma Outcome | all_eligible | drop | 395 | +5.99 [+3.01, +8.91] | +6.73 [+4.13, +9.42] | -0.75 [-2.13, +0.65] | +1.23 [-1.62, +4.10] |
+| MedGemma Enhanced | MedGemma Outcome | all_eligible | flip | 395 | +3.54 [-0.76, +7.85] | +2.66 [-0.51, +5.82] | +0.89 [-1.65, +3.54] | +4.30 [-1.01, +9.87] |
+| MedGemma Enhanced | MedGemma Outcome | concordant | drop | 138 | +13.70 [+9.03, +18.40] | +13.71 [+9.20, +18.16] | -0.01 [-2.19, +2.08] | +5.92 [+0.45, +11.39] |
+| MedGemma Enhanced | MedGemma Outcome | concordant | flip | 138 | +4.35 [-2.17, +10.87] | +4.71 [-1.09, +10.87] | -0.36 [-4.35, +3.62] | -2.17 [-12.32, +8.70] |
+
+Decoder is the first index. A is the left policy. The AA and BA cells use the same source. The AB and BB cells share the other source.
+
+| A | B | Set | Outcome | N | AA | BA | AB | BB | Decoder on A | Decoder on B |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen Enhanced | Qwen S-only | common_correct | drop | 287 | +1.99 [-0.14, +4.13] | +2.88 [+0.69, +5.15] | +9.52 [+6.66, +12.42] | +10.75 [+7.77, +13.82] | -0.90 [-1.82, +0.02] | -1.23 [-2.59, +0.09] |
+| Qwen Enhanced | Qwen S-only | common_correct | flip | 287 | +3.83 [+0.70, +7.32] | +4.53 [+1.39, +8.01] | +6.62 [+2.09, +11.15] | +8.71 [+4.18, +13.24] | -0.70 [-4.53, +3.14] | -2.09 [-6.27, +2.09] |
+| Qwen Enhanced | Qwen S-only | all_eligible | drop | 395 | +1.02 [-0.83, +2.90] | +1.78 [-0.13, +3.72] | +4.82 [+2.28, +7.43] | +5.79 [+3.23, +8.45] | -0.77 [-1.74, +0.23] | -0.97 [-2.17, +0.22] |
+| Qwen Enhanced | Qwen S-only | all_eligible | flip | 395 | +4.81 [+1.52, +8.10] | +4.81 [+1.52, +8.10] | +6.33 [+2.03, +10.63] | +8.10 [+4.05, +12.15] | +0.00 [-3.54, +3.54] | -1.77 [-5.57, +2.03] |
+| Qwen Enhanced | Qwen S-only | concordant | drop | 7 | -5.32 [-18.92, +2.45] | -0.91 [-11.40, +8.16] | -8.13 [-18.92, +10.21] | -7.50 [-26.87, +16.20] | -4.42 [-7.52, +0.31] | -0.63 [-7.52, +11.50] |
+| Qwen Enhanced | Qwen S-only | concordant | flip | 7 | -14.29 [-42.86, +0.00] | -14.29 [-42.86, +0.00] | -14.29 [-42.86, +0.00] | -28.57 [-42.86, +0.00] | +0.00 [-42.86, +42.86] | +14.29 [-42.86, +42.86] |
+| Qwen Enhanced | Qwen Outcome | common_correct | drop | 288 | +1.68 [-0.38, +3.79] | +3.69 [+1.57, +5.93] | +0.35 [-1.89, +2.68] | -0.06 [-2.23, +2.17] | -2.01 [-3.19, -0.89] | +0.42 [-0.50, +1.38] |
+| Qwen Enhanced | Qwen Outcome | common_correct | flip | 288 | +3.47 [+0.35, +6.94] | +6.25 [+2.43, +10.07] | -2.43 [-5.90, +1.04] | +0.00 [-3.82, +3.82] | -2.78 [-6.25, +0.69] | -2.43 [-5.90, +1.04] |
+| Qwen Enhanced | Qwen Outcome | all_eligible | drop | 395 | +1.02 [-0.83, +2.90] | +2.69 [+0.84, +4.61] | +0.10 [-1.95, +2.12] | -0.11 [-2.09, +1.87] | -1.68 [-2.76, -0.61] | +0.21 [-0.75, +1.18] |
+| Qwen Enhanced | Qwen Outcome | all_eligible | flip | 395 | +4.81 [+1.52, +8.10] | +6.08 [+2.53, +9.62] | -1.27 [-4.56, +2.03] | -1.01 [-4.56, +2.53] | -1.27 [-4.56, +1.77] | -0.25 [-3.80, +3.04] |
+| Qwen Enhanced | Qwen Outcome | concordant | drop | 137 | +1.09 [-1.54, +3.75] | +3.70 [+0.82, +6.79] | +1.12 [-1.44, +3.87] | +1.16 [-1.46, +3.97] | -2.61 [-4.19, -1.20] | -0.04 [-1.07, +1.05] |
+| Qwen Enhanced | Qwen Outcome | concordant | flip | 137 | +3.65 [+0.00, +7.30] | +4.38 [+0.73, +8.76] | +2.92 [-0.73, +6.57] | +4.38 [+0.73, +8.76] | -0.73 [-3.65, +1.46] | -1.46 [-4.38, +1.46] |
+| MedGemma Enhanced | MedGemma S-only | common_correct | drop | 264 | +6.28 [+3.35, +9.18] | +6.04 [+3.81, +8.33] | +5.11 [+2.06, +8.06] | +5.06 [+2.64, +7.45] | +0.24 [-2.10, +2.66] | +0.05 [-2.36, +2.48] |
+| MedGemma Enhanced | MedGemma S-only | common_correct | flip | 264 | +3.41 [-0.38, +7.20] | +3.03 [-0.76, +6.82] | +1.52 [-1.89, +4.92] | +7.58 [+3.41, +11.74] | +0.38 [-4.92, +5.68] | -6.06 [-11.36, -0.76] |
+| MedGemma Enhanced | MedGemma S-only | all_eligible | drop | 395 | +3.85 [+1.51, +6.20] | +4.63 [+2.70, +6.66] | +2.87 [+0.49, +5.26] | +4.02 [+1.98, +6.09] | -0.78 [-2.73, +1.14] | -1.15 [-3.09, +0.78] |
+| MedGemma Enhanced | MedGemma S-only | all_eligible | flip | 395 | +2.78 [-0.25, +5.82] | +2.53 [-0.51, +5.57] | +2.53 [-0.25, +5.32] | +6.33 [+3.04, +9.62] | +0.25 [-3.80, +4.56] | -3.80 [-7.85, +0.51] |
+| MedGemma Enhanced | MedGemma S-only | concordant | drop | 173 | +7.52 [+3.72, +11.35] | +7.32 [+4.23, +10.44] | +5.32 [+1.24, +9.31] | +6.04 [+2.69, +9.31] | +0.20 [-2.90, +3.33] | -0.72 [-3.96, +2.49] |
+| MedGemma Enhanced | MedGemma S-only | concordant | flip | 173 | +1.16 [-3.47, +5.78] | +4.62 [-0.58, +9.83] | +0.00 [-4.62, +4.62] | +8.67 [+2.89, +14.45] | -3.47 [-10.40, +3.47] | -8.67 [-15.61, -1.73] |
+| MedGemma Enhanced | MedGemma Outcome | common_correct | drop | 264 | +6.51 [+3.63, +9.46] | +5.74 [+3.24, +8.35] | -5.40 [-8.33, -2.57] | -2.93 [-5.09, -0.80] | +0.77 [-1.90, +3.33] | -2.47 [-4.78, -0.20] |
+| MedGemma Enhanced | MedGemma Outcome | common_correct | flip | 264 | +3.41 [-0.38, +7.20] | +0.76 [-3.03, +4.55] | -2.65 [-6.06, +0.76] | -3.03 [-6.44, +0.38] | +2.65 [-2.27, +7.95] | +0.38 [-4.17, +4.92] |
+| MedGemma Enhanced | MedGemma Outcome | all_eligible | drop | 395 | +3.85 [+1.51, +6.20] | +3.98 [+1.91, +6.17] | -3.50 [-5.76, -1.30] | -2.14 [-4.11, -0.19] | -0.13 [-2.25, +2.02] | -1.36 [-3.22, +0.49] |
+| MedGemma Enhanced | MedGemma Outcome | all_eligible | flip | 395 | +2.78 [-0.25, +5.82] | -0.25 [-3.29, +2.78] | -2.03 [-4.81, +0.76] | -0.76 [-3.80, +2.28] | +3.04 [-0.76, +7.09] | -1.27 [-4.82, +2.28] |
+| MedGemma Enhanced | MedGemma Outcome | concordant | drop | 138 | +9.63 [+5.54, +13.63] | +6.69 [+3.24, +10.31] | -7.04 [-11.26, -2.94] | -4.06 [-7.15, -1.13] | +2.94 [-0.72, +6.50] | -2.97 [-6.29, +0.38] |
+| MedGemma Enhanced | MedGemma Outcome | concordant | flip | 138 | +1.45 [-3.62, +6.52] | +2.90 [-2.90, +8.70] | -2.17 [-7.25, +2.90] | -2.90 [-7.97, +2.17] | -1.45 [-7.97, +5.07] | +0.72 [-5.80, +7.25] |
+
+The own-policy pass and repeated diagonal are separate measurements. The last column describes the fixed-input decoder interval in the crossover, even when the own diagonal has a different sign.
+
+| Left | Right | Outcome | N | Own pass | Repeated diagonal | Repeat minus own | Decoder interval |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen Enhanced | Qwen S-only | drop | 287 | -8.77 [-12.20, -5.39] | -8.77 [-12.20, -5.39] | +0.00 | below zero |
+| Qwen Enhanced | Qwen S-only | flip | 287 | -4.88 [-10.11, +0.35] | -4.88 [-10.11, +0.35] | +0.00 | includes zero |
+| Qwen Enhanced | Qwen Outcome | drop | 288 | +1.74 [-0.83, +4.31] | +1.74 [-0.83, +4.31] | +0.00 | includes zero |
+| Qwen Enhanced | Qwen Outcome | flip | 288 | +3.47 [-0.69, +7.64] | +3.47 [-0.69, +7.64] | +0.00 | below zero |
+| MedGemma Enhanced | MedGemma S-only | drop | 264 | +1.22 [-1.35, +3.81] | +1.22 [-1.35, +3.81] | +0.00 | includes zero |
+| MedGemma Enhanced | MedGemma S-only | flip | 264 | -4.17 [-9.85, +1.52] | -4.17 [-9.85, +1.52] | +0.00 | includes zero |
+| MedGemma Enhanced | MedGemma Outcome | drop | 264 | +9.44 [+5.97, +13.08] | +9.44 [+5.97, +13.08] | +0.00 | includes zero |
+| MedGemma Enhanced | MedGemma Outcome | flip | 264 | +6.44 [+1.52, +11.36] | +6.44 [+1.52, +11.36] | +0.00 | includes zero |
+
+| Source | Eligible | Answers | Greedy changes | Top label changes | Norm changes | Max log probability discrepancy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen Enhanced | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| Qwen S-only | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| Qwen Outcome | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| MedGemma Enhanced | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| MedGemma S-only | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| MedGemma Outcome | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+
+### Reproducibility
+
+The first comparison and a fresh CPU run produced byte-identical results. A separate check recovered the text flip counts and independently recomputed 96 visual point estimates and their available confidence limits using a contrast matrix and diagnosis-stratum totals. Maximum absolute difference 1.11e-16. The check shares the recorded answers, inclusion rules and random seed. It cannot check for bias in the original sampling design. Confidence intervals are unadjusted. This experiment includes a single fixed training seed.
+
+Claims and coverage share bootstrap index digest a3002ed9af00c6179b51aec3a8326d70b7426b417ad94d74852d8578f88af3ac. Evidence 35f417bf2559e415b4f11211f40f706d24d04a6ac946f4cf4a18b6daa0c7fcc4. Independent calculation b0287003a563036e5cb48ae60156999c77265bcc6d81638a197913376e382764. Independent code f93072fd33706ede4d88f72df9a90368069d7b8ff496e5c590e1f67f86a90c1b.
+
+| Sealed input | SHA-256 |
+| --- | --- |
+| seal.json | eaf74f5cf708fdde69b5c294b5b06537370865f82c21c5c1b27f18f27fad05ed |
+| assignments.json | d65546e520a868b76c9080c4a8f8a30ed758bdb0679a4228e87da939b04dc493 |
+| design.json | 644fb828f959eae65908191a4be3c1f238a0e0de0349551b6aef4b405f102ba4 |
+| text.json | ea571adc280712cec73ea648c3b88ee876521dffcbaa7af7b1a53965df825be7 |
+| grid.json | 0cc26d52111cfffad9f43ae1816937ae5a7bf3aaa3d1e983922b11307b08a924 |
+| visual.json | 4d7e19418ff6ad9346294b462edd0f1b8439e30dff25bef32c67940cedcb04c8 |
+
+| Training stream | Receipt digest | Final check SHA-256 |
+| --- | --- | --- |
+| mg4_cvc_enh_v1 | dc37799fd59037cea82fa6cdda1228f764625779489777cef9f98a42f6b94368 | 2f9318ecfd5a3b5073ff6e83effdbc01a0943f503b9a66a5ba80e79773d7b1b3 |
+| mg4_sonly_v1 | 195b8a2153c536b261d859fe6eb0c4c61d1f6c1490e3348301e3237bb1d76631 | 33677a3eb3c762e1344c0a55160594527ced73daa532e68c82089e1ad33f8785 |
+| q9_cvc_enh_v1 | 921d7ad23686ebe1a9dafb52204a5a7dd2e4b4f38f7c880dd5b6465caf0e8bd3 | 368baa1a1eee0c8adc4996a2add98261904d8fa10819a826782305be33c4fa67 |
+| q9_sonly_v1 | f3eafeecd0910cee5a2e3e9834622d5e7665f7d8521937b71a16c1e60e946375 | 420aa632f0409403ad18d7354b29e886f4a2ecf703d9af0ee61f8b8a36ee78a8 |
+
+| Run | Checklist predictions SHA-256 | Prompt SHA-256 |
+| --- | --- | --- |
+| mg4_cvc_enh_v1 | df27c619926bc433764081029e83f38da12afdb2774fa161795211099e0db151 | 8b1805aad820342498b9ca9d42827f6afab837c2566ced63e0ffe4e12545fa10 |
+| mg4_outcome_acl_v2 | a019ca85ab2b56479360cee886fc81be2f97e9ed73c143aef757ab740ed7f889 | 8b1805aad820342498b9ca9d42827f6afab837c2566ced63e0ffe4e12545fa10 |
+| mg4_sonly_v1 | cd32dd11232e93faa1ad863570302b8e1606bea5e452a023fe14bd93041f4314 | 8b1805aad820342498b9ca9d42827f6afab837c2566ced63e0ffe4e12545fa10 |
+| q9_cvc_enh_v1 | 603d6ef6ed39ea49ecf80da61d8c3f3f200f9348b14fce2f02da9171d7cb9807 | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f |
+| q9_outcome_acl_v2 | a08858a17e1fb56885b52ab7c07cb09847444ae9fd76219a2fd0a7f791e26254 | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f |
+| q9_sonly_v1 | 3ce4a66a76d2494ba93ae03a488c290f7e71805edc730b1a04e43d9e0e7691bf | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f |
+
+| Guard | SHA-256 |
+| --- | --- |
+| independent_effects | 566b686fc95bdea33e7eddf366eb924b40efc4c447c6cd16e6eed721d5751d34 |
+| replay_effects | 9088c2f1659afc889ce06b346805eb1476229cdbd1bb7330fc3ee7477ea22303 |
+| signed_effects | 26f817ab6c2e7b718903b59c1e2a4ccfc95e1d7ad35281681b18de50359fd5d3 |
