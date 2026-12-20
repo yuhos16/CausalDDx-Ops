@@ -67,3 +67,7 @@ Code 003fb1209d5004cc7631ce9937c6dbd8a827cd8c. Design d1014b9746e35b7cfa6fa0a0d5
 | derm7pt_v1 | 1706 | ca908123b440444a27d52eff17701409f40bafb8b745aa11fa1a233cf0cb7759 |
 | train_filtered_v1 | 1706 | d0a3543518e79e862a5ab10d9691ddd01ab4f23a7d4445227b571e2d24867d03 |
 | original | 1706 | d0a3543518e79e862a5ab10d9691ddd01ab4f23a7d4445227b571e2d24867d03 |
+
+## Start q9_cfbind_v1 · 2026-12-20T07:29:21Z
+
+The 70-hour guard registered q9_cfbind_v1 at 2026-12-20T07:29:19.204199+00:00 with registered training source 003fb1209d5004cc7631ce9937c6dbd8a827cd8c. The launch revision is 003fb1209d5004cc7631ce9937c6dbd8a827cd8c. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.15. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f.
