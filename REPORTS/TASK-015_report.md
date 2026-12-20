@@ -143,3 +143,7 @@ Verified 180 optimizer updates and 46,080 sampled responses. Mean training accur
 ## mg4_cvc_enh_v1 step=200 elapsed=0.592h · 2026-12-20T01:54:00Z
 
 Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 76.32%, with 4 invalid traces and 0 at the token limit. The ranks generated 3,153,952 tokens. Mean update time was 9.66 seconds. Highest policy allocation was 32.90 GiB. Status RUNNING. [Details](TASK-015_enhanced_and_sonly.md).
+
+## mg4_cvc_enh_v1 step=376 elapsed=1.067h · 2026-12-20T02:22:32Z
+
+Verified 376 optimizer updates and 96,256 sampled responses. Mean training accuracy was 77.32%, with 4 invalid traces and 0 at the token limit. The ranks generated 5,980,621 tokens. Mean update time was 9.68 seconds. Highest policy allocation was 32.90 GiB. Status RUNNING. [Details](TASK-015_enhanced_and_sonly.md).
