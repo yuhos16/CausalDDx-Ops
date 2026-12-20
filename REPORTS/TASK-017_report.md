@@ -171,3 +171,7 @@ Training receipts for steps 201–231 passed the registered CPU reconstruction o
 From 2026-12-20T09:01:56+00:00 to 2026-12-20T09:06:56+00:00 each device produced 300–300 readings with no gap of three seconds or more. The time-weighted GPU utilizations were 47.90%, 48.03%, 49.51%, 48.01% for rollout workers and 95.71%, 95.07%, 95.98%, 96.20% for policy ranks. These measurements cover a five-minute window during training.
 
 In a separate copy of the current source with the staged intervention and cross-check programs, the ACL cohort passed 1,854 tests. Each of the other three configurations passed 1,853 and skipped one. An isolated reporting check verified interleaved TASK-017 and TASK-018 ledger updates without writing fixture rows to the live ledger. The clinical scheduler and the conditional forensic stage are supervised. The latter requires all six verified endpoints, all 144 local rows and the paired comparisons. Transfer and replication remain deferred.
+
+## q9_cfbind_v1 step=294 elapsed=1.377h · 2026-12-20T09:23:40Z
+
+Verified 294 optimizer updates and 75,264 sampled responses. Mean training accuracy was 78.49%, with 3 invalid traces and 0 at the token limit. The ranks generated 4,491,628 tokens. Mean update time was 15.74 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
