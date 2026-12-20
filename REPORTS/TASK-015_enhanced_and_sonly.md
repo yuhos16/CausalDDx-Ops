@@ -1210,3 +1210,21 @@ The primary visual population contains jointly eligible cases originally diagnos
 Reconstruct seven-criterion opportunities and claim precision from the same traces. Count omitted and contradictory mentions separately. Shared-position denominators require an unambiguous claim by both policies. Estimate uncertainty by resampling lesions within diagnosis strata 10,000 times at seed 2027. Intervals are marginal and do not cover training randomness. Use all contradicted present observations with binary training labels as the paid-error denominator on SkinCon. Check both raw scores and first occurrences separately. No target is used for calibration here.
 
 Release f99a181ba401e5cfa585b87f7455665933cf6eed. ACL tests 1,571. Protocol bddb89abfc38e929150290a4ecbded2c863cda4f592d95c8e286e900244e5e10. Inference 51ed187b8c72a344921d608c0d0f2e0cbff84fbdf37507fdbd5a5a6e3272628f. Readout cc18a964b94b222cb411015599004e14b2d497a3759c243d10b504eedbeb24b4. Independent matrix calculation f93072fd33706ede4d88f72df9a90368069d7b8ff496e5c590e1f67f86a90c1b.
+
+## Bind six policies to the first structured diagnosis responses · 2026-12-20T06:29:38Z
+
+The two enhanced, two support-only and two outcome-only policies share identical questions within each family. The frozen extraction covers 2,370 case traces. Each reference mapping agrees with the historical assignment.
+
+| Run | Adapter SHA-256 | Responses SHA-256 | Inputs SHA-256 |
+| --- | --- | --- | --- |
+| mg4_cvc_enh_v1 | dfd8dd3589c02b27d877e1f4b65f67083d13b9e2b2429734398095bcb16b4cf2 | 97aa165e1bab5d59bb34cf8371b82f7656f43276e6c670fcfe8acd49555a738c | efab748d5fb7eaf907afb35667adfd1cf7fa5145ef42991214e611d13e9d6611 |
+| mg4_outcome_acl_v2 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 50cedd319f1f58f3ce9386e9f275b083346d0e12a6334ca4b72feaeb73451d25 | efab748d5fb7eaf907afb35667adfd1cf7fa5145ef42991214e611d13e9d6611 |
+| mg4_sonly_v1 | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 431431fafdbee51428cca92f04b06818f394f68f8583e2f6ec1c8f691b99afaf | efab748d5fb7eaf907afb35667adfd1cf7fa5145ef42991214e611d13e9d6611 |
+| q9_cvc_enh_v1 | 1cbb4b4130c3e10566296ce32f4680f57c5362fc77237a61cce91582dc22e396 | 1775838ce07114e7df13f85b47e497eeb477d50cf1aad58648343c9bb0f71e88 | cbfcf83e00dd4c4c2ff8288b651b761f694507a4a8f73b6958b485356852a21d |
+| q9_outcome_acl_v2 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | bd93e07dc2adc2a5530324f03d6b748707a4152ae7de52713752a8410556a017 | cbfcf83e00dd4c4c2ff8288b651b761f694507a4a8f73b6958b485356852a21d |
+| q9_sonly_v1 | 1a27a80dc3d720279cf948be526b6467b398e5fd192330594c9b77d41188c8ab | 848f819d1cf76ea898278e84c91e9b1993168164f82be7057124c11605fa902a | cbfcf83e00dd4c4c2ff8288b651b761f694507a4a8f73b6958b485356852a21d |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| assignments.json | d65546e520a868b76c9080c4a8f8a30ed758bdb0679a4228e87da939b04dc493 |
+| design.json | 644fb828f959eae65908191a4be3c1f238a0e0de0349551b6aef4b405f102ba4 |
