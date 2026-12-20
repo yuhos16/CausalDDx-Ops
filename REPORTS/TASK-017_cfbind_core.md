@@ -137,3 +137,13 @@ Each new policy will be measured on the seven locked clinical panels. Each respo
 | q9_steplabel_acl_v4 | c202236235762e1c871ad0ccb60c8ee5ba337b9a+c04272f65857d128f47927f0d4cf9e185ca853801accdaf672cc8212ef99e4d0 |
 
 Clinical release 5b91472d923e1a68a22f846244d8e03244d6f4be. Regression checks passed 1,717 times for the ACL cohort. Evaluator a1fc0befc6264ca6b8d7f42dff12f8afaf9dc88c44dd04c9c6614482c74dcb5a. Primary scoring 778a95a5202dc034db419985c0a60dfd340940306633765b0241a2556df1955f. Paired inference f9d540cec487ddb0acd33761d681ad2e0ffba03e05d1e70ccaad15e05bb7640c.
+
+## q9_cfbind_v1 step=114 elapsed=0.529h · 2026-12-20T08:01:43Z
+
+Verified 114 optimizer updates and 29,184 sampled responses. Mean training accuracy was 77.70%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,732,473 tokens. Mean update time was 15.46 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 88cf86b1c55f7e65f73bedf99377239092a8dc5f406c95baf652a8a396063adb. Adapter 81994918af7bfa1a619a868bddba95e3f47f13b48d2963ed2f56ea1bc9952726. Snapshot 9b51dc32085c4c78a351f0ab6d6bd5529df5548c1f47765a457e6cda39fb6bef across 17 files. Audit 9ca1fa94114a6250450f2ad28403c27fab56898446b566bcc717cbdb41a32c08. Signed rank receipts feca0101d3d40b6413889b1e2b290bbbd4dc3c0c2a92f39b126dac8a62cbc7d7.
+
+The independent receipt calculation verified 47,102 directed observations, 5 duplicate penalties, 1,756 attenuated responses and 12,251 cited and placebo comparisons. Positive unscaled contrasts occurred on 11,073 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.151287, mean placebo minus cited log probability 1.350257, active fraction 0.313312, and mean squared placebo drift 0.028641. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. The scalar control records diagnostics without a binding gradient.
