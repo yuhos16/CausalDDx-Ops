@@ -81,3 +81,59 @@ Reassembled 58,195,968 FP32 master entries across four partitions and verified t
 The independent receipt calculation verified 1,269 directed observations, 0 duplicate penalties, 48 attenuated responses and 322 cited and placebo comparisons. Positive unscaled contrasts occurred on 289 responses. Training accessed no validation loader.
 
 Across all updates, the mean binding loss was 0.237653, mean placebo minus cited log probability 1.027905, active fraction 0.503823, and mean squared placebo drift 0.054600. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. The scalar control records diagnostics without a binding gradient.
+
+## Register clinical estimates and 32 paired policy contrasts · 2026-12-20T07:34:34Z
+
+Each new policy will be measured on the seven locked clinical panels. Each response is scored at its first answer. We report the raw and structured prompts and the separate structured closed-label retry. Structured first answers are primary on these retrospective panels. The prior [clinical protocol](TASK-013_clinical_protocol.md) defines cluster resampling, handling of invalid responses and stratification. Every signed difference below is left minus right, with a marginal 95% percentile interval from 10,000 paired draws at seed 2027. No contrast changes the deployed model or the final paper tables. The historical policies are internal references. For the two direct contrasts we subtract the new scalar arm from the binding arm, holding the calibration, training seed and ontology rule fixed.
+
+| Left | Right |
+| --- | --- |
+| q9_cfbind_v1 | q9_outcome_acl_v2 |
+| q9_cfbind_v1 | q9_sonly_v1 |
+| q9_cfbind_v1 | q9_cvc_enh_v1 |
+| q9_cfbind_v1 | q9_cvc_acl_v4 |
+| q9_cfbind_v1 | q9_steplabel_acl_v4 |
+| mg4_cfbind_v1 | mg4_outcome_acl_v2 |
+| mg4_cfbind_v1 | mg4_sonly_v1 |
+| mg4_cfbind_v1 | mg4_cvc_enh_v1 |
+| mg4_cfbind_v1 | mg4_cvc_acl_v4 |
+| mg4_cfbind_v1 | mg4_steplabel_acl_v4 |
+| q9_cfbind_hybrid_v1 | q9_outcome_acl_v2 |
+| q9_cfbind_hybrid_v1 | q9_sonly_v1 |
+| q9_cfbind_hybrid_v1 | q9_cvc_enh_v1 |
+| q9_cfbind_hybrid_v1 | q9_cvc_acl_v4 |
+| q9_cfbind_hybrid_v1 | q9_steplabel_acl_v4 |
+| mg4_cfbind_hybrid_v1 | mg4_outcome_acl_v2 |
+| mg4_cfbind_hybrid_v1 | mg4_sonly_v1 |
+| mg4_cfbind_hybrid_v1 | mg4_cvc_enh_v1 |
+| mg4_cfbind_hybrid_v1 | mg4_cvc_acl_v4 |
+| mg4_cfbind_hybrid_v1 | mg4_steplabel_acl_v4 |
+| q9_cvc_enh_f015_v1 | q9_outcome_acl_v2 |
+| q9_cvc_enh_f015_v1 | q9_sonly_v1 |
+| q9_cvc_enh_f015_v1 | q9_cvc_enh_v1 |
+| q9_cvc_enh_f015_v1 | q9_cvc_acl_v4 |
+| q9_cvc_enh_f015_v1 | q9_steplabel_acl_v4 |
+| q9_cfbind_v1 | q9_cvc_enh_f015_v1 |
+| mg4_cvc_enh_f015_v1 | mg4_outcome_acl_v2 |
+| mg4_cvc_enh_f015_v1 | mg4_sonly_v1 |
+| mg4_cvc_enh_f015_v1 | mg4_cvc_enh_v1 |
+| mg4_cvc_enh_f015_v1 | mg4_cvc_acl_v4 |
+| mg4_cvc_enh_f015_v1 | mg4_steplabel_acl_v4 |
+| mg4_cfbind_v1 | mg4_cvc_enh_f015_v1 |
+
+### Locked historical endpoints
+
+| Run | Base revision and adapter SHA-256 |
+| --- | --- |
+| mg4_cvc_acl_v4 | 290cda5eeccbee130f987c4ad74a59ae6f196408+25b624cc2f29b9fc57da8cdf0e6150b2f877fa4164d4f28bebd520c319be43ad |
+| mg4_cvc_enh_v1 | 290cda5eeccbee130f987c4ad74a59ae6f196408+dfd8dd3589c02b27d877e1f4b65f67083d13b9e2b2429734398095bcb16b4cf2 |
+| mg4_outcome_acl_v2 | 290cda5eeccbee130f987c4ad74a59ae6f196408+567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 |
+| mg4_sonly_v1 | 290cda5eeccbee130f987c4ad74a59ae6f196408+19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b |
+| mg4_steplabel_acl_v4 | 290cda5eeccbee130f987c4ad74a59ae6f196408+f3eef2831968991eafa6fe6312cbb1b3a11c8d14ea8f9d9707970b490d105d4a |
+| q9_cvc_acl_v4 | c202236235762e1c871ad0ccb60c8ee5ba337b9a+e290149202bef876ae3f750a2c97426c5431fcf111f178c4c5dd7b0a098d7f77 |
+| q9_cvc_enh_v1 | c202236235762e1c871ad0ccb60c8ee5ba337b9a+1cbb4b4130c3e10566296ce32f4680f57c5362fc77237a61cce91582dc22e396 |
+| q9_outcome_acl_v2 | c202236235762e1c871ad0ccb60c8ee5ba337b9a+22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e |
+| q9_sonly_v1 | c202236235762e1c871ad0ccb60c8ee5ba337b9a+1a27a80dc3d720279cf948be526b6467b398e5fd192330594c9b77d41188c8ab |
+| q9_steplabel_acl_v4 | c202236235762e1c871ad0ccb60c8ee5ba337b9a+c04272f65857d128f47927f0d4cf9e185ca853801accdaf672cc8212ef99e4d0 |
+
+Clinical release 5b91472d923e1a68a22f846244d8e03244d6f4be. Regression checks passed 1,717 times for the ACL cohort. Evaluator a1fc0befc6264ca6b8d7f42dff12f8afaf9dc88c44dd04c9c6614482c74dcb5a. Primary scoring 778a95a5202dc034db419985c0a60dfd340940306633765b0241a2556df1955f. Paired inference f9d540cec487ddb0acd33761d681ad2e0ffba03e05d1e70ccaad15e05bb7640c.
