@@ -1045,3 +1045,9 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 0 pending queues reconciled. Order 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Adapter 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b. Snapshot b32eba8c9984b88ce453ce7fdf5ac54a396c5b3f0a36276e6688449b0ec3131a across 13 files. Audit 33677a3eb3c762e1344c0a55160594527ced73daa532e68c82089e1ad33f8785. Signed rank receipts 195b8a2153c536b261d859fe6eb0c4c61d1f6c1490e3348301e3237bb1d76631.
 
 The independent receipt calculation verified 263,112 directed observations, 167 duplicate penalties, 5,267 attenuated responses and 0 cited and placebo comparisons. Positive contrast bonuses occurred on 0 responses. Training accessed no validation loader.
+
+## Start mg4_sonly_v1 clinical evaluation · 2026-12-20T06:12:49Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_mg4_sonly_v1. Adapter SHA-256 is 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b.

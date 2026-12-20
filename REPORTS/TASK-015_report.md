@@ -247,3 +247,7 @@ As an additional check on the frozen reader audit, a separate CPU implementation
 ## mg4_sonly_v1 step=600 elapsed=1.318h · 2026-12-20T06:12:30Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 78.51%, with 3 invalid traces and 0 at the token limit. The ranks generated 9,583,545 tokens. Mean update time was 7.69 seconds. Highest policy allocation was 32.88 GiB. Status COMPLETED. [Details](TASK-015_enhanced_and_sonly.md).
+
+## Start mg4_sonly_v1 clinical evaluation · 2026-12-20T06:12:49Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-015_enhanced_and_sonly.md).
