@@ -99,3 +99,17 @@ The authenticated ledger contains 237 settled calls including the initial verifi
 Ledger prefix 4ccc2d144b53348f767ba92c2d446b49e199f6a979c40e6b0d3c842f12e69f30 over 164,365 bytes. Verified at 2026-12-20T08:12:30Z.
 
 The A1 pilot contained four training cases per source. Four of 16 responses reached the 1,536-token ceiling and failed parsing. These remain unscored and were not resubmitted. The batch checks all 16 request IDs against the authenticated cache before processing later cases. Only the completion ceiling changed to 4,096 for the remaining cases. All use low reasoning effort with thinking enabled. The instruction has a numbered list of 45 skin or 13 chest findings. Images are re-encoded to remove metadata, with the longer side capped at 896 pixels. Multiple views belonging to a common training case travel in one request. The prompt omits labels, file names and case identifiers.
+
+## Off-peak accounting through 2026-12-20T16:19:23.218168+08:00
+
+The authenticated ledger contains 1,052 settled calls including the initial verification. The cumulative settled cost is CNY 5.30622460. At this snapshot 17 open reservations hold at most CNY 18.10432000. These reservations count toward admission limits and do not represent paid usage. Replaying the signed records found zero peak-window reservations. Cumulative settled and outstanding exposure remained within all caps at every ledger event.
+
+| Module | Admitted | Rejected | Cache hit | Cache miss | Output | Settled CNY |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 | 1069 | 0 | 401280 | 479367 | 1204708 | 5.30622460 |
+
+Ledger prefix 968662eaed67453265c10ac66921936fe6e75a00c5d16eb2774cb38c7717c25a over 711,215 bytes. Verified at 2026-12-20T08:19:23Z.
+
+The first batch stopped after 256 admissions including the smoke test. Of these, 255 had settled. One request lacked verified usage. The signed ledger retains its full CNY 1.06496 reservation, and the continuation never resends that request. The same rule applies to any additional ambiguous transport result. Open reservations include both quarantined calls and active workers. We cannot infer an exact billed amount for a request without usage.
+
+The continuation verifies each deterministic ID against the same ledger. It reuses completed responses and leaves ambiguous or incomplete records missing. The training audit at ab99630820a3594d99256d04262816256c7cc66f reconstructs image payloads locally and checks each authenticated response. Independent of the network runner, its training-only scorer treats missing annotations as abstentions. The 32 dedicated checks and 1809 ACL-cohort regression checks passed. The cache and efficacy audit are pending completion of collection.
