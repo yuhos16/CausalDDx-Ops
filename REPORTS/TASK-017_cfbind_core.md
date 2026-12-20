@@ -39,3 +39,31 @@ The original objective penalizes distance from 0.4 in the uniform and first view
 | --- | ---: | ---: | ---: | ---: | ---: |
 | q9 | 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f | 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f | f76a9d65ed16e63b353f1d8cbac839c42d7e40b87f0d0c9b3a1cf3b014e91f4f | ccbd4ba409a5776f07210af7b5e30cbad4ad07988c2b46d84ce4bdc302fe79e0 | 7404e95dd632f57344a38c2e8f7bba51cca646adaf4e87f189ac1a1f094d88bf |
 | mg4 | cd782a93824ed3ab2d91f7723201f23e8688dc0014c983b6a868c77e868b08c6 | b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d | a4f4c6e92d4cd85249c4e7d20df69829cc3ccb4220b3db102dfc6ee90f52b604 | 68077ae19f38806372751b8f854b723b236e02eb5990689172f598ca98d8c272 | f1f8d194fb26594143e481644f36bcc9d982f90d8a09fb9d8c10eeb3dd25069f |
+
+## Verify six launch configurations and decoder gradients · 2026-12-20T07:28:49Z
+
+The CPU suite passed 120 focused checks, including an independent reconstruction of the binding loss, signed gradient directions, the detached intact score, frozen edits, duplicate weights and zero-pair rank participation. All 600 prompt batches on each backbone match both historical controls. Each run uses 19,200 prompt groups and 153,600 responses.
+
+| Run | Seed | Scalar | Binding | SFT SHA-256 | Recipe SHA-256 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| q9_cfbind_v1 | 2027 | 0.0 | 0.15 | 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd | 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f |
+| mg4_cfbind_v1 | 2027 | 0.0 | 0.15 | 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535 | cd782a93824ed3ab2d91f7723201f23e8688dc0014c983b6a868c77e868b08c6 |
+| q9_cfbind_hybrid_v1 | 2027 | 0.1 | 0.15 | 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd | 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f |
+| mg4_cfbind_hybrid_v1 | 2027 | 0.1 | 0.15 | 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535 | cd782a93824ed3ab2d91f7723201f23e8688dc0014c983b6a868c77e868b08c6 |
+| q9_cvc_enh_f015_v1 | 2027 | 0.15 | 0.0 | 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd | 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f |
+| mg4_cvc_enh_f015_v1 | 2027 | 0.15 | 0.0 | 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535 | cd782a93824ed3ab2d91f7723201f23e8688dc0014c983b6a868c77e868b08c6 |
+
+### Optimizer and checks
+
+The training path batches up to four pairs under a fixed gold prefix, sums the labelled token log probabilities at temperature one and differentiates both edited views. The anchor is the detached intact score. A repeated pair contributes once per sampled rollout. Local auxiliary sums are scaled by the four ranks and eight accumulation slots divided by the global pair count, compensating for both reductions. All ranks run the same number of auxiliary passes. Padding uses a zero-weight policy graph. Only the last ordinary microbatch advances the optimizer. Scalar controls compute diagnostics from frozen comparisons.
+
+The CPU audit replays the mean loss, signed margin, active hinge fraction, mean squared placebo drift, pair count and combined objective from the rank receipts, requiring bitwise agreement. A one-bit perturbation of each logged statistic fails the audit. The synthetic two-pair gradient check gives cited gradients [1, 0], placebo gradients [−0.75, −0.5] and no intact gradient. At each save the audit also reconstructs the BF16 adapter from FP32 master weights and checks the optimizer, RNG states and pending queues.
+
+Code 003fb1209d5004cc7631ce9937c6dbd8a827cd8c. Design d1014b9746e35b7cfa6fa0a0d5ed1da7b1f139d055c155d233b6645c16d6787e. Ordered draws 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Schedule 4ed2dc7e91af8aafc720fa7fe9d72739a43b0e9e1471de5fb7639fa7256e50be. Design guard c3fe417a16d7b4d013d565f3ef2927770bcee290f91591d76ae5919f52fb392f. Focused test guard 966475d8bc3fcd026e5cd69ba3ac26a8b53829acd209d60fdd2f62ddd16b3462. Focused log 8f81ace1b74cf4c59abbfe18440c2def546168cfdcbe73c77b48128e0b78b2e2.
+
+| Cohort | Passed | Test log SHA-256 |
+| --- | ---: | ---: |
+| derm7pt_acl_v1 | 1707 | 4ebe0e2fd4cb976587b457226524b91100b6453ab39ab46f701659b7ab82d83d |
+| derm7pt_v1 | 1706 | ca908123b440444a27d52eff17701409f40bafb8b745aa11fa1a233cf0cb7759 |
+| train_filtered_v1 | 1706 | d0a3543518e79e862a5ab10d9691ddd01ab4f23a7d4445227b571e2d24867d03 |
+| original | 1706 | d0a3543518e79e862a5ab10d9691ddd01ab4f23a7d4445227b571e2d24867d03 |

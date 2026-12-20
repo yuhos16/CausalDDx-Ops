@@ -24,3 +24,7 @@ The earlier reader receipt is 8b3142861665d06d778649736813587f06d44540de13860c95
 ## Sign train-only calibration and record the false-reward tradeoff · 2026-12-20T07:26:48Z
 
 The two 78,012-query training caches reproduced the strict fits. Only the MedGemma Derm7pt present cell needed a lower cutoff. Its mean supported first credit rose from 0.013937 to 0.265912. The positive-reward rate for contradicted first claims rose from 18.176% to 59.727%, exceeding the earlier 25% limit. This tradeoff follows the prespecified viability rule. It is a training calibration statistic, distinct from a clinical false-positive rate. No other cell changed. [Details](TASK-017_cfbind_core.md).
+
+## Verify six launch configurations and decoder gradients · 2026-12-20T07:28:49Z
+
+The CPU suite passed 120 focused checks, including an independent reconstruction of the binding loss, signed gradient directions, the detached intact score, frozen edits, duplicate weights and zero-pair rank participation. All 600 prompt batches on each backbone match both historical controls. Each run uses 19,200 prompt groups and 153,600 responses. [Details](TASK-017_cfbind_core.md).
