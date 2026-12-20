@@ -201,3 +201,9 @@ The initial MedXpertQA-MM format diagnostic predates the complete option-block c
 The available release yielded no eligible unique images for GI endoscopy. We will show an available-specialty mean and leave the requested four-specialty mean undefined.
 
 The MedXpertQA release lacks complete specialty labels. It cannot support a specialty macro average. The observed body-system, medical-task and question-type categories are separate breakdowns.
+
+## Pause transfer after verifying all five releases · 2026-12-20T07:25:06Z
+
+All five source and question manifests passed the checks for 6,101 questions. Inventory SHA-256 49e158754608365cbdf8e1ca421950015d9777ce65f752d0b511cbc7e6d96452. No inference plan, predictions, metrics or manuscript changes were produced. The original 65 published files remain intact.
+
+Feedback 018 places transfer on hold for explicit controller review after 23 December at 16:00 China time. TASK-016 remains deferred. TASK-017 is next, starting with the frozen training calibration receipts.
