@@ -1029,3 +1029,11 @@ Verified 200 optimizer updates and 51,200 sampled responses. Mean training accur
 Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. Adapter d36b9b4debe81a7d09d1e27fa83ac59d2feede49a19863ded7eca52fefd36a5a. Snapshot cb3d17be0b9d0b9090132006acee3ff2ca3fc6b7c6768dc79f3883b05e4dd7cc across 17 files. Audit 5a2b09581e282b5a2ac3697e175b7c2918f5a26d308693214762d85829dc8a85. Signed rank receipts fcf3513945f829882c7eb681eb5fb45dfc67c15c3d5faa2dea10d13af9bd90f6.
 
 The independent receipt calculation verified 87,117 directed observations, 41 duplicate penalties, 3,054 attenuated responses and 0 cited and placebo comparisons. Positive contrast bonuses occurred on 0 responses. Training accessed no validation loader.
+
+## mg4_sonly_v1 step=400 elapsed=0.896h · 2026-12-20T05:47:07Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 77.67%, with 3 invalid traces and 0 at the token limit. The ranks generated 6,372,798 tokens. Mean update time was 7.75 seconds. Highest policy allocation was 32.88 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. Adapter 5ea6d3f09079c465cc98a4aaff9669fc1abcd99261629cf647b48bf4c40d006a. Snapshot 1e324554edaa25df1714b83f37f26ead5c2151901b06eeab2c6d6679786ccfcb across 17 files. Audit e16ac5a3ab527f23de32b1540bf47f23ad246c6f423630088e6adce31c976615. Signed rank receipts f2e56212fc7465724dcb9bdff6a276b9a94c57f03413eb973f97601d15a4df26.
+
+The independent receipt calculation verified 175,982 directed observations, 108 duplicate penalties, 4,456 attenuated responses and 0 cited and placebo comparisons. Positive contrast bonuses occurred on 0 responses. Training accessed no validation loader.
