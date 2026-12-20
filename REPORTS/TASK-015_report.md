@@ -131,3 +131,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## mg4_cvc_enh_v1 step=3 elapsed=0.063h · 2026-12-20T01:22:16Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.04%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,628 tokens. Mean update time was 12.17 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-015_enhanced_and_sonly.md).
+
+## Audit eight-card utilization through 2026-12-20T01:24Z · 2026-12-20T01:24:32Z
+
+On all eight cards the latest time-weighted hour spans 71.41–85.42% utilization. The longest sampled interval continuously below 70% on any card was 392.39 s. The lowest complete rolling hour since TASK-015 monitoring began was 69.51%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 125.04 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention. [Details](TASK-015_gpu.md).
