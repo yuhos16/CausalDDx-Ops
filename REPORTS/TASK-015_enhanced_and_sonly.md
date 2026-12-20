@@ -499,3 +499,9 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 0 pending queues reconciled. Order 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Adapter dfd8dd3589c02b27d877e1f4b65f67083d13b9e2b2429734398095bcb16b4cf2. Snapshot ca678c90f83167a311dfa5568c14ce8d40aeb794a22a29d7cf6e6cdcfb23157b across 13 files. Audit 2f9318ecfd5a3b5073ff6e83effdbc01a0943f503b9a66a5ba80e79773d7b1b3. Signed rank receipts dc37799fd59037cea82fa6cdda1228f764625779489777cef9f98a42f6b94368.
 
 The independent receipt calculation verified 260,404 directed observations, 130 duplicate penalties, 9,120 attenuated responses and 66,613 cited and placebo comparisons. Positive contrast bonuses occurred on 39,160 responses. Training accessed no validation loader.
+
+## Start mg4_cvc_enh_v1 clinical evaluation · 2026-12-20T02:58:13Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_mg4_cvc_enh_v1. Adapter SHA-256 is dfd8dd3589c02b27d877e1f4b65f67083d13b9e2b2429734398095bcb16b4cf2.
