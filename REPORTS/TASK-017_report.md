@@ -259,3 +259,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## q9_cfbind_hybrid_v1 step=3 elapsed=0.075h · 2026-12-20T14:12:48Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.12%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,443 tokens. Mean update time was 18.67 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
+
+## q9_cfbind_hybrid_v1 step=115 elapsed=0.548h · 2026-12-20T14:41:12Z
+
+Verified 115 optimizer updates and 29,440 sampled responses. Mean training accuracy was 77.79%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,747,557 tokens. Mean update time was 15.30 seconds. Highest policy allocation was 42.22 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
