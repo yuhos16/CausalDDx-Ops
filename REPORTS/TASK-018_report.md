@@ -130,3 +130,7 @@ All ten historical controls are fixed before data collection. For each backbone 
 The [three-reader training comparison](TASK-018_a1_a4_report.md) includes all 2,778 labelled training cases. Only 21,093 of 78,012 findings had a signed decision from all three readers. The new table uses this common denominator. The previous two-reader results remain in the engineering appendix. The Derm1M training cache is still being collected.
 
 Cumulative verified cost is CNY 13.98858872 across 3,096 settlements. There are 17 open reservations, including the earlier quarantined call. No peak-window reservations. Ledger prefix b98654841979b063ef56dc98de6bfec1bfc98dd3dda884f3e269b2c98b7c0b39 over 2,083,539 bytes.
+
+## A1 restart reconciliation · 2026-12-20T08:53:02Z
+
+Rechecked the prior signed prefix and all 5,384 cached responses, including the single-image verification. The ledger recorded 5,401 admissions, CNY 23.44340956 settled and CNY 18.10432000 reserved for 17 unresolved requests. Their final charges are unknown. All remain reserved and excluded from resubmission. No peak-window admissions occurred. Ledger SHA-256 6391646b593ffe18ee3812b319d7733c8bf7a7469f1509a58e4b516c848be1a9 over 3,619,605 bytes. A4 follows A1. A5 depends on TASK-017 and A2 awaits a final adapter lock.
