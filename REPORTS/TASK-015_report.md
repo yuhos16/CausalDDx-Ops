@@ -211,3 +211,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoi
 ## Start mg4_sonly_v1 · 2026-12-20T04:52:32Z
 
 The 70-hour guard registered mg4_sonly_v1 at 2026-12-20T04:52:30.207992+00:00 with registered training source 1e2911a7d1812f3b196843067f83b79cdd6b3178. The launch revision is c2812b64b2fefa7af0d0d5c76b574e8c8de6a656. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25 and flip coefficient 0.5 where enabled. Reader support. The paired intervention flag is False. The training recipe is f4b3761f7314a1a77ed6c720bd26c4c389b47552f113e3163adc0e87fa411747. [Details](TASK-015_enhanced_and_sonly.md).
+
+## Verify first answers for q9_sonly_v1 · 2026-12-20T04:52:47Z
+
+Qwen3.5-9B with S-Only-GRPO produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,161 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-015_enhanced_and_sonly.md).
