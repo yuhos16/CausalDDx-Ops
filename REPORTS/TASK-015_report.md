@@ -111,3 +111,7 @@ Verified 592 optimizer updates and 151,552 sampled responses. Mean training accu
 ## q9_cvc_enh_v1 step=600 elapsed=1.570h · 2026-12-20T01:04:13Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 82.86%, with 7 invalid traces and 0 at the token limit. The ranks generated 9,190,385 tokens. Mean update time was 9.07 seconds. Highest policy allocation was 42.61 GiB. Status COMPLETED. [Details](TASK-015_enhanced_and_sonly.md).
+
+## Start q9_cvc_enh_v1 clinical evaluation · 2026-12-20T01:04:32Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-015_enhanced_and_sonly.md).
