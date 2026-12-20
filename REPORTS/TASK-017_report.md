@@ -13,7 +13,7 @@ Both backbones use structured first answers. All clinical values are percentages
 | Qwen3.5-9B | Legacy v4 | 60.73 | 62.38 | 64.95 | 67.84 | 58.02 | 50.00 | 78.27 | 70.40 | 45.14 |
 | Qwen3.5-9B | S-only | 60.13 | 64.36 | 63.64 | 70.18 | 57.47 | 58.33 | 78.60 | 71.93 | 43.47 |
 | Qwen3.5-9B | Contrast 0.50 | 55.56 | 61.39 | 64.59 | 69.59 | 57.59 | 54.17 | 78.57 | 71.20 | 43.61 |
-| Qwen3.5-9B | Binding | — | — | — | — | — | — | — | — | — |
+| Qwen3.5-9B | Binding | 58.90 | 57.43 | 64.09 | 69.01 | 56.76 | 50.00 | 76.93 | 66.67 | 43.33 |
 | Qwen3.5-9B | Hybrid | — | — | — | — | — | — | — | — | — |
 | Qwen3.5-9B | Scalar 0.15 | — | — | — | — | — | — | — | — | — |
 | MedGemma-4B | Outcome | 55.62 | 52.48 | 61.97 | 53.22 | 54.91 | 37.50 | 76.77 | 66.47 | 44.31 |
@@ -32,7 +32,7 @@ Both backbones use structured first answers. All clinical values are percentages
 | Qwen3.5-9B | Legacy v4 | 57.75 | 93.42 | 62.85 | 94.36 | 65.56 | 93.52 | 29.01 | 97.41 | 86.02 | 99.64 |
 | Qwen3.5-9B | S-only | 58.99 | 93.80 | 64.00 | 95.13 | 66.71 | 94.35 | 27.59 | 97.98 | 86.02 | 99.64 |
 | Qwen3.5-9B | Contrast 0.50 | 57.32 | 94.19 | 64.45 | 95.16 | 67.07 | 94.39 | 29.94 | 97.96 | 86.02 | 99.64 |
-| Qwen3.5-9B | Binding | — | — | — | — | — | — | — | — | — | — |
+| Qwen3.5-9B | Binding | 54.74 | 93.76 | 60.91 | 93.41 | 63.48 | 92.53 | 32.10 | 96.60 | 87.23 | 99.64 |
 | Qwen3.5-9B | Hybrid | — | — | — | — | — | — | — | — | — | — |
 | Qwen3.5-9B | Scalar 0.15 | — | — | — | — | — | — | — | — | — | — |
 | MedGemma-4B | Outcome | 54.26 | 91.19 | 59.97 | 93.55 | 62.92 | 92.70 | 25.85 | 96.64 | 83.33 | 99.10 |
@@ -199,3 +199,7 @@ The 70-hour guard registered mg4_cfbind_v1 at 2026-12-20T10:55:11.047914+00:00 w
 ## Verify first answers for q9_cfbind_v1 · 2026-12-20T10:55:27Z
 
 Qwen3.5-9B with CausalDDx-Binding-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,060 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-017_cfbind_core.md).
+
+## Pair clinical outcomes for q9_cfbind_v1 · 2026-12-20T10:56:36Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 9455714d00ea335e6278665b884bae4570db757758a6559dffbf0d00c8121951. [Details](TASK-017_cfbind_core.md).
