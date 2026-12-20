@@ -133,3 +133,37 @@ Both upstream metadata requests encountered connection resets after four attempt
 | PathVQA | data/test-00002-of-00003-1628308435019820.parquet | 69806564 | ae676f41a7ddfc85be8503a731c719e1608da37ddc981de42a10dd2d55a8ee87 |
 | SLAKE | imgs.zip | 212343373 | 44eb7d9214e1ac5b7946e237b669401866df9114fd9a3618c5a84fbffcded0b0 |
 | SLAKE | test.json | 635829 | 6be8f7b4c5a46cdbc713a5210a25b6ed5aa1fd1574c83cefb4f998131f17c2c3 |
+
+## Cross-department benchmarks · 2026-12-20T07:24:47Z
+
+During the pmc archive transfer, a local range cache fetched pending public HTTPS blocks in reverse order. The publisher checksum applies to the full file before projection. Guard f8399054850057c92470cd6d9f60265d06bc705634b8dbb2c31608ad222d6f55. Cache log 6db01921c3e98ab122aba06dcc40296c30a8cd9e7da763dd8b3f51709e209b1f.
+
+During the omni archive transfer, a local range cache fetched pending public HTTPS blocks in reverse order. The publisher checksum applies to the full file before projection. Guard 6c0653da45255deccb9d1cba90ba74b2e0ce2e8441969ba957174474b4901e18. Cache log 08bda7892f08b9d89e248d3181e28ff95778730ced7ee9fbd0b8ce491c019695.
+
+[VQA-RAD](https://huggingface.co/datasets/flaviagiammarino/vqa-rad/tree/bcf91e7654fb9d51c8ab6a5b82cacf3fafd2fae9) at bcf91e7654fb9d51c8ab6a5b82cacf3fafd2fae9 supplies 451 held-out questions and 203 distinct file hashes for fixed zero-shot transfer. Input and reference projections are separate in data/medical_vqa. Question ID manifest SHA-256 c5616d39eae03fb70342c400617bab87e2d5152e626dec28cbc6a5ec8896461e. Receipt SHA-256 3109b220b9079ede1283b75654ad25f616c1ab11b195a533900d28db1d95eabf.
+
+[MMMU-Med](https://huggingface.co/datasets/MMMU/MMMU/tree/876ce5cb130f7f7e290ce4d9984357737d4db5cf) at 876ce5cb130f7f7e290ce4d9984357737d4db5cf supplies 150 held-out questions and 155 distinct file hashes for fixed zero-shot transfer. Input and reference projections are separate in data/medical_vqa. Question ID manifest SHA-256 72d42e2706f8436dcf11af7d46b2c998e478091465aedc299d4acdfceada9188. Receipt SHA-256 3f74b1ba37f765315ba66fa0370bb8475f32fbef33ac7b1b6ce55a53deccd438.
+
+[MedXpertQA-MM](https://huggingface.co/datasets/TsinghuaC3I/MedXpertQA/tree/7e7c465a68eb2b866926bfa59c8c9d17a8daba65) at 7e7c465a68eb2b866926bfa59c8c9d17a8daba65 supplies 2,000 held-out questions and 2,812 distinct file hashes for fixed zero-shot transfer. Input and reference projections are separate in data/medical_vqa. Question ID manifest SHA-256 414e21a08c0fe9641dd78c52f0d05e5887ec4205d7e04e8f50fdfdff9677d7a1. Receipt SHA-256 c07807705412a7c9d14317476d7ba29f0a69b37f4e5dbb9fb8fb559fbdcc1add.
+
+[PMC-VQA](https://huggingface.co/datasets/RadGenome/PMC-VQA/tree/b56ae594f794867893143b337b4118a835794647) at b56ae594f794867893143b337b4118a835794647 supplies 2,000 held-out questions and 1,440 distinct file hashes for fixed zero-shot transfer. Input and reference projections are separate in data/medical_vqa. Question ID manifest SHA-256 5709b94291747792522df1d8c8fe5d2bb78d36752968e3e8296e876e8dc0b24f. Receipt SHA-256 8c238a127e6c02d1b6751c95e12e44d1957f2be036661c006c6ada7103903488.
+
+OmniMedVQA encountered a transport failure. The retry preserved completed blocks and used byte offsets on the same publisher release. First log 4fff0f44eb9d078641bd2230ef43dab83aaa7278668337d8e627949e45ac7002. Recovery log b9d32abab0e7e1026b3e255e36010120cf9b50ea890e62af2213fa630ae766f3. Guard a872fadc4a9736afdf0f4df5d9a8d376fc17d80991a62bb669ed3141cf67c70e.
+
+[OmniMedVQA](https://huggingface.co/datasets/foreverbeliever/OmniMedVQA/tree/1ba51c28fc0773bdf7efb8396e5bcfd4227e22da) at 1ba51c28fc0773bdf7efb8396e5bcfd4227e22da supplies 1,500 held-out questions and 1,500 distinct file hashes for fixed zero-shot transfer. Input and reference projections are separate in data/medical_vqa. Question ID manifest SHA-256 992d279d196e51bae8001906bc18bfcf4ecd7f47951c95dd389dbc0b9edc77e1. Receipt SHA-256 fd7f1f41ec8e6f34862810fefa014eed6797c696ca88e5b2f462af7c85e70129.
+
+### Checksums for source files
+
+| Benchmark | Source file | Bytes | Verified SHA-256 or expected upstream object ID |
+| --- | --- | ---: | ---: |
+| VQA-RAD | data/test-00000-of-00001-e5bc3d208bb4deeb.parquet | 10312735 | eb520bdab1116dd4f420120da19049d2315389fa126d031f65ec42e153264ea7 |
+| MMMU-Med | Basic_Medical_Science/validation-00000-of-00001.parquet | 4131430 | 577102f6f742471a947a82579df0ffa8b7bfd1b10dc2eadbf90f9ea5ff0cddd4 |
+| MMMU-Med | Clinical_Medicine/validation-00000-of-00001.parquet | 10888251 | 2c3d29a6c838e279974731ea92fa459e15107f9213970a9a4f9312c1f102bd58 |
+| MMMU-Med | Diagnostics_and_Laboratory_Medicine/validation-00000-of-00001.parquet | 37089865 | cefb7363510a05284dd8a0b12cb7cc7f20843c65d6b7101eefe3929d4061a592 |
+| MMMU-Med | Pharmacy/validation-00000-of-00001.parquet | 1551086 | 93bc3de041d8f69b9e7cd29886ad68f26ac5b11bdf221cabb5f84b8b8d8ca6a9 |
+| MMMU-Med | Public_Health/validation-00000-of-00001.parquet | 1510182 | c8525f7af4a47ffd3c2959816147911203782c8e1116267f4e6e54026ef0f923 |
+| MedXpertQA-MM | MM/test.jsonl | 2017059 | 7cd16dcec75b07e8c68b3356057a1aa2ed538956df7b98e12e989c53d716030a |
+| MedXpertQA-MM | images.zip | 517130457 | ca5d539b9ee18861cc73cf1dc249916e3989de6810130ed68975b43809e25500 |
+| PMC-VQA | images.zip | 18945102275 | cc9f909d6804d0b58111ec8aa7c7b564eece237f24fdcb701916c47beec8285e |
+| PMC-VQA | test_clean.csv | 418686 | 8523073108666b8f5231c3d40004a7b74a57381ea54ec9a3019edf1b33eab8f7 |
+| OmniMedVQA | OmniMedVQA.zip | 10698178715 | 12245e0f99afbc7d6f70e4ca3c2e5a7979a01816cd8159ae34539f4aa76adee0 |

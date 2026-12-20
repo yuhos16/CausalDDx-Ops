@@ -15,3 +15,7 @@ The MedXpertQA-MM test archive passed the publisher integrity checks. The first 
 ## Bind the PMC-VQA table and archive by file type · 2026-12-20T07:23:11Z
 
 The PMC-VQA archive and question file both match the publisher hashes. The initial read and an isolated reproduction passed the CSV to the ZIP reader because the release index lists the archive first. The corrected reader requires exactly one CSV and one ZIP and handles either order. Revision 75bf4a4f0b376492825e98041ab85eefd3fd88dd passed both orders and 1,683 tests on the ACL configuration, with 1,682 tests and one expected skip on each other configuration. The diagnostic is 413d6da0b96003c3ee68020f9c07957e8a1c51dc6bc0a71ea524fca53fef8cc0. Four other question projections remain locked. Reissue their receipts under the corrected reader only after checking the identity of every other field. No generation has occurred. [Details](TASK-014_cross_department_benchmarks.md).
+
+## Verify input and source manifests · 2026-12-20T07:24:47Z
+
+Verified 5 of the five new releases before generation. The source checks retained 6,101 questions. All four base-model layouts matched the frozen local revisions. Implementation 75bf4a4f0b376492825e98041ab85eefd3fd88dd. Model receipt SHA-256 1c34daa06b583fd8739b8749cf2a171e9805603978126448999186c5e2b1eac0. [Details](TASK-014_cross_department_benchmarks.md).
