@@ -863,3 +863,9 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 0 pending queues reconciled. Order 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Adapter 1a27a80dc3d720279cf948be526b6467b398e5fd192330594c9b77d41188c8ab. Snapshot b3966183d84194cd79d5626fea115fadd15a1b78ea29a4af78d1471346e9fcfa across 13 files. Audit 420aa632f0409403ad18d7354b29e886f4a2ecf703d9af0ee61f8b8a36ee78a8. Signed rank receipts f3eafeecd0910cee5a2e3e9834622d5e7665f7d8521937b71a16c1e60e946375.
 
 The independent receipt calculation verified 249,478 directed observations, 85 duplicate penalties, 3,618 attenuated responses and 0 cited and placebo comparisons. Positive contrast bonuses occurred on 0 responses. Training accessed no validation loader.
+
+## Start q9_sonly_v1 clinical evaluation · 2026-12-20T04:39:16Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_q9_sonly_v1. Adapter SHA-256 is 1a27a80dc3d720279cf948be526b6467b398e5fd192330594c9b77d41188c8ab.

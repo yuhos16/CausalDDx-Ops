@@ -203,3 +203,7 @@ On all eight cards the latest time-weighted hour spans 77.80–89.01% utilizatio
 ## q9_sonly_v1 step=600 elapsed=1.432h · 2026-12-20T04:38:56Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 82.82%, with 7 invalid traces and 0 at the token limit. The ranks generated 9,179,166 tokens. Mean update time was 8.35 seconds. Highest policy allocation was 42.20 GiB. Status COMPLETED. [Details](TASK-015_enhanced_and_sonly.md).
+
+## Start q9_sonly_v1 clinical evaluation · 2026-12-20T04:39:16Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-015_enhanced_and_sonly.md).
