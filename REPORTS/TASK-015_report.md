@@ -223,3 +223,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## mg4_sonly_v1 step=3 elapsed=0.042h · 2026-12-20T04:55:50Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.17%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,561 tokens. Mean update time was 10.00 seconds. Highest policy allocation was 29.41 GiB. Status RUNNING. [Details](TASK-015_enhanced_and_sonly.md).
+
+## mg4_sonly_v1 step=200 elapsed=0.470h · 2026-12-20T05:21:31Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 76.34%, with 2 invalid traces and 0 at the token limit. The ranks generated 3,151,250 tokens. Mean update time was 7.85 seconds. Highest policy allocation was 32.63 GiB. Status RUNNING. [Details](TASK-015_enhanced_and_sonly.md).
