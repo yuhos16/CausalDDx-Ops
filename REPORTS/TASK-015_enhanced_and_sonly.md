@@ -63,3 +63,11 @@ Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy w
 Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter 042daa82ee3e97e459d9692d382d821d7a48ec9c5f2b78dd0385474f9b2277c5. Snapshot 456c0c8e266a077339e1723365d66d9b625021d5c61021032f316c53f79bc61c across 17 files. Audit 28af422123306182ba84674cf523c2a44841859f651755a987a2adc4927936cc. Signed rank receipts 68522492348349046618728cde69ceb57d071536e921d101b32f640df462b68f.
 
 The independent receipt calculation verified 1,272 directed observations, 0 duplicate penalties, 41 attenuated responses and 322 cited and placebo comparisons. Positive contrast bonuses occurred on 291 responses. Training accessed no validation loader.
+
+## q9_cvc_enh_v1 step=184 elapsed=0.542h · 2026-12-20T00:02:25Z
+
+Verified 184 optimizer updates and 47,104 sampled responses. Mean training accuracy was 81.06%, with 1 invalid traces and 0 at the token limit. The ranks generated 2,798,998 tokens. Mean update time was 9.49 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 924f7d6deb95f04fb4403d4d3385e2087246585ce98994b4352972d27d649c87. Adapter 03fd0c4b084282545aa237e4959b30e23e03b1cf3f818671eb727ebedff12d63. Snapshot e607c23a371b2b5d06cb1be9e5f7d323dadc249d1854e7becdf01c64c2bda9df across 17 files. Audit deca9b78d0461effbef1bfc76fde91f2e5e040c49c1891cb46875ebeaaeb430d. Signed rank receipts 29ba49d3b632c0e37132fcace9087ed9fe627437ed3c4cecb57026f80427b81c.
+
+The independent receipt calculation verified 75,056 directed observations, 12 duplicate penalties, 2,201 attenuated responses and 21,145 cited and placebo comparisons. Positive contrast bonuses occurred on 19,002 responses. Training accessed no validation loader.

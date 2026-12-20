@@ -83,3 +83,7 @@ Each new policy will be measured on the seven locked clinical panels. Each respo
 ## q9_cvc_enh_v1 step=3 elapsed=0.068h · 2026-12-19T23:34:00Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 80.99%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,460 tokens. Mean update time was 13.04 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-015_enhanced_and_sonly.md).
+
+## q9_cvc_enh_v1 step=184 elapsed=0.542h · 2026-12-20T00:02:25Z
+
+Verified 184 optimizer updates and 47,104 sampled responses. Mean training accuracy was 81.06%, with 1 invalid traces and 0 at the token limit. The ranks generated 2,798,998 tokens. Mean update time was 9.49 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-015_enhanced_and_sonly.md).
