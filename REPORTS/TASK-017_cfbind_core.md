@@ -71,3 +71,13 @@ Code 003fb1209d5004cc7631ce9937c6dbd8a827cd8c. Design d1014b9746e35b7cfa6fa0a0d5
 ## Start q9_cfbind_v1 · 2026-12-20T07:29:21Z
 
 The 70-hour guard registered q9_cfbind_v1 at 2026-12-20T07:29:19.204199+00:00 with registered training source 003fb1209d5004cc7631ce9937c6dbd8a827cd8c. The launch revision is 003fb1209d5004cc7631ce9937c6dbd8a827cd8c. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.15. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f.
+
+## q9_cfbind_v1 step=3 elapsed=0.054h · 2026-12-20T07:33:14Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 80.99%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,339 tokens. Mean update time was 18.73 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter f6179f4c4a175fea45c8c043a378f27057ddaf7dca703202f50516c4d9bfc911. Snapshot c424882c5ae277c306debfc0e6acf1bcadbd1f59bc5c46df83140b400a9f08fd across 17 files. Audit 1b1cd26c6c1203a2d5bae3308e5f78c88f26eb3bf2644b0e3ac57b83a67370f8. Signed rank receipts 268694ed389d6f53ae2afa4ef6371e423f75821cd505d418d213fa3cd318d172.
+
+The independent receipt calculation verified 1,269 directed observations, 0 duplicate penalties, 48 attenuated responses and 322 cited and placebo comparisons. Positive unscaled contrasts occurred on 289 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.237653, mean placebo minus cited log probability 1.027905, active fraction 0.503823, and mean squared placebo drift 0.054600. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. The scalar control records diagnostics without a binding gradient.
