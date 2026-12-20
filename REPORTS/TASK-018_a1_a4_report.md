@@ -155,3 +155,16 @@ The individual rows score each reader on its own signed answers. The paired rows
 | Pooled | deepseek-flash | individual | 4263 | 5372 | 239 | 11402 | 44.24 | 67.97 | 60.31 | 70.28 | 41.57 |
 
 All 2,778 request identities were rebuilt from the training inputs and independently matched to a signed ledger prefix. No second call was made for this audit. Request set 48f9c26d46575e8b1bbfcc46e48c999c88bade90665ccf3e9ade32fd36140abd. Guard 3875bf816920c2f1c5e4ceddc4da333f5981d55435f88598244b3659baeaa9bb. Log 35552081d48f403daf5239dcc7eb324c807ba52e2397e0a8ca345be1a7831b20. Replay program a0c79f20e98f480ba336e35b3797831b772f0c9f2158a9fd1f32f1f2d05ef0a1.
+
+## A1 cache verification · 2026-12-20T10:47:39Z
+
+All 12,378 training cases were accounted for. Of the 9,600 Derm1M cases, 9,108 had a valid response, 8,748 included a positive finding and 8,930 included an explicit negative. There were 38,980 positive and 67,688 negative claims. These counts describe coverage. Derm1M has no paired reference here. The three-reader comparison on 2,778 labelled controls reproduced every prior cell. Invalid responses and omissions supply no polarity. The TASK-017 policies use no external labels.
+
+The authenticated A1 ledger includes 12,354 settlements including the connection check, CNY 52.20318516 settled, 25 unresolved requests and CNY 26.62400000 reserved. There were no peak-window admissions. No unresolved request was retried. Independent reconstruction matched every request and cached row. Cache SHA-256 f5d11e342cf8821841983ef28ea036a751fcff310ceda622a8ce8002d5a9e1f8. Ledger SHA-256 4f98345b22fae05ad9142556b46218536b8d3f6243ff0fccef41f99c522b61cb.
+
+| Training source | Cases | Valid | Unresolved | With claims | With positive | With negative | Positive claims | Negative claims |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm1M | 9600 | 9108 | 24 | 8932 | 8748 | 8930 | 38980 | 67688 |
+| Derm7pt | 341 | 322 | 1 | 322 | 322 | 322 | 2346 | 2410 |
+| IU-Xray | 469 | 461 | 0 | 461 | 214 | 461 | 519 | 3364 |
+| SkinCon | 1968 | 1876 | 0 | 1876 | 1867 | 1876 | 8957 | 14316 |

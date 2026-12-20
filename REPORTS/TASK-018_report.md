@@ -146,3 +146,9 @@ As of 2026-12-20T17:00:57.024581+08:00, there were 6,027 settled calls including
 Through 2026-12-20T17:09:43.797796+08:00, A1 has 7,365 verified settlements including the initial connection check, CNY 31.63258164 settled and 40 open reservations including active requests. CNY 42.59840000 remains reserved. No peak-window admissions were found. Ledger prefix bcf4982c7833b337c7af5620b4e0202e87e2674e06d31a2ff8d5a3cad9c38854 over 4,955,565 bytes.
 
 A4 collection is queued behind a complete signed A1 cache replay and reproduction of the training controls. The first-answer archive must pass verification before comparisons with the ten registered policies. External rows are counted independently from the 144 TASK-017 rows. No measured clinical rows are available yet for either new study. A2 remains on hold.
+
+## A1 cache verification · 2026-12-20T10:47:39Z
+
+All 12,378 training cases were accounted for. Of the 9,600 Derm1M cases, 9,108 had a valid response, 8,748 included a positive finding and 8,930 included an explicit negative. There were 38,980 positive and 67,688 negative claims. These counts describe coverage. Derm1M has no paired reference here. The three-reader comparison on 2,778 labelled controls reproduced every prior cell. Invalid responses and omissions supply no polarity. The TASK-017 policies use no external labels.
+
+The authenticated A1 ledger includes 12,354 settlements including the connection check, CNY 52.20318516 settled, 25 unresolved requests and CNY 26.62400000 reserved. There were no peak-window admissions. No unresolved request was retried. Independent reconstruction matched every request and cached row. Cache SHA-256 f5d11e342cf8821841983ef28ea036a751fcff310ceda622a8ce8002d5a9e1f8. Ledger SHA-256 4f98345b22fae05ad9142556b46218536b8d3f6243ff0fccef41f99c522b61cb.
