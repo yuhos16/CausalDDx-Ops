@@ -11,3 +11,7 @@ The MedXpertQA-MM test archive passed the publisher integrity checks. The first 
 ## Defer transfer inference and queue six binding comparisons · 2026-12-20T07:12:53Z
 
 [Feedback 018](../FEEDBACK/018_phase1_core_priority_pause_t014_dispatch_t017.md) changes the scope before generation. Finish the five source checks and retain their manifests for Phase II. The 16-model inference, scoring and draft are on hold pending controller review. There are no new benchmark predictions or scores. The earlier registration remains in the record. [Details](TASK-014_cross_department_benchmarks.md).
+
+## Bind the PMC-VQA table and archive by file type · 2026-12-20T07:23:11Z
+
+The PMC-VQA archive and question file both match the publisher hashes. The initial read and an isolated reproduction passed the CSV to the ZIP reader because the release index lists the archive first. The corrected reader requires exactly one CSV and one ZIP and handles either order. Revision 75bf4a4f0b376492825e98041ab85eefd3fd88dd passed both orders and 1,683 tests on the ACL configuration, with 1,682 tests and one expected skip on each other configuration. The diagnostic is 413d6da0b96003c3ee68020f9c07957e8a1c51dc6bc0a71ea524fca53fef8cc0. Four other question projections remain locked. Reissue their receipts under the corrected reader only after checking the identity of every other field. No generation has occurred. [Details](TASK-014_cross_department_benchmarks.md).
