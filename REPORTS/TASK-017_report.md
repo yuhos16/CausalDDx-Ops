@@ -421,3 +421,7 @@ One-second hardware observations over up to one hour ending at this checkpoint i
 | 7 | 3599.4 | 96.08 | 2.0 |
 
 A4 admitted 6,419/6,419 unique requests including unsettled calls. A4 completed and its ten audited rows are already in the ledger. Ledger through 2026-12-21T13:21:11.536290+08:00 has 18,773 settlements across modules, CNY 78.45457344 settled and CNY 26.62400000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. Live training log through step 423. Only audited snapshots are eligible for resume.
+
+## q9_cvc_enh_f015_v1 step=594 elapsed=1.564h · 2026-12-21T06:36:42Z
+
+Verified 594 optimizer updates and 152,064 sampled responses. Mean training accuracy was 82.83%, with 7 invalid traces and 0 at the token limit. The ranks generated 9,128,395 tokens. Mean update time was 9.11 seconds. Highest policy allocation was 42.61 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
