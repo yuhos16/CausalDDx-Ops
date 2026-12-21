@@ -178,3 +178,7 @@ The independent CPU process admitted 119 unique A5 requests through 2026-12-21T2
 We use the four models from FEEDBACK/023, each with 395 Derm7pt, 207 DDI V–VI and 338 IU-Xray cases. All questions with the same IU study and views are grouped. The external reader sees the image views, question and first structured answer only. Audit inputs exclude identifiers, model names and targets. Outcomes are retrospective and do not enter training, branching or vote selection.
 
 Of 12 initial requests, ten returned all five fields and two hit the 2,048-token limit. All 12 were settled once and replayed locally. The two truncated records stay missing. We now use 4,096 tokens after the same first 12 cases in each arm. A response lacking a reasoning trace is also counted as missing. No answer retries. The signed aggregate will include unresolved and incomplete cases separately. Independent replay must match the original input, receipt and signed settlement before a model is reported.
+
+## A5 independent replay · 2026-12-21T13:17:54Z
+
+Verified q9_cfbind_v1. Cumulative coverage is 1/4 arms and 940/3,760 requests. We obtained 898 complete five-field judgments. The 42 missing records include 5 unsettled requests. No peak admissions. A5 consumed CNY 4.75325880. All modules together have CNY 83.20783224 settled and CNY 31.94880000 reserved. See [A5 error analysis](TASK-018_a5_radar.md). No clinical leaderboard entries arise from reader opinions. A2 remains held.
