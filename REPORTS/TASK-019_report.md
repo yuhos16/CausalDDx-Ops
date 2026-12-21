@@ -250,3 +250,11 @@ One-second hardware observations over up to one hour ending at this checkpoint i
 | 7 | 3599.8 | 71.66 | 118.2 |
 
 A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 95352, 'alive': True, 'module': 'A5', 'status': 'IN_PROGRESS', 'signed_cases': 940}. Ledger through 2026-12-21T21:24:35.791254+08:00 has 19,931 settlements across modules, CNY 84.17292398 settled and CNY 37.27360000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. Live training log through step 55. Only audited snapshots are eligible for resume. A5 admitted 1,168/3,760 cases, including any unsettled requests. Full independent replay covers 940 cases. A5 settlements total CNY 5.71835054.
+
+## Check the queued dose and K=8 code without changing the running study · 2026-12-21T13:35:40Z
+
+A local worktree at ac88b95e8c5ea5019e19a4a47a1a90869006e3fd is ready for the next stage. The active code remains pinned to 60d1201a00c0637f400e714d6fe42c734674bdb6. Both repositories must sync and all four TASK-019 policies and forensic checks must pass before the supervisor promotes the candidate. No dose has been selected and no TASK-020 GPU job has started.
+
+The ACL regression suite passed 1,877 tests. Three older cohorts each passed 1,876 with one skip. Prompt identity, token alignment and extraction were exercised on four historical structured responses per panel and backbone, 24 examples in all. Synthetic likelihoods tested the voting logic. End-to-end CUDA verification remains pending. The guarded jobs are 02c79754a0e2133796cf07b61644ff3a1d8907dd68aee387810bb661c4ada871 and 930d45264683196f4797cb671d384deb3afdf3a7bfe956398596ab4494c6157e.
+
+The proposed K=8 protocol freezes all four blind prediction sets before the target join. The deployable vote conditions visual contrast on the sampled answer. The requested reference-answer weighting will be reported as a separate retrospective diagnostic with paired intervals. It cannot participate in model selection or the blind leaderboard. The pending A2 track still requires explicit instructions locking both final adapters.
