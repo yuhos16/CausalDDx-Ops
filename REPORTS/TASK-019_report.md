@@ -172,3 +172,11 @@ Verified 400 optimizer updates and 102,400 sampled responses. Mean training accu
 ## q9_cfbind_g015_v2 step=514 elapsed=2.206h · 2026-12-21T12:51:11Z
 
 Verified 514 optimizer updates and 131,584 sampled responses. Mean training accuracy was 82.16%, with 7 invalid traces and 0 at the token limit. The ranks generated 7,875,601 tokens. Mean update time was 15.17 seconds. Highest policy allocation was 42.61 GiB. Status RUNNING. [Details](TASK-019_cfbind_v2_details.md).
+
+## Acknowledge FEEDBACK 023 and queue TASK-020 after all four policies · 2026-12-21T12:51:17Z
+
+The feedback check paused publication after step 114. The first gentle Qwen trainer completed step 600 at 11:48:04 UTC. The prior supervisor exited at 11:48:19 UTC. The idle process remained active, but that interval provided no research throughput. The replacement supervisor started at 12:50:09 UTC and rechecked the stored snapshots without rerunning training. It retains all four TASK-019 arms and the full polarity analysis.
+
+FEEDBACK/023 specifies four fixed A5 decoders. No candidate ranking will be used. The two completed TASK-017 arms can proceed first. The other two enter only after independent clinical verification. Each has 940 cases. Reservations count against both the CNY 25 module limit and the existing CNY 280 ceiling. A1 remains an external control. A2 awaits an explicit lock on both final adapters.
+
+TASK-020 is next. Only the signed 600-step MedGemma training records enter the branch. All doses use the strict recipes, bounded loss and zero scalar flip weight. For Part D, held-out diagnoses must never enter deployable voting. We will separate a label-blind candidate-answer contrast from any retrospective gold-label analysis, with results and limitations labelled separately. Controller clarification is welcome before Part D. The primary evaluation will never choose answers with the reference labels.
