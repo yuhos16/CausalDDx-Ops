@@ -553,3 +553,22 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 ## Start mg4_cvc_enh_f015_v1 clinical evaluation · 2026-12-21T08:33:13Z
 
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-017_cfbind_core.md).
+
+## Runtime checkpoint · 2026-12-21T08:42:58Z
+
+Active job d7_clinical_mg4_cvc_enh_f015_v1, last verified step 600. Supervisor {'pid': 2221, 'alive': True}, idle guard PID 22760 (dormant), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3599.4 | 56.65 | 125.1 |
+| 1 | 3599.4 | 58.68 | 129.3 |
+| 2 | 3599.4 | 59.42 | 129.3 |
+| 3 | 3599.4 | 58.17 | 124.1 |
+| 4 | 3599.4 | 82.01 | 126.1 |
+| 5 | 3599.4 | 83.53 | 125.1 |
+| 6 | 3599.4 | 83.2 | 126.1 |
+| 7 | 3599.4 | 83.1 | 126.1 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. A4 completed and its ten audited rows are already in the ledger. Ledger through 2026-12-21T13:21:11.536290+08:00 has 18,773 settlements across modules, CNY 78.45457344 settled and CNY 26.62400000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results.
