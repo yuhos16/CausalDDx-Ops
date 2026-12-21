@@ -168,3 +168,9 @@ The authenticated A1 ledger includes 12,354 settlements including the connection
 | Derm7pt | 341 | 322 | 1 | 322 | 322 | 322 | 2346 | 2410 |
 | IU-Xray | 469 | 461 | 0 | 461 | 214 | 461 | 519 | 3364 |
 | SkinCon | 1968 | 1876 | 0 | 1876 | 1867 | 1876 | 8957 | 14316 |
+
+## A4 archive recovery · 2026-12-21T04:40:47Z
+
+The previous job stopped at its format check. The transport attempted to decode ordinary short text as JSON before caching it. Among 111 settled A4 calls, 79 records lack the answer text and three more are incomplete. Missing first answers stay in all denominators as errors, including each constituent question of a packed call. These transport failures limit interpretation of the external reference. No request will be repeated to fill a missing response. No labels were accessed for the repair.
+
+Revision a5d4f6a68685c523fed3c26e68405fb4b35fba4b restricts the JSON verification to the smoke test. All 44 offline gate and replay tests passed. The new 10% format check applies to post-repair traffic. The frozen request map, extraction, charging rules, off-peak lock, A2 hold and cumulative ceiling are unchanged. A4 previously settled CNY 0.56181700. In total CNY 52.76500216 settled and CNY 26.62400000 remained reserved for 25 A1 calls. No peak admissions.
