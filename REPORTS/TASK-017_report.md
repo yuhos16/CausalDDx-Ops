@@ -367,3 +367,7 @@ The controller and executor repositories were synchronized. The live server stil
 The scan covered 1,469 guard manifests and 64 snapshot trees. The latest adapter and signed CPU receipt matched for every started TASK-017 arm. Two old monitor manifests labelled RUNNING predate this server session. The current supervisor, GPU sampler, idle monitor and reporting loop run in independent sessions. Per-card means over the latest 600 one-second samples ranged from 76.16% to 95.92%. The sample covers ongoing training.
 
 A4 closed cleanly with 6,419 admissions and ten verified rows in the shared ledger. The audit covered 39,151 questions. No A4 reservations remain. A4 settled CNY 26.25138828. Cumulative settlements were CNY 78.45457344 with CNY 26.62400000 reserved. No peak requests. A2 is locked. A5 awaits both study audits and training-only candidate identification. The MedGemma hybrid remains cancelled. The supervisor will continue with the two scalar runs, the polarity analysis and TASK-019.
+
+## q9_cvc_enh_f015_v1 step=181 elapsed=0.543h · 2026-12-21T05:35:21Z
+
+Verified 181 optimizer updates and 46,336 sampled responses. Mean training accuracy was 81.10%, with 1 invalid traces and 0 at the token limit. The ranks generated 2,765,943 tokens. Mean update time was 9.61 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
