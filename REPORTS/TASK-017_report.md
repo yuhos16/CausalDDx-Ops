@@ -464,3 +464,7 @@ The 70-hour guard registered mg4_cvc_enh_f015_v1 at 2026-12-21T06:51:31.223508+0
 ## Pair clinical outcomes for q9_cvc_enh_f015_v1 · 2026-12-21T06:52:28Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 2e9e8dc68d287e944d602ad966ebe1c5eae668a0fee1b9502423dee209a8ba2a. [Details](TASK-017_cfbind_core.md).
+
+## mg4_cvc_enh_f015_v1 step=3 elapsed=0.081h · 2026-12-21T06:57:15Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.04%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,558 tokens. Mean update time was 12.21 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
