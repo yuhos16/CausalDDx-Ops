@@ -557,3 +557,7 @@ All 19 endpoints use the first structured answer and include parse failures as e
 | IU-Xray | Neg. Spec. | 607 | 99.64 | 99.64 | 99.64 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
 
 Receipts for q9_cfbind_g015_v2 and q9_sonly_ont_v2 are 1d08ab541b3da4ededd8b7f352dfe822b967b0fceaaddab37c6a6175acffc171 and 4535a493b5fbebf92c2bad0a918ccc225130bbf7c250b188fae070d7099db26d.
+
+## mg4_sonly_ont_v2 step=200 elapsed=0.467h · 2026-12-21T18:27:19Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 76.40%, with 2 invalid traces and 0 at the token limit. The ranks generated 3,151,372 tokens. Mean update time was 7.79 seconds. Highest policy allocation was 32.63 GiB. Status RUNNING. [Details](TASK-019_cfbind_v2_details.md).
