@@ -15,7 +15,7 @@ Both backbones use structured first answers. All clinical values are percentages
 | Qwen3.5-9B | Contrast 0.50 | 55.56 | 61.39 | 64.59 | 69.59 | 57.59 | 54.17 | 78.57 | 71.20 | 43.61 |
 | Qwen3.5-9B | Binding | 58.90 | 57.43 | 64.09 | 69.01 | 56.76 | 50.00 | 76.93 | 66.67 | 43.33 |
 | Qwen3.5-9B | Hybrid | 58.85 | 67.33 | 65.19 | 66.67 | 58.02 | 50.00 | 75.97 | 64.27 | 43.33 |
-| Qwen3.5-9B | Scalar 0.15 | — | — | — | — | — | — | — | — | — |
+| Qwen3.5-9B | Scalar 0.15 | 56.80 | 59.41 | 66.10 | 70.76 | 59.89 | 56.25 | 78.03 | 71.00 | 43.47 |
 | MedGemma-4B | Outcome | 55.62 | 52.48 | 61.97 | 53.22 | 54.91 | 37.50 | 76.77 | 66.47 | 44.31 |
 | MedGemma-4B | Step label | 61.71 | 44.55 | 63.65 | 55.56 | 56.68 | 41.67 | 75.83 | 65.53 | 43.75 |
 | MedGemma-4B | Legacy v4 | 59.88 | 57.43 | 64.19 | 54.97 | 55.35 | 33.33 | 76.53 | 65.20 | 44.44 |
@@ -34,7 +34,7 @@ Both backbones use structured first answers. All clinical values are percentages
 | Qwen3.5-9B | Contrast 0.50 | 57.32 | 94.19 | 64.45 | 95.16 | 67.07 | 94.39 | 29.94 | 97.96 | 86.02 | 99.64 |
 | Qwen3.5-9B | Binding | 54.74 | 93.76 | 60.91 | 93.41 | 63.48 | 92.53 | 32.10 | 96.60 | 87.23 | 99.64 |
 | Qwen3.5-9B | Hybrid | 55.04 | 93.80 | 60.81 | 93.41 | 63.38 | 92.51 | 31.42 | 96.69 | 86.02 | 99.64 |
-| Qwen3.5-9B | Scalar 0.15 | — | — | — | — | — | — | — | — | — | — |
+| Qwen3.5-9B | Scalar 0.15 | 54.04 | 94.48 | 64.22 | 95.06 | 66.77 | 94.26 | 30.42 | 97.96 | 86.02 | 99.64 |
 | MedGemma-4B | Outcome | 54.26 | 91.19 | 59.97 | 93.55 | 62.92 | 92.70 | 25.85 | 96.64 | 83.33 | 99.10 |
 | MedGemma-4B | Step label | 46.10 | 94.72 | 61.12 | 94.03 | 64.62 | 93.43 | 24.63 | 96.18 | 84.21 | 99.28 |
 | MedGemma-4B | Legacy v4 | 52.39 | 92.64 | 49.82 | 89.24 | 60.23 | 91.47 | 10.61 | 81.17 | 83.33 | 99.10 |
@@ -460,3 +460,7 @@ Qwen3.5-9B with CausalDDx-Scalar-015-s2027 produced 78,302 responses to 39,151 q
 ## Start mg4_cvc_enh_f015_v1 · 2026-12-21T06:51:33Z
 
 The 70-hour guard registered mg4_cvc_enh_f015_v1 at 2026-12-21T06:51:31.223508+00:00 with registered training source 003fb1209d5004cc7631ce9937c6dbd8a827cd8c. The launch revision is 000fc360e9cd2eb0b715d0ffadc8cbe3946b940a. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.15 and binding coefficient 0.0. Reader support. The paired intervention flag is True. The training recipe is cd782a93824ed3ab2d91f7723201f23e8688dc0014c983b6a868c77e868b08c6. [Details](TASK-017_cfbind_core.md).
+
+## Pair clinical outcomes for q9_cvc_enh_f015_v1 · 2026-12-21T06:52:28Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 2e9e8dc68d287e944d602ad966ebe1c5eae668a0fee1b9502423dee209a8ba2a. [Details](TASK-017_cfbind_core.md).
