@@ -10,3 +10,11 @@ Frozen decision SHA-256 f67ff44f45e10a0b931b4f1e834701ee0c89f48c4c29e14a9dbed21e
 | --- | ---: | ---: | ---: |
 | mg4_cfbind_g015_v2 | e5f33a08ae343e0885e6654ba254cf04e0fadbf176a67c20a1f00b6e4143226e | de586e1760e54836788497e66ad80baf5a1bfdabd2009a8ebe63dd38d814f6b2 | a03cfa1b33384a2654d1ff01d2e7531a9ce7d954f30d4d9641009aefccc8b938 |
 | mg4_sonly_ont_v2 | d670a90e6d2cbfd1168fec64f3d8c5d56e7b67540e43a88a9d350a651a756c1d | 2efc7ed2692923e57e04949b8cd665aa50d71b1636896f6f67892eec03925315 | 15041379a3927a4b159f476a0a8732d668d7b503176f06cb607dec4f75c28f88 |
+
+## Verify four matched streams and the bounded pair loss · 2026-12-21T19:52:06Z
+
+All four policies use the fixed 600-step prompt stream and seed 2027. The signed decision selects branch DOWN. The registered weights are {'q9_cfbind_g045_v2': 0.045, 'mg4_cfbind_g005_v2': 0.005, 'q9_cfbind_g090_v2': 0.09, 'mg4_cfbind_g002_v2': 0.002}. All scalar flip weights are zero.
+
+All four binding losses use a margin of 0.30, Smooth L1 with beta 0.25, a detached intact anchor and a cap of 1.0 per pair. The frozen TASK-019 ontology controls omit the editor. Both backbones reuse the strict recipes and retain 0.25 for unmapped findings in Derm7pt, SkinCon and IU-Xray, with 1.0 for Derm1M. No SFT or editor training ran. The focused suite checked gradient directions, saturation, receipt replay, reference statistics and polarity. The ACL regression suite passed 1,877 tests. Frozen design 8b2762273d8705ba78e60a97d313579dec5ca9019f621afed8b841b50b1ee5fb.
+
+Each dose is compared with Outcome, S-only, the ontology-floor control and the 0.015 anchor. Every contrast uses the same first-answer evaluation and paired bootstrap with 10,000 draws. No test result selects a run.
