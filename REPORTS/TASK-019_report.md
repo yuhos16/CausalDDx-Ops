@@ -16,7 +16,7 @@ Structured first answers in percent. All invalid responses count as errors. DDI 
 | Qwen3.5-9B | Binding | 58.90 | 57.43 | 64.09 | 69.01 | 56.76 | 50.00 | 76.93 | 66.67 | 43.33 |
 | Qwen3.5-9B | Hybrid | 58.85 | 67.33 | 65.19 | 66.67 | 58.02 | 50.00 | 75.97 | 64.27 | 43.33 |
 | Qwen3.5-9B | Scalar 0.15 | 56.80 | 59.41 | 66.10 | 70.76 | 59.89 | 56.25 | 78.03 | 71.00 | 43.47 |
-| Qwen3.5-9B | Gentle binding | — | — | — | — | — | — | — | — | — |
+| Qwen3.5-9B | Gentle binding | 59.03 | 64.36 | 65.38 | 67.25 | 59.47 | 54.17 | 77.73 | 69.13 | 44.17 |
 | Qwen3.5-9B | S-only with ontology floor | — | — | — | — | — | — | — | — | — |
 | MedGemma-4B | Outcome | 55.62 | 52.48 | 61.97 | 53.22 | 54.91 | 37.50 | 76.77 | 66.47 | 44.31 |
 | MedGemma-4B | Step label | 61.71 | 44.55 | 63.65 | 55.56 | 56.68 | 41.67 | 75.83 | 65.53 | 43.75 |
@@ -38,7 +38,7 @@ Structured first answers in percent. All invalid responses count as errors. DDI 
 | Qwen3.5-9B | Binding | 54.74 | 93.76 | 60.91 | 93.41 | 63.48 | 92.53 | 32.10 | 96.60 | 87.23 | 99.64 |
 | Qwen3.5-9B | Hybrid | 55.04 | 93.80 | 60.81 | 93.41 | 63.38 | 92.51 | 31.42 | 96.69 | 86.02 | 99.64 |
 | Qwen3.5-9B | Scalar 0.15 | 54.04 | 94.48 | 64.22 | 95.06 | 66.77 | 94.26 | 30.42 | 97.96 | 86.02 | 99.64 |
-| Qwen3.5-9B | Gentle binding | — | — | — | — | — | — | — | — | — | — |
+| Qwen3.5-9B | Gentle binding | 58.33 | 92.69 | 63.27 | 94.57 | 66.09 | 93.81 | 29.35 | 97.30 | 88.42 | 99.64 |
 | Qwen3.5-9B | S-only with ontology floor | — | — | — | — | — | — | — | — | — | — |
 | MedGemma-4B | Outcome | 54.26 | 91.19 | 59.97 | 93.55 | 62.92 | 92.70 | 25.85 | 96.64 | 83.33 | 99.10 |
 | MedGemma-4B | Step label | 46.10 | 94.72 | 61.12 | 94.03 | 64.62 | 93.43 | 24.63 | 96.18 | 84.21 | 99.28 |
@@ -204,3 +204,7 @@ Qwen3.5-9B with CausalDDx-Gentle-s2027 produced 78,302 responses to 39,151 quest
 ## Start mg4_cfbind_g015_v2 · 2026-12-21T13:05:28Z
 
 The 70-hour guard registered mg4_cfbind_g015_v2 at 2026-12-21T13:05:25.926220+00:00 with registered training source 60d1201a00c0637f400e714d6fe42c734674bdb6. The launch revision is 60d1201a00c0637f400e714d6fe42c734674bdb6. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.015. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d. [Details](TASK-019_cfbind_v2_details.md).
+
+## Pair clinical outcomes for q9_cfbind_g015_v2 · 2026-12-21T13:06:04Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 1d08ab541b3da4ededd8b7f352dfe822b967b0fceaaddab37c6a6175acffc171. [Details](TASK-019_cfbind_v2_details.md).
