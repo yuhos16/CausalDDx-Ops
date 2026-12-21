@@ -676,3 +676,7 @@ For each family, compare each gentle binding or matched ontology decoder with th
 ## Bind eight policies to the first structured diagnosis responses · 2026-12-21T19:32:55Z
 
 The four new, two support-only and two outcome-only policies share identical questions within each family. The frozen extraction covers 3,160 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-019_cfbind_v2_details.md).
+
+## Seal the pure text inversion measurements · 2026-12-21T19:35:58Z
+
+The four new policies returned 1,580 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-019_cfbind_v2_details.md).
