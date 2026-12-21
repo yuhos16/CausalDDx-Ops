@@ -808,3 +808,67 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 | q9_sonly_v1 | correct_text | Absent | 11 | 9.09 [9.09, 9.09] |
 | q9_sonly_v1 | correct_text | Present | 292 | 14.04 [10.27, 18.15] |
 | q9_sonly_v1 | correct_text | Unassigned | 0 | — |
+
+## Audit eight-card utilization through 2026-12-21T09:11Z · 2026-12-21T09:11:56Z
+
+On all eight cards the latest time-weighted hour spans 59.33–71.52% utilization. The longest sampled interval continuously below 70% on any card was 14677.33 s. The lowest complete rolling hour since TASK-017 monitoring began was 0.00%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 38809.96 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention.
+
+| GPU | Mean % | Lowest hour % | Latest hour % | Longest below 70% (s) | Memory % | 1 s only latest hour % | 10 s only latest hour % | 10 s only longest below 70% (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 38.70 | 0.00 | 59.33 | 14677.33 | 63.63 | 59.33 | 59.82 | 14673.86 |
+| 1 | 39.55 | 0.00 | 61.30 | 14650.92 | 63.70 | 61.30 | 60.16 | 14673.82 |
+| 2 | 39.72 | 0.00 | 61.65 | 14655.31 | 63.70 | 61.65 | 61.79 | 14673.82 |
+| 3 | 39.31 | 0.00 | 60.51 | 14655.31 | 63.59 | 60.51 | 60.63 | 14673.81 |
+| 4 | 66.36 | 0.00 | 69.59 | 14658.32 | 61.38 | 69.59 | 69.19 | 14663.71 |
+| 5 | 67.04 | 0.00 | 70.62 | 14651.92 | 60.81 | 70.62 | 71.79 | 14653.69 |
+| 6 | 67.05 | 0.00 | 70.12 | 14651.92 | 60.87 | 70.12 | 69.04 | 14653.69 |
+| 7 | 67.06 | 0.00 | 71.52 | 14650.92 | 61.04 | 71.52 | 70.03 | 14653.69 |
+
+The fine series starts at 2026-12-20T07:29:11Z and ends at 2026-12-21T09:11:57Z. Each sample is weighted by the elapsed interval until the next sample. Exclude gaps above 30 seconds from rolling windows. The largest raw fine interval was 28763.53 seconds. The combined series used 9 additional device observations. Its largest interval was 28763.47 seconds. The independent one-second and ten-second estimates are also shown without substitution. An unavailable hour is marked with a dash. The table lists gaps over three seconds in the fine series and over thirty seconds in the standard series, with the number and range of readings strictly inside each interval on the same device. Simultaneous readings at an endpoint are excluded.
+
+| Stream | GPU | Last UTC | Next UTC | Gap s | Other stream | Interior readings | Min–max % |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| standard | 0 | 2026-12-20T08:46:22.396Z | 2026-12-20T08:53:10.792Z | 408.396 | fine | 5 | 0–100 |
+| standard | 1 | 2026-12-20T08:46:22.396Z | 2026-12-20T08:53:10.810Z | 408.414 | fine | 5 | 0–100 |
+| standard | 2 | 2026-12-20T08:46:22.396Z | 2026-12-20T08:53:10.811Z | 408.415 | fine | 5 | 0–100 |
+| standard | 3 | 2026-12-20T08:46:22.396Z | 2026-12-20T08:53:10.812Z | 408.416 | fine | 5 | 0–100 |
+| standard | 4 | 2026-12-20T08:46:22.397Z | 2026-12-20T08:53:10.813Z | 408.416 | fine | 5 | 0–100 |
+| standard | 5 | 2026-12-20T08:46:22.397Z | 2026-12-20T08:53:10.816Z | 408.419 | fine | 5 | 0–99 |
+| standard | 6 | 2026-12-20T08:46:22.397Z | 2026-12-20T08:53:10.817Z | 408.420 | fine | 5 | 0–100 |
+| standard | 7 | 2026-12-20T08:46:22.397Z | 2026-12-20T08:53:10.818Z | 408.421 | fine | 5 | 0–100 |
+| fine | 0 | 2026-12-20T08:46:26.012Z | 2026-12-20T08:53:10.767Z | 404.755 | standard | 0 | – |
+| fine | 1 | 2026-12-20T08:46:26.012Z | 2026-12-20T08:53:10.781Z | 404.769 | standard | 0 | – |
+| fine | 2 | 2026-12-20T08:46:26.012Z | 2026-12-20T08:53:10.783Z | 404.771 | standard | 0 | – |
+| fine | 3 | 2026-12-20T08:46:26.012Z | 2026-12-20T08:53:10.785Z | 404.773 | standard | 0 | – |
+| fine | 4 | 2026-12-20T08:46:26.012Z | 2026-12-20T08:53:10.787Z | 404.775 | standard | 0 | – |
+| fine | 5 | 2026-12-20T08:46:26.012Z | 2026-12-20T08:53:10.791Z | 404.779 | standard | 0 | – |
+| fine | 6 | 2026-12-20T08:46:26.012Z | 2026-12-20T08:53:10.792Z | 404.780 | standard | 0 | – |
+| fine | 7 | 2026-12-20T08:46:26.012Z | 2026-12-20T08:53:10.796Z | 404.784 | standard | 0 | – |
+| fine | 1 | 2026-12-20T19:00:26.299Z | 2026-12-20T19:00:47.838Z | 21.539 | standard | 0 | – |
+| fine | 2 | 2026-12-20T19:00:26.299Z | 2026-12-20T19:00:47.838Z | 21.539 | standard | 0 | – |
+| fine | 3 | 2026-12-20T19:00:26.299Z | 2026-12-20T19:00:47.838Z | 21.539 | standard | 0 | – |
+| fine | 4 | 2026-12-20T19:00:26.300Z | 2026-12-20T19:00:47.838Z | 21.538 | standard | 0 | – |
+| fine | 5 | 2026-12-20T19:00:26.300Z | 2026-12-20T19:00:47.838Z | 21.538 | standard | 0 | – |
+| fine | 6 | 2026-12-20T19:00:26.300Z | 2026-12-20T19:00:47.838Z | 21.538 | standard | 0 | – |
+| fine | 7 | 2026-12-20T19:00:26.300Z | 2026-12-20T19:00:47.838Z | 21.538 | standard | 0 | – |
+| fine | 0 | 2026-12-20T19:00:27.300Z | 2026-12-20T19:00:48.839Z | 21.539 | standard | 1 | 0–0 |
+| standard | 0 | 2026-12-20T20:40:00.492Z | 2026-12-21T04:39:24.161Z | 28763.669 | fine | 1 | 0–0 |
+| standard | 1 | 2026-12-20T20:40:00.492Z | 2026-12-21T04:39:24.180Z | 28763.688 | fine | 1 | 0–0 |
+| standard | 2 | 2026-12-20T20:40:00.492Z | 2026-12-21T04:39:24.184Z | 28763.692 | fine | 1 | 0–0 |
+| standard | 3 | 2026-12-20T20:40:00.492Z | 2026-12-21T04:39:24.186Z | 28763.694 | fine | 1 | 0–0 |
+| standard | 4 | 2026-12-20T20:40:00.492Z | 2026-12-21T04:39:24.189Z | 28763.697 | fine | 1 | 0–0 |
+| standard | 5 | 2026-12-20T20:40:00.492Z | 2026-12-21T04:39:24.191Z | 28763.699 | fine | 1 | 0–0 |
+| standard | 6 | 2026-12-20T20:40:00.493Z | 2026-12-21T04:39:24.196Z | 28763.703 | fine | 1 | 0–0 |
+| standard | 7 | 2026-12-20T20:40:00.493Z | 2026-12-21T04:39:24.199Z | 28763.706 | fine | 1 | 0–0 |
+| fine | 0 | 2026-12-20T20:40:00.731Z | 2026-12-21T04:39:24.232Z | 28763.501 | standard | 1 | 0–0 |
+| fine | 1 | 2026-12-20T20:40:00.731Z | 2026-12-21T04:39:24.248Z | 28763.517 | standard | 1 | 0–0 |
+| fine | 2 | 2026-12-20T20:40:00.731Z | 2026-12-21T04:39:24.250Z | 28763.519 | standard | 1 | 0–0 |
+| fine | 3 | 2026-12-20T20:40:00.731Z | 2026-12-21T04:39:24.251Z | 28763.520 | standard | 1 | 0–0 |
+| fine | 4 | 2026-12-20T20:40:00.731Z | 2026-12-21T04:39:24.254Z | 28763.523 | standard | 1 | 0–0 |
+| fine | 5 | 2026-12-20T20:40:00.731Z | 2026-12-21T04:39:24.255Z | 28763.524 | standard | 1 | 0–0 |
+| fine | 6 | 2026-12-20T20:40:00.732Z | 2026-12-21T04:39:24.258Z | 28763.526 | standard | 1 | 0–0 |
+| fine | 7 | 2026-12-20T20:40:00.732Z | 2026-12-21T04:39:24.261Z | 28763.529 | standard | 1 | 0–0 |
+
+Hardware activity does not measure model throughput or clinical quality.
+
+The raw counters remain local. The aggregate SHA-256 is 043b594c2579a969dcecfd8477f040302fcd6103e7433a7ce5085e65d39eb3f0.
