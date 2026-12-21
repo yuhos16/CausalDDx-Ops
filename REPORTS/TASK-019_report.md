@@ -488,3 +488,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## q9_sonly_ont_v2 step=600 elapsed=1.417h · 2026-12-21T17:44:26Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 82.79%, with 8 invalid traces and 0 at the token limit. The ranks generated 9,182,892 tokens. Mean update time was 8.26 seconds. Highest policy allocation was 42.20 GiB. Status COMPLETED. [Details](TASK-019_cfbind_v2_details.md).
+
+## Start q9_sonly_ont_v2 clinical evaluation · 2026-12-21T17:44:45Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-019_cfbind_v2_details.md).
