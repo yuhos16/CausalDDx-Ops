@@ -428,3 +428,13 @@ One-second hardware observations over up to one hour ending at this checkpoint i
 | 7 | 3599.0 | 78.53 | 105.3 |
 
 A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 95352, 'alive': True, 'module': 'A5', 'status': 'IN_PROGRESS', 'signed_cases': 2820}. Ledger through 2026-12-22T00:28:09.159523+08:00 has 22,004 settlements across modules, CNY 94.15397368 settled and CNY 35.14368000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. Live training log through step 46. Only audited snapshots are eligible for resume. A5 admitted 3,239/3,760 cases, including any unsettled requests. Full independent replay covers 2,820 cases. A5 settlements total CNY 15.69940024.
+
+## Acknowledge FEEDBACK-024 and enforce only four blind voting rules · 2026-12-21T16:41:55Z
+
+FEEDBACK/024 supersedes the earlier plan for an additional retrospective vote. That proposal is withdrawn. No real K=8 draws or intervention weights were computed. The four registered methods are greedy first answer, MV@8, support-only and support plus the sampled answer's visual contrast. Each intervention pair scores only its sampled candidate. The four policy manifests include all greedy and aggregated answers. All are sealed before joining any reference targets. Subsequent scoring is read-only and cannot invoke the voting function.
+
+The signed 600-step MedGemma binding history has unweighted squared placebo drift 0.712176772, above 0.25. We expect DOWN, with 0.005 and 0.002 on MedGemma and 0.045 and 0.090 on Qwen. The final branch program will require the complete paired training histories and must reproduce this direction. The MedGemma run had 5 malformed training traces among 153,600 and zero invalid structured first responses at evaluation. The training and clinical denominators are distinct.
+
+The queued revision c7cb59d44573819576af8c6c373121d1217a4777 supersedes the earlier local candidate. The ACL suite passed 1,877 tests. Three historical configurations passed 1,876 each with one skip. All four fixed endpoints matched the historical first-answer manifests across 1,771 cases each. GPU verification remains queued behind both support controls and the TASK-019 crossover. Current code 60d1201a00c0637f400e714d6fe42c734674bdb6 is unchanged.
+
+The new instruction paused A5 at admission 3,564. The replacement worker PID 126531 verified the existing ledger and recovered cached work without submitting settled or unresolved requests. A2 remains held pending an explicit two-adapter lock and release in FEEDBACK/025 or later. Feedback SHA-256 1f373ac2a5e2f2bb2a6333e823f46e1fe7a753aaa29f07e4d6546613fd5972a7.
