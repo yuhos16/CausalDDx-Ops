@@ -3305,3 +3305,19 @@ The five new, two support-only and two outcome-only policies share identical que
 | --- | --- |
 | assignments.json | 520c6a047399d4d676b583e4fe1d11a4e5a9d0d48814540fe8e2e5eae2719636 |
 | design.json | 97ffd2de6a5de421940810b938170152483efd13489c2d6b41bf8ac8cc19fa9b |
+
+## Seal the pure text inversion measurements · 2026-12-21T08:54:08Z
+
+The five new policies returned 1,975 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers.
+
+| Policy | Eligible | Ineligible |
+| --- | ---: | ---: |
+| mg4_cfbind_v1 | 395 | 0 |
+| mg4_cvc_enh_f015_v1 | 395 | 0 |
+| q9_cfbind_hybrid_v1 | 395 | 0 |
+| q9_cfbind_v1 | 395 | 0 |
+| q9_cvc_enh_f015_v1 | 395 | 0 |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| text.json | 70b0e98af3641ac5d6ee0d878734f8627b89b7be4504a84f82d76a32f4506f1c |

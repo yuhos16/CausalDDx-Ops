@@ -588,3 +588,7 @@ For each family, compare each completed binding, hybrid or scalar decoder with t
 ## Bind nine policies to the first structured diagnosis responses · 2026-12-21T08:50:09Z
 
 The five new, two support-only and two outcome-only policies share identical questions within each family. The frozen extraction covers 3,555 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-017_cfbind_core.md).
+
+## Seal the pure text inversion measurements · 2026-12-21T08:54:08Z
+
+The five new policies returned 1,975 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-017_cfbind_core.md).
