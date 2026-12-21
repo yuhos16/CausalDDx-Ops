@@ -607,3 +607,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## mg4_sonly_ont_v2 step=600 elapsed=1.280h · 2026-12-21T19:16:07Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 78.61%, with 3 invalid traces and 0 at the token limit. The ranks generated 9,552,860 tokens. Mean update time was 7.42 seconds. Highest policy allocation was 32.63 GiB. Status COMPLETED. [Details](TASK-019_cfbind_v2_details.md).
+
+## Start mg4_sonly_ont_v2 clinical evaluation · 2026-12-21T19:16:28Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-019_cfbind_v2_details.md).
