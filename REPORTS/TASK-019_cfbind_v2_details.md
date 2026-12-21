@@ -1047,3 +1047,13 @@ Reassembled 58,195,968 FP32 master entries across four partitions and verified t
 The independent receipt calculation verified 82,392 directed observations, 12 duplicate penalties, 1,872 attenuated responses and 0 cited and placebo comparisons. Positive unscaled contrasts occurred on 0 responses. Training accessed no validation loader.
 
 Across all updates, the mean binding loss was 0.000000, mean placebo minus cited log probability 0.000000, active fraction 0.000000, and mean squared placebo drift 0.000000. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. The support-only control never runs the editor. The binding arm uses a clipped Smooth L1 anchor.
+
+## q9_sonly_ont_v2 step=400 elapsed=0.973h · 2026-12-21T17:17:47Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 82.13%, with 7 invalid traces and 0 at the token limit. The ranks generated 6,145,368 tokens. Mean update time was 8.40 seconds. Highest policy allocation was 42.20 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. Adapter cf23c6dc12f881d8716faf20b6358c04347787a67d35c738699e3b90447b5491. Snapshot a82e5fc01c526af4da2828f0341007dcae766e2bf01674639f0de08bf9669fff across 17 files. Audit c795a087b6b2a2300271bf6e292fbb539be18bf7e35a25f1c5b719ef0b83d6ab. Signed rank receipts 30f93c1cd3e32c55946318ccf4b04be3d3f92c14f2f4acafe0c1d93add9219b1.
+
+The independent receipt calculation verified 166,267 directed observations, 21 duplicate penalties, 2,815 attenuated responses and 0 cited and placebo comparisons. Positive unscaled contrasts occurred on 0 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.000000, mean placebo minus cited log probability 0.000000, active fraction 0.000000, and mean squared placebo drift 0.000000. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. The support-only control never runs the editor. The binding arm uses a clipped Smooth L1 anchor.
