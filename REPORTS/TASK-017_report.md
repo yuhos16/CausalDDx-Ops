@@ -23,7 +23,7 @@ Both backbones use structured first answers. All clinical values are percentages
 | MedGemma-4B | Contrast 0.50 | 54.56 | 50.50 | 63.69 | 57.89 | 54.82 | 35.42 | 77.20 | 67.33 | 44.17 |
 | MedGemma-4B | Binding | 28.62 | 1.98 | 61.45 | 42.69 | 59.94 | 37.50 | 70.33 | 54.13 | 43.06 |
 | MedGemma-4B | Hybrid | — | — | — | — | — | — | — | — | — |
-| MedGemma-4B | Scalar 0.15 | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | Scalar 0.15 | 56.69 | 48.51 | 64.09 | 61.99 | 55.64 | 39.58 | 77.50 | 70.07 | 44.03 |
 
 | Model | Policy | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ Both backbones use structured first answers. All clinical values are percentages
 | MedGemma-4B | Contrast 0.50 | 54.38 | 90.42 | 48.41 | 88.80 | 62.52 | 92.68 | 9.53 | 74.79 | 84.54 | 99.10 |
 | MedGemma-4B | Binding | 10.64 | 58.86 | 44.11 | 92.91 | 53.30 | 94.77 | 9.36 | 86.23 | 74.07 | 100.00 |
 | MedGemma-4B | Hybrid | — | — | — | — | — | — | — | — | — | — |
-| MedGemma-4B | Scalar 0.15 | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | Scalar 0.15 | 58.02 | 74.73 | 49.11 | 89.08 | 62.25 | 92.52 | 10.17 | 76.63 | 83.33 | 99.10 |
 
 ### Faithfulness and independent audit
 
@@ -576,3 +576,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. A4 completed 
 ## Verify first answers for mg4_cvc_enh_f015_v1 · 2026-12-21T08:48:04Z
 
 MedGemma-4B with CausalDDx-Scalar-015-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 871 invalid responses and the structured prompt yielded 1. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-017_cfbind_core.md).
+
+## Pair clinical outcomes for mg4_cvc_enh_f015_v1 · 2026-12-21T08:49:18Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 476489b863b1f0f5d4d104cfcd3411fde752ebc2747fe949355786d7c8016c68. [Details](TASK-017_cfbind_core.md).
