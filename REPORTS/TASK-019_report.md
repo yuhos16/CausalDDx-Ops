@@ -112,3 +112,22 @@ The 70-hour guard registered q9_cfbind_g015_v2 at 2026-12-21T09:13:57.783455+00:
 ## q9_cfbind_g015_v2 step=3 elapsed=0.053h · 2026-12-21T09:17:52Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.12%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,461 tokens. Mean update time was 18.59 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-019_cfbind_v2_details.md).
+
+## Runtime checkpoint · 2026-12-21T09:43:45Z
+
+Active job q9_cfbind_g015_v2, last verified step 3. Supervisor {'pid': 2221, 'alive': True}, idle guard PID 22760 (dormant), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3599.5 | 53.94 | 137.3 |
+| 1 | 3599.5 | 55.3 | 138.3 |
+| 2 | 3599.5 | 55.04 | 137.3 |
+| 3 | 3599.5 | 54.46 | 138.3 |
+| 4 | 3599.5 | 74.22 | 103.2 |
+| 5 | 3599.5 | 75.1 | 106.2 |
+| 6 | 3599.5 | 74.31 | 103.2 |
+| 7 | 3599.5 | 76.09 | 106.2 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. A4 completed and its ten audited rows are already in the ledger. Ledger through 2026-12-21T13:21:11.536290+08:00 has 18,773 settlements across modules, CNY 78.45457344 settled and CNY 26.62400000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. Live training log through step 105. Only audited snapshots are eligible for resume.
