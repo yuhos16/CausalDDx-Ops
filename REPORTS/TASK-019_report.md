@@ -281,3 +281,7 @@ One-second hardware observations over up to one hour ending at this checkpoint i
 | 7 | 3599.6 | 87.11 | 118.2 |
 
 A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 95352, 'alive': True, 'module': 'A5', 'status': 'IN_PROGRESS', 'signed_cases': 1880}. Ledger through 2026-12-21T21:56:08.917126+08:00 has 21,496 settlements across modules, CNY 91.63719388 settled and CNY 37.27360000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. Live training log through step 163. Only audited snapshots are eligible for resume. A5 admitted 2,733/3,760 cases, including any unsettled requests. Full independent replay covers 1,880 cases. A5 settlements total CNY 13.18262044.
+
+## mg4_cfbind_g015_v2 step=198 elapsed=1.009h · 2026-12-21T14:06:53Z
+
+Verified 198 optimizer updates and 50,688 sampled responses. Mean training accuracy was 75.57%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,113,769 tokens. Mean update time was 17.59 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-019_cfbind_v2_details.md).
