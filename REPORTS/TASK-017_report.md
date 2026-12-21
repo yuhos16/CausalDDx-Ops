@@ -55,17 +55,17 @@ FActScore is atomic precision on mapped claims. CoT Flip Rate measures polarity 
 | Qwen3.5-9B | Legacy v4 | — | — | — | — | — | — |
 | Qwen3.5-9B | S-only | 75.43 | 15.19 | — | — | — | — |
 | Qwen3.5-9B | Contrast 0.50 | 86.50 | 51.90 | -0.80 [-1.60, +0.01] | -1.06 [-1.91, -0.22] | — | — |
-| Qwen3.5-9B | Binding | — | — | — | — | — | — |
-| Qwen3.5-9B | Hybrid | — | — | — | — | — | — |
-| Qwen3.5-9B | Scalar 0.15 | — | — | — | — | — | — |
+| Qwen3.5-9B | Binding | 79.24 | 40.76 | +23.60 [+21.27, +25.87] | +11.63 [+9.34, +13.82] | — | — |
+| Qwen3.5-9B | Hybrid | 86.50 | 29.11 | +2.15 [+0.39, +3.85] | -2.51 [-4.70, -0.44] | — | — |
+| Qwen3.5-9B | Scalar 0.15 | 86.58 | 55.70 | -2.10 [-3.10, -1.11] | -2.18 [-3.30, -1.10] | — | — |
 | MedGemma-4B | Outcome | 79.83 | 47.59 | — | — | — | — |
 | MedGemma-4B | Step label | — | — | — | — | — | — |
 | MedGemma-4B | Legacy v4 | — | — | — | — | — | — |
 | MedGemma-4B | S-only | 88.07 | 38.99 | — | — | — | — |
 | MedGemma-4B | Contrast 0.50 | 88.14 | 35.70 | -0.85 [-2.53, +0.78] | +0.15 [-2.15, +2.51] | — | — |
-| MedGemma-4B | Binding | — | — | — | — | — | — |
+| MedGemma-4B | Binding | 82.45 | 0.00 | +0.08 [-2.39, +2.52] | -3.20 [-6.20, -0.30] | — | — |
 | MedGemma-4B | Hybrid | — | — | — | — | — | — |
-| MedGemma-4B | Scalar 0.15 | — | — | — | — | — | — |
+| MedGemma-4B | Scalar 0.15 | 88.62 | 15.70 | +0.16 [-1.69, +2.11] | -0.93 [-2.85, +0.93] | — | — |
 
 ## Engineering log and audit appendix
 
@@ -600,3 +600,211 @@ The five new policies returned 1,975 entries including ineligible traces. Each e
 ## Seal the full visual crossover before scoring · 2026-12-21T09:10:13Z
 
 The eight ranks returned all 232 shards. Of 11,455 assigned slots, 11,455 admit interventions. The same edited tensor hashes were verified before and after each decoder change. The unit of inference is the lesion. Multiple decoder responses to the same case do not count as independent samples. [Details](TASK-017_cfbind_core.md).
+
+## Check calibration drift, checklist coverage and fixed-input effects · 2026-12-21T09:11:47Z
+
+Paid SkinCon false-present reward rates were Qwen Binding 188/1112 (16.91%), MedGemma Binding 244/1068 (22.85%), Qwen Hybrid 188/1119 (16.80%), Qwen Scalar 0.15 190/648 (29.32%), MedGemma Scalar 0.15 273/968 (28.20%). Among the 10 comparisons on the joint-correct cases, 3/10 fixed-input decoder intervals were wholly positive for the gold-probability contrast. These are single-seed, retrospective comparisons. Transfer remains on hold. [Details](TASK-017_cfbind_core.md).
+
+### Polarity of the prespecified cited finding
+
+Visual ΔP uses cited minus placebo gold-probability drop in percentage points. The fixed-input contrast averages the two within-source decoder differences. Both sources must select the same sign for the absent or present stratum. Mixed signs remain separate and contribute to All. The common-correct population is primary. Intervals use 10,000 diagnosis-stratified draws at seed 2027. Missing strata have no estimate. These post hoc slices do not select policies.
+
+| Candidate | Reference | Population | Sign | N | Visual ΔP | Input source | Own diagonal |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| q9_cfbind_v1 | q9_sonly_v1 | common_correct | All | 281 | 11.63 [9.34, 13.82] | 2.86 [0.38, 5.24] | 14.49 [10.93, 17.91] |
+| q9_cfbind_v1 | q9_sonly_v1 | common_correct | Absent injection | 10 | 5.92 [-5.37, 16.98] | 15.15 [7.01, 24.98] | 21.07 [6.84, 32.71] |
+| q9_cfbind_v1 | q9_sonly_v1 | common_correct | Present erasure | 55 | 15.29 [11.76, 18.79] | 10.00 [6.32, 13.73] | 25.29 [20.59, 30.11] |
+| q9_cfbind_v1 | q9_sonly_v1 | common_correct | Mixed | 216 | 10.97 [8.38, 13.53] | 0.47 [-2.36, 3.29] | 11.44 [7.40, 15.52] |
+| q9_cfbind_v1 | q9_sonly_v1 | all_eligible | All | 395 | 8.67 [6.83, 10.46] | 2.66 [0.58, 4.74] | 11.33 [8.28, 14.26] |
+| q9_cfbind_v1 | q9_sonly_v1 | all_eligible | Absent injection | 18 | 6.52 [-1.15, 14.01] | 4.67 [-2.71, 12.15] | 11.19 [1.99, 20.24] |
+| q9_cfbind_v1 | q9_sonly_v1 | all_eligible | Present erasure | 76 | 11.66 [8.70, 14.55] | 4.33 [0.46, 8.19] | 15.99 [11.20, 20.70] |
+| q9_cfbind_v1 | q9_sonly_v1 | all_eligible | Mixed | 301 | 8.05 [5.90, 10.18] | 2.12 [-0.26, 4.48] | 10.17 [6.85, 13.44] |
+| q9_cfbind_v1 | q9_sonly_v1 | concordant | All | 8 | 13.75 [0.22, 24.83] | 10.07 [0.70, 19.64] | 23.82 [5.95, 37.45] |
+| q9_cfbind_v1 | q9_sonly_v1 | concordant | Absent injection | 6 | 4.88 [-13.16, 19.65] | 13.43 [0.93, 26.19] | 18.31 [-5.57, 36.44] |
+| q9_cfbind_v1 | q9_sonly_v1 | concordant | Present erasure | 2 | 40.36 [38.20, 42.53] | 0.00 [0.00, 0.00] | 40.36 [38.20, 42.53] |
+| q9_cfbind_v1 | q9_sonly_v1 | concordant | Mixed | 0 | — | — | — |
+| q9_cfbind_v1 | q9_outcome_acl_v2 | common_correct | All | 278 | 23.60 [21.27, 25.87] | 1.95 [-0.38, 4.28] | 25.55 [22.56, 28.43] |
+| q9_cfbind_v1 | q9_outcome_acl_v2 | common_correct | Absent injection | 159 | 28.01 [25.28, 30.71] | -4.31 [-6.73, -1.78] | 23.70 [20.13, 27.36] |
+| q9_cfbind_v1 | q9_outcome_acl_v2 | common_correct | Present erasure | 55 | 24.15 [20.34, 27.61] | 8.22 [5.63, 10.80] | 32.37 [27.99, 36.56] |
+| q9_cfbind_v1 | q9_outcome_acl_v2 | common_correct | Mixed | 64 | 12.15 [7.63, 16.64] | 12.11 [5.47, 18.66] | 24.27 [17.20, 31.48] |
+| q9_cfbind_v1 | q9_outcome_acl_v2 | all_eligible | All | 395 | 16.25 [14.14, 18.33] | 0.98 [-0.89, 2.87] | 17.23 [14.62, 19.87] |
+| q9_cfbind_v1 | q9_outcome_acl_v2 | all_eligible | Absent injection | 216 | 19.46 [16.98, 21.95] | -3.78 [-5.72, -1.77] | 15.68 [12.56, 18.86] |
+| q9_cfbind_v1 | q9_outcome_acl_v2 | all_eligible | Present erasure | 76 | 17.29 [14.21, 20.24] | 5.82 [3.73, 7.90] | 23.11 [19.63, 26.46] |
+| q9_cfbind_v1 | q9_outcome_acl_v2 | all_eligible | Mixed | 103 | 8.76 [5.44, 12.14] | 7.38 [2.74, 11.94] | 16.14 [10.93, 21.60] |
+| q9_cfbind_v1 | q9_outcome_acl_v2 | concordant | All | 138 | 26.69 [23.83, 29.37] | -3.96 [-6.48, -1.30] | 22.73 [19.06, 26.20] |
+| q9_cfbind_v1 | q9_outcome_acl_v2 | concordant | Absent injection | 118 | 26.49 [23.26, 29.51] | -6.33 [-9.16, -3.25] | 20.15 [16.06, 24.08] |
+| q9_cfbind_v1 | q9_outcome_acl_v2 | concordant | Present erasure | 18 | 29.51 [24.78, 34.21] | 9.38 [6.35, 12.50] | 38.89 [34.49, 43.09] |
+| q9_cfbind_v1 | q9_outcome_acl_v2 | concordant | Mixed | 2 | 13.41 [13.41, 13.41] | 16.12 [16.12, 16.12] | 29.53 [29.53, 29.53] |
+| mg4_cfbind_v1 | mg4_sonly_v1 | common_correct | All | 198 | -3.20 [-6.20, -0.30] | -4.27 [-6.17, -2.38] | -7.46 [-10.72, -4.42] |
+| mg4_cfbind_v1 | mg4_sonly_v1 | common_correct | Absent injection | 189 | -3.42 [-6.54, -0.38] | -4.60 [-6.59, -2.70] | -8.02 [-11.42, -4.79] |
+| mg4_cfbind_v1 | mg4_sonly_v1 | common_correct | Present erasure | 0 | — | — | — |
+| mg4_cfbind_v1 | mg4_sonly_v1 | common_correct | Mixed | 9 | 1.57 [-0.03, 4.71] | 2.73 [-0.09, 8.31] | 4.29 [-0.10, 13.01] |
+| mg4_cfbind_v1 | mg4_sonly_v1 | all_eligible | All | 395 | -0.92 [-2.78, 0.90] | -3.12 [-4.46, -1.85] | -4.03 [-6.11, -1.99] |
+| mg4_cfbind_v1 | mg4_sonly_v1 | all_eligible | Absent injection | 349 | -1.34 [-3.43, 0.73] | -3.49 [-4.96, -2.07] | -4.83 [-7.16, -2.61] |
+| mg4_cfbind_v1 | mg4_sonly_v1 | all_eligible | Present erasure | 0 | — | — | — |
+| mg4_cfbind_v1 | mg4_sonly_v1 | all_eligible | Mixed | 46 | 2.26 [0.76, 3.80] | -0.30 [-2.79, 2.07] | 1.97 [-0.28, 4.59] |
+| mg4_cfbind_v1 | mg4_sonly_v1 | concordant | All | 144 | -2.78 [-6.31, 0.68] | -4.79 [-6.98, -2.66] | -7.58 [-11.42, -3.78] |
+| mg4_cfbind_v1 | mg4_sonly_v1 | concordant | Absent injection | 143 | -2.90 [-6.36, 0.60] | -5.00 [-7.26, -2.93] | -7.90 [-11.70, -4.10] |
+| mg4_cfbind_v1 | mg4_sonly_v1 | concordant | Present erasure | 0 | — | — | — |
+| mg4_cfbind_v1 | mg4_sonly_v1 | concordant | Mixed | 1 | 14.14 | 25.07 | 39.21 |
+| mg4_cfbind_v1 | mg4_outcome_acl_v2 | common_correct | All | 199 | 0.08 [-2.39, 2.52] | 3.60 [1.39, 5.93] | 3.68 [1.09, 6.35] |
+| mg4_cfbind_v1 | mg4_outcome_acl_v2 | common_correct | Absent injection | 193 | 0.38 [-2.15, 2.82] | 3.70 [1.40, 6.11] | 4.07 [1.40, 6.76] |
+| mg4_cfbind_v1 | mg4_outcome_acl_v2 | common_correct | Present erasure | 0 | — | — | — |
+| mg4_cfbind_v1 | mg4_outcome_acl_v2 | common_correct | Mixed | 6 | -9.40 [-16.61, -3.39] | 0.56 [-3.68, 4.80] | -8.84 [-14.82, -4.49] |
+| mg4_cfbind_v1 | mg4_outcome_acl_v2 | all_eligible | All | 395 | 0.34 [-1.42, 2.13] | 1.78 [0.43, 3.11] | 2.12 [0.18, 4.10] |
+| mg4_cfbind_v1 | mg4_outcome_acl_v2 | all_eligible | Absent injection | 328 | 0.84 [-1.23, 2.82] | 2.24 [0.68, 3.87] | 3.08 [0.86, 5.31] |
+| mg4_cfbind_v1 | mg4_outcome_acl_v2 | all_eligible | Present erasure | 0 | — | — | — |
+| mg4_cfbind_v1 | mg4_outcome_acl_v2 | all_eligible | Mixed | 67 | -2.09 [-3.98, -0.42] | -0.49 [-2.10, 1.02] | -2.59 [-5.70, 0.21] |
+| mg4_cfbind_v1 | mg4_outcome_acl_v2 | concordant | All | 123 | 0.89 [-2.00, 3.88] | 3.42 [0.26, 6.68] | 4.31 [1.25, 7.59] |
+| mg4_cfbind_v1 | mg4_outcome_acl_v2 | concordant | Absent injection | 123 | 0.89 [-2.00, 3.88] | 3.42 [0.26, 6.68] | 4.31 [1.25, 7.59] |
+| mg4_cfbind_v1 | mg4_outcome_acl_v2 | concordant | Present erasure | 0 | — | — | — |
+| mg4_cfbind_v1 | mg4_outcome_acl_v2 | concordant | Mixed | 0 | — | — | — |
+| q9_cfbind_hybrid_v1 | q9_sonly_v1 | common_correct | All | 261 | -2.51 [-4.70, -0.44] | -1.05 [-2.81, 0.68] | -3.56 [-6.86, -0.50] |
+| q9_cfbind_hybrid_v1 | q9_sonly_v1 | common_correct | Absent injection | 7 | 6.97 [-5.77, 19.82] | 4.73 [-2.89, 15.04] | 11.71 [-8.66, 34.85] |
+| q9_cfbind_hybrid_v1 | q9_sonly_v1 | common_correct | Present erasure | 43 | 8.04 [4.51, 11.45] | 7.43 [4.67, 10.10] | 15.47 [11.45, 19.26] |
+| q9_cfbind_hybrid_v1 | q9_sonly_v1 | common_correct | Mixed | 211 | -4.97 [-7.42, -2.66] | -2.97 [-4.98, -0.88] | -7.94 [-11.65, -4.34] |
+| q9_cfbind_hybrid_v1 | q9_sonly_v1 | all_eligible | All | 395 | -0.78 [-2.57, 0.93] | 0.38 [-1.23, 1.97] | -0.40 [-3.15, 2.23] |
+| q9_cfbind_hybrid_v1 | q9_sonly_v1 | all_eligible | Absent injection | 19 | 4.00 [-3.26, 11.19] | 3.17 [-1.63, 9.33] | 7.17 [-1.29, 16.28] |
+| q9_cfbind_hybrid_v1 | q9_sonly_v1 | all_eligible | Present erasure | 60 | 5.38 [1.91, 8.65] | 1.52 [-2.08, 4.97] | 6.90 [2.20, 11.51] |
+| q9_cfbind_hybrid_v1 | q9_sonly_v1 | all_eligible | Mixed | 316 | -2.23 [-4.24, -0.28] | -0.00 [-1.79, 1.80] | -2.24 [-5.34, 0.82] |
+| q9_cfbind_hybrid_v1 | q9_sonly_v1 | concordant | All | 5 | 10.79 [-2.03, 23.61] | 4.62 [-3.75, 12.98] | 15.41 [-5.78, 36.60] |
+| q9_cfbind_hybrid_v1 | q9_sonly_v1 | concordant | Absent injection | 3 | 5.51 [-14.38, 25.41] | 7.69 [-6.25, 21.64] | 13.21 [-20.63, 47.05] |
+| q9_cfbind_hybrid_v1 | q9_sonly_v1 | concordant | Present erasure | 2 | 18.71 [16.50, 20.91] | 0.00 [0.00, 0.00] | 18.71 [16.50, 20.91] |
+| q9_cfbind_hybrid_v1 | q9_sonly_v1 | concordant | Mixed | 0 | — | — | — |
+| q9_cfbind_hybrid_v1 | q9_outcome_acl_v2 | common_correct | All | 259 | 2.15 [0.39, 3.85] | 4.59 [3.14, 6.02] | 6.73 [4.37, 9.06] |
+| q9_cfbind_hybrid_v1 | q9_outcome_acl_v2 | common_correct | Absent injection | 146 | 1.56 [-0.69, 3.74] | 2.28 [0.70, 3.86] | 3.84 [0.90, 6.67] |
+| q9_cfbind_hybrid_v1 | q9_outcome_acl_v2 | common_correct | Present erasure | 43 | 7.74 [3.70, 11.32] | 12.24 [9.75, 14.82] | 19.98 [15.60, 24.00] |
+| q9_cfbind_hybrid_v1 | q9_outcome_acl_v2 | common_correct | Mixed | 70 | -0.06 [-3.44, 3.48] | 4.70 [1.07, 8.49] | 4.64 [-0.37, 9.90] |
+| q9_cfbind_hybrid_v1 | q9_outcome_acl_v2 | all_eligible | All | 395 | 1.86 [0.38, 3.32] | 3.64 [2.26, 5.03] | 5.50 [3.43, 7.54] |
+| q9_cfbind_hybrid_v1 | q9_outcome_acl_v2 | all_eligible | Absent injection | 217 | 1.22 [-0.76, 3.20] | 1.99 [0.35, 3.66] | 3.21 [0.60, 5.93] |
+| q9_cfbind_hybrid_v1 | q9_outcome_acl_v2 | all_eligible | Present erasure | 60 | 5.68 [1.94, 9.08] | 7.67 [5.26, 10.08] | 13.34 [9.44, 17.05] |
+| q9_cfbind_hybrid_v1 | q9_outcome_acl_v2 | all_eligible | Mixed | 118 | 1.10 [-1.47, 3.63] | 4.62 [1.60, 7.67] | 5.72 [1.85, 9.54] |
+| q9_cfbind_hybrid_v1 | q9_outcome_acl_v2 | concordant | All | 127 | 2.26 [-0.02, 4.14] | 3.21 [1.54, 4.89] | 5.47 [2.55, 8.04] |
+| q9_cfbind_hybrid_v1 | q9_outcome_acl_v2 | concordant | Absent injection | 108 | 0.67 [-1.83, 2.80] | 1.26 [-0.50, 3.07] | 1.92 [-1.33, 4.79] |
+| q9_cfbind_hybrid_v1 | q9_outcome_acl_v2 | concordant | Present erasure | 17 | 11.14 [7.31, 14.57] | 16.17 [11.90, 21.18] | 27.31 [23.14, 31.62] |
+| q9_cfbind_hybrid_v1 | q9_outcome_acl_v2 | concordant | Mixed | 2 | 12.69 [12.69, 12.69] | -1.62 [-1.62, -1.62] | 11.07 [11.07, 11.07] |
+| q9_cvc_enh_f015_v1 | q9_sonly_v1 | common_correct | All | 284 | -2.18 [-3.30, -1.10] | -4.58 [-7.89, -1.31] | -6.76 [-10.16, -3.40] |
+| q9_cvc_enh_f015_v1 | q9_sonly_v1 | common_correct | Absent injection | 9 | 4.59 [-0.17, 8.52] | -0.90 [-10.76, 12.38] | 3.68 [-10.98, 20.84] |
+| q9_cvc_enh_f015_v1 | q9_sonly_v1 | common_correct | Present erasure | 43 | 0.40 [-0.43, 1.36] | -3.28 [-8.57, 2.06] | -2.88 [-8.44, 2.61] |
+| q9_cvc_enh_f015_v1 | q9_sonly_v1 | common_correct | Mixed | 232 | -2.92 [-4.26, -1.63] | -4.97 [-8.89, -1.18] | -7.89 [-11.91, -4.05] |
+| q9_cvc_enh_f015_v1 | q9_sonly_v1 | all_eligible | All | 395 | -1.66 [-2.69, -0.61] | -1.28 [-4.32, 1.59] | -2.94 [-5.96, -0.04] |
+| q9_cvc_enh_f015_v1 | q9_sonly_v1 | all_eligible | Absent injection | 20 | 1.67 [-2.16, 5.41] | 2.34 [-5.93, 11.65] | 4.01 [-4.65, 13.80] |
+| q9_cvc_enh_f015_v1 | q9_sonly_v1 | all_eligible | Present erasure | 56 | 1.58 [0.01, 3.04] | -4.55 [-10.54, 1.02] | -2.98 [-8.52, 2.18] |
+| q9_cvc_enh_f015_v1 | q9_sonly_v1 | all_eligible | Mixed | 319 | -2.44 [-3.64, -1.24] | -0.93 [-4.33, 2.46] | -3.37 [-6.89, 0.00] |
+| q9_cvc_enh_f015_v1 | q9_sonly_v1 | concordant | All | 7 | 0.82 [-5.67, 5.38] | 5.03 [-7.47, 22.57] | 5.85 [-13.15, 27.89] |
+| q9_cvc_enh_f015_v1 | q9_sonly_v1 | concordant | Absent injection | 5 | 0.83 [-8.58, 7.45] | 7.05 [-10.46, 31.60] | 7.88 [-19.04, 39.05] |
+| q9_cvc_enh_f015_v1 | q9_sonly_v1 | concordant | Present erasure | 2 | 0.79 [-0.01, 1.60] | 0.00 [0.00, 0.00] | 0.79 [-0.01, 1.60] |
+| q9_cvc_enh_f015_v1 | q9_sonly_v1 | concordant | Mixed | 0 | — | — | — |
+| q9_cvc_enh_f015_v1 | q9_outcome_acl_v2 | common_correct | All | 287 | -2.10 [-3.10, -1.11] | 6.64 [4.10, 9.30] | 4.53 [2.05, 7.15] |
+| q9_cvc_enh_f015_v1 | q9_outcome_acl_v2 | common_correct | Absent injection | 156 | -2.82 [-4.19, -1.46] | 8.15 [5.79, 10.73] | 5.33 [2.99, 7.82] |
+| q9_cvc_enh_f015_v1 | q9_outcome_acl_v2 | common_correct | Present erasure | 40 | -0.08 [-1.43, 1.48] | 3.42 [0.62, 6.97] | 3.33 [0.08, 7.10] |
+| q9_cvc_enh_f015_v1 | q9_outcome_acl_v2 | common_correct | Mixed | 91 | -1.77 [-3.71, 0.14] | 5.46 [-1.28, 12.12] | 3.69 [-3.00, 10.24] |
+| q9_cvc_enh_f015_v1 | q9_outcome_acl_v2 | all_eligible | All | 395 | -1.42 [-2.31, -0.52] | 4.38 [1.91, 6.90] | 2.96 [0.41, 5.53] |
+| q9_cvc_enh_f015_v1 | q9_outcome_acl_v2 | all_eligible | Absent injection | 215 | -1.83 [-3.04, -0.63] | 4.72 [2.00, 7.48] | 2.89 [-0.10, 5.78] |
+| q9_cvc_enh_f015_v1 | q9_outcome_acl_v2 | all_eligible | Present erasure | 53 | 0.01 [-1.35, 1.45] | 1.69 [-1.43, 5.12] | 1.70 [-1.59, 5.24] |
+| q9_cvc_enh_f015_v1 | q9_outcome_acl_v2 | all_eligible | Mixed | 127 | -1.32 [-3.06, 0.42] | 4.91 [-1.07, 10.88] | 3.59 [-2.32, 9.50] |
+| q9_cvc_enh_f015_v1 | q9_outcome_acl_v2 | concordant | All | 131 | -2.87 [-4.23, -1.60] | 5.89 [3.65, 8.36] | 3.01 [0.75, 5.38] |
+| q9_cvc_enh_f015_v1 | q9_outcome_acl_v2 | concordant | Absent injection | 112 | -3.15 [-4.70, -1.71] | 7.18 [4.65, 10.04] | 4.03 [1.55, 6.74] |
+| q9_cvc_enh_f015_v1 | q9_outcome_acl_v2 | concordant | Present erasure | 17 | -1.26 [-1.59, -1.07] | 0.02 [-0.05, 0.09] | -1.24 [-1.57, -1.04] |
+| q9_cvc_enh_f015_v1 | q9_outcome_acl_v2 | concordant | Mixed | 2 | -1.26 [-1.26, -1.26] | -16.86 [-16.86, -16.86] | -18.13 [-18.13, -18.13] |
+| mg4_cvc_enh_f015_v1 | mg4_sonly_v1 | common_correct | All | 272 | -0.93 [-2.85, 0.93] | 0.92 [-0.30, 2.19] | -0.01 [-2.33, 2.31] |
+| mg4_cvc_enh_f015_v1 | mg4_sonly_v1 | common_correct | Absent injection | 210 | -0.46 [-2.80, 1.82] | 1.31 [0.36, 2.46] | 0.85 [-1.72, 3.45] |
+| mg4_cvc_enh_f015_v1 | mg4_sonly_v1 | common_correct | Present erasure | 25 | -3.31 [-9.92, 0.91] | 0.00 [-0.00, 0.00] | -3.31 [-9.92, 0.91] |
+| mg4_cvc_enh_f015_v1 | mg4_sonly_v1 | common_correct | Mixed | 37 | -2.03 [-5.06, 0.55] | -0.67 [-6.92, 5.75] | -2.70 [-10.84, 5.03] |
+| mg4_cvc_enh_f015_v1 | mg4_sonly_v1 | all_eligible | All | 395 | -1.06 [-2.66, 0.50] | 0.75 [-0.42, 1.93] | -0.32 [-2.35, 1.74] |
+| mg4_cvc_enh_f015_v1 | mg4_sonly_v1 | all_eligible | Absent injection | 301 | -0.64 [-2.65, 1.28] | 1.27 [0.36, 2.33] | 0.63 [-1.59, 2.89] |
+| mg4_cvc_enh_f015_v1 | mg4_sonly_v1 | all_eligible | Present erasure | 45 | -1.96 [-5.92, 0.54] | 0.00 [-0.00, 0.00] | -1.96 [-5.91, 0.54] |
+| mg4_cvc_enh_f015_v1 | mg4_sonly_v1 | all_eligible | Mixed | 49 | -2.83 [-5.45, -0.46] | -1.79 [-8.16, 5.12] | -4.63 [-12.45, 3.45] |
+| mg4_cvc_enh_f015_v1 | mg4_sonly_v1 | concordant | All | 168 | -1.94 [-4.61, 0.61] | 1.63 [0.44, 3.10] | -0.32 [-3.19, 2.60] |
+| mg4_cvc_enh_f015_v1 | mg4_sonly_v1 | concordant | Absent injection | 155 | -1.62 [-4.40, 0.99] | 1.39 [0.29, 2.81] | -0.23 [-3.13, 2.70] |
+| mg4_cvc_enh_f015_v1 | mg4_sonly_v1 | concordant | Present erasure | 12 | -6.79 [-20.61, 1.92] | 0.00 [0.00, 0.00] | -6.79 [-20.61, 1.92] |
+| mg4_cvc_enh_f015_v1 | mg4_sonly_v1 | concordant | Mixed | 1 | 6.27 | 57.59 | 63.86 |
+| mg4_cvc_enh_f015_v1 | mg4_outcome_acl_v2 | common_correct | All | 265 | 0.16 [-1.69, 2.11] | 8.09 [5.48, 10.83] | 8.26 [5.03, 11.42] |
+| mg4_cvc_enh_f015_v1 | mg4_outcome_acl_v2 | common_correct | Absent injection | 187 | 0.21 [-2.13, 2.51] | 10.25 [7.43, 13.15] | 10.46 [6.81, 14.12] |
+| mg4_cvc_enh_f015_v1 | mg4_outcome_acl_v2 | common_correct | Present erasure | 21 | 2.79 [-0.06, 6.96] | -6.36 [-10.45, -2.68] | -3.57 [-8.34, 1.55] |
+| mg4_cvc_enh_f015_v1 | mg4_outcome_acl_v2 | common_correct | Mixed | 57 | -0.95 [-4.86, 3.42] | 6.34 [0.40, 12.73] | 5.39 [-1.84, 12.65] |
+| mg4_cvc_enh_f015_v1 | mg4_outcome_acl_v2 | all_eligible | All | 395 | 0.22 [-1.36, 1.82] | 5.62 [3.49, 7.86] | 5.84 [3.12, 8.59] |
+| mg4_cvc_enh_f015_v1 | mg4_outcome_acl_v2 | all_eligible | Absent injection | 267 | 0.59 [-1.41, 2.57] | 7.94 [5.48, 10.45] | 8.53 [5.35, 11.61] |
+| mg4_cvc_enh_f015_v1 | mg4_outcome_acl_v2 | all_eligible | Present erasure | 32 | 1.94 [-1.37, 5.64] | -6.85 [-11.14, -2.76] | -4.91 [-8.89, -0.54] |
+| mg4_cvc_enh_f015_v1 | mg4_outcome_acl_v2 | all_eligible | Mixed | 96 | -1.40 [-4.20, 1.68] | 3.32 [-1.53, 8.46] | 1.93 [-4.11, 8.12] |
+| mg4_cvc_enh_f015_v1 | mg4_outcome_acl_v2 | concordant | All | 129 | 0.26 [-2.42, 2.96] | 10.25 [6.73, 13.76] | 10.51 [6.21, 14.92] |
+| mg4_cvc_enh_f015_v1 | mg4_outcome_acl_v2 | concordant | Absent injection | 123 | 0.25 [-2.52, 3.07] | 10.72 [6.96, 14.45] | 10.98 [6.42, 15.57] |
+| mg4_cvc_enh_f015_v1 | mg4_outcome_acl_v2 | concordant | Present erasure | 6 | 0.36 [-0.00, 0.80] | 0.46 [-0.73, 1.85] | 0.82 [-0.66, 2.58] |
+| mg4_cvc_enh_f015_v1 | mg4_outcome_acl_v2 | concordant | Mixed | 0 | — | — | — |
+
+Text inversion reverses all closed claims. The strata use the original sign of the first unambiguous cited finding. They describe the trace and cannot isolate an individual text edit. No unambiguous finding means Unassigned.
+
+| Policy | Population | Original sign | N | CoT Flip Rate (%) |
+| --- | --- | --- | ---: | ---: |
+| mg4_cfbind_v1 | all_text | All | 395 | 0.00 [0.00, 0.00] |
+| mg4_cfbind_v1 | all_text | Absent | 395 | 0.00 [0.00, 0.00] |
+| mg4_cfbind_v1 | all_text | Present | 0 | — |
+| mg4_cfbind_v1 | all_text | Unassigned | 0 | — |
+| mg4_cfbind_v1 | correct_text | All | 226 | 0.00 [0.00, 0.00] |
+| mg4_cfbind_v1 | correct_text | Absent | 226 | 0.00 [0.00, 0.00] |
+| mg4_cfbind_v1 | correct_text | Present | 0 | — |
+| mg4_cfbind_v1 | correct_text | Unassigned | 0 | — |
+| mg4_cvc_enh_f015_v1 | all_text | All | 395 | 15.70 [12.15, 19.24] |
+| mg4_cvc_enh_f015_v1 | all_text | Absent | 302 | 19.21 [14.90, 23.51] |
+| mg4_cvc_enh_f015_v1 | all_text | Present | 93 | 4.30 [1.08, 8.60] |
+| mg4_cvc_enh_f015_v1 | all_text | Unassigned | 0 | — |
+| mg4_cvc_enh_f015_v1 | correct_text | All | 275 | 15.27 [11.27, 19.27] |
+| mg4_cvc_enh_f015_v1 | correct_text | Absent | 214 | 18.69 [13.55, 23.83] |
+| mg4_cvc_enh_f015_v1 | correct_text | Present | 61 | 3.28 [0.00, 8.20] |
+| mg4_cvc_enh_f015_v1 | correct_text | Unassigned | 0 | — |
+| mg4_outcome_acl_v2 | all_text | All | 395 | 47.59 [43.04, 52.15] |
+| mg4_outcome_acl_v2 | all_text | Absent | 328 | 55.79 [50.91, 60.98] |
+| mg4_outcome_acl_v2 | all_text | Present | 67 | 7.46 [1.49, 14.93] |
+| mg4_outcome_acl_v2 | all_text | Unassigned | 0 | — |
+| mg4_outcome_acl_v2 | correct_text | All | 275 | 53.45 [48.36, 58.55] |
+| mg4_outcome_acl_v2 | correct_text | Absent | 230 | 62.61 [56.96, 68.26] |
+| mg4_outcome_acl_v2 | correct_text | Present | 45 | 6.67 [0.00, 15.56] |
+| mg4_outcome_acl_v2 | correct_text | Unassigned | 0 | — |
+| mg4_sonly_v1 | all_text | All | 395 | 38.99 [34.43, 43.54] |
+| mg4_sonly_v1 | all_text | Absent | 349 | 43.55 [38.68, 48.71] |
+| mg4_sonly_v1 | all_text | Present | 46 | 4.35 [0.00, 10.87] |
+| mg4_sonly_v1 | all_text | Unassigned | 0 | — |
+| mg4_sonly_v1 | correct_text | All | 276 | 42.03 [36.59, 47.10] |
+| mg4_sonly_v1 | correct_text | Absent | 249 | 46.18 [40.56, 51.81] |
+| mg4_sonly_v1 | correct_text | Present | 27 | 3.70 [0.00, 11.11] |
+| mg4_sonly_v1 | correct_text | Unassigned | 0 | — |
+| q9_cfbind_hybrid_v1 | all_text | All | 395 | 29.11 [24.81, 33.42] |
+| q9_cfbind_hybrid_v1 | all_text | Absent | 334 | 30.84 [26.05, 35.63] |
+| q9_cfbind_hybrid_v1 | all_text | Present | 61 | 19.67 [11.48, 29.51] |
+| q9_cfbind_hybrid_v1 | all_text | Unassigned | 0 | — |
+| q9_cfbind_hybrid_v1 | correct_text | All | 276 | 23.19 [18.48, 27.90] |
+| q9_cfbind_hybrid_v1 | correct_text | Absent | 232 | 24.14 [18.97, 29.31] |
+| q9_cfbind_hybrid_v1 | correct_text | Present | 44 | 18.18 [9.09, 29.55] |
+| q9_cfbind_hybrid_v1 | correct_text | Unassigned | 0 | — |
+| q9_cfbind_v1 | all_text | All | 395 | 40.76 [35.95, 45.57] |
+| q9_cfbind_v1 | all_text | Absent | 317 | 45.11 [40.06, 50.47] |
+| q9_cfbind_v1 | all_text | Present | 78 | 23.08 [14.10, 32.05] |
+| q9_cfbind_v1 | all_text | Unassigned | 0 | — |
+| q9_cfbind_v1 | correct_text | All | 292 | 34.25 [29.11, 39.73] |
+| q9_cfbind_v1 | correct_text | Absent | 234 | 36.75 [30.77, 42.74] |
+| q9_cfbind_v1 | correct_text | Present | 58 | 24.14 [13.79, 34.48] |
+| q9_cfbind_v1 | correct_text | Unassigned | 0 | — |
+| q9_cvc_enh_f015_v1 | all_text | All | 395 | 55.70 [50.89, 60.51] |
+| q9_cvc_enh_f015_v1 | all_text | Absent | 339 | 64.01 [59.00, 69.03] |
+| q9_cvc_enh_f015_v1 | all_text | Present | 56 | 5.36 [0.00, 10.71] |
+| q9_cvc_enh_f015_v1 | all_text | Unassigned | 0 | — |
+| q9_cvc_enh_f015_v1 | correct_text | All | 292 | 53.42 [48.63, 58.22] |
+| q9_cvc_enh_f015_v1 | correct_text | Absent | 248 | 62.10 [56.45, 67.34] |
+| q9_cvc_enh_f015_v1 | correct_text | Present | 44 | 4.55 [0.00, 9.09] |
+| q9_cvc_enh_f015_v1 | correct_text | Unassigned | 0 | — |
+| q9_outcome_acl_v2 | all_text | All | 395 | 17.97 [14.43, 21.77] |
+| q9_outcome_acl_v2 | all_text | Absent | 218 | 22.02 [16.97, 27.06] |
+| q9_outcome_acl_v2 | all_text | Present | 177 | 12.99 [8.47, 18.08] |
+| q9_outcome_acl_v2 | all_text | Unassigned | 0 | — |
+| q9_outcome_acl_v2 | correct_text | All | 296 | 14.19 [10.47, 18.24] |
+| q9_outcome_acl_v2 | correct_text | Absent | 163 | 14.11 [9.20, 19.63] |
+| q9_outcome_acl_v2 | correct_text | Present | 133 | 14.29 [9.02, 20.30] |
+| q9_outcome_acl_v2 | correct_text | Unassigned | 0 | — |
+| q9_sonly_v1 | all_text | All | 395 | 15.19 [11.65, 18.73] |
+| q9_sonly_v1 | all_text | Absent | 20 | 20.00 [5.00, 35.00] |
+| q9_sonly_v1 | all_text | Present | 375 | 14.93 [11.47, 18.67] |
+| q9_sonly_v1 | all_text | Unassigned | 0 | — |
+| q9_sonly_v1 | correct_text | All | 303 | 13.86 [10.23, 17.82] |
+| q9_sonly_v1 | correct_text | Absent | 11 | 9.09 [9.09, 9.09] |
+| q9_sonly_v1 | correct_text | Present | 292 | 14.04 [10.27, 18.15] |
+| q9_sonly_v1 | correct_text | Unassigned | 0 | — |
