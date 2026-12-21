@@ -196,3 +196,7 @@ The current server session is intact. The original 70-hour clock still applies. 
 The active run is d7_clinical_q9_cfbind_g015_v2. All five completed TASK-017 policies and the first TASK-019 policy match their audited step-600 digests. TASK-020 remains queued. The paper title is *When Absence Is Evidence: Latent Counterfactual Reinforcement Learning for Faithful Medical Diagnosis*. The v2 writing guidelines remain unchanged.
 
 A5 admitted 245 cases including outstanding requests. Five unresolved requests at reconnect remain reserved and will never be replayed over the network. The CPU worker now establishes reusable TLS connections before admission and limits concurrency to five. CNY 79.58499208 settled across modules and CNY 37.27360000 held including active requests. Zero peak admissions. A2 remains locked.
+
+## Verify first answers for q9_cfbind_g015_v2 · 2026-12-21T13:05:06Z
+
+Qwen3.5-9B with CausalDDx-Gentle-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,069 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-019_cfbind_v2_details.md).
