@@ -316,3 +316,7 @@ A4 admitted 749/6,419 unique requests including unsettled calls. API process {'p
 ## Verify first answers for q9_cfbind_hybrid_v1 · 2026-12-21T04:54:41Z
 
 Qwen3.5-9B with CausalDDx-Binding-Hybrid-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,225 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-017_cfbind_core.md).
+
+## Start q9_cvc_enh_f015_v1 · 2026-12-21T04:55:03Z
+
+The 70-hour guard registered q9_cvc_enh_f015_v1 at 2026-12-21T04:55:01.178570+00:00 with registered training source 003fb1209d5004cc7631ce9937c6dbd8a827cd8c. The launch revision is 0bc3b13ef0e6eb8b4723bf72738f997b692e1a9f. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.15 and binding coefficient 0.0. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f. [Details](TASK-017_cfbind_core.md).
