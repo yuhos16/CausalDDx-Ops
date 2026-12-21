@@ -293,3 +293,22 @@ The detached supervisor will evaluate the Qwen hybrid, then launch the two scala
 ## Start q9_cfbind_hybrid_v1 clinical evaluation · 2026-12-21T04:39:15Z
 
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-017_cfbind_core.md).
+
+## Runtime checkpoint · 2026-12-21T04:45:21Z
+
+Active job d7_clinical_q9_cfbind_hybrid_v1, last verified step 600. Supervisor {'pid': 2221, 'alive': True}, idle guard PID 7827 (dormant), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 357.5 | 39.04 | 112.2 |
+| 1 | 357.4 | 38.56 | 112.1 |
+| 2 | 357.4 | 39.12 | 109.1 |
+| 3 | 357.4 | 39.29 | 111.1 |
+| 4 | 357.4 | 39.65 | 111.1 |
+| 5 | 357.4 | 37.94 | 111.1 |
+| 6 | 357.4 | 39.13 | 111.1 |
+| 7 | 357.4 | 39.34 | 111.1 |
+
+A4 admitted 749/6,419 unique requests including unsettled calls. API process {'pid': 5026, 'alive': True}. Ledger through 2026-12-21T12:45:21.184235+08:00 has 13,087 settlements across modules, CNY 55.95382072 settled and CNY 43.66336000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results.
