@@ -561,3 +561,22 @@ Receipts for q9_cfbind_g015_v2 and q9_sonly_ont_v2 are 1d08ab541b3da4ededd8b7f35
 ## mg4_sonly_ont_v2 step=200 elapsed=0.467h · 2026-12-21T18:27:19Z
 
 Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 76.40%, with 2 invalid traces and 0 at the token limit. The ranks generated 3,151,372 tokens. Mean update time was 7.79 seconds. Highest policy allocation was 32.63 GiB. Status RUNNING. [Details](TASK-019_cfbind_v2_details.md).
+
+## Runtime checkpoint · 2026-12-21T18:29:46Z
+
+Active job mg4_sonly_ont_v2, last verified step 200. Supervisor {'pid': 75723, 'alive': True}, idle guard PID 22760 (dormant), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3599.6 | 73.76 | 184.2 |
+| 1 | 3599.6 | 74.58 | 156.2 |
+| 2 | 3599.6 | 75.43 | 155.2 |
+| 3 | 3599.6 | 75.4 | 177.2 |
+| 4 | 3599.6 | 75.21 | 190.3 |
+| 5 | 3599.6 | 75.24 | 144.2 |
+| 6 | 3599.6 | 74.88 | 143.2 |
+| 7 | 3599.6 | 75.98 | 165.2 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 126531, 'alive': False, 'module': 'A5', 'status': 'COMPLETED', 'signed_cases': 3760}. Ledger through 2026-12-22T00:55:37.988328+08:00 has 22,528 settlements across modules, CNY 96.67729694 settled and CNY 31.94880000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. Live training log through step 224. Only audited snapshots are eligible for resume. A5 admitted 3,760/3,760 cases, including any unsettled requests. Full independent replay covers 3,760 cases. A5 settlements total CNY 18.22272350.
