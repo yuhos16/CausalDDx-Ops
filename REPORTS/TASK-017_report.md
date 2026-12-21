@@ -584,3 +584,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-21T08:49:39Z
 
 For each family, compare each completed binding, hybrid or scalar decoder with the support-only decoder and separately with the outcome-only decoder. Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. Existing support-only and outcome-only measurements retain their original file hashes. This retrospective protocol uses only the frozen two-backbone clinical cohort. There is no model selection. [Details](TASK-017_cfbind_core.md).
+
+## Bind nine policies to the first structured diagnosis responses · 2026-12-21T08:50:09Z
+
+The five new, two support-only and two outcome-only policies share identical questions within each family. The frozen extraction covers 3,555 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-017_cfbind_core.md).
