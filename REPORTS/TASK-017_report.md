@@ -279,3 +279,7 @@ Verified 400 optimizer updates and 102,400 sampled responses. Mean training accu
 ## q9_cfbind_hybrid_v1 step=523 elapsed=2.162h · 2026-12-21T04:38:43Z
 
 Verified 523 optimizer updates and 133,888 sampled responses. Mean training accuracy was 78.91%, with 8 invalid traces and 0 at the token limit. The ranks generated 8,072,516 tokens. Mean update time was 14.46 seconds. Highest policy allocation was 42.62 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
+
+## q9_cfbind_hybrid_v1 step=600 elapsed=2.463h · 2026-12-21T04:38:51Z
+
+Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 79.11%, with 8 invalid traces and 0 at the token limit. The ranks generated 9,264,172 tokens. Mean update time was 14.41 seconds. Highest policy allocation was 42.62 GiB. Status COMPLETED. [Details](TASK-017_cfbind_core.md).
