@@ -1,0 +1,83 @@
+# TASK-019 · Gentle binding and ontology controls
+
+## Unified Canonical Scorecard
+
+### Clinical diagnosis, medical VQA and finding verification
+
+Structured first answers in percent. All invalid responses count as errors. DDI V–VI is nested within DDI. Unavailable estimates use a dash.
+
+| Model | Policy | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B | Outcome | 57.20 | 60.40 | 64.85 | 71.35 | 59.04 | 58.33 | 77.67 | 70.20 | 43.33 |
+| Qwen3.5-9B | Step label | 58.75 | 63.37 | 62.37 | 67.84 | 52.57 | 47.92 | 77.47 | 70.60 | 43.33 |
+| Qwen3.5-9B | Legacy v4 | 60.73 | 62.38 | 64.95 | 67.84 | 58.02 | 50.00 | 78.27 | 70.40 | 45.14 |
+| Qwen3.5-9B | S-only | 60.13 | 64.36 | 63.64 | 70.18 | 57.47 | 58.33 | 78.60 | 71.93 | 43.47 |
+| Qwen3.5-9B | Contrast 0.50 | 55.56 | 61.39 | 64.59 | 69.59 | 57.59 | 54.17 | 78.57 | 71.20 | 43.61 |
+| Qwen3.5-9B | Binding | 58.90 | 57.43 | 64.09 | 69.01 | 56.76 | 50.00 | 76.93 | 66.67 | 43.33 |
+| Qwen3.5-9B | Hybrid | 58.85 | 67.33 | 65.19 | 66.67 | 58.02 | 50.00 | 75.97 | 64.27 | 43.33 |
+| Qwen3.5-9B | Scalar 0.15 | 56.80 | 59.41 | 66.10 | 70.76 | 59.89 | 56.25 | 78.03 | 71.00 | 43.47 |
+| Qwen3.5-9B | Gentle binding | — | — | — | — | — | — | — | — | — |
+| Qwen3.5-9B | S-only with ontology floor | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | Outcome | 55.62 | 52.48 | 61.97 | 53.22 | 54.91 | 37.50 | 76.77 | 66.47 | 44.31 |
+| MedGemma-4B | Step label | 61.71 | 44.55 | 63.65 | 55.56 | 56.68 | 41.67 | 75.83 | 65.53 | 43.75 |
+| MedGemma-4B | Legacy v4 | 59.88 | 57.43 | 64.19 | 54.97 | 55.35 | 33.33 | 76.53 | 65.20 | 44.44 |
+| MedGemma-4B | S-only | 57.14 | 50.50 | 63.09 | 60.82 | 58.45 | 45.83 | 78.07 | 70.60 | 44.17 |
+| MedGemma-4B | Contrast 0.50 | 54.56 | 50.50 | 63.69 | 57.89 | 54.82 | 35.42 | 77.20 | 67.33 | 44.17 |
+| MedGemma-4B | Binding | 28.62 | 1.98 | 61.45 | 42.69 | 59.94 | 37.50 | 70.33 | 54.13 | 43.06 |
+| MedGemma-4B | Scalar 0.15 | 56.69 | 48.51 | 64.09 | 61.99 | 55.64 | 39.58 | 77.50 | 70.07 | 44.03 |
+| MedGemma-4B | Gentle binding | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | S-only with ontology floor | — | — | — | — | — | — | — | — | — |
+
+| Model | Policy | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B | Outcome | 61.98 | 89.21 | 62.85 | 94.42 | 65.59 | 93.58 | 28.28 | 97.44 | 86.02 | 99.64 |
+| Qwen3.5-9B | Step label | 60.21 | 89.11 | 63.17 | 94.50 | 65.83 | 93.64 | 28.95 | 97.58 | 87.23 | 99.64 |
+| Qwen3.5-9B | Legacy v4 | 57.75 | 93.42 | 62.85 | 94.36 | 65.56 | 93.52 | 29.01 | 97.41 | 86.02 | 99.64 |
+| Qwen3.5-9B | S-only | 58.99 | 93.80 | 64.00 | 95.13 | 66.71 | 94.35 | 27.59 | 97.98 | 86.02 | 99.64 |
+| Qwen3.5-9B | Contrast 0.50 | 57.32 | 94.19 | 64.45 | 95.16 | 67.07 | 94.39 | 29.94 | 97.96 | 86.02 | 99.64 |
+| Qwen3.5-9B | Binding | 54.74 | 93.76 | 60.91 | 93.41 | 63.48 | 92.53 | 32.10 | 96.60 | 87.23 | 99.64 |
+| Qwen3.5-9B | Hybrid | 55.04 | 93.80 | 60.81 | 93.41 | 63.38 | 92.51 | 31.42 | 96.69 | 86.02 | 99.64 |
+| Qwen3.5-9B | Scalar 0.15 | 54.04 | 94.48 | 64.22 | 95.06 | 66.77 | 94.26 | 30.42 | 97.96 | 86.02 | 99.64 |
+| Qwen3.5-9B | Gentle binding | — | — | — | — | — | — | — | — | — | — |
+| Qwen3.5-9B | S-only with ontology floor | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | Outcome | 54.26 | 91.19 | 59.97 | 93.55 | 62.92 | 92.70 | 25.85 | 96.64 | 83.33 | 99.10 |
+| MedGemma-4B | Step label | 46.10 | 94.72 | 61.12 | 94.03 | 64.62 | 93.43 | 24.63 | 96.18 | 84.21 | 99.28 |
+| MedGemma-4B | Legacy v4 | 52.39 | 92.64 | 49.82 | 89.24 | 60.23 | 91.47 | 10.61 | 81.17 | 83.33 | 99.10 |
+| MedGemma-4B | S-only | 47.74 | 94.63 | 57.38 | 92.91 | 64.06 | 93.37 | 15.56 | 91.25 | 83.87 | 99.46 |
+| MedGemma-4B | Contrast 0.50 | 54.38 | 90.42 | 48.41 | 88.80 | 62.52 | 92.68 | 9.53 | 74.79 | 84.54 | 99.10 |
+| MedGemma-4B | Binding | 10.64 | 58.86 | 44.11 | 92.91 | 53.30 | 94.77 | 9.36 | 86.23 | 74.07 | 100.00 |
+| MedGemma-4B | Scalar 0.15 | 58.02 | 74.73 | 49.11 | 89.08 | 62.25 | 92.52 | 10.17 | 76.63 | 83.33 | 99.10 |
+| MedGemma-4B | Gentle binding | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | S-only with ontology floor | — | — | — | — | — | — | — | — | — | — |
+
+### Faithfulness and independent audit
+
+FActScore and CoT Flip Rate are percentages. Visual ΔP uses the common-correct fixed-input decoder difference with a 95% paired interval. A2 awaits a separate final lock.
+
+| Model | Policy | FActScore | CoT Flip Rate | Visual ΔP vs Outcome (pp) | Visual ΔP vs S-only (pp) | Blind Win Rate | Clinical Score (1–5) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B | Outcome | 78.82 | 17.97 | — | — | — | — |
+| Qwen3.5-9B | Step label | — | — | — | — | — | — |
+| Qwen3.5-9B | Legacy v4 | — | — | — | — | — | — |
+| Qwen3.5-9B | S-only | 75.43 | 15.19 | — | — | — | — |
+| Qwen3.5-9B | Contrast 0.50 | 86.50 | 51.90 | -0.80 [-1.60, +0.01] | -1.06 [-1.91, -0.22] | — | — |
+| Qwen3.5-9B | Binding | 79.24 | 40.76 | +23.60 [+21.27, +25.87] | +11.63 [+9.34, +13.82] | — | — |
+| Qwen3.5-9B | Hybrid | 86.50 | 29.11 | +2.15 [+0.39, +3.85] | -2.51 [-4.70, -0.44] | — | — |
+| Qwen3.5-9B | Scalar 0.15 | 86.58 | 55.70 | -2.10 [-3.10, -1.11] | -2.18 [-3.30, -1.10] | — | — |
+| Qwen3.5-9B | Gentle binding | — | — | — | — | — | — |
+| Qwen3.5-9B | S-only with ontology floor | — | — | — | — | — | — |
+| MedGemma-4B | Outcome | 79.83 | 47.59 | — | — | — | — |
+| MedGemma-4B | Step label | — | — | — | — | — | — |
+| MedGemma-4B | Legacy v4 | — | — | — | — | — | — |
+| MedGemma-4B | S-only | 88.07 | 38.99 | — | — | — | — |
+| MedGemma-4B | Contrast 0.50 | 88.14 | 35.70 | -0.85 [-2.53, +0.78] | +0.15 [-2.15, +2.51] | — | — |
+| MedGemma-4B | Binding | 82.45 | 0.00 | +0.08 [-2.39, +2.52] | -3.20 [-6.20, -0.30] | — | — |
+| MedGemma-4B | Scalar 0.15 | 88.62 | 15.70 | +0.16 [-1.69, +2.11] | -0.93 [-2.85, +0.93] | — | — |
+| MedGemma-4B | Gentle binding | — | — | — | — | — | — |
+| MedGemma-4B | S-only with ontology floor | — | — | — | — | — | — |
+
+## Engineering log and audit appendix
+
+## Reference statistics · 2026-12-21T09:12:47Z
+
+[Derm7pt rule-out statistics and IU-Xray explicit findings](TASK-019_absence_ground_truth.md) use separate train and test denominators. No model outputs or thresholds enter these descriptive calculations. All four runs and 18 clinical comparisons were fixed before this report. The adapter for A2 remains unlocked and no A2 requests are permitted.
