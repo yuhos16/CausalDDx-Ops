@@ -495,3 +495,22 @@ Verified 180 optimizer updates and 46,080 sampled responses. Mean training accur
 ## mg4_cvc_enh_f015_v1 step=200 elapsed=0.610h · 2026-12-21T07:28:58Z
 
 Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 76.27%, with 2 invalid traces and 0 at the token limit. The ranks generated 3,156,486 tokens. Mean update time was 9.68 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
+
+## Runtime checkpoint · 2026-12-21T07:42:16Z
+
+Active job mg4_cvc_enh_f015_v1, last verified step 200. Supervisor {'pid': 2221, 'alive': True}, idle guard PID 22760 (dormant), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3599.0 | 58.59 | 232.2 |
+| 1 | 3599.0 | 59.82 | 247.3 |
+| 2 | 3599.0 | 60.23 | 249.3 |
+| 3 | 3599.0 | 59.64 | 225.3 |
+| 4 | 3599.0 | 81.23 | 319.4 |
+| 5 | 3599.0 | 82.1 | 188.2 |
+| 6 | 3599.0 | 82.31 | 185.2 |
+| 7 | 3599.0 | 82.3 | 327.4 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. A4 completed and its ten audited rows are already in the ledger. Ledger through 2026-12-21T13:21:11.536290+08:00 has 18,773 settlements across modules, CNY 78.45457344 settled and CNY 26.62400000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. Live training log through step 285. Only audited snapshots are eligible for resume.
