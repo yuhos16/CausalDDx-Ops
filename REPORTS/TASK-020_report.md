@@ -1,0 +1,52 @@
+# TASK-020 · Bounded dose response and controlled evidence voting
+
+## Unified Canonical Scorecard
+
+### Four-point dose response
+
+Every row uses seed 2027 and 600 updates. The zero dose is the ontology-floor support control. The 0.015 dose and the zero dose are frozen TASK-019 references. All endpoints are first structured answers in percent. Invalid answers count as errors. DDI V–VI is a subset of DDI. A dash means no verified estimate.
+
+| Model | Policy | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B | λ=0.000 | 61.58 | 67.33 | 64.13 | 74.85 | 61.01 | 66.67 | 78.87 | 74.53 | 43.19 |
+| Qwen3.5-9B | λ=0.015 | 59.03 | 64.36 | 65.38 | 67.25 | 59.47 | 54.17 | 77.73 | 69.13 | 44.17 |
+| Qwen3.5-9B | λ=0.045 | — | — | — | — | — | — | — | — | — |
+| Qwen3.5-9B | λ=0.090 | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | λ=0.000 | 58.05 | 54.46 | 61.20 | 54.97 | 54.19 | 35.42 | 76.67 | 67.60 | 44.31 |
+| MedGemma-4B | λ=0.002 | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | λ=0.005 | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | λ=0.015 | 55.51 | 48.51 | 63.34 | 52.05 | 56.70 | 35.42 | 75.20 | 63.20 | 44.44 |
+
+| Model | Policy | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B | λ=0.000 | 58.00 | 93.90 | 64.52 | 95.30 | 67.13 | 94.50 | 28.57 | 98.17 | 86.02 | 99.64 |
+| Qwen3.5-9B | λ=0.015 | 58.33 | 92.69 | 63.27 | 94.57 | 66.09 | 93.81 | 29.35 | 97.30 | 88.42 | 99.64 |
+| Qwen3.5-9B | λ=0.045 | — | — | — | — | — | — | — | — | — | — |
+| Qwen3.5-9B | λ=0.090 | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | λ=0.000 | 53.53 | 92.64 | 49.82 | 89.84 | 63.30 | 93.12 | 8.72 | 77.97 | 83.87 | 99.46 |
+| MedGemma-4B | λ=0.002 | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | λ=0.005 | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | λ=0.015 | 52.47 | 91.92 | 56.34 | 92.30 | 63.04 | 92.79 | 15.61 | 90.54 | 85.42 | 99.28 |
+
+### Faithfulness and independent audit
+
+FActScore and CoT Flip Rate are percentages. Visual ΔP is the fixed-input decoder contrast against the matched Outcome policy on jointly correct, eligible cases in percentage points with marginal 95% intervals. The two polarity columns require agreement on the sign. The All column also includes mixed signs. Eligible populations can differ by dose. No external reader flag substitutes for a blind clinical judgment.
+
+| Model | Policy | FActScore | CoT Flip Rate | Visual ΔP All | Visual ΔP Absent Injection | Visual ΔP Present Erasure | Blind Win Rate | Clinical Score |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B | λ=0.000 | 80.47 | 49.87 | -1.28 [-2.20, -0.38] | -1.56 [-2.50, -0.64] | -0.73 [-2.77, 1.29] | — | — |
+| Qwen3.5-9B | λ=0.015 | 79.07 | 16.20 | 1.41 [-1.18, 3.97] | 0.23 [-3.53, 3.84] | 4.31 [0.06, 8.52] | — | — |
+| Qwen3.5-9B | λ=0.045 | — | — | — | — | — | — | — |
+| Qwen3.5-9B | λ=0.090 | — | — | — | — | — | — | — |
+| MedGemma-4B | λ=0.000 | 84.89 | 35.70 | -1.92 [-3.89, 0.02] | -1.83 [-4.11, 0.48] | -0.27 [-0.84, 0.02] | — | — |
+| MedGemma-4B | λ=0.002 | — | — | — | — | — | — | — |
+| MedGemma-4B | λ=0.005 | — | — | — | — | — | — | — |
+| MedGemma-4B | λ=0.015 | 83.29 | 0.00 | 0.48 [-1.54, 2.49] | 0.96 [-1.38, 3.23] | -0.11 [-0.46, 0.13] | — | — |
+
+## Engineering log and audit appendix
+
+## Training decision · 2026-12-21T19:51:10Z
+
+MedGemma uses branch DOWN. The 0.015 policy produced 5 invalid traces of 153,600. It answered 118,461 training rollouts correctly against 120,751 for the ontology-floor control, a difference of -1.4909 percentage points. Its mean squared placebo drift was 0.712176772. The three inclusive limits are 20 invalid traces, a deficit no larger than 3,072 correct answers, and drift no greater than 0.25. These are unweighted means across all 600 training steps. No clinical result enters this decision.
+
+Frozen decision SHA-256 f67ff44f45e10a0b931b4f1e834701ee0c89f48c4c29e14a9dbed21e6cbb6d6d. Training stream 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Code c7cb59d44573819576af8c6c373121d1217a4777. Both backbones retain zero scalar flip weight, the 0.25 ontology floor and their strict frozen support recipes. Each new policy has four registered clinical contrasts. Part D uses only the two fixed 0.015 policies and their Outcome references. No test labels enter the prediction rule.
