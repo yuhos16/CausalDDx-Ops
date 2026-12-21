@@ -324,3 +324,7 @@ The 70-hour guard registered q9_cvc_enh_f015_v1 at 2026-12-21T04:55:01.178570+00
 ## Pair clinical outcomes for q9_cfbind_hybrid_v1 · 2026-12-21T04:55:51Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 9da53d8f3f26e5f0af871998b1afadd6544148b3cf50c879e4772677df28521e. [Details](TASK-017_cfbind_core.md).
+
+## Start q9_cvc_enh_f015_v1 · 2026-12-21T05:02:04Z
+
+The 70-hour guard registered q9_cvc_enh_f015_v1 at 2026-12-21T05:02:02.575585+00:00 with registered training source 003fb1209d5004cc7631ce9937c6dbd8a827cd8c. The launch revision is 000fc360e9cd2eb0b715d0ffadc8cbe3946b940a. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.15 and binding coefficient 0.0. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f. [Details](TASK-017_cfbind_core.md).
