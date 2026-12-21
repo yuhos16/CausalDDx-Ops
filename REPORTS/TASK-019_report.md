@@ -262,3 +262,22 @@ The proposed K=8 protocol freezes all four blind prediction sets before the targ
 ## mg4_cfbind_g015_v2 step=100 elapsed=0.532h · 2026-12-21T13:38:16Z
 
 Verified 100 optimizer updates and 25,600 sampled responses. Mean training accuracy was 74.77%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,565,352 tokens. Mean update time was 17.71 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-019_cfbind_v2_details.md).
+
+## Runtime checkpoint · 2026-12-21T13:56:11Z
+
+Active job mg4_cfbind_g015_v2, last verified step 100. Supervisor {'pid': 75723, 'alive': True}, idle guard PID 22760 (dormant), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3599.6 | 39.77 | 210.4 |
+| 1 | 3599.6 | 40.65 | 139.2 |
+| 2 | 3599.6 | 40.15 | 158.3 |
+| 3 | 3599.6 | 40.59 | 144.2 |
+| 4 | 3599.6 | 86.0 | 116.2 |
+| 5 | 3599.6 | 87.09 | 117.2 |
+| 6 | 3599.6 | 87.32 | 214.4 |
+| 7 | 3599.6 | 87.11 | 118.2 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 95352, 'alive': True, 'module': 'A5', 'status': 'IN_PROGRESS', 'signed_cases': 1880}. Ledger through 2026-12-21T21:56:08.917126+08:00 has 21,496 settlements across modules, CNY 91.63719388 settled and CNY 37.27360000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. Live training log through step 163. Only audited snapshots are eligible for resume. A5 admitted 2,733/3,760 cases, including any unsettled requests. Full independent replay covers 1,880 cases. A5 settlements total CNY 13.18262044.
