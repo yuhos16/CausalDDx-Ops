@@ -504,3 +504,22 @@ The 70-hour guard registered mg4_sonly_ont_v2 at 2026-12-21T17:58:25.567504+00:0
 ## Pair clinical outcomes for q9_sonly_ont_v2 · 2026-12-21T17:59:12Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 4535a493b5fbebf92c2bad0a918ccc225130bbf7c250b188fae070d7099db26d. [Details](TASK-019_cfbind_v2_details.md).
+
+## Runtime checkpoint · 2026-12-21T17:59:24Z
+
+Active job mg4_sonly_ont_v2, last verified step 0. Supervisor {'pid': 75723, 'alive': True}, idle guard PID 22760 (dormant), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3599.4 | 81.8 | 142.2 |
+| 1 | 3599.4 | 83.78 | 156.2 |
+| 2 | 3599.4 | 83.83 | 155.2 |
+| 3 | 3599.4 | 83.61 | 157.2 |
+| 4 | 3599.4 | 76.36 | 144.2 |
+| 5 | 3599.4 | 75.92 | 144.2 |
+| 6 | 3599.4 | 76.23 | 143.2 |
+| 7 | 3599.4 | 76.8 | 145.2 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 126531, 'alive': False, 'module': 'A5', 'status': 'COMPLETED', 'signed_cases': 3760}. Ledger through 2026-12-22T00:55:37.988328+08:00 has 22,528 settlements across modules, CNY 96.67729694 settled and CNY 31.94880000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. A5 admitted 3,760/3,760 cases, including any unsettled requests. Full independent replay covers 3,760 cases. A5 settlements total CNY 18.22272350.
