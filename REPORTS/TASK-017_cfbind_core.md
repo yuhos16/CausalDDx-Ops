@@ -3321,3 +3321,20 @@ The five new policies returned 1,975 entries including ineligible traces. Each e
 | Artifact | SHA-256 |
 | --- | --- |
 | text.json | 70b0e98af3641ac5d6ee0d878734f8627b89b7be4504a84f82d76a32f4506f1c |
+
+## Seal the own visual intervention measurements · 2026-12-21T08:57:27Z
+
+The five new policies returned 1,975 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers.
+
+| Policy | Eligible | Ineligible |
+| --- | ---: | ---: |
+| mg4_cfbind_v1 | 395 | 0 |
+| mg4_cvc_enh_f015_v1 | 395 | 0 |
+| q9_cfbind_hybrid_v1 | 395 | 0 |
+| q9_cfbind_v1 | 395 | 0 |
+| q9_cvc_enh_f015_v1 | 395 | 0 |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| grid.json | 3ae931ba0035edc1b1ea2af519f927a24b0a0aafb62752caa2f771becc6d756c |
+| visual.json | a9c1cc120e9be3dcadf60153372864d706f851080ba3ae7e36c99fe208a15fa4 |

@@ -592,3 +592,7 @@ The five new, two support-only and two outcome-only policies share identical que
 ## Seal the pure text inversion measurements · 2026-12-21T08:54:08Z
 
 The five new policies returned 1,975 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-017_cfbind_core.md).
+
+## Seal the own visual intervention measurements · 2026-12-21T08:57:27Z
+
+The five new policies returned 1,975 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-017_cfbind_core.md).
