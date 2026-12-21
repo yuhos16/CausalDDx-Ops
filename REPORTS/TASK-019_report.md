@@ -611,3 +611,22 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 ## Start mg4_sonly_ont_v2 clinical evaluation · 2026-12-21T19:16:28Z
 
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-019_cfbind_v2_details.md).
+
+## Runtime checkpoint · 2026-12-21T19:30:30Z
+
+Active job d7_clinical_mg4_sonly_ont_v2, last verified step 600. Supervisor {'pid': 75723, 'alive': True}, idle guard PID 22760 (idle), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3575.8 | 70.05 | 124.1 |
+| 1 | 3575.8 | 71.85 | 138.4 |
+| 2 | 3575.8 | 72.8 | 128.3 |
+| 3 | 3575.8 | 71.39 | 125.1 |
+| 4 | 3575.8 | 75.25 | 134.4 |
+| 5 | 3575.8 | 75.31 | 124.1 |
+| 6 | 3575.8 | 75.35 | 127.1 |
+| 7 | 3575.8 | 75.91 | 131.3 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 126531, 'alive': False, 'module': 'A5', 'status': 'COMPLETED', 'signed_cases': 3760}. Ledger through 2026-12-22T00:55:37.988328+08:00 has 22,528 settlements across modules, CNY 96.67729694 settled and CNY 31.94880000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. A5 admitted 3,760/3,760 cases, including any unsettled requests. Full independent replay covers 3,760 cases. A5 settlements total CNY 18.22272350.
