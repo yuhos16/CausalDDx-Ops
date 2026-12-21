@@ -496,3 +496,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoi
 ## Verify first answers for q9_sonly_ont_v2 · 2026-12-21T17:58:04Z
 
 Qwen3.5-9B with S-Only-Ontology-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,159 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-019_cfbind_v2_details.md).
+
+## Start mg4_sonly_ont_v2 · 2026-12-21T17:58:27Z
+
+The 70-hour guard registered mg4_sonly_ont_v2 at 2026-12-21T17:58:25.567504+00:00 with registered training source 60d1201a00c0637f400e714d6fe42c734674bdb6. The launch revision is 60d1201a00c0637f400e714d6fe42c734674bdb6. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.0. Reader support. The paired intervention flag is False. The training recipe is f4b3761f7314a1a77ed6c720bd26c4c389b47552f113e3163adc0e87fa411747. [Details](TASK-019_cfbind_v2_details.md).
