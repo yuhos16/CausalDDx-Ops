@@ -26,7 +26,7 @@ Structured first answers in percent. All invalid responses count as errors. DDI 
 | MedGemma-4B | Binding | 28.62 | 1.98 | 61.45 | 42.69 | 59.94 | 37.50 | 70.33 | 54.13 | 43.06 |
 | MedGemma-4B | Scalar 0.15 | 56.69 | 48.51 | 64.09 | 61.99 | 55.64 | 39.58 | 77.50 | 70.07 | 44.03 |
 | MedGemma-4B | Gentle binding | 55.51 | 48.51 | 63.34 | 52.05 | 56.70 | 35.42 | 75.20 | 63.20 | 44.44 |
-| MedGemma-4B | S-only with ontology floor | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | S-only with ontology floor | 58.05 | 54.46 | 61.20 | 54.97 | 54.19 | 35.42 | 76.67 | 67.60 | 44.31 |
 
 | Model | Policy | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Structured first answers in percent. All invalid responses count as errors. DDI 
 | MedGemma-4B | Binding | 10.64 | 58.86 | 44.11 | 92.91 | 53.30 | 94.77 | 9.36 | 86.23 | 74.07 | 100.00 |
 | MedGemma-4B | Scalar 0.15 | 58.02 | 74.73 | 49.11 | 89.08 | 62.25 | 92.52 | 10.17 | 76.63 | 83.33 | 99.10 |
 | MedGemma-4B | Gentle binding | 52.47 | 91.92 | 56.34 | 92.30 | 63.04 | 92.79 | 15.61 | 90.54 | 85.42 | 99.28 |
-| MedGemma-4B | S-only with ontology floor | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | S-only with ontology floor | 53.53 | 92.64 | 49.82 | 89.84 | 63.30 | 93.12 | 8.72 | 77.97 | 83.87 | 99.46 |
 
 ### Faithfulness and independent audit
 
@@ -634,3 +634,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## Verify first answers for mg4_sonly_ont_v2 · 2026-12-21T19:30:44Z
 
 MedGemma-4B with S-Only-Ontology-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,266 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-019_cfbind_v2_details.md).
+
+## Pair clinical outcomes for mg4_sonly_ont_v2 · 2026-12-21T19:31:48Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 25889164f0517fd87026c879132439ea388f92ed244c174263e51992973043f7. [Details](TASK-019_cfbind_v2_details.md).
