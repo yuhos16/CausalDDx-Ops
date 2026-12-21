@@ -638,3 +638,33 @@ MedGemma-4B with S-Only-Ontology-s2027 produced 78,302 responses to 39,151 quest
 ## Pair clinical outcomes for mg4_sonly_ont_v2 · 2026-12-21T19:31:48Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 25889164f0517fd87026c879132439ea388f92ed244c174263e51992973043f7. [Details](TASK-019_cfbind_v2_details.md).
+
+## Compare MedGemma-4B with both controls across all 19 clinical endpoints · 2026-12-21T19:32:04Z
+
+The 0.015 policy minus the ontology-floor S-Only policy has a Derm7pt BAcc difference of -2.54 [-7.25, +2.06] pp and a DDI V–VI malignant sensitivity difference of +0.00 [-13.33, +13.16] pp. DDI V–VI includes 207 lesions with 48 malignant positives. This subgroup is part of DDI. The intervals below are marginal and do not control for comparisons across endpoints.
+
+All 19 endpoints use the first structured answer and include parse failures as errors. Levels are percentages. Differences are percentage points with 95% intervals from 10,000 paired bootstrap draws at seed 2027. Each row reconciles both control levels and the direct comparison against Outcome. All three policies have the same 600-step horizon. The protocol and dose order remain fixed.
+
+| Panel | Metric | N | Outcome | S-Only | Bind 0.015 | S-Only minus Outcome | Bind minus S-Only | Bind minus Outcome |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | BAcc | 395 | 55.62 | 58.05 | 55.51 | +2.42 [-2.83, +7.68] | -2.54 [-7.25, +2.06] | -0.12 [-6.82, +6.64] |
+| Derm7pt | Mal. Sens. | 395 | 52.48 | 54.46 | 48.51 | +1.98 [-2.97, +6.93] | -5.94 [-11.88, -0.99] | -3.96 [-8.91, +0.00] |
+| DDI | BAcc | 656 | 61.97 | 61.20 | 63.34 | -0.77 [-3.79, +2.35] | +2.15 [-0.75, +4.99] | +1.37 [-2.35, +4.98] |
+| DDI | Mal. Sens. | 656 | 53.22 | 54.97 | 52.05 | +1.75 [-3.45, +7.14] | -2.92 [-7.88, +1.92] | -1.17 [-7.73, +5.20] |
+| DDI-V-VI | BAcc | 207 | 54.91 | 54.19 | 56.70 | -0.73 [-6.15, +4.44] | +2.52 [-4.47, +9.54] | +1.79 [-6.30, +9.94] |
+| DDI-V-VI | Mal. Sens. | 207 | 37.50 | 35.42 | 35.42 | -2.08 [-11.54, +7.14] | +0.00 [-13.33, +13.16] | -2.08 [-17.02, +12.77] |
+| Fitzpatrick17k | BAcc | 3000 | 76.77 | 76.67 | 75.20 | -0.10 [-1.19, +0.99] | -1.47 [-2.40, -0.52] | -1.57 [-2.81, -0.32] |
+| Fitzpatrick17k | Mal. Sens. | 3000 | 66.47 | 67.60 | 63.20 | +1.13 [-0.65, +2.91] | -4.40 [-5.93, -2.93] | -3.27 [-5.26, -1.30] |
+| MedThinkVQA | Acc | 720 | 44.31 | 44.31 | 44.44 | +0.00 [-2.08, +2.08] | +0.14 [-1.25, +1.53] | +0.14 [-1.81, +2.09] |
+| Derm7pt checklist | Pos. F1 | 2765 | 54.26 | 53.53 | 52.47 | -0.73 [-2.58, +0.98] | -1.06 [-3.58, +1.47] | -1.79 [-4.19, +0.51] |
+| Derm7pt checklist | Neg. Spec. | 2765 | 91.19 | 92.64 | 91.92 | +1.45 [+0.72, +2.22] | -0.73 [-1.68, +0.20] | +0.73 [-0.20, +1.65] |
+| SkinCon | Pos. F1 | 31008 | 59.97 | 49.82 | 56.34 | -10.15 [-10.96, -9.36] | +6.52 [+5.84, +7.21] | -3.63 [-4.28, -3.00] |
+| SkinCon | Neg. Spec. | 31008 | 93.55 | 89.84 | 92.30 | -3.71 [-4.01, -3.42] | +2.47 [+2.23, +2.71] | -1.25 [-1.44, -1.06] |
+| SkinCon seen | Pos. F1 | 24548 | 62.92 | 63.30 | 63.04 | +0.37 [-0.18, +0.92] | -0.26 [-0.82, +0.30] | +0.11 [-0.40, +0.61] |
+| SkinCon seen | Neg. Spec. | 24548 | 92.70 | 93.12 | 92.79 | +0.43 [+0.27, +0.58] | -0.33 [-0.48, -0.18] | +0.10 [-0.04, +0.23] |
+| SkinCon unseen | Pos. F1 | 6460 | 25.85 | 8.72 | 15.61 | -17.13 [-21.25, -13.07] | +6.89 [+4.67, +9.04] | -10.24 [-13.27, -7.24] |
+| SkinCon unseen | Neg. Spec. | 6460 | 96.64 | 77.97 | 90.54 | -18.67 [-19.81, -17.58] | +12.57 [+11.63, +13.49] | -6.11 [-6.79, -5.43] |
+| IU-Xray | Pos. F1 | 607 | 83.33 | 83.87 | 85.42 | +0.54 [-3.13, +4.06] | +1.55 [-1.92, +5.98] | +2.08 [+0.00, +5.76] |
+| IU-Xray | Neg. Spec. | 607 | 99.10 | 99.46 | 99.28 | +0.36 [+0.00, +0.91] | -0.18 [-0.55, +0.00] | +0.18 [+0.00, +0.55] |
+
+Receipts for mg4_cfbind_g015_v2 and mg4_sonly_ont_v2 are cf4547d2bb2635e5b82befde5d584fec59f5338b8b04c8e2e3d6172fbc4982dc and 25889164f0517fd87026c879132439ea388f92ed244c174263e51992973043f7.
