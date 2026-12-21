@@ -186,3 +186,7 @@ Verified q9_cfbind_v1. Cumulative coverage is 1/4 arms and 940/3,760 requests. W
 ## A5 format review · 2026-12-21T13:21:19Z
 
 The second model's first 54 requests settled once. Five of the first 12 responses hit the shorter 2,048-token limit and two of the next 42 hit 4,096 tokens. The transport and task schema were intact. The operational truncation monitor now tracks the 4,096-token stratum separately starting at 100 receipts. We keep the fixed 12-case stratum and all other incomplete responses in the end-of-arm denominator. Each arm still needs at least 90% usable judgments for release. No change to prompts, outputs, model, budget or case order. No retransmission of settled or uncertain requests. All five unresolved first-arm receipts remain reserved.
+
+## A5 independent replay · 2026-12-21T13:40:34Z
+
+Verified q9_cvc_enh_f015_v1. Cumulative coverage is 2/4 arms and 1,880/3,760 requests. We obtained 1,807 complete five-field judgments. The 73 missing records include 5 unsettled requests. No peak admissions. A5 consumed CNY 9.39184506. All modules together have CNY 87.84641850 settled and CNY 31.94880000 reserved. See [A5 error analysis](TASK-018_a5_radar.md). No clinical leaderboard entries arise from reader opinions. A2 remains held.
