@@ -231,3 +231,22 @@ One-second hardware observations over up to one hour ending at this checkpoint i
 | 7 | 3599.4 | 69.8 | 118.2 |
 
 A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 83064, 'alive': False, 'module': 'A5', 'status': 'IN_PROGRESS', 'signed_cases': 940}. Ledger through 2026-12-21T21:20:24.176885+08:00 has 19,762 settlements across modules, CNY 83.49509186 settled and CNY 31.94880000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. Live training log through step 42. Only audited snapshots are eligible for resume. A5 admitted 994/3,760 cases, including any unsettled requests. Full independent replay covers 940 cases. A5 settlements total CNY 5.04051842.
+
+## Runtime checkpoint · 2026-12-21T13:24:36Z
+
+Active job mg4_cfbind_g015_v2, last verified step 3. Supervisor {'pid': 75723, 'alive': True}, idle guard PID 22760 (dormant), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3599.8 | 53.92 | 210.4 |
+| 1 | 3599.8 | 55.64 | 139.2 |
+| 2 | 3599.8 | 55.37 | 158.3 |
+| 3 | 3599.8 | 55.51 | 144.2 |
+| 4 | 3599.8 | 70.49 | 116.2 |
+| 5 | 3599.8 | 70.8 | 117.2 |
+| 6 | 3599.8 | 70.85 | 214.4 |
+| 7 | 3599.8 | 71.66 | 118.2 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 95352, 'alive': True, 'module': 'A5', 'status': 'IN_PROGRESS', 'signed_cases': 940}. Ledger through 2026-12-21T21:24:35.791254+08:00 has 19,931 settlements across modules, CNY 84.17292398 settled and CNY 37.27360000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. Live training log through step 55. Only audited snapshots are eligible for resume. A5 admitted 1,168/3,760 cases, including any unsettled requests. Full independent replay covers 940 cases. A5 settlements total CNY 5.71835054.
