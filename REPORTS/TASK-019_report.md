@@ -104,3 +104,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. A4 completed 
 ## Verify four matched streams and the bounded pair loss · 2026-12-21T09:13:40Z
 
 All four policies use the fixed 600-step prompt stream and seed 2027. The dose is 0.015 in the two binding arms and zero for the corresponding support-only controls. All scalar flip weights are zero. [Details](TASK-019_cfbind_v2_details.md).
+
+## Start q9_cfbind_g015_v2 · 2026-12-21T09:13:59Z
+
+The 70-hour guard registered q9_cfbind_g015_v2 at 2026-12-21T09:13:57.783455+00:00 with registered training source 60d1201a00c0637f400e714d6fe42c734674bdb6. The launch revision is 60d1201a00c0637f400e714d6fe42c734674bdb6. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.015. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f. [Details](TASK-019_cfbind_v2_details.md).
