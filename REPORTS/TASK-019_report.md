@@ -258,3 +258,7 @@ A local worktree at ac88b95e8c5ea5019e19a4a47a1a90869006e3fd is ready for the ne
 The ACL regression suite passed 1,877 tests. Three older cohorts each passed 1,876 with one skip. Prompt identity, token alignment and extraction were exercised on four historical structured responses per panel and backbone, 24 examples in all. Synthetic likelihoods tested the voting logic. End-to-end CUDA verification remains pending. The guarded jobs are 02c79754a0e2133796cf07b61644ff3a1d8907dd68aee387810bb661c4ada871 and 930d45264683196f4797cb671d384deb3afdf3a7bfe956398596ab4494c6157e.
 
 The proposed K=8 protocol freezes all four blind prediction sets before the target join. The deployable vote conditions visual contrast on the sampled answer. The requested reference-answer weighting will be reported as a separate retrospective diagnostic with paired intervals. It cannot participate in model selection or the blind leaderboard. The pending A2 track still requires explicit instructions locking both final adapters.
+
+## mg4_cfbind_g015_v2 step=100 elapsed=0.532h · 2026-12-21T13:38:16Z
+
+Verified 100 optimizer updates and 25,600 sampled responses. Mean training accuracy was 74.77%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,565,352 tokens. Mean update time was 17.71 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-019_cfbind_v2_details.md).
