@@ -33,9 +33,9 @@ First answers in percent. Checklist and SkinCon use packed questions. The other 
 
 The project lead has directly authorized external processing for TASK-018 within the cumulative CNY 280 off-peak limit. The [metric contract](../FEEDBACK/020_unified_metric_contract.md) fixes the endpoints. A separate instruction still needs to identify both final adapters before A2 can begin.
 
-## A5 independent replay · 2026-12-21T13:58:53Z
+## A5 independent replay · 2026-12-21T16:56:04Z
 
-Verified q9_cfbind_g015_v2. Cumulative coverage is 3/4 arms and 2,820/3,760 requests. We obtained 2,724 complete five-field judgments. The 96 missing records include 5 unsettled requests. No peak admissions. A5 consumed CNY 13.80519484. All modules together have CNY 92.25976828 settled and CNY 31.94880000 reserved. See [A5 error analysis](TASK-018_a5_radar.md). No clinical leaderboard entries arise from reader opinions. A2 remains held.
+Verified mg4_cfbind_g015_v2. Cumulative coverage is 4/4 arms and 3,760/3,760 requests. We obtained 3,639 complete five-field judgments. The 121 missing records include 5 unsettled requests. No peak admissions. A5 consumed CNY 18.22272350. All modules together have CNY 96.67729694 settled and CNY 31.94880000 reserved. See [A5 error analysis](TASK-018_a5_radar.md). No clinical leaderboard entries arise from reader opinions. A2 remains held.
 
 ## Reader protocol
 
@@ -54,6 +54,9 @@ The table gives flagged/assessable followed by the count judged uncertain. Uncer
 | q9_cfbind_g015_v2 | Derm7pt | 381/395 | 45/381 · 0 | 231/381 · 0 | 211/381 · 0 | 41/381 · 0 | 254/381 · 0 |
 | q9_cfbind_g015_v2 | DDI V–VI | 207/207 | 45/207 · 0 | 49/207 · 0 | 0/207 · 0 | 0/207 · 0 | 177/207 · 0 |
 | q9_cfbind_g015_v2 | IU-Xray | 329/338 | 11/329 · 0 | 11/329 · 0 | 14/329 · 0 | 46/329 · 0 | 19/329 · 0 |
+| mg4_cfbind_g015_v2 | Derm7pt | 381/395 | 29/381 · 0 | 256/381 · 0 | 249/381 · 0 | 30/381 · 0 | 270/381 · 0 |
+| mg4_cfbind_g015_v2 | DDI V–VI | 207/207 | 64/207 · 0 | 63/206 · 1 | 0/207 · 0 | 0/207 · 0 | 175/207 · 0 |
+| mg4_cfbind_g015_v2 | IU-Xray | 327/338 | 12/327 · 0 | 10/327 · 0 | 15/327 · 0 | 60/327 · 0 | 22/327 · 0 |
 
 ## Independent reference check
 
@@ -70,6 +73,9 @@ Errors count exact diagnosis or finding mismatches. Misses include invalid respo
 | q9_cfbind_g015_v2 | Derm7pt | 97/395 (24.6%) | 36/101 (35.6%) | 22/294 (7.5%) | 0 |
 | q9_cfbind_g015_v2 | DDI V–VI | 78/207 (37.7%) | 22/48 (45.8%) | 56/159 (35.2%) | 0 |
 | q9_cfbind_g015_v2 | IU-Xray | 11/607 (1.8%) | 9/51 (17.6%) | 2/556 (0.4%) | 0 |
+| mg4_cfbind_g015_v2 | Derm7pt | 124/395 (31.4%) | 52/101 (51.5%) | 27/294 (9.2%) | 0 |
+| mg4_cfbind_g015_v2 | DDI V–VI | 66/207 (31.9%) | 31/48 (64.6%) | 35/159 (22.0%) | 0 |
+| mg4_cfbind_g015_v2 | IU-Xray | 14/607 (2.3%) | 10/51 (19.6%) | 4/556 (0.7%) | 0 |
 
 ## Failure clusters for manual review
 
@@ -86,6 +92,9 @@ Among missed skin diagnoses, the last column measures how often the reader ident
 | q9_cfbind_g015_v2 | Derm7pt | Missed target diagnosis, 36 lesions | 32/35 (91.4%) |
 | q9_cfbind_g015_v2 | DDI V–VI | Missed target diagnosis, 22 lesions | 10/22 (45.5%) |
 | q9_cfbind_g015_v2 | IU-Xray | Explicit negative on a positive finding, 9 questions | 1/6 (16.7%) |
+| mg4_cfbind_g015_v2 | Derm7pt | Missed target diagnosis, 52 lesions | 46/51 (90.2%) |
+| mg4_cfbind_g015_v2 | DDI V–VI | Missed target diagnosis, 31 lesions | 15/31 (48.4%) |
+| mg4_cfbind_g015_v2 | IU-Xray | Explicit negative on a positive finding, 10 questions | 2/9 (22.2%) |
 
 Prioritize review of missed malignancies with warning-sign omissions. Check DDI V–VI false positive and miss rates separately before attributing errors to confidence. For IU, inspect the exact negative assertion and view before interpreting a study-level flag. Compare repetition with independent order and entropy measurements. These held-out observations do not determine prompts, dose branches, model selection or aggregation weights.
 
@@ -96,3 +105,4 @@ Prioritize review of missed malignancies with warning-sign omissions. Check DDI 
 | q9_cfbind_v1 | d5600967164d6da7e8b2964feeb86f846e6e3271b4713d5fccdbe9f6eab697fb | 07208c37b584b1a3f62fd0147d2275ac747173784e3530cc36cce41b3553fc24 |
 | q9_cvc_enh_f015_v1 | f815fa2414e2b6a2143765bf2ec46ff1ffb31ed08b3f34a0b1119da6c0fa190f | 4922e4a34c53e6cdb1c179eabccbfad3aae6fcefd55ce76ada9687a72ec4b95c |
 | q9_cfbind_g015_v2 | d8585c6db57aa7aca9debac491746a793a14ba098b75e4a5bb7c839def31f968 | 974949fc638d7156c63196968fa5b3c3f761bcdfe109bc64d726a9721e430fb4 |
+| mg4_cfbind_g015_v2 | 8f0056be106fac18b39e5770afa37f8ca5f4921aff3802b1b47895bd87782fdb | 857f39805c938c491d479202f8e0bb9ce91fbf18332c6aeb1a210bd89d4b4603 |
