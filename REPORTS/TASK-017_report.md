@@ -456,3 +456,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. A4 completed 
 ## Verify first answers for q9_cvc_enh_f015_v1 · 2026-12-21T06:51:11Z
 
 Qwen3.5-9B with CausalDDx-Scalar-015-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,161 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-017_cfbind_core.md).
+
+## Start mg4_cvc_enh_f015_v1 · 2026-12-21T06:51:33Z
+
+The 70-hour guard registered mg4_cvc_enh_f015_v1 at 2026-12-21T06:51:31.223508+00:00 with registered training source 003fb1209d5004cc7631ce9937c6dbd8a827cd8c. The launch revision is 000fc360e9cd2eb0b715d0ffadc8cbe3946b940a. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.15 and binding coefficient 0.0. Reader support. The paired intervention flag is True. The training recipe is cd782a93824ed3ab2d91f7723201f23e8688dc0014c983b6a868c77e868b08c6. [Details](TASK-017_cfbind_core.md).
