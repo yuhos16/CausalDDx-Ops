@@ -896,3 +896,9 @@ The fine series starts at 2026-12-21T09:12:47Z and ends at 2026-12-21T19:50:20Z.
 Hardware activity does not measure model throughput or clinical quality.
 
 The raw counters remain local. The aggregate SHA-256 is 9a12316728c7f35a2dba9072194c72e07aedb9849d63a8f939d4d784b28e0efa.
+
+## Reconcile four 600-step policies and 18 clinical comparisons · 2026-12-21T19:50:35Z
+
+All four fixed-seed policies completed 600 optimizer steps each. The independently checked ledger covers 96 clinical rows and 18 paired comparisons. The forensic audit covers 8 reciprocal contrasts. The canonical scorecard above reports the common-correct fixed-input decoder endpoint. The detailed report retains alternate populations, calibration drift, coverage and template diversity. The GPU audit excludes the missing restart interval.
+
+The results are retrospective and describe one training seed. No test outcome selected a policy, changed a training configuration or authorized a new run. The transfer and replication studies remain deferred. The external blind audit requires a separate adapter lock.
