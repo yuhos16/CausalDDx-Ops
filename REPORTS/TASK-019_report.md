@@ -527,3 +527,33 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## mg4_sonly_ont_v2 step=3 elapsed=0.042h · 2026-12-21T18:01:48Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.43%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,558 tokens. Mean update time was 9.76 seconds. Highest policy allocation was 29.41 GiB. Status RUNNING. [Details](TASK-019_cfbind_v2_details.md).
+
+## Compare Qwen3.5-9B with both controls across all 19 clinical endpoints · 2026-12-21T18:03:03Z
+
+The 0.015 policy minus the ontology-floor S-Only policy has a Derm7pt BAcc difference of -2.55 [-6.87, +1.57] pp and a DDI V–VI malignant sensitivity difference of -12.50 [-22.50, -4.00] pp. DDI V–VI includes 207 lesions with 48 malignant positives. This subgroup is part of DDI. The intervals below are marginal and do not control for comparisons across endpoints.
+
+All 19 endpoints use the first structured answer and include parse failures as errors. Levels are percentages. Differences are percentage points with 95% intervals from 10,000 paired bootstrap draws at seed 2027. Each row reconciles both control levels and the direct comparison against Outcome. All three policies have the same 600-step horizon. The protocol and dose order remain fixed.
+
+| Panel | Metric | N | Outcome | S-Only | Bind 0.015 | S-Only minus Outcome | Bind minus S-Only | Bind minus Outcome |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | BAcc | 395 | 57.20 | 61.58 | 59.03 | +4.38 [+1.79, +7.16] | -2.55 [-6.87, +1.57] | +1.84 [-2.38, +6.09] |
+| Derm7pt | Mal. Sens. | 395 | 60.40 | 67.33 | 64.36 | +6.93 [+1.98, +11.88] | -2.97 [-6.93, +0.00] | +3.96 [+0.00, +8.91] |
+| DDI | BAcc | 656 | 64.85 | 64.13 | 65.38 | -0.72 [-3.73, +2.28] | +1.25 [-1.35, +3.71] | +0.53 [-2.38, +3.34] |
+| DDI | Mal. Sens. | 656 | 71.35 | 74.85 | 67.25 | +3.51 [-1.60, +8.74] | -7.60 [-12.00, -3.55] | -4.09 [-9.09, +0.60] |
+| DDI-V-VI | BAcc | 207 | 59.04 | 61.01 | 59.47 | +1.97 [-4.21, +8.46] | -1.53 [-7.07, +3.46] | +0.43 [-5.70, +6.57] |
+| DDI-V-VI | Mal. Sens. | 207 | 58.33 | 66.67 | 54.17 | +8.33 [-2.50, +20.00] | -12.50 [-22.50, -4.00] | -4.17 [-15.79, +7.14] |
+| Fitzpatrick17k | BAcc | 3000 | 77.67 | 78.87 | 77.73 | +1.20 [+0.21, +2.21] | -1.13 [-1.93, -0.36] | +0.07 [-0.91, +1.02] |
+| Fitzpatrick17k | Mal. Sens. | 3000 | 70.20 | 74.53 | 69.13 | +4.33 [+2.79, +5.92] | -5.40 [-6.71, -4.16] | -1.07 [-2.61, +0.41] |
+| MedThinkVQA | Acc | 720 | 43.33 | 43.19 | 44.17 | -0.14 [-1.11, +0.83] | +0.97 [+0.14, +1.94] | +0.83 [-0.28, +1.94] |
+| Derm7pt checklist | Pos. F1 | 2765 | 61.98 | 58.00 | 58.33 | -3.97 [-6.38, -1.77] | +0.33 [-1.36, +2.04] | -3.64 [-6.02, -1.49] |
+| Derm7pt checklist | Neg. Spec. | 2765 | 89.21 | 93.90 | 92.69 | +4.70 [+3.71, +5.72] | -1.21 [-1.86, -0.61] | +3.48 [+2.52, +4.50] |
+| SkinCon | Pos. F1 | 31008 | 62.85 | 64.52 | 63.27 | +1.68 [+1.08, +2.28] | -1.25 [-1.88, -0.61] | +0.42 [-0.11, +0.97] |
+| SkinCon | Neg. Spec. | 31008 | 94.42 | 95.30 | 94.57 | +0.88 [+0.76, +1.00] | -0.73 [-0.84, -0.61] | +0.15 [+0.04, +0.26] |
+| SkinCon seen | Pos. F1 | 24548 | 65.59 | 67.13 | 66.09 | +1.54 [+0.95, +2.13] | -1.04 [-1.65, -0.42] | +0.50 [-0.06, +1.05] |
+| SkinCon seen | Neg. Spec. | 24548 | 93.58 | 94.50 | 93.81 | +0.92 [+0.79, +1.05] | -0.69 [-0.82, -0.56] | +0.23 [+0.11, +0.36] |
+| SkinCon unseen | Pos. F1 | 6460 | 28.28 | 28.57 | 29.35 | +0.29 [-2.53, +2.85] | +0.78 [-2.42, +4.38] | +1.08 [-1.04, +3.40] |
+| SkinCon unseen | Neg. Spec. | 6460 | 97.44 | 98.17 | 97.30 | +0.73 [+0.51, +0.97] | -0.87 [-1.11, -0.65] | -0.14 [-0.32, +0.03] |
+| IU-Xray | Pos. F1 | 607 | 86.02 | 86.02 | 88.42 | +0.00 [+0.00, +0.00] | +2.40 [+0.00, +6.43] | +2.40 [+0.00, +6.43] |
+| IU-Xray | Neg. Spec. | 607 | 99.64 | 99.64 | 99.64 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+
+Receipts for q9_cfbind_g015_v2 and q9_sonly_ont_v2 are 1d08ab541b3da4ededd8b7f352dfe822b967b0fceaaddab37c6a6175acffc171 and 4535a493b5fbebf92c2bad0a918ccc225130bbf7c250b188fae070d7099db26d.
