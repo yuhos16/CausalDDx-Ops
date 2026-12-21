@@ -371,3 +371,7 @@ A4 closed cleanly with 6,419 admissions and ten verified rows in the shared ledg
 ## q9_cvc_enh_f015_v1 step=181 elapsed=0.543h · 2026-12-21T05:35:21Z
 
 Verified 181 optimizer updates and 46,336 sampled responses. Mean training accuracy was 81.10%, with 1 invalid traces and 0 at the token limit. The ranks generated 2,765,943 tokens. Mean update time was 9.61 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
+
+## q9_cvc_enh_f015_v1 step=200 elapsed=0.591h · 2026-12-21T05:38:17Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 81.33%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,058,860 tokens. Mean update time was 9.56 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
