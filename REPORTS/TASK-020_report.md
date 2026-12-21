@@ -68,3 +68,22 @@ Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy w
 A local dictionary in the comparison script shadowed the control loader. The defect would have interrupted Part C before assignment. Revision 64e6b00262fd224d7fa7fe828ba582832288e7b9 renames the loader and adds a regression test that rejects changed mappings. Before the fix was promoted, the candidate replayed 2,370 structured first answers, 4,740 text and visual intervention records, and 96 archived shards across the six registered controls. The ACL regression suite passed 1,878 tests. Each historical configuration passed 1,877 tests with one skip.
 
 The training and clinical file digests match the original design. No training process was interrupted, no dose or scoring choice changed, and the four-way blind TTS protocol remains locked. Replay receipt 4a7f230b5a540e11a72c97c6a95ffe507df453b598b753c18b5c7d3c53032eac. Both guarded CPU checks completed.
+
+## Runtime checkpoint · 2026-12-21T20:00:54Z
+
+Active job q9_cfbind_g045_v2, last verified step 3. Supervisor {'pid': 75723, 'alive': True}, idle guard PID 22760 (dormant), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3599.2 | 59.86 | 124.1 |
+| 1 | 3599.2 | 61.61 | 138.4 |
+| 2 | 3599.2 | 61.9 | 141.2 |
+| 3 | 3599.2 | 61.03 | 137.2 |
+| 4 | 3599.2 | 66.27 | 134.4 |
+| 5 | 3599.2 | 66.49 | 124.1 |
+| 6 | 3599.2 | 66.59 | 127.1 |
+| 7 | 3599.2 | 66.81 | 131.3 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 126531, 'alive': False, 'module': 'A5', 'status': 'COMPLETED', 'signed_cases': 3760}. Ledger through 2026-12-22T00:55:37.988328+08:00 has 22,528 settlements across modules, CNY 96.67729694 settled and CNY 31.94880000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. Live training log through step 23. Only audited snapshots are eligible for resume. A5 admitted 3,760/3,760 cases, including any unsettled requests. Full independent replay covers 3,760 cases. A5 settlements total CNY 18.22272350.
