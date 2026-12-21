@@ -170,3 +170,11 @@ Continue the complete frozen panel without modifying a prompt, extractor, genera
 Replayed 6,419 requests and 39,151 questions against the authenticated archive. All ten comparisons agree on the same external point estimates. The external response format differs from the local structured first answers. The paired comparisons measure end-to-end performance. A5 requires the candidate runs and A2 remains on hold.
 
 A4 settled CNY 26.25138828 with CNY 0.00000000 reserved. Total settled CNY 78.45457344, total reserved CNY 26.62400000, no peak admissions. Replay SHA-256 1f6295484978e9e99175e1391796b7e35ecd9d40441466a588e2f462cf073cc2. Ledger SHA-256 714c4437caee8d542dc04d1e9fc0c203507b2e49f0f679aa4c87b0ec5dff750f.
+
+## A5 launch · 2026-12-21T12:58:34Z
+
+The independent CPU process admitted 119 unique A5 requests through 2026-12-21T20:57:35.734886+08:00, including any in flight. No peak requests. The module and cumulative limits are CNY 25 and CNY 280 including reservations. A2 remains locked.
+
+We use the four models from FEEDBACK/023, each with 395 Derm7pt, 207 DDI V–VI and 338 IU-Xray cases. All questions with the same IU study and views are grouped. The external reader sees the image views, question and first structured answer only. Audit inputs exclude identifiers, model names and targets. Outcomes are retrospective and do not enter training, branching or vote selection.
+
+Of 12 initial requests, ten returned all five fields and two hit the 2,048-token limit. All 12 were settled once and replayed locally. The two truncated records stay missing. We now use 4,096 tokens after the same first 12 cases in each arm. A response lacking a reasoning trace is also counted as missing. No answer retries. The signed aggregate will include unresolved and incomplete cases separately. Independent replay must match the original input, receipt and signed settlement before a model is reported.
