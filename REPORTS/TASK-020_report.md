@@ -62,3 +62,9 @@ The 70-hour guard registered q9_cfbind_g045_v2 at 2026-12-21T19:52:23.493496+00:
 ## q9_cfbind_g045_v2 step=3 elapsed=0.054h · 2026-12-21T19:56:25Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.12%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,384 tokens. Mean update time was 18.95 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-020_details.md).
+
+## Verify the six archived control mappings before the visual crossover · 2026-12-21T20:00:19Z
+
+A local dictionary in the comparison script shadowed the control loader. The defect would have interrupted Part C before assignment. Revision 64e6b00262fd224d7fa7fe828ba582832288e7b9 renames the loader and adds a regression test that rejects changed mappings. Before the fix was promoted, the candidate replayed 2,370 structured first answers, 4,740 text and visual intervention records, and 96 archived shards across the six registered controls. The ACL regression suite passed 1,878 tests. Each historical configuration passed 1,877 tests with one skip.
+
+The training and clinical file digests match the original design. No training process was interrupted, no dose or scoring choice changed, and the four-way blind TTS protocol remains locked. Replay receipt 4a7f230b5a540e11a72c97c6a95ffe507df453b598b753c18b5c7d3c53032eac. Both guarded CPU checks completed.
