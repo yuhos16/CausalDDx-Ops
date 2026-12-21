@@ -312,3 +312,7 @@ One-second hardware observations over up to one hour ending at this checkpoint i
 | 7 | 357.4 | 39.34 | 111.1 |
 
 A4 admitted 749/6,419 unique requests including unsettled calls. API process {'pid': 5026, 'alive': True}. Ledger through 2026-12-21T12:45:21.184235+08:00 has 13,087 settlements across modules, CNY 55.95382072 settled and CNY 43.66336000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results.
+
+## Verify first answers for q9_cfbind_hybrid_v1 · 2026-12-21T04:54:41Z
+
+Qwen3.5-9B with CausalDDx-Binding-Hybrid-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,225 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-017_cfbind_core.md).
