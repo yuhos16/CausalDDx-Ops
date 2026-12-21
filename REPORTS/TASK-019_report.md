@@ -100,3 +100,7 @@ One-second hardware observations over up to one hour ending at this checkpoint i
 | 7 | 3599.5 | 70.95 | 126.1 |
 
 A4 admitted 6,419/6,419 unique requests including unsettled calls. A4 completed and its ten audited rows are already in the ledger. Ledger through 2026-12-21T13:21:11.536290+08:00 has 18,773 settlements across modules, CNY 78.45457344 settled and CNY 26.62400000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results.
+
+## Verify four matched streams and the bounded pair loss · 2026-12-21T09:13:40Z
+
+All four policies use the fixed 600-step prompt stream and seed 2027. The dose is 0.015 in the two binding arms and zero for the corresponding support-only controls. All scalar flip weights are zero. [Details](TASK-019_cfbind_v2_details.md).
