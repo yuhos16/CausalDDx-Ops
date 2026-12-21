@@ -405,3 +405,7 @@ The 70-hour guard registered q9_sonly_ont_v2 at 2026-12-21T16:18:40.362542+00:00
 ## Pair clinical outcomes for mg4_cfbind_g015_v2 · 2026-12-21T16:19:18Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 cf4547d2bb2635e5b82befde5d584fec59f5338b8b04c8e2e3d6172fbc4982dc. [Details](TASK-019_cfbind_v2_details.md).
+
+## q9_sonly_ont_v2 step=3 elapsed=0.048h · 2026-12-21T16:22:12Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 80.99%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,372 tokens. Mean update time was 11.23 seconds. Highest policy allocation was 41.80 GiB. Status RUNNING. [Details](TASK-019_cfbind_v2_details.md).
