@@ -160,3 +160,7 @@ Unregistered task files under review. 020_cfbind_v2_dose_pareto_and_cvctts_verif
 ## q9_cfbind_g015_v2 step=200 elapsed=0.890h · 2026-12-21T12:50:45Z
 
 Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 80.79%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,046,476 tokens. Mean update time was 15.32 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-019_cfbind_v2_details.md).
+
+## q9_cfbind_g015_v2 step=312 elapsed=1.363h · 2026-12-21T12:50:55Z
+
+Verified 312 optimizer updates and 79,872 sampled responses. Mean training accuracy was 81.36%, with 4 invalid traces and 0 at the token limit. The ranks generated 4,777,335 tokens. Mean update time was 15.28 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-019_cfbind_v2_details.md).
