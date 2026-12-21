@@ -188,3 +188,11 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 ## Start q9_cfbind_g015_v2 clinical evaluation · 2026-12-21T12:51:44Z
 
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-019_cfbind_v2_details.md).
+
+## Reconcile detached workers and active receipts after session handoff · 2026-12-21T13:02:50Z
+
+The current server session is intact. The original 70-hour clock still applies. Seven live job guards match the local processes. Detached supervisor 75723, idle guard 22760 (dormant), API supervisor 83064, sampler 3810 and heartbeat 9944 have independent sessions and null input. No healthy process was restarted. Eight vLLM engines own the clinical evaluation. The scan covered 1523 manifests and 475 snapshots in 66 training directories. Two obsolete TASK-017 wrapper records still read RUNNING with no matching process. Their children are complete. No current policy needs a restart.
+
+The active run is d7_clinical_q9_cfbind_g015_v2. All five completed TASK-017 policies and the first TASK-019 policy match their audited step-600 digests. TASK-020 remains queued. The paper title is *When Absence Is Evidence: Latent Counterfactual Reinforcement Learning for Faithful Medical Diagnosis*. The v2 writing guidelines remain unchanged.
+
+A5 admitted 245 cases including outstanding requests. Five unresolved requests at reconnect remain reserved and will never be replayed over the network. The CPU worker now establishes reusable TLS connections before admission and limits concurrency to five. CNY 79.58499208 settled across modules and CNY 37.27360000 held including active requests. Zero peak admissions. A2 remains locked.
