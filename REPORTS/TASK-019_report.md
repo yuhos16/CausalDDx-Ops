@@ -81,3 +81,22 @@ FActScore and CoT Flip Rate are percentages. Visual ΔP uses the common-correct 
 ## Reference statistics · 2026-12-21T09:12:47Z
 
 [Derm7pt rule-out statistics and IU-Xray explicit findings](TASK-019_absence_ground_truth.md) use separate train and test denominators. No model outputs or thresholds enter these descriptive calculations. All four runs and 18 clinical comparisons were fixed before this report. The adapter for A2 remains unlocked and no A2 requests are permitted.
+
+## Runtime checkpoint · 2026-12-21T09:13:24Z
+
+Active job None, last verified step 0. Supervisor {'pid': 2221, 'alive': True}, idle guard PID 22760 (keepalive), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3599.5 | 59.32 | 125.1 |
+| 1 | 3599.5 | 61.34 | 129.3 |
+| 2 | 3599.5 | 61.75 | 129.3 |
+| 3 | 3599.5 | 60.6 | 124.1 |
+| 4 | 3599.5 | 68.99 | 126.1 |
+| 5 | 3599.5 | 70.04 | 125.1 |
+| 6 | 3599.5 | 69.41 | 126.1 |
+| 7 | 3599.5 | 70.95 | 126.1 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. A4 completed and its ten audited rows are already in the ledger. Ledger through 2026-12-21T13:21:11.536290+08:00 has 18,773 settlements across modules, CNY 78.45457344 settled and CNY 26.62400000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results.
