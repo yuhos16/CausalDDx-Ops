@@ -438,3 +438,7 @@ The signed 600-step MedGemma binding history has unweighted squared placebo drif
 The queued revision c7cb59d44573819576af8c6c373121d1217a4777 supersedes the earlier local candidate. The ACL suite passed 1,877 tests. Three historical configurations passed 1,876 each with one skip. All four fixed endpoints matched the historical first-answer manifests across 1,771 cases each. GPU verification remains queued behind both support controls and the TASK-019 crossover. Current code 60d1201a00c0637f400e714d6fe42c734674bdb6 is unchanged.
 
 The new instruction paused A5 at admission 3,564. The replacement worker PID 126531 verified the existing ledger and recovered cached work without submitting settled or unresolved requests. A2 remains held pending an explicit two-adapter lock and release in FEEDBACK/025 or later. Feedback SHA-256 1f373ac2a5e2f2bb2a6333e823f46e1fe7a753aaa29f07e4d6546613fd5972a7.
+
+## q9_sonly_ont_v2 step=200 elapsed=0.515h · 2026-12-21T16:50:15Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 81.21%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,053,686 tokens. Mean update time was 8.57 seconds. Highest policy allocation was 42.20 GiB. Status RUNNING. [Details](TASK-019_cfbind_v2_details.md).
