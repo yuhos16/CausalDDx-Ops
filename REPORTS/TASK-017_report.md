@@ -283,3 +283,9 @@ Verified 523 optimizer updates and 133,888 sampled responses. Mean training accu
 ## q9_cfbind_hybrid_v1 step=600 elapsed=2.463h · 2026-12-21T04:38:51Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 79.11%, with 8 invalid traces and 0 at the token limit. The ranks generated 9,264,172 tokens. Mean update time was 14.41 seconds. Highest policy allocation was 42.62 GiB. Status COMPLETED. [Details](TASK-017_cfbind_core.md).
+
+## Restart after local completion of q9_cfbind_hybrid_v1 · 2026-12-21T04:38:59Z
+
+The remote log stopped at 400 when the feedback changed. The local guard finished all 600 steps on 20 December at 16:35 UTC. Both subsequent checkpoints passed CPU inspection, including four Adam partitions, RNG, pending queues where applicable and adapter reconstruction. No update will be replayed. Scanned 1436 manifests and 63 snapshot trees. All eight cards were idle at inspection. There is no utilization estimate for the restart gap.
+
+The detached supervisor will evaluate the Qwen hybrid, then launch the two scalar controls. mg4_cfbind_hybrid_v1 is SKIPPED (Controller stop-loss FEEDBACK/021). The five-run audit precedes TASK-019. TASK-014, TASK-016 Part B and A2 remain held. A4 has 111 paid receipts omitted from the previous relay. The signed ledger shows CNY 52.76500216 settled plus CNY 26.62400000 reserved. No primary estimate is available yet.
