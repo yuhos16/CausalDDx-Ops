@@ -518,3 +518,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. A4 completed 
 ## mg4_cvc_enh_f015_v1 step=376 elapsed=1.085h · 2026-12-21T07:57:33Z
 
 Verified 376 optimizer updates and 96,256 sampled responses. Mean training accuracy was 77.31%, with 2 invalid traces and 0 at the token limit. The ranks generated 5,985,544 tokens. Mean update time was 9.69 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
+
+## mg4_cvc_enh_f015_v1 step=400 elapsed=1.149h · 2026-12-21T08:01:23Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 77.46%, with 2 invalid traces and 0 at the token limit. The ranks generated 6,367,015 tokens. Mean update time was 9.68 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-017_cfbind_core.md).
