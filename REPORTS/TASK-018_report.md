@@ -14,15 +14,15 @@ All values are percentages on explicit training annotations with answers from al
 
 ### A4 · External clinical reference
 
-A dash means the external service has supplied no measurement. The clinical columns are fixed across reference models, ablations and replications.
+First answers in percent. Checklist and SkinCon use packed questions. The other panels use raw prompts. Invalid responses count as errors. No endpoint informed training or selection.
 
 | Model | Policy | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| deepseek-flash | Zero-shot | — | — | — | — | — | — | — | — | — |
+| deepseek-flash | Zero-shot | 37.17 | 58.42 | 57.37 | 59.06 | 48.53 | 35.42 | 76.57 | 73.27 | 53.33 |
 
 | Model | Policy | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| deepseek-flash | Zero-shot | — | — | — | — | — | — | — | — | — | — |
+| deepseek-flash | Zero-shot | 49.92 | 68.05 | 25.28 | 76.46 | 27.61 | 75.19 | 11.34 | 81.06 | 48.78 | 92.45 |
 
 ### A2 · Blind audit
 
@@ -164,3 +164,9 @@ Revision a5d4f6a68685c523fed3c26e68405fb4b35fba4b restricts the JSON verificatio
 The local format alarm fired at 80 invalid first answers out of 750 after repair. All 765 post-repair receipts including the in-flight tail contain a response field and thinking metadata. Among them 34 were incomplete, the remainder completed. The review found unparseable model output as well as generation cutoffs. These are measurement failures. None is a reason to replace a first answer. All 876 paid request IDs remain locked. The cumulative A4 charge was CNY 4.60762840, with zero peak admissions.
 
 Continue the complete frozen panel without modifying a prompt, extractor, generation cap, model or label. Keep reporting every 10% invalid-rate alert. Stop on missing transport metadata or a greater than 10% incomplete-response rate. This separates response transport from the clinical endpoint, which charges all invalid first answers. Record each alert and the original transport limitation in the final audit. A2 remains locked.
+
+## A4 first answers · 2026-12-21T05:24:56Z
+
+Replayed 6,419 requests and 39,151 questions against the authenticated archive. All ten comparisons agree on the same external point estimates. The external response format differs from the local structured first answers. The paired comparisons measure end-to-end performance. A5 requires the candidate runs and A2 remains on hold.
+
+A4 settled CNY 26.25138828 with CNY 0.00000000 reserved. Total settled CNY 78.45457344, total reserved CNY 26.62400000, no peak admissions. Replay SHA-256 1f6295484978e9e99175e1391796b7e35ecd9d40441466a588e2f462cf073cc2. Ledger SHA-256 714c4437caee8d542dc04d1e9fc0c203507b2e49f0f679aa4c87b0ec5dff750f.
