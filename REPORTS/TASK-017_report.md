@@ -549,3 +549,7 @@ Verified 581 optimizer updates and 148,736 sampled responses. Mean training accu
 ## mg4_cvc_enh_f015_v1 step=600 elapsed=1.674h · 2026-12-21T08:32:54Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 78.29%, with 2 invalid traces and 0 at the token limit. The ranks generated 9,557,506 tokens. Mean update time was 9.59 seconds. Highest policy allocation was 32.65 GiB. Status COMPLETED. [Details](TASK-017_cfbind_core.md).
+
+## Start mg4_cvc_enh_f015_v1 clinical evaluation · 2026-12-21T08:33:13Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-017_cfbind_core.md).
