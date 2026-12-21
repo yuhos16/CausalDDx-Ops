@@ -668,3 +668,7 @@ All 19 endpoints use the first structured answer and include parse failures as e
 | IU-Xray | Neg. Spec. | 607 | 99.10 | 99.46 | 99.28 | +0.36 [+0.00, +0.91] | -0.18 [-0.55, +0.00] | +0.18 [+0.00, +0.55] |
 
 Receipts for mg4_cfbind_g015_v2 and mg4_sonly_ont_v2 are cf4547d2bb2635e5b82befde5d584fec59f5338b8b04c8e2e3d6172fbc4982dc and 25889164f0517fd87026c879132439ea388f92ed244c174263e51992973043f7.
+
+## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-21T19:32:26Z
+
+For each family, compare each gentle binding or matched ontology decoder with the support-only decoder and separately with the outcome-only decoder. Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. Existing support-only and outcome-only measurements retain their original file hashes. This retrospective protocol uses only the frozen two-backbone clinical cohort. There is no model selection. [Details](TASK-019_cfbind_v2_details.md).
