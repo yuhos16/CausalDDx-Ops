@@ -108,3 +108,7 @@ All four policies use the fixed 600-step prompt stream and seed 2027. The dose i
 ## Start q9_cfbind_g015_v2 · 2026-12-21T09:13:59Z
 
 The 70-hour guard registered q9_cfbind_g015_v2 at 2026-12-21T09:13:57.783455+00:00 with registered training source 60d1201a00c0637f400e714d6fe42c734674bdb6. The launch revision is 60d1201a00c0637f400e714d6fe42c734674bdb6. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.015. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f. [Details](TASK-019_cfbind_v2_details.md).
+
+## q9_cfbind_g015_v2 step=3 elapsed=0.053h · 2026-12-21T09:17:52Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.12%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,461 tokens. Mean update time was 18.59 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-019_cfbind_v2_details.md).
