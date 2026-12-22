@@ -763,3 +763,7 @@ One-second hardware observations over up to one hour ending at this checkpoint i
 | 7 | 3599.8 | 77.17 | 81.2 |
 
 A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 126531, 'alive': False, 'module': 'A5', 'status': 'COMPLETED', 'signed_cases': 3760}. Ledger through 2026-12-22T00:55:37.988328+08:00 has 22,528 settlements across modules, CNY 96.67729694 settled and CNY 31.94880000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. A5 admitted 3,760/3,760 cases, including any unsettled requests. Full independent replay covers 3,760 cases. A5 settlements total CNY 18.22272350.
+
+## Seal the full visual crossover before scoring · 2026-12-22T08:17:12Z
+
+The eight ranks returned all 272 shards. Of 13,430 assigned slots, 13,430 admit interventions. The same edited tensor hashes were verified before and after each decoder change. The unit of inference is the lesion. Multiple decoder responses to the same case do not count as independent samples. [Details](TASK-020_details.md).

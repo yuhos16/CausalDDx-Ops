@@ -2130,3 +2130,11 @@ The four new policies returned 1,580 entries including ineligible traces. Each e
 | --- | --- |
 | grid.json | e779a7ad9c9b79525d93958c0f9a225f06fb20a7527dbd244aae60870aa67fab |
 | visual.json | 69dd62d2dffc338e2728f6917bbf82f9e0c245adfc706c7c7223c4f93c788c94 |
+
+## Seal the full visual crossover before scoring · 2026-12-22T08:17:12Z
+
+The eight ranks returned all 272 shards. Of 13,430 assigned slots, 13,430 admit interventions. The same edited tensor hashes were verified before and after each decoder change. The unit of inference is the lesion. Multiple decoder responses to the same case do not count as independent samples.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| seal.json | 2d5cc6cbe32391d578c598c62664dee251a5b9258a80f5ffc57ed86ba74f4fc1 |
