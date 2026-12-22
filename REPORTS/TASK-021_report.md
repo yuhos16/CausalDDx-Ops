@@ -110,3 +110,7 @@ One-second hardware observations over up to one hour ending at this checkpoint i
 | 7 | 3599.2 | 80.03 | 97.1 |
 
 A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 126531, 'alive': False, 'module': 'A5', 'status': 'COMPLETED', 'signed_cases': 3760}. Ledger through 2026-12-22T00:55:37.988328+08:00 has 22,528 settlements across modules, CNY 96.67729694 settled and CNY 31.94880000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. Live training log through step 99. Only audited snapshots are eligible for resume. A5 admitted 3,760/3,760 cases, including any unsettled requests. Full independent replay covers 3,760 cases. A5 settlements total CNY 18.22272350.
+
+## Verified A2 inputs offline and checked the TASK-022 training streams · 2026-12-22T10:12:04Z
+
+A2 remains held. The offline manifest commits to all 11,934 Qwen requests over 1,989 cases in both presentation orders. Rebuilding every message produced the same manifest SHA-256 \`873ae23bc1d139305a32cc290cf003802be030d04428c5b8509006ed772a4c8c\`. All 42 local budget, release, time-window and payload checks passed. No A2 calls were sent. [Details](TASK-021_details.md).
