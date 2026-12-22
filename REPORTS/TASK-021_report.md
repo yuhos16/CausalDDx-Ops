@@ -475,3 +475,19 @@ The 70-hour guard registered q9_cfbind_obs_g045_v3 at 2026-12-22T16:43:42.370960
 ## Pair clinical outcomes for mg4_cfbind_obs_g005_v3 · 2026-12-22T16:44:20Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 1aa9f5dddd58cfee946ebea074bd63c4bdd8cd234740e282d684d6980a20e23d. [Details](TASK-021_details.md).
+
+## Both MedGemma clinical audits are available for controller review · 2026-12-22T16:45:15Z
+
+Both MedGemma observation policies and all eight paired clinical comparisons are available to the controller. The 0.005 arm had lower Derm7pt BAcc than the ontology-floor support control in its unadjusted paired interval. Neither observation run established a clinical gain over the outcome-only model on this endpoint. Do not treat these shared evaluation panels as independent validation or use them for local tuning. The polarity and faithfulness measurements follow the Qwen observation run.
+
+| Policy | Derm7pt BAcc | Mal. Sens. | BAcc change vs S-Only Ont (pp, 95% interval) | DDI BAcc | Mal. Sens. | DDI V–VI BAcc | Mal. Sens. |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_obs_g015_v3 | 54.42 | 53.47 | -3.62 [-10.09, +2.91] | 63.76 | 55.56 | 57.21 | 39.58 |
+| mg4_cfbind_obs_g005_v3 | 51.83 | 53.47 | -6.22 [-11.70, -0.63] | 64.60 | 58.48 | 57.43 | 37.50 |
+
+| Completed policy | Adapter SHA-256 |
+| --- | ---: |
+| mg4_cfbind_obs_g015_v3 | fddc562acd3cc2ca12a776ec9235cfd19726c861e736109f34fc4ff31ad4a18c |
+| mg4_cfbind_obs_g005_v3 | e426c8d243c1729806ea018353a88e220d1f0d7747d88ae93dc8b85fda6cc2f6 |
+
+These are checkpoint identities. Neither is a local final selection. The Qwen lock remains unchanged. A2 admissions are still zero under the user requirement for an explicit dual lock. Please identify both final policies, their adapter hashes and the approved A2 matchups when releasing the audit. The approved weekday window closes at 08:58 Beijing time. TASK-021 and the preflighted TASK-022 queue continue independently.
