@@ -645,3 +645,22 @@ A separate CPU check matched 1,536 queued training rollouts for q9_cfbind_obs_g0
 ## Start q9_cfbind_obs_g045_v3 clinical evaluation · 2026-12-22T19:35:42Z
 
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-021_details.md).
+
+## Runtime checkpoint · 2026-12-22T19:48:44Z
+
+Active job d7_clinical_q9_cfbind_obs_g045_v3, last verified step 600. Supervisor {'pid': 75723, 'alive': True}, idle guard PID 22760 (idle), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3576.6 | 50.14 | 152.2 |
+| 1 | 3576.6 | 50.74 | 159.2 |
+| 2 | 3576.6 | 50.58 | 158.4 |
+| 3 | 3576.6 | 50.45 | 159.4 |
+| 4 | 3576.6 | 90.97 | 136.1 |
+| 5 | 3576.6 | 91.91 | 161.6 |
+| 6 | 3576.6 | 91.67 | 153.2 |
+| 7 | 3576.6 | 91.56 | 162.6 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 126531, 'alive': False, 'module': 'A5', 'status': 'COMPLETED', 'signed_cases': 3760}. Ledger through 2026-12-22T00:55:37.988328+08:00 has 22,528 settlements across modules, CNY 96.67729694 settled and CNY 31.94880000 reserved. No peak admissions. A2 Part 1 HELD, Part 2 HELD. A2 admissions 0, settled CNY 0.00000000, reserved CNY 0.00000000. No clinical rows are inferred from partial results. A5 admitted 3,760/3,760 cases, including any unsettled requests. Full independent replay covers 3,760 cases. A5 settlements total CNY 18.22272350.
