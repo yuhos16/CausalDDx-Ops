@@ -171,3 +171,9 @@ The independent replay checked 87 point estimates using scikit-learn 1.6.1. It s
 | MedThinkVQA | c58f059f8d6f49c9868eebe07373cf5e5e6b321e0a5aa50e830363061a4755a4 | e72c80610779b2e7c04117044b9c3ba845f08df5dc80a22d0ab5278d6205ba28 | 8cc3dbc9f1cd1e8d6ad831a7ea4ad9d079a366ba896c1e07f5b9638b4b5f46f9 | ab34fd900b411b5ee25f6472b0b45453a589645a65b2e4532e10fa2550f254c4 |
 | DDI | 092069a7bb16a23435b924ccd4e7ae33f14ef0b2c86da3374a09e99a40d88948 | d26e0b2c8cd1dc863e5e7920fefa2aa42ec6bd3cdad7c28d13345a4aa14cd975 | 55b28eeef6b1b70899e3abe780918c5bacb6d5a58863ced0566ffcdec852cac5 | 2c54cb02b1c7079462d663e3731a126a355752c2234c101d5663061ffa298aa9 |
 | Fitzpatrick17k | 0b08c724f5835dd310d5e5c6aed42dc83f55335812d9046d4b6f71cf290c2bba | 0ab6247e417f2bded96b48f6ee33dc26b583cf3ec7fbb2d12ae38c6297bb8417 | d7ee108799c7309f90251658a0495206c9fe4b6b76435f0361f3ecd052b5876c | 8f611e37db15eb739ae11766b7e04a2e1e495d3e07eb386f35a69ccf304f582c |
+
+## Reconcile the two clinical launch records for the 2027 ablation · 2026-12-22T23:20:32Z
+
+Rank 7 failed to open a local rendezvous port before loading the model. The original seven ranks finished 49 shards with 68,518 first responses. The second launch verified and skipped all seven completed ranks. Each of those 49 files still matches its original digest. Rank 7 supplied 9,784 first responses across the seven remaining shards. The final audit covers all 78,302 first responses once.
+
+The repeated start records describe one evaluation with a partial retry. GPU activity dropped during recovery because the completed ranks exited after validation. The preemptible guard remained dormant while the real job held its lock. Training, adapters, sampling settings and metric definitions did not change.

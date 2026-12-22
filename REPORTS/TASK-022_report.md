@@ -241,3 +241,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoi
 ## Verify first answers for q9_cfbind_noproc_g045_v2 · 2026-12-22T23:20:13Z
 
 Qwen3.5-9B with CF-Bind-Only-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 977 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-022_details.md).
+
+## Reconcile the two clinical launch records for the 2027 ablation · 2026-12-22T23:20:32Z
+
+Rank 7 failed to open a local rendezvous port before loading the model. The original seven ranks finished 49 shards with 68,518 first responses. The second launch verified and skipped all seven completed ranks. Each of those 49 files still matches its original digest. Rank 7 supplied 9,784 first responses across the seven remaining shards. The final audit covers all 78,302 first responses once. [Details](TASK-022_details.md).
