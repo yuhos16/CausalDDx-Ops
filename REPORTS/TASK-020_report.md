@@ -1042,3 +1042,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## Seal draw for mg4_cfbind_g015_v2 · 2026-12-22T08:43:16Z
 
 mg4_cfbind_g015_v2 completed draw with 14,168 rollouts in 240 immutable blocks. The structured extractor rejected 1 rollouts. The fixed case denominators remain intact. [Details](TASK-020_details.md).
+
+## Seal draw for mg4_outcome_acl_v2 · 2026-12-22T08:50:11Z
+
+mg4_outcome_acl_v2 completed draw with 14,168 rollouts in 240 immutable blocks. The structured extractor rejected 0 rollouts. The fixed case denominators remain intact. [Details](TASK-020_details.md).
