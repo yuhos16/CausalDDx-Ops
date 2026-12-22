@@ -23,7 +23,7 @@
 | Outcome (0, 0) | 78.82 | 82.50 | 68.94 | 17.97 | 22.02 | 12.99 | — | — | — | — | — |
 | S-Only Ont (0.25, 0) | 80.47 | 81.45 | 76.42 | 49.87 | 63.64 | 13.76 | -1.28 | -1.56 | -0.73 | — | — |
 | CF-Bind Only (0, 0.045) | — | — | — | — | — | — | — | — | — | — | — |
-| CausalDDx (0.25, 0.045) | 80.00 | 82.52 | 70.93 | 35.95 | 35.67 | 36.84 | 14.28 | 16.06 | 17.06 | — | — |
+| CausalDDx (0.25, 0.045) | 80.00 | 82.52 | 70.93 | 35.95 | 35.67 | 36.84 | 14.28 | 16.06 | 17.06 | 25.37 | 3.23 |
 
 The four policies share the 600-step prompt stream. The process component includes clinical risk shaping and the support gate. Both zero-process policies use the Outcome accuracy and format reward. CF-Bind Only retains the reader for pair selection. The comparison cannot isolate the local bonus within the full process component.
 
@@ -45,7 +45,7 @@ The four policies share the 600-step prompt stream. The process component includ
 
 | Seed | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2027 | 80.00 | 82.52 | 70.93 | 35.95 | 35.67 | 36.84 | 14.28 | 16.06 | 17.06 | — | — |
+| 2027 | 80.00 | 82.52 | 70.93 | 35.95 | 35.67 | 36.84 | 14.28 | 16.06 | 17.06 | 25.37 | 3.23 |
 | 2028 | — | — | — | — | — | — | — | — | — | — | — |
 | 2029 | — | — | — | — | — | — | — | — | — | — | — |
 | Mean ± SD | — | — | — | — | — | — | — | — | — | — | — |

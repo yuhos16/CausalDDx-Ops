@@ -26,12 +26,15 @@ First answers in percent. Checklist and SkinCon use packed questions. The other 
 
 ### A2 · Blind audit
 
-| Model | Blind Win Rate | Clinical Score (1–5) |
-| --- | --- | --- |
-| Qwen3.5-9B | — | — |
-| MedGemma-4B | — | — |
+| Backbone | Control | Paired cases | Blind Win Rate (%) | Clinical Score (1–5) | Control score (1–5) |
+| --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B | Outcome | 1,939/1,989 | 25.37 [23.52, 27.28] | 3.23 [3.20, 3.25] | 3.13 [3.10, 3.15] |
+| Qwen3.5-9B | Occlusion | 1,920/1,989 | 42.14 [40.21, 44.11] | 3.29 [3.27, 3.31] | 3.02 [2.99, 3.05] |
+| Qwen3.5-9B | S-Only Ont | 1,922/1,989 | 13.79 [12.28, 15.35] | 3.17 [3.14, 3.19] | 3.15 [3.13, 3.18] |
+| MedGemma-4B | Outcome | — | — | — | — |
+| MedGemma-4B | Occlusion | — | — | — | — |
 
-The project lead has directly authorized external processing for TASK-018 within the cumulative CNY 280 off-peak limit. The [metric contract](../FEEDBACK/020_unified_metric_contract.md) fixes the endpoints. A separate instruction still needs to identify both final adapters before A2 can begin.
+The blinded reader is deepseek-flash. Percentages include ties in the denominator. The four rubric dimensions and both positions receive equal weight within a case. Brackets give 95% case bootstrap intervals. A dash denotes unavailable data. [Paired review, subgroup estimates and coverage](TASK-018_a2_blind_judge.md).
 
 ## Engineering log and audit appendix
 
@@ -198,3 +201,7 @@ Verified q9_cfbind_g015_v2. Cumulative coverage is 3/4 arms and 2,820/3,760 requ
 ## A5 independent replay · 2026-12-21T16:56:04Z
 
 Verified mg4_cfbind_g015_v2. Cumulative coverage is 4/4 arms and 3,760/3,760 requests. We obtained 3,639 complete five-field judgments. The 121 missing records include 5 unsettled requests. No peak admissions. A5 consumed CNY 18.22272350. All modules together have CNY 96.67729694 settled and CNY 31.94880000 reserved. See [A5 error analysis](TASK-018_a5_radar.md). No clinical leaderboard entries arise from reader opinions. A2 remains held.
+
+## A2 Part 1 · 2026-12-22T22:10:04Z
+
+Authenticated 11,934 of 11,934 scheduled requests. All order pairs were reconciled with their offline commitments. Cumulative TASK-018 settlements total CNY 144.35281532 with CNY 31.94880000 reserved, including all unresolved transmissions. No peak admissions. [Review aggregate estimates and unassessable cases](TASK-018_a2_blind_judge.md).
