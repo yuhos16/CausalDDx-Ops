@@ -121,3 +121,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## Acknowledge both adapter locks, release A2 and queue TASK-023 · 2026-12-22T20:57:29Z
 
 FEEDBACK/027 locked q9_cfbind_g045_v2 and mg4_cfbind_obs_g015_v3 and released all five paired evaluations. All seven adapter digests and their first-answer records matched. The full 53-test offline suite passed. TASK-022 continues undisturbed. TASK-023 will replicate the three streams on MedGemma with the observation prefix enabled. Cross-specialty inference remains paused. [Details](TASK-022_details.md).
+
+## Commit the MedGemma A2 frame before opening its request queue · 2026-12-22T21:00:28Z
+
+Both blind evaluation plans cover the same 1,989 cases in five panels. The 7,956 MedGemma request digests and 11,934 Qwen digests are disjoint. The MedGemma lane waits until Qwen has a signed aggregate. No request is repeated for a missing or invalid answer. [Details](TASK-022_details.md).

@@ -48,3 +48,7 @@ FEEDBACK/027 locked q9_cfbind_g045_v2 and mg4_cfbind_obs_g015_v3 and released al
 The starting ledger has CNY 96.67729694 settled, CNY 31.9488 reserved and zero A2 or peak admissions. The CPU lane will use deepseek-flash only in the permitted windows with 11,934 Qwen slots followed by 7,956 MedGemma slots. The Qwen allocation is CNY 75, the combined A2 allocation is CNY 130 under FEEDBACK/027 and the global limit remains CNY 280 including all outstanding charges. The digest list and the authorization are verified again before each part.
 
 The controller had reviewed results on the existing panels before designating the endpoints. The seed analyses are retrospective. The MedGemma fixed-input interval against Outcome includes zero for the overall estimate and both polarity slices. A positive own-diagonal contrast does not establish a positive fixed-input decoder effect.
+
+## Commit the MedGemma A2 frame before opening its request queue · 2026-12-22T21:00:28Z
+
+Both blind evaluation plans cover the same 1,989 cases in five panels. The 7,956 MedGemma request digests and 11,934 Qwen digests are disjoint. The MedGemma lane waits until Qwen has a signed aggregate. No request is repeated for a missing or invalid answer.
