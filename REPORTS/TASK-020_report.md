@@ -1077,3 +1077,7 @@ q9_outcome_acl_v2 completed verify with 14,168 rollouts in 240 immutable blocks.
 ## Seal verify for mg4_cfbind_g015_v2 · 2026-12-22T09:24:45Z
 
 mg4_cfbind_g015_v2 completed verify with 14,168 rollouts in 240 immutable blocks. The structured extractor rejected 1 rollouts. The fixed case denominators remain intact. [Details](TASK-020_details.md).
+
+## Seal verify for mg4_outcome_acl_v2 · 2026-12-22T09:34:46Z
+
+mg4_outcome_acl_v2 completed verify with 14,168 rollouts in 240 immutable blocks. The structured extractor rejected 0 rollouts. The fixed case denominators remain intact. [Details](TASK-020_details.md).

@@ -2975,3 +2975,9 @@ Plan SHA-256 84ab6e00f4f0f174d686adc4c597fe5fa2869c877f7c0cf07aa398abf1f969a4. S
 mg4_cfbind_g015_v2 completed verify with 14,168 rollouts in 240 immutable blocks. The structured extractor rejected 1 rollouts. The fixed case denominators remain intact.
 
 Plan SHA-256 84ab6e00f4f0f174d686adc4c597fe5fa2869c877f7c0cf07aa398abf1f969a4. Stage seal 165a38819879bf11635a3cda75414f9ac3eaf023aeaf84639efba059333d88b0. Worker guard f1fff6229a04a4a37620ba5fa3eaac86cae84aedf6586ba165a97b5bca37f9ad. Seal guard 339976eabefa48204a45b28a0cde3b96f7ea2ed7abf9c7480ec1ad29ba69a891. Recorded 14,167 paired contrasts and independently recomputed every blind vote before the target join.
+
+## Seal verify for mg4_outcome_acl_v2 · 2026-12-22T09:34:46Z
+
+mg4_outcome_acl_v2 completed verify with 14,168 rollouts in 240 immutable blocks. The structured extractor rejected 0 rollouts. The fixed case denominators remain intact.
+
+Plan SHA-256 84ab6e00f4f0f174d686adc4c597fe5fa2869c877f7c0cf07aa398abf1f969a4. Stage seal 30f7087b7058230f5dec534e6cce4be4d06c9b7a76599c4343cf286600907ce4. Worker guard 63c02042142638e483aee6b8e45a79d8640336096d865aef8bda0b2815dd58b7. Seal guard 028a60be0df61311edbb78d90b457d338274024cf69e35f741aec04d10468d32. Recorded 14,168 paired contrasts and independently recomputed every blind vote before the target join.
