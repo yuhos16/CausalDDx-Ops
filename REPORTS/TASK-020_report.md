@@ -13,7 +13,7 @@ Every row uses seed 2027 and 600 updates. The zero dose is the ontology-floor su
 | Qwen3.5-9B | λ=0.045 | 63.00 | 63.37 | 64.90 | 69.59 | 58.84 | 54.17 | 77.90 | 70.53 | 44.31 |
 | Qwen3.5-9B | λ=0.090 | 50.89 | 52.48 | 64.71 | 65.50 | 58.65 | 50.00 | 76.27 | 64.47 | 43.06 |
 | MedGemma-4B | λ=0.000 | 58.05 | 54.46 | 61.20 | 54.97 | 54.19 | 35.42 | 76.67 | 67.60 | 44.31 |
-| MedGemma-4B | λ=0.002 | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | λ=0.002 | 55.69 | 49.50 | 64.60 | 61.99 | 56.27 | 39.58 | 76.87 | 69.20 | 43.33 |
 | MedGemma-4B | λ=0.005 | 54.54 | 46.53 | 63.36 | 54.97 | 56.07 | 35.42 | 75.97 | 66.00 | 44.03 |
 | MedGemma-4B | λ=0.015 | 55.51 | 48.51 | 63.34 | 52.05 | 56.70 | 35.42 | 75.20 | 63.20 | 44.44 |
 
@@ -24,7 +24,7 @@ Every row uses seed 2027 and 600 updates. The zero dose is the ontology-floor su
 | Qwen3.5-9B | λ=0.045 | 59.85 | 92.35 | 62.08 | 94.11 | 64.98 | 93.35 | 28.97 | 96.83 | 88.42 | 99.64 |
 | Qwen3.5-9B | λ=0.090 | 52.99 | 93.95 | 61.83 | 93.98 | 64.56 | 93.16 | 30.16 | 96.93 | 85.71 | 99.10 |
 | MedGemma-4B | λ=0.000 | 53.53 | 92.64 | 49.82 | 89.84 | 63.30 | 93.12 | 8.72 | 77.97 | 83.87 | 99.46 |
-| MedGemma-4B | λ=0.002 | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | λ=0.002 | 56.41 | 90.22 | 52.21 | 90.50 | 61.33 | 92.01 | 11.53 | 85.06 | 85.42 | 99.28 |
 | MedGemma-4B | λ=0.005 | 53.08 | 92.30 | 58.93 | 93.31 | 62.87 | 92.84 | 22.87 | 94.99 | 83.87 | 99.46 |
 | MedGemma-4B | λ=0.015 | 52.47 | 91.92 | 56.34 | 92.30 | 63.04 | 92.79 | 15.61 | 90.54 | 85.42 | 99.28 |
 
@@ -724,3 +724,7 @@ All eight evaluation ranks are launching for medgemma_4b at the 600-update endpo
 ## Verify first answers for mg4_cfbind_g002_v2 · 2026-12-22T07:56:11Z
 
 MedGemma-4B with CausalDDx-Bounded-002-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 431 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-020_details.md).
+
+## Pair clinical outcomes for mg4_cfbind_g002_v2 · 2026-12-22T07:57:08Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 db04b850f55a8c4470388064ea82e922c9897646f42a72a69d99679d2e722e8f. [Details](TASK-020_details.md).
