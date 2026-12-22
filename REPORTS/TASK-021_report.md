@@ -305,3 +305,7 @@ Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy w
 ## Replay sampled prefixes against actual training receipts for mg4_cfbind_obs_g005_v3 · 2026-12-22T13:14:59Z
 
 A separate CPU check matched 256 queued training rollouts for mg4_cfbind_obs_g005_v3 to the next update's rank receipts across 1 saved training queues. All 102 eligible contrasts reproduced their exact masked-prefix digests. The check used 3,300 sampled observation tokens and verified the lengths of 169 gold tokens. It found zero ddx, differential or answer tags inside these observation prefixes. Every intact score agreed with its recorded anchor. Unassigned cases had neither a pair nor a prefix receipt. This audits the stored queues only. [Details](TASK-021_details.md).
+
+## mg4_cfbind_obs_g005_v3 step=91 elapsed=0.527h · 2026-12-22T13:42:44Z
+
+Verified 91 optimizer updates and 23,296 sampled responses. Mean training accuracy was 74.59%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,423,945 tokens. Mean update time was 19.48 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-021_details.md).
