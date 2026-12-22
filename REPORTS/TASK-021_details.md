@@ -154,3 +154,9 @@ Across all updates, the mean binding loss was 0.381230, mean placebo minus cited
 Run 2 is mg4_cfbind_obs_g005_v3. The first MedGemma run has 15 invalid traces, 117,130 correct responses against 120,751 for the control, and mean squared drift 15.447992624. Both training histories contain 153,600 responses. Training accuracy differs by -2.3574 percentage points. The three inclusive thresholds are 20 invalid traces, a maximum deficit of 3,840 correct answers and a drift ceiling of 0.50.
 
 The decision preceded the first new clinical evaluation. Run mg4_cfbind_obs_g045_v3 is excluded. Signed decision 50e1327cf5ac48816d8b7aba6defae1b88cb498781f68d44ce7b1294f1855c20. History digests 1fc51441ba4cede7bcee6043113d8cd7adcee611ea034741acd5bdb9d89a88da and d670a90e6d2cbfd1168fec64f3d8c5d56e7b67540e43a88a9d350a651a756c1d. Receipt digests 8b0cf45fdabac41f269fe7b925653b120a53c729b2b5e3084f9c29e15e3b4a3a and 15041379a3927a4b159f476a0a8732d668d7b503176f06cb607dec4f75c28f88.
+
+## Start mg4_cfbind_obs_g015_v3 clinical evaluation · 2026-12-22T12:56:16Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_mg4_cfbind_obs_g015_v3. Adapter SHA-256 is fddc562acd3cc2ca12a776ec9235cfd19726c861e736109f34fc4ff31ad4a18c.

@@ -258,3 +258,7 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 ## Seal the training-only MedGemma decision · 2026-12-22T12:55:53Z
 
 Run 2 is mg4_cfbind_obs_g005_v3. The first MedGemma run has 15 invalid traces, 117,130 correct responses against 120,751 for the control, and mean squared drift 15.447992624. Both training histories contain 153,600 responses. Training accuracy differs by -2.3574 percentage points. The three inclusive thresholds are 20 invalid traces, a maximum deficit of 3,840 correct answers and a drift ceiling of 0.50. [Details](TASK-021_details.md).
+
+## Start mg4_cfbind_obs_g015_v3 clinical evaluation · 2026-12-22T12:56:16Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-021_details.md).
