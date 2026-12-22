@@ -688,3 +688,7 @@ The three new, four support-only and two outcome-only policies share identical q
 ## TASK-022 inherits the archived visual protocol verifier · 2026-12-22T19:56:52Z
 
 The local candidate 548909830416d5af00c156b134fefd32ed2555de now descends directly from 15a66a09277af811635378a8bfa84d1d3c40ec7a. Only the file for checking the archived visual protocol changed from the original candidate. The two source trees for the rebased and tested versions are identical. Both input manifests were checked again. [Details](TASK-021_details.md).
+
+## Seal the pure text inversion measurements · 2026-12-22T19:59:22Z
+
+The three new policies returned 1,185 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-021_details.md).

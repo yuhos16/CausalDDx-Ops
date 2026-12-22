@@ -1678,3 +1678,17 @@ The three new, four support-only and two outcome-only policies share identical q
 The local candidate 548909830416d5af00c156b134fefd32ed2555de now descends directly from 15a66a09277af811635378a8bfa84d1d3c40ec7a. Only the file for checking the archived visual protocol changed from the original candidate. The two source trees for the rebased and tested versions are identical. Both input manifests were checked again.
 
 The four regression suites passed 1,905, 1,904, 1,904 and 1,904 tests. All 38 focused checks passed. The isolated controller accepted the three launches in order. Replay confirmed 790 reference answers, 1,580 intervention records and 32 shards. TASK-022 remains pending until TASK-021 closes and both repositories are checked again.
+
+## Seal the pure text inversion measurements · 2026-12-22T19:59:22Z
+
+The three new policies returned 1,185 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers.
+
+| Policy | Eligible | Ineligible |
+| --- | ---: | ---: |
+| mg4_cfbind_obs_g005_v3 | 395 | 0 |
+| mg4_cfbind_obs_g015_v3 | 395 | 0 |
+| q9_cfbind_obs_g045_v3 | 395 | 0 |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| text.json | 39cbdb25a7bc73bdcb548c8fe78bec03037d8c245244584517180534311e11e1 |
