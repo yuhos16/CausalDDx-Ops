@@ -114,3 +114,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## Verified A2 inputs offline and checked the TASK-022 training streams · 2026-12-22T10:12:04Z
 
 A2 remains held. The offline manifest commits to all 11,934 Qwen requests over 1,989 cases in both presentation orders. Rebuilding every message produced the same manifest SHA-256 \`873ae23bc1d139305a32cc290cf003802be030d04428c5b8509006ed772a4c8c\`. All 42 local budget, release, time-window and payload checks passed. No A2 calls were sent. [Details](TASK-021_details.md).
+
+## TASK-022 handoff passes the isolated training and evaluation checks · 2026-12-22T10:20:12Z
+
+The isolated Python candidate f113a2472f1a551db34874f27de04384769c7469 is queued locally. Production stays at ce13840b9536e687193fd34367405a42f9535389 throughout TASK-021. The controller will receive the candidate after TASK-021 completion and another instruction check. [Details](TASK-021_details.md).
