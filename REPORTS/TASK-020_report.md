@@ -523,3 +523,7 @@ The signed queue keeps TASK-020 active until the end of Part D. The local TASK-0
 A CPU replay covered 3,840 training rollouts with 6,429 extracted observations. Each constructed context retained its original sampled prefix through the final closed observation and masked everything through the answer opener. Negative tests include leaked ddx, differential and answer tags, mismatched evidence and token boundaries, and a one-bit change to each receipt statistic. Both branches reproduced six historical mappings, 2,370 first answers and 4,740 intervention records in 96 shards per replay.
 
 The candidate remains separate from the live run. Promotion is conditional on complete signed TASK-020 receipts, another controller sync, unchanged study instructions and a fresh CPU regression. No TASK-021 GPU launch or external blind judgment has occurred.
+
+## q9_cfbind_g090_v2 step=600 elapsed=2.567h · 2026-12-22T04:30:12Z
+
+Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 79.09%, with 7 invalid traces and 0 at the token limit. The ranks generated 9,193,690 tokens. Mean update time was 15.04 seconds. Highest policy allocation was 42.60 GiB. Status COMPLETED. [Details](TASK-020_details.md).
