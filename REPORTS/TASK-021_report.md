@@ -14,6 +14,7 @@ Direct uses the original question and answer prefix. Obs adds the sampled observ
 | MedGemma-4B | S-only ontology | 58.05 | 54.46 | 61.20 | 54.97 | 54.19 | 35.42 | 76.67 | 67.60 | 44.31 |
 | MedGemma-4B | Direct 0.015 | 55.51 | 48.51 | 63.34 | 52.05 | 56.70 | 35.42 | 75.20 | 63.20 | 44.44 |
 | MedGemma-4B | Obs 0.015 | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | Obs 0.005 | — | — | — | — | — | — | — | — | — |
 
 | Model | Policy | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -23,6 +24,7 @@ Direct uses the original question and answer prefix. Obs adds the sampled observ
 | MedGemma-4B | S-only ontology | 53.53 | 92.64 | 49.82 | 89.84 | 63.30 | 93.12 | 8.72 | 77.97 | 83.87 | 99.46 |
 | MedGemma-4B | Direct 0.015 | 52.47 | 91.92 | 56.34 | 92.30 | 63.04 | 92.79 | 15.61 | 90.54 | 85.42 | 99.28 |
 | MedGemma-4B | Obs 0.015 | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | Obs 0.005 | — | — | — | — | — | — | — | — | — | — |
 
 ### Faithfulness and polarity
 
@@ -36,6 +38,7 @@ FActScore and CoT Flip Rate are percentages. Text flips use all eligible text ed
 | MedGemma-4B | S-only ontology | 84.89 | 88.82 | 64.58 | 35.70 [31.14, 40.25] (n=395) | 36.08 [31.70, 40.72] (n=388) | 14.29 [0.00, 42.86] (n=7) | -1.92 [-3.89, 0.02] (n=265) | -1.83 [-4.11, 0.48] (n=222) | -0.27 [-0.84, 0.02] (n=4) | — | — |
 | MedGemma-4B | Direct 0.015 | 83.29 | 88.49 | 58.13 | 0.00 [0.00, 0.00] (n=395) | 0.00 [0.00, 0.00] (n=383) | 0.00 [0.00, 0.00] (n=12) | 0.48 [-1.54, 2.49] (n=257) | 0.96 [-1.38, 3.23] (n=213) | -0.11 [-0.46, 0.13] (n=7) | — | — |
 | MedGemma-4B | Obs 0.015 | — | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | Obs 0.005 | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Engineering log and audit appendix
 
@@ -251,3 +254,7 @@ Verified 576 optimizer updates and 147,456 sampled responses. Mean training accu
 ## mg4_cfbind_obs_g015_v3 step=600 elapsed=3.280h · 2026-12-22T12:55:35Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 76.26%, with 15 invalid traces and 0 at the token limit. The ranks generated 9,486,895 tokens. Mean update time was 19.44 seconds. Highest policy allocation was 32.65 GiB. Status COMPLETED. [Details](TASK-021_details.md).
+
+## Seal the training-only MedGemma decision · 2026-12-22T12:55:53Z
+
+Run 2 is mg4_cfbind_obs_g005_v3. The first MedGemma run has 15 invalid traces, 117,130 correct responses against 120,751 for the control, and mean squared drift 15.447992624. Both training histories contain 153,600 responses. Training accuracy differs by -2.3574 percentage points. The three inclusive thresholds are 20 invalid traces, a maximum deficit of 3,840 correct answers and a drift ceiling of 0.50. [Details](TASK-021_details.md).

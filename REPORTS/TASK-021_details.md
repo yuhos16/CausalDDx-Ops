@@ -148,3 +148,9 @@ Reassembled 59,604,992 FP32 master entries across four partitions and verified t
 The independent receipt calculation verified 261,112 directed observations, 89 duplicate penalties, 9,017 attenuated responses and 64,407 cited and placebo comparisons. Positive unscaled contrasts occurred on 5,424 responses. Training accessed no validation loader.
 
 Across all updates, the mean binding loss was 0.381230, mean placebo minus cited log probability -0.064678, active fraction 0.930747, and mean squared placebo drift 15.447993. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 64,407 eligible pairs carried an observation prefix receipt. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+## Seal the training-only MedGemma decision · 2026-12-22T12:55:53Z
+
+Run 2 is mg4_cfbind_obs_g005_v3. The first MedGemma run has 15 invalid traces, 117,130 correct responses against 120,751 for the control, and mean squared drift 15.447992624. Both training histories contain 153,600 responses. Training accuracy differs by -2.3574 percentage points. The three inclusive thresholds are 20 invalid traces, a maximum deficit of 3,840 correct answers and a drift ceiling of 0.50.
+
+The decision preceded the first new clinical evaluation. Run mg4_cfbind_obs_g045_v3 is excluded. Signed decision 50e1327cf5ac48816d8b7aba6defae1b88cb498781f68d44ce7b1294f1855c20. History digests 1fc51441ba4cede7bcee6043113d8cd7adcee611ea034741acd5bdb9d89a88da and d670a90e6d2cbfd1168fec64f3d8c5d56e7b67540e43a88a9d350a651a756c1d. Receipt digests 8b0cf45fdabac41f269fe7b925653b120a53c729b2b5e3084f9c29e15e3b4a3a and 15041379a3927a4b159f476a0a8732d668d7b503176f06cb607dec4f75c28f88.
