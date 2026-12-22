@@ -488,3 +488,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## q9_cfbind_g090_v2 step=400 elapsed=1.744h · 2026-12-22T03:40:49Z
 
 Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 79.07%, with 6 invalid traces and 0 at the token limit. The ranks generated 6,126,600 tokens. Mean update time was 15.17 seconds. Highest policy allocation was 42.59 GiB. Status RUNNING. [Details](TASK-020_details.md).
+
+## FEEDBACK/025 received and TASK-021 queued · 2026-12-22T03:59:47Z
+
+TASK-020 continues through Part D with its original settings. Subject to updated guidance, the next study tests whether conditioning the binding loss on the exact observation prefix restores sensitivity to edits. The previous results motivate this hypothesis but do not establish the mechanism. The second MedGemma dose depends exclusively on signed training counts and placebo drift. All clinical outcomes remain sealed for decisions. A2 requires explicit authorization and both adapter locks. Cross-department inference and additional seeds remain on hold.
