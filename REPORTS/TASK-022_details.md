@@ -40,3 +40,11 @@ Reassembled 58,195,968 FP32 master entries across four partitions and verified t
 The independent receipt calculation verified 46,919 directed observations, 5 repeated observations, 0 attenuated responses and 12,584 cited and placebo comparisons. Positive unscaled contrasts occurred on 11,276 responses. Training accessed no validation loader.
 
 Across all updates, the mean binding loss was 0.113408, mean placebo minus cited log probability 1.786977, active fraction 0.300865, and mean squared placebo drift 0.055956. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 12,584 eligible pairs used the direct prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+## Acknowledge both adapter locks, release A2 and queue TASK-023 · 2026-12-22T20:57:29Z
+
+FEEDBACK/027 locked q9_cfbind_g045_v2 and mg4_cfbind_obs_g015_v3 and released all five paired evaluations. All seven adapter digests and their first-answer records matched. The full 53-test offline suite passed. TASK-022 continues undisturbed. TASK-023 will replicate the three streams on MedGemma with the observation prefix enabled. Cross-specialty inference remains paused.
+
+The starting ledger has CNY 96.67729694 settled, CNY 31.9488 reserved and zero A2 or peak admissions. The CPU lane will use deepseek-flash only in the permitted windows with 11,934 Qwen slots followed by 7,956 MedGemma slots. The Qwen allocation is CNY 75, the combined A2 allocation is CNY 130 under FEEDBACK/027 and the global limit remains CNY 280 including all outstanding charges. The digest list and the authorization are verified again before each part.
+
+The controller had reviewed results on the existing panels before designating the endpoints. The seed analyses are retrospective. The MedGemma fixed-input interval against Outcome includes zero for the overall estimate and both polarity slices. A positive own-diagonal contrast does not establish a positive fixed-input decoder effect.
