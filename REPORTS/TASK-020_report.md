@@ -527,3 +527,7 @@ The candidate remains separate from the live run. Promotion is conditional on co
 ## q9_cfbind_g090_v2 step=600 elapsed=2.567h · 2026-12-22T04:30:12Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 79.09%, with 7 invalid traces and 0 at the token limit. The ranks generated 9,193,690 tokens. Mean update time was 15.04 seconds. Highest policy allocation was 42.60 GiB. Status COMPLETED. [Details](TASK-020_details.md).
+
+## Start q9_cfbind_g090_v2 clinical evaluation · 2026-12-22T04:30:31Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-020_details.md).
