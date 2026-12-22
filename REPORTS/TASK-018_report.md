@@ -31,8 +31,8 @@ First answers in percent. Checklist and SkinCon use packed questions. The other 
 | Qwen3.5-9B | Outcome | 1,939/1,989 | 25.37 [23.52, 27.28] | 3.23 [3.20, 3.25] | 3.13 [3.10, 3.15] |
 | Qwen3.5-9B | Occlusion | 1,920/1,989 | 42.14 [40.21, 44.11] | 3.29 [3.27, 3.31] | 3.02 [2.99, 3.05] |
 | Qwen3.5-9B | S-Only Ont | 1,922/1,989 | 13.79 [12.28, 15.35] | 3.17 [3.14, 3.19] | 3.15 [3.13, 3.18] |
-| MedGemma-4B | Outcome | — | — | — | — |
-| MedGemma-4B | Occlusion | — | — | — | — |
+| MedGemma-4B | Outcome | 1,914/1,989 | 26.18 [24.35, 28.06] | 3.14 [3.11, 3.17] | 3.11 [3.08, 3.13] |
+| MedGemma-4B | Occlusion | 1,850/1,989 | 70.16 [68.27, 72.05] | 3.29 [3.26, 3.31] | 2.26 [2.23, 2.29] |
 
 The blinded reader is deepseek-flash. Percentages include ties in the denominator. The four rubric dimensions and both positions receive equal weight within a case. Brackets give 95% case bootstrap intervals. A dash denotes unavailable data. [Paired review, subgroup estimates and coverage](TASK-018_a2_blind_judge.md).
 
@@ -205,3 +205,7 @@ Verified mg4_cfbind_g015_v2. Cumulative coverage is 4/4 arms and 3,760/3,760 req
 ## A2 Part 1 · 2026-12-22T22:10:04Z
 
 Authenticated 11,934 of 11,934 scheduled requests. All order pairs were reconciled with their offline commitments. Cumulative TASK-018 settlements total CNY 144.35281532 with CNY 31.94880000 reserved, including all unresolved transmissions. No peak admissions. [Review aggregate estimates and unassessable cases](TASK-018_a2_blind_judge.md).
+
+## A2 Part 2 · 2026-12-22T23:16:29Z
+
+Authenticated 7,956 of 7,956 scheduled requests. All order pairs were reconciled with their offline commitments. Cumulative TASK-018 settlements total CNY 188.48080260 with CNY 31.94880000 reserved, including all unresolved transmissions. No peak admissions. [Review aggregate estimates and unassessable cases](TASK-018_a2_blind_judge.md).

@@ -9,8 +9,8 @@
 | Qwen3.5-9B | Outcome | 1,939/1,989 | 25.37 [23.52, 27.28] | 3.23 [3.20, 3.25] | 3.13 [3.10, 3.15] |
 | Qwen3.5-9B | Occlusion | 1,920/1,989 | 42.14 [40.21, 44.11] | 3.29 [3.27, 3.31] | 3.02 [2.99, 3.05] |
 | Qwen3.5-9B | S-Only Ont | 1,922/1,989 | 13.79 [12.28, 15.35] | 3.17 [3.14, 3.19] | 3.15 [3.13, 3.18] |
-| MedGemma-4B | Outcome | — | — | — | — |
-| MedGemma-4B | Occlusion | — | — | — | — |
+| MedGemma-4B | Outcome | 1,914/1,989 | 26.18 [24.35, 28.06] | 3.14 [3.11, 3.17] | 3.11 [3.08, 3.13] |
+| MedGemma-4B | Occlusion | 1,850/1,989 | 70.16 [68.27, 72.05] | 3.29 [3.26, 3.31] | 2.26 [2.23, 2.29] |
 
 The blinded reader is deepseek-flash. Percentages include ties in the denominator. The four rubric dimensions and both positions receive equal weight within a case. Brackets give 95% case bootstrap intervals. A dash denotes unavailable data. [Paired review, subgroup estimates and coverage](TASK-018_a2_blind_judge.md).
 
@@ -43,6 +43,20 @@ For each comparison the pooled analysis weights each complete case equally. With
 | Qwen3.5-9B | S-Only Ont | IU-Xray | 330/338 | 0.00 [0.00, 0.00] | 3.68 [3.62, 3.74] | 3.69 [3.63, 3.75] | -0.01 [-0.02, 0.00] |
 | Qwen3.5-9B | S-Only Ont | SkinCon | 294/300 | 28.23 [23.13, 33.67] | 3.06 [3.02, 3.10] | 3.00 [2.96, 3.04] | 0.05 [0.02, 0.09] |
 | Qwen3.5-9B | S-Only Ont | Fitzpatrick17k | 289/300 | 14.53 [10.73, 18.69] | 3.03 [2.95, 3.11] | 3.03 [2.95, 3.11] | 0.01 [-0.04, 0.05] |
+| MedGemma-4B | Outcome | All | 1914/1989 | 26.18 [24.35, 28.06] | 3.14 [3.11, 3.17] | 3.11 [3.08, 3.13] | 0.04 [0.01, 0.06] |
+| MedGemma-4B | Outcome | Derm7pt | 371/395 | 34.77 [29.92, 39.62] | 3.15 [3.07, 3.24] | 3.00 [2.91, 3.08] | 0.15 [0.08, 0.23] |
+| MedGemma-4B | Outcome | DDI | 638/656 | 33.86 [30.25, 37.46] | 2.98 [2.94, 3.03] | 2.91 [2.86, 2.96] | 0.07 [0.02, 0.12] |
+| MedGemma-4B | Outcome | DDI V–VI | 201/207 | 25.37 [19.40, 31.34] | 2.90 [2.81, 2.98] | 2.98 [2.90, 3.07] | -0.09 [-0.18, 0.01] |
+| MedGemma-4B | Outcome | IU-Xray | 331/338 | 0.00 [0.00, 0.00] | 3.69 [3.63, 3.75] | 3.70 [3.64, 3.75] | -0.01 [-0.03, 0.00] |
+| MedGemma-4B | Outcome | SkinCon | 282/300 | 15.96 [11.70, 20.21] | 2.93 [2.88, 2.98] | 3.12 [3.07, 3.16] | -0.19 [-0.25, -0.13] |
+| MedGemma-4B | Outcome | Fitzpatrick17k | 292/300 | 38.01 [32.53, 43.49] | 3.07 [2.99, 3.14] | 2.98 [2.90, 3.06] | 0.08 [0.00, 0.16] |
+| MedGemma-4B | Occlusion | All | 1850/1989 | 70.16 [68.27, 72.05] | 3.29 [3.26, 3.31] | 2.26 [2.23, 2.29] | 1.02 [0.99, 1.06] |
+| MedGemma-4B | Occlusion | Derm7pt | 362/395 | 72.93 [68.23, 77.62] | 3.21 [3.13, 3.29] | 2.43 [2.36, 2.50] | 0.78 [0.69, 0.87] |
+| MedGemma-4B | Occlusion | DDI | 634/656 | 53.94 [50.00, 57.73] | 2.88 [2.84, 2.92] | 2.54 [2.48, 2.60] | 0.34 [0.27, 0.41] |
+| MedGemma-4B | Occlusion | DDI V–VI | 199/207 | 49.25 [42.21, 56.28] | 2.80 [2.72, 2.87] | 2.55 [2.45, 2.65] | 0.24 [0.13, 0.36] |
+| MedGemma-4B | Occlusion | IU-Xray | 338/338 | 97.63 [95.86, 99.11] | 4.26 [4.21, 4.32] | 1.70 [1.64, 1.76] | 2.56 [2.48, 2.65] |
+| MedGemma-4B | Occlusion | SkinCon | 223/300 | 98.65 [96.86, 100.00] | 3.52 [3.47, 3.57] | 1.40 [1.36, 1.45] | 2.12 [2.06, 2.18] |
+| MedGemma-4B | Occlusion | Fitzpatrick17k | 293/300 | 48.46 [42.66, 54.27] | 2.95 [2.88, 3.03] | 2.75 [2.65, 2.84] | 0.21 [0.10, 0.31] |
 
 ## Order agreement and incomplete pairs
 
@@ -71,6 +85,20 @@ Disagreements include a tie paired with a directional vote. The win bounds assig
 | Qwen3.5-9B | S-Only Ont | IU-Xray | 0 | 329 | 1 | 1 | 8 | [0.00, 2.37] | 3 | 1 | 656 |
 | Qwen3.5-9B | S-Only Ont | SkinCon | 83 | 173 | 38 | 39 | 6 | [27.67, 29.67] | 148 | 159 | 281 |
 | Qwen3.5-9B | S-Only Ont | Fitzpatrick17k | 42 | 220 | 27 | 17 | 11 | [14.00, 17.67] | 84 | 77 | 417 |
+| MedGemma-4B | Outcome | All | 501 | 1053 | 360 | 328 | 75 | [25.19, 28.96] | 1085 | 1083 | 1660 |
+| MedGemma-4B | Outcome | Derm7pt | 129 | 176 | 66 | 79 | 24 | [32.66, 38.73] | 210 | 280 | 252 |
+| MedGemma-4B | Outcome | DDI | 216 | 277 | 145 | 155 | 18 | [32.93, 35.67] | 505 | 427 | 344 |
+| MedGemma-4B | Outcome | DDI V–VI | 51 | 90 | 60 | 56 | 6 | [24.64, 27.54] | 166 | 136 | 100 |
+| MedGemma-4B | Outcome | IU-Xray | 0 | 330 | 1 | 1 | 7 | [0.00, 2.07] | 1 | 3 | 658 |
+| MedGemma-4B | Outcome | SkinCon | 45 | 158 | 79 | 30 | 18 | [15.00, 21.00] | 132 | 166 | 266 |
+| MedGemma-4B | Outcome | Fitzpatrick17k | 111 | 112 | 69 | 63 | 8 | [37.00, 39.67] | 237 | 207 | 140 |
+| MedGemma-4B | Occlusion | All | 1298 | 239 | 313 | 223 | 139 | [65.26, 72.25] | 1880 | 1743 | 77 |
+| MedGemma-4B | Occlusion | Derm7pt | 264 | 41 | 57 | 40 | 33 | [66.84, 75.19] | 340 | 380 | 4 |
+| MedGemma-4B | Occlusion | DDI | 342 | 130 | 162 | 128 | 22 | [52.13, 55.49] | 684 | 553 | 31 |
+| MedGemma-4B | Occlusion | DDI V–VI | 98 | 51 | 50 | 50 | 8 | [47.34, 51.21] | 219 | 171 | 8 |
+| MedGemma-4B | Occlusion | IU-Xray | 330 | 7 | 1 | 1 | 0 | [97.63, 97.63] | 333 | 331 | 12 |
+| MedGemma-4B | Occlusion | SkinCon | 220 | 3 | 0 | 3 | 77 | [73.33, 99.00] | 226 | 220 | 0 |
+| MedGemma-4B | Occlusion | Fitzpatrick17k | 142 | 58 | 93 | 51 | 7 | [47.33, 49.67] | 297 | 259 | 30 |
 
 ## Rubrics on the 1–5 scale
 
@@ -120,6 +148,34 @@ Each entry averages both orientations within a case before aggregation. Higher s
 | Qwen3.5-9B | S-Only Ont | SkinCon | Control | 3.16 [3.11, 3.22] | 2.71 [2.66, 2.75] | 2.86 [2.81, 2.90] | 3.28 [3.23, 3.33] |
 | Qwen3.5-9B | S-Only Ont | Fitzpatrick17k | CausalDDx | 3.36 [3.28, 3.44] | 2.43 [2.36, 2.49] | 2.95 [2.86, 3.05] | 3.40 [3.28, 3.51] |
 | Qwen3.5-9B | S-Only Ont | Fitzpatrick17k | Control | 3.32 [3.24, 3.40] | 2.43 [2.36, 2.49] | 2.93 [2.83, 3.02] | 3.44 [3.33, 3.54] |
+| MedGemma-4B | Outcome | All | CausalDDx | 3.38 [3.35, 3.41] | 2.73 [2.71, 2.76] | 3.04 [3.01, 3.07] | 3.41 [3.37, 3.45] |
+| MedGemma-4B | Outcome | All | Control | 3.29 [3.26, 3.32] | 2.70 [2.67, 2.72] | 3.02 [2.99, 3.06] | 3.42 [3.38, 3.46] |
+| MedGemma-4B | Outcome | Derm7pt | CausalDDx | 3.25 [3.16, 3.33] | 3.18 [3.11, 3.25] | 2.89 [2.79, 2.99] | 3.28 [3.17, 3.40] |
+| MedGemma-4B | Outcome | Derm7pt | Control | 3.01 [2.93, 3.09] | 2.96 [2.89, 3.02] | 2.83 [2.74, 2.92] | 3.20 [3.08, 3.32] |
+| MedGemma-4B | Outcome | DDI | CausalDDx | 3.36 [3.30, 3.41] | 2.39 [2.35, 2.43] | 2.94 [2.88, 2.99] | 3.25 [3.18, 3.32] |
+| MedGemma-4B | Outcome | DDI | Control | 3.20 [3.14, 3.26] | 2.36 [2.32, 2.40] | 2.84 [2.78, 2.90] | 3.25 [3.18, 3.32] |
+| MedGemma-4B | Outcome | DDI V–VI | CausalDDx | 3.25 [3.15, 3.35] | 2.38 [2.31, 2.45] | 2.86 [2.76, 2.96] | 3.10 [2.98, 3.23] |
+| MedGemma-4B | Outcome | DDI V–VI | Control | 3.37 [3.26, 3.47] | 2.38 [2.31, 2.45] | 2.93 [2.83, 3.04] | 3.25 [3.13, 3.38] |
+| MedGemma-4B | Outcome | IU-Xray | CausalDDx | 3.74 [3.68, 3.81] | 3.26 [3.20, 3.31] | 3.72 [3.65, 3.79] | 4.03 [3.97, 4.09] |
+| MedGemma-4B | Outcome | IU-Xray | Control | 3.76 [3.69, 3.82] | 3.26 [3.21, 3.32] | 3.73 [3.66, 3.80] | 4.04 [3.97, 4.10] |
+| MedGemma-4B | Outcome | SkinCon | CausalDDx | 3.11 [3.03, 3.18] | 2.66 [2.61, 2.71] | 2.74 [2.68, 2.81] | 3.20 [3.15, 3.26] |
+| MedGemma-4B | Outcome | SkinCon | Control | 3.30 [3.23, 3.36] | 2.79 [2.75, 2.83] | 3.02 [2.96, 3.07] | 3.37 [3.32, 3.42] |
+| MedGemma-4B | Outcome | Fitzpatrick17k | CausalDDx | 3.48 [3.40, 3.56] | 2.37 [2.31, 2.43] | 2.98 [2.88, 3.08] | 3.43 [3.31, 3.55] |
+| MedGemma-4B | Outcome | Fitzpatrick17k | Control | 3.29 [3.20, 3.37] | 2.36 [2.30, 2.42] | 2.88 [2.78, 2.98] | 3.40 [3.28, 3.52] |
+| MedGemma-4B | Occlusion | All | CausalDDx | 3.50 [3.47, 3.53] | 2.86 [2.83, 2.88] | 3.19 [3.16, 3.22] | 3.59 [3.55, 3.63] |
+| MedGemma-4B | Occlusion | All | Control | 2.23 [2.19, 2.27] | 1.83 [1.81, 1.86] | 2.23 [2.20, 2.27] | 2.75 [2.71, 2.79] |
+| MedGemma-4B | Occlusion | Derm7pt | CausalDDx | 3.26 [3.18, 3.34] | 3.27 [3.19, 3.35] | 2.93 [2.84, 3.02] | 3.37 [3.27, 3.48] |
+| MedGemma-4B | Occlusion | Derm7pt | Control | 2.52 [2.45, 2.60] | 1.93 [1.87, 1.98] | 2.41 [2.32, 2.49] | 2.86 [2.75, 2.97] |
+| MedGemma-4B | Occlusion | DDI | CausalDDx | 3.18 [3.13, 3.23] | 2.25 [2.21, 2.28] | 2.80 [2.75, 2.85] | 3.29 [3.22, 3.35] |
+| MedGemma-4B | Occlusion | DDI | Control | 2.50 [2.42, 2.58] | 2.07 [2.03, 2.11] | 2.60 [2.53, 2.67] | 3.00 [2.92, 3.07] |
+| MedGemma-4B | Occlusion | DDI V–VI | CausalDDx | 3.11 [3.02, 3.21] | 2.19 [2.12, 2.26] | 2.75 [2.65, 2.84] | 3.13 [3.02, 3.24] |
+| MedGemma-4B | Occlusion | DDI V–VI | Control | 2.62 [2.49, 2.76] | 2.06 [1.98, 2.13] | 2.63 [2.51, 2.75] | 2.89 [2.77, 3.02] |
+| MedGemma-4B | Occlusion | IU-Xray | CausalDDx | 4.39 [4.33, 4.45] | 3.81 [3.74, 3.88] | 4.34 [4.29, 4.40] | 4.51 [4.46, 4.57] |
+| MedGemma-4B | Occlusion | IU-Xray | Control | 1.60 [1.54, 1.66] | 1.36 [1.31, 1.42] | 1.53 [1.47, 1.59] | 2.31 [2.24, 2.38] |
+| MedGemma-4B | Occlusion | SkinCon | CausalDDx | 3.71 [3.65, 3.77] | 3.20 [3.14, 3.26] | 3.49 [3.43, 3.55] | 3.67 [3.61, 3.73] |
+| MedGemma-4B | Occlusion | SkinCon | Control | 1.28 [1.24, 1.33] | 1.23 [1.19, 1.27] | 1.27 [1.23, 1.32] | 1.82 [1.75, 1.89] |
+| MedGemma-4B | Occlusion | Fitzpatrick17k | CausalDDx | 3.30 [3.22, 3.38] | 2.31 [2.25, 2.37] | 2.80 [2.71, 2.89] | 3.39 [3.28, 3.51] |
+| MedGemma-4B | Occlusion | Fitzpatrick17k | Control | 2.74 [2.62, 2.86] | 2.20 [2.14, 2.26] | 2.76 [2.66, 2.88] | 3.28 [3.16, 3.40] |
 
 ## Frame and audit
 
@@ -130,7 +186,9 @@ Invalid settled responses and unsettled transmissions are counted separately. No
 | Backbone | Status | Admitted | Valid | Invalid | Unsettled | Unsent | Settled CNY | Reserved CNY |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Qwen3.5-9B | COMPLETED | 11934 | 11745 | 189 | 0 | 0 | 47.67551838 | 0.00000000 |
+| MedGemma-4B | COMPLETED | 7956 | 7728 | 228 | 0 | 0 | 44.12798728 | 0.00000000 |
 
 | Backbone | Policy | Offline plan SHA-256 | Replay SHA-256 | Ledger prefix SHA-256 |
 | --- | --- | --- | --- | --- |
 | Qwen3.5-9B | q9_cfbind_g045_v2 | 873ae23bc1d139305a32cc290cf003802be030d04428c5b8509006ed772a4c8c | ebd490dc286b680e3f6a3ae863ae19a6760330eaef54c45828ec7393aa2ca923 | 165efd596c4f25649679251709cadc4710c21ae2ae8db5fbf546f2780d84de4b |
+| MedGemma-4B | mg4_cfbind_obs_g015_v3 | 59dc7959993cd29d6565b90d45a3e0a6eb88a01fba01b5641fa4dc37bfaca2da | 061114bbc27382f878b390db43825069431cd37531631df81411624715241652 | 198c782693239254244f388a1edbc9842b3cc61c0be5711197704173f9c68a1d |
