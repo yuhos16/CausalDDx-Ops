@@ -392,3 +392,7 @@ The 70-hour guard registered q9_cfbind_g090_v2 at 2026-12-22T01:55:25.246120+00:
 ## Pair clinical outcomes for mg4_cfbind_g005_v2 · 2026-12-22T01:56:03Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 7e8d4762dbddb83a94fc8b12b6307ba970f391c7709591909ca290df6b613fa6. [Details](TASK-020_details.md).
+
+## q9_cfbind_g090_v2 step=3 elapsed=0.073h · 2026-12-22T02:00:32Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.25%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,467 tokens. Mean update time was 18.37 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-020_details.md).
