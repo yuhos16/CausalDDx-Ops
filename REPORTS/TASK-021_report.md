@@ -459,3 +459,7 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 ## Start mg4_cfbind_obs_g005_v3 clinical evaluation · 2026-12-22T16:29:24Z
 
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-021_details.md).
+
+## Replay sampled prefixes against actual training receipts for mg4_cfbind_obs_g005_v3 · 2026-12-22T16:29:37Z
+
+A separate CPU check matched 2,304 queued training rollouts for mg4_cfbind_obs_g005_v3 to the next update's rank receipts across 9 saved training queues. All 988 eligible contrasts reproduced their exact masked-prefix digests. The check used 31,142 sampled observation tokens and verified the lengths of 1,826 gold tokens. It found zero ddx, differential or answer tags inside these observation prefixes. Every intact score agreed with its recorded anchor. Unassigned cases had neither a pair nor a prefix receipt. This audits the stored queues only. [Details](TASK-021_details.md).
