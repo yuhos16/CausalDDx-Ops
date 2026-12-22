@@ -79,3 +79,11 @@ Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy w
 ## Replay sampled prefixes against actual training receipts for mg4_cfbind_obs_g015_v3 · 2026-12-22T09:43:04Z
 
 A separate CPU check matched 256 queued training rollouts for mg4_cfbind_obs_g015_v3 to the next update's rank receipts across 1 saved training queues. All 101 eligible contrasts reproduced their exact masked-prefix digests. The check used 3,280 sampled observation tokens and verified the lengths of 167 gold tokens. It found zero ddx, differential or answer tags inside these observation prefixes. Every intact score agreed with its recorded anchor. Unassigned cases had neither a pair nor a prefix receipt. This audits the stored queues only. [Details](TASK-021_details.md).
+
+## FEEDBACK/026 locks Qwen and queues TASK-022 · 2026-12-22T09:57:46Z
+
+The four named Qwen adapter digests match the step-600 files. The controller locked q9_cfbind_g045_v2 after reviewing the reported outcomes. The same clinical panels are retrospective for this choice. Additional seeds quantify training variability. They cannot provide independent confirmation on an untouched cohort. Local execution uses frozen settings and only training receipts for the pending MedGemma decision.
+
+TASK-021 continues unchanged. TASK-022 will test the process ablation at seed 2027 and replicate direct binding at seeds 2028 and 2029 after the complete crossover. No further CVC-TTS runs are scheduled. The sealed K=8 analysis remains available for the appendix. Transfer remains paused.
+
+The controller approved the Qwen portion of A2. The user requires both final adapters to be explicitly locked before any A2 call. MedGemma remains undecided. Qwen preparation is offline pending the second lock or a direct user exception. No A2 requests have been sent.
