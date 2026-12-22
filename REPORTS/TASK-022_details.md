@@ -120,3 +120,9 @@ Across all updates, the mean binding loss was 0.117432, mean placebo minus cited
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_q9_cfbind_noproc_g045_v2. Adapter SHA-256 is b7b028411429505935550c35c1b51a9be23b33c6130c8d6a5765075f96929691.
+
+## Start q9_cfbind_noproc_g045_v2 clinical evaluation · 2026-12-22T23:07:29Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_q9_cfbind_noproc_g045_v2. Adapter SHA-256 is b7b028411429505935550c35c1b51a9be23b33c6130c8d6a5765075f96929691.
