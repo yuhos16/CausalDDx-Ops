@@ -566,3 +566,22 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## mg4_cfbind_g002_v2 step=3 elapsed=0.050h · 2026-12-22T04:48:01Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.04%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,594 tokens. Mean update time was 20.16 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-020_details.md).
+
+## Runtime checkpoint · 2026-12-22T05:07:46Z
+
+Active job mg4_cfbind_g002_v2, last verified step 3. Supervisor {'pid': 75723, 'alive': True}, idle guard PID 22760 (dormant), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3599.4 | 46.34 | 172.4 |
+| 1 | 3599.4 | 46.95 | 148.2 |
+| 2 | 3599.4 | 47.19 | 144.1 |
+| 3 | 3599.4 | 46.69 | 173.4 |
+| 4 | 3599.4 | 83.99 | 147.1 |
+| 5 | 3599.4 | 85.96 | 155.4 |
+| 6 | 3599.4 | 85.16 | 147.1 |
+| 7 | 3599.4 | 85.38 | 144.1 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 126531, 'alive': False, 'module': 'A5', 'status': 'COMPLETED', 'signed_cases': 3760}. Ledger through 2026-12-22T00:55:37.988328+08:00 has 22,528 settlements across modules, CNY 96.67729694 settled and CNY 31.94880000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. Live training log through step 72. Only audited snapshots are eligible for resume. A5 admitted 3,760/3,760 cases, including any unsettled requests. Full independent replay covers 3,760 cases. A5 settlements total CNY 18.22272350.
