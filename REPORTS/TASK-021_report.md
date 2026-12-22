@@ -591,3 +591,22 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## q9_cfbind_obs_g045_v3 step=400 elapsed=1.909h · 2026-12-22T18:39:02Z
 
 Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 79.19%, with 5 invalid traces and 0 at the token limit. The ranks generated 6,120,986 tokens. Mean update time was 16.81 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-021_details.md).
+
+## Runtime checkpoint · 2026-12-22T18:48:01Z
+
+Active job q9_cfbind_obs_g045_v3, last verified step 400. Supervisor {'pid': 75723, 'alive': True}, idle guard PID 22760 (dormant), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3599.7 | 42.38 | 13.0 |
+| 1 | 3599.7 | 44.05 | 12.0 |
+| 2 | 3599.7 | 43.96 | 13.0 |
+| 3 | 3599.7 | 43.28 | 13.0 |
+| 4 | 3599.7 | 95.69 | 3.0 |
+| 5 | 3599.7 | 96.51 | 4.0 |
+| 6 | 3599.7 | 96.56 | 3.0 |
+| 7 | 3599.7 | 95.95 | 3.0 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 126531, 'alive': False, 'module': 'A5', 'status': 'COMPLETED', 'signed_cases': 3760}. Ledger through 2026-12-22T00:55:37.988328+08:00 has 22,528 settlements across modules, CNY 96.67729694 settled and CNY 31.94880000 reserved. No peak admissions. A2 Part 1 HELD, Part 2 HELD. A2 admissions 0, settled CNY 0.00000000, reserved CNY 0.00000000. No clinical rows are inferred from partial results. Live training log through step 434. Only audited snapshots are eligible for resume. A5 admitted 3,760/3,760 cases, including any unsettled requests. Full independent replay covers 3,760 cases. A5 settlements total CNY 18.22272350.
