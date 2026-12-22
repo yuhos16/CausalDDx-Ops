@@ -740,3 +740,7 @@ The four new, four support-only and two outcome-only policies share identical qu
 ## Seal the pure text inversion measurements · 2026-12-22T08:01:08Z
 
 The four new policies returned 1,580 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-020_details.md).
+
+## Seal the own visual intervention measurements · 2026-12-22T08:03:53Z
+
+The four new policies returned 1,580 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-020_details.md).
