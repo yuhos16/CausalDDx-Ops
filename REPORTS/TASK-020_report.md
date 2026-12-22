@@ -1046,3 +1046,7 @@ mg4_cfbind_g015_v2 completed draw with 14,168 rollouts in 240 immutable blocks. 
 ## Seal draw for mg4_outcome_acl_v2 · 2026-12-22T08:50:11Z
 
 mg4_outcome_acl_v2 completed draw with 14,168 rollouts in 240 immutable blocks. The structured extractor rejected 0 rollouts. The fixed case denominators remain intact. [Details](TASK-020_details.md).
+
+## Seal verify for q9_cfbind_g015_v2 · 2026-12-22T09:02:06Z
+
+q9_cfbind_g015_v2 completed verify with 14,168 rollouts in 240 immutable blocks. The structured extractor rejected 2 rollouts. The fixed case denominators remain intact. [Details](TASK-020_details.md).
