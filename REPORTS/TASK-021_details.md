@@ -593,3 +593,11 @@ Reassembled 59,604,992 FP32 master entries across four partitions and verified t
 The independent receipt calculation verified 1,291 directed observations, 2 duplicate penalties, 66 attenuated responses and 323 cited and placebo comparisons. Positive unscaled contrasts occurred on 92 responses. Training accessed no validation loader.
 
 Across all updates, the mean binding loss was 0.356234, mean placebo minus cited log probability -0.013582, active fraction 0.957333, and mean squared placebo drift 0.132873. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 323 eligible pairs carried an observation prefix receipt. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+## Replay sampled prefixes against actual training receipts for mg4_cfbind_obs_g005_v3 · 2026-12-22T13:14:59Z
+
+A separate CPU check matched 256 queued training rollouts for mg4_cfbind_obs_g005_v3 to the next update's rank receipts across 1 saved training queues. All 102 eligible contrasts reproduced their exact masked-prefix digests. The check used 3,300 sampled observation tokens and verified the lengths of 169 gold tokens. It found zero ddx, differential or answer tags inside these observation prefixes. Every intact score agreed with its recorded anchor. Unassigned cases had neither a pair nor a prefix receipt. This audits the stored queues only.
+
+Queue and receipt digest f34936c9074decd6b3cfa347cf58dc643a3f134fe1369dd02dc73738bd419e15. CPU guard 35340c5756627b5d2cecda323eef998f994a90e67afdbac6622d2dd09bca442b. Verification script 45387379e5e826f541dff85dc77b6a08af0462f3f966af7964b93018fe147847.
+
+The two MedGemma observation runs share the seed, initial adapter, prompt stream and settings except for the run identifier and binding weight. Their first updates used matching prompt IDs. Among 256 first-update training responses, 1 correctness indicators, 2 pairing assignments and 11 score records differed. The initial observations precede the first weight update. Fixed seeds and identical prompts therefore do not guarantee identical sampled trajectories. The bitwise loss checks above apply within a run. Cross-run effects include sampling variation.
