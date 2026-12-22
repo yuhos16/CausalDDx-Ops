@@ -672,3 +672,7 @@ Qwen3.5-9B with CausalDDx-Obs-045-s2027 produced 78,302 responses to 39,151 ques
 ## Pair clinical outcomes for q9_cfbind_obs_g045_v3 · 2026-12-22T19:50:13Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 e64e3a17469d9d18fc258884d2b6cef17ad36e12e54f1ad832b0291e519edb07. [Details](TASK-021_details.md).
+
+## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-22T19:50:36Z
+
+For each family, compare each dose with Outcome, S-only and ontology-floor S-only. Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. Existing support-only and outcome-only measurements retain their original file hashes. This retrospective protocol uses only the frozen two-backbone clinical cohort. There is no model selection. [Details](TASK-021_details.md).
