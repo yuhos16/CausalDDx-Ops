@@ -272,3 +272,7 @@ One-second hardware observations over up to one hour ending at this checkpoint i
 | 7 | 3600.0 | 69.21 | 884.6 |
 
 A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 392291, 'alive': False, 'module': 'A2', 'status': ['COMPLETED', 'COMPLETED']}. Ledger through 2026-12-23T07:14:55.122451+08:00 has 42,418 settlements across modules, CNY 188.48080260 settled and CNY 31.94880000 reserved. No peak admissions. A2 Part 1 COMPLETED, Part 2 COMPLETED. A2 admissions 19,890, settled CNY 91.80350566, reserved CNY 0.00000000. No clinical rows are inferred from partial results. A5 admitted 3,760/3,760 cases, including any unsettled requests. Full independent replay covers 3,760 cases. A5 settlements total CNY 18.22272350.
+
+## Validate the registered comparisons against fixed seed-2027 controls · 2026-12-22T23:24:29Z
+
+The protocol pairs identical evaluation cases. Both additional training seeds have two scheduled references, Outcome and S-Only Ont trained at seed 2027. The inherited equality check on training seeds would have rejected those four contrasts. Revision 567521e7d2637407487e898f5e1c891074ee1e11 allows exactly those cross-seed pairings while preserving the existing comparison list, panel identities, endpoint checks, first-answer scoring and 10,000 paired bootstrap draws. No seed-2028 or seed-2029 clinical output existed when this check changed. These estimates include differences in training draws. They cannot separate the effect of the method from training-seed variation. [Details](TASK-022_details.md).

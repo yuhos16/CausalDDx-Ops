@@ -458,3 +458,9 @@ Left revision c202236235762e1c871ad0ccb60c8ee5ba337b9a+b7b028411429505935550c35c
 | Fitzpatrick17k | Acc | 3000 | 3000 | 76.97 | 77.90 | -0.93 [-1.83, +0.00] |
 | Fitzpatrick17k | BAcc | 3000 | 3000 | 76.97 | 77.90 | -0.93 [-1.84, +0.01] |
 | Fitzpatrick17k | Sensitivity | 3000 | 3000 | 68.53 | 70.53 | -2.00 [-3.49, -0.47] |
+
+## Validate the registered comparisons against fixed seed-2027 controls · 2026-12-22T23:24:29Z
+
+The protocol pairs identical evaluation cases. Both additional training seeds have two scheduled references, Outcome and S-Only Ont trained at seed 2027. The inherited equality check on training seeds would have rejected those four contrasts. Revision 567521e7d2637407487e898f5e1c891074ee1e11 allows exactly those cross-seed pairings while preserving the existing comparison list, panel identities, endpoint checks, first-answer scoring and 10,000 paired bootstrap draws. No seed-2028 or seed-2029 clinical output existed when this check changed. These estimates include differences in training draws. They cannot separate the effect of the method from training-seed variation.
+
+All three signed ablation contrasts replayed with identical evidence, point estimates and intervals. The original digest and code pins are retained. The change touches one clinical script and one test file. All training source files, adapters, comparison estimands and existing ledger rows are unchanged. The TASK-022 suite passed 1,906 tests. TASK-023 candidate 06207379d448db674a2a3d3cd6af6e1a89a29c6d passed 1,909 tests and an isolated handoff rehearsal. The training queue continues without restarting the active run.
