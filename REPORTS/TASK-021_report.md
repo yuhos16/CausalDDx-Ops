@@ -124,3 +124,7 @@ The isolated Python candidate f113a2472f1a551db34874f27de04384769c7469 is queued
 The second MedGemma clinical result may arrive after the planned midnight review. At step 141, the preceding 90 training steps averaged 19.48 s. At this pace the second clinical evaluation would finish near 2026-12-23 00:43 Beijing time. This planning estimate allows 34 minutes for both evaluations and stage transitions. Check the signed receipts before locking that adapter. If the second result is pending at midnight, an additional review around 01:00 or after the paired results would leave more time in the authorized off-peak window. The dose decision remains restricted to the completed first training history.
 
 All 53 offline A2 checks passed, including strict order reversal, missing comparisons, clustered intervals, subgroup accounting and report rendering. No live A2 calls have been admitted. The direct user requirement to lock both adapters remains in effect. A2 can start only after both final adapters and the matching judge release are explicit, or after a specific direct user exception. No change to the GPU order is required.
+
+## mg4_cfbind_obs_g015_v3 step=180 elapsed=1.002h · 2026-12-22T10:38:48Z
+
+Verified 180 optimizer updates and 46,080 sampled responses. Mean training accuracy was 74.50%, with 4 invalid traces and 0 at the token limit. The ranks generated 2,819,621 tokens. Mean update time was 19.35 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-021_details.md).

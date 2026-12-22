@@ -68,3 +68,13 @@ The isolated Python candidate f113a2472f1a551db34874f27de04384769c7469 is queued
 The four CPU suites passed 1,905, 1,904, 1,904 and 1,904 tests. The non-ACL configurations each skipped one test. All 38 focused tests passed. Rank-local loaders reproduced all 1,800 ordered batches and all 460,800 rollout seeds were distinct. Negative tests rejected the wrong schedule, seed and horizon. A private state fixture rejected premature activation and then accepted the three training commands in order after simulated completion. The actual queue remains pending.
 
 The two historical comparators account for 790 first answers and 1,580 matching text and visual records. The registered design includes seven clinical and six reciprocal visual comparisons. The latter cover 17 decoder cells and 6,715 case slots. The two summary tables display sample SD only when all three seed estimates exist. No new clinical outcomes were produced by these checks.
+
+## mg4_cfbind_obs_g015_v3 step=180 elapsed=1.002h · 2026-12-22T10:38:48Z
+
+Verified 180 optimizer updates and 46,080 sampled responses. Mean training accuracy was 74.50%, with 4 invalid traces and 0 at the token limit. The ranks generated 2,819,621 tokens. Mean update time was 19.35 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 9e2dd387c2aa4092c69708172fc428dcd33f7adc85db74aef04322c2dbe00397. Adapter b7f3d22a5e138dcc6974b3db3a54d451b70b08baf7c41e6dcd2ecf9218e9ef48. Snapshot 1aaedf7579475b6d43833e3c6d3255bd4752185b729a8816aac636f9b69c7e20 across 17 files. Audit 527586bf74a84afd2da65a4137603e1a06b9147d1f3baac8a25b4abe053703f7. Signed rank receipts 8037dd95ccc408db8c470481d544cdd06bb37bc62395a242c4e46bc6f2a19d8b.
+
+The independent receipt calculation verified 78,285 directed observations, 34 duplicate penalties, 4,189 attenuated responses and 18,629 cited and placebo comparisons. Positive unscaled contrasts occurred on 1,440 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.372422, mean placebo minus cited log probability -0.001179, active fraction 0.943214, and mean squared placebo drift 7.204884. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 18,629 eligible pairs carried an observation prefix receipt. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
