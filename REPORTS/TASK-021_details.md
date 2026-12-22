@@ -160,3 +160,9 @@ The decision preceded the first new clinical evaluation. Run mg4_cfbind_obs_g045
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_mg4_cfbind_obs_g015_v3. Adapter SHA-256 is fddc562acd3cc2ca12a776ec9235cfd19726c861e736109f34fc4ff31ad4a18c.
+
+## Replay sampled prefixes against actual training receipts for mg4_cfbind_obs_g015_v3 · 2026-12-22T12:56:31Z
+
+A separate CPU check matched 2,304 queued training rollouts for mg4_cfbind_obs_g015_v3 to the next update's rank receipts across 9 saved training queues. All 939 eligible contrasts reproduced their exact masked-prefix digests. The check used 29,098 sampled observation tokens and verified the lengths of 1,716 gold tokens. It found zero ddx, differential or answer tags inside these observation prefixes. Every intact score agreed with its recorded anchor. Unassigned cases had neither a pair nor a prefix receipt. This audits the stored queues only.
+
+Queue and receipt digest 89d0031be1ad4d1b6a25622729fee4778050b1b6acca1c071ec036a436098034. CPU guard bd50fe91d3e63b17c0185820ce9d13158398d5a67f68560960ee08b8266e9abd. Verification script 45387379e5e826f541dff85dc77b6a08af0462f3f966af7964b93018fe147847.
