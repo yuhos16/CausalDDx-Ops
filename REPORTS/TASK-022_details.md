@@ -90,3 +90,7 @@ Reassembled 58,195,968 FP32 master entries across four partitions and verified t
 The independent receipt calculation verified 165,017 directed observations, 28 repeated observations, 0 attenuated responses and 45,613 cited and placebo comparisons. Positive unscaled contrasts occurred on 40,920 responses. Training accessed no validation loader.
 
 Across all updates, the mean binding loss was 0.115388, mean placebo minus cited log probability 2.973844, active fraction 0.265508, and mean squared placebo drift 0.368234. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 45,613 eligible pairs used the direct prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+## Begin the two MedGemma comparisons under FEEDBACK/027 · 2026-12-22T22:10:23Z
+
+Qwen has a verified aggregate and the ledger contains no MedGemma requests. The next two comparisons cover 7,956 requests. The runner rechecks the time window, both locks and available credit before admission. Previously unsettled transmissions retain their reservations.
