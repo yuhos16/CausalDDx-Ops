@@ -52,3 +52,11 @@ The controller had reviewed results on the existing panels before designating th
 ## Commit the MedGemma A2 frame before opening its request queue · 2026-12-22T21:00:28Z
 
 Both blind evaluation plans cover the same 1,989 cases in five panels. The 7,956 MedGemma request digests and 11,934 Qwen digests are disjoint. The MedGemma lane waits until Qwen has a signed aggregate. No request is repeated for a missing or invalid answer.
+
+## Validate the MedGemma factorial design in isolation · 2026-12-22T21:06:17Z
+
+TASK-023 is queued after the last signed TASK-022 comparison. The tested candidate c6b4af866ed0bece6427f2617c70b5f37e5c917b stays local during TASK-022. The active programs remain at 548909830416d5af00c156b134fefd32ed2555de. The isolated rehearsal rejected early activation and accepted all three commands in sequence after simulated completion.
+
+The four CPU suites passed 1,908, 1,907, 1,907 and 1,907 tests. The non-ACL configurations each skipped one test. All 41 focused tests passed under each of the three study profiles. Synthetic sampled traces verified the precise end of the observation prefix, the masked digest, the zero process increment and the differentiated binding loss. These are software checks. The live queue will independently reconstruct the stored prefixes from training receipts.
+
+The three schedules reproduce the same 1,800 batches as in the Qwen study and have 460,800 distinct rollout draws across seeds within the backbone. The 2027 ablation and the 2028 and 2029 replications preserve their prescribed settings. The archived controls account for 790 first answers, 1,580 intervention records and 32 shards. Seven clinical and six reciprocal visual contrasts are scheduled.

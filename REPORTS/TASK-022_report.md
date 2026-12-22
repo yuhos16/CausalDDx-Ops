@@ -125,3 +125,7 @@ FEEDBACK/027 locked q9_cfbind_g045_v2 and mg4_cfbind_obs_g015_v3 and released al
 ## Commit the MedGemma A2 frame before opening its request queue · 2026-12-22T21:00:28Z
 
 Both blind evaluation plans cover the same 1,989 cases in five panels. The 7,956 MedGemma request digests and 11,934 Qwen digests are disjoint. The MedGemma lane waits until Qwen has a signed aggregate. No request is repeated for a missing or invalid answer. [Details](TASK-022_details.md).
+
+## Validate the MedGemma factorial design in isolation · 2026-12-22T21:06:17Z
+
+TASK-023 is queued after the last signed TASK-022 comparison. The tested candidate c6b4af866ed0bece6427f2617c70b5f37e5c917b stays local during TASK-022. The active programs remain at 548909830416d5af00c156b134fefd32ed2555de. The isolated rehearsal rejected early activation and accepted all three commands in sequence after simulated completion. [Details](TASK-022_details.md).
