@@ -2933,3 +2933,9 @@ All four blind vote manifests must be registered before joining any targets. Onl
 | q9_outcome_acl_v2 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f | c0c4a7b9e5b10aeb2d1befb5680437f753fb1f963579ae4890c1241c9db901a2 |
 | mg4_cfbind_g015_v2 | b2bb92668ef9e1d87e241261e9206d4c494630d6a555957a3e16bc9f49b9ef29 | b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d | ca5228bff651d9756b12a8d3e51f7e6471067464175916f7fcf6cc386d5391da |
 | mg4_outcome_acl_v2 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d | ca5228bff651d9756b12a8d3e51f7e6471067464175916f7fcf6cc386d5391da |
+
+## Seal draw for q9_cfbind_g015_v2 · 2026-12-22T08:27:43Z
+
+q9_cfbind_g015_v2 completed draw with 14,168 rollouts in 240 immutable blocks. The structured extractor rejected 2 rollouts. The fixed case denominators remain intact.
+
+Plan SHA-256 84ab6e00f4f0f174d686adc4c597fe5fa2869c877f7c0cf07aa398abf1f969a4. Stage seal 6da4c23a90b60435e69f8e3e87d1236503e49108ebf4dfb64d4a5a3afab88b57. Worker guard 13c3f5d5d1233d18625bf0cec43cf26a0f0c76639bacd4145f844753dab55b5c. Seal guard b22aa07a4ea36455a123d8b00e88d4913477e5f7b8f516b075a4c415be0c6f43.
