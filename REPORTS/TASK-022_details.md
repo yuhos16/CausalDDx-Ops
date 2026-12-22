@@ -94,3 +94,13 @@ Across all updates, the mean binding loss was 0.115388, mean placebo minus cited
 ## Begin the two MedGemma comparisons under FEEDBACK/027 · 2026-12-22T22:10:23Z
 
 Qwen has a verified aggregate and the ledger contains no MedGemma requests. The next two comparisons cover 7,956 requests. The runner rechecks the time window, both locks and available credit before admission. Previously unsettled transmissions retain their reservations.
+
+## q9_cfbind_noproc_g045_v2 step=511 elapsed=2.235h · 2026-12-22T22:30:59Z
+
+Verified 511 optimizer updates and 130,816 sampled responses. Mean training accuracy was 81.20%, with 5 invalid traces and 0 at the token limit. The ranks generated 7,736,380 tokens. Mean update time was 15.46 seconds. Highest policy allocation was 42.61 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 992ca7c4cdd834144e818356826f66b32c8d0bbff5ccaf5a0d7b44a8b65e2ae9. Adapter 8f7a03476f6c98bb18f6294f9de4ed20da6f3ef4ed9825346e9a53d30bd73f88. Snapshot f7f7263726b386b5b8b66cdc90546cfd5ad4125e4c1f8733d609c2a8186375fc across 17 files. Audit ddb8c6db1eb650945dc838a02d11fec4d880d13f259ccea2503367a59f212804. Signed rank receipts 593dea53e164fd6ed6ca4190704a0ee1a1df236c033534ad78d337b1ead48dbb.
+
+The independent receipt calculation verified 210,700 directed observations, 38 repeated observations, 0 attenuated responses and 58,732 cited and placebo comparisons. Positive unscaled contrasts occurred on 52,710 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.117168, mean placebo minus cited log probability 3.250491, active fraction 0.255945, and mean squared placebo drift 0.508755. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 58,732 eligible pairs used the direct prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
