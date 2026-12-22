@@ -44,3 +44,7 @@ FActScore and CoT Flip Rate are percentages. Text flips use all eligible text ed
 Training first measures MedGemma at 0.015. Run 2 uses 0.045 only if the signed step-600 history has at most 20 invalid traces, the correct count is within 3,840 of the ontology-floor control or higher, and mean squared drift is at most 0.50. Otherwise it uses 0.005. The choice is sealed before clinical evaluation. Qwen 0.045 runs last. No other dose or seed is authorized.
 
 The hypothesis is that training without observations can weaken a policy's sensitivity to observation edits. A direct comparison tests the change at equal binding weight. All other training settings, including frozen FiLM, remain fixed. The new training run starts from the same SFT policy. Revision ce13840b9536e687193fd34367405a42f9535389. Training stream 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5.
+
+## Verify prefix exclusion and registered training streams · 2026-12-22T09:37:31Z
+
+The four registered configurations cover three training runs. MedGemma 0.015 comes first. The signed training rule will allow one of 0.045 and 0.005. Qwen 0.045 comes last. Each uses seed 2027 and the same 600-step prompt stream. Design digest f7fe8489fb08b6f05f412ae6d6a60e6dd971d37f2219275a2d8a367120a36b00. [Details](TASK-021_details.md).

@@ -12,3 +12,11 @@ The hypothesis is that training without observations can weaken a policy's sensi
 | mg4_sonly_ont_v2 | d670a90e6d2cbfd1168fec64f3d8c5d56e7b67540e43a88a9d350a651a756c1d | 2efc7ed2692923e57e04949b8cd665aa50d71b1636896f6f67892eec03925315 |
 | q9_cfbind_g045_v2 | b968009dfe83f09b0d5cc12006b182ccdc188c187f28897557a168fa8a29a0fa | f5bbb1073fa87703aea324632225512e355a72c924ddfb53ad53749dc1199f89 |
 | q9_sonly_ont_v2 | d49184976103004ff376b11f7c9bb8cbca4578a29cde3fed30d20ae219c93d73 | 51d028dfa3011ed3f4d072d59ed149704f7e89e8c81391233789d8d356a24760 |
+
+## Verify prefix exclusion and registered training streams · 2026-12-22T09:37:31Z
+
+The four registered configurations cover three training runs. MedGemma 0.015 comes first. The signed training rule will allow one of 0.045 and 0.005. Qwen 0.045 comes last. Each uses seed 2027 and the same 600-step prompt stream. Design digest f7fe8489fb08b6f05f412ae6d6a60e6dd971d37f2219275a2d8a367120a36b00.
+
+The original sampled token IDs through the last complete observation are retained. A diagnostic, differential or answer tag inside this prefix aborts scoring. The prefix and answer opener are excluded from the log probability sum. Each pair uses the same gold target, a margin of 0.30, a detached intact anchor, Smooth L1 beta 0.25 and a loss cap of 1.0. The scalar flip coefficient and gamma remain zero. The unmapped weight is 0.25 on Derm7pt, SkinCon and IU-Xray and 1.0 on Derm1M.
+
+The 32 focused tests include exact token boundaries, forbidden tags, gold-only supervision, signed gradients, anchor detachment and bitwise replay of all five receipt fields. The ACL regression suite passed 1,899 tests. No SFT or FiLM training occurred. Clinical comparisons use 10,000 paired bootstrap draws against Outcome, S-only, S-only ontology and the direct reference for each backbone.
