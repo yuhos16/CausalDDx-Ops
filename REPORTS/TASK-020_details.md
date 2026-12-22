@@ -615,3 +615,9 @@ Reassembled 59,604,992 FP32 master entries across four partitions and verified t
 The independent receipt calculation verified 262,716 directed observations, 122 duplicate penalties, 5,572 attenuated responses and 66,536 cited and placebo comparisons. Positive unscaled contrasts occurred on 36,081 responses. Training accessed no validation loader.
 
 Across all updates, the mean binding loss was 0.301670, mean placebo minus cited log probability 3.552875, active fraction 0.696048, and mean squared placebo drift 2.841935. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. The support-only control never runs the editor. The binding arm uses a clipped Smooth L1 anchor.
+
+## Start mg4_cfbind_g005_v2 clinical evaluation · 2026-12-22T01:41:27Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_mg4_cfbind_g005_v2. Adapter SHA-256 is b11db98e309d28d31779d19f0af7c44d8f3f0652aa5d68a8fa4cd59bca1f54cd.
