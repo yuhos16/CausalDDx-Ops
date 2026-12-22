@@ -129,3 +129,7 @@ Both blind evaluation plans cover the same 1,989 cases in five panels. The 7,956
 ## Validate the MedGemma factorial design in isolation · 2026-12-22T21:06:17Z
 
 TASK-023 is queued after the last signed TASK-022 comparison. The tested candidate c6b4af866ed0bece6427f2617c70b5f37e5c917b stays local during TASK-022. The active programs remain at 548909830416d5af00c156b134fefd32ed2555de. The isolated rehearsal rejected early activation and accepted all three commands in sequence after simulated completion. [Details](TASK-022_details.md).
+
+## q9_cfbind_noproc_g045_v2 step=200 elapsed=0.896h · 2026-12-22T21:10:30Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 79.82%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,022,058 tokens. Mean update time was 15.42 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-022_details.md).

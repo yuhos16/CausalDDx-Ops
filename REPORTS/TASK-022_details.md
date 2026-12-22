@@ -60,3 +60,13 @@ TASK-023 is queued after the last signed TASK-022 comparison. The tested candida
 The four CPU suites passed 1,908, 1,907, 1,907 and 1,907 tests. The non-ACL configurations each skipped one test. All 41 focused tests passed under each of the three study profiles. Synthetic sampled traces verified the precise end of the observation prefix, the masked digest, the zero process increment and the differentiated binding loss. These are software checks. The live queue will independently reconstruct the stored prefixes from training receipts.
 
 The three schedules reproduce the same 1,800 batches as in the Qwen study and have 460,800 distinct rollout draws across seeds within the backbone. The 2027 ablation and the 2028 and 2029 replications preserve their prescribed settings. The archived controls account for 790 first answers, 1,580 intervention records and 32 shards. Seven clinical and six reciprocal visual contrasts are scheduled.
+
+## q9_cfbind_noproc_g045_v2 step=200 elapsed=0.896h · 2026-12-22T21:10:30Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 79.82%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,022,058 tokens. Mean update time was 15.42 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. Adapter 6136cff23ce7918efc8e3223df69ed21847da5c51f68ccc1803722f6dafe8fa0. Snapshot a88b76609fc019da8b8e3393c753b4db89a3f9ecfff7fcb06125b03aad98ffe3 across 17 files. Audit 9cac79ea65f6fd3ed285ea3cbbac3639c61613e0193c35384f499f7a9e672e64. Signed rank receipts b6907636be658e5b11c0ed18cc4e731abe79d75b71c87dfe7c548b344bdcaa95.
+
+The independent receipt calculation verified 82,131 directed observations, 12 repeated observations, 0 attenuated responses and 22,350 cited and placebo comparisons. Positive unscaled contrasts occurred on 20,092 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.111858, mean placebo minus cited log probability 2.124839, active fraction 0.279402, and mean squared placebo drift 0.107918. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 22,350 eligible pairs used the direct prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
