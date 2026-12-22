@@ -1,0 +1,65 @@
+# TASK-022 · Qwen factorial comparison and three seeds
+
+## Unified Canonical Scorecard · Qwen3.5-9B
+
+### Table 1 · Factorial ablation at seed 2027
+
+| Policy (λ_proc, λ_cf) | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Outcome (0, 0) | 57.20 | 60.40 | 64.85 | 71.35 | 59.04 | 58.33 | 77.67 | 70.20 | 43.33 |
+| S-Only Ont (0.25, 0) | 61.58 | 67.33 | 64.13 | 74.85 | 61.01 | 66.67 | 78.87 | 74.53 | 43.19 |
+| CF-Bind Only (0, 0.045) | — | — | — | — | — | — | — | — | — |
+| CausalDDx (0.25, 0.045) | 63.00 | 63.37 | 64.90 | 69.59 | 58.84 | 54.17 | 77.90 | 70.53 | 44.31 |
+
+| Policy (λ_proc, λ_cf) | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Outcome (0, 0) | 61.98 | 89.21 | 62.85 | 94.42 | 65.59 | 93.58 | 28.28 | 97.44 | 86.02 | 99.64 |
+| S-Only Ont (0.25, 0) | 58.00 | 93.90 | 64.52 | 95.30 | 67.13 | 94.50 | 28.57 | 98.17 | 86.02 | 99.64 |
+| CF-Bind Only (0, 0.045) | — | — | — | — | — | — | — | — | — | — |
+| CausalDDx (0.25, 0.045) | 59.85 | 92.35 | 62.08 | 94.11 | 64.98 | 93.35 | 28.97 | 96.83 | 88.42 | 99.64 |
+
+| Policy (λ_proc, λ_cf) | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Outcome (0, 0) | 78.82 | 82.50 | 68.94 | 17.97 | 22.02 | 12.99 | — | — | — | — | — |
+| S-Only Ont (0.25, 0) | 80.47 | 81.45 | 76.42 | 49.87 | 63.64 | 13.76 | -1.28 | -1.56 | -0.73 | — | — |
+| CF-Bind Only (0, 0.045) | — | — | — | — | — | — | — | — | — | — | — |
+| CausalDDx (0.25, 0.045) | 80.00 | 82.52 | 70.93 | 35.95 | 35.67 | 36.84 | 14.28 | 16.06 | 17.06 | — | — |
+
+The four policies share the 600-step prompt stream. The process component includes clinical risk shaping and the support gate. Both zero-process policies use the Outcome accuracy and format reward. CF-Bind Only retains the reader for pair selection. The comparison cannot isolate the local bonus within the full process component.
+
+### Table 2 · CausalDDx stability across three seeds
+
+| Seed | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2027 | 63.00 | 63.37 | 64.90 | 69.59 | 58.84 | 54.17 | 77.90 | 70.53 | 44.31 |
+| 2028 | — | — | — | — | — | — | — | — | — |
+| 2029 | — | — | — | — | — | — | — | — | — |
+| Mean ± SD | — | — | — | — | — | — | — | — | — |
+
+| Seed | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2027 | 59.85 | 92.35 | 62.08 | 94.11 | 64.98 | 93.35 | 28.97 | 96.83 | 88.42 | 99.64 |
+| 2028 | — | — | — | — | — | — | — | — | — | — |
+| 2029 | — | — | — | — | — | — | — | — | — | — |
+| Mean ± SD | — | — | — | — | — | — | — | — | — | — |
+
+| Seed | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2027 | 80.00 | 82.52 | 70.93 | 35.95 | 35.67 | 36.84 | 14.28 | 16.06 | 17.06 | — | — |
+| 2028 | — | — | — | — | — | — | — | — | — | — | — |
+| 2029 | — | — | — | — | — | — | — | — | — | — | — |
+| Mean ± SD | — | — | — | — | — | — | — | — | — | — | — |
+
+Each seed uses its own training order and rollout draws. Means are unweighted and SD uses two degrees of freedom. A dash denotes an unavailable or inapplicable measurement. A summary needs all three estimates. The controller reviewed these clinical panels before selecting the 2027 configuration. Replication measures training variability on the same panels.
+
+Clinical metrics use structured first answers with invalid responses counted as errors. DDI V–VI is nested in DDI. Mal. Sens. measures melanoma recall on Derm7pt and malignant recall elsewhere. Clinical metrics, FActScore, CoT Flip Rate and Blind Win Rate are percentages. FActScore uses mapped claims. Text flips use all eligible inputs. Visual ΔP is the fixed-input decoder contrast against Outcome in percentage points on jointly eligible, jointly correct cases. This population can differ by seed. Both source signs must agree for a visual polarity slice. Mixed signs remain in All. The external columns refer to the locked policy against Outcome, with Clinical Score on the 1–5 scale. The external audit does not cover additional seeds.
+
+[Paired intervals, polarity counts and receipt checks](TASK-022_details.md)
+
+## Engineering log and audit appendix
+
+## Registered Qwen comparison · 2026-12-22T20:14:48Z
+
+The first run uses the same 2027 prompt stream as the locked method. Direct CF binding remains active while accuracy and format are the only GRPO rewards. The other two policies use the full approved recipe at training seeds 2028 and 2029. The three schedules and per-run settings are pinned before training. No held-out result enters a training decision.
+
+Code revision 548909830416d5af00c156b134fefd32ed2555de. Calibration and sample selection remain frozen. Additional clinical and mechanistic measurements will appear only after their paired checks.
