@@ -1,0 +1,46 @@
+# TASK-021 · Observation-conditioned binding
+
+## Unified Canonical Scorecard
+
+### Clinical diagnosis, medical VQA and finding verification
+
+Direct uses the original question and answer prefix. Obs adds the sampled observations up to the last closing tag. S-only ontology uses the same vocabulary floor without binding. All policies use seed 2027 and 600 updates. The numbers after Direct and Obs give the binding weight. First structured answers are scored in percent, with invalid answers counted as errors. DDI V–VI is a subset of DDI. A dash indicates an unavailable estimate.
+
+| Model | Policy | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B | S-only ontology | 61.58 | 67.33 | 64.13 | 74.85 | 61.01 | 66.67 | 78.87 | 74.53 | 43.19 |
+| Qwen3.5-9B | Direct 0.045 | 63.00 | 63.37 | 64.90 | 69.59 | 58.84 | 54.17 | 77.90 | 70.53 | 44.31 |
+| Qwen3.5-9B | Obs 0.045 | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | S-only ontology | 58.05 | 54.46 | 61.20 | 54.97 | 54.19 | 35.42 | 76.67 | 67.60 | 44.31 |
+| MedGemma-4B | Direct 0.015 | 55.51 | 48.51 | 63.34 | 52.05 | 56.70 | 35.42 | 75.20 | 63.20 | 44.44 |
+| MedGemma-4B | Obs 0.015 | — | — | — | — | — | — | — | — | — |
+
+| Model | Policy | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B | S-only ontology | 58.00 | 93.90 | 64.52 | 95.30 | 67.13 | 94.50 | 28.57 | 98.17 | 86.02 | 99.64 |
+| Qwen3.5-9B | Direct 0.045 | 59.85 | 92.35 | 62.08 | 94.11 | 64.98 | 93.35 | 28.97 | 96.83 | 88.42 | 99.64 |
+| Qwen3.5-9B | Obs 0.045 | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | S-only ontology | 53.53 | 92.64 | 49.82 | 89.84 | 63.30 | 93.12 | 8.72 | 77.97 | 83.87 | 99.46 |
+| MedGemma-4B | Direct 0.015 | 52.47 | 91.92 | 56.34 | 92.30 | 63.04 | 92.79 | 15.61 | 90.54 | 85.42 | 99.28 |
+| MedGemma-4B | Obs 0.015 | — | — | — | — | — | — | — | — | — | — |
+
+### Faithfulness and polarity
+
+FActScore and CoT Flip Rate are percentages. Text flips use all eligible text edits. Visual ΔP compares decoders on fixed inputs against Outcome among jointly correct eligible cases. Units are percentage points. Intervals are marginal 95% bootstrap intervals. Each visual polarity slice requires both policies to assign the same sign. All includes mixed signs. Each contrast can have a different eligible population. Blind judgments are pending a separate release.
+
+| Model | Policy | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B | S-only ontology | 80.47 | 81.45 | 76.42 | 49.87 [45.32, 54.68] (n=395) | 63.64 [58.39, 68.88] (n=286) | 13.76 [8.26, 20.18] (n=109) | -1.28 [-2.20, -0.38] (n=284) | -1.56 [-2.50, -0.64] (n=159) | -0.73 [-2.77, 1.29] (n=73) | — | — |
+| Qwen3.5-9B | Direct 0.045 | 80.00 | 82.52 | 70.93 | 35.95 [31.14, 40.51] (n=395) | 35.67 [30.33, 41.00] (n=300) | 36.84 [27.37, 46.32] (n=95) | 14.28 [12.04, 16.50] (n=264) | 16.06 [13.15, 18.91] (n=150) | 17.06 [12.25, 21.66] (n=54) | — | — |
+| Qwen3.5-9B | Obs 0.045 | — | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | S-only ontology | 84.89 | 88.82 | 64.58 | 35.70 [31.14, 40.25] (n=395) | 36.08 [31.70, 40.72] (n=388) | 14.29 [0.00, 42.86] (n=7) | -1.92 [-3.89, 0.02] (n=265) | -1.83 [-4.11, 0.48] (n=222) | -0.27 [-0.84, 0.02] (n=4) | — | — |
+| MedGemma-4B | Direct 0.015 | 83.29 | 88.49 | 58.13 | 0.00 [0.00, 0.00] (n=395) | 0.00 [0.00, 0.00] (n=383) | 0.00 [0.00, 0.00] (n=12) | 0.48 [-1.54, 2.49] (n=257) | 0.96 [-1.38, 3.23] (n=213) | -0.11 [-0.46, 0.13] (n=7) | — | — |
+| MedGemma-4B | Obs 0.015 | — | — | — | — | — | — | — | — | — | — | — |
+
+## Engineering log and audit appendix
+
+## Registered observation experiment · 2026-12-22T09:36:32Z
+
+Training first measures MedGemma at 0.015. Run 2 uses 0.045 only if the signed step-600 history has at most 20 invalid traces, the correct count is within 3,840 of the ontology-floor control or higher, and mean squared drift is at most 0.50. Otherwise it uses 0.005. The choice is sealed before clinical evaluation. Qwen 0.045 runs last. No other dose or seed is authorized.
+
+The hypothesis is that training without observations can weaken a policy's sensitivity to observation edits. A direct comparison tests the change at equal binding weight. All other training settings, including frozen FiLM, remain fixed. The new training run starts from the same SFT policy. Revision ce13840b9536e687193fd34367405a42f9535389. Training stream 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5.
