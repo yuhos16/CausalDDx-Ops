@@ -43,6 +43,43 @@ FActScore and CoT Flip Rate are percentages. Visual ΔP is the fixed-input decod
 | MedGemma-4B | λ=0.005 | 82.99 | 0.00 | 0.46 [-1.47, 2.45] | 1.10 [-1.28, 3.38] | -0.24 [-0.70, 0.01] | — | — |
 | MedGemma-4B | λ=0.015 | 83.29 | 0.00 | 0.48 [-1.54, 2.49] | 0.96 [-1.38, 3.23] | -0.11 [-0.46, 0.13] | — | — |
 
+### Controlled CVC-TTS at K = 8
+
+Each policy uses one bag of eight structured draws per case. Greedy reuses the registered structured first answer. Percentages retain all cases. Differences are percentage points with paired 95% intervals from 10,000 bootstrap draws. The visual vote uses each rollout’s own answer.
+
+| Policy | Panel | Metric | Greedy | MV@8 | Support | Support + visual | Visual vs MV@8 | Visual vs greedy |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| q9_cfbind_g015_v2 | Derm7pt | BAcc | 59.03 | 60.28 | 59.69 | 58.84 | -1.45 [-4.65, +0.91] | -0.20 [-4.07, +3.66] |
+| q9_cfbind_g015_v2 | Derm7pt | Mal. Sens. | 64.36 | 64.36 | 64.36 | 63.37 | -0.99 [-2.97, +0.00] | -0.99 [-3.99, +1.98] |
+| q9_cfbind_g015_v2 | DDI | BAcc | 65.38 | 65.81 | 65.74 | 65.43 | -0.38 [-1.52, +0.68] | +0.05 [-1.97, +2.04] |
+| q9_cfbind_g015_v2 | DDI | Mal. Sens. | 67.25 | 66.67 | 65.50 | 65.50 | -1.17 [-2.99, +0.00] | -1.75 [-5.29, +1.67] |
+| q9_cfbind_g015_v2 | DDI-V-VI | BAcc | 59.47 | 58.02 | 57.61 | 57.92 | -0.10 [-2.94, +1.96] | -1.55 [-5.78, +1.98] |
+| q9_cfbind_g015_v2 | DDI-V-VI | Mal. Sens. | 54.17 | 50.00 | 47.92 | 47.92 | -2.08 [-7.14, +0.00] | -6.25 [-14.04, +0.00] |
+| q9_cfbind_g015_v2 | MedThinkVQA | Acc | 44.17 | 44.03 | 43.89 | 43.89 | -0.14 [-0.83, +0.42] | -0.28 [-1.39, +0.83] |
+| q9_outcome_acl_v2 | Derm7pt | BAcc | 57.20 | 57.49 | 57.29 | 58.09 | +0.60 [-0.59, +2.30] | +0.89 [-0.59, +2.67] |
+| q9_outcome_acl_v2 | Derm7pt | Mal. Sens. | 60.40 | 61.39 | 60.40 | 59.41 | -1.98 [-4.95, +0.00] | -0.99 [-4.95, +2.97] |
+| q9_outcome_acl_v2 | DDI | BAcc | 64.85 | 65.31 | 66.00 | 65.72 | +0.41 [-0.94, +1.77] | +0.88 [-1.32, +3.08] |
+| q9_outcome_acl_v2 | DDI | Mal. Sens. | 71.35 | 69.59 | 70.76 | 69.59 | +0.00 [-2.35, +2.30] | -1.75 [-5.59, +1.92] |
+| q9_outcome_acl_v2 | DDI-V-VI | BAcc | 59.04 | 57.39 | 59.47 | 60.10 | +2.71 [+0.30, +6.10] | +1.06 [-4.46, +6.49] |
+| q9_outcome_acl_v2 | DDI-V-VI | Mal. Sens. | 58.33 | 50.00 | 54.17 | 54.17 | +4.17 [+0.00, +10.64] | -4.17 [-14.58, +5.77] |
+| q9_outcome_acl_v2 | MedThinkVQA | Acc | 43.33 | 43.47 | 43.75 | 43.61 | +0.14 [-0.42, +0.69] | +0.28 [-0.42, +1.11] |
+| mg4_cfbind_g015_v2 | Derm7pt | BAcc | 55.51 | 55.38 | 56.52 | 56.52 | +1.14 [+0.00, +3.34] | +1.02 [-2.78, +4.96] |
+| mg4_cfbind_g015_v2 | Derm7pt | Mal. Sens. | 48.51 | 49.50 | 49.50 | 49.50 | +0.00 [+0.00, +0.00] | +0.99 [-1.98, +4.95] |
+| mg4_cfbind_g015_v2 | DDI | BAcc | 63.34 | 64.65 | 63.19 | 63.58 | -1.07 [-2.77, +0.54] | +0.24 [-2.63, +3.14] |
+| mg4_cfbind_g015_v2 | DDI | Mal. Sens. | 52.05 | 53.22 | 50.29 | 50.88 | -2.34 [-5.62, +0.63] | -1.17 [-6.33, +3.93] |
+| mg4_cfbind_g015_v2 | DDI-V-VI | BAcc | 56.70 | 59.63 | 56.19 | 56.51 | -3.12 [-7.12, +0.00] | -0.20 [-6.42, +5.75] |
+| mg4_cfbind_g015_v2 | DDI-V-VI | Mal. Sens. | 35.42 | 37.50 | 31.25 | 31.25 | -6.25 [-14.00, +0.00] | -4.17 [-15.91, +7.14] |
+| mg4_cfbind_g015_v2 | MedThinkVQA | Acc | 44.44 | 43.61 | 43.75 | 43.75 | +0.14 [-0.97, +1.25] | -0.69 [-2.22, +0.83] |
+| mg4_outcome_acl_v2 | Derm7pt | BAcc | 55.62 | 57.06 | 57.13 | 55.88 | -1.17 [-3.66, +0.47] | +0.26 [-2.93, +3.64] |
+| mg4_outcome_acl_v2 | Derm7pt | Mal. Sens. | 52.48 | 52.48 | 51.49 | 50.50 | -1.98 [-5.94, +1.98] | -1.98 [-5.94, +1.98] |
+| mg4_outcome_acl_v2 | DDI | BAcc | 61.97 | 63.95 | 62.95 | 62.26 | -1.69 [-3.66, +0.19] | +0.29 [-2.22, +2.81] |
+| mg4_outcome_acl_v2 | DDI | Mal. Sens. | 53.22 | 56.14 | 54.97 | 53.80 | -2.34 [-5.66, +0.62] | +0.58 [-3.57, +4.68] |
+| mg4_outcome_acl_v2 | DDI-V-VI | BAcc | 54.91 | 57.63 | 56.27 | 55.74 | -1.89 [-5.47, +1.66] | +0.83 [-3.63, +5.73] |
+| mg4_outcome_acl_v2 | DDI-V-VI | Mal. Sens. | 37.50 | 41.67 | 39.58 | 41.67 | +0.00 [-6.00, +6.00] | +4.17 [-3.71, +12.82] |
+| mg4_outcome_acl_v2 | MedThinkVQA | Acc | 44.31 | 43.33 | 43.75 | 44.03 | +0.69 [-0.14, +1.67] | -0.28 [-1.67, +1.11] |
+
+Support uses the mean calibrated value over distinct cited findings. Visual contrast adds twice the difference between the placebo and cited direct-answer probabilities. An absent pair contributes zero contrast. All-invalid bags are errors.
+
 ## Engineering log and audit appendix
 
 ## Training decision · 2026-12-21T19:51:10Z
@@ -1081,3 +1118,7 @@ mg4_cfbind_g015_v2 completed verify with 14,168 rollouts in 240 immutable blocks
 ## Seal verify for mg4_outcome_acl_v2 · 2026-12-22T09:34:46Z
 
 mg4_outcome_acl_v2 completed verify with 14,168 rollouts in 240 immutable blocks. The structured extractor rejected 0 rollouts. The fixed case denominators remain intact. [Details](TASK-020_details.md).
+
+## Replay 56,672 draws and audit all 48 new blind aggregation rows · 2026-12-22T09:35:22Z
+
+All 16 fixed panel and subgroup comparisons used the same previously sealed samples across voting rules. The scorecard shows the locked first answer and three blind aggregations. The leaderboard appends only the three new blind methods per policy and endpoint. A second CPU process replayed all contrasts and matched the canonical result and table exactly. [Details](TASK-020_details.md).

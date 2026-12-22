@@ -2981,3 +2981,92 @@ Plan SHA-256 84ab6e00f4f0f174d686adc4c597fe5fa2869c877f7c0cf07aa398abf1f969a4. S
 mg4_outcome_acl_v2 completed verify with 14,168 rollouts in 240 immutable blocks. The structured extractor rejected 0 rollouts. The fixed case denominators remain intact.
 
 Plan SHA-256 84ab6e00f4f0f174d686adc4c597fe5fa2869c877f7c0cf07aa398abf1f969a4. Stage seal 30f7087b7058230f5dec534e6cce4be4d06c9b7a76599c4343cf286600907ce4. Worker guard 63c02042142638e483aee6b8e45a79d8640336096d865aef8bda0b2815dd58b7. Seal guard 028a60be0df61311edbb78d90b457d338274024cf69e35f741aec04d10468d32. Recorded 14,168 paired contrasts and independently recomputed every blind vote before the target join.
+
+## Replay 56,672 draws and audit all 48 new blind aggregation rows · 2026-12-22T09:35:22Z
+
+All 16 fixed panel and subgroup comparisons used the same previously sealed samples across voting rules. The scorecard shows the locked first answer and three blind aggregations. The leaderboard appends only the three new blind methods per policy and endpoint. A second CPU process replayed all contrasts and matched the canonical result and table exactly.
+
+Plan SHA-256 84ab6e00f4f0f174d686adc4c597fe5fa2869c877f7c0cf07aa398abf1f969a4. Results SHA-256 08b2a5b71d176121312b9fb40f0babdd9e2087b927b3b69f1fa2254e236d8f57. Table SHA-256 86eb62a7a0c653aefbaa2fabb9a9805508ef94fd861d3ba007da9978709a113a. Result guard a37875d20ffbc525cb4dc036e6b833a4cdfac69518f09f7c560a4f933754a4e0. Replay guard 5491f35515838c2d35c4b20a6a4f6e0ac74a1bc09ee0f8c7394d03cc6f1aed02.
+
+| Policy | Panel | Draws | Invalid | No scored claim | Edited pair | Prediction SHA-256 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| q9_cfbind_g015_v2 | DDI | 5248 | 0 | 0 | 5248 | 5b0bcf76e8f30939f99958760f8db45ed19ff2793503ef8f8bb60124ae670011 |
+| q9_cfbind_g015_v2 | Derm7pt | 3160 | 2 | 0 | 3158 | cd9c30d227af3aee5415dbbdef6daf6078d03d7a139e637d341d9ef9fb9035ad |
+| q9_cfbind_g015_v2 | MedThinkVQA | 5760 | 0 | 0 | 5760 | 145281b57cc2ebef7bb1c955a6f4e09baeaac2b10b55c000dad8c9b60c29f628 |
+| q9_outcome_acl_v2 | DDI | 5248 | 0 | 0 | 5248 | 8848cd582da1eece32de86b7ce5ec742e5cb249fa82472be3468a5b739edd495 |
+| q9_outcome_acl_v2 | Derm7pt | 3160 | 1 | 0 | 3159 | ab7d3f604f42b31b05fb1457eb9528fe26948d78bcbd33f35cf1900b992c37c4 |
+| q9_outcome_acl_v2 | MedThinkVQA | 5760 | 0 | 0 | 5760 | 1d6c8266ee49f5fe43241169ad05d2442025afad08acf58ca56cdf368c975126 |
+| mg4_cfbind_g015_v2 | DDI | 5248 | 0 | 0 | 5248 | 8a1a9aa390e43baf77f024d732d1525f1c63f106b70520a8918c67b9bad5b3ab |
+| mg4_cfbind_g015_v2 | Derm7pt | 3160 | 1 | 0 | 3159 | d657cb577e25e33f3d475e782635ed3d61dccc4d6fb379ce628ef61cf6e5e08d |
+| mg4_cfbind_g015_v2 | MedThinkVQA | 5760 | 0 | 0 | 5760 | efec07998abd52007ed1a179bb15af443b809baf67bda77b4c48e71020e3adb0 |
+| mg4_outcome_acl_v2 | DDI | 5248 | 0 | 0 | 5248 | 189d284f8a70caa2fa86732513f471599d98b6653cbe9bca36be26c759064766 |
+| mg4_outcome_acl_v2 | Derm7pt | 3160 | 0 | 0 | 3160 | fd1c9f2d011c9152eee171e688129178e040511fab06929e6898fe0a00e0ba47 |
+| mg4_outcome_acl_v2 | MedThinkVQA | 5760 | 0 | 0 | 5760 | d452ddd6093f447346647074785d4e9e6e3c6e0ebfd3e866618d7d55f6c3c1e9 |
+
+### Controlled CVC-TTS at K = 8
+
+Each policy uses one bag of eight structured draws per case. Greedy reuses the registered structured first answer. Percentages retain all cases. Differences are percentage points with paired 95% intervals from 10,000 bootstrap draws. The visual vote uses each rollout’s own answer.
+
+| Policy | Panel | Metric | Greedy | MV@8 | Support | Support + visual | Visual vs MV@8 | Visual vs greedy |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| q9_cfbind_g015_v2 | Derm7pt | BAcc | 59.03 | 60.28 | 59.69 | 58.84 | -1.45 [-4.65, +0.91] | -0.20 [-4.07, +3.66] |
+| q9_cfbind_g015_v2 | Derm7pt | Mal. Sens. | 64.36 | 64.36 | 64.36 | 63.37 | -0.99 [-2.97, +0.00] | -0.99 [-3.99, +1.98] |
+| q9_cfbind_g015_v2 | DDI | BAcc | 65.38 | 65.81 | 65.74 | 65.43 | -0.38 [-1.52, +0.68] | +0.05 [-1.97, +2.04] |
+| q9_cfbind_g015_v2 | DDI | Mal. Sens. | 67.25 | 66.67 | 65.50 | 65.50 | -1.17 [-2.99, +0.00] | -1.75 [-5.29, +1.67] |
+| q9_cfbind_g015_v2 | DDI-V-VI | BAcc | 59.47 | 58.02 | 57.61 | 57.92 | -0.10 [-2.94, +1.96] | -1.55 [-5.78, +1.98] |
+| q9_cfbind_g015_v2 | DDI-V-VI | Mal. Sens. | 54.17 | 50.00 | 47.92 | 47.92 | -2.08 [-7.14, +0.00] | -6.25 [-14.04, +0.00] |
+| q9_cfbind_g015_v2 | MedThinkVQA | Acc | 44.17 | 44.03 | 43.89 | 43.89 | -0.14 [-0.83, +0.42] | -0.28 [-1.39, +0.83] |
+| q9_outcome_acl_v2 | Derm7pt | BAcc | 57.20 | 57.49 | 57.29 | 58.09 | +0.60 [-0.59, +2.30] | +0.89 [-0.59, +2.67] |
+| q9_outcome_acl_v2 | Derm7pt | Mal. Sens. | 60.40 | 61.39 | 60.40 | 59.41 | -1.98 [-4.95, +0.00] | -0.99 [-4.95, +2.97] |
+| q9_outcome_acl_v2 | DDI | BAcc | 64.85 | 65.31 | 66.00 | 65.72 | +0.41 [-0.94, +1.77] | +0.88 [-1.32, +3.08] |
+| q9_outcome_acl_v2 | DDI | Mal. Sens. | 71.35 | 69.59 | 70.76 | 69.59 | +0.00 [-2.35, +2.30] | -1.75 [-5.59, +1.92] |
+| q9_outcome_acl_v2 | DDI-V-VI | BAcc | 59.04 | 57.39 | 59.47 | 60.10 | +2.71 [+0.30, +6.10] | +1.06 [-4.46, +6.49] |
+| q9_outcome_acl_v2 | DDI-V-VI | Mal. Sens. | 58.33 | 50.00 | 54.17 | 54.17 | +4.17 [+0.00, +10.64] | -4.17 [-14.58, +5.77] |
+| q9_outcome_acl_v2 | MedThinkVQA | Acc | 43.33 | 43.47 | 43.75 | 43.61 | +0.14 [-0.42, +0.69] | +0.28 [-0.42, +1.11] |
+| mg4_cfbind_g015_v2 | Derm7pt | BAcc | 55.51 | 55.38 | 56.52 | 56.52 | +1.14 [+0.00, +3.34] | +1.02 [-2.78, +4.96] |
+| mg4_cfbind_g015_v2 | Derm7pt | Mal. Sens. | 48.51 | 49.50 | 49.50 | 49.50 | +0.00 [+0.00, +0.00] | +0.99 [-1.98, +4.95] |
+| mg4_cfbind_g015_v2 | DDI | BAcc | 63.34 | 64.65 | 63.19 | 63.58 | -1.07 [-2.77, +0.54] | +0.24 [-2.63, +3.14] |
+| mg4_cfbind_g015_v2 | DDI | Mal. Sens. | 52.05 | 53.22 | 50.29 | 50.88 | -2.34 [-5.62, +0.63] | -1.17 [-6.33, +3.93] |
+| mg4_cfbind_g015_v2 | DDI-V-VI | BAcc | 56.70 | 59.63 | 56.19 | 56.51 | -3.12 [-7.12, +0.00] | -0.20 [-6.42, +5.75] |
+| mg4_cfbind_g015_v2 | DDI-V-VI | Mal. Sens. | 35.42 | 37.50 | 31.25 | 31.25 | -6.25 [-14.00, +0.00] | -4.17 [-15.91, +7.14] |
+| mg4_cfbind_g015_v2 | MedThinkVQA | Acc | 44.44 | 43.61 | 43.75 | 43.75 | +0.14 [-0.97, +1.25] | -0.69 [-2.22, +0.83] |
+| mg4_outcome_acl_v2 | Derm7pt | BAcc | 55.62 | 57.06 | 57.13 | 55.88 | -1.17 [-3.66, +0.47] | +0.26 [-2.93, +3.64] |
+| mg4_outcome_acl_v2 | Derm7pt | Mal. Sens. | 52.48 | 52.48 | 51.49 | 50.50 | -1.98 [-5.94, +1.98] | -1.98 [-5.94, +1.98] |
+| mg4_outcome_acl_v2 | DDI | BAcc | 61.97 | 63.95 | 62.95 | 62.26 | -1.69 [-3.66, +0.19] | +0.29 [-2.22, +2.81] |
+| mg4_outcome_acl_v2 | DDI | Mal. Sens. | 53.22 | 56.14 | 54.97 | 53.80 | -2.34 [-5.66, +0.62] | +0.58 [-3.57, +4.68] |
+| mg4_outcome_acl_v2 | DDI-V-VI | BAcc | 54.91 | 57.63 | 56.27 | 55.74 | -1.89 [-5.47, +1.66] | +0.83 [-3.63, +5.73] |
+| mg4_outcome_acl_v2 | DDI-V-VI | Mal. Sens. | 37.50 | 41.67 | 39.58 | 41.67 | +0.00 [-6.00, +6.00] | +4.17 [-3.71, +12.82] |
+| mg4_outcome_acl_v2 | MedThinkVQA | Acc | 44.31 | 43.33 | 43.75 | 44.03 | +0.69 [-0.14, +1.67] | -0.28 [-1.67, +1.11] |
+
+Support uses the mean calibrated value over distinct cited findings. Visual contrast adds twice the difference between the placebo and cited direct-answer probabilities. An absent pair contributes zero contrast. All-invalid bags are errors.
+
+| Policy | Panel | Metric | Support vs MV@8 | Support vs greedy |
+| --- | --- | --- | ---: | ---: |
+| q9_cfbind_g015_v2 | Derm7pt | BAcc | -0.59 [-1.68, +0.00] | +0.66 [-1.59, +3.75] |
+| q9_cfbind_g015_v2 | Derm7pt | Mal. Sens. | +0.00 [+0.00, +0.00] | +0.00 [-3.96, +3.96] |
+| q9_cfbind_g015_v2 | DDI | BAcc | -0.07 [-1.15, +0.92] | +0.36 [-1.65, +2.34] |
+| q9_cfbind_g015_v2 | DDI | Mal. Sens. | -1.17 [-2.99, +0.00] | -1.75 [-5.33, +1.66] |
+| q9_cfbind_g015_v2 | DDI-V-VI | BAcc | -0.41 [-2.97, +1.30] | -1.87 [-6.20, +1.56] |
+| q9_cfbind_g015_v2 | DDI-V-VI | Mal. Sens. | -2.08 [-6.82, +0.00] | -6.25 [-14.29, +0.00] |
+| q9_cfbind_g015_v2 | MedThinkVQA | Acc | -0.14 [-0.69, +0.28] | -0.28 [-1.39, +0.83] |
+| q9_outcome_acl_v2 | Derm7pt | BAcc | -0.20 [-0.59, +0.00] | +0.09 [-0.70, +0.96] |
+| q9_outcome_acl_v2 | Derm7pt | Mal. Sens. | -0.99 [-2.97, +0.00] | +0.00 [-3.96, +3.96] |
+| q9_outcome_acl_v2 | DDI | BAcc | +0.69 [-0.56, +2.03] | +1.15 [-1.09, +3.35] |
+| q9_outcome_acl_v2 | DDI | Mal. Sens. | +1.17 [-1.11, +3.53] | -0.58 [-4.42, +3.18] |
+| q9_outcome_acl_v2 | DDI-V-VI | BAcc | +2.08 [+0.00, +5.32] | +0.43 [-4.90, +5.74] |
+| q9_outcome_acl_v2 | DDI-V-VI | Mal. Sens. | +4.17 [+0.00, +10.64] | -4.17 [-14.29, +5.66] |
+| q9_outcome_acl_v2 | MedThinkVQA | Acc | +0.28 [+0.00, +0.69] | +0.42 [-0.28, +1.11] |
+| mg4_cfbind_g015_v2 | Derm7pt | BAcc | +1.14 [+0.00, +3.34] | +1.02 [-2.78, +4.96] |
+| mg4_cfbind_g015_v2 | Derm7pt | Mal. Sens. | +0.00 [+0.00, +0.00] | +0.99 [-1.98, +4.95] |
+| mg4_cfbind_g015_v2 | DDI | BAcc | -1.46 [-3.11, +0.10] | -0.16 [-2.95, +2.70] |
+| mg4_cfbind_g015_v2 | DDI | Mal. Sens. | -2.92 [-6.10, +0.00] | -1.75 [-6.78, +3.23] |
+| mg4_cfbind_g015_v2 | DDI-V-VI | BAcc | -3.44 [-7.45, -0.30] | -0.51 [-6.79, +5.47] |
+| mg4_cfbind_g015_v2 | DDI-V-VI | Mal. Sens. | -6.25 [-14.00, +0.00] | -4.17 [-15.91, +7.14] |
+| mg4_cfbind_g015_v2 | MedThinkVQA | Acc | +0.14 [-0.42, +0.69] | -0.69 [-2.08, +0.56] |
+| mg4_outcome_acl_v2 | Derm7pt | BAcc | +0.08 [-0.70, +0.85] | +1.51 [-0.38, +4.31] |
+| mg4_outcome_acl_v2 | Derm7pt | Mal. Sens. | -0.99 [-4.95, +1.98] | -0.99 [-4.95, +1.98] |
+| mg4_outcome_acl_v2 | DDI | BAcc | -1.00 [-2.23, +0.11] | +0.98 [-1.40, +3.32] |
+| mg4_outcome_acl_v2 | DDI | Mal. Sens. | -1.17 [-3.01, +0.00] | +1.75 [-1.99, +5.56] |
+| mg4_outcome_acl_v2 | DDI-V-VI | BAcc | -1.36 [-4.13, +0.65] | +1.36 [-2.85, +5.72] |
+| mg4_outcome_acl_v2 | DDI-V-VI | Mal. Sens. | -2.08 [-6.98, +0.00] | +2.08 [-4.76, +9.52] |
+| mg4_outcome_acl_v2 | MedThinkVQA | Acc | +0.42 [-0.28, +1.11] | -0.56 [-1.81, +0.69] |
