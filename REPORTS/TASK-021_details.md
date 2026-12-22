@@ -1208,3 +1208,48 @@ Queue and receipt digest 6954aa64bd11c72cc35696fc3c4888a2bf3dfe07c53fd063d60502b
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_q9_cfbind_obs_g045_v3. Adapter SHA-256 is 1002822a162817e1c33f66ec307fc3cb5ab057479d675933164dc68d54f21473.
+
+## Verify first answers for q9_cfbind_obs_g045_v3 · 2026-12-22T19:49:16Z
+
+Qwen3.5-9B with CausalDDx-Obs-045-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,189 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation.
+
+Percentages below use the same adapters. Melanoma recall is the sensitivity endpoint on Derm7pt. The 207 DDI V–VI cases are already counted in the full sample. Macro F1 on finding questions averages per-finding positive F1.
+
+| Panel | Protocol | N | Invalid | Acc | BAcc | Macro F1 | Sensitivity | Neg. Spec. | Pos. F1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | raw | 395 | 395 | 0.00 | 0.00 | 0.00 | 0.00 | — | — |
+| Derm7pt | structured | 395 | 0 | 74.18 | 60.38 | 59.23 | 52.48 | — | — |
+| Derm7pt | structured-closed-retry | 395 | 0 | 74.18 | 60.38 | 59.23 | 52.48 | — | — |
+| Derm7pt checklist | raw | 2765 | 0 | 81.34 | — | 46.14 | — | 94.63 | 53.26 |
+| Derm7pt checklist | structured | 2765 | 0 | 81.66 | — | 44.76 | — | 95.74 | 52.48 |
+| Derm7pt checklist | structured-closed-retry | 2765 | 0 | 81.66 | — | 44.76 | — | 95.74 | 52.48 |
+| SkinCon | raw | 31008 | 0 | 92.89 | — | 31.81 | — | 93.48 | 60.56 |
+| SkinCon | structured | 31008 | 0 | 93.37 | — | 32.35 | — | 94.05 | 61.97 |
+| SkinCon | structured-closed-retry | 31008 | 0 | 93.37 | — | 32.35 | — | 94.05 | 61.97 |
+| IU-Xray | raw | 607 | 0 | 97.86 | — | 56.75 | — | 99.46 | 86.32 |
+| IU-Xray | structured | 607 | 0 | 97.86 | — | 57.26 | — | 99.64 | 86.02 |
+| IU-Xray | structured-closed-retry | 607 | 0 | 97.86 | — | 57.26 | — | 99.64 | 86.02 |
+| MedThinkVQA | raw | 720 | 674 | 2.92 | — | — | — | — | — |
+| MedThinkVQA | structured | 720 | 0 | 43.06 | — | — | — | — | — |
+| MedThinkVQA | structured-closed-retry | 720 | 0 | 43.06 | — | — | — | — | — |
+| DDI | raw | 656 | 30 | 56.40 | 60.29 | 55.80 | 68.42 | — | — |
+| DDI V–VI | raw | 207 | 21 | 49.76 | 48.39 | 47.74 | 45.83 | — | — |
+| DDI | structured | 656 | 0 | 62.80 | 64.62 | 59.85 | 68.42 | — | — |
+| DDI V–VI | structured | 207 | 0 | 59.42 | 56.13 | 53.29 | 50.00 | — | — |
+| DDI | structured-closed-retry | 656 | 0 | 62.80 | 64.62 | 59.85 | 68.42 | — | — |
+| DDI V–VI | structured-closed-retry | 207 | 0 | 59.42 | 56.13 | 53.29 | 50.00 | — | — |
+| Fitzpatrick17k | raw | 3000 | 90 | 75.47 | 75.47 | 76.41 | 66.80 | — | — |
+| Fitzpatrick17k | structured | 3000 | 0 | 76.97 | 76.97 | 76.77 | 67.73 | — | — |
+| Fitzpatrick17k | structured-closed-retry | 3000 | 0 | 76.97 | 76.97 | 76.77 | 67.73 | — | — |
+
+The independent replay checked 87 point estimates using scikit-learn 1.6.1. It shared the answer extractor. The largest absolute discrepancy was 1.11e-16 before rounding. Adapter 1002822a162817e1c33f66ec307fc3cb5ab057479d675933164dc68d54f21473. Prediction set 30c218fb3940506d2eb63293882d33cd1237e08946cb1efe4623ada10f79d928. Clinical replay a525140d973d650209777a6caa0d1454061e363c1e807ef5a8a23a52798e5f7a.
+
+| Panel | Input SHA-256 | Prediction SHA-256 | Prompt map SHA-256 | Label SHA-256 |
+| --- | --- | --- | --- | --- |
+| Derm7pt | a4287bb8f62ad35e26e7fc2b05720ab3de5ff8c9b655b3d702cf66a90e6bb263 | 2e9d846ba7744d22ceeeedeb2d125ed56069e9cbf6be8e5fb421a98b5d078676 | 8bc1e5aa4cc1225f6060e3dcb1339dc90ae3d269a570cf370a857216680570de | e53568bbe5d7bca741472cf9c6a0d4b2e0539316e4f94db38e52f6b863c90616 |
+| Derm7pt_findings | f8fd8930b2a0af83608c5e8950850d99919e231688001aa696564d6c401096b6 | cea0b2dc80b3133c1248cb2627f452d1673cb679ab3078da197c2581fafa88b4 | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f | 274790f31c870f7cce3f40c5a8c15f9a0d70fcea4a12ff9a57f9cb91c75bd4ee |
+| SkinCon | f77494d057816799f96bf3dc36d1f7bec7bf8551fe37dc25b2f800a6c74f5340 | 8d1d5863f18875df559655625a965f23e8c17eba6176c623ce953dea62f94d2c | 3d2e8aa0f37b9cb9f4857b7a3458a31c7abe1fc0b281290b84a44448d0f838c4 | 498e1cae3d02d034b23af2d3ad7dc1b00186edd1be275a482b18933d58b26276 |
+| IU-Xray | ccd054dd99b8550ce1644f9d3716ea4833abbefd4b08688f1917b52c5a6fdb4a | 764f6f6445c3744e5b69c9395f194268ca4e1b8fb4230db9513b86fa48bfa12b | e6919cfaae4e37e9ced945e7f299fad55d6af690fed573c760a107081fcd8c2a | de9b3db404b5911a83cc63af9414735be68bbbdf82f3fe51383cb7987ed6f4b5 |
+| MedThinkVQA | c58f059f8d6f49c9868eebe07373cf5e5e6b321e0a5aa50e830363061a4755a4 | 9ef6a40d7d7e915aee1b11369a4ca1278eb886393f336ba754928744b0c5f0b3 | 8cc3dbc9f1cd1e8d6ad831a7ea4ad9d079a366ba896c1e07f5b9638b4b5f46f9 | ab34fd900b411b5ee25f6472b0b45453a589645a65b2e4532e10fa2550f254c4 |
+| DDI | 092069a7bb16a23435b924ccd4e7ae33f14ef0b2c86da3374a09e99a40d88948 | ba3900ff376b90a06acc188e61a6722d36b28dde036e73d661b0d315ea8b8c9a | 55b28eeef6b1b70899e3abe780918c5bacb6d5a58863ced0566ffcdec852cac5 | 2c54cb02b1c7079462d663e3731a126a355752c2234c101d5663061ffa298aa9 |
+| Fitzpatrick17k | 0b08c724f5835dd310d5e5c6aed42dc83f55335812d9046d4b6f71cf290c2bba | 0d6a5adc66f0d1f36646395b788ee1717f8074dff2b222b82ce63604771563b3 | d7ee108799c7309f90251658a0495206c9fe4b6b76435f0361f3ecd052b5876c | 8f611e37db15eb739ae11766b7e04a2e1e495d3e07eb386f35a69ccf304f582c |
