@@ -1145,3 +1145,9 @@ No qualifying gaps.
 Hardware activity does not measure model throughput or clinical quality.
 
 The raw counters remain local. The aggregate SHA-256 is 54b90a42ad65d98136729c79c5009dfb707685f90449ba17ae676ffc5ac1355d.
+
+## Reconcile four 600-step policies and 16 clinical comparisons · 2026-12-22T09:35:55Z
+
+All four fixed-seed policies completed 600 optimizer steps each. The independently checked ledger covers 96 first-answer and control rows, 16 paired clinical comparisons and 48 new blind aggregation rows. The forensic audit covers 12 reciprocal contrasts. The canonical scorecard above reports the common-correct fixed-input decoder endpoint. The detailed report retains alternate populations, calibration drift, coverage and template diversity. The GPU audit reports gaps separately.
+
+The results are retrospective and describe one training seed. No test outcome selected a policy, changed a training configuration or authorized a new run. The transfer and replication studies remain deferred. The controlled TTS study uses only predeclared endpoints. External blind evaluation requires a separate lock.
