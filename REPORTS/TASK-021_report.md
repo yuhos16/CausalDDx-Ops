@@ -87,3 +87,7 @@ The four named Qwen adapter digests match the step-600 files. The controller loc
 TASK-021 continues unchanged. TASK-022 will test the process ablation at seed 2027 and replicate direct binding at seeds 2028 and 2029 after the complete crossover. No further CVC-TTS runs are scheduled. The sealed K=8 analysis remains available for the appendix. Transfer remains paused.
 
 The controller approved the Qwen portion of A2. The user requires both final adapters to be explicitly locked before any A2 call. MedGemma remains undecided. Qwen preparation is offline pending the second lock or a direct user exception. No A2 requests have been sent.
+
+## mg4_cfbind_obs_g015_v3 step=93 elapsed=0.526h · 2026-12-22T10:10:13Z
+
+Verified 93 optimizer updates and 23,808 sampled responses. Mean training accuracy was 73.30%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,450,876 tokens. Mean update time was 19.05 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-021_details.md).
