@@ -266,3 +266,7 @@ All eight evaluation ranks are launching for medgemma_4b at the 600-update endpo
 ## Replay sampled prefixes against actual training receipts for mg4_cfbind_obs_g015_v3 · 2026-12-22T12:56:31Z
 
 A separate CPU check matched 2,304 queued training rollouts for mg4_cfbind_obs_g015_v3 to the next update's rank receipts across 9 saved training queues. All 939 eligible contrasts reproduced their exact masked-prefix digests. The check used 29,098 sampled observation tokens and verified the lengths of 1,716 gold tokens. It found zero ddx, differential or answer tags inside these observation prefixes. Every intact score agreed with its recorded anchor. Unassigned cases had neither a pair nor a prefix receipt. This audits the stored queues only. [Details](TASK-021_details.md).
+
+## Verify first answers for mg4_cfbind_obs_g015_v3 · 2026-12-22T13:09:52Z
+
+MedGemma-4B with CausalDDx-Obs-015-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 209 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-021_details.md).

@@ -166,3 +166,48 @@ The 70-hour guard is d7_clinical_mg4_cfbind_obs_g015_v3. Adapter SHA-256 is fddc
 A separate CPU check matched 2,304 queued training rollouts for mg4_cfbind_obs_g015_v3 to the next update's rank receipts across 9 saved training queues. All 939 eligible contrasts reproduced their exact masked-prefix digests. The check used 29,098 sampled observation tokens and verified the lengths of 1,716 gold tokens. It found zero ddx, differential or answer tags inside these observation prefixes. Every intact score agreed with its recorded anchor. Unassigned cases had neither a pair nor a prefix receipt. This audits the stored queues only.
 
 Queue and receipt digest 89d0031be1ad4d1b6a25622729fee4778050b1b6acca1c071ec036a436098034. CPU guard bd50fe91d3e63b17c0185820ce9d13158398d5a67f68560960ee08b8266e9abd. Verification script 45387379e5e826f541dff85dc77b6a08af0462f3f966af7964b93018fe147847.
+
+## Verify first answers for mg4_cfbind_obs_g015_v3 · 2026-12-22T13:09:52Z
+
+MedGemma-4B with CausalDDx-Obs-015-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 209 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation.
+
+Percentages below use the same adapters. Melanoma recall is the sensitivity endpoint on Derm7pt. The 207 DDI V–VI cases are already counted in the full sample. Macro F1 on finding questions averages per-finding positive F1.
+
+| Panel | Protocol | N | Invalid | Acc | BAcc | Macro F1 | Sensitivity | Neg. Spec. | Pos. F1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | raw | 395 | 14 | 18.99 | 26.93 | 13.63 | 34.65 | — | — |
+| Derm7pt | structured | 395 | 0 | 67.85 | 54.42 | 46.66 | 53.47 | — | — |
+| Derm7pt | structured-closed-retry | 395 | 0 | 67.85 | 54.42 | 46.66 | 53.47 | — | — |
+| Derm7pt checklist | raw | 2765 | 0 | 77.79 | — | 46.90 | — | 88.09 | 51.88 |
+| Derm7pt checklist | structured | 2765 | 0 | 79.31 | — | 44.98 | — | 91.00 | 52.25 |
+| Derm7pt checklist | structured-closed-retry | 2765 | 0 | 79.31 | — | 44.98 | — | 91.00 | 52.25 |
+| SkinCon | raw | 31008 | 0 | 91.58 | — | 27.54 | — | 91.99 | 56.82 |
+| SkinCon | structured | 31008 | 0 | 92.17 | — | 27.32 | — | 92.81 | 57.84 |
+| SkinCon | structured-closed-retry | 31008 | 0 | 92.17 | — | 27.32 | — | 92.81 | 57.84 |
+| IU-Xray | raw | 607 | 0 | 97.69 | — | 56.08 | — | 98.92 | 86.00 |
+| IU-Xray | structured | 607 | 0 | 97.69 | — | 55.52 | — | 99.28 | 85.42 |
+| IU-Xray | structured-closed-retry | 607 | 0 | 97.69 | — | 55.52 | — | 99.28 | 85.42 |
+| MedThinkVQA | raw | 720 | 129 | 35.28 | — | — | — | — | — |
+| MedThinkVQA | structured | 720 | 0 | 44.31 | — | — | — | — | — |
+| MedThinkVQA | structured-closed-retry | 720 | 0 | 44.31 | — | — | — | — | — |
+| DDI | raw | 656 | 12 | 76.07 | 55.80 | 54.77 | 13.45 | — | — |
+| DDI V–VI | raw | 207 | 7 | 78.26 | 57.49 | 58.97 | 18.75 | — | — |
+| DDI | structured | 656 | 0 | 67.68 | 63.76 | 61.98 | 55.56 | — | — |
+| DDI V–VI | structured | 207 | 0 | 66.67 | 57.21 | 56.52 | 39.58 | — | — |
+| DDI | structured-closed-retry | 656 | 0 | 67.68 | 63.76 | 61.98 | 55.56 | — | — |
+| DDI V–VI | structured-closed-retry | 207 | 0 | 66.67 | 57.21 | 56.52 | 39.58 | — | — |
+| Fitzpatrick17k | raw | 3000 | 54 | 55.70 | 55.70 | 48.07 | 16.47 | — | — |
+| Fitzpatrick17k | structured | 3000 | 0 | 75.23 | 75.23 | 74.90 | 63.67 | — | — |
+| Fitzpatrick17k | structured-closed-retry | 3000 | 0 | 75.23 | 75.23 | 74.90 | 63.67 | — | — |
+
+The independent replay checked 87 point estimates using scikit-learn 1.6.1. It shared the answer extractor. The largest absolute discrepancy was 1.11e-16 before rounding. Adapter fddc562acd3cc2ca12a776ec9235cfd19726c861e736109f34fc4ff31ad4a18c. Prediction set afe77fc543d788ac5a18fcdeb96a15fd4cfa3d23ac009cb235d4e82819cfc789. Clinical replay 5b42038063c98dff12fe6e509c9d49a75cc8e93bd9f1aa9901d7184740a8dc5f.
+
+| Panel | Input SHA-256 | Prediction SHA-256 | Prompt map SHA-256 | Label SHA-256 |
+| --- | --- | --- | --- | --- |
+| Derm7pt | a4287bb8f62ad35e26e7fc2b05720ab3de5ff8c9b655b3d702cf66a90e6bb263 | e7324372fe460bf69389a44adb3dcac4525a746d9156d73bea7f442183057396 | 8b50b9e7cb0c6b58370c4173da22cca361559c06b8f939e8d71a467f3fecc7ef | e53568bbe5d7bca741472cf9c6a0d4b2e0539316e4f94db38e52f6b863c90616 |
+| Derm7pt_findings | f8fd8930b2a0af83608c5e8950850d99919e231688001aa696564d6c401096b6 | a3696c86b90008c14d3898b6de3232da62a0ceffb7a5bedbc7002c1854832035 | 8b1805aad820342498b9ca9d42827f6afab837c2566ced63e0ffe4e12545fa10 | 274790f31c870f7cce3f40c5a8c15f9a0d70fcea4a12ff9a57f9cb91c75bd4ee |
+| SkinCon | f77494d057816799f96bf3dc36d1f7bec7bf8551fe37dc25b2f800a6c74f5340 | c0dce0634f1fd8462de5e7f531fcd021167e352cce7efc4a06b22b726f1ec0ee | 5dcff870dd361fc33c8ffab10cbd1bb3585ffdf1fb98814c5e3c71541670b121 | 498e1cae3d02d034b23af2d3ad7dc1b00186edd1be275a482b18933d58b26276 |
+| IU-Xray | ccd054dd99b8550ce1644f9d3716ea4833abbefd4b08688f1917b52c5a6fdb4a | 6e10f022b04d78bf4488c6d5049a25054390f4db712526e4223a783161300ea3 | 533b378f84de1aaa0042e26837ee04bd341ddfe112ce9b0dc3c87cb309957d02 | de9b3db404b5911a83cc63af9414735be68bbbdf82f3fe51383cb7987ed6f4b5 |
+| MedThinkVQA | c58f059f8d6f49c9868eebe07373cf5e5e6b321e0a5aa50e830363061a4755a4 | de2785e157af90e2eba78b4ce88ec402899e6284eeccbbd5005621ca4025d3f0 | 23322b1563f623eb648a1f0288b51cfa3add784cdf76b7605dfec7b4798a9f16 | ab34fd900b411b5ee25f6472b0b45453a589645a65b2e4532e10fa2550f254c4 |
+| DDI | 092069a7bb16a23435b924ccd4e7ae33f14ef0b2c86da3374a09e99a40d88948 | d9185aed604afed664650582f862ee19e530b2e2750151c66f995199f6ee9bff | 75152bdc3713deb0e700998648627b56c201eb6354eb41daba30686d6d39871a | 2c54cb02b1c7079462d663e3731a126a355752c2234c101d5663061ffa298aa9 |
+| Fitzpatrick17k | 0b08c724f5835dd310d5e5c6aed42dc83f55335812d9046d4b6f71cf290c2bba | 30e6417911acd9ab24084b4d6dfdc9b749eefc0d7e4fef40e53a0463d0dfa5b3 | fbbff3f7df62dd698b8c72f1a5e888c526b8d914acb82d6696df6acadca319b0 | 8f611e37db15eb739ae11766b7e04a2e1e495d3e07eb386f35a69ccf304f582c |
