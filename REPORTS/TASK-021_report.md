@@ -467,3 +467,7 @@ A separate CPU check matched 2,304 queued training rollouts for mg4_cfbind_obs_g
 ## Verify first answers for mg4_cfbind_obs_g005_v3 · 2026-12-22T16:43:20Z
 
 MedGemma-4B with CausalDDx-Obs-005-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 503 invalid responses and the structured prompt yielded 1. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-021_details.md).
+
+## Start q9_cfbind_obs_g045_v3 · 2026-12-22T16:43:44Z
+
+The 70-hour guard registered q9_cfbind_obs_g045_v3 at 2026-12-22T16:43:42.370960+00:00 with registered training source ce13840b9536e687193fd34367405a42f9535389. The launch revision is ce13840b9536e687193fd34367405a42f9535389. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.045. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f. [Details](TASK-021_details.md).
