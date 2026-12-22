@@ -24,3 +24,13 @@ The 32 focused tests include exact token boundaries, forbidden tags, gold-only s
 ## Start mg4_cfbind_obs_g015_v3 · 2026-12-22T09:37:50Z
 
 The 70-hour guard registered mg4_cfbind_obs_g015_v3 at 2026-12-22T09:37:48.710816+00:00 with registered training source ce13840b9536e687193fd34367405a42f9535389. The launch revision is ce13840b9536e687193fd34367405a42f9535389. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.015. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d.
+
+## mg4_cfbind_obs_g015_v3 step=3 elapsed=0.051h · 2026-12-22T09:41:51Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.30%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,591 tokens. Mean update time was 21.97 seconds. Highest policy allocation was 31.23 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter 022fc44944d30544adc047a76e149ab87ad9bfa6b0c1c936dd14906629d2a356. Snapshot 86d2f403b31af1e67721537a4cdb655cf8ccb265b5830a53d3c9f79d950cb54c across 17 files. Audit eee08446f58a204aad1e91e423f222fae10f519db5fef3dda8af770176cd00ec. Signed rank receipts a7ed40b5788f5a0bd40220140052b3a9aa0653cd540f6222bf0e1929325ebfc7.
+
+The independent receipt calculation verified 1,292 directed observations, 2 duplicate penalties, 67 attenuated responses and 324 cited and placebo comparisons. Positive unscaled contrasts occurred on 95 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.357357, mean placebo minus cited log probability -0.015962, active fraction 0.957333, and mean squared placebo drift 0.131900. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 324 eligible pairs carried an observation prefix receipt. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
