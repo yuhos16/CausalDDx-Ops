@@ -8,14 +8,14 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome (0, 0) | 57.20 | 60.40 | 64.85 | 71.35 | 59.04 | 58.33 | 77.67 | 70.20 | 43.33 |
 | S-Only Ont (0.25, 0) | 61.58 | 67.33 | 64.13 | 74.85 | 61.01 | 66.67 | 78.87 | 74.53 | 43.19 |
-| CF-Bind Only (0, 0.045) | — | — | — | — | — | — | — | — | — |
+| CF-Bind Only (0, 0.045) | 55.91 | 58.42 | 64.83 | 71.93 | 57.68 | 56.25 | 76.97 | 68.53 | 44.03 |
 | CausalDDx (0.25, 0.045) | 63.00 | 63.37 | 64.90 | 69.59 | 58.84 | 54.17 | 77.90 | 70.53 | 44.31 |
 
 | Policy (λ_proc, λ_cf) | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome (0, 0) | 61.98 | 89.21 | 62.85 | 94.42 | 65.59 | 93.58 | 28.28 | 97.44 | 86.02 | 99.64 |
 | S-Only Ont (0.25, 0) | 58.00 | 93.90 | 64.52 | 95.30 | 67.13 | 94.50 | 28.57 | 98.17 | 86.02 | 99.64 |
-| CF-Bind Only (0, 0.045) | — | — | — | — | — | — | — | — | — | — |
+| CF-Bind Only (0, 0.045) | 61.26 | 89.98 | 61.92 | 93.94 | 64.74 | 93.16 | 30.18 | 96.76 | 87.50 | 99.46 |
 | CausalDDx (0.25, 0.045) | 59.85 | 92.35 | 62.08 | 94.11 | 64.98 | 93.35 | 28.97 | 96.83 | 88.42 | 99.64 |
 
 | Policy (λ_proc, λ_cf) | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
@@ -249,3 +249,7 @@ Rank 7 failed to open a local rendezvous port before loading the model. The orig
 ## Start q9_cfbind_g045_s2028 · 2026-12-22T23:20:41Z
 
 The 70-hour guard registered q9_cfbind_g045_s2028 at 2026-12-22T23:20:39.112310+00:00 with registered training source 548909830416d5af00c156b134fefd32ed2555de. The launch revision is 548909830416d5af00c156b134fefd32ed2555de. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2028. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.045. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f. [Details](TASK-022_details.md).
+
+## Pair clinical outcomes for q9_cfbind_noproc_g045_v2 · 2026-12-22T23:21:05Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 c0f0911b2dc9306cba6c124ac67052d9f065ae4230e057857a3188dc28f4059f. [Details](TASK-022_details.md).
