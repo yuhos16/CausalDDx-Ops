@@ -736,3 +736,7 @@ For each family, compare each dose with Outcome, S-only and ontology-floor S-onl
 ## Bind ten policies to the first structured diagnosis responses · 2026-12-22T07:58:01Z
 
 The four new, four support-only and two outcome-only policies share identical questions within each family. The frozen extraction covers 3,950 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-020_details.md).
+
+## Seal the pure text inversion measurements · 2026-12-22T08:01:08Z
+
+The four new policies returned 1,580 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-020_details.md).
