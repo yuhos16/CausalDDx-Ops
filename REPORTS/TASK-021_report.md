@@ -10,7 +10,7 @@ Direct uses the original question and answer prefix. Obs adds the sampled observ
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Qwen3.5-9B | S-only ontology | 61.58 | 67.33 | 64.13 | 74.85 | 61.01 | 66.67 | 78.87 | 74.53 | 43.19 |
 | Qwen3.5-9B | Direct 0.045 | 63.00 | 63.37 | 64.90 | 69.59 | 58.84 | 54.17 | 77.90 | 70.53 | 44.31 |
-| Qwen3.5-9B | Obs 0.045 | — | — | — | — | — | — | — | — | — |
+| Qwen3.5-9B | Obs 0.045 | 60.38 | 52.48 | 64.62 | 68.42 | 56.13 | 50.00 | 76.97 | 67.73 | 43.06 |
 | MedGemma-4B | S-only ontology | 58.05 | 54.46 | 61.20 | 54.97 | 54.19 | 35.42 | 76.67 | 67.60 | 44.31 |
 | MedGemma-4B | Direct 0.015 | 55.51 | 48.51 | 63.34 | 52.05 | 56.70 | 35.42 | 75.20 | 63.20 | 44.44 |
 | MedGemma-4B | Obs 0.015 | 54.42 | 53.47 | 63.76 | 55.56 | 57.21 | 39.58 | 75.23 | 63.67 | 44.31 |
@@ -20,7 +20,7 @@ Direct uses the original question and answer prefix. Obs adds the sampled observ
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Qwen3.5-9B | S-only ontology | 58.00 | 93.90 | 64.52 | 95.30 | 67.13 | 94.50 | 28.57 | 98.17 | 86.02 | 99.64 |
 | Qwen3.5-9B | Direct 0.045 | 59.85 | 92.35 | 62.08 | 94.11 | 64.98 | 93.35 | 28.97 | 96.83 | 88.42 | 99.64 |
-| Qwen3.5-9B | Obs 0.045 | — | — | — | — | — | — | — | — | — | — |
+| Qwen3.5-9B | Obs 0.045 | 52.48 | 95.74 | 61.97 | 94.05 | 64.65 | 93.21 | 30.07 | 97.09 | 86.02 | 99.64 |
 | MedGemma-4B | S-only ontology | 53.53 | 92.64 | 49.82 | 89.84 | 63.30 | 93.12 | 8.72 | 77.97 | 83.87 | 99.46 |
 | MedGemma-4B | Direct 0.015 | 52.47 | 91.92 | 56.34 | 92.30 | 63.04 | 92.79 | 15.61 | 90.54 | 85.42 | 99.28 |
 | MedGemma-4B | Obs 0.015 | 52.25 | 91.00 | 57.84 | 92.81 | 62.05 | 92.40 | 21.44 | 94.27 | 85.42 | 99.28 |
@@ -668,3 +668,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## Verify first answers for q9_cfbind_obs_g045_v3 · 2026-12-22T19:49:16Z
 
 Qwen3.5-9B with CausalDDx-Obs-045-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,189 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-021_details.md).
+
+## Pair clinical outcomes for q9_cfbind_obs_g045_v3 · 2026-12-22T19:50:13Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 e64e3a17469d9d18fc258884d2b6cef17ad36e12e54f1ad832b0291e519edb07. [Details](TASK-021_details.md).
