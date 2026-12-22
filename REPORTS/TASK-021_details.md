@@ -1202,3 +1202,9 @@ Across all updates, the mean binding loss was 0.155197, mean placebo minus cited
 A separate CPU check matched 1,536 queued training rollouts for q9_cfbind_obs_g045_v3 to the next update's rank receipts across 6 saved training queues. All 690 eligible contrasts reproduced their exact masked-prefix digests. The check used 22,565 sampled observation tokens and verified the lengths of 1,298 gold tokens. It found zero ddx, differential or answer tags inside these observation prefixes. Every intact score agreed with its recorded anchor. Unassigned cases had neither a pair nor a prefix receipt. This audits the stored queues only.
 
 Queue and receipt digest 6954aa64bd11c72cc35696fc3c4888a2bf3dfe07c53fd063d60502b3e68e7a3d. CPU guard a0c2ae779a48dbe81722d34fc2f10d7dd482e8b755defefe5ad62c75e450b673. Verification script 45387379e5e826f541dff85dc77b6a08af0462f3f966af7964b93018fe147847.
+
+## Start q9_cfbind_obs_g045_v3 clinical evaluation · 2026-12-22T19:35:42Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_q9_cfbind_obs_g045_v3. Adapter SHA-256 is 1002822a162817e1c33f66ec307fc3cb5ab057479d675933164dc68d54f21473.
