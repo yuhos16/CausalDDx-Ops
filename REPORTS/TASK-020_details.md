@@ -2919,3 +2919,17 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 | q9_sonly_v1 | correct_text | Absent | 11 | 9.09 [9.09, 9.09] |
 | q9_sonly_v1 | correct_text | Present | 292 | 14.04 [10.27, 18.15] |
 | q9_sonly_v1 | correct_text | Unassigned | 0 | — |
+
+## Lock the four K=8 policies and the prediction rule · 2026-12-22T08:19:23Z
+
+Four fixed policies use 395 Derm7pt lesions, 656 DDI cases and 720 MedThinkVQA items each. DDI V–VI remains a subgroup of 207. Every policy draws eight structured rollouts once for each case. The 56,672 samples use temperature 0.7, top-p 0.9 and a 512-token limit. Each sample has an independent deterministic seed derived from 2027, panel, case and slot.
+
+The fixed first response provides the greedy comparator. A tied vote uses mean sequence log probability followed by lexical order. Unparsed rollouts abstain and a wholly invalid bag is a miss. Support is the mean calibrated frozen-SFT value over distinct findings. The direct-answer visual term uses a same-polarity uncited placebo and the selected cited finding, with the rollout's own answer and weights 1 and 2. The reader uses the Derm7pt calibration on that panel and the frozen global calibration elsewhere. Placebos use the seven checklist concepts, the 45 dermatology concepts or all 54 registered concepts respectively. Missing support and missing contrasts contribute zero. No scalar flip term or SFT edit is active.
+
+All four blind vote manifests must be registered before joining any targets. Only sampled candidate answers receive direct intervention scores. All four methods are frozen before reading targets. The scoring pass calculates metrics from sealed answers and never calls the voting function. This follows FEEDBACK/024. Plan SHA-256 84ab6e00f4f0f174d686adc4c597fe5fa2869c877f7c0cf07aa398abf1f969a4. Code 64e6b00262fd224d7fa7fe828ba582832288e7b9. Test receipt d26d85cabf67b5d2bf8e3798ec8e747b27aaeee4e15cf78e7255f36cd2e00045.
+| Fixed policy | Adapter SHA-256 | Frozen support recipe | Editor |
+| --- | ---: | ---: | ---: |
+| q9_cfbind_g015_v2 | 41a0a7f7cee98cf8e991191b6bcc1cf98f9c54bd56bcbe558d5b7bd8c663f37f | 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f | c0c4a7b9e5b10aeb2d1befb5680437f753fb1f963579ae4890c1241c9db901a2 |
+| q9_outcome_acl_v2 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f | c0c4a7b9e5b10aeb2d1befb5680437f753fb1f963579ae4890c1241c9db901a2 |
+| mg4_cfbind_g015_v2 | b2bb92668ef9e1d87e241261e9206d4c494630d6a555957a3e16bc9f49b9ef29 | b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d | ca5228bff651d9756b12a8d3e51f7e6471067464175916f7fcf6cc386d5391da |
+| mg4_outcome_acl_v2 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d | ca5228bff651d9756b12a8d3e51f7e6471067464175916f7fcf6cc386d5391da |

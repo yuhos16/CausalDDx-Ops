@@ -1007,3 +1007,7 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 | q9_sonly_v1 | correct_text | Absent | 11 | 9.09 [9.09, 9.09] |
 | q9_sonly_v1 | correct_text | Present | 292 | 14.04 [10.27, 18.15] |
 | q9_sonly_v1 | correct_text | Unassigned | 0 | — |
+
+## Lock the four K=8 policies and the prediction rule · 2026-12-22T08:19:23Z
+
+Four fixed policies use 395 Derm7pt lesions, 656 DDI cases and 720 MedThinkVQA items each. DDI V–VI remains a subgroup of 207. Every policy draws eight structured rollouts once for each case. The 56,672 samples use temperature 0.7, top-p 0.9 and a 512-token limit. Each sample has an independent deterministic seed derived from 2027, panel, case and slot. [Details](TASK-020_details.md).
