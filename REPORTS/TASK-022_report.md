@@ -276,3 +276,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## Validate the registered comparisons against fixed seed-2027 controls · 2026-12-22T23:24:29Z
 
 The protocol pairs identical evaluation cases. Both additional training seeds have two scheduled references, Outcome and S-Only Ont trained at seed 2027. The inherited equality check on training seeds would have rejected those four contrasts. Revision 567521e7d2637407487e898f5e1c891074ee1e11 allows exactly those cross-seed pairings while preserving the existing comparison list, panel identities, endpoint checks, first-answer scoring and 10,000 paired bootstrap draws. No seed-2028 or seed-2029 clinical output existed when this check changed. These estimates include differences in training draws. They cannot separate the effect of the method from training-seed variation. [Details](TASK-022_details.md).
+
+## q9_cfbind_g045_s2028 step=3 elapsed=0.076h · 2026-12-22T23:25:52Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.69%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,833 tokens. Mean update time was 19.34 seconds. Highest policy allocation was 42.22 GiB. Status RUNNING. [Details](TASK-022_details.md).
