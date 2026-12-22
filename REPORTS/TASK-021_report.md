@@ -676,3 +676,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-22T19:50:36Z
 
 For each family, compare each dose with Outcome, S-only and ontology-floor S-only. Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. Existing support-only and outcome-only measurements retain their original file hashes. This retrospective protocol uses only the frozen two-backbone clinical cohort. There is no model selection. [Details](TASK-021_details.md).
+
+## Replay the original visual protocol at its frozen revision · 2026-12-22T19:55:40Z
+
+The premeasurement design check halted before any new intervention file was created. The visual archive requires the original evidence helper. TASK-021 had added an optional training-only observation prefix to that helper. All eight original archive digests passed with the unmodified verifier and code in revision 64e6b00262fd224d7fa7fe828ba582832288e7b9. A fresh reconstruction confirmed the identical 27-cell, 10,665-slot design. The current source and the historical source are checked separately. [Details](TASK-021_details.md).
