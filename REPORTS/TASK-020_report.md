@@ -1122,3 +1122,26 @@ mg4_outcome_acl_v2 completed verify with 14,168 rollouts in 240 immutable blocks
 ## Replay 56,672 draws and audit all 48 new blind aggregation rows · 2026-12-22T09:35:22Z
 
 All 16 fixed panel and subgroup comparisons used the same previously sealed samples across voting rules. The scorecard shows the locked first answer and three blind aggregations. The leaderboard appends only the three new blind methods per policy and endpoint. A second CPU process replayed all contrasts and matched the canonical result and table exactly. [Details](TASK-020_details.md).
+
+## Audit eight-card utilization through 2026-12-22T09:35Z · 2026-12-22T09:35:34Z
+
+On all eight cards the latest time-weighted hour spans 70.38–73.54% utilization. The longest sampled interval continuously below 70% on any card was 276.42 s. The lowest complete rolling hour since TASK-020 monitoring began was 28.86%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 44124.77 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention.
+
+| GPU | Mean % | Lowest hour % | Latest hour % | Longest below 70% (s) | Memory % | 1 s only latest hour % | 10 s only latest hour % | 10 s only longest below 70% (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 44.20 | 28.86 | 73.37 | 240.36 | 79.04 | 73.37 | 73.32 | 280.03 |
+| 1 | 44.96 | 29.84 | 70.51 | 276.42 | 78.94 | 70.51 | 71.73 | 280.04 |
+| 2 | 45.18 | 29.90 | 73.54 | 251.33 | 78.97 | 73.54 | 73.41 | 250.10 |
+| 3 | 44.74 | 29.19 | 72.98 | 262.41 | 78.80 | 72.98 | 73.14 | 260.03 |
+| 4 | 86.58 | 61.90 | 70.38 | 233.36 | 75.33 | 70.38 | 70.77 | 310.04 |
+| 5 | 87.79 | 62.62 | 72.47 | 224.35 | 74.78 | 72.47 | 73.39 | 300.04 |
+| 6 | 87.55 | 61.61 | 71.35 | 224.35 | 74.82 | 71.35 | 70.54 | 290.04 |
+| 7 | 87.81 | 63.44 | 72.84 | 213.34 | 75.08 | 72.84 | 73.45 | 290.04 |
+
+The fine series starts at 2026-12-21T19:51:10Z and ends at 2026-12-22T09:35:35Z. Each sample is weighted by the elapsed interval until the next sample. Exclude gaps above 30 seconds from rolling windows. The largest raw fine interval was 1.39 seconds. The combined series used 0 additional device observations. Its largest interval was 1.39 seconds. The independent one-second and ten-second estimates are also shown without substitution. An unavailable hour is marked with a dash. The table lists gaps over three seconds in the fine series and over thirty seconds in the standard series, with the number and range of readings strictly inside each interval on the same device. Simultaneous readings at an endpoint are excluded.
+
+No qualifying gaps.
+
+Hardware activity does not measure model throughput or clinical quality.
+
+The raw counters remain local. The aggregate SHA-256 is 54b90a42ad65d98136729c79c5009dfb707685f90449ba17ae676ffc5ac1355d.
