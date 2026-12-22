@@ -183,3 +183,22 @@ Verified 400 optimizer updates and 102,400 sampled responses. Mean training accu
 ## Begin the two MedGemma comparisons under FEEDBACK/027 · 2026-12-22T22:10:23Z
 
 Qwen has a verified aggregate and the ledger contains no MedGemma requests. The next two comparisons cover 7,956 requests. The runner rechecks the time window, both locks and available credit before admission. Previously unsettled transmissions retain their reservations. [Details](TASK-022_details.md).
+
+## Runtime checkpoint · 2026-12-22T22:20:37Z
+
+Active job q9_cfbind_noproc_g045_v2, last verified step 400. Supervisor {'pid': 369201, 'alive': True}, idle guard PID 22760 (dormant), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3599.7 | 48.2 | 11.0 |
+| 1 | 3599.7 | 49.59 | 11.0 |
+| 2 | 3599.7 | 49.77 | 11.0 |
+| 3 | 3599.7 | 49.06 | 11.0 |
+| 4 | 3599.7 | 95.7 | 2.0 |
+| 5 | 3599.7 | 95.9 | 3.0 |
+| 6 | 3599.7 | 96.01 | 2.0 |
+| 7 | 3599.7 | 96.58 | 1.1 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 392291, 'alive': True, 'module': 'A2', 'status': ['COMPLETED', 'IN_PROGRESS']}. Ledger through 2026-12-23T06:20:37.666349+08:00 has 35,652 settlements across modules, CNY 151.32271628 settled and CNY 44.72832000 reserved. No peak admissions. A2 Part 1 COMPLETED, Part 2 IN_PROGRESS. A2 admissions 13,136, settled CNY 54.64541934, reserved CNY 12.77952000. No clinical rows are inferred from partial results. Live training log through step 472. Only audited snapshots are eligible for resume. A5 admitted 3,760/3,760 cases, including any unsettled requests. Full independent replay covers 3,760 cases. A5 settlements total CNY 18.22272350.
