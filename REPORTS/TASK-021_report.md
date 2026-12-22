@@ -13,7 +13,7 @@ Direct uses the original question and answer prefix. Obs adds the sampled observ
 | Qwen3.5-9B | Obs 0.045 | — | — | — | — | — | — | — | — | — |
 | MedGemma-4B | S-only ontology | 58.05 | 54.46 | 61.20 | 54.97 | 54.19 | 35.42 | 76.67 | 67.60 | 44.31 |
 | MedGemma-4B | Direct 0.015 | 55.51 | 48.51 | 63.34 | 52.05 | 56.70 | 35.42 | 75.20 | 63.20 | 44.44 |
-| MedGemma-4B | Obs 0.015 | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | Obs 0.015 | 54.42 | 53.47 | 63.76 | 55.56 | 57.21 | 39.58 | 75.23 | 63.67 | 44.31 |
 | MedGemma-4B | Obs 0.005 | — | — | — | — | — | — | — | — | — |
 
 | Model | Policy | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
@@ -23,7 +23,7 @@ Direct uses the original question and answer prefix. Obs adds the sampled observ
 | Qwen3.5-9B | Obs 0.045 | — | — | — | — | — | — | — | — | — | — |
 | MedGemma-4B | S-only ontology | 53.53 | 92.64 | 49.82 | 89.84 | 63.30 | 93.12 | 8.72 | 77.97 | 83.87 | 99.46 |
 | MedGemma-4B | Direct 0.015 | 52.47 | 91.92 | 56.34 | 92.30 | 63.04 | 92.79 | 15.61 | 90.54 | 85.42 | 99.28 |
-| MedGemma-4B | Obs 0.015 | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | Obs 0.015 | 52.25 | 91.00 | 57.84 | 92.81 | 62.05 | 92.40 | 21.44 | 94.27 | 85.42 | 99.28 |
 | MedGemma-4B | Obs 0.005 | — | — | — | — | — | — | — | — | — | — |
 
 ### Faithfulness and polarity
@@ -274,3 +274,7 @@ MedGemma-4B with CausalDDx-Obs-015-s2027 produced 78,302 responses to 39,151 que
 ## Start mg4_cfbind_obs_g005_v3 · 2026-12-22T13:10:17Z
 
 The 70-hour guard registered mg4_cfbind_obs_g005_v3 at 2026-12-22T13:10:14.909704+00:00 with registered training source ce13840b9536e687193fd34367405a42f9535389. The launch revision is ce13840b9536e687193fd34367405a42f9535389. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.005. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d. [Details](TASK-021_details.md).
+
+## Pair clinical outcomes for mg4_cfbind_obs_g015_v3 · 2026-12-22T13:10:52Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 4838861f8ff6cf8ec36a5605a82db304bcd9ba2d11e549245d5c5711162009b5. [Details](TASK-021_details.md).
