@@ -1015,3 +1015,7 @@ Four fixed policies use 395 Derm7pt lesions, 656 DDI cases and 720 MedThinkVQA i
 ## Seal draw for q9_cfbind_g015_v2 · 2026-12-22T08:27:43Z
 
 q9_cfbind_g015_v2 completed draw with 14,168 rollouts in 240 immutable blocks. The structured extractor rejected 2 rollouts. The fixed case denominators remain intact. [Details](TASK-020_details.md).
+
+## Seal draw for q9_outcome_acl_v2 · 2026-12-22T08:35:59Z
+
+q9_outcome_acl_v2 completed draw with 14,168 rollouts in 240 immutable blocks. The structured extractor rejected 1 rollouts. The fixed case denominators remain intact. [Details](TASK-020_details.md).
