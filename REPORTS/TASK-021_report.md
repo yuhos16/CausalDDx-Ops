@@ -514,3 +514,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## q9_cfbind_obs_g045_v3 step=3 elapsed=0.056h · 2026-12-22T16:47:48Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.12%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,460 tokens. Mean update time was 20.16 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-021_details.md).
+
+## Replay sampled prefixes against actual training receipts for q9_cfbind_obs_g045_v3 · 2026-12-22T16:48:21Z
+
+A separate CPU check matched 256 queued training rollouts for q9_cfbind_obs_g045_v3 to the next update's rank receipts across 1 saved training queues. All 116 eligible contrasts reproduced their exact masked-prefix digests. The check used 3,964 sampled observation tokens and verified the lengths of 193 gold tokens. It found zero ddx, differential or answer tags inside these observation prefixes. Every intact score agreed with its recorded anchor. Unassigned cases had neither a pair nor a prefix receipt. This audits the stored queues only. [Details](TASK-021_details.md).

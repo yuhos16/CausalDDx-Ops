@@ -1130,3 +1130,9 @@ Reassembled 58,195,968 FP32 master entries across four partitions and verified t
 The independent receipt calculation verified 1,272 directed observations, 0 duplicate penalties, 41 attenuated responses and 324 cited and placebo comparisons. Positive unscaled contrasts occurred on 263 responses. Training accessed no validation loader.
 
 Across all updates, the mean binding loss was 0.319105, mean placebo minus cited log probability 0.002253, active fraction 0.984133, and mean squared placebo drift 0.020126. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 324 eligible pairs carried an observation prefix receipt. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+## Replay sampled prefixes against actual training receipts for q9_cfbind_obs_g045_v3 · 2026-12-22T16:48:21Z
+
+A separate CPU check matched 256 queued training rollouts for q9_cfbind_obs_g045_v3 to the next update's rank receipts across 1 saved training queues. All 116 eligible contrasts reproduced their exact masked-prefix digests. The check used 3,964 sampled observation tokens and verified the lengths of 193 gold tokens. It found zero ddx, differential or answer tags inside these observation prefixes. Every intact score agreed with its recorded anchor. Unassigned cases had neither a pair nor a prefix receipt. This audits the stored queues only.
+
+Queue and receipt digest 95cc9cb7936fa479d70449bc6a7a86197c19def6946aef25dad47e6b7645b670. CPU guard 0c35b6034819bc1b1e78a926b39674daf398e151d3c8d585bea18c6863b57198. Verification script 45387379e5e826f541dff85dc77b6a08af0462f3f966af7964b93018fe147847.
