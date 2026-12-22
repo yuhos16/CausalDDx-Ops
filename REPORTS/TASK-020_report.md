@@ -14,7 +14,7 @@ Every row uses seed 2027 and 600 updates. The zero dose is the ontology-floor su
 | Qwen3.5-9B | λ=0.090 | — | — | — | — | — | — | — | — | — |
 | MedGemma-4B | λ=0.000 | 58.05 | 54.46 | 61.20 | 54.97 | 54.19 | 35.42 | 76.67 | 67.60 | 44.31 |
 | MedGemma-4B | λ=0.002 | — | — | — | — | — | — | — | — | — |
-| MedGemma-4B | λ=0.005 | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | λ=0.005 | 54.54 | 46.53 | 63.36 | 54.97 | 56.07 | 35.42 | 75.97 | 66.00 | 44.03 |
 | MedGemma-4B | λ=0.015 | 55.51 | 48.51 | 63.34 | 52.05 | 56.70 | 35.42 | 75.20 | 63.20 | 44.44 |
 
 | Model | Policy | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
@@ -25,7 +25,7 @@ Every row uses seed 2027 and 600 updates. The zero dose is the ontology-floor su
 | Qwen3.5-9B | λ=0.090 | — | — | — | — | — | — | — | — | — | — |
 | MedGemma-4B | λ=0.000 | 53.53 | 92.64 | 49.82 | 89.84 | 63.30 | 93.12 | 8.72 | 77.97 | 83.87 | 99.46 |
 | MedGemma-4B | λ=0.002 | — | — | — | — | — | — | — | — | — | — |
-| MedGemma-4B | λ=0.005 | — | — | — | — | — | — | — | — | — | — |
+| MedGemma-4B | λ=0.005 | 53.08 | 92.30 | 58.93 | 93.31 | 62.87 | 92.84 | 22.87 | 94.99 | 83.87 | 99.46 |
 | MedGemma-4B | λ=0.015 | 52.47 | 91.92 | 56.34 | 92.30 | 63.04 | 92.79 | 15.61 | 90.54 | 85.42 | 99.28 |
 
 ### Faithfulness and independent audit
@@ -388,3 +388,7 @@ MedGemma-4B with CausalDDx-Bounded-005-s2027 produced 78,302 responses to 39,151
 ## Start q9_cfbind_g090_v2 · 2026-12-22T01:55:27Z
 
 The 70-hour guard registered q9_cfbind_g090_v2 at 2026-12-22T01:55:25.246120+00:00 with registered training source c7cb59d44573819576af8c6c373121d1217a4777. The launch revision is 64e6b00262fd224d7fa7fe828ba582832288e7b9. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.09. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f. [Details](TASK-020_details.md).
+
+## Pair clinical outcomes for mg4_cfbind_g005_v2 · 2026-12-22T01:56:03Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 7e8d4762dbddb83a94fc8b12b6307ba970f391c7709591909ca290df6b613fa6. [Details](TASK-020_details.md).
