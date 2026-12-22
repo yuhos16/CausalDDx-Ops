@@ -52,3 +52,22 @@ The four registered configurations cover three training runs. MedGemma 0.015 com
 ## Start mg4_cfbind_obs_g015_v3 · 2026-12-22T09:37:50Z
 
 The 70-hour guard registered mg4_cfbind_obs_g015_v3 at 2026-12-22T09:37:48.710816+00:00 with registered training source ce13840b9536e687193fd34367405a42f9535389. The launch revision is ce13840b9536e687193fd34367405a42f9535389. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.015. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d. [Details](TASK-021_details.md).
+
+## Runtime checkpoint · 2026-12-22T09:41:12Z
+
+Active job mg4_cfbind_obs_g015_v3, last verified step 0. Supervisor {'pid': 75723, 'alive': True}, idle guard PID 22760 (dormant), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3599.7 | 71.96 | 133.3 |
+| 1 | 3599.7 | 69.32 | 126.7 |
+| 2 | 3599.7 | 72.27 | 121.1 |
+| 3 | 3599.7 | 71.63 | 136.3 |
+| 4 | 3599.7 | 70.0 | 126.3 |
+| 5 | 3599.7 | 72.08 | 126.3 |
+| 6 | 3599.7 | 71.01 | 145.3 |
+| 7 | 3599.7 | 72.36 | 123.3 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 126531, 'alive': False, 'module': 'A5', 'status': 'COMPLETED', 'signed_cases': 3760}. Ledger through 2026-12-22T00:55:37.988328+08:00 has 22,528 settlements across modules, CNY 96.67729694 settled and CNY 31.94880000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. Live training log through step 3. Only audited snapshots are eligible for resume. A5 admitted 3,760/3,760 cases, including any unsettled requests. Full independent replay covers 3,760 cases. A5 settlements total CNY 18.22272350.
