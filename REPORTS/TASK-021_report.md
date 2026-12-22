@@ -680,3 +680,7 @@ For each family, compare each dose with Outcome, S-only and ontology-floor S-onl
 ## Replay the original visual protocol at its frozen revision · 2026-12-22T19:55:40Z
 
 The premeasurement design check halted before any new intervention file was created. The visual archive requires the original evidence helper. TASK-021 had added an optional training-only observation prefix to that helper. All eight original archive digests passed with the unmodified verifier and code in revision 64e6b00262fd224d7fa7fe828ba582832288e7b9. A fresh reconstruction confirmed the identical 27-cell, 10,665-slot design. The current source and the historical source are checked separately. [Details](TASK-021_details.md).
+
+## Bind nine policies to the first structured diagnosis responses · 2026-12-22T19:56:33Z
+
+The three new, four support-only and two outcome-only policies share identical questions within each family. The frozen extraction covers 3,555 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-021_details.md).

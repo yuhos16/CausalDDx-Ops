@@ -1651,3 +1651,24 @@ Release ce13840b9536e687193fd34367405a42f9535389. ACL tests 1,899. Protocol fdb1
 The premeasurement design check halted before any new intervention file was created. The visual archive requires the original evidence helper. TASK-021 had added an optional training-only observation prefix to that helper. All eight original archive digests passed with the unmodified verifier and code in revision 64e6b00262fd224d7fa7fe828ba582832288e7b9. A fresh reconstruction confirmed the identical 27-cell, 10,665-slot design. The current source and the historical source are checked separately.
 
 The only changed source is scripts/dose_forensics.py at revision 15a66a09277af811635378a8bfa84d1d3c40ec7a. It runs the original verifier in an isolated directory, checks its eight returned hashes against the active inputs, and retains the current program seals. The 1,899 ACL tests passed again. The original failure receipt is preserved. Training code, all policies, test answers, assignment rules, intervention workers, statistical analysis and comparisons remain unchanged. No measurement was discarded. The preemptible guard covered the interruption and the detached supervisor has been restored.
+
+## Bind nine policies to the first structured diagnosis responses · 2026-12-22T19:56:33Z
+
+The three new, four support-only and two outcome-only policies share identical questions within each family. The frozen extraction covers 3,555 case traces. Each reference mapping agrees with the historical assignment.
+
+| Run | Adapter SHA-256 | Responses SHA-256 | Inputs SHA-256 |
+| --- | --- | --- | --- |
+| mg4_cfbind_obs_g005_v3 | e426c8d243c1729806ea018353a88e220d1f0d7747d88ae93dc8b85fda6cc2f6 | c7cfc61169c1ae4fbd2bf72e1f3b9defa0e839b8931d98920c2db97a64052412 | efab748d5fb7eaf907afb35667adfd1cf7fa5145ef42991214e611d13e9d6611 |
+| mg4_cfbind_obs_g015_v3 | fddc562acd3cc2ca12a776ec9235cfd19726c861e736109f34fc4ff31ad4a18c | e7324372fe460bf69389a44adb3dcac4525a746d9156d73bea7f442183057396 | efab748d5fb7eaf907afb35667adfd1cf7fa5145ef42991214e611d13e9d6611 |
+| mg4_outcome_acl_v2 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 50cedd319f1f58f3ce9386e9f275b083346d0e12a6334ca4b72feaeb73451d25 | efab748d5fb7eaf907afb35667adfd1cf7fa5145ef42991214e611d13e9d6611 |
+| mg4_sonly_ont_v2 | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 276bdda40c2d3b6649dd8dde433504f5f73213eb4974a4efd2c8130a0587dc3a | efab748d5fb7eaf907afb35667adfd1cf7fa5145ef42991214e611d13e9d6611 |
+| mg4_sonly_v1 | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 431431fafdbee51428cca92f04b06818f394f68f8583e2f6ec1c8f691b99afaf | efab748d5fb7eaf907afb35667adfd1cf7fa5145ef42991214e611d13e9d6611 |
+| q9_cfbind_obs_g045_v3 | 1002822a162817e1c33f66ec307fc3cb5ab057479d675933164dc68d54f21473 | 2e9d846ba7744d22ceeeedeb2d125ed56069e9cbf6be8e5fb421a98b5d078676 | cbfcf83e00dd4c4c2ff8288b651b761f694507a4a8f73b6958b485356852a21d |
+| q9_outcome_acl_v2 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | bd93e07dc2adc2a5530324f03d6b748707a4152ae7de52713752a8410556a017 | cbfcf83e00dd4c4c2ff8288b651b761f694507a4a8f73b6958b485356852a21d |
+| q9_sonly_ont_v2 | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 3b9cb6001c352cc402c3e2532decc00f86d4ea143d82de7738ab4187e182613a | cbfcf83e00dd4c4c2ff8288b651b761f694507a4a8f73b6958b485356852a21d |
+| q9_sonly_v1 | 1a27a80dc3d720279cf948be526b6467b398e5fd192330594c9b77d41188c8ab | 848f819d1cf76ea898278e84c91e9b1993168164f82be7057124c11605fa902a | cbfcf83e00dd4c4c2ff8288b651b761f694507a4a8f73b6958b485356852a21d |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| assignments.json | 8026428ce00af471478365ebf2dbfb8cdf2c72a33bb60c94c42f20cc3ea5b2b5 |
+| design.json | cae24c9b986bbd19f99cfe4ecb5d548044d935dcf711efca01f9832b435d14fb |
