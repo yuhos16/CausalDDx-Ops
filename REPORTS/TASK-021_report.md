@@ -906,3 +906,35 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 | q9_sonly_v1 | correct_text | Absent | 11 | 9.09 [9.09, 9.09] |
 | q9_sonly_v1 | correct_text | Present | 292 | 14.04 [10.27, 18.15] |
 | q9_sonly_v1 | correct_text | Unassigned | 0 | — |
+
+## Audit eight-card utilization through 2026-12-22T20:13Z · 2026-12-22T20:13:55Z
+
+On all eight cards the latest time-weighted hour spans 56.74–76.85% utilization. The longest sampled interval continuously below 70% on any card was 203.38 s. The lowest complete rolling hour since TASK-021 monitoring began was 26.18%. The startup and transition periods are included. The activity estimates use the fine stream supplemented by independent ten-second readings strictly inside gaps exceeding three seconds. As a separate check, the longest period with a trailing one-hour average below 70% was 34643.22 s across the eight GPUs. I integrated at all sample and one-hour-offset boundaries and interpolated threshold crossings under the same sample-and-hold convention.
+
+| GPU | Mean % | Lowest hour % | Latest hour % | Longest below 70% (s) | Memory % | 1 s only latest hour % | 10 s only latest hour % | 10 s only longest below 70% (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 35.69 | 26.18 | 56.74 | 203.38 | 80.06 | 56.74 | 56.02 | 320.04 |
+| 1 | 36.74 | 26.90 | 57.60 | 196.37 | 80.31 | 57.60 | 56.16 | 340.04 |
+| 2 | 36.74 | 27.27 | 57.71 | 191.34 | 80.20 | 57.71 | 56.82 | 320.04 |
+| 3 | 36.34 | 26.40 | 57.03 | 197.38 | 80.08 | 57.03 | 55.74 | 320.04 |
+| 4 | 88.34 | 75.54 | 75.54 | 138.23 | 75.23 | 75.54 | 74.76 | 220.07 |
+| 5 | 89.12 | 76.85 | 76.85 | 161.55 | 74.23 | 76.85 | 77.05 | 230.07 |
+| 6 | 89.17 | 75.85 | 75.85 | 153.16 | 74.59 | 75.85 | 75.76 | 230.07 |
+| 7 | 89.08 | 76.34 | 76.34 | 174.49 | 74.52 | 76.34 | 74.67 | 220.07 |
+
+The fine series starts at 2026-12-22T09:36:32Z and ends at 2026-12-22T20:13:55Z. Each sample is weighted by the elapsed interval until the next sample. Exclude gaps above 30 seconds from rolling windows. The largest raw fine interval was 22.70 seconds. The combined series used 1 additional device observations. Its largest interval was 22.70 seconds. The independent one-second and ten-second estimates are also shown without substitution. An unavailable hour is marked with a dash. The table lists gaps over three seconds in the fine series and over thirty seconds in the standard series, with the number and range of readings strictly inside each interval on the same device. Simultaneous readings at an endpoint are excluded.
+
+| Stream | GPU | Last UTC | Next UTC | Gap s | Other stream | Interior readings | Min–max % |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| fine | 1 | 2026-12-22T19:00:26.640Z | 2026-12-22T19:00:49.344Z | 22.704 | standard | 0 | – |
+| fine | 2 | 2026-12-22T19:00:26.640Z | 2026-12-22T19:00:49.344Z | 22.704 | standard | 0 | – |
+| fine | 3 | 2026-12-22T19:00:26.640Z | 2026-12-22T19:00:49.344Z | 22.704 | standard | 0 | – |
+| fine | 4 | 2026-12-22T19:00:26.640Z | 2026-12-22T19:00:49.344Z | 22.704 | standard | 0 | – |
+| fine | 5 | 2026-12-22T19:00:26.640Z | 2026-12-22T19:00:49.344Z | 22.704 | standard | 0 | – |
+| fine | 6 | 2026-12-22T19:00:26.640Z | 2026-12-22T19:00:49.345Z | 22.705 | standard | 0 | – |
+| fine | 7 | 2026-12-22T19:00:26.640Z | 2026-12-22T19:00:49.345Z | 22.705 | standard | 0 | – |
+| fine | 0 | 2026-12-22T19:00:27.641Z | 2026-12-22T19:00:50.345Z | 22.704 | standard | 1 | 0–0 |
+
+Hardware activity does not measure model throughput or clinical quality.
+
+The raw counters remain local. The aggregate SHA-256 is e15c8d4b84b377cc2f40b06b0647294440639716f7d009e37972f81165c0741d.
