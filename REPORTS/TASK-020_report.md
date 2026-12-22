@@ -1019,3 +1019,22 @@ q9_cfbind_g015_v2 completed draw with 14,168 rollouts in 240 immutable blocks. T
 ## Seal draw for q9_outcome_acl_v2 · 2026-12-22T08:35:59Z
 
 q9_outcome_acl_v2 completed draw with 14,168 rollouts in 240 immutable blocks. The structured extractor rejected 1 rollouts. The fixed case denominators remain intact. [Details](TASK-020_details.md).
+
+## Runtime checkpoint · 2026-12-22T08:40:20Z
+
+Active job None, last verified step 0. Supervisor {'pid': 75723, 'alive': True}, idle guard PID 22760 (dormant), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3599.3 | 61.73 | 155.3 |
+| 1 | 3599.3 | 63.46 | 149.2 |
+| 2 | 3599.3 | 63.37 | 150.2 |
+| 3 | 3599.3 | 62.07 | 150.2 |
+| 4 | 3599.3 | 62.98 | 155.3 |
+| 5 | 3599.3 | 63.74 | 151.3 |
+| 6 | 3599.3 | 62.84 | 153.3 |
+| 7 | 3599.3 | 64.48 | 150.4 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 126531, 'alive': False, 'module': 'A5', 'status': 'COMPLETED', 'signed_cases': 3760}. Ledger through 2026-12-22T00:55:37.988328+08:00 has 22,528 settlements across modules, CNY 96.67729694 settled and CNY 31.94880000 reserved. No peak admissions. A2 remains held. No clinical rows are inferred from partial results. A5 admitted 3,760/3,760 cases, including any unsettled requests. Full independent replay covers 3,760 cases. A5 settlements total CNY 18.22272350.
