@@ -728,3 +728,7 @@ MedGemma-4B with CausalDDx-Bounded-002-s2027 produced 78,302 responses to 39,151
 ## Pair clinical outcomes for mg4_cfbind_g002_v2 · 2026-12-22T07:57:08Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 db04b850f55a8c4470388064ea82e922c9897646f42a72a69d99679d2e722e8f. [Details](TASK-020_details.md).
+
+## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-22T07:57:30Z
+
+For each family, compare each dose with Outcome, S-only and ontology-floor S-only. Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. Existing support-only and outcome-only measurements retain their original file hashes. This retrospective protocol uses only the frozen two-backbone clinical cohort. There is no model selection. [Details](TASK-020_details.md).
