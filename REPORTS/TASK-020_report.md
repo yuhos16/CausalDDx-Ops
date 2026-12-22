@@ -515,3 +515,11 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## q9_cfbind_g090_v2 step=517 elapsed=2.217h · 2026-12-22T04:09:12Z
 
 Verified 517 optimizer updates and 132,352 sampled responses. Mean training accuracy was 78.76%, with 7 invalid traces and 0 at the token limit. The ranks generated 7,918,534 tokens. Mean update time was 15.02 seconds. Highest policy allocation was 42.59 GiB. Status RUNNING. [Details](TASK-020_details.md).
+
+## Check the queued observation-prefix implementation on CPU · 2026-12-22T04:12:12Z
+
+The signed queue keeps TASK-020 active until the end of Part D. The local TASK-021 candidate ce13840b9536e687193fd34367405a42f9535389 passed 1,899 ACL tests. Three historical configurations each passed 1,898 tests with one skip. All 32 focused tests passed. Each admissible second dose separately passed 21 observation and graph checks.
+
+A CPU replay covered 3,840 training rollouts with 6,429 extracted observations. Each constructed context retained its original sampled prefix through the final closed observation and masked everything through the answer opener. Negative tests include leaked ddx, differential and answer tags, mismatched evidence and token boundaries, and a one-bit change to each receipt statistic. Both branches reproduced six historical mappings, 2,370 first answers and 4,740 intervention records in 96 shards per replay.
+
+The candidate remains separate from the live run. Promotion is conditional on complete signed TASK-020 receipts, another controller sync, unchanged study instructions and a fresh CPU regression. No TASK-021 GPU launch or external blind judgment has occurred.
