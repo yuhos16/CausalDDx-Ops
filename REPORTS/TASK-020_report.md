@@ -732,3 +732,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-22T07:57:30Z
 
 For each family, compare each dose with Outcome, S-only and ontology-floor S-only. Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. Existing support-only and outcome-only measurements retain their original file hashes. This retrospective protocol uses only the frozen two-backbone clinical cohort. There is no model selection. [Details](TASK-020_details.md).
+
+## Bind ten policies to the first structured diagnosis responses · 2026-12-22T07:58:01Z
+
+The four new, four support-only and two outcome-only policies share identical questions within each family. The frozen extraction covers 3,950 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-020_details.md).
