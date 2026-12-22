@@ -114,3 +114,9 @@ Reassembled 58,195,968 FP32 master entries across four partitions and verified t
 The independent receipt calculation verified 247,017 directed observations, 48 repeated observations, 0 attenuated responses and 69,297 cited and placebo comparisons. Positive unscaled contrasts occurred on 62,105 responses. Training accessed no validation loader.
 
 Across all updates, the mean binding loss was 0.117432, mean placebo minus cited log probability 3.486973, active fraction 0.255030, and mean squared placebo drift 0.614383. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 69,297 eligible pairs used the direct prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+## Start q9_cfbind_noproc_g045_v2 clinical evaluation · 2026-12-22T22:54:30Z
+
+All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_q9_cfbind_noproc_g045_v2. Adapter SHA-256 is b7b028411429505935550c35c1b51a9be23b33c6130c8d6a5765075f96929691.
