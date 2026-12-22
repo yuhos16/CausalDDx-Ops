@@ -938,3 +938,9 @@ The fine series starts at 2026-12-22T09:36:32Z and ends at 2026-12-22T20:13:55Z.
 Hardware activity does not measure model throughput or clinical quality.
 
 The raw counters remain local. The aggregate SHA-256 is e15c8d4b84b377cc2f40b06b0647294440639716f7d009e37972f81165c0741d.
+
+## Reconcile three policies and all polarity slices · 2026-12-22T20:14:14Z
+
+Three 600-step policies completed with seed 2027. The ledger contains 72 new clinical rows and 12 paired clinical contrasts. Nine reciprocal comparisons cover 27 cells, 10,665 slots and 216 shards. The prespecified checks in the scorecard compare both prefix conditions using the same metric definitions. Detailed results include the three eligibility populations, polarity splits, training drift, coverage and template diversity.
+
+The step-600 training receipts reproduce the second MedGemma dose. No clinical outcome entered the decision. FEEDBACK/026 queues the Qwen ablation and the 2028 and 2029 replications under TASK-022. The API release is recorded separately under TASK-018. Transfer remains paused. The detached supervisor continues to poll for new instructions.
