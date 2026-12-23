@@ -185,3 +185,7 @@ Seven physical GPUs are processing eight logical evaluation shards for medgemma_
 ## Verify the frozen training contrast for mg4 · 2026-12-23T14:03:22Z
 
 Matched 243 of 243 assigned pairs from 36 binary prompt occurrences, out of 96 scheduled prompts and 768 responses from mg4_v2_obs_g045. Exclusions due to unusable observation text total 0. All step-200 adapters and queue checksums, the complete training receipt digest and the selected visual cache shards passed two CPU checks. [Details](TASK-025_details.md).
+
+## Check numerical precision and zero-shot engine agreement on training samples · 2026-12-23T14:26:28Z
+
+On eight Derm7pt training cases under three MedGemma policies, cached versus full-sequence forward passes differed by up to 7.183 percentage points for intact images in BF16. Promoting the same stored weights and using the same projected features in FP32 reduced that difference to 0.00293 points. One of 24 intact top choices changed between BF16 paths. No FP32 top choices changed. This is a train-only arithmetic check. The primary C1/C2 protocol and its clinical decision rules remain fixed. [Details](TASK-025_details.md).

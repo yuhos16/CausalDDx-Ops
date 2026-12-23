@@ -517,3 +517,33 @@ The 70-hour guard is d7_clinical_mg4_v2_obs_g045. Adapter SHA-256 is 7672890c684
 Matched 243 of 243 assigned pairs from 36 binary prompt occurrences, out of 96 scheduled prompts and 768 responses from mg4_v2_obs_g045. Exclusions due to unusable observation text total 0. All step-200 adapters and queue checksums, the complete training receipt digest and the selected visual cache shards passed two CPU checks.
 
 Binding SHA-256 e478807504d8f09178d11bce7ae15877ca51fdc5f36662619a6acbdd3e8cf212. Matched sample SHA-256 2ac5641e8074f722f956a9137746708e4b0243a94f139119ade972f12a273477. Input features SHA-256 bbaa67468bbd9c51717fb36e9333f3e5ba66a8c2c3cc367c12f19fa4d5bc8c0c. Counts {"assigned": 243, "finding_prompts": 36, "finding_responses": 288, "included": 243, "responses": 768}.
+
+## Check numerical precision and zero-shot engine agreement on training samples · 2026-12-23T14:26:28Z
+
+On eight Derm7pt training cases under three MedGemma policies, cached versus full-sequence forward passes differed by up to 7.183 percentage points for intact images in BF16. Promoting the same stored weights and using the same projected features in FP32 reduced that difference to 0.00293 points. One of 24 intact top choices changed between BF16 paths. No FP32 top choices changed. This is a train-only arithmetic check. The primary C1/C2 protocol and its clinical decision rules remain fixed.
+
+### Engine and adapter isolation
+
+The C1 fixtures consist of eight training images each from Derm7pt, IU-Xray and SkinCon. Both engines have no loaded LoRA when producing zero-shot responses. One supports later LoRA loading and the standalone engine does not. All agreement counts have denominator 24. The first two columns of counts compare full response strings between the two engines in two runs. The third compares their parsed answer labels in the second run. The next two measure full-string agreement between runs for the same engine configuration. SFT repeat checks adapter removal and reinstallation after the outcome policy. Invalid counts are standalone / enabled for the second run. Probability requests compare the cached and direct sequence-scoring paths on the C2 training fixture and include one SFT repeat. Both SFT score blocks per backbone repeated exactly.
+
+| Backbone | Initial text | Second text | Second labels | Base repeats | Enabled repeats | SFT repeat | Invalid | Probability requests | Max probability gap | Max log sum gap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4 | 8 | 7 | 24 | 19 | 18 | 24 | 0 / 0 | 64 | 0.0718278 | 1.20488 |
+| q9 | 18 | 17 | 24 | 18 | 17 | 24 | 0 / 0 | 48 | 0.0240441 | 0.0981051 |
+
+### Arithmetic sensitivity on train images
+
+The GPU checks used eight Derm7pt training pairs of views and eight additional Derm1M training images with a binary prompt. Each row covers the same zero-shot, SFT and outcome policies. Derm7pt intervention rows include six eligible edits and two unchanged controls per policy. No DDI or other held-out images enter this check. Numbers below are absolute differences on the 0 to 1 probability scale, including the summed mass of malignant options. Means average over all options, cases and policies. The two forward paths use the same observation context, whole candidate tokens and common-branch distribution. The FP32 run promotes BF16 parameters after loading and keeps the same stored visual inputs. Repeated cached scores were identical at both precisions. The small training fixture does not quantify the clinical impact.
+
+| Training images | View | Arithmetic | Max probability gap | Mean gap | Max risk gap | Changed top of 24 |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Derm1M | base | bf16 | 0.01577182 | 0.001857166 | 0.01577182 | 0 |
+| Derm1M | base | fp32 | 1.856293e-06 | 2.121233e-07 | 1.856293e-06 | 0 |
+| Derm7pt | base | bf16 | 0.07182781 | 0.004214827 | 0.07183746 | 1 |
+| Derm7pt | base | fp32 | 2.92868e-05 | 7.359386e-07 | 2.88295e-05 | 0 |
+| Derm7pt | cited | bf16 | 0.0969376 | 0.00406085 | 0.05163782 | 0 |
+| Derm7pt | cited | fp32 | 1.162518e-05 | 3.102239e-07 | 1.70403e-06 | 0 |
+| Derm7pt | placebo | bf16 | 0.0862459 | 0.004795295 | 0.04994254 | 0 |
+| Derm7pt | placebo | fp32 | 9.154275e-06 | 4.624923e-07 | 8.993231e-06 | 0 |
+
+MedGemma initially failed to initialize CUDA in the two standalone multiprocess fixtures. The rerun used the registered production spawn mode. A separate diagnostic initially expected edits on the binary prompt. The corrected fixture checks the intended intact-only path there. The 16 successful protected worker jobs and aggregate numerical evidence are bound by SHA-256 a065ed4ff6cac1baf8edf9537e7fba12937cbfbd2ea19a06f372b697f934d1a4. No checkpoint, rollout schedule, loss weight, threshold or answer path is selected by this check.
