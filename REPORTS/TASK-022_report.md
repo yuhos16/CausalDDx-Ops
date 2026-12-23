@@ -581,3 +581,7 @@ The three new, one ontology-floor and one outcome-only policies share identical 
 ## Seal the pure text inversion measurements · 2026-12-23T05:03:06Z
 
 The three new policies returned 1,185 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-022_details.md).
+
+## Seal the own visual intervention measurements · 2026-12-23T05:05:38Z
+
+The three new policies returned 1,185 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-022_details.md).
