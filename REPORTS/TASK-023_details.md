@@ -543,3 +543,18 @@ The primary visual population contains jointly eligible cases originally diagnos
 Reconstruct seven-criterion opportunities and claim precision from the same traces. Count omitted and contradictory mentions separately. Shared-position denominators require an unambiguous claim by both policies. Estimate uncertainty by resampling lesions within diagnosis strata 10,000 times at seed 2027. Intervals are marginal and do not cover training randomness. Use all contradicted present observations with binary training labels as the paid-error denominator on SkinCon. Check both raw scores and first occurrences separately. No target is used for calibration here. For diversity, count mapped concept sets without order, repetition or signs. Retain the empty set. Ordered templates keep repetitions and mapping failures. Calculate Shannon entropy of those orders in bits. Count all volunteered, signed tags by polarity and separately show matched mentions. Compare against the direct reference using the same 395 first responses per policy.
 
 Release 21e86b5fd066ae26d5b58c9486f9d42f36137c6d. ACL tests 1,925. Protocol 22225d47c754f3dc2b46dfe4459b12922769ef052f425d3ff462ac62c38caec8. Inference 1e17f3549f5bdfa92722caa813230740d3b5f079cba68928064afb8b2b8e7947. Readout 81b0ca5ea2c2c39ac25b6f3c30007fe2c5681a4d7ca691905aea115d09014cd2. Independent matrix calculation 66fb398b8de7473f9b5612f1377a8f2de6eeb1c40da2b289b0d02d41b8676a3a.
+
+## Bind three policies to the first structured diagnosis responses · 2026-12-23T09:21:31Z
+
+The new factorial arm, ontology control and Outcome control share identical questions within each family. The frozen extraction covers 1,185 case traces. Each reference mapping agrees with the historical assignment.
+
+| Run | Adapter SHA-256 | Responses SHA-256 | Inputs SHA-256 |
+| --- | --- | --- | --- |
+| mg4_cfbind_obs_noproc_g015_v3 | 42b7226cb014cf80b029dc84942622ebdeed787fa46fbdae4b2d4e64b8db24b1 | eabf1b2412f04265d052089e9be350388f91799facb992ad254a9e0ecd8e6d33 | efab748d5fb7eaf907afb35667adfd1cf7fa5145ef42991214e611d13e9d6611 |
+| mg4_outcome_acl_v2 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 50cedd319f1f58f3ce9386e9f275b083346d0e12a6334ca4b72feaeb73451d25 | efab748d5fb7eaf907afb35667adfd1cf7fa5145ef42991214e611d13e9d6611 |
+| mg4_sonly_ont_v2 | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 276bdda40c2d3b6649dd8dde433504f5f73213eb4974a4efd2c8130a0587dc3a | efab748d5fb7eaf907afb35667adfd1cf7fa5145ef42991214e611d13e9d6611 |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| assignments.json | 2ea85c982b4034318822c5ae0dbc9705301185b56b8f543303d0a4768156a258 |
+| design.json | 4e78d003267a2261199ea840afb6be11e0fa0e571b87ab7813cfcdb6b5e2b2ae |
