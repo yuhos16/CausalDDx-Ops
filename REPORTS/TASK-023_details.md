@@ -180,3 +180,9 @@ Reassembled 59,604,992 FP32 master entries across four partitions and verified t
 The independent receipt calculation verified 254,587 directed observations, 138 repeated observations, 0 attenuated responses and 64,754 cited and placebo comparisons. Positive unscaled contrasts occurred on 8,297 responses. Training accessed no validation loader.
 
 Across all updates, the mean binding loss was 0.361284, mean placebo minus cited log probability 0.092746, active fraction 0.928981, and mean squared placebo drift 1.855549. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 64,754 eligible pairs used the direct prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+## Start mg4_cfbind_obs_noproc_g015_v3 clinical evaluation · 2026-12-23T08:40:21Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_mg4_cfbind_obs_noproc_g015_v3. Adapter SHA-256 is 42b7226cb014cf80b029dc84942622ebdeed787fa46fbdae4b2d4e64b8db24b1.

@@ -270,3 +270,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## mg4_cfbind_obs_noproc_g015_v3 step=600 elapsed=3.338h · 2026-12-23T08:40:01Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 76.93%, with 10 invalid traces and 1 at the token limit. The ranks generated 9,184,340 tokens. Mean update time was 19.67 seconds. Highest policy allocation was 32.64 GiB. Status COMPLETED. [Details](TASK-023_details.md).
+
+## Start mg4_cfbind_obs_noproc_g015_v3 clinical evaluation · 2026-12-23T08:40:21Z
+
+All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-023_details.md).
