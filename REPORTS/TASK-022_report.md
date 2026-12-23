@@ -407,3 +407,7 @@ All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoi
 ## Verify first answers for q9_cfbind_g045_s2028 · 2026-12-23T02:10:15Z
 
 Qwen3.5-9B with CausalDDx-Bounded-045-s2028 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,045 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-022_details.md).
+
+## Start q9_cfbind_g045_s2029 · 2026-12-23T02:10:38Z
+
+The 70-hour guard registered q9_cfbind_g045_s2029 at 2026-12-23T02:10:36.406349+00:00 with registered training source 548909830416d5af00c156b134fefd32ed2555de. The launch revision is 567521e7d2637407487e898f5e1c891074ee1e11. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2029. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.045. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f. [Details](TASK-022_details.md).
