@@ -269,3 +269,7 @@ The first hybrid checkpoint used direct binding for all 263 eligible binary find
 ## mg4_v2_hybrid_g025 step=73 elapsed=0.542h · 2026-12-23T17:32:10Z
 
 Verified 73 optimizer updates and 18,688 sampled responses. Mean training accuracy was 72.86%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,138,575 tokens. Mean update time was 24.86 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## mg4_v2_hybrid_g025 step=141 elapsed=1.018h · 2026-12-23T18:00:45Z
+
+Verified 141 optimizer updates and 36,096 sampled responses. Mean training accuracy was 74.07%, with 1 invalid traces and 0 at the token limit. The ranks generated 2,203,710 tokens. Mean update time was 24.99 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).
