@@ -189,3 +189,7 @@ Matched 243 of 243 assigned pairs from 36 binary prompt occurrences, out of 96 s
 ## Check numerical precision and zero-shot engine agreement on training samples · 2026-12-23T14:26:28Z
 
 On eight Derm7pt training cases under three MedGemma policies, cached versus full-sequence forward passes differed by up to 7.183 percentage points for intact images in BF16. Promoting the same stored weights and using the same projected features in FP32 reduced that difference to 0.00293 points. One of 24 intact top choices changed between BF16 paths. No FP32 top choices changed. This is a train-only arithmetic check. The primary C1/C2 protocol and its clinical decision rules remain fixed. [Details](TASK-025_details.md).
+
+## Verify first answers for mg4_v2_obs_g045 · 2026-12-23T14:27:20Z
+
+MedGemma-4B with CausalDDx-v2-obs-045-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 25 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-025_details.md).
