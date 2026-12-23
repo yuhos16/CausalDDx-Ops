@@ -740,3 +740,9 @@ No qualifying gaps.
 Hardware activity does not measure model throughput or clinical quality.
 
 The raw counters remain local. The aggregate SHA-256 is 906de2f7ef9aaf08321a7c87af83bf345b34d9f5326e6e8dbf189bd5b28df8a2.
+
+## Reconcile the Qwen factorial and three-seed tables · 2026-12-23T05:16:37Z
+
+All three 600-step Qwen runs completed. The ledger contains 72 new clinical rows and seven paired clinical comparisons. The reciprocal comparisons cover 17 cells, 6,715 slots and 136 shards. The two tables combine the audited 2027 references with the new ablation and two replications. The 95% case bootstrap intervals and the sample SD across training seeds quantify different sources of variation.
+
+The detached supervisor continues to check the controller queue. Transfer and changes to the manuscript require a separate release.
