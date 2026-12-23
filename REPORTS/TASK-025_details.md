@@ -1090,3 +1090,29 @@ The following post hoc windows align hardware counters with the preceding and fi
 | mg4_v2_obs_g075 | 137–144 | 23.13 | 25.52 | 50.73 | 92.46 | 3.811 | 1.022 |
 | mg4_v2_obs_g075 | 145–154 | 24.36 | 24.25 | 50.29 | 91.96 | 3.999 | 1.202 |
 | mg4_v2_obs_g075 | 155–166 | 24.99 | 25.77 | 49.00 | 93.00 | 3.827 | 1.075 |
+
+## Record the recurring MedGemma KL spike at update 208 · 2026-12-23T15:59:29Z
+
+Sampled KL rose again on MedGemma 0.075 at update 208, reaching 3,217,809.5 with gradient norm 615,626,176 before clipping. Only 5/256 traces failed the format check at that update. The matched 0.045 run recorded KL 0.0247466. The latest full restoration point remains update 200. This incident does not change the locked protocol.
+
+At the peak, the sampled KL penalty contributed 64,356.190000 to loss 64,356.263664. The contribution from the bounded counterfactual term was 0.083976. Trace validity alone misses this numerical event. The aggregate penalty cannot localize individual tokens. The two policies saw the same prompt stream. The comparison does not separate their histories or establish the cause of the divergence.
+
+The following live observations include the four rank receipts for each update. The full checkpoint audit is still pending for steps after 200. None of these updates hit the length limit. The gradient clip remains 1.0.
+
+| Update | Sampler step | Invalid of 256 | KL | Total loss | Weighted binding loss | Norm before clipping | Ratio clipped (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 201 | 199 | 0 | 0.01035942 | 0.11848054 | 0.0741794 | 9.12845039 | 0.02599 |
+| 202 | 200 | 0 | 0.038072743 | 0.094493469 | 0.0796056 | 2.70689201 | 0.00710 |
+| 203 | 201 | 0 | 0.032782767 | 0.055848554 | 0.0797355 | 5.10262966 | 0.03095 |
+| 204 | 202 | 0 | 0.015876831 | 0.11183099 | 0.0743609 | 3.15908909 | 0.00781 |
+| 205 | 203 | 1 | 0.026531033 | 0.092474971 | 0.0725694 | 10.8289976 | 0.01787 |
+| 206 | 204 | 2 | 0.065325879 | 0.087752102 | 0.0794158 | 4.95314407 | 0.10720 |
+| 207 | 205 | 7 | 0.035304029 | 0.12090948 | 0.0879696 | 2.95046496 | 0.11536 |
+| 208 | 206 | 5 | 3217809.5 | 64356.264 | 0.0839764 | 615626176 | 0.43874 |
+| 209 | 207 | 56 | 2391.6543 | 47.887309 | 0.0872492 | 437027.969 | 0.24307 |
+| 210 | 208 | 59 | 0.26879403 | 0.14450548 | 0.0935108 | 6.88914299 | 0.26666 |
+
+| Training log through update 210 | SHA-256 | Digest of rank receipts in this interval |
+| --- | --- | --- |
+| mg4_v2_obs_g045 | 041d47fad78250831801e48cebefe28794b1b017b82dbb3a1baee07b2063590a | 6af538fb55ce76f55a7f9dd343de43bfda56f060c3b6b0f67ebaaa5fe8fca77e |
+| mg4_v2_obs_g075 | dd615f949cfb6cf159b8f32d6e8fe0a9258b16b94f05bb0218f36d5b2ca66130 | 7c81321e8ef0743e18e0d70473d9db3e7cdbcb81e28f757bc24be6602a365957 |

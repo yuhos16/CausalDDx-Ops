@@ -233,3 +233,7 @@ Verified 200 optimizer updates and 51,200 sampled responses. Mean training accur
 ## Audit matched training stability through step 200 · 2026-12-23T15:56:43Z
 
 Through update 200, MedGemma 0.075 produced 546 invalid traces in 51,200 sampled responses. We observed 5 stretches with at least three invalid traces per update. The longest such stretch lasted 15 updates. MedGemma 0.045 had 3 invalid traces over the same prompts. In updates 145–200 the higher coefficient had 327 invalid traces in 14,336 responses. [Details](TASK-025_details.md).
+
+## Record the recurring MedGemma KL spike at update 208 · 2026-12-23T15:59:29Z
+
+Sampled KL rose again on MedGemma 0.075 at update 208, reaching 3,217,809.5 with gradient norm 615,626,176 before clipping. Only 5/256 traces failed the format check at that update. The matched 0.045 run recorded KL 0.0247466. The latest full restoration point remains update 200. This incident does not change the locked protocol. [Details](TASK-025_details.md).
