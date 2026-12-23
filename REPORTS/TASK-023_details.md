@@ -106,3 +106,11 @@ Controller action requested for TASK-024 row 11. The supplied digest for mg4_son
 Both canonical adapters are verified under FEEDBACK/028. Phase I is locked. TASK-018 is closed to further spending with 42,418 settlements, CNY 188.48080260 settled, CNY 31.94880000 quarantined, and zero peak admissions. Preserve ties and show W / T / L alongside paired Clinical Scores in v3. Preserve all Qwen seeds including the 2029 sign reversal. Single-seed point contrasts alone cannot establish a statistically significant interaction or identify what caused that reversal.
 
 TASK-024 supersedes the paused roster for TASK-014. The preparation covers 14 policies on seven benchmarks under the prespecified raw prompt with a VQA-RAD structured diagnostic. It reuses eight pairs of TASK-012 archives. No inference starts before TASK-023 closes. The disputed control stays on hold for explicit reconciliation. Preserve v2 and the writing guidelines until TASK-025.
+
+## Verify the transfer inventory and queue TASK-024 behind TASK-023 · 2026-12-23T07:13:06Z
+
+The detached supervisor has queued TASK-024 after TASK-023. It will use 62,240 prior raw first answers and issue 138,408 new generations, including 6,314 structured VQA-RAD diagnostics. The disputed MedGemma S-Only control runs last and remains blocked pending the row 11 correction. No transfer inference has started.
+
+All 6,101 new inputs, 128 archived rank files, four model layouts, and the 65 frozen paper files and writing guidelines passed offline verification. The exact allocation dry run covered 82 new cells and 16 archive cells. A temporary counting fixture served only to exercise the plan reader. The real GPU overlap screen will run when TASK-023 closes. No evaluation predictions or estimates were created.
+
+The isolated comparison and transition suite passed all 116 tests. The ACL regression suite passed 1,910 tests. Each of the three other configurations passed 1,909 with one skip. Each backbone has five fixed paired contrasts, including both process-only controls against their own locked endpoints. Approval checks exclude the early step-3 adapter. The staged code remains outside the active checkout until the prior study finishes.
