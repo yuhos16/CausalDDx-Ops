@@ -403,3 +403,7 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 ## Start q9_cfbind_g045_s2028 clinical evaluation · 2026-12-23T01:56:52Z
 
 All eight evaluation ranks are launching for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-022_details.md).
+
+## Verify first answers for q9_cfbind_g045_s2028 · 2026-12-23T02:10:15Z
+
+Qwen3.5-9B with CausalDDx-Bounded-045-s2028 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,045 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-022_details.md).
