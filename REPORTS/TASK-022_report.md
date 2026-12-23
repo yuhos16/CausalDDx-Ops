@@ -561,3 +561,7 @@ One-second hardware observations over up to one hour ending at this checkpoint i
 | 7 | 3599.8 | 92.29 | 149.2 |
 
 A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 392291, 'alive': False, 'module': 'A2', 'status': ['COMPLETED', 'COMPLETED']}. Ledger through 2026-12-23T07:14:55.122451+08:00 has 42,418 settlements across modules, CNY 188.48080260 settled and CNY 31.94880000 reserved. No peak admissions. A2 Part 1 COMPLETED, Part 2 COMPLETED. A2 admissions 19,890, settled CNY 91.80350566, reserved CNY 0.00000000. No clinical rows are inferred from partial results. A5 admitted 3,760/3,760 cases, including any unsettled requests. Full independent replay covers 3,760 cases. A5 settlements total CNY 18.22272350.
+
+## Verify first answers for q9_cfbind_g045_s2029 · 2026-12-23T04:58:38Z
+
+Qwen3.5-9B with CausalDDx-Bounded-045-s2029 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 779 invalid responses and the structured prompt yielded 4. The structured first-answer invalid rate reached 1% on Derm7pt. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-022_details.md).
