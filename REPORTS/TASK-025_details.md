@@ -1254,3 +1254,20 @@ Audit revision dc6a7ac27ee94560ceebb93e9e1fdfe31fa687ad. Its 129 focused tests p
 | scripts/signature_lock.py | dec88e0fda2a9720a199e29fe648dbac9dc822c7e98adbbd56bd076006585ded |
 
 Development plan 2070f28fc7f06440b567fd951648212913dafea59dba65f4d4b367b7dc75042e. Training contrast design 195c6ccf21979a440b849cc9fe8dd9100b50d6178337b4eeeffd0d18a95de253. MedGemma matched inputs e639aa773927d004333195f5416b3c10910599c9c28cc459ffe599e4d0d470c5. Stopped-arm trajectory and pending queue replay c2034db0bd0d5e367d2c4e9af52ecbb842568c9600d6f815aef752cbed8d716b.
+
+## mg4_v2_hybrid_g025 step=73 elapsed=0.542h · 2026-12-23T17:32:10Z
+
+Verified 73 optimizer updates and 18,688 sampled responses. Mean training accuracy was 72.86%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,138,575 tokens. Mean update time was 24.86 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 043e841ae5f1a22387b6428e220218765c70ac272c2d7e079abe11482ea29455. Adapter cd92235f58bce9dcad50de1955bf27443b8f5b0df9cf4fa0ac22e78053729d47. Snapshot cb2076fa9d52e1acffea6f7684ea24037b979bff57bad59ef0260f4679afb9b7 across 17 files. Audit 14a2749648c2a41f0cd348c790b5332f72e161bfc6f8b710ba9aa7f43918a0d2. Signed rank receipts 42eb7194a183ec12f6588ce550fbcbc8bef84f3df9db612d2f25ec68cc4e594f.
+
+The independent receipt calculation verified 31,649 directed observations, 14 repeated observations, 1,970 attenuated responses and 12,400 cited and placebo comparisons. Positive unscaled contrasts occurred on 6,903 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.436722, mean placebo minus cited log probability 0.604558, active fraction 0.755521, and mean squared placebo drift 1.897919. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. We verified 6,311 observation-conditioned and 6,089 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 0.00321662. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 5103 |
+| Derm7pt | 2932 |
+| SkinCon | 3233 |
+| IU-Xray | 1132 |
