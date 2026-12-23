@@ -98,3 +98,7 @@ One-second hardware observations over up to one hour ending at this checkpoint i
 | 7 | 3600.0 | 74.41 | 216.3 |
 
 A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 392291, 'alive': False, 'module': 'A2', 'status': ['COMPLETED', 'COMPLETED']}. Ledger through 2026-12-23T07:14:55.122451+08:00 has 42,418 settlements across modules, CNY 188.48080260 settled and CNY 31.94880000 reserved. No peak admissions. A2 Part 1 COMPLETED, Part 2 COMPLETED. A2 admissions 19,890, settled CNY 91.80350566, reserved CNY 0.00000000. No clinical rows are inferred from partial results. Live training log through step 11. Only audited snapshots are eligible for resume. A5 admitted 3,760/3,760 cases, including any unsettled requests. Full independent replay covers 3,760 cases. A5 settlements total CNY 18.22272350.
+
+## Isolate a pre-inference port conflict to the affected rank · 2026-12-23T05:26:42Z
+
+A rendezvous conflict during the Qwen clinical pass left one GPU waiting for the other seven workers to finish before recovery. For TASK-023, the supervisor can retry one affected clinical worker immediately on its assigned GPU. This applies only to a failed distributed socket bind before the worker has written any panel metadata or predictions. [Details](TASK-023_details.md).

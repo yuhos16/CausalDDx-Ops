@@ -47,3 +47,9 @@ Reassembled 59,604,992 FP32 master entries across four partitions and verified t
 The independent receipt calculation verified 1,292 directed observations, 2 repeated observations, 0 attenuated responses and 324 cited and placebo comparisons. Positive unscaled contrasts occurred on 94 responses. Training accessed no validation loader.
 
 Across all updates, the mean binding loss was 0.354379, mean placebo minus cited log probability -0.017936, active fraction 0.960000, and mean squared placebo drift 0.126233. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 324 eligible pairs used the direct prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+## Isolate a pre-inference port conflict to the affected rank · 2026-12-23T05:26:42Z
+
+A rendezvous conflict during the Qwen clinical pass left one GPU waiting for the other seven workers to finish before recovery. For TASK-023, the supervisor can retry one affected clinical worker immediately on its assigned GPU. This applies only to a failed distributed socket bind before the worker has written any panel metadata or predictions.
+
+The existing launcher sets each worker's environment. The retry requires a new EADDRINUSE diagnostic from the failed process and uses exactly the original arguments. Eight CPU checks covered prior log entries, other failures, termination, saved output and repeated failure. The worker commands and environments matched the original launcher for all eight ranks. A CPU process test simulated one early failure and produced eight distinct outputs with one retry. Training, model selection, first-answer accounting and the 70-hour guard are unchanged.
