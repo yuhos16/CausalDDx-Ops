@@ -176,3 +176,20 @@ Training target SHA-256 eaae2a153d1492d0cc0eae2474eecdb58210b2be6cabb584dc1d2936
 | Policy | Coverage receipt SHA-256 | 70-hour guard SHA-256 |
 | --- | ---: | ---: |
 | mg4_v2_obs_g045 | 4f043afd6c0b80e483d1085e5e75afb9d26a6793dd4c3ea26c168e4eb1ff5a18 | 990635cc6f1f1c4b51ddee5bf41ee696dcab337c82ba7995d1323856fa24b262 |
+
+## mg4_v2_obs_g045 step=141 elapsed=1.019h · 2026-12-23T10:42:35Z
+
+Verified 141 optimizer updates and 36,096 sampled responses. Mean training accuracy was 73.11%, with 2 invalid traces and 0 at the token limit. The ranks generated 2,199,410 tokens. Mean update time was 24.96 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order a61cb1bfc543f398097c6d2d742f944d7ab35898316a076ad75240712a24032c. Adapter 7667e33f814f5100fd8b49f761693af6bfb9380036b37f0e50a9e10127fadc43. Snapshot 1e2609563b5014bfdd719eb2285dab832d1a4d821edc7300aa4232c11546f9e0 across 17 files. Audit b93e6b08d04cca914665f9eac81408cc2cff09cff8d2cd2220099a8678b8ceaa. Signed rank receipts 9d5a3e59552112464e1c24ea416c9b47f95b2c62c90be0960b5f87579db5160b.
+
+The independent receipt calculation verified 61,201 directed observations, 25 repeated observations, 3,801 attenuated responses and 24,001 cited and placebo comparisons. Positive unscaled contrasts occurred on 3,010 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.599753, mean placebo minus cited log probability -0.045537, active fraction 0.941083, and mean squared placebo drift 2.404734. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 24,001 eligible pairs used the observation-conditioned prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 9923 |
+| Derm7pt | 5547 |
+| SkinCon | 6318 |
+| IU-Xray | 2213 |

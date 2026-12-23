@@ -125,3 +125,7 @@ Before any v2 clinical run, we committed the two inference and analysis protocol
 ## Separate prompt coverage from absent and present interventions at step 72 · 2026-12-23T10:33:00Z
 
 On the first 72 matched MedGemma updates, paired prompt occurrences rose from 1,049/2,304 (45.53%) to 1,979/2,304 (85.89%). The number of paired responses increased from 7,154 to 12,120 (1.694×). Absent injections changed from 5,294 to 5,298. All 4,999 new Derm1M pairs cited present findings. This training diagnostic leaves all four policies and evaluations fixed. [Details](TASK-025_details.md).
+
+## mg4_v2_obs_g045 step=141 elapsed=1.019h · 2026-12-23T10:42:35Z
+
+Verified 141 optimizer updates and 36,096 sampled responses. Mean training accuracy was 73.11%, with 2 invalid traces and 0 at the token limit. The ranks generated 2,199,410 tokens. Mean update time was 24.96 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).
