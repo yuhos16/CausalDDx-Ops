@@ -1004,3 +1004,89 @@ Across all updates, the mean binding loss was 0.742234, mean placebo minus cited
 | Derm7pt | 7923 |
 | SkinCon | 8628 |
 | IU-Xray | 3094 |
+
+## Audit matched training stability through step 200 · 2026-12-23T15:56:43Z
+
+Through update 200, MedGemma 0.075 produced 546 invalid traces in 51,200 sampled responses. We observed 5 stretches with at least three invalid traces per update. The longest such stretch lasted 15 updates. MedGemma 0.045 had 3 invalid traces over the same prompts. In updates 145–200 the higher coefficient had 327 invalid traces in 14,336 responses.
+
+We observed a sampled KL spike at step 138. These exploratory training windows were chosen after the event. The episode threshold is more than 1% malformed traces in an update of 256 responses, equivalent to at least three. We report all failures including isolated ones. Nothing was dropped from the objective. The threshold never controls training. No validation or test record enters this diagnostic.
+
+| Run | Invalid | Token cap | Updates over 1% | Stretches | Longest (updates) | KL > 1 | Norm > 1 | Ratio clipped (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| mg4_v2_obs_g045 | 3 | 0 | 0 | 0 | 0 | 0 | 49 | 0.0313 |
+| mg4_v2_obs_g075 | 546 | 0 | 27 | 5 | 15 | 3 | 135 | 0.0452 |
+
+The gradient norm threshold corresponds to the configured global norm clip. Ratio clipping records the training log's mean fraction of token probability ratios outside [0.8, 1.2]. Peak KL is a sampled estimator. Its contribution to the loss is 0.02 times that estimate. The remaining GRPO term is computed by subtraction and can include numerical rounding. The binding term is already weighted. The second and third columns distinguish update number and sampler policy step.
+
+| Run | Update | Sampled by | Peak KL | KL contribution | Remaining GRPO | Binding | Total | Preclip norm |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| mg4_v2_obs_g045 | 171 | 169 | 0.1052774 | 0.002105548 | 0.02617981 | 0.02466511 | 0.05295048 | 10.71544 |
+| mg4_v2_obs_g075 | 138 | 136 | 14845.96 | 296.9193 | 0.04460937 | 0.0717248 | 297.0356 | 2208813 |
+
+| Run | Updates | Responses | Invalid | Rollout Acc (%) | Median KL | Max KL | Max norm |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| mg4_v2_obs_g045 | 1–136 | 34816 | 2 | 73.07 | 0.0017569 | 0.0181198 | 1.75064 |
+| mg4_v2_obs_g045 | 137–144 | 2048 | 0 | 73.83 | 0.043263 | 0.0703874 | 1.59548 |
+| mg4_v2_obs_g045 | 145–200 | 14336 | 1 | 74.16 | 0.032647 | 0.105277 | 10.7154 |
+| mg4_v2_obs_g075 | 1–136 | 34816 | 3 | 73.02 | 0.0012215 | 0.087795 | 4.73513 |
+| mg4_v2_obs_g075 | 137–144 | 2048 | 216 | 63.18 | 0.57632 | 14846 | 2.20881e+06 |
+| mg4_v2_obs_g075 | 145–200 | 14336 | 327 | 70.40 | 0.058599 | 4.22669 | 412.082 |
+
+The table lists all contiguous episodes in this period. The endpoints reflect the observed updates.
+
+| Run | Updates | Length | Invalid | Peak KL | Peak norm |
+| --- | --- | --- | --- | --- | --- |
+| mg4_v2_obs_g075 | 138–144 | 7 | 216 | 14846 | 2.20881e+06 |
+| mg4_v2_obs_g075 | 155–169 | 15 | 251 | 4.22669 | 412.082 |
+| mg4_v2_obs_g075 | 171–171 | 1 | 6 | 0.0772583 | 3.16593 |
+| mg4_v2_obs_g075 | 176–176 | 1 | 5 | 0.0993581 | 5.21167 |
+| mg4_v2_obs_g075 | 184–186 | 3 | 58 | 0.38998 | 8.36382 |
+
+### Format failures in the initial event window
+
+The rows below include all 2,048 training responses per policy in updates 137–144. The prompt count is the number of scheduled occurrences. Each occurrence has eight responses. The 216 format failures on MedGemma 0.075 occurred across all four logical ranks. None were correct or received an assigned binding pair. Ranks 0 and 1 used dedicated rollout engines, ranks 2 and 3 used a shared engine.
+
+| Run | Rank | Responses | Invalid | Prompts | ≥1 invalid | 8 invalid | Invalid and correct | Invalid and paired |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| mg4_v2_obs_g045 | 0 | 512 | 0 | 64 | 0 | 0 | 0 | 0 |
+| mg4_v2_obs_g045 | 1 | 512 | 0 | 64 | 0 | 0 | 0 | 0 |
+| mg4_v2_obs_g045 | 2 | 512 | 0 | 64 | 0 | 0 | 0 | 0 |
+| mg4_v2_obs_g045 | 3 | 512 | 0 | 64 | 0 | 0 | 0 | 0 |
+| mg4_v2_obs_g075 | 0 | 512 | 65 | 64 | 14 | 4 | 0 | 0 |
+| mg4_v2_obs_g075 | 1 | 512 | 54 | 64 | 10 | 3 | 0 | 0 |
+| mg4_v2_obs_g075 | 2 | 512 | 41 | 64 | 6 | 3 | 0 | 0 |
+| mg4_v2_obs_g075 | 3 | 512 | 56 | 64 | 11 | 2 | 0 | 0 |
+
+| Run | Training source | Responses | Invalid | Prompts | ≥1 invalid | 8 invalid | Invalid and correct | Invalid and paired |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| mg4_v2_obs_g045 | Derm1M/choice | 384 | 0 | 48 | 0 | 0 | 0 | 0 |
+| mg4_v2_obs_g045 | Derm1M/disease | 256 | 0 | 32 | 0 | 0 | 0 | 0 |
+| mg4_v2_obs_g045 | Derm1M/risk | 384 | 0 | 48 | 0 | 0 | 0 | 0 |
+| mg4_v2_obs_g045 | Derm7pt/disease | 256 | 0 | 32 | 0 | 0 | 0 | 0 |
+| mg4_v2_obs_g045 | Derm7pt/finding | 256 | 0 | 32 | 0 | 0 | 0 | 0 |
+| mg4_v2_obs_g045 | IU-Xray/finding | 128 | 0 | 16 | 0 | 0 | 0 | 0 |
+| mg4_v2_obs_g045 | SkinCon/finding | 384 | 0 | 48 | 0 | 0 | 0 | 0 |
+| mg4_v2_obs_g075 | Derm1M/choice | 384 | 0 | 48 | 0 | 0 | 0 | 0 |
+| mg4_v2_obs_g075 | Derm1M/disease | 256 | 6 | 32 | 3 | 0 | 0 | 0 |
+| mg4_v2_obs_g075 | Derm1M/risk | 384 | 0 | 48 | 0 | 0 | 0 | 0 |
+| mg4_v2_obs_g075 | Derm7pt/disease | 256 | 0 | 32 | 0 | 0 | 0 | 0 |
+| mg4_v2_obs_g075 | Derm7pt/finding | 256 | 97 | 32 | 19 | 4 | 0 | 0 |
+| mg4_v2_obs_g075 | IU-Xray/finding | 128 | 8 | 16 | 2 | 0 | 0 | 0 |
+| mg4_v2_obs_g075 | SkinCon/finding | 384 | 105 | 48 | 17 | 8 | 0 | 0 |
+
+The checkpoint at step 141 preserved the training queue consumed at update 142. That queue came from policy step 140. Rechecking the entire snapshot and decoding all 256 completions reproduced every correctness and format indicator. All 37 failures had a parsed observation and differential diagnosis and an opening answer tag, but lacked its closing tag. All 37 ended on a stop token before the length cap. Their median length was 38 tokens. Median final-token log probabilities recorded by the rollout model and the frozen SFT reference were -2.43184e-05 and -135.625. These are archived scores on sampled terminal tokens. They do not reconstruct the per-token policy likelihoods used at update 138, establish the source of that spike or estimate a clinical effect.
+
+Training order 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. Matched rank and prompt sequence e6c78f4831c0c844510de53eaf08e63574a52612a30fd319b16d74bb0b4661c2. Checkpoint 48c9809dbe870ee3008841bbabe8ae342fc0d976daecb26f3e98ff89da09ef84. Audit program 2f0d757cac7e80865e6e4f03de3467f9535bd49df618e54354e1f3f04beab8e0 at 8f54c73f42a9de2a2c2d955c69a5cf89a550c9c7. The two guarded CPU passes reproduced SHA-256 d2bcafe31afb33f23631675c042d6377227032840ea2e2e5152e1a91c31e564e. All 103 focused and 2,044 locked-cohort tests passed. Each other cohort passed 2,043 tests with one expected skip.
+
+The following post hoc windows align hardware counters with the preceding and final update timestamps. GPU 2 served ranks 2 and 3. Wait includes the queue handoff and CPU bookkeeping. These time averages cannot diagnose output corruption or attribute a numerical event to any worker.
+
+| Run | Updates | GPU 0 (%) | GPU 1 (%) | GPU 2 (%) | Policy mean (%) | Wait (ms) | Max sampling gap (s) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| mg4_v2_obs_g045 | 102–136 | 23.43 | 24.65 | 49.43 | 92.21 | 3.688 | 1.152 |
+| mg4_v2_obs_g045 | 137–144 | 23.21 | 23.56 | 48.62 | 91.71 | 4.040 | 1.093 |
+| mg4_v2_obs_g045 | 145–154 | 24.20 | 25.47 | 49.05 | 92.04 | 3.639 | 1.021 |
+| mg4_v2_obs_g045 | 155–166 | 22.28 | 24.58 | 47.88 | 92.20 | 3.874 | 1.255 |
+| mg4_v2_obs_g075 | 102–136 | 24.43 | 24.14 | 49.57 | 92.27 | 3.754 | 1.183 |
+| mg4_v2_obs_g075 | 137–144 | 23.13 | 25.52 | 50.73 | 92.46 | 3.811 | 1.022 |
+| mg4_v2_obs_g075 | 145–154 | 24.36 | 24.25 | 50.29 | 91.96 | 3.999 | 1.202 |
+| mg4_v2_obs_g075 | 155–166 | 24.99 | 25.77 | 49.00 | 93.00 | 3.827 | 1.075 |

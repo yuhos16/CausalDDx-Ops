@@ -229,3 +229,7 @@ The MedGemma 0.075 training run recorded a finite loss spike at step 138. Its sa
 ## mg4_v2_obs_g075 step=200 elapsed=1.447h · 2026-12-23T15:55:41Z
 
 Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 71.89%, with 546 invalid traces and 0 at the token limit. The ranks generated 3,112,102 tokens. Mean update time was 25.01 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## Audit matched training stability through step 200 · 2026-12-23T15:56:43Z
+
+Through update 200, MedGemma 0.075 produced 546 invalid traces in 51,200 sampled responses. We observed 5 stretches with at least three invalid traces per update. The longest such stretch lasted 15 updates. MedGemma 0.045 had 3 invalid traces over the same prompts. In updates 145–200 the higher coefficient had 327 invalid traces in 14,336 responses. [Details](TASK-025_details.md).
