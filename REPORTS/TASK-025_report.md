@@ -153,3 +153,7 @@ Verified 267 optimizer updates and 68,352 sampled responses. Mean training accur
 ## Freeze a within-policy training comparison of answer contexts · 2026-12-23T11:39:59Z
 
 Can retaining sampled observations change the gold-answer signal on the same visual edits? This exploratory train-only check follows the signed first-200-step saturation audit. It cannot change the four registered runs, clinical analyses or signature suites. The design was recorded before GPU replay and before any TASK-025 clinical results. [Details](TASK-025_details.md).
+
+## mg4_v2_obs_g045 step=333 elapsed=2.382h · 2026-12-23T12:04:37Z
+
+Verified 333 optimizer updates and 85,248 sampled responses. Mean training accuracy was 73.99%, with 9 invalid traces and 0 at the token limit. The ranks generated 5,222,375 tokens. Mean update time was 25.29 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).

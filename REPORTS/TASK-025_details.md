@@ -403,3 +403,20 @@ Average responses within a training case. Bootstrap the paired case differences 
 The CPU fixture recovered 159 current MedGemma pairs through queue 200 and 264 historical Qwen pairs through queue 400. Each fixture included eight valid citations outside its domain vocabulary. They use the normal text embedding path. A synthetic derivative test and replay of cached visual edits used no evaluation data. These fixtures do not enter the eventual contrast.
 
 Revision 6aa8f7b2e679a9c2dcf71c007d9fa03986293f00. Design SHA-256 006b8d0d948c58df43e95cb7ff8845f28078eac26c537dfbd60b9c0aff6bc8d1. All 75 focused tests and 2,016 primary-cohort tests passed. Each other cohort passed 2,015 with one expected skip. The signature analysis, worker, sampling and training hashes remain fixed.
+
+## mg4_v2_obs_g045 step=333 elapsed=2.382h · 2026-12-23T12:04:37Z
+
+Verified 333 optimizer updates and 85,248 sampled responses. Mean training accuracy was 73.99%, with 9 invalid traces and 0 at the token limit. The ranks generated 5,222,375 tokens. Mean update time was 25.29 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 211528bbb3e1082605f6570597047adf3f7bfef8307b7c01ad4eecf3953b7851. Adapter 8338584c70432a72b8cd1f5fabd7befa34f9cfbe3d88e5b2ccc62b9e580db5d9. Snapshot 0e97bb1583f177c88b521be79e6c74c897f418e60ae6fea098a29ce38a6cdf0c across 17 files. Audit bd7d3d01cce095fec4bb7b87402bf7b2161995cc5cf6467da0b07e2e1bd32bc6. Signed rank receipts f77520dcdf72fb2beacb63d21d00bc83dc33cb5533e9194fcd49a49d4ce5d604.
+
+The independent receipt calculation verified 145,168 directed observations, 61 repeated observations, 7,740 attenuated responses and 57,961 cited and placebo comparisons. Positive unscaled contrasts occurred on 9,252 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.633567, mean placebo minus cited log probability 0.063038, active fraction 0.905106, and mean squared placebo drift 4.580694. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 57,961 eligible pairs used the observation-conditioned prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 23849 |
+| Derm7pt | 13918 |
+| SkinCon | 14978 |
+| IU-Xray | 5216 |
