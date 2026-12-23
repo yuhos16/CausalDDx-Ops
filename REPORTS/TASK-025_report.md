@@ -141,3 +141,7 @@ Verified 200 optimizer updates and 51,200 sampled responses. Mean training accur
 ## Measure utilization by GPU role through step 200 · 2026-12-23T11:11:16Z
 
 On the first MedGemma run, the two dedicated rollout engines averaged 24.14% across the two cards. The shared engine averaged 49.60%, and the four policy ranks averaged 92.15%. Rank 0 spent 0.0151% of logged step time in the post-update interval, which includes waiting for the queued rollout, verifying it and reducing the metrics. [Details](TASK-025_details.md).
+
+## Check whether added training pairs still distinguish the visual interventions · 2026-12-23T11:23:47Z
+
+At step 200, 17,040 of 17,047 MedGemma v2 finding pairs assigned at least 0.999 to the training answer under all three inputs. In 16,138 pairs, all three stored log probabilities were exactly zero. All 17,047 finding pairs were inside the active hinge and below the cap. Counting pairs or open hinges alone can overstate the amount of useful learning signal. The four scheduled policies remain fixed. [Details](TASK-025_details.md).

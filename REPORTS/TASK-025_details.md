@@ -266,3 +266,109 @@ Utilization and memory means are time weighted. A second 10-second sampler fills
 | mg4_v2_obs_g045 | 6 | Policy 3 | 92.163 | 91.725 | 70.947 | 71.4571 | 1.179 | 0 |
 
 Summary ead492ac4890fd924e0dc648876a92924f607215c8a6fbfcc1589f1d6d6712f9. Source-window digests for the one-second and ten-second logs are 89646257dffc820acd234263f179bd4198e89b4d6c53370fe5cf63860c434eda and effbd908b186020fac961309fc0650cd2f8fa23ec64cc132f7f2a4952b39f48e. A second guarded computation independently reread both streams and matched the summary byte for byte.
+
+## Check whether added training pairs still distinguish the visual interventions · 2026-12-23T11:23:47Z
+
+At step 200, 17,040 of 17,047 MedGemma v2 finding pairs assigned at least 0.999 to the training answer under all three inputs. In 16,138 pairs, all three stored log probabilities were exactly zero. All 17,047 finding pairs were inside the active hinge and below the cap. Counting pairs or open hinges alone can overstate the amount of useful learning signal. The four scheduled policies remain fixed.
+
+This is an exploratory diagnostic on signed training responses. The cutoffs below describe the observed distribution. They do not define a selection rule. At seed 2027 each policy received 6,400 prompt occurrences and 51,200 sampled completions. Each backbone has a historical matched-dose comparison of direct and observation-conditioned training. The realized answers, labels of selected citations, eligible groups and checkpoint trajectories can differ. The two v2 settings also change other training factors. The tables do not isolate an effect of the prefix on a fixed policy.
+
+### Binary finding tasks
+
+The finding tasks are Derm7pt checklist, SkinCon and IU-Xray. Focus match requires that the single chosen observation has both the concept asked about and its reference sign. A score is the exponential of the summed log probabilities of the training answer tokens after the supplied prefix, without a closing tag or normalization over alternatives. The high column requires this score to be at least 0.999 for intact, cited and control inputs. Zero means that all three stored log probabilities are zero at recorded precision. The second high count uses the separate no-gradient scoring pass with its own batching. Equal edited scores can coexist with an open hinge. The records alone cannot establish the gradient magnitude at any layer.
+
+| Policy | λ binding | Pairs | Focus match | High on all three | All logs zero | Edited logs equal | Below margin and cap | High on separate pass |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | 0.015 | 17,293 | 17,288 | 3,131/17,293 (18.106%) | 19 | 79 | 11,287 | 3,102 |
+| mg4_cfbind_obs_g015_v3 | 0.015 | 17,170 | 17,169 | 17,168/17,170 (99.988%) | 16,875 | 16,914 | 17,170 | 17,170 |
+| mg4_v2_obs_g045 | 0.045 | 17,047 | 17,046 | 17,040/17,047 (99.959%) | 16,138 | 16,278 | 17,047 | 17,032 |
+| q9_cfbind_g045_v2 | 0.045 | 17,800 | 17,800 | 396/17,800 (2.225%) | 0 | 0 | 2,369 | 395 |
+| q9_cfbind_obs_g045_v3 | 0.045 | 17,811 | 17,811 | 9,434/17,811 (52.967%) | 0 | 31 | 14,562 | 9,449 |
+
+### All training tasks
+
+Low requires all three scores at most 0.001. The raw combined loss must be strictly below the cap and the placebo minus cited log-probability gap strictly below the margin to count as below both. A cap discrepancy means that the no-gradient and update passes disagree about exceeding the cap on the same pair. The update pass supplies the actual training loss. The signed replay reconciles that loss, the open-hinge test before the cap and the mean squared placebo shift at every optimizer step.
+
+| Policy | Pairs | Absent | Below margin | Below both | High and below both | Low | At cap | Over cap | Cap discrepancy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | 21,199 | 16,364 | 14,821 | 14,172 | 4,623 | 709 | 6 | 908 | 96 |
+| mg4_cfbind_obs_g015_v3 | 20,807 | 15,995 | 19,621 | 18,234 | 17,941 | 2,678 | 24 | 2,024 | 500 |
+| mg4_v2_obs_g045 | 34,287 | 15,725 | 32,049 | 29,614 | 27,903 | 4,483 | 45 | 3,258 | 775 |
+| q9_cfbind_g045_v2 | 22,332 | 16,571 | 6,347 | 6,043 | 891 | 37 | 0 | 447 | 15 |
+| q9_cfbind_obs_g045_v3 | 21,809 | 16,149 | 17,310 | 17,058 | 9,876 | 202 | 0 | 349 | 38 |
+
+The following table decomposes the step-mean squared shift of the placebo log probability relative to the intact one. Each step has equal weight and repeated pairs keep their multiplicity. Large means an absolute change greater than 5 log-probability units. Every such pair exceeded its combined-loss cap. The repeat count additionally requires an absolute shift above 5 in the same direction on the separate pass. The two share columns refer to contributions to the squared shift. The objective itself uses a bounded Smooth L1 anchor plus a hinge.
+
+| Policy | Mean squared shift | Large | Repeated large | Share from large | Share from over-cap | Mean bounded loss |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | 0.43749 | 77 | 71 | 58.556% | 97.539% | 0.247941 |
+| mg4_cfbind_obs_g015_v3 | 8.3142 | 293 | 238 | 95.311% | 99.857% | 0.372215 |
+| mg4_v2_obs_g045 | 3.9373 | 636 | 581 | 88.547% | 99.156% | 0.605838 |
+| q9_cfbind_g045_v2 | 0.091024 | 13 | 13 | 26.681% | 86.220% | 0.111028 |
+| q9_cfbind_obs_g045_v3 | 0.061175 | 4 | 3 | 9.265% | 83.357% | 0.250693 |
+
+| Policy | Steps | Pairs | Mean squared shift | Large | Over cap | Share from large | Share from over-cap |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 1–50 | 8,412 | 1.1517 | 59 | 656 | 68.575% | 97.062% |
+| mg4_v2_obs_g045 | 51–100 | 8,500 | 2.3536 | 151 | 820 | 78.297% | 98.523% |
+| mg4_v2_obs_g045 | 101–150 | 8,644 | 4.5738 | 181 | 844 | 90.660% | 99.343% |
+| mg4_v2_obs_g045 | 151–200 | 8,731 | 7.6703 | 245 | 938 | 93.432% | 99.554% |
+
+### Tokenization at the training answer boundary
+
+The training implementation encodes the opening tag and label separately. For the conditioning marker with and without its leading newline the equality test gave identical results. A boundary change denotes different token IDs when encoding the two strings jointly. This distinction can affect the scored answer path. It does not demonstrate an error in the decoded text or a change in a first-answer label. The prespecified C2 likelihood calculation already tokenizes complete canonical strings jointly.
+
+| Policy | Derm1M choice occurrences | Changed boundary | Occurrences paired | Choice pairs | Choice pairs changed | All pairs changed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | 1,200 | 0 | 0 | 0 | 0 | 0/21,199 (0.000%) |
+| mg4_cfbind_obs_g015_v3 | 1,200 | 0 | 0 | 0 | 0 | 0/20,807 (0.000%) |
+| mg4_v2_obs_g045 | 1,200 | 0 | 1,175 | 7,156 | 0 | 0/34,287 (0.000%) |
+| q9_cfbind_g045_v2 | 1,200 | 1,200 | 0 | 0 | 0 | 0/22,332 (0.000%) |
+| q9_cfbind_obs_g045_v3 | 1,200 | 1,200 | 0 | 0 | 0 | 0/21,809 (0.000%) |
+
+The reference table is over the unique training record inventory. The first two historical Qwen controls had no Derm1M pairs. The corresponding exposure of the scheduled full-domain Qwen policies is pending their training logs.
+
+| Backbone | Source and format | Train records | Same tokens | Different tokens | Same decoded text |
+| --- | --- | ---: | ---: | ---: | ---: |
+| mg4 | Derm1M/disease | 28,700 | 28,688 | 12 | 28,700 |
+| mg4 | Derm1M/choice | 9,117 | 9,117 | 0 | 9,117 |
+| mg4 | Derm1M/risk | 7,093 | 7,093 | 0 | 7,093 |
+| mg4 | Derm7pt/disease | 341 | 341 | 0 | 341 |
+| mg4 | Derm7pt/finding | 2,387 | 2,387 | 0 | 2,387 |
+| mg4 | SkinCon/finding | 7,872 | 7,872 | 0 | 7,872 |
+| mg4 | IU-Xray/finding | 841 | 841 | 0 | 841 |
+| q9 | Derm1M/disease | 28,700 | 24,122 | 4,578 | 28,700 |
+| q9 | Derm1M/choice | 9,117 | 0 | 9,117 | 9,117 |
+| q9 | Derm1M/risk | 7,093 | 5,227 | 1,866 | 7,093 |
+| q9 | Derm7pt/disease | 341 | 341 | 0 | 341 |
+| q9 | Derm7pt/finding | 2,387 | 2,387 | 0 | 2,387 |
+| q9 | SkinCon/finding | 7,872 | 7,872 | 0 | 7,872 |
+| q9 | IU-Xray/finding | 841 | 841 | 0 | 841 |
+
+| Policy | Source and format | Pairs | Absent | High | All logs zero | Low | Below both | Over cap | Boundary change | Share of squared shift |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | Derm7pt/disease | 3,906 | 3,215 | 1,492 | 1,024 | 709 | 2,885 | 706 | 0 | 81.899% |
+| mg4_cfbind_g015_v2 | Derm7pt/finding | 5,096 | 4,271 | 438 | 0 | 0 | 4,477 | 25 | 0 | 0.559% |
+| mg4_cfbind_g015_v2 | SkinCon/finding | 9,057 | 6,154 | 2,504 | 3 | 0 | 6,418 | 136 | 0 | 12.290% |
+| mg4_cfbind_g015_v2 | IU-Xray/finding | 3,140 | 2,724 | 189 | 16 | 0 | 392 | 41 | 0 | 5.252% |
+| mg4_cfbind_obs_g015_v3 | Derm7pt/disease | 3,637 | 3,001 | 773 | 674 | 2,678 | 1,064 | 2,024 | 0 | 100.000% |
+| mg4_cfbind_obs_g015_v3 | Derm7pt/finding | 5,024 | 4,164 | 5,022 | 4,947 | 0 | 5,024 | 0 | 0 | 0.000% |
+| mg4_cfbind_obs_g015_v3 | SkinCon/finding | 9,012 | 6,108 | 9,012 | 8,794 | 0 | 9,012 | 0 | 0 | 0.000% |
+| mg4_cfbind_obs_g015_v3 | IU-Xray/finding | 3,134 | 2,722 | 3,134 | 3,134 | 0 | 3,134 | 0 | 0 | 0.000% |
+| mg4_v2_obs_g045 | Derm1M/disease | 692 | 0 | 10 | 0 | 553 | 150 | 427 | 0 | 7.721% |
+| mg4_v2_obs_g045 | Derm1M/choice | 7,156 | 0 | 5,773 | 4,986 | 553 | 6,096 | 873 | 0 | 78.720% |
+| mg4_v2_obs_g045 | Derm1M/risk | 6,243 | 0 | 4,348 | 3,767 | 1,055 | 5,070 | 822 | 0 | 6.410% |
+| mg4_v2_obs_g045 | Derm7pt/disease | 3,149 | 2,737 | 732 | 704 | 2,322 | 1,251 | 1,136 | 0 | 7.149% |
+| mg4_v2_obs_g045 | Derm7pt/finding | 4,952 | 4,179 | 4,952 | 4,746 | 0 | 4,952 | 0 | 0 | 0.000% |
+| mg4_v2_obs_g045 | SkinCon/finding | 8,969 | 6,087 | 8,962 | 8,359 | 0 | 8,969 | 0 | 0 | 0.000% |
+| mg4_v2_obs_g045 | IU-Xray/finding | 3,126 | 2,722 | 3,126 | 3,033 | 0 | 3,126 | 0 | 0 | 0.000% |
+| q9_cfbind_g045_v2 | Derm7pt/disease | 4,532 | 3,216 | 495 | 0 | 37 | 3,674 | 293 | 0 | 46.868% |
+| q9_cfbind_g045_v2 | Derm7pt/finding | 5,510 | 4,471 | 0 | 0 | 0 | 706 | 17 | 0 | 2.858% |
+| q9_cfbind_g045_v2 | SkinCon/finding | 9,120 | 6,158 | 301 | 0 | 0 | 1,235 | 99 | 0 | 31.110% |
+| q9_cfbind_g045_v2 | IU-Xray/finding | 3,170 | 2,726 | 95 | 0 | 0 | 428 | 38 | 0 | 19.164% |
+| q9_cfbind_obs_g045_v3 | Derm7pt/disease | 3,998 | 2,741 | 442 | 0 | 202 | 2,496 | 343 | 0 | 97.580% |
+| q9_cfbind_obs_g045_v3 | Derm7pt/finding | 5,507 | 4,509 | 3,041 | 0 | 0 | 4,398 | 0 | 0 | 0.839% |
+| q9_cfbind_obs_g045_v3 | SkinCon/finding | 9,136 | 6,171 | 5,132 | 0 | 0 | 7,760 | 3 | 0 | 0.974% |
+| q9_cfbind_obs_g045_v3 | IU-Xray/finding | 3,168 | 2,728 | 1,261 | 0 | 0 | 2,404 | 3 | 0 | 0.608% |
+
+Code bd119b28179b4d03e2462fc77953eef7eca1c26a. Training audit b0c50b545be975ea51aad6f9ea4dfb6435fa84826bd8a16acd3c34aad37d88c8. Ordered prompt digest e6c78f4831c0c844510de53eaf08e63574a52612a30fd319b16d74bb0b4661c2. MedGemma receipt cd4dab1ce55e5ef6da1885906adfbd508d7506e2a464067487b2ac301b1f9750. Qwen receipt 2c57f5a670f7ab542c0ed28614a6e5a6f4e543d40e6d83ea1eb9544510a93e03. A second guarded pass reproduced both files byte for byte. An independently tabulated audit matched the key diagnostic counts and a separate tokenizer run matched the boundary counts. The 62 focused tests include seven checks of the diagnostic arithmetic and boundary logic. All 2,003 ACL tests passed and each alternate cohort passed 2,002 with one expected skip.
