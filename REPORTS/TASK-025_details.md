@@ -953,3 +953,37 @@ Across all updates, the mean binding loss was 0.622817, mean placebo minus cited
 | Derm7pt | 5532 |
 | SkinCon | 6250 |
 | IU-Xray | 2212 |
+
+## Report the MedGemma 0.075 training spike at step 138 · 2026-12-23T15:33:09Z
+
+The MedGemma 0.075 training run recorded a finite loss spike at step 138. Its sampled KL estimate reached 14,845.9629 and the gradient norm before clipping was 2,208,813.25. Updates 137–141 had 134 invalid traces among 1,280 sampled responses. On identical scheduled prompts, the 0.045 run had 0. Step 141 passed the full checkpoint audit. The registered horizon, learning rate, objective and seed are unchanged.
+
+At step 138, the training loss of 297.03559199 consisted of the KL contribution 296.91925781, the remaining GRPO term +0.04460937 and the weighted binding term 0.07172480. This identifies which summand dominated the scalar. It does not identify the cause of a policy change. The other run's sampled KL at the same update was 0.051252. The sampled KL uses exp(reference log probability minus current log probability) minus one minus this log difference. Rare tokens can dominate this quantity. The logged aggregates do not identify a particular token or prove persistent divergence.
+
+The optimizer uses ZeRO-2 with a 1.0 global gradient clipping threshold. Its installed implementation records the norm before clipping. The recorded norm cannot measure the AdamW step length. No nonfinite loss or skipped update was recorded. All four optimizer shards, RNG archives and queues and all 59,604,992 master entries passed the audit at step 141. These windows were chosen after seeing the training spike. All statistics below are training-only. No other split, reranking or rollback is involved.
+
+| Run | Updates | Invalid | Responses | At cap | Median KL | Peak KL | Peak norm |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 1–136 | 2 | 34816 | 0 | 0.00175686 | 0.01811985 | 1.750641 |
+| mg4_v2_obs_g045 | 137–141 | 0 | 1280 | 0 | 0.0329302 | 0.07038742 | 1.595479 |
+| mg4_v2_obs_g075 | 1–136 | 3 | 34816 | 0 | 0.00122149 | 0.087795 | 4.73513 |
+| mg4_v2_obs_g075 | 137–141 | 134 | 1280 | 0 | 0.662017 | 14845.96 | 2208813 |
+
+| Step (0.075) | Valid (%) | KL | Total loss | Weighted binding loss | Norm before clipping | Mean absolute old log probability gap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 133 | 100.00 | 0.060588367 | 0.074683027 | 0.0470613 | 1.28232014 | 0.00166503 |
+| 134 | 100.00 | 0.028425131 | 0.066731694 | 0.05694 | 2.27843499 | 0.00131408 |
+| 135 | 100.00 | 0.016520772 | 0.087776571 | 0.0717945 | 3.6813798 | 0.00176631 |
+| 136 | 100.00 | 0.034462459 | 0.089057694 | 0.0685262 | 4.73513031 | 0.00158997 |
+| 137 | 100.00 | 3.4185863 | 0.16803088 | 0.0768644 | 287.253723 | 0.0112497 |
+| 138 | 90.23 | 14845.963 | 297.03559 | 0.0717248 | 2208813.25 | 0.0157412 |
+| 139 | 88.28 | 0.44709113 | 0.12826073 | 0.0746646 | 9.35918522 | 0.00410095 |
+| 140 | 82.81 | 0.66201699 | 0.097269094 | 0.0754812 | 13.7380228 | 0.00175097 |
+| 141 | 86.33 | 0.55551326 | 0.1509412 | 0.071895 | 9.66868019 | 0.00290046 |
+
+| Verified file | SHA-256 |
+| --- | ---: |
+| mg4_v2_obs_g045 log through update 141 | e728234d37ef134d8d8a3db664e0f70f2e9645c8381833143d271ed47275a18c |
+| mg4_v2_obs_g075 log through update 141 | 04d70ed3382229399b3a35d79081bc81db494923f527e0a4bb9e27167955f6f1 |
+| Step 141 verification | 0589c8a30b660a0f773267d3acfa9f0b2d7bac8fb14f2af74b7674ad0cef08e8 |
+| ZeRO stage 1 and 2 implementation | e6c4be8e272c4cb6aa23c5ad9d10b3253749664bd7d3e2ca9a804417363d6793 |
