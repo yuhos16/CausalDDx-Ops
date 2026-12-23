@@ -10,3 +10,9 @@ Code revision 06207379d448db674a2a3d3cd6af6e1a89a29c6d. Calibration and sample s
 | --- | ---: | ---: |
 | mg4_cfbind_obs_g015_v3 | 1fc51441ba4cede7bcee6043113d8cd7adcee611ea034741acd5bdb9d89a88da | 6d22972ef9af64211a5f072f35b1b74fb6914f6969480875d63d9448a4adc711 |
 | mg4_sonly_ont_v2 | d670a90e6d2cbfd1168fec64f3d8c5d56e7b67540e43a88a9d350a651a756c1d | 2efc7ed2692923e57e04949b8cd665aa50d71b1636896f6f67892eec03925315 |
+
+## Verify the outcome-only path and three training streams · 2026-12-23T05:18:31Z
+
+Three 600-update MedGemma runs use observation-conditioned binding at 0.015, a margin of 0.30, the detached intact anchor, Smooth L1 beta 0.25 and a unit loss cap. Gamma and the scalar flip coefficient are zero. Calibration, SFT and FiLM are unchanged. Design digest ada0dab5f76ea5d7309656960d4c25ab7941c0a9c66214fbbe8e9003b854c2f8.
+
+The 41 focused tests verify zero additional process gradient in the first cell, unchanged cited and placebo assignments on fixed trajectories, bitwise binding replay, the comparison graph and sample SD. The ACL regression suite passed 1,909 tests. The 2027 ablation reproduces the locked prompt stream. The other two runs have distinct prompt and rollout draws. Outcome and S-Only Ont comparisons use the 2027 controls in every run. The ablation also has a paired comparison against the full 2027 model. All intervals use 10,000 case resamples.
