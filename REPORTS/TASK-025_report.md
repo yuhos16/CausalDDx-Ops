@@ -157,3 +157,7 @@ Can retaining sampled observations change the gold-answer signal on the same vis
 ## mg4_v2_obs_g045 step=333 elapsed=2.382h · 2026-12-23T12:04:37Z
 
 Verified 333 optimizer updates and 85,248 sampled responses. Mean training accuracy was 73.99%, with 9 invalid traces and 0 at the token limit. The ranks generated 5,222,375 tokens. Mean update time was 25.29 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## mg4_v2_obs_g045 step=400 elapsed=2.861h · 2026-12-23T12:33:16Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 74.08%, with 9 invalid traces and 0 at the token limit. The ranks generated 6,275,935 tokens. Mean update time was 25.35 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-025_details.md).
