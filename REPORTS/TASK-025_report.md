@@ -11,7 +11,7 @@
 | S-Only Ont (0.25, 0) | 58.05 | 54.46 | 61.20 | 54.97 | 54.19 | 35.42 | 76.67 | 67.60 | 44.31 |
 | CausalDDx-v1 (0.25, 0.015) | 54.42 | 53.47 | 63.76 | 55.56 | 57.21 | 39.58 | 75.23 | 63.67 | 44.31 |
 | CausalDDx-v2 (0.25, 0.045) | 52.45 | 32.67 | 62.42 | 52.05 | 58.04 | 43.75 | 72.30 | 62.13 | 42.08 |
-| CausalDDx-v2 (0.25, 0.075) | — | — | — | — | — | — | — | — | — |
+| CausalDDx-v2 (0.25, 0.025) | — | — | — | — | — | — | — | — | — |
 
 | Policy (λ_proc, λ_cf) | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@
 | S-Only Ont (0.25, 0) | 53.53 | 92.64 | 49.82 | 89.84 | 63.30 | 93.12 | 8.72 | 77.97 | 83.87 | 99.46 |
 | CausalDDx-v1 (0.25, 0.015) | 52.25 | 91.00 | 57.84 | 92.81 | 62.05 | 92.40 | 21.44 | 94.27 | 85.42 | 99.28 |
 | CausalDDx-v2 (0.25, 0.045) | 52.09 | 91.09 | 58.68 | 93.07 | 61.39 | 92.12 | 27.89 | 96.47 | 85.42 | 99.28 |
-| CausalDDx-v2 (0.25, 0.075) | — | — | — | — | — | — | — | — | — | — |
+| CausalDDx-v2 (0.25, 0.025) | — | — | — | — | — | — | — | — | — | — |
 
 | Policy (λ_proc, λ_cf) | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@
 | S-Only Ont (0.25, 0) | 84.89 | 88.82 | 64.58 | 35.70 | 36.08 | 14.29 | -1.92 | -1.83 | -0.27 | — | — |
 | CausalDDx-v1 (0.25, 0.015) | 82.87 | 87.36 | 59.04 | 23.29 | 22.51 | 46.15 | 0.07 | 1.16 | 1.92 | 26.18 | 3.14 |
 | CausalDDx-v2 (0.25, 0.045) | — | — | — | — | — | — | — | — | — | — | — |
-| CausalDDx-v2 (0.25, 0.075) | — | — | — | — | — | — | — | — | — | — | — |
+| CausalDDx-v2 (0.25, 0.025) | — | — | — | — | — | — | — | — | — | — | — |
 
 ### Qwen3.5-9B
 
@@ -62,7 +62,7 @@
 
 Structured first answers count invalid responses as errors. DDI V–VI is a nested subset. Mal. Sens. measures melanoma recall on Derm7pt and malignant recall on DDI and Fitzpatrick17k. Values are percentages except for Visual ΔP in percentage points and the 1–5 Clinical Score. Dashes mark missing or inapplicable measurements.
 
-The 600-step policies use seed 2027. Both MedGemma v2 arms use observation prefixes. Both Qwen v2 arms use direct binding. FActScore measures precision of mapped claims. CoT Flip Rate covers eligible text edits. Visual ΔP compares the fixed-input decoder with Outcome on jointly eligible, jointly correct cases. For each polarity slice the two source signs must agree. Case sets can differ across pairs.
+The 600-step policies use seed 2027. MedGemma v2 uses sampled observations at 0.045 and only on diagnosis tasks at 0.025. Both Qwen v2 arms use direct binding. Following FEEDBACK/031, MedGemma 0.025 and both Qwen arms use joint answer tokenization and a 0.40 margin with a 1.0 cap. MedGemma 0.045 retains the original separate tokenization, 0.50 margin and 1.5 cap. The arms differ in more than dose. FActScore measures precision of mapped claims. CoT Flip Rate covers eligible text edits. Visual ΔP compares the fixed-input decoder with Outcome on jointly eligible, jointly correct cases. For each polarity slice the two source signs must agree. Case sets can differ across pairs.
 
 The external columns above report v1 versus Outcome. The archived Occlusion crossovers used different comparators, so their Visual ΔP against Outcome is unavailable.
 
@@ -249,3 +249,7 @@ The saved optimizer moments support gradient clipping at the MedGemma spikes. Th
 ## STOPPED_DIVERGED · mg4_v2_obs_g075 at step 329 · 2026-12-23T16:52:09Z
 
 FEEDBACK/031 stopped MedGemma 0.075 after 329 updates and 84,224 responses. We verified 1,169 malformed traces and a peak sampled KL of 3,217,809.5 at update 208 with a pre-clipping gradient norm of 615,626,176. In updates 137–144, 210 of 216 malformed traces were findings and six were Derm1M disease diagnoses. In the completed 0.045 arm, 17,040 of 17,047 finding pairs at step 200 had gold probability ≥0.999 in all three views, including 16,138 with three exact zero log probabilities. These findings motivate the hybrid control. They do not establish the cause of the KL spike. We retained the 0.045 clinical measurements and archived the 0.075 state without resuming or running clinical evaluation. [Details](TASK-025_details.md).
+
+## Register FEEDBACK/031 and the three remaining training runs · 2026-12-23T16:58:12Z
+
+The two local tokenizers passed 225,404 training checks across both prefix modes. All scored spans were nonempty. Joint IDs matched the complete opening tag and answer on every row. All 11,441 non-Derm1M samples retained the original IDs and start offsets on each tokenizer. We registered MedGemma hybrid 0.025, Qwen direct 0.045, then Qwen direct 0.030 under FEEDBACK/031. MedGemma 0.045 remains on its original recipe. The revised experiments are not single-variable dose contrasts. [Details](TASK-025_details.md).

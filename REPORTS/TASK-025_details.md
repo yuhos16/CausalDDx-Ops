@@ -1185,3 +1185,32 @@ Across all updates, the mean binding loss was 0.850039, mean placebo minus cited
 | IU-Xray | 5103 |
 
 The controller requested a clean stop during training. All rollout and policy processes returned successfully. The supervisor was retired before any retry. Guard status CHECKPOINTED records the technical save. The research disposition is STOPPED_DIVERGED. The preserved snapshot, signed training records and optimizer checks remain on disk. The prior saturation table, matched direct comparison, episode counts, gradient clipping and moment checks above remain part of this record. The replacement uses only training evidence for its stability criteria. Test panels are excluded from model selection. No ledger row was created for the stopped experiment.
+
+## Register FEEDBACK/031 and the three remaining training runs · 2026-12-23T16:58:12Z
+
+The two local tokenizers passed 225,404 training checks across both prefix modes. All scored spans were nonempty. Joint IDs matched the complete opening tag and answer on every row. All 11,441 non-Derm1M samples retained the original IDs and start offsets on each tokenizer. We registered MedGemma hybrid 0.025, Qwen direct 0.045, then Qwen direct 0.030 under FEEDBACK/031. MedGemma 0.045 remains on its original recipe. The revised experiments are not single-variable dose contrasts.
+
+The hybrid policy retains sampled observations for all four diagnosis strata. Derm7pt, SkinCon and IU-Xray findings use direct binding. Qwen uses direct binding throughout. The three runs use the same seed 2027, 600 updates, 32 prompts with eight samples each, process coefficient 0.25 and zero flip reward. They score from the first token that differs from the opening tag. The detached Smooth L1 anchor uses beta 0.25, margin 0.40 and a cap of 1.0. Unmapped weights are 1.0 for MedGemma and 0.25 for Qwen. All retain Derm1M binding with the frozen 38-concept placebo vocabulary.
+
+Pause after the first update with sampled KL above 50, or more than 150 cumulative malformed traces through update 200 inclusive. Persist the full optimizer, RNG, counts and any pending queues. A stability pause blocks further training and evaluation until review. No validation or clinical metric enters these rules. This is a prospective amendment after training instability and observation of the first clinical panel. We retain the original measurements and the stopped run separately. No held-out value determines an arm, seed, cutoff or stopping rule here.
+
+The counts below apply separately to direct and observation prefixes. Changed compares the legacy split encoding against the joint token sequence and start offset. Mismatch compares the corrected implementation against the tokenizer on the full string.
+
+| Model | Training source | Rows | Changed | Mismatch | Empty |
+| --- | --- | ---: | ---: | ---: | ---: |
+| mg4 | Derm1M/choice | 9117 | 0 | 0 | 0 |
+| mg4 | Derm1M/disease | 28700 | 12 | 0 | 0 |
+| mg4 | Derm1M/risk | 7093 | 0 | 0 | 0 |
+| mg4 | Derm7pt/disease | 341 | 0 | 0 | 0 |
+| mg4 | Derm7pt/finding | 2387 | 0 | 0 | 0 |
+| mg4 | IU-Xray/finding | 841 | 0 | 0 | 0 |
+| mg4 | SkinCon/finding | 7872 | 0 | 0 | 0 |
+| q9 | Derm1M/choice | 9117 | 9117 | 0 | 0 |
+| q9 | Derm1M/disease | 28700 | 4578 | 0 | 0 |
+| q9 | Derm1M/risk | 7093 | 1866 | 0 | 0 |
+| q9 | Derm7pt/disease | 341 | 0 | 0 | 0 |
+| q9 | Derm7pt/finding | 2387 | 0 | 0 | 0 |
+| q9 | IU-Xray/finding | 841 | 0 | 0 | 0 |
+| q9 | SkinCon/finding | 7872 | 0 | 0 | 0 |
+
+Source cebc560fd1411f5bc38b71b84d5f073b73b95a6e. Updated design 282130aa67cb2755a2125a4b0d8c7df70ef711ac60ab6173aba860bd77274d1e. Original design f6e50aabaa7b7cbe755fe8595f93042235f3ebce08f08278385d2960c86add71. Two matching CPU audits aac376baf4b6d979b5793025329fee055e837f7ec7ce9a74982b6ba5aceeed42. The focused suite passed 120 tests. The ACL cohort passed 2,060 tests. Each alternate cohort passed 2,059 tests with one expected skip. The original clinical measurements, ledger prefix and signature inputs are preserved. Test outcomes are reserved for reporting. API spending remains closed and TASK-024 remains paused.
