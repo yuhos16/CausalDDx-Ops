@@ -577,3 +577,7 @@ Compare each Qwen run with Outcome and S-Only Ont. Every contrast uses 395 origi
 ## Bind five policies to the first structured diagnosis responses · 2026-12-23T05:00:14Z
 
 The three new, one ontology-floor and one outcome-only policies share identical questions within each family. The frozen extraction covers 1,975 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-022_details.md).
+
+## Seal the pure text inversion measurements · 2026-12-23T05:03:06Z
+
+The three new policies returned 1,185 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-022_details.md).

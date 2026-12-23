@@ -1120,3 +1120,17 @@ The three new, one ontology-floor and one outcome-only policies share identical 
 | --- | --- |
 | assignments.json | fdbad12f67a0d5c165aa4587cd98bb59221a0a287cfcb148790b12cb5670213c |
 | design.json | a1a296ddf1aa8bd94acae36d1daab5e420e4f36529fbdd37b44550516f149aa6 |
+
+## Seal the pure text inversion measurements · 2026-12-23T05:03:06Z
+
+The three new policies returned 1,185 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers.
+
+| Policy | Eligible | Ineligible |
+| --- | ---: | ---: |
+| q9_cfbind_g045_s2028 | 395 | 0 |
+| q9_cfbind_g045_s2029 | 395 | 0 |
+| q9_cfbind_noproc_g045_v2 | 395 | 0 |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| text.json | b40fba43e291d24ca34f312632c0476f9357b994f2862270b3c0babc26506fd4 |
