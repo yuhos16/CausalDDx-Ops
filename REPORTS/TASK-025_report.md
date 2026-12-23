@@ -121,3 +121,7 @@ Verified 72 optimizer updates and 18,432 sampled responses. Mean training accura
 ## Prespecify the signature comparisons before clinical scoring · 2026-12-23T10:18:53Z
 
 Before any v2 clinical run, we committed the two inference and analysis protocols at b89b09fd503b0ef70f821783560becce8e9ed282. The release adds only signature modules and tests. All registered training and clinical file hashes remain unchanged. The four v2 arms, 600 updates, dose order, fixed seed and 12 clinical contrasts are unchanged. Neither signature will choose or modify any model. The earlier C1 subset commitment remains ab6f6bdee4d2ae9f54b32ffe69b181e95cc7edab4443d0b22496af2928c3bd1b. [Details](TASK-025_details.md).
+
+## Separate prompt coverage from absent and present interventions at step 72 · 2026-12-23T10:33:00Z
+
+On the first 72 matched MedGemma updates, paired prompt occurrences rose from 1,049/2,304 (45.53%) to 1,979/2,304 (85.89%). The number of paired responses increased from 7,154 to 12,120 (1.694×). Absent injections changed from 5,294 to 5,298. All 4,999 new Derm1M pairs cited present findings. This training diagnostic leaves all four policies and evaluations fixed. [Details](TASK-025_details.md).
