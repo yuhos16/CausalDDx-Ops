@@ -8,14 +8,14 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome (0, 0) | 55.62 | 52.48 | 61.97 | 53.22 | 54.91 | 37.50 | 76.77 | 66.47 | 44.31 |
 | S-Only Ont (0.25, 0) | 58.05 | 54.46 | 61.20 | 54.97 | 54.19 | 35.42 | 76.67 | 67.60 | 44.31 |
-| Obs CF-Bind Only (0, 0.015) | — | — | — | — | — | — | — | — | — |
+| Obs CF-Bind Only (0, 0.015) | 53.82 | 46.53 | 63.65 | 52.05 | 56.49 | 37.50 | 74.43 | 61.73 | 44.31 |
 | CausalDDx (0.25, 0.015) | 54.42 | 53.47 | 63.76 | 55.56 | 57.21 | 39.58 | 75.23 | 63.67 | 44.31 |
 
 | Policy (λ_proc, λ_cf) | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome (0, 0) | 54.26 | 91.19 | 59.97 | 93.55 | 62.92 | 92.70 | 25.85 | 96.64 | 83.33 | 99.10 |
 | S-Only Ont (0.25, 0) | 53.53 | 92.64 | 49.82 | 89.84 | 63.30 | 93.12 | 8.72 | 77.97 | 83.87 | 99.46 |
-| Obs CF-Bind Only (0, 0.015) | — | — | — | — | — | — | — | — | — | — |
+| Obs CF-Bind Only (0, 0.015) | 47.42 | 94.43 | 61.66 | 94.25 | 64.41 | 93.44 | 29.06 | 97.14 | 84.21 | 99.28 |
 | CausalDDx (0.25, 0.015) | 52.25 | 91.00 | 57.84 | 92.81 | 62.05 | 92.40 | 21.44 | 94.27 | 85.42 | 99.28 |
 
 | Policy (λ_proc, λ_cf) | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
@@ -286,3 +286,7 @@ A separate CPU check matched 2,304 queued training rollouts for mg4_cfbind_obs_n
 ## Verify first answers for mg4_cfbind_obs_noproc_g015_v3 · 2026-12-23T09:19:16Z
 
 MedGemma-4B with Obs CF-Bind-Only-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 435 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-023_details.md).
+
+## Pair clinical outcomes for mg4_cfbind_obs_noproc_g015_v3 · 2026-12-23T09:20:12Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 f4adcff3157b1f697df0409f307929247ccaaf1c32aab9b0b4f322e55dc3cfb5. [Details](TASK-023_details.md).
