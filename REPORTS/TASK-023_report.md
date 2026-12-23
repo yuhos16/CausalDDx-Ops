@@ -274,3 +274,7 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 ## Start mg4_cfbind_obs_noproc_g015_v3 clinical evaluation · 2026-12-23T08:40:21Z
 
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-023_details.md).
+
+## Resume the 600-step clinical evaluation on seven GPUs · 2026-12-23T08:55:57Z
+
+The restarted node exposes seven RTX 4090 cards with 49,140 MiB each. The preflight found no residual CUDA or zombie processes. The last training endpoint is complete. The adapter, 476 tensors, four ZeRO optimizer shards and four RNG archives passed the registered step-600 audit. Evaluation resumed from 5,590 unique first answers and will verify each saved file prefix before scoring. The worker pool schedules the original eight logical shards across seven physical devices. No train step was repeated and no partial scores entered the ledger. [Details](TASK-023_details.md).

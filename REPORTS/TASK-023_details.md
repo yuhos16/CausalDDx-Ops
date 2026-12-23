@@ -186,3 +186,13 @@ Across all updates, the mean binding loss was 0.361284, mean placebo minus cited
 All eight evaluation ranks are launching for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_mg4_cfbind_obs_noproc_g015_v3. Adapter SHA-256 is 42b7226cb014cf80b029dc84942622ebdeed787fa46fbdae4b2d4e64b8db24b1.
+
+## Resume the 600-step clinical evaluation on seven GPUs · 2026-12-23T08:55:57Z
+
+The restarted node exposes seven RTX 4090 cards with 49,140 MiB each. The preflight found no residual CUDA or zombie processes. The last training endpoint is complete. The adapter, 476 tensors, four ZeRO optimizer shards and four RNG archives passed the registered step-600 audit. Evaluation resumed from 5,590 unique first answers and will verify each saved file prefix before scoring. The worker pool schedules the original eight logical shards across seven physical devices. No train step was repeated and no partial scores entered the ledger.
+
+FEEDBACK/030 confirms FEEDBACK/029. Only the seed-2027 factorial comparison remains in scope for TASK-023. TASK-024 stays on hold. TASK-025 will use three rollout engines and four policy ranks, conditional on tests of shared service for ranks 2 and 3. No external judge calls. Training and selection remain restricted to train and dev.
+
+The scan covered 1,877 guard manifests and 585 step directories in 80 runs. No NEEDS_RESUME_72H training job was active. Snapshot SHA-256 a39e5562e4742e2f7f6b8e9f064196e9d03be9b422185453f45a4742c59e652c. Scan SHA-256 576000c084e3513a7fde086bda21afaa7aca29ed119f3378f5f4bebc2ac81d4b. Detached supervisor PID 2457, sampler PID 1903, preemptible guard PID 3131. New one- and ten-second streams keep the reboot gap and hardware change separate from historical eight-card telemetry. The guard yields before inference or training and its activity is excluded from research throughput.
+
+The earlier step log used a generic direct-prefix sentence. The saved configuration and the conditioned-pair receipt identify the observation prefix for this arm. The full token replay follows the clinical audit.
