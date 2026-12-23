@@ -257,3 +257,7 @@ The two local tokenizers passed 225,404 training checks across both prefix modes
 ## Start mg4_v2_hybrid_g025 · 2026-12-23T16:58:44Z
 
 The 70-hour guard registered mg4_v2_hybrid_g025 at 2026-12-23T16:58:42.385729+00:00 with registered training source cebc560fd1411f5bc38b71b84d5f073b73b95a6e. The launch revision is cebc560fd1411f5bc38b71b84d5f073b73b95a6e. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.025. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d. [Details](TASK-025_details.md).
+
+## mg4_v2_hybrid_g025 step=3 elapsed=0.063h · 2026-12-23T17:03:20Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.17%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,616 tokens. Mean update time was 31.08 seconds. Highest policy allocation was 31.23 GiB. Status RUNNING. [Details](TASK-025_details.md).

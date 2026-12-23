@@ -1218,3 +1218,20 @@ Source cebc560fd1411f5bc38b71b84d5f073b73b95a6e. Updated design 282130aa67cb2755
 ## Start mg4_v2_hybrid_g025 · 2026-12-23T16:58:44Z
 
 The 70-hour guard registered mg4_v2_hybrid_g025 at 2026-12-23T16:58:42.385729+00:00 with registered training source cebc560fd1411f5bc38b71b84d5f073b73b95a6e. The launch revision is cebc560fd1411f5bc38b71b84d5f073b73b95a6e. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.025. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d.
+
+## mg4_v2_hybrid_g025 step=3 elapsed=0.063h · 2026-12-23T17:03:20Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.17%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,616 tokens. Mean update time was 31.08 seconds. Highest policy allocation was 31.23 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter f36adec06106aa27ebd960689e83b46385f12d543f736b3d7361845c982a7ff6. Snapshot 0c6b054732df61ca91f1067d550f000868754ea219fdfbd3607fe65719089f93 across 17 files. Audit 8b2320415413384e1e42858d3ad0acd778bb166cc4771923fe3eeeb61aa362ee. Signed rank receipts 92a5b4902ba6f734f5a5279102d04bf59f033e083fb37e6a64d666dc73e82cd9.
+
+The independent receipt calculation verified 1,292 directed observations, 2 repeated observations, 68 attenuated responses and 560 cited and placebo comparisons. Positive unscaled contrasts occurred on 360 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.415529, mean placebo minus cited log probability 0.251591, active fraction 0.848511, and mean squared placebo drift 0.116691. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. We verified 297 observation-conditioned and 263 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 4.88127e-05. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 237 |
+| Derm7pt | 135 |
+| SkinCon | 140 |
+| IU-Xray | 48 |
