@@ -279,3 +279,7 @@ The new factorial arm, ontology control and Outcome control share identical ques
 ## Seal the pure text inversion measurements · 2026-12-23T09:26:24Z
 
 The new policy returned 395 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-023_details.md).
+
+## Seal the own visual intervention measurements · 2026-12-23T09:28:07Z
+
+The new policy returned 395 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-023_details.md).
