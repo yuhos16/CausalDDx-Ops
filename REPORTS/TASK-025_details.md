@@ -389,3 +389,17 @@ Across all updates, the mean binding loss was 0.617936, mean placebo minus cited
 | Derm7pt | 10973 |
 | SkinCon | 12014 |
 | IU-Xray | 4174 |
+
+## Freeze a within-policy training comparison of answer contexts · 2026-12-23T11:39:59Z
+
+Can retaining sampled observations change the gold-answer signal on the same visual edits? This exploratory train-only check follows the signed first-200-step saturation audit. It cannot change the four registered runs, clinical analyses or signature suites. The design was recorded before GPU replay and before any TASK-025 clinical results.
+
+For each backbone use only the queued training responses at signed steps 3, 200 and 400 of its v2 coefficient-0.045 run. These are the queues consumed at updates 4, 201 and 401. Include every assigned binary finding pair, keep repeated responses and disclose any unusable observation context. The anchor stream is shared within a backbone. On MedGemma use mg4_cfbind_g015_v2, mg4_cfbind_obs_g015_v3, mg4_v2_obs_g045. On Qwen use q9_cfbind_g045_v2, q9_cfbind_obs_g045_v3, q9_v2_direct_g045. All adapters stay fixed at step 200. Frozen adapters can have seen some of these prompts during training. No other split enters the comparison.
+
+Within each policy, present the direct answer opening and the sampled prefix through the last closed observation plus the answer opening. Require identical gold tokens. Reuse the same intact, cited and placebo visual tensors, assignments, group membership and padding width. Use the original bounded objective of each policy. Primary summaries are the share with all three exponentiated gold token log sums ≥0.999 and the L1 norm of the unscaled loss derivative with respect to the two edited FP32 answer logit tensors. The model is frozen and outside the gradient graph. Double-check the derivative analytically. Also report the gap, hinge status, counts, polarity and deviations from the logged anchor scores, which used different minibatches.
+
+Average responses within a training case. Bootstrap the paired case differences with 10,000 draws seeded 2027 and report percentile intervals. Positive differences mean observation prefix minus direct. Include present and absent strata. These descriptive intervals condition on successful sampled responses and the frozen policies. The change combines all prefix text and position effects. It cannot isolate particular words or establish a clinical gain, and the derivative does not estimate the parameter update.
+
+The CPU fixture recovered 159 current MedGemma pairs through queue 200 and 264 historical Qwen pairs through queue 400. Each fixture included eight valid citations outside its domain vocabulary. They use the normal text embedding path. A synthetic derivative test and replay of cached visual edits used no evaluation data. These fixtures do not enter the eventual contrast.
+
+Revision 6aa8f7b2e679a9c2dcf71c007d9fa03986293f00. Design SHA-256 006b8d0d948c58df43e95cb7ff8845f28078eac26c537dfbd60b9c0aff6bc8d1. All 75 focused tests and 2,016 primary-cohort tests passed. Each other cohort passed 2,015 with one expected skip. The signature analysis, worker, sampling and training hashes remain fixed.

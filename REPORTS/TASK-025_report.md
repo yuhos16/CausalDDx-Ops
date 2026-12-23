@@ -149,3 +149,7 @@ At step 200, 17,040 of 17,047 MedGemma v2 finding pairs assigned at least 0.999 
 ## mg4_v2_obs_g045 step=267 elapsed=1.907h · 2026-12-23T11:36:01Z
 
 Verified 267 optimizer updates and 68,352 sampled responses. Mean training accuracy was 73.69%, with 7 invalid traces and 0 at the token limit. The ranks generated 4,180,064 tokens. Mean update time was 25.14 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## Freeze a within-policy training comparison of answer contexts · 2026-12-23T11:39:59Z
+
+Can retaining sampled observations change the gold-answer signal on the same visual edits? This exploratory train-only check follows the signed first-200-step saturation audit. It cannot change the four registered runs, clinical analyses or signature suites. The design was recorded before GPU replay and before any TASK-025 clinical results. [Details](TASK-025_details.md).
