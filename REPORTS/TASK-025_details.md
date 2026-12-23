@@ -1133,3 +1133,34 @@ Across all updates, the mean binding loss was 0.819382, mean placebo minus cited
 | Derm7pt | 10640 |
 | SkinCon | 11718 |
 | IU-Xray | 4152 |
+
+## Verify effective clipping against stored AdamW second moments · 2026-12-23T16:25:11Z
+
+The saved optimizer moments support gradient clipping at the MedGemma spikes. The total across all four partitions agreed with the clipped-norm calculation at five checkpoints, including steps 141 and 269 of MedGemma 0.075. The largest relative discrepancy was 6.815e-08. That run had 578 malformed training traces in 17,664 responses from updates 201 to 269.
+
+The complete post-spike snapshot matched the training log commitment from the update-208 alert. The following upper bounds use the nonnegative terms in the stored second-moment sum. For one update i and a checkpoint at n, divide the sum by 0.05 × 0.95^(n−i) and take the square root. Rounding in FP32 can affect these approximate bounds.
+
+| Snapshot step | Spike step | Preclip norm | Upper bound on norm entering AdamW | Contribution if the observed norm passed through unclipped |
+| --- | --- | --- | --- | --- |
+| 141 | 138 | 2,208,813.25 | 4.450022 | 2.0915e+11 |
+| 269 | 208 | 615,626,176.00 | 21.374637 | 8.29362e+14 |
+
+Each comparison uses the sum of all stored, uncorrected AdamW second moments, computed in FP64. The expected value starts at zero. At each update multiply the previous value by 0.95 and add 0.05 times the squared global gradient norm after dividing that norm by max(1, norm + 10⁻⁶). The table counts logged norms above 1. An independent recurrence with 60-digit decimal arithmetic agreed with the direct weighted sum to 1.11e-16 absolute. The last column evaluates the raw logged norms on the same fixed trajectory. It cannot predict the result of training with clipping disabled.
+
+| Policy | Step | Norm > 1 | Saved sum | Expected sum | Relative gap | Sum from raw norms |
+| --- | --- | --- | --- | --- | --- | --- |
+| mg4_v2_obs_g045 | 141 | 27 | 0.5146077278 | 0.5146076927 | 6.8148e-08 | 0.674491 |
+| mg4_v2_obs_g045 | 200 | 49 | 0.6319896597 | 0.6319896322 | 4.3426e-08 | 2.36136 |
+| mg4_v2_obs_g075 | 141 | 76 | 0.8489167967 | 0.8489167628 | 3.9911e-08 | 2.0915e+11 |
+| mg4_v2_obs_g075 | 200 | 135 | 0.9926728366 | 0.9926728215 | 1.5254e-08 | 1.01427e+10 |
+| mg4_v2_obs_g075 | 269 | 204 | 0.9997868362 | 0.9997868358 | 4.0337e-10 | 8.29363e+14 |
+
+Each pass verified the complete signed snapshot and coverage of four optimizer partitions with no contribution from alignment padding. Two CPU passes reproduced the output bytes. Code 84e6f899e913369587623043e6d53fdebe78f793, script SHA-256 89bdd138e7b24200f87d8b434ad8b6444de99c164a7a95208520eb2a0426980b. All 112 focused and 2,053 primary-cohort tests passed. Each alternate cohort passed 2,052 tests with one expected skip.
+
+| Run | Step | Moment receipt SHA-256 |
+| --- | --- | --- |
+| mg4_v2_obs_g045 | 141 | da3c129230e8b63c4d9533fcc11b57578610933a3049c79b001a054e2a1f7914 |
+| mg4_v2_obs_g045 | 200 | eb6d7d6e45b2e734fad6a80f8872815f7b9dcb26ff0ad208f6ad5395eed673a3 |
+| mg4_v2_obs_g075 | 141 | cd4c3756b80ccf11f72f4138afe013cc900830d6d162cd1f1c067b07e446089a |
+| mg4_v2_obs_g075 | 200 | a28296f11e071aac5dc96fafc5f10cb1f76a240b7d8840b8d6d11c0f9e6590ef |
+| mg4_v2_obs_g075 | 269 | 23b3f96d2c8fcf2eb79fb0a5457f15807fc75e8676c566040f60fd3393769e48 |

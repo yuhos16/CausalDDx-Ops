@@ -241,3 +241,7 @@ Sampled KL rose again on MedGemma 0.075 at update 208, reaching 3,217,809.5 with
 ## mg4_v2_obs_g075 step=269 elapsed=1.923h · 2026-12-23T16:24:16Z
 
 Verified 269 optimizer updates and 68,864 sampled responses. Mean training accuracy was 71.67%, with 1,124 invalid traces and 0 at the token limit. The ranks generated 4,190,677 tokens. Mean update time was 24.96 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## Verify effective clipping against stored AdamW second moments · 2026-12-23T16:25:11Z
+
+The saved optimizer moments support gradient clipping at the MedGemma spikes. The total across all four partitions agreed with the clipped-norm calculation at five checkpoints, including steps 141 and 269 of MedGemma 0.075. The largest relative discrepancy was 6.815e-08. That run had 578 malformed training traces in 17,664 responses from updates 201 to 269. [Details](TASK-025_details.md).
