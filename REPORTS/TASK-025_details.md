@@ -1620,3 +1620,16 @@ Across all updates, the mean binding loss was 0.421927, mean placebo minus cited
 Seven physical GPUs are processing eight logical evaluation shards for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_mg4_v2_hybrid_g025. Adapter SHA-256 is 07220c1c790b2bad53354ae493d4026aec05a709c5d01e758fbd8595a7f4bd5c.
+
+## Pin six MedGemma development adapters · 2026-12-23T21:17:56Z
+
+Six step-600 adapters are committed under 138639d1d8e4205ee1b4a4a323ca84563ba55fa34a122063998cf8bacb0394c6. All will receive the same 1,840 screened development questions. Neither a score nor a prediction determined the roster.
+
+| Policy | Adapter SHA-256 |
+| --- | ---: |
+| mg4_outcome_acl_v2 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 |
+| mg4_occlusion_acl_v2 | f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98 |
+| mg4_sonly_ont_v2 | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 |
+| mg4_cfbind_obs_g015_v3 | fddc562acd3cc2ca12a776ec9235cfd19726c861e736109f34fc4ff31ad4a18c |
+| mg4_v2_obs_g045 | 7672890c684aa1663277e6b29f55ef15651073ed7b3c664b339fb15cc4ffb24d |
+| mg4_v2_hybrid_g025 | 07220c1c790b2bad53354ae493d4026aec05a709c5d01e758fbd8595a7f4bd5c |
