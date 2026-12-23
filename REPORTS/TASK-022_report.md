@@ -573,3 +573,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-23T04:59:40Z
 
 Compare each Qwen run with Outcome and S-Only Ont. Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. Existing support-only and outcome-only measurements retain their original file hashes. This retrospective protocol uses only the frozen Qwen clinical cohort. There is no model selection. [Details](TASK-022_details.md).
+
+## Bind five policies to the first structured diagnosis responses · 2026-12-23T05:00:14Z
+
+The three new, one ontology-floor and one outcome-only policies share identical questions within each family. The frozen extraction covers 1,975 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-022_details.md).
