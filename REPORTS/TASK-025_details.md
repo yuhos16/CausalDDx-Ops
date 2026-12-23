@@ -2027,3 +2027,58 @@ Across all updates, the mean binding loss was 0.251430, mean placebo minus cited
 | Derm7pt | 10116 |
 | SkinCon | 9098 |
 | IU-Xray | 3169 |
+
+## Measure answer boundary effects in Qwen full-domain training · 2026-12-23T23:04:56Z
+
+On the first 200 Qwen v2 updates, 8,560 of 36,884 eligible pairs had a different token path under the legacy split encoding. All revised pairs used the joint encoding. Of 17,744 finding pairs, 334 assigned at least 0.999 to the training answer under all three inputs. These measurements leave the registered inference protocols unchanged.
+
+This is an exploratory diagnostic on signed training responses. The cutoffs below describe the observed distribution. They do not define a selection rule. At seed 2027 each policy received 6,400 prompt occurrences and 51,200 sampled completions. Each backbone has a historical matched-dose comparison of direct and observation-conditioned training. The realized answers, labels of selected citations, eligible groups and checkpoint trajectories can differ. The two v2 settings also change other training factors. The tables do not isolate an effect of the prefix on a fixed policy.
+
+### Binary finding tasks
+
+The finding tasks are Derm7pt checklist, SkinCon and IU-Xray. Focus match requires that the single chosen observation has both the concept asked about and its reference sign. A score is the exponential of the summed log probabilities of the training answer tokens after the supplied prefix, without a closing tag or normalization over alternatives. The high column requires this score to be at least 0.999 for intact, cited and control inputs. Zero means that all three stored log probabilities are zero at recorded precision. The second high count uses the separate no-gradient scoring pass with its own batching. Equal edited scores can coexist with an open hinge. The records alone cannot establish the gradient magnitude at any layer.
+
+| Policy | λ binding | Pairs | Focus match | High on all three | All logs zero | Edited logs equal | Below margin and cap | High on separate pass |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_v2_direct_g045 | 0.045 | 17,744 | 17,744 | 334/17,744 (1.882%) | 0 | 0 | 2,658 | 333 |
+
+### All training tasks
+
+Low requires all three scores at most 0.001. The raw combined loss must be strictly below the cap and the placebo minus cited log-probability gap strictly below the margin to count as below both. A cap discrepancy means that the no-gradient and update passes disagree about exceeding the cap on the same pair. The update pass supplies the actual training loss. The signed replay reconciles that loss, the open-hinge test before the cap and the mean squared placebo shift at every optimizer step.
+
+| Policy | Pairs | Absent | Below margin | Below both | High and below both | Low | At cap | Over cap | Cap discrepancy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_v2_direct_g045 | 36,884 | 16,653 | 17,348 | 15,331 | 1,350 | 1,334 | 0 | 2,593 | 91 |
+
+The following table decomposes the step-mean squared shift of the placebo log probability relative to the intact one. Each step has equal weight and repeated pairs keep their multiplicity. Large means an absolute change greater than 5 log-probability units. Every such pair exceeded its combined-loss cap. The repeat count additionally requires an absolute shift above 5 in the same direction on the separate pass. The two share columns refer to contributions to the squared shift. The objective itself uses a bounded Smooth L1 anchor plus a hinge.
+
+| Policy | Mean squared shift | Large | Repeated large | Share from large | Share from over-cap | Mean bounded loss |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_v2_direct_g045 | 0.29999 | 69 | 66 | 26.488% | 91.808% | 0.251430 |
+
+| Policy | Steps | Pairs | Mean squared shift | Large | Over cap | Share from large | Share from over-cap |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_v2_direct_g045 | 1–50 | 8,940 | 0.1604 | 3 | 508 | 9.327% | 87.030% |
+| q9_v2_direct_g045 | 51–100 | 9,183 | 0.2900 | 20 | 617 | 29.883% | 91.760% |
+| q9_v2_direct_g045 | 101–150 | 9,438 | 0.3369 | 16 | 787 | 21.434% | 90.727% |
+| q9_v2_direct_g045 | 151–200 | 9,323 | 0.4126 | 30 | 681 | 34.899% | 94.581% |
+
+### Tokenization at the training answer boundary
+
+The legacy arms encode the opening tag and label separately. The three amended arms use the joint path. In these tables a changed boundary counts the difference between these two encodings, even where the training run already used the corrected path. For the conditioning marker with and without its leading newline the equality test gave identical results. A boundary change denotes different token IDs when encoding the two strings jointly. This distinction can affect the scored answer path. It does not demonstrate an error in the decoded text or a change in a first-answer label. The prespecified C2 likelihood calculation already tokenizes complete canonical strings jointly.
+
+| Policy | Derm1M choice occurrences | Changed boundary | Occurrences paired | Choice pairs | Choice pairs changed | All pairs changed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_v2_direct_g045 | 1,200 | 1,200 | 1,159 | 7,207 | 7,207 | 8,560/36,884 (23.208%) |
+
+| Policy | Source and format | Pairs | Absent | High | All logs zero | Low | Below both | Over cap | Boundary change | Share of squared shift |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_v2_direct_g045 | Derm1M/disease | 878 | 0 | 0 | 0 | 89 | 201 | 419 | 163 | 17.949% |
+| q9_v2_direct_g045 | Derm1M/choice | 7,207 | 0 | 943 | 0 | 511 | 5,864 | 690 | 7,207 | 31.355% |
+| q9_v2_direct_g045 | Derm1M/risk | 6,416 | 0 | 0 | 0 | 734 | 3,073 | 897 | 1,190 | 33.020% |
+| q9_v2_direct_g045 | Derm7pt/disease | 4,639 | 3,324 | 73 | 0 | 0 | 3,535 | 413 | 0 | 8.106% |
+| q9_v2_direct_g045 | Derm7pt/finding | 5,477 | 4,461 | 0 | 0 | 0 | 906 | 26 | 0 | 0.605% |
+| q9_v2_direct_g045 | SkinCon/finding | 9,098 | 6,142 | 291 | 0 | 0 | 1,317 | 110 | 0 | 5.779% |
+| q9_v2_direct_g045 | IU-Xray/finding | 3,169 | 2,726 | 43 | 0 | 0 | 435 | 38 | 0 | 3.185% |
+
+Code dc6a7ac27ee94560ceebb93e9e1fdfe31fa687ad. Training audit f7599b98754155f6d747971dd53eb52851feb68c001452dbf7d26c1128b67fc2. Ordered prompt digest e6c78f4831c0c844510de53eaf08e63574a52612a30fd319b16d74bb0b4661c2. MedGemma receipt a4d0cc3b9132aa8eafddb8e3061c469f7eeedc173321a9308d370be88e51f47b. Qwen receipt 5387460cc446f407cd459e98da6e151517c787695c40169447c7d16e2809f6c3. A second guarded pass reproduced both files byte for byte.
