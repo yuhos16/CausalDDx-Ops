@@ -282,3 +282,7 @@ The restarted node exposes seven RTX 4090 cards with 49,140 MiB each. The prefli
 ## Replay sampled prefixes against actual training receipts for mg4_cfbind_obs_noproc_g015_v3 · 2026-12-23T09:05:24Z
 
 A separate CPU check matched 2,304 queued training rollouts for mg4_cfbind_obs_noproc_g015_v3 to the next update's rank receipts across 9 saved training queues. All 952 eligible contrasts reproduced their exact masked-prefix digests. The check used 28,831 sampled observation tokens and verified the lengths of 1,750 gold tokens. It found zero ddx, differential or answer tags inside these observation prefixes. Every intact score agreed with its recorded anchor. Unassigned cases had neither a pair nor a prefix receipt. This audits the stored queues only. The observation-conditioned prefix is confirmed for this arm. [Details](TASK-023_details.md).
+
+## Verify first answers for mg4_cfbind_obs_noproc_g015_v3 · 2026-12-23T09:19:16Z
+
+MedGemma-4B with Obs CF-Bind-Only-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 435 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-023_details.md).
