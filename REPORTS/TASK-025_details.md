@@ -1500,3 +1500,32 @@ Across all updates, the mean binding loss was 0.425635, mean placebo minus cited
 | Derm7pt | 14582 |
 | SkinCon | 15096 |
 | IU-Xray | 5237 |
+
+## Compare MedGemma format failures at the matched 329-update horizon · 2026-12-23T19:29:26Z
+
+Across all 329 updates completed by the stopped MedGemma 0.075 arm, findings accounted for 627/1,169 (53.64%) of malformed traces. The earlier 210/216 finding share applies only to updates 137–144. Across the full interval, failures also affected 542 non-finding responses. The rates were 627/31,584 (1.99%) for findings and 542/52,640 (1.03%) for other tasks. Within findings, the rate was 570/22,912 (2.49%) for absent training labels and 57/8,672 (0.66%) for present labels.
+
+We aligned 10,528 prompt occurrences in training order, including rank and position. Each policy sampled eight responses per occurrence, giving 84,224 slots per policy. The stopping time was determined by observed divergence, so this comparison is descriptive. The verification column gives the first signed checkpoint covering the entire interval. Each denominator ends at update 329.
+
+| Policy | Verified through | Invalid | Groups with any invalid | All eight invalid | Invalid and correct | Invalid and paired | Total pairs | Norm above 1 | Max KL |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 333 | 9 | 9 | 0 | 3 | 2 | 57219 | 113 | 0.109875 |
+| mg4_v2_obs_g075 | 329 | 1169 | 366 | 43 | 2 | 1 | 55190 | 264 | 3.21781e+06 |
+| mg4_v2_hybrid_g025 | 334 | 2 | 2 | 0 | 1 | 0 | 58397 | 3 | 0.0425827 |
+
+A format failure can still contain the correct answer or an eligible citation. The registered training logic records answer correctness and structured completeness separately. No response was rescored. Both prompt occurrences with a failure on the hybrid policy also had a failure on both original policies. In 362 groups only the stopped policy produced a failure. Group overlap describes the same training prompt occurrence, without assuming identical generated responses.
+
+| Training task and label | Responses per policy | Invalid 0.045 | Invalid 0.075 | Invalid hybrid | All eight invalid 0.075 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Derm1M/choice | 15792 | 1 | 74 | 0 | 0 |
+| Derm1M/disease | 10528 | 0 | 195 | 0 | 0 |
+| Derm1M/risk | 15792 | 0 | 16 | 0 | 0 |
+| Derm7pt/disease | 10528 | 6 | 257 | 0 | 6 |
+| Derm7pt/finding/absent | 7920 | 1 | 159 | 1 | 9 |
+| Derm7pt/finding/present | 2608 | 1 | 25 | 1 | 0 |
+| IU-Xray/finding/absent | 4488 | 0 | 46 | 0 | 2 |
+| IU-Xray/finding/present | 776 | 0 | 6 | 0 | 0 |
+| SkinCon/finding/absent | 10504 | 0 | 365 | 0 | 26 |
+| SkinCon/finding/present | 5288 | 0 | 26 | 0 | 0 |
+
+No response reached the token limit. Label counts and task mix affect these rates. The three training recipes differ on multiple dimensions, the responses in a group are dependent and this is a single seed. These observations do not isolate a cause, measure clinical accuracy or guide model selection. The stopped policy was read only from training logs. The two guarded passes agreed on SHA-256 393ccdeee554bef90501c48e67bd049288945da049aaf14dbddac2e6595c28da. Prompt-order digest 8060e15113e73677174e20130b67c556ff2e63182b5549c135a8eae6207e09b6.

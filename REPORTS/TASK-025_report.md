@@ -297,3 +297,7 @@ Verified 268 optimizer updates and 68,608 sampled responses. Mean training accur
 ## mg4_v2_hybrid_g025 step=334 elapsed=2.380h · 2026-12-23T19:22:37Z
 
 Verified 334 optimizer updates and 85,504 sampled responses. Mean training accuracy was 74.87%, with 2 invalid traces and 0 at the token limit. The ranks generated 5,248,500 tokens. Mean update time was 25.16 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## Compare MedGemma format failures at the matched 329-update horizon · 2026-12-23T19:29:26Z
+
+Across all 329 updates completed by the stopped MedGemma 0.075 arm, findings accounted for 627/1,169 (53.64%) of malformed traces. The earlier 210/216 finding share applies only to updates 137–144. Across the full interval, failures also affected 542 non-finding responses. The rates were 627/31,584 (1.99%) for findings and 542/52,640 (1.03%) for other tasks. Within findings, the rate was 570/22,912 (2.49%) for absent training labels and 57/8,672 (0.66%) for present labels. [Details](TASK-025_details.md).
