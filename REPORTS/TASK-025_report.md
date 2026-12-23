@@ -129,3 +129,7 @@ On the first 72 matched MedGemma updates, paired prompt occurrences rose from 1,
 ## mg4_v2_obs_g045 step=141 elapsed=1.019h · 2026-12-23T10:42:35Z
 
 Verified 141 optimizer updates and 36,096 sampled responses. Mean training accuracy was 73.11%, with 2 invalid traces and 0 at the token limit. The ranks generated 2,199,410 tokens. Mean update time was 24.96 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## Reserve screened development comparisons before the first clinical readout · 2026-12-23T10:44:57Z
+
+The supplementary development audit uses the previously locked image screen. It will evaluate the four fixed 600-step policies and four matched controls per backbone. The audit has no effect on the training schedule, weights, clinical panels, signature specifications or task selection. Future decisions can use development evidence independently of clinical test estimates. [Details](TASK-025_details.md).

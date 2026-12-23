@@ -193,3 +193,31 @@ Across all updates, the mean binding loss was 0.599753, mean placebo minus cited
 | Derm7pt | 5547 |
 | SkinCon | 6318 |
 | IU-Xray | 2213 |
+
+## Reserve screened development comparisons before the first clinical readout · 2026-12-23T10:44:57Z
+
+The supplementary development audit uses the previously locked image screen. It will evaluate the four fixed 600-step policies and four matched controls per backbone. The audit has no effect on the training schedule, weights, clinical panels, signature specifications or task selection. Future decisions can use development evidence independently of clinical test estimates.
+
+The development curator removed 124 of 697 records using the existing whole-case mask, irrespective of any model output. The remaining 573 records contribute one original question each. The Derm7pt subset adds seven finding questions per lesion. A total of 1,840 prompts per policy will be processed with greedy decoding, at most 512 new tokens, and one structured answer. Model workers receive the prompt and images with a pseudonymous key. They receive no labels. The split already supported earlier development work. It is unsuitable as a prospective external cohort.
+
+| Development endpoint | Cases | Questions | Metrics |
+| --- | ---: | ---: | --- |
+| Derm7pt diagnosis | 181 | 181 | BAcc, melanoma sensitivity |
+| Derm7pt checklist | 181 | 1,267 | Pos. F1, Neg. Spec. |
+| SkinCon seen concepts | 301 | 301 | Pos. F1, Neg. Spec. |
+| IU-Xray | 91 | 91 | Pos. F1, Neg. Spec. |
+
+SkinCon and IU-Xray have one preselected finding per development case, with sampling conditional on the available label mix. Their denominators differ from the full clinical panels. The development fold cannot estimate unseen SkinCon performance. The 845 image slots contain 840 distinct files. On five Derm7pt cases the two slots use one file. Keep all cases as constructed, with a separate sensitivity analysis on 176 distinct-view lesions and 1,232 checklist questions. Across this screened fold and the 48,496 training paths, the pinned image index showed zero common paths, file digests or decoded pixel digests. We also rehashed the development files. This check cannot establish patient identity across sources.
+
+The plan covers 12 policies with six fixed members per backbone. After both groups are complete, seal all 22,080 first responses in 96 logical shards before joining the references. An invalid response is an error in its original class. Use marginal 95% percentile intervals from 10,000 paired draws at seed 2027. Resample lesions within diagnosis and carry each lesion's seven criteria together. Within each of the other two datasets resample cases by reference finding polarity. Use the same sampled indices across all policies. For each backbone, compare each v2 dose with the earlier v1 reference and the second dose with the first. The ordering is fixed before scoring. These are descriptive comparisons on a reused development fold. There is no composite endpoint, checkpoint promotion or parameter change.
+
+| Backbone | First policy | Second policy | Reported direction |
+| --- | --- | --- | --- |
+| mg4 | mg4_v2_obs_g045 | mg4_cfbind_obs_g015_v3 | first minus second |
+| mg4 | mg4_v2_obs_g075 | mg4_cfbind_obs_g015_v3 | first minus second |
+| mg4 | mg4_v2_obs_g075 | mg4_v2_obs_g045 | first minus second |
+| q9 | q9_v2_direct_g045 | q9_cfbind_g045_v2 | first minus second |
+| q9 | q9_v2_direct_g030 | q9_cfbind_g045_v2 | first minus second |
+| q9 | q9_v2_direct_g030 | q9_v2_direct_g045 | first minus second |
+
+Development design c16992b9bad3fda2f7a7e596e25385744d430da2f1d865ce2c349906cfe9577f. Mask 27f8c8ca95f3a8151ab672a879a270001a0e5bf7202448b1a3fa13e564c773be. Prompt projection 18b91954b02635d52c6efec6702bde7e61c9f45ff7e56852872264f682e11940. Image digest 1c08178355b13e41c9e1d7bc228b4dd8c486dcbacce84fee38763f1e4cfe4afd. Code 9b5bf976c291a9b57d03cf1a03942102b6d1d731. The 55 focused tests passed, including eight screened development tests. Full regression passed 1,996 tests in the ACL cohort. Each other cohort passed 1,995 tests with one expected skip.
