@@ -275,3 +275,7 @@ Compare each MedGemma run with Outcome and S-Only Ont. Every contrast uses 395 o
 ## Bind three policies to the first structured diagnosis responses · 2026-12-23T09:21:31Z
 
 The new factorial arm, ontology control and Outcome control share identical questions within each family. The frozen extraction covers 1,185 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-023_details.md).
+
+## Seal the pure text inversion measurements · 2026-12-23T09:26:24Z
+
+The new policy returned 395 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-023_details.md).

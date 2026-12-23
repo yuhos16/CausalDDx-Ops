@@ -558,3 +558,15 @@ The new factorial arm, ontology control and Outcome control share identical ques
 | --- | --- |
 | assignments.json | 2ea85c982b4034318822c5ae0dbc9705301185b56b8f543303d0a4768156a258 |
 | design.json | 4e78d003267a2261199ea840afb6be11e0fa0e571b87ab7813cfcdb6b5e2b2ae |
+
+## Seal the pure text inversion measurements · 2026-12-23T09:26:24Z
+
+The new policy returned 395 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers.
+
+| Policy | Eligible | Ineligible |
+| --- | ---: | ---: |
+| mg4_cfbind_obs_noproc_g015_v3 | 395 | 0 |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| text.json | 397681ea0f5963eba1a200c24c681e391baee90e6b1874c68d9db89f3072fb82 |
