@@ -511,3 +511,9 @@ Across all updates, the mean binding loss was 0.620728, mean placebo minus cited
 Seven physical GPUs are processing eight logical evaluation shards for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_mg4_v2_obs_g045. Adapter SHA-256 is 7672890c684aa1663277e6b29f55ef15651073ed7b3c664b339fb15cc4ffb24d.
+
+## Verify the frozen training contrast for mg4 · 2026-12-23T14:03:22Z
+
+Matched 243 of 243 assigned pairs from 36 binary prompt occurrences, out of 96 scheduled prompts and 768 responses from mg4_v2_obs_g045. Exclusions due to unusable observation text total 0. All step-200 adapters and queue checksums, the complete training receipt digest and the selected visual cache shards passed two CPU checks.
+
+Binding SHA-256 e478807504d8f09178d11bce7ae15877ca51fdc5f36662619a6acbdd3e8cf212. Matched sample SHA-256 2ac5641e8074f722f956a9137746708e4b0243a94f139119ade972f12a273477. Input features SHA-256 bbaa67468bbd9c51717fb36e9333f3e5ba66a8c2c3cc367c12f19fa4d5bc8c0c. Counts {"assigned": 243, "finding_prompts": 36, "finding_responses": 288, "included": 243, "responses": 768}.
