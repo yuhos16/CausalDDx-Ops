@@ -261,3 +261,7 @@ The 70-hour guard registered mg4_v2_hybrid_g025 at 2026-12-23T16:58:42.385729+00
 ## mg4_v2_hybrid_g025 step=3 elapsed=0.063h · 2026-12-23T17:03:20Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.17%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,616 tokens. Mean update time was 31.08 seconds. Highest policy allocation was 31.23 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## Verify the amended controls and both historical MedGemma audits · 2026-12-23T17:08:07Z
+
+The first hybrid checkpoint used direct binding for all 263 eligible binary findings and retained observations for all 297 eligible diagnosis prompts. The old MedGemma 0.045 endpoint passed a separate full snapshot check. The archived 0.075 run had 15 periods with more than 1% malformed responses per update through its stop at step 329. We retained the original first-200-step stability audits byte for byte. [Details](TASK-025_details.md).

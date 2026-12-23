@@ -1235,3 +1235,22 @@ Across all updates, the mean binding loss was 0.415529, mean placebo minus cited
 | Derm7pt | 135 |
 | SkinCon | 140 |
 | IU-Xray | 48 |
+
+## Verify the amended controls and both historical MedGemma audits · 2026-12-23T17:08:07Z
+
+The first hybrid checkpoint used direct binding for all 263 eligible binary findings and retained observations for all 297 eligible diagnosis prompts. The old MedGemma 0.045 endpoint passed a separate full snapshot check. The archived 0.075 run had 15 periods with more than 1% malformed responses per update through its stop at step 329. We retained the original first-200-step stability audits byte for byte.
+
+FEEDBACK/031 replaces 0.075 with 0.025 hybrid in clinical, crossover, development and signature evaluation, including both MedGemma arithmetic replays. No other policy changes. The development mask, 1,840 inputs, training contrast sample of 243 matched MedGemma pairs, SkinCon sampling receipt, reference join, independent estimator and paired intervals are unchanged. Recomputing the MedGemma prefix design changed only its program commitment. In the Qwen prefix control we apply margin 0.40 and cap 1.0 to the revised model. Both prefixes use identical gold finding tokens. The original MedGemma and all reference models retain their respective training objectives.
+
+We tested the seven-device layout with synthetic records covering 768 primary and 384 secondary files. The checks rejected incomplete writes, early joins and corrupted data and metadata. These fixture counts are engineering tests. No clinical predictions were used for tuning. The 16-policy evaluation and both replay modes remain pending.
+
+Audit revision dc6a7ac27ee94560ceebb93e9e1fdfe31fa687ad. Its 129 focused tests passed. The ACL cohort passed 2,069 tests and each alternative passed 2,068 with one expected skip. The signature analysis digest remains 8e83637d18464d2c7d1b203c9a3d49269ef507187847d31b8aadcbbcbc690511. Updated worker commitment 9d37ef6a54d795218c8044db4f18b16aab8eebb86f2207eb69f31694f47a51db. Programs with changed hashes appear below.
+
+| Worker dependency | Digest |
+| --- | ---: |
+| causalddx/data/enhanced.py | 0bc9cb4a13823dadd3affcf4916bbf1b43a583968e69fb18b57dcb97de1a77da |
+| causalddx/eval/signature.py | 6ae96aebd7cf9c8f8f08428104b060c93d3ef9e82f7773cd641fb9fe980e268c |
+| causalddx/rl/interventions.py | 8fe3fdc21a27e51fa026c29199c1a9be33cd832ef3155af0cb7319148136ae0d |
+| scripts/signature_lock.py | dec88e0fda2a9720a199e29fe648dbac9dc822c7e98adbbd56bd076006585ded |
+
+Development plan 2070f28fc7f06440b567fd951648212913dafea59dba65f4d4b367b7dc75042e. Training contrast design 195c6ccf21979a440b849cc9fe8dd9100b50d6178337b4eeeffd0d18a95de253. MedGemma matched inputs e639aa773927d004333195f5416b3c10910599c9c28cc459ffe599e4d0d470c5. Stopped-arm trajectory and pending queue replay c2034db0bd0d5e367d2c4e9af52ecbb842568c9600d6f815aef752cbed8d716b.
