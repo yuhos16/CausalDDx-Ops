@@ -109,3 +109,7 @@ The 70-hour guard registered mg4_v2_obs_g045 at 2026-12-23T09:40:40.270820+00:00
 ## mg4_v2_obs_g045 step=3 elapsed=0.065h · 2026-12-23T09:45:30Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.04%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,620 tokens. Mean update time was 31.04 seconds. Highest policy allocation was 31.23 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## Pin the 2,000 C1 SkinCon question IDs before inference · 2026-12-23T09:50:40Z
+
+Before any new clinical score or signature prediction, two deterministic implementations selected identical question IDs. The ordered SkinCon subset SHA-256 is ab6f6bdee4d2ae9f54b32ffe69b181e95cc7edab4443d0b22496af2928c3bd1b. The isolated curator used presence and seen status only to form strata. Workers will receive the ID list without either attribute. No examples or images leave the server. [Details](TASK-025_details.md).

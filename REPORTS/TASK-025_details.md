@@ -65,3 +65,11 @@ Across all updates, the mean binding loss was 0.590906, mean placebo minus cited
 | Derm7pt | 135 |
 | SkinCon | 140 |
 | IU-Xray | 48 |
+
+## Pin the 2,000 C1 SkinCon question IDs before inference · 2026-12-23T09:50:40Z
+
+Before any new clinical score or signature prediction, two deterministic implementations selected identical question IDs. The ordered SkinCon subset SHA-256 is ab6f6bdee4d2ae9f54b32ffe69b181e95cc7edab4443d0b22496af2928c3bd1b. The isolated curator used presence and seen status only to form strata. Workers will receive the ID list without either attribute. No examples or images leave the server.
+
+Within each truth class, allocate the unseen quota by rounding its population share to the nearest integer with half ties up, keeping both groups. Select without replacement by ascending SHA-256 of UTF-8 seed 2027, one NUL byte and the original question ID, breaking any hash tie by ID. Hash the lexicographically sorted IDs as UTF-8 with one line feed after every ID. This gives 1,175 seen and 325 unseen absences, plus 457 seen and 43 unseen presences. Run the same 2,000 questions with all 16 policies. The other two finding panels use all 2,765 checklist and 607 explicit radiology questions. The suggested condition fixes the TASK-025 sentence, then a single line break and the existing structured question. Invalid first answers count as errors in both conditions. All outcome joins for scoring wait for a joint inference seal.
+
+The independent sampling check used a 70-hour guard. Twelve CPU tests cover sampling, prompts, normalized scores and criterion eligibility. Curator code SHA-256 a7a95f55b181c5e9d5841197b761b0bda4e82664d311645d896a300a7d5026c9. Sampling receipt 26b4456ca1ed9307dd7d866795d26957a1d93ed2b8185fc00cde955fc08dc742. The staged curator will be reverified against this commitment at release. No held-out results enter training or selection.
