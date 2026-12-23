@@ -133,3 +133,7 @@ Verified 141 optimizer updates and 36,096 sampled responses. Mean training accur
 ## Reserve screened development comparisons before the first clinical readout · 2026-12-23T10:44:57Z
 
 The supplementary development audit uses the previously locked image screen. It will evaluate the four fixed 600-step policies and four matched controls per backbone. The audit has no effect on the training schedule, weights, clinical panels, signature specifications or task selection. Future decisions can use development evidence independently of clinical test estimates. [Details](TASK-025_details.md).
+
+## mg4_v2_obs_g045 step=200 elapsed=1.433h · 2026-12-23T11:08:30Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 73.40%, with 3 invalid traces and 0 at the token limit. The ranks generated 3,124,073 tokens. Mean update time was 25.04 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).

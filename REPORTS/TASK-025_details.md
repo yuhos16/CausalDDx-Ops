@@ -221,3 +221,20 @@ The plan covers 12 policies with six fixed members per backbone. After both grou
 | q9 | q9_v2_direct_g030 | q9_v2_direct_g045 | first minus second |
 
 Development design c16992b9bad3fda2f7a7e596e25385744d430da2f1d865ce2c349906cfe9577f. Mask 27f8c8ca95f3a8151ab672a879a270001a0e5bf7202448b1a3fa13e564c773be. Prompt projection 18b91954b02635d52c6efec6702bde7e61c9f45ff7e56852872264f682e11940. Image digest 1c08178355b13e41c9e1d7bc228b4dd8c486dcbacce84fee38763f1e4cfe4afd. Code 9b5bf976c291a9b57d03cf1a03942102b6d1d731. The 55 focused tests passed, including eight screened development tests. Full regression passed 1,996 tests in the ACL cohort. Each other cohort passed 1,995 tests with one expected skip.
+
+## mg4_v2_obs_g045 step=200 elapsed=1.433h · 2026-12-23T11:08:30Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 73.40%, with 3 invalid traces and 0 at the token limit. The ranks generated 3,124,073 tokens. Mean update time was 25.04 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. Adapter 13e75b244a678bbb0b66f81bd3ad862192b101ad4fe4609e00a676fbdbe2ee7e. Snapshot fdc23818cebad9ff808c0d129babe467058085170c1f869bff895c01deacb0e0 across 17 files. Audit d05608b0815b0f3476e19a1ce94e958c2ca27f78adb73393eb9a23baaba13368. Signed rank receipts 84ba81f9d09d563c5d1a94a0a662bb4425d85ee63f574a25d20e2a20973f93da.
+
+The independent receipt calculation verified 86,920 directed observations, 35 repeated observations, 5,143 attenuated responses and 34,287 cited and placebo comparisons. Positive unscaled contrasts occurred on 4,463 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.605838, mean placebo minus cited log probability -0.033278, active fraction 0.935188, and mean squared placebo drift 3.937342. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 34,287 eligible pairs used the observation-conditioned prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 14091 |
+| Derm7pt | 8101 |
+| SkinCon | 8969 |
+| IU-Xray | 3126 |
