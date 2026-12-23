@@ -351,3 +351,7 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 | mg4_sonly_ont_v2 | correct_text | Absent | 274 | 40.51 [35.40, 45.62] |
 | mg4_sonly_ont_v2 | correct_text | Present | 5 | 0.00 [0.00, 0.00] |
 | mg4_sonly_ont_v2 | correct_text | Unassigned | 0 | — |
+
+## Audit GPU utilization across the recorded windows · 2026-12-23T09:33:53Z
+
+From 2026-12-23T08:52:49.911Z through 2026-12-23T09:33:52.955Z the seven devices averaged 28.61–41.79% utilization per card. The supervisor, sampler and preemptible guard have PIDs 2457, 1903 and 3131. Guard mode at the last poll was idle. No optimizer step is inferred from telemetry. [Details](TASK-023_details.md).

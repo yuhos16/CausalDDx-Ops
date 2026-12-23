@@ -867,3 +867,31 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 | mg4_sonly_ont_v2 | correct_text | Absent | 274 | 40.51 [35.40, 45.62] |
 | mg4_sonly_ont_v2 | correct_text | Present | 5 | 0.00 [0.00, 0.00] |
 | mg4_sonly_ont_v2 | correct_text | Unassigned | 0 | — |
+
+## Audit GPU utilization across the recorded windows · 2026-12-23T09:33:53Z
+
+From 2026-12-23T08:52:49.911Z through 2026-12-23T09:33:52.955Z the seven devices averaged 28.61–41.79% utilization per card. The supervisor, sampler and preemptible guard have PIDs 2457, 1903 and 3131. Guard mode at the last poll was idle. No optimizer step is inferred from telemetry.
+
+One-second telemetry is time weighted. We use the independent ten-second series only inside gaps above three seconds and omit intervals above thirty seconds. Hardware counters include startup, transitions, separate training-input parity checks and any idle numerical checks. They do not measure training throughput.
+
+| Window | GPU | Mean % | 10 s stream % | Observed s | Longest below 70% in s | Gaps over 30 s | Memory % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Before restart | 0 | 29.358 | 27.78 | 12427.36 | 162.24 | 0 | 78.352 |
+| Before restart | 1 | 30.076 | 28.492 | 12427.36 | 202.23 | 0 | 78.417 |
+| Before restart | 2 | 30.104 | 29.676 | 12427.36 | 163.24 | 0 | 78.309 |
+| Before restart | 3 | 29.744 | 29.427 | 12427.36 | 208.3 | 0 | 78.27 |
+| Before restart | 4 | 88.496 | 88.347 | 12427.36 | 138.19 | 0 | 69.659 |
+| Before restart | 5 | 89.612 | 90.074 | 12427.36 | 191.29 | 0 | 69.143 |
+| Before restart | 6 | 89.839 | 89.959 | 12427.36 | 137.19 | 0 | 68.96 |
+| Before restart | 7 | 89.499 | 89.651 | 12427.36 | 216.3 | 0 | 68.931 |
+| Current node | 0 | 41.794 | 41.911 | 2463.06 | 287.34 | 0 | 53.512 |
+| Current node | 1 | 28.609 | 29.987 | 2463.05 | 208.13 | 0 | 41.637 |
+| Current node | 2 | 29.067 | 31.142 | 2463.05 | 266.33 | 0 | 40.726 |
+| Current node | 3 | 29.768 | 30.389 | 2463.05 | 345.47 | 0 | 37.092 |
+| Current node | 4 | 28.951 | 28.775 | 2463.05 | 212.3 | 0 | 47.719 |
+| Current node | 5 | 30.66 | 29.715 | 2463.05 | 220.31 | 0 | 46.284 |
+| Current node | 6 | 33.424 | 33.267 | 2463.04 | 213.3 | 0 | 47.118 |
+
+The previous eight-card sample ends at 2026-12-23T08:44:28.518Z. The interval across the restart has no coverage and is omitted.
+
+Summary SHA-256 80eca9b517e8f1c74025d1eccdf1ae66a728718d244336dd10b641b5c233c1a9.
