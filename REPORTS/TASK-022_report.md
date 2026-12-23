@@ -32,14 +32,14 @@ The four policies share the 600-step prompt stream. The process component includ
 | Seed | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2027 | 63.00 | 63.37 | 64.90 | 69.59 | 58.84 | 54.17 | 77.90 | 70.53 | 44.31 |
-| 2028 | — | — | — | — | — | — | — | — | — |
+| 2028 | 56.10 | 55.45 | 63.45 | 66.08 | 56.35 | 47.92 | 77.43 | 66.07 | 44.03 |
 | 2029 | — | — | — | — | — | — | — | — | — |
 | Mean ± SD | — | — | — | — | — | — | — | — | — |
 
 | Seed | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2027 | 59.85 | 92.35 | 62.08 | 94.11 | 64.98 | 93.35 | 28.97 | 96.83 | 88.42 | 99.64 |
-| 2028 | — | — | — | — | — | — | — | — | — | — |
+| 2028 | 53.43 | 94.53 | 63.12 | 94.64 | 65.90 | 93.90 | 29.85 | 97.31 | 88.42 | 99.64 |
 | 2029 | — | — | — | — | — | — | — | — | — | — |
 | Mean ± SD | — | — | — | — | — | — | — | — | — | — |
 
@@ -411,3 +411,7 @@ Qwen3.5-9B with CausalDDx-Bounded-045-s2028 produced 78,302 responses to 39,151 
 ## Start q9_cfbind_g045_s2029 · 2026-12-23T02:10:38Z
 
 The 70-hour guard registered q9_cfbind_g045_s2029 at 2026-12-23T02:10:36.406349+00:00 with registered training source 548909830416d5af00c156b134fefd32ed2555de. The launch revision is 567521e7d2637407487e898f5e1c891074ee1e11. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2029. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.045. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f. [Details](TASK-022_details.md).
+
+## Pair clinical outcomes for q9_cfbind_g045_s2028 · 2026-12-23T02:10:55Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 f7ab117d5b82deeb71ea33077c2daecdecbef41939ed2ada471dadf09ec8e88e. [Details](TASK-022_details.md).
