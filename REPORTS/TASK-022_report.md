@@ -33,15 +33,15 @@ The four policies share the 600-step prompt stream. The process component includ
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2027 | 63.00 | 63.37 | 64.90 | 69.59 | 58.84 | 54.17 | 77.90 | 70.53 | 44.31 |
 | 2028 | 56.10 | 55.45 | 63.45 | 66.08 | 56.35 | 47.92 | 77.43 | 66.07 | 44.03 |
-| 2029 | — | — | — | — | — | — | — | — | — |
-| Mean ± SD | — | — | — | — | — | — | — | — | — |
+| 2029 | 58.27 | 49.50 | 63.63 | 67.25 | 56.45 | 50.00 | 78.03 | 68.33 | 43.47 |
+| Mean ± SD | 59.12 ± 3.52 | 56.11 ± 6.95 | 63.99 ± 0.79 | 67.64 ± 1.79 | 57.21 ± 1.41 | 50.69 ± 3.18 | 77.79 ± 0.32 | 68.31 ± 2.23 | 43.94 ± 0.42 |
 
 | Seed | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2027 | 59.85 | 92.35 | 62.08 | 94.11 | 64.98 | 93.35 | 28.97 | 96.83 | 88.42 | 99.64 |
 | 2028 | 53.43 | 94.53 | 63.12 | 94.64 | 65.90 | 93.90 | 29.85 | 97.31 | 88.42 | 99.64 |
-| 2029 | — | — | — | — | — | — | — | — | — | — |
-| Mean ± SD | — | — | — | — | — | — | — | — | — | — |
+| 2029 | 54.10 | 94.68 | 62.70 | 94.20 | 65.40 | 93.39 | 30.62 | 97.12 | 87.50 | 99.46 |
+| Mean ± SD | 55.80 ± 3.53 | 93.85 ± 1.30 | 62.63 ± 0.52 | 94.32 ± 0.28 | 65.43 ± 0.46 | 93.55 ± 0.30 | 29.81 ± 0.83 | 97.09 ± 0.24 | 88.11 ± 0.53 | 99.58 ± 0.10 |
 
 | Seed | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -565,3 +565,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## Verify first answers for q9_cfbind_g045_s2029 · 2026-12-23T04:58:38Z
 
 Qwen3.5-9B with CausalDDx-Bounded-045-s2029 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 779 invalid responses and the structured prompt yielded 4. The structured first-answer invalid rate reached 1% on Derm7pt. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-022_details.md).
+
+## Pair clinical outcomes for q9_cfbind_g045_s2029 · 2026-12-23T04:59:17Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 8f95a1e0f5f803c7491da89deec27ff1e892cdea86adfab5a9cb260a4f68b0c9. [Details](TASK-022_details.md).
