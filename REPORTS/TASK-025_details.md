@@ -919,3 +919,20 @@ The 89 focused tests and 2,030 locked-cohort tests passed. Each alternate cohort
 | derm7pt_v1 | 2029 | c558f69c78dfa5ae4496f09bb1c9ae87262f81163592ecec1c251be15635f636 |
 | train_filtered_v1 | 2029 | 268506de9a220f32bc18a944a8198da3d3662146e3c7beae180f5f8376cc6218 |
 | original | 2029 | 6e1ee1a3b5fa08c04d74041a4a0bbecb792982d9b82a49628532b39e539f60b9 |
+
+## mg4_v2_obs_g075 step=73 elapsed=0.561h · 2026-12-23T15:02:25Z
+
+Verified 73 optimizer updates and 18,688 sampled responses. Mean training accuracy was 72.19%, with 2 invalid traces and 0 at the token limit. The ranks generated 1,135,078 tokens. Mean update time was 24.93 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 043e841ae5f1a22387b6428e220218765c70ac272c2d7e079abe11482ea29455. Adapter 3eb841dbd538dbaf38fb6ad23a521c4f5e47a2b9e87159a0eb10524ea1e46171. Snapshot 354e0131fe7c0885e740964aa60b14f13141d1dd36feeda8c28e58289fc8f925 across 17 files. Audit 1738ad2c4d2d0c6a431e31b03027ee32edc31cd67a8d42f687200bd1ef4c7f88. Signed rank receipts 2e97ee9ddec8f99dbd46b707876df49ae5aeac6d9af532f5da4a122c7301e522.
+
+The independent receipt calculation verified 31,613 directed observations, 12 repeated observations, 2,095 attenuated responses and 12,228 cited and placebo comparisons. Positive unscaled contrasts occurred on 2,025 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.596057, mean placebo minus cited log probability -0.040753, active fraction 0.942207, and mean squared placebo drift 1.263355. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 12,228 eligible pairs used the observation-conditioned prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 5044 |
+| Derm7pt | 2826 |
+| SkinCon | 3226 |
+| IU-Xray | 1132 |
