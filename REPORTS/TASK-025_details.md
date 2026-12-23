@@ -14,3 +14,33 @@ Code revision dad9067c930cdff4629044f372d7a03580a184fd. We rechecked 14 sealed O
 | mg4_sonly_ont_v2 | d670a90e6d2cbfd1168fec64f3d8c5d56e7b67540e43a88a9d350a651a756c1d | 2efc7ed2692923e57e04949b8cd665aa50d71b1636896f6f67892eec03925315 |
 | q9_cfbind_g045_v2 | b968009dfe83f09b0d5cc12006b182ccdc188c187f28897557a168fa8a29a0fa | f5bbb1073fa87703aea324632225512e355a72c924ddfb53ad53749dc1199f89 |
 | q9_sonly_ont_v2 | d49184976103004ff376b11f7c9bb8cbca4578a29cde3fed30d20ae219c93d73 | 51d028dfa3011ed3f4d072d59ed149704f7e89e8c81391233789d8d356a24760 |
+
+## Verify full-domain binding and the locked prompt stream · 2026-12-23T09:40:20Z
+
+All four runs use the locked 2027 stream of 19,200 training prompts, four ZeRO-2 policy ranks and three rollout engines serving four logical ranks. Process weight is 0.25. Both gamma and the flip coefficient are zero. Derm1M keeps global SFT support with information weight 1 and now admits 45 cited directions and 38 unmentioned placebo candidates before trace filtering. No new Derm1M finding annotations enter training. Correctness still uses the training diagnosis. The detached Smooth L1 anchor has beta 0.25. Margin is 0.50 and loss is capped at 1.5. The step 600 optimizer and RNG states stay on disk for controller review.
+
+The ACL suite passed 1,941 tests. Each of the three other cohorts passed 1,940 tests. The 168 focused tests include polarity, exclusion of unseen findings, placebo selection, detached gradients and binding replay. Design digest f6e50aabaa7b7cbe755fe8595f93042235f3ebce08f08278385d2960c86add71.
+
+### Dedicated and multiplexed rollout workers
+
+We replayed the first training requests for logical ranks 2 and 3 with separate engines and with both sockets sharing one engine. The fixed train-only stream includes two service orders and a reload of the same SFT adapter under a new generation ID. Each rank batch contains 64 responses. All comparisons matched the prompt, index and logical sampling seed. Payload equality covers token sequences, old scores, reference scores and paired outputs. Only timing and memory statistics are excluded. These checks exercise the rollout workers. They cannot certify an entire 600-step optimization trajectory across hardware.
+
+| Family | Rollout configuration | Responses | Equal token sequences | Equal old log-probability vectors | Equal paired outputs | Equal full payloads | Batches | Receipt SHA-256 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4 | default | 384 | 375 | 6 | 3 | 0 | 6 | 14472cc51f36dc19bfb0ebb70940f25f24b53ce92dd00632f31a0ca1d58ac477 |
+| mg4 | fixed LoRA reduction | 384 | 384 | 378 | 6 | 4 | 6 | d32e59bf883c07ec64e61a0a5ba7ac28e34d84e79db1a149f0685276e65d60aa |
+| mg4 | fixed reduction and synchronous scheduling | 384 | 383 | 378 | 6 | 4 | 6 | 3fd70ed5dfa8968353ff50e196b10277c646590f6566a90989f58acbd6c3b1a2 |
+| mg4 | batch-invariant Gemma | 384 | 383 | 379 | 6 | 4 | 6 | d65f7e60731f7906fb0769aa3fae256492ec7504f91f44385b7bb3f0fb5ea822 |
+| mg4 | Gemma cache reset and synchronous scheduling (used) | 640 | 640 | 623 | 10 | 4 | 10 | b72f22b6a3ea4a320c52b383ac5a56783492a8b94f3e91523a76f3746755f9d5 |
+| mg4 | Gemma cache reset, synchronous and batch-invariant | 640 | 640 | 624 | 10 | 4 | 10 | c2e829ae35391e1b6c912839299749e65ec88e49cdb0fffa0d6253407fe06a20 |
+| q9 | default | 384 | 370 | 8 | 0 | 0 | 6 | 849651fcf942095d5fc1384bed05b15df34a2b25e7d19376aae81042a00c4461 |
+| q9 | fixed LoRA reduction | 384 | 369 | 2 | 2 | 0 | 6 | 2a4de8304589e4c89cb00fcd49e913349d8d89237de321118097b19211c43f70 |
+| q9 | fixed reduction and synchronous scheduling (used) | 384 | 384 | 384 | 6 | 6 | 6 | 4ac4bd5a266236e7be5f2774addbbbc892c77d3bcf24faf96f45210546c9f975 |
+
+Residual numerical differences are reported in the table. The four ZeRO-2 ranks, disjoint sampling seeds, global batch, effective weights and checkpoint layout remain unchanged. We make no claim of bitwise rollout equivalence outside the rows that passed.
+
+MedGemma-4B matched 640/640 generated sequences and 10/10 paired outputs. On equal sequences, 38,040/38,132 old-policy token log probabilities matched exactly. The maximum absolute difference was 0.14387.
+
+Qwen3.5-9B matched 384/384 generated sequences and 6/6 paired outputs. On equal sequences, 22,810/22,810 old-policy token log probabilities matched exactly. The maximum absolute difference was 0.
+
+Both five-step MedGemma probes reproduced every sequence and all paired outputs. We used the faster of those two configurations. It retains the ordinary attention backend. Both use single-writer LoRA projections and reset encoder state for each batch. The earlier two-step adapter fixture stopped on the fourth request because it exposed only two adapter generations. We archived those failed guards and repeated both five-step checks with all four generations mapped to the same SFT weights. No policy updates occurred in any probe.
