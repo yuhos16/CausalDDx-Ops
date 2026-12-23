@@ -239,3 +239,7 @@ Verified 486 optimizer updates and 124,416 sampled responses. Mean training accu
 ## Verify the Phase I lock at 16:00 CST and preserve the small blind-score interval · 2026-12-23T08:03:14Z
 
 At the 16:00 CST milestone, the two canonical seed-2027 step-600 adapters matched the controller hashes. All 65 paper files and the writing guidelines matched their frozen digests. TASK-018 remains closed. The MedGemma replication is running under the separate Phase II release. [Details](TASK-023_details.md).
+
+## Apply FEEDBACK/029 and queue the four v2 runs after factorial forensics · 2026-12-23T08:30:38Z
+
+FEEDBACK/029 supersedes the second and third MedGemma seeds before launch. The 2027 factorial run will finish all 600 updates, the seven panels, paired comparisons, prefix verification and polarity-sliced forensics. The detached supervisor has withdrawn the transfer queue. TASK-024 is paused until new endpoints are released. The step-600 MedGemma S-Only correction is registered. [Details](TASK-023_details.md).

@@ -152,3 +152,11 @@ At the 16:00 CST milestone, the two canonical seed-2027 step-600 adapters matche
 For the v3 blind evaluation table, retain enough decimal places to distinguish a near-zero lower bound from zero. Qwen versus S-Only Ont has a paired Clinical Score difference of +0.016389 [+0.000130, +0.033169] on the 1–5 scale. The win, tie and loss counts are 265, 1,483 and 174, respectively. The 13.79% win rate includes ties in its denominator. The five pointwise intervals exclude zero before rounding. No multiplicity-adjusted inference is implied. The [blind evaluation report](TASK-018_a2_blind_judge.md) retains the case coverage and subgroup results.
 
 The immutable adapters were designated after earlier panels had been reviewed. Three-seed summaries quantify sensitivity on these panels. They cannot be described as independent confirmation on an untouched test set.
+
+## Apply FEEDBACK/029 and queue the four v2 runs after factorial forensics · 2026-12-23T08:30:38Z
+
+FEEDBACK/029 supersedes the second and third MedGemma seeds before launch. The 2027 factorial run will finish all 600 updates, the seven panels, paired comparisons, prefix verification and polarity-sliced forensics. The detached supervisor has withdrawn the transfer queue. TASK-024 is paused until new endpoints are released. The step-600 MedGemma S-Only correction is registered.
+
+TASK-025 now takes priority. The prespecified sequence is MedGemma Obs 0.045 and 0.075, followed by Qwen Direct 0.045 and 0.030. Only this study may use the expanded Derm1M placebo pool and the wider bounded loss. The new doses and reader settings are hypotheses. Actual activation, absent and present effects, missing observations and non-improvements will all be reported. No external supervision or additional API call is authorized.
+
+Keep the two Phase I checkpoints as frozen retrospective references. The controller has seen earlier test results. The next table uses the same cohorts and cannot support an untouched confirmatory claim. No test result drives selection, early stopping, threshold fitting or calibration. Any operating point estimated from a test ROC is descriptive and cannot establish clinical safety or the number of biopsies avoided.
