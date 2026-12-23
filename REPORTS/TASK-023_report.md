@@ -22,7 +22,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome (0, 0) | 79.83 | 85.17 | 56.56 | 47.59 | 55.79 | 7.46 | — | — | — | — | — |
 | S-Only Ont (0.25, 0) | 84.89 | 88.82 | 64.58 | 35.70 | 36.08 | 14.29 | -1.92 | -1.83 | -0.27 | — | — |
-| Obs CF-Bind Only (0, 0.015) | — | — | — | — | — | — | — | — | — | — | — |
+| Obs CF-Bind Only (0, 0.015) | 76.62 | 78.84 | 69.23 | 72.66 | 69.68 | 92.31 | 0.27 | 2.11 | -9.85 | — | — |
 | CausalDDx (0.25, 0.015) | 82.87 | 87.36 | 59.04 | 23.29 | 22.51 | 46.15 | 0.07 | 1.16 | 1.92 | 26.18 | 3.14 |
 
 The four policies share the 600-step prompt stream. The process component includes clinical risk shaping and the support gate. Both zero-process policies use the Outcome accuracy and format reward. CF-Bind Only retains the reader for pair selection. The comparison cannot isolate the local bonus within the full process component.
@@ -287,3 +287,67 @@ The new policy returned 395 entries including ineligible traces. Each eligibilit
 ## Seal the full visual crossover before scoring · 2026-12-23T09:32:40Z
 
 The eight ranks returned all 56 shards. Of 2,765 assigned slots, 2,765 admit interventions. The same edited tensor hashes were verified before and after each decoder change. The unit of inference is the lesion. Multiple decoder responses to the same case do not count as independent samples. [Details](TASK-023_details.md).
+
+## Check calibration drift, checklist coverage and fixed-input effects · 2026-12-23T09:33:41Z
+
+Paid SkinCon false-present reward rates were Obs CF-Bind-Only-s2027 0/963 (0.00%). Among two comparisons on jointly correct cases, 0/2 Visual ΔP intervals were wholly positive. Each interval describes a fixed pair of policies. Transfer remains on hold. [Details](TASK-023_details.md).
+
+### Polarity of the prespecified cited finding
+
+Visual ΔP uses cited minus placebo gold-probability drop in percentage points. The fixed-input contrast averages the two within-source decoder differences. Both sources must select the same sign for the absent or present stratum. Mixed signs remain separate and contribute to All. The common-correct population is primary. Intervals use 10,000 diagnosis-stratified draws at seed 2027. Missing strata have no estimate. These post hoc slices do not select policies.
+
+| Candidate | Reference | Population | Sign | N | Visual ΔP | Input source | Own diagonal |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_outcome_acl_v2 | common_correct | All | 255 | 0.27 [-1.75, 2.38] | 2.12 [0.94, 3.35] | 2.40 [-0.05, 4.88] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_outcome_acl_v2 | common_correct | Absent injection | 205 | 2.11 [-0.07, 4.34] | 2.11 [0.77, 3.54] | 4.22 [1.60, 6.88] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_outcome_acl_v2 | common_correct | Present erasure | 30 | -9.85 [-19.09, -1.85] | 2.13 [-0.03, 4.69] | -7.72 [-16.52, -0.21] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_outcome_acl_v2 | common_correct | Mixed | 20 | -3.38 [-7.23, 0.08] | 2.22 [-2.23, 7.84] | -1.16 [-8.83, 7.01] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_outcome_acl_v2 | all_eligible | All | 395 | 0.42 [-1.20, 2.03] | 1.30 [0.28, 2.36] | 1.72 [-0.35, 3.81] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_outcome_acl_v2 | all_eligible | Absent injection | 316 | 1.86 [0.13, 3.66] | 1.35 [0.22, 2.54] | 3.21 [0.95, 5.53] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_outcome_acl_v2 | all_eligible | Present erasure | 40 | -7.54 [-14.55, -1.25] | 1.59 [-0.03, 3.52] | -5.95 [-12.52, -0.07] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_outcome_acl_v2 | all_eligible | Mixed | 39 | -3.03 [-6.04, -0.33] | 0.56 [-2.65, 4.13] | -2.47 [-8.42, 3.30] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_outcome_acl_v2 | concordant | All | 145 | 3.06 [0.44, 5.79] | 1.83 [0.36, 3.37] | 4.89 [1.72, 8.17] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_outcome_acl_v2 | concordant | Absent injection | 137 | 3.64 [0.99, 6.45] | 1.94 [0.35, 3.55] | 5.58 [2.30, 8.93] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_outcome_acl_v2 | concordant | Present erasure | 8 | -6.87 [-22.46, 1.84] | -0.04 [-0.11, 0.00] | -6.91 [-22.49, 1.77] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_outcome_acl_v2 | concordant | Mixed | 0 | — | — | — |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_sonly_ont_v2 | common_correct | All | 256 | -0.54 [-2.54, 1.42] | 0.42 [-1.77, 2.67] | -0.12 [-3.55, 3.24] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_sonly_ont_v2 | common_correct | Absent injection | 219 | -0.35 [-2.49, 1.73] | 1.08 [-1.38, 3.54] | 0.73 [-3.06, 4.53] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_sonly_ont_v2 | common_correct | Present erasure | 3 | 0.00 [-0.00, 0.01] | -0.00 [-0.01, 0.00] | -0.00 [-0.00, 0.00] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_sonly_ont_v2 | common_correct | Mixed | 34 | -1.82 [-7.55, 3.67] | -3.81 [-10.02, 2.03] | -5.63 [-15.08, 2.75] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_sonly_ont_v2 | all_eligible | All | 395 | -0.03 [-1.54, 1.46] | 1.52 [-0.28, 3.33] | 1.49 [-1.19, 4.12] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_sonly_ont_v2 | all_eligible | Absent injection | 339 | 0.06 [-1.58, 1.74] | 2.03 [0.15, 4.08] | 2.09 [-0.77, 5.07] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_sonly_ont_v2 | all_eligible | Present erasure | 3 | 0.00 [-0.00, 0.01] | -0.00 [-0.01, 0.00] | -0.00 [-0.00, 0.00] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_sonly_ont_v2 | all_eligible | Mixed | 53 | -0.59 [-4.40, 3.11] | -1.64 [-5.83, 2.39] | -2.23 [-8.58, 3.75] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_sonly_ont_v2 | concordant | All | 133 | 0.50 [-2.19, 3.22] | 1.84 [-1.38, 5.11] | 2.34 [-2.67, 7.50] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_sonly_ont_v2 | concordant | Absent injection | 133 | 0.50 [-2.19, 3.22] | 1.84 [-1.38, 5.11] | 2.34 [-2.67, 7.50] |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_sonly_ont_v2 | concordant | Present erasure | 0 | — | — | — |
+| mg4_cfbind_obs_noproc_g015_v3 | mg4_sonly_ont_v2 | concordant | Mixed | 0 | — | — | — |
+
+Text inversion reverses all closed claims. The strata use the original sign of the first unambiguous cited finding. They describe the trace and cannot isolate an individual text edit. No unambiguous finding means Unassigned.
+
+| Policy | Population | Original sign | N | CoT Flip Rate (%) |
+| --- | --- | --- | ---: | ---: |
+| mg4_cfbind_obs_noproc_g015_v3 | all_text | All | 395 | 72.66 [68.35, 76.72] |
+| mg4_cfbind_obs_noproc_g015_v3 | all_text | Absent | 343 | 69.68 [65.01, 74.34] |
+| mg4_cfbind_obs_noproc_g015_v3 | all_text | Present | 52 | 92.31 [84.62, 98.08] |
+| mg4_cfbind_obs_noproc_g015_v3 | all_text | Unassigned | 0 | — |
+| mg4_cfbind_obs_noproc_g015_v3 | correct_text | All | 271 | 73.80 [68.63, 78.97] |
+| mg4_cfbind_obs_noproc_g015_v3 | correct_text | Absent | 233 | 70.82 [64.81, 76.39] |
+| mg4_cfbind_obs_noproc_g015_v3 | correct_text | Present | 38 | 92.11 [84.21, 97.37] |
+| mg4_cfbind_obs_noproc_g015_v3 | correct_text | Unassigned | 0 | — |
+| mg4_outcome_acl_v2 | all_text | All | 395 | 47.59 [43.04, 52.15] |
+| mg4_outcome_acl_v2 | all_text | Absent | 328 | 55.79 [50.91, 60.98] |
+| mg4_outcome_acl_v2 | all_text | Present | 67 | 7.46 [1.49, 14.93] |
+| mg4_outcome_acl_v2 | all_text | Unassigned | 0 | — |
+| mg4_outcome_acl_v2 | correct_text | All | 275 | 53.45 [48.36, 58.55] |
+| mg4_outcome_acl_v2 | correct_text | Absent | 230 | 62.61 [56.96, 68.26] |
+| mg4_outcome_acl_v2 | correct_text | Present | 45 | 6.67 [0.00, 15.56] |
+| mg4_outcome_acl_v2 | correct_text | Unassigned | 0 | — |
+| mg4_sonly_ont_v2 | all_text | All | 395 | 35.70 [31.14, 40.25] |
+| mg4_sonly_ont_v2 | all_text | Absent | 388 | 36.08 [31.70, 40.72] |
+| mg4_sonly_ont_v2 | all_text | Present | 7 | 14.29 [0.00, 42.86] |
+| mg4_sonly_ont_v2 | all_text | Unassigned | 0 | — |
+| mg4_sonly_ont_v2 | correct_text | All | 279 | 39.78 [34.41, 44.80] |
+| mg4_sonly_ont_v2 | correct_text | Absent | 274 | 40.51 [35.40, 45.62] |
+| mg4_sonly_ont_v2 | correct_text | Present | 5 | 0.00 [0.00, 0.00] |
+| mg4_sonly_ont_v2 | correct_text | Unassigned | 0 | — |
