@@ -205,3 +205,7 @@ The 70-hour guard registered mg4_v2_obs_g075 at 2026-12-23T14:27:52.436604+00:00
 ## Pair clinical outcomes for mg4_v2_obs_g045 · 2026-12-23T14:28:16Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 7965503c7e34e453ded1eaf84970ae04ec96bcf902357510a4c88b27a8eb12b0. [Details](TASK-025_details.md).
+
+## mg4_v2_obs_g075 step=3 elapsed=0.081h · 2026-12-23T14:33:37Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.17%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,666 tokens. Mean update time was 31.91 seconds. Highest policy allocation was 31.23 GiB. Status RUNNING. [Details](TASK-025_details.md).

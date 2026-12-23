@@ -883,3 +883,20 @@ Left revision 290cda5eeccbee130f987c4ad74a59ae6f196408+7672890c684aa1663277e6b29
 | Fitzpatrick17k | Acc | 3000 | 3000 | 72.30 | 75.23 | -2.93 [-4.00, -1.90] |
 | Fitzpatrick17k | BAcc | 3000 | 3000 | 72.30 | 75.23 | -2.93 [-4.00, -1.92] |
 | Fitzpatrick17k | Sensitivity | 3000 | 3000 | 62.13 | 63.67 | -1.53 [-3.11, +0.07] |
+
+## mg4_v2_obs_g075 step=3 elapsed=0.081h · 2026-12-23T14:33:37Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.17%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,666 tokens. Mean update time was 31.91 seconds. Highest policy allocation was 31.23 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter d7692b038c372ae4420631505518afe78070be2916fbe80467ccc278b80e4f7b. Snapshot 07ef0097a677e4936862986ed54f91514cb40e252cac87267a724b074105a11b across 17 files. Audit 0482d8f715d3069781688661ca8983e60374a7b089a71485c2a0c95c0678fb35. Signed rank receipts d0d5875b16052954cf5f60bb6122bd1b4dc5faa85ee01b038fa2a2fd1bdee43c.
+
+The independent receipt calculation verified 1,295 directed observations, 2 repeated observations, 68 attenuated responses and 560 cited and placebo comparisons. Positive unscaled contrasts occurred on 203 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.594424, mean placebo minus cited log probability -0.044358, active fraction 0.971060, and mean squared placebo drift 0.111800. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 560 eligible pairs used the observation-conditioned prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 237 |
+| Derm7pt | 135 |
+| SkinCon | 140 |
+| IU-Xray | 48 |
