@@ -73,3 +73,20 @@ Before any new clinical score or signature prediction, two deterministic impleme
 Within each truth class, allocate the unseen quota by rounding its population share to the nearest integer with half ties up, keeping both groups. Select without replacement by ascending SHA-256 of UTF-8 seed 2027, one NUL byte and the original question ID, breaking any hash tie by ID. Hash the lexicographically sorted IDs as UTF-8 with one line feed after every ID. This gives 1,175 seen and 325 unseen absences, plus 457 seen and 43 unseen presences. Run the same 2,000 questions with all 16 policies. The other two finding panels use all 2,765 checklist and 607 explicit radiology questions. The suggested condition fixes the TASK-025 sentence, then a single line break and the existing structured question. Invalid first answers count as errors in both conditions. All outcome joins for scoring wait for a joint inference seal.
 
 The independent sampling check used a 70-hour guard. Twelve CPU tests cover sampling, prompts, normalized scores and criterion eligibility. Curator code SHA-256 a7a95f55b181c5e9d5841197b761b0bda4e82664d311645d896a300a7d5026c9. Sampling receipt 26b4456ca1ed9307dd7d866795d26957a1d93ed2b8185fc00cde955fc08dc742. The staged curator will be reverified against this commitment at release. No held-out results enter training or selection.
+
+## mg4_v2_obs_g045 step=72 elapsed=0.540h · 2026-12-23T10:13:55Z
+
+Verified 72 optimizer updates and 18,432 sampled responses. Mean training accuracy was 72.38%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,122,025 tokens. Mean update time was 24.99 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b1d8b2c755b53c4a8c251c673e5e7ba5a35a2e4e977bba96ef2e40d257948258. Adapter 80cbe48a60619cd0774ed770cd1cc70bffb95ab782d470459191699c2b6eb7f1. Snapshot 6e25c5c92e969d525a5127caabd747626cbfb1a6583eddabdca421dc455b5fc8 across 17 files. Audit e493380259ee5bda0236b574533f6f6f2ba35c3c8ba3291affb20cb6b4a01788. Signed rank receipts 4324859d5bb1415aeca6bf74a4364d8e23db88280e18be559fea7779e682afb4.
+
+The independent receipt calculation verified 31,263 directed observations, 12 repeated observations, 2,038 attenuated responses and 12,120 cited and placebo comparisons. Positive unscaled contrasts occurred on 1,980 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.597271, mean placebo minus cited log probability -0.050908, active fraction 0.942815, and mean squared placebo drift 1.579307. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 12,120 eligible pairs used the observation-conditioned prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 4999 |
+| Derm7pt | 2809 |
+| SkinCon | 3190 |
+| IU-Xray | 1122 |
