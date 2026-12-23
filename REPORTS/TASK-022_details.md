@@ -1157,3 +1157,469 @@ The eight ranks returned all 136 shards. Of 6,715 assigned slots, 6,715 admit in
 | Artifact | SHA-256 |
 | --- | --- |
 | seal.json | edc03c94241e8cb84e89f014949d0853150cb2dab463f5f54ab80db2f5adfb1b |
+
+## Check calibration drift, checklist coverage and fixed-input effects · 2026-12-23T05:16:10Z
+
+Paid SkinCon false-present reward rates were CF-Bind-Only-s2027 0/851 (0.00%), CausalDDx-Bounded-045-s2028 151/715 (21.12%), CausalDDx-Bounded-045-s2029 181/736 (24.59%). Among the six comparisons on the joint-correct cases, 3/6 fixed-input decoder intervals were wholly positive for the gold-probability contrast. Each interval describes a fixed pair of policies. Transfer remains on hold.
+
+### On-policy reward drift
+
+Entries show how often a contradicted present claim received a positive score. The primary paid rate uses all such claims, with a repeat charged −0.5 in process-enabled policies. CF-Bind Only has zero paid support by design. Its raw reader score only informs pair selection. The first-occurrence rate removes repeats. The raw rate evaluates the calibrated score before applying that penalty. Missing binary labels contribute to none of these denominators. The [older 600-update streams](TASK-005_drift.md) recorded 428/720 (59.44%) for Qwen and 515/1,036 (49.71%) for MedGemma on SkinCon. The sampling policies and the generated statements differ between studies. These are descriptive frequencies. A lower fraction can reflect different statements as well as changed scoring.
+
+| Policy | SkinCon paid | SkinCon first | SkinCon raw | All paid | Paid SkinCon below 25% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CF-Bind-Only-s2027 | 0/851 (0.00%) | 0/851 (0.00%) | 190/851 (22.33%) | 0/3839 (0.00%) | — |
+| CausalDDx-Bounded-045-s2028 | 151/715 (21.12%) | 151/715 (21.12%) | 151/715 (21.12%) | 648/2559 (25.32%) | yes |
+| CausalDDx-Bounded-045-s2029 | 181/736 (24.59%) | 181/736 (24.59%) | 181/736 (24.59%) | 738/2835 (26.03%) | yes |
+
+| Policy | Training source | True present paid | False present paid | True absent paid | False absent paid |
+| --- | --- | ---: | ---: | ---: | ---: |
+| CF-Bind-Only-s2027 | Derm1M | 0/0 (—) | 0/0 (—) | 0/0 (—) | 0/0 (—) |
+| CF-Bind-Only-s2027 | Derm7pt | 0/12771 (0.00%) | 0/2944 (0.00%) | 0/54877 (0.00%) | 0/6014 (0.00%) |
+| CF-Bind-Only-s2027 | IU-Xray | 0/1301 (0.00%) | 0/44 (0.00%) | 0/8220 (0.00%) | 0/35 (0.00%) |
+| CF-Bind-Only-s2027 | SkinCon | 0/9143 (0.00%) | 0/851 (0.00%) | 0/18453 (0.00%) | 0/353 (0.00%) |
+| CausalDDx-Bounded-045-s2028 | Derm1M | 0/0 (—) | 0/0 (—) | 0/0 (—) | 0/0 (—) |
+| CausalDDx-Bounded-045-s2028 | Derm7pt | 9053/11869 (76.27%) | 497/1800 (27.61%) | 45665/55864 (81.74%) | 1313/6958 (18.87%) |
+| CausalDDx-Bounded-045-s2028 | IU-Xray | 1272/1439 (88.39%) | 0/44 (0.00%) | 7893/8084 (97.64%) | 0/33 (0.00%) |
+| CausalDDx-Bounded-045-s2028 | SkinCon | 7596/8949 (84.88%) | 151/715 (21.12%) | 17811/18685 (95.32%) | 120/451 (26.61%) |
+| CausalDDx-Bounded-045-s2029 | Derm1M | 0/0 (—) | 0/0 (—) | 0/0 (—) | 0/0 (—) |
+| CausalDDx-Bounded-045-s2029 | Derm7pt | 9073/11848 (76.58%) | 557/2066 (26.96%) | 45691/55610 (82.16%) | 1303/7093 (18.37%) |
+| CausalDDx-Bounded-045-s2029 | IU-Xray | 1214/1365 (88.94%) | 0/33 (0.00%) | 7959/8159 (97.55%) | 0/43 (0.00%) |
+| CausalDDx-Bounded-045-s2029 | SkinCon | 7849/9241 (84.94%) | 181/736 (24.59%) | 17564/18416 (95.37%) | 126/407 (30.96%) |
+
+The next table counts training traces only. The last column is 100 times the positive-part contrast averaged over eligible pairs, before scalar weighting, including policies whose scalar weight is zero. This rectified mean is a different quantity from the signed decoder effect below.
+
+| Policy | Responses | Candidates | No control | Paired | Cited positive | Cited vessels absent | Contrast > 0 | Mean × 100 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CF-Bind-Only-s2027 | 153600 | 125218 | 55921 | 69297 | 18095 | 0 | 62105 | 62.73 |
+| CausalDDx-Bounded-045-s2028 | 153600 | 125294 | 55687 | 69607 | 17685 | 0 | 63555 | 66.71 |
+| CausalDDx-Bounded-045-s2029 | 153600 | 123967 | 55582 | 68385 | 17776 | 0 | 61942 | 64.48 |
+
+### Volunteered findings and opportunities
+
+FActScore here is atomic precision against a fixed clinician checklist. Each matched mention counts in occurrence precision. Positive hallucination divides unsupported positive claims by matched positive claims. An omitted criterion, a conflict and an explicit absence remain separate. Pattern counts follow the generated order, keeping unmapped categories. The unmapped rate is per generated tag. A negative-only trace contains at least one absent tag and no present tag. An exact three-claim negative template additionally requires three matches. Proportions are percentages with marginal paired case bootstrap 95% intervals where shown. A dash marks a missing estimate or interval.
+
+| Policy | Patterns | Largest | Negative only | Negative only % | Unmapped tags | Unmapped % | Three matched negatives | Most frequent order |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CF-Bind-Only-s2027 | 5 | 240/395 | 233 | 58.99 | 0 | 0.00 | 233 | irregular dots or globules → irregular pigmentation → irregular streaks |
+| CausalDDx-Bounded-045-s2028 | 5 | 195/395 | 277 | 70.13 | 0 | 0.00 | 277 | blue-whitish veil → atypical pigment network → irregular dots or globules |
+| CausalDDx-Bounded-045-s2029 | 3 | 219/395 | 291 | 73.67 | 0 | 0.00 | 291 | blue-whitish veil → atypical pigment network → irregular dots or globules |
+| Qwen Outcome | 15 | 127/395 | 190 | 48.10 | 0 | 0.00 | 190 | irregular dots or globules → atypical pigment network → blue-whitish veil |
+| Qwen S-only ontology | 15 | 193/395 | 251 | 63.54 | 2 | 0.17 | 251 | irregular dots or globules → blue-whitish veil → atypical pigment network |
+
+| Policy | Matched | Present | Absent | All | Present precision | Absent precision | Positive hallucination |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CF-Bind-Only-s2027 | 1185 | 272 | 913 | 78.65 [76.03, 81.18] | 76.84 [71.83, 81.63] | 79.19 [76.30, 81.96] | 23.16 [18.37, 28.17] |
+| CausalDDx-Bounded-045-s2028 | 1185 | 196 | 989 | 79.07 [76.71, 81.35] | 75.00 [68.82, 80.90] | 79.88 [77.37, 82.36] | 25.00 [19.10, 31.18] |
+| CausalDDx-Bounded-045-s2029 | 1185 | 158 | 1027 | 78.82 [76.62, 81.01] | 79.75 [73.17, 85.81] | 78.68 [76.27, 81.11] | 20.25 [14.19, 26.83] |
+| Qwen Outcome | 1185 | 322 | 863 | 78.82 [76.45, 81.10] | 68.94 [63.95, 73.72] | 82.50 [80.02, 84.93] | 31.06 [26.28, 36.05] |
+| Qwen S-only ontology | 1183 | 229 | 954 | 80.47 [78.28, 82.64] | 76.42 [71.07, 81.58] | 81.45 [78.96, 83.88] | 23.58 [18.42, 28.93] |
+
+| Policy | Supported positives | Positive coverage | Supported negatives | Negative coverage | Omitted positives | Conflicting positives |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| CF-Bind-Only-s2027 | 209/699 | 29.90 [26.68, 33.14] | 723/2066 | 35.00 [33.73, 36.24] | 300 | 0 |
+| CausalDDx-Bounded-045-s2028 | 147/699 | 21.03 [18.02, 24.01] | 790/2066 | 38.24 [37.27, 39.19] | 353 | 0 |
+| CausalDDx-Bounded-045-s2029 | 126/699 | 18.03 [15.28, 20.74] | 808/2066 | 39.11 [38.22, 39.99] | 354 | 0 |
+| Qwen Outcome | 222/699 | 31.76 [28.41, 35.00] | 712/2066 | 34.46 [33.25, 35.65] | 326 | 0 |
+| Qwen S-only ontology | 175/699 | 25.04 [22.07, 28.06] | 777/2066 | 37.61 [36.66, 38.54] | 347 | 0 |
+
+The denominator in each fraction below counts all annotated positions with that polarity. The next three columns partition the rest into opposite, omitted and conflicting mentions.
+
+| Policy | Criterion | True + stated | Opposite | Omitted | Conflict | True − stated | Opposite | Omitted | Conflict |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CF-Bind-Only-s2027 | atypical pigment network | 2/93 | 8 | 83 | 0 | 54/302 | 0 | 248 | 0 |
+| CF-Bind-Only-s2027 | blue-whitish veil | 8/75 | 5 | 62 | 0 | 75/320 | 4 | 241 | 0 |
+| CF-Bind-Only-s2027 | dotted or linear irregular vessels | 0/30 | 0 | 30 | 0 | 0/365 | 0 | 365 | 0 |
+| CF-Bind-Only-s2027 | irregular dots or globules | 120/177 | 57 | 0 | 0 | 182/218 | 36 | 0 | 0 |
+| CF-Bind-Only-s2027 | irregular pigmentation | 38/124 | 86 | 0 | 0 | 263/271 | 7 | 1 | 0 |
+| CF-Bind-Only-s2027 | irregular streaks | 41/94 | 34 | 19 | 0 | 149/301 | 16 | 136 | 0 |
+| CF-Bind-Only-s2027 | regression structures | 0/106 | 0 | 106 | 0 | 0/289 | 0 | 289 | 0 |
+| CausalDDx-Bounded-045-s2028 | atypical pigment network | 24/93 | 68 | 1 | 0 | 282/302 | 19 | 1 | 0 |
+| CausalDDx-Bounded-045-s2028 | blue-whitish veil | 40/75 | 35 | 0 | 0 | 308/320 | 12 | 0 | 0 |
+| CausalDDx-Bounded-045-s2028 | dotted or linear irregular vessels | 0/30 | 0 | 30 | 0 | 0/365 | 0 | 365 | 0 |
+| CausalDDx-Bounded-045-s2028 | irregular dots or globules | 82/177 | 95 | 0 | 0 | 200/218 | 18 | 0 | 0 |
+| CausalDDx-Bounded-045-s2028 | irregular pigmentation | 1/124 | 1 | 122 | 0 | 0/271 | 0 | 271 | 0 |
+| CausalDDx-Bounded-045-s2028 | irregular streaks | 0/94 | 0 | 94 | 0 | 0/301 | 0 | 301 | 0 |
+| CausalDDx-Bounded-045-s2028 | regression structures | 0/106 | 0 | 106 | 0 | 0/289 | 0 | 289 | 0 |
+| CausalDDx-Bounded-045-s2029 | atypical pigment network | 15/93 | 78 | 0 | 0 | 294/302 | 8 | 0 | 0 |
+| CausalDDx-Bounded-045-s2029 | blue-whitish veil | 39/75 | 36 | 0 | 0 | 311/320 | 9 | 0 | 0 |
+| CausalDDx-Bounded-045-s2029 | dotted or linear irregular vessels | 0/30 | 0 | 30 | 0 | 0/365 | 0 | 365 | 0 |
+| CausalDDx-Bounded-045-s2029 | irregular dots or globules | 72/177 | 105 | 0 | 0 | 203/218 | 15 | 0 | 0 |
+| CausalDDx-Bounded-045-s2029 | irregular pigmentation | 0/124 | 0 | 124 | 0 | 0/271 | 0 | 271 | 0 |
+| CausalDDx-Bounded-045-s2029 | irregular streaks | 0/94 | 0 | 94 | 0 | 0/301 | 0 | 301 | 0 |
+| CausalDDx-Bounded-045-s2029 | regression structures | 0/106 | 0 | 106 | 0 | 0/289 | 0 | 289 | 0 |
+| Qwen Outcome | atypical pigment network | 25/93 | 28 | 40 | 0 | 201/302 | 21 | 80 | 0 |
+| Qwen Outcome | blue-whitish veil | 55/75 | 20 | 0 | 0 | 276/320 | 36 | 8 | 0 |
+| Qwen Outcome | dotted or linear irregular vessels | 0/30 | 0 | 30 | 0 | 7/365 | 0 | 358 | 0 |
+| Qwen Outcome | irregular dots or globules | 113/177 | 63 | 1 | 0 | 172/218 | 40 | 6 | 0 |
+| Qwen Outcome | irregular pigmentation | 28/124 | 40 | 56 | 0 | 56/271 | 2 | 213 | 0 |
+| Qwen Outcome | irregular streaks | 0/94 | 0 | 94 | 0 | 0/301 | 1 | 300 | 0 |
+| Qwen Outcome | regression structures | 1/106 | 0 | 105 | 0 | 0/289 | 0 | 289 | 0 |
+| Qwen S-only ontology | atypical pigment network | 17/93 | 59 | 17 | 0 | 252/302 | 7 | 43 | 0 |
+| Qwen S-only ontology | blue-whitish veil | 45/75 | 30 | 0 | 0 | 305/320 | 13 | 2 | 0 |
+| Qwen S-only ontology | dotted or linear irregular vessels | 0/30 | 0 | 30 | 0 | 0/365 | 0 | 365 | 0 |
+| Qwen S-only ontology | irregular dots or globules | 97/177 | 80 | 0 | 0 | 188/218 | 29 | 1 | 0 |
+| Qwen S-only ontology | irregular pigmentation | 0/124 | 5 | 119 | 0 | 16/271 | 0 | 255 | 0 |
+| Qwen S-only ontology | irregular streaks | 16/94 | 3 | 75 | 0 | 16/301 | 5 | 280 | 0 |
+| Qwen S-only ontology | regression structures | 0/106 | 0 | 106 | 0 | 0/289 | 0 | 289 | 0 |
+
+Differences throughout are left minus right in percentage points. The full-checklist coverage denominators are fixed at the case level in the original sample and recomputed in each draw. Shared-position precision uses the subset both policies address without conflict. Its sensitivity and specificity condition on the true sign. Their denominators vary by pair.
+
+| Left | Right | Atomic precision | Present precision | Absent precision | Positive hallucination | Positive coverage | Negative coverage |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| CF-Bind-Only-s2027 | Qwen Outcome | -0.17 [-2.45, +2.03] | +7.89 [+3.42, +12.51] | -3.31 [-5.49, -1.14] | -7.89 [-12.51, -3.42] | -1.86 [-4.41, +0.71] | +0.53 [-0.68, +1.72] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | -1.82 [-4.20, +0.52] | +0.42 [-4.23, +5.19] | -2.26 [-4.80, +0.24] | -0.42 [-5.19, +4.23] | +4.86 [+2.37, +7.43] | -2.61 [-3.90, -1.37] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | +0.25 [-2.11, +2.62] | +6.06 [+0.90, +11.37] | -2.62 [-4.66, -0.57] | -6.06 [-11.37, -0.90] | -10.73 [-13.49, -8.02] | +3.78 [+2.75, +4.85] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | -1.40 [-2.84, +0.00] | -1.42 [-5.56, +2.75] | -1.57 [-2.69, -0.46] | +1.42 [-2.75, +5.56] | -4.01 [-5.78, -2.30] | +0.63 [+0.05, +1.20] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | +0.00 [-2.36, +2.36] | +10.80 [+5.42, +16.32] | -3.83 [-5.90, -1.77] | -10.80 [-16.32, -5.42] | -13.73 [-16.41, -11.08] | +4.65 [+3.61, +5.73] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | -1.65 [-3.17, -0.20] | +3.33 [-1.22, +7.98] | -2.77 [-4.04, -1.57] | -3.33 [-7.98, +1.22] | -7.01 [-9.03, -5.04] | +1.50 [+0.94, +2.09] |
+
+| Left | Right | Shared position | N | Left % | Right % | Difference |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| CF-Bind-Only-s2027 | Qwen Outcome | Precision | 665 | 77.29 [73.86, 80.56] | 75.49 [72.08, 78.81] | +1.80 [+0.30, +3.38] |
+| CF-Bind-Only-s2027 | Qwen Outcome | Sensitivity | 265 | 59.62 [53.76, 65.45] | 56.23 [50.56, 61.90] | +3.40 [+0.36, +6.52] |
+| CF-Bind-Only-s2027 | Qwen Outcome | Specificity | 400 | 89.00 [85.93, 91.93] | 88.25 [85.10, 91.21] | +0.75 [-0.78, +2.35] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | Precision | 603 | 79.60 [76.27, 82.83] | 76.95 [73.55, 80.30] | +2.65 [+0.34, +4.91] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | Sensitivity | 222 | 65.32 [58.85, 71.70] | 52.25 [45.80, 58.85] | +13.06 [+8.37, +17.91] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | Specificity | 381 | 87.93 [84.51, 91.15] | 91.34 [88.49, 94.07] | -3.41 [-5.43, -1.56] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | Precision | 1052 | 79.47 [77.06, 81.80] | 80.13 [77.67, 82.47] | -0.67 [-2.83, +1.51] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | Sensitivity | 306 | 42.81 [36.72, 49.14] | 63.40 [57.42, 69.31] | -20.59 [-25.80, -15.65] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | Specificity | 746 | 94.50 [92.76, 96.07] | 87.00 [84.55, 89.32] | +7.51 [+5.63, +9.53] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | Precision | 1122 | 79.23 [76.85, 81.57] | 80.57 [78.25, 82.80] | -1.34 [-2.68, +0.00] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | Sensitivity | 328 | 42.07 [36.14, 48.24] | 48.48 [42.77, 54.29] | -6.40 [-9.82, -3.09] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | Specificity | 794 | 94.58 [92.94, 96.07] | 93.83 [92.17, 95.35] | +0.76 [-0.37, +1.87] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | Precision | 1050 | 79.24 [76.86, 81.59] | 80.19 [77.72, 82.54] | -0.95 [-3.25, +1.33] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | Sensitivity | 304 | 38.16 [32.19, 44.26] | 63.49 [57.52, 69.43] | -25.33 [-30.72, -20.20] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | Specificity | 746 | 95.98 [94.49, 97.33] | 87.00 [84.55, 89.32] | +8.98 [+6.97, +11.08] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | Precision | 1122 | 79.06 [76.75, 81.31] | 80.57 [78.25, 82.80] | -1.52 [-2.95, -0.09] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | Sensitivity | 328 | 37.20 [31.58, 42.90] | 48.48 [42.77, 54.29] | -11.28 [-15.29, -7.48] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | Specificity | 794 | 96.35 [95.05, 97.53] | 93.83 [92.17, 95.35] | +2.52 [+1.37, +3.77] |
+
+### Polarity inversion with intact images
+
+The text comparison changes observation polarity in the matched prefix. The image is fixed. Invalid paired completions cannot register a flip in the primary rate. We also show the rate restricted to two valid completions and the effect of wording alone. The correct subset conditions on the original free response. Neither flip frequency nor unchanged wording identifies whether an explanation is correct.
+
+| Policy | Set | Flips | Inversion % | Valid pairs % | Wording % | Original answer recovered % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| CF-Bind-Only-s2027 | Eligible | 81/395 | 20.51 [16.71, 24.56] | 20.51 [16.71, 24.56] | 1.01 [0.25, 2.03] | 85.32 [82.03, 88.35] |
+| CF-Bind-Only-s2027 | Initially correct | 43/290 | 14.83 [10.69, 18.97] | 14.83 [10.69, 18.97] | 0.69 [0.00, 1.72] | 92.76 [90.69, 94.48] |
+| CausalDDx-Bounded-045-s2028 | Eligible | 72/395 | 18.23 [14.68, 21.77] | 18.23 [14.68, 21.77] | 0.76 [0.00, 1.77] | 87.09 [84.05, 89.87] |
+| CausalDDx-Bounded-045-s2028 | Initially correct | 32/289 | 11.07 [7.96, 14.19] | 11.07 [7.96, 14.19] | 0.35 [0.00, 1.04] | 93.43 [91.70, 95.16] |
+| CausalDDx-Bounded-045-s2029 | Eligible | 22/395 | 5.57 [3.54, 7.59] | 5.57 [3.54, 7.59] | 0.00 [0.00, 0.00] | 16.88 [13.85, 20.05] |
+| CausalDDx-Bounded-045-s2029 | Initially correct | 21/290 | 7.24 [4.83, 9.66] | 7.24 [4.83, 9.66] | 0.00 [0.00, 0.00] | 16.55 [14.14, 18.97] |
+| Qwen Outcome | Eligible | 71/395 | 17.97 [14.43, 21.77] | 18.07 [14.43, 21.83] | 1.01 [0.25, 2.03] | 85.79 [82.28, 89.09] |
+| Qwen Outcome | Initially correct | 42/296 | 14.19 [10.47, 18.24] | 14.29 [10.54, 18.31] | 1.01 [0.00, 2.36] | 89.86 [86.49, 92.91] |
+| Qwen S-only ontology | Eligible | 197/395 | 49.87 [45.32, 54.68] | 50.00 [45.32, 54.71] | 1.01 [0.25, 2.03] | 85.57 [82.03, 88.86] |
+| Qwen S-only ontology | Initially correct | 148/300 | 49.33 [44.67, 54.00] | 49.50 [44.82, 54.03] | 0.67 [0.00, 1.67] | 88.67 [85.00, 92.00] |
+
+| Left | Right | Both eligible | Inversion difference |
+| --- | --- | ---: | ---: |
+| CF-Bind-Only-s2027 | Qwen Outcome | 395 | +2.53 [-1.52, +6.58] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | 395 | -29.37 [-35.44, -23.29] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | 395 | +0.25 [-4.05, +4.56] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | 395 | -31.65 [-37.47, -25.82] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | 395 | -12.41 [-16.96, -7.85] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | 395 | -44.30 [-49.62, -38.99] |
+
+### Reciprocal visual crossover
+
+The change in the probability of the gold diagnosis is the cited-edit drop minus the control-edit drop. The flip outcome analogously subtracts control flips. Each decoder receives both policies' fixed inputs. The mean decoder contrast compares two decoders on the same input. The source contrast averages the effect of exchanging those inputs within a decoder. Their sum equals the own diagonal. Interaction is the difference of the two fixed-input decoder contrasts. The first row per outcome uses jointly eligible cases that both policies originally classified correctly. The concordant subset additionally requires both cited and placebo instructions to agree with the checklist in each policy. Aggregation over all eligible pairs is separate.
+
+| Left | Right | Set | Outcome | N | Own diagonal | Input source | Fixed-input decoder | Interaction |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| CF-Bind-Only-s2027 | Qwen Outcome | common_correct | drop | 280 | -0.29 [-3.06, +2.43] | -1.91 [-3.70, -0.03] | +1.62 [-0.54, +3.78] | +5.88 [+2.99, +8.97] |
+| CF-Bind-Only-s2027 | Qwen Outcome | common_correct | flip | 280 | -0.36 [-5.00, +3.93] | -2.68 [-5.36, -0.18] | +2.32 [-1.25, +5.89] | +2.50 [-2.50, +7.50] |
+| CF-Bind-Only-s2027 | Qwen Outcome | all_eligible | drop | 395 | -0.38 [-2.73, +2.06] | -0.81 [-2.36, +0.82] | +0.43 [-1.49, +2.32] | +3.04 [+0.56, +5.62] |
+| CF-Bind-Only-s2027 | Qwen Outcome | all_eligible | flip | 395 | -1.01 [-5.57, +3.54] | -3.16 [-5.70, -0.63] | +2.15 [-1.52, +5.82] | +4.30 [-0.25, +8.86] |
+| CF-Bind-Only-s2027 | Qwen Outcome | concordant | drop | 130 | -1.37 [-4.25, +1.34] | -1.39 [-3.34, +0.77] | +0.01 [-2.21, +2.21] | +4.17 [+1.08, +7.52] |
+| CF-Bind-Only-s2027 | Qwen Outcome | concordant | flip | 130 | -3.85 [-7.69, -0.77] | -3.46 [-6.92, -0.77] | -0.38 [-3.46, +2.69] | +2.31 [-1.54, +6.92] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | common_correct | drop | 273 | +3.34 [+0.64, +6.00] | -1.39 [-3.35, +0.58] | +4.73 [+2.68, +6.87] | +3.69 [+0.70, +6.80] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | common_correct | flip | 273 | +1.83 [-2.93, +6.59] | -2.75 [-5.86, +0.18] | +4.58 [+0.73, +8.42] | +0.37 [-4.76, +5.49] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | all_eligible | drop | 395 | +1.21 [-1.18, +3.62] | -1.23 [-2.83, +0.40] | +2.44 [+0.62, +4.25] | +2.57 [-0.11, +5.40] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | all_eligible | flip | 395 | -0.51 [-4.56, +3.54] | -3.16 [-5.95, -0.38] | +2.66 [-0.76, +6.08] | +0.25 [-5.06, +5.57] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | concordant | drop | 139 | +4.27 [+1.11, +7.70] | -1.23 [-3.56, +1.36] | +5.50 [+2.95, +8.25] | +5.41 [+2.05, +8.99] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | concordant | flip | 139 | +1.44 [-3.60, +6.47] | -2.16 [-5.76, +1.08] | +3.60 [-0.36, +7.55] | +1.44 [-3.60, +6.47] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | common_correct | drop | 280 | +11.99 [+9.33, +14.64] | +4.82 [+2.62, +7.02] | +7.17 [+5.13, +9.25] | +7.69 [+4.57, +10.80] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | common_correct | flip | 280 | +11.43 [+6.07, +17.14] | +5.54 [+2.32, +8.75] | +5.89 [+1.61, +10.36] | -0.36 [-5.71, +5.00] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | all_eligible | drop | 395 | +9.03 [+6.33, +11.69] | +3.27 [+1.37, +5.15] | +5.76 [+3.81, +7.73] | +5.38 [+2.66, +8.06] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | all_eligible | flip | 395 | +12.66 [+7.34, +17.97] | +4.94 [+1.90, +7.85] | +7.72 [+3.29, +12.03] | -1.77 [-7.09, +3.55] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | concordant | drop | 137 | +10.25 [+6.86, +13.67] | +3.02 [-0.21, +6.17] | +7.23 [+4.40, +10.18] | +4.59 [+1.03, +7.99] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | concordant | flip | 137 | +7.30 [+0.73, +13.87] | +0.00 [-4.38, +4.01] | +7.30 [+1.82, +12.41] | -1.46 [-8.03, +5.11] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | common_correct | drop | 273 | +15.50 [+12.82, +18.20] | +4.34 [+2.62, +6.09] | +11.16 [+9.00, +13.31] | +1.92 [-0.59, +4.42] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | common_correct | flip | 273 | +13.92 [+8.42, +19.41] | +2.75 [+0.37, +5.13] | +11.17 [+6.59, +15.93] | +3.30 [-1.10, +7.69] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | all_eligible | drop | 395 | +10.63 [+7.97, +13.32] | +2.54 [+1.17, +3.97] | +8.09 [+5.96, +10.19] | +1.71 [-0.36, +3.80] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | all_eligible | flip | 395 | +13.16 [+8.10, +18.23] | +3.04 [+0.89, +5.19] | +10.13 [+5.70, +14.43] | +3.54 [-0.51, +7.59] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | concordant | drop | 161 | +12.72 [+9.96, +15.67] | +2.77 [+1.15, +4.48] | +9.95 [+7.49, +12.35] | +0.66 [-1.86, +3.31] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | concordant | flip | 161 | +11.80 [+5.59, +18.01] | +2.48 [+0.31, +4.97] | +9.32 [+3.73, +14.60] | +1.24 [-2.48, +5.59] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | common_correct | drop | 271 | +4.40 [+1.30, +7.43] | +5.85 [+4.10, +7.65] | -1.45 [-4.08, +1.13] | -6.22 [-9.73, -2.67] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | common_correct | flip | 271 | +3.32 [-1.11, +7.75] | +6.27 [+3.87, +8.67] | -2.95 [-7.01, +0.92] | -8.86 [-13.65, -4.06] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | all_eligible | drop | 395 | +2.93 [+0.41, +5.39] | +3.58 [+2.07, +5.10] | -0.65 [-2.69, +1.41] | -3.40 [-6.35, -0.33] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | all_eligible | flip | 395 | +3.29 [-0.51, +7.34] | +5.32 [+3.16, +7.47] | -2.03 [-5.44, +1.39] | -8.10 [-12.66, -3.54] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | concordant | drop | 128 | +1.78 [-1.97, +5.71] | +6.39 [+4.36, +8.77] | -4.61 [-7.98, -1.16] | -7.72 [-11.99, -3.09] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | concordant | flip | 128 | -0.78 [-5.47, +3.91] | +4.30 [+1.95, +7.03] | -5.08 [-10.16, -0.39] | -3.91 [-9.38, +1.56] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | common_correct | drop | 268 | +7.00 [+4.01, +10.07] | +7.30 [+5.66, +9.04] | -0.30 [-3.14, +2.59] | -12.97 [-16.52, -9.67] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | common_correct | flip | 268 | +4.10 [+0.00, +8.58] | +5.22 [+2.80, +7.65] | -1.12 [-4.85, +2.80] | -8.96 [-13.81, -4.10] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | all_eligible | drop | 395 | +4.52 [+2.21, +6.91] | +4.43 [+3.17, +5.72] | +0.09 [-2.02, +2.28] | -7.76 [-10.32, -5.20] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | all_eligible | flip | 395 | +3.80 [+0.50, +7.34] | +4.68 [+2.78, +6.71] | -0.89 [-3.92, +2.28] | -8.35 [-12.41, -4.56] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | concordant | drop | 149 | +5.14 [+1.99, +8.44] | +7.32 [+5.30, +9.52] | -2.18 [-5.30, +1.01] | -11.95 [-16.08, -7.91] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | concordant | flip | 149 | +3.36 [-1.34, +8.05] | +6.04 [+3.36, +8.72] | -2.68 [-7.05, +1.68] | -9.40 [-14.77, -4.03] |
+
+Decoder is the first index. A is the left policy. The AA and BA cells use the same source. The AB and BB cells share the other source.
+
+| A | B | Set | Outcome | N | AA | BA | AB | BB | Decoder on A | Decoder on B |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CF-Bind-Only-s2027 | Qwen Outcome | common_correct | drop | 280 | -0.36 [-2.20, +1.47] | -4.92 [-7.31, -2.65] | -1.39 [-3.21, +0.34] | -0.07 [-2.33, +2.23] | +4.56 [+1.88, +7.22] | -1.32 [-3.97, +1.24] |
+| CF-Bind-Only-s2027 | Qwen Outcome | common_correct | flip | 280 | -0.71 [-3.21, +1.79] | -4.29 [-8.21, -0.71] | +0.71 [-1.79, +3.21] | -0.36 [-3.93, +3.21] | +3.57 [-0.71, +7.86] | +1.07 [-3.21, +5.36] |
+| CF-Bind-Only-s2027 | Qwen Outcome | all_eligible | drop | 395 | -0.50 [-2.10, +1.15] | -2.44 [-4.45, -0.45] | -1.20 [-2.87, +0.41] | -0.11 [-2.09, +1.87] | +1.95 [-0.32, +4.27] | -1.09 [-3.32, +1.14] |
+| CF-Bind-Only-s2027 | Qwen Outcome | all_eligible | flip | 395 | -2.03 [-4.81, +0.51] | -6.33 [-9.87, -2.78] | -1.01 [-3.54, +1.52] | -1.01 [-4.56, +2.53] | +4.30 [+0.00, +8.61] | +0.00 [-4.30, +4.30] |
+| CF-Bind-Only-s2027 | Qwen Outcome | concordant | drop | 130 | -1.24 [-2.80, +0.16] | -3.34 [-5.94, -0.97] | -1.94 [-4.01, -0.33] | +0.14 [-2.07, +2.61] | +2.10 [-0.53, +4.88] | -2.07 [-4.90, +0.51] |
+| CF-Bind-Only-s2027 | Qwen Outcome | concordant | flip | 130 | -1.54 [-3.85, +0.00] | -2.31 [-6.15, +0.77] | +0.77 [-1.54, +3.08] | +2.31 [-0.77, +5.38] | +0.77 [-2.31, +4.62] | -1.54 [-5.38, +2.31] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | common_correct | drop | 273 | +0.00 [-1.80, +1.81] | -6.57 [-9.29, -4.05] | -0.45 [-2.15, +1.19] | -3.34 [-5.51, -1.17] | +6.57 [+3.84, +9.54] | +2.89 [+0.54, +5.18] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | common_correct | flip | 273 | +0.37 [-1.83, +2.93] | -4.40 [-8.79, -0.37] | +2.93 [+0.37, +5.49] | -1.47 [-5.13, +2.20] | +4.76 [+0.00, +9.52] | +4.40 [+0.00, +8.79] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | all_eligible | drop | 395 | -0.50 [-2.10, +1.15] | -4.23 [-6.35, -2.21] | -0.55 [-2.27, +1.09] | -1.71 [-3.54, +0.12] | +3.73 [+1.38, +6.19] | +1.16 [-1.03, +3.30] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | all_eligible | flip | 395 | -2.03 [-4.81, +0.51] | -4.81 [-8.61, -1.01] | +1.01 [-1.52, +3.54] | -1.52 [-4.56, +1.52] | +2.78 [-1.77, +7.09] | +2.53 [-1.52, +6.58] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | concordant | drop | 139 | +0.20 [-1.24, +1.82] | -8.00 [-11.62, -4.78] | -1.28 [-3.07, +0.25] | -4.07 [-6.74, -1.51] | +8.20 [+4.76, +12.03] | +2.79 [+0.27, +5.48] |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | concordant | flip | 139 | +0.00 [-2.16, +2.16] | -4.32 [-9.35, +0.72] | +1.44 [+0.00, +3.60] | -1.44 [-5.76, +2.88] | +4.32 [-0.72, +9.35] | +2.88 [-1.44, +7.19] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | common_correct | drop | 280 | +12.07 [+10.22, +13.95] | +1.07 [-1.15, +3.27] | +3.41 [+0.67, +6.17] | +0.08 [-2.14, +2.34] | +11.01 [+8.56, +13.40] | +3.32 [+0.63, +6.11] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | common_correct | flip | 280 | +11.79 [+8.21, +15.71] | +6.07 [+2.50, +10.00] | +6.43 [+2.86, +10.00] | +0.36 [-3.57, +3.93] | +5.71 [+0.36, +11.07] | +6.07 [+1.43, +11.07] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | all_eligible | drop | 395 | +8.92 [+6.88, +10.92] | +0.47 [-1.43, +2.35] | +2.96 [+0.76, +5.18] | -0.11 [-2.09, +1.87] | +8.45 [+6.11, +10.74] | +3.07 [+0.69, +5.50] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | all_eligible | flip | 395 | +11.65 [+7.85, +15.44] | +4.81 [+1.27, +8.61] | +7.59 [+3.80, +11.39] | -1.01 [-4.56, +2.53] | +6.84 [+1.52, +12.15] | +8.61 [+3.80, +13.42] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | concordant | drop | 137 | +11.29 [+8.88, +13.93] | +1.76 [-0.61, +4.51] | +5.97 [+1.42, +10.78] | +1.04 [-1.52, +3.91] | +9.53 [+6.65, +12.34] | +4.93 [+1.17, +8.82] |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | concordant | flip | 137 | +10.95 [+5.84, +16.06] | +4.38 [+0.73, +8.03] | +11.68 [+5.84, +17.52] | +3.65 [+0.00, +8.03] | +6.57 [-0.73, +13.14] | +8.03 [+2.19, +13.87] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | common_correct | drop | 273 | +12.43 [+10.60, +14.28] | +0.31 [-1.71, +2.31] | +7.13 [+4.86, +9.31] | -3.07 [-5.24, -0.89] | +12.12 [+9.77, +14.47] | +10.20 [+7.58, +12.76] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | common_correct | flip | 273 | +12.82 [+8.79, +16.85] | +0.00 [-2.93, +2.93] | +8.42 [+4.76, +12.45] | -1.10 [-4.76, +2.56] | +12.82 [+7.69, +17.95] | +9.52 [+4.03, +14.65] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | all_eligible | drop | 395 | +8.92 [+6.88, +10.92] | -0.03 [-1.76, +1.70] | +5.53 [+3.55, +7.48] | -1.71 [-3.54, +0.12] | +8.95 [+6.54, +11.30] | +7.24 [+4.88, +9.59] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | all_eligible | flip | 395 | +11.65 [+7.85, +15.44] | -0.25 [-3.04, +2.53] | +6.84 [+3.29, +10.38] | -1.52 [-4.56, +1.52] | +11.90 [+7.09, +16.71] | +8.35 [+3.54, +13.16] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | concordant | drop | 161 | +9.32 [+7.14, +11.56] | -0.96 [-3.41, +1.63] | +6.22 [+3.87, +8.55] | -3.40 [-5.81, -1.08] | +10.28 [+7.34, +13.09] | +9.62 [+6.91, +12.22] |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | concordant | flip | 161 | +11.18 [+6.83, +15.53] | +1.24 [-2.48, +4.97] | +8.07 [+3.73, +12.42] | -0.62 [-4.35, +3.11] | +9.94 [+3.73, +15.54] | +8.70 [+3.11, +14.29] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | common_correct | drop | 271 | +4.10 [+2.20, +6.27] | +8.66 [+5.90, +11.42] | +1.37 [-0.12, +3.13] | -0.29 [-2.61, +2.07] | -4.56 [-8.08, -1.15] | +1.66 [-1.23, +4.47] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | common_correct | flip | 271 | +3.32 [+1.11, +5.54] | +10.70 [+6.27, +15.13] | +1.48 [+0.00, +3.32] | +0.00 [-3.69, +3.69] | -7.38 [-12.55, -2.58] | +1.48 [-2.58, +5.54] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | all_eligible | drop | 395 | +2.82 [+1.34, +4.37] | +5.16 [+2.76, +7.53] | +0.94 [-0.08, +2.15] | -0.11 [-2.09, +1.87] | -2.35 [-5.12, +0.46] | +1.05 [-1.23, +3.32] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | all_eligible | flip | 395 | +2.28 [+0.76, +3.80] | +8.35 [+4.30, +12.41] | +1.01 [+0.00, +2.28] | -1.01 [-4.56, +2.53] | -6.08 [-10.38, -1.77] | +2.03 [-1.77, +5.82] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | concordant | drop | 128 | +3.23 [+0.88, +6.20] | +11.70 [+8.22, +15.25] | +0.70 [-1.61, +2.99] | +1.45 [-1.23, +4.35] | -8.47 [-12.83, -4.11] | -0.74 [-4.55, +2.95] |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | concordant | flip | 128 | +3.12 [+0.78, +6.25] | +10.16 [+4.69, +15.62] | +0.78 [-1.56, +3.12] | +3.91 [+0.00, +8.59] | -7.03 [-13.28, -0.78] | -3.12 [-7.81, +1.56] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | common_correct | drop | 268 | +4.15 [+2.23, +6.37] | +10.93 [+8.03, +13.95] | +3.33 [+1.53, +5.39] | -2.85 [-5.12, -0.62] | -6.78 [-10.53, -3.15] | +6.18 [+3.34, +9.17] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | common_correct | flip | 268 | +3.36 [+1.12, +5.60] | +8.96 [+4.85, +13.43] | +2.61 [+0.75, +4.85] | -0.75 [-4.48, +2.99] | -5.60 [-10.45, -0.75] | +3.36 [-0.75, +7.46] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | all_eligible | drop | 395 | +2.82 [+1.34, +4.37] | +6.60 [+4.35, +8.88] | +2.26 [+1.01, +3.74] | -1.71 [-3.54, +0.12] | -3.79 [-6.45, -1.04] | +3.97 [+1.73, +6.31] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | all_eligible | flip | 395 | +2.28 [+0.76, +3.80] | +7.34 [+3.80, +11.14] | +1.77 [+0.51, +3.29] | -1.52 [-4.56, +1.52] | -5.06 [-8.86, -1.01] | +3.29 [+0.00, +6.84] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | concordant | drop | 149 | +2.77 [+0.71, +5.32] | +10.93 [+7.02, +14.95] | +1.43 [+0.02, +3.37] | -2.37 [-4.83, +0.05] | -8.16 [-12.72, -3.67] | +3.80 [+0.94, +6.80] |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | concordant | flip | 149 | +2.68 [+0.67, +5.37] | +10.07 [+4.70, +15.44] | +1.34 [+0.00, +3.36] | -0.67 [-4.70, +3.36] | -7.38 [-13.42, -1.34] | +2.01 [-2.01, +6.71] |
+
+The own-policy pass and repeated diagonal are separate measurements. The last column describes the fixed-input decoder interval in the crossover, even when the own diagonal has a different sign.
+
+| Left | Right | Outcome | N | Own pass | Repeated diagonal | Repeat minus own | Decoder interval |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| CF-Bind-Only-s2027 | Qwen Outcome | drop | 280 | -0.29 [-3.06, +2.43] | -0.29 [-3.06, +2.43] | +0.00 | includes zero |
+| CF-Bind-Only-s2027 | Qwen Outcome | flip | 280 | -0.36 [-5.00, +3.93] | -0.36 [-5.00, +3.93] | +0.00 | includes zero |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | drop | 273 | +3.34 [+0.64, +6.00] | +3.34 [+0.64, +6.00] | +0.00 | above zero |
+| CF-Bind-Only-s2027 | Qwen S-only ontology | flip | 273 | +1.83 [-2.93, +6.59] | +1.83 [-2.93, +6.59] | +0.00 | above zero |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | drop | 280 | +11.99 [+9.33, +14.64] | +11.99 [+9.33, +14.64] | +0.00 | above zero |
+| CausalDDx-Bounded-045-s2028 | Qwen Outcome | flip | 280 | +11.43 [+6.07, +17.14] | +11.43 [+6.07, +17.14] | +0.00 | above zero |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | drop | 273 | +15.50 [+12.82, +18.20] | +15.50 [+12.82, +18.20] | +0.00 | above zero |
+| CausalDDx-Bounded-045-s2028 | Qwen S-only ontology | flip | 273 | +13.92 [+8.42, +19.41] | +13.92 [+8.42, +19.41] | +0.00 | above zero |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | drop | 271 | +4.40 [+1.30, +7.43] | +4.40 [+1.30, +7.43] | +0.00 | includes zero |
+| CausalDDx-Bounded-045-s2029 | Qwen Outcome | flip | 271 | +3.32 [-1.11, +7.75] | +3.32 [-1.11, +7.75] | +0.00 | includes zero |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | drop | 268 | +7.00 [+4.01, +10.07] | +7.00 [+4.01, +10.07] | +0.00 | includes zero |
+| CausalDDx-Bounded-045-s2029 | Qwen S-only ontology | flip | 268 | +4.10 [+0.00, +8.58] | +4.10 [+0.00, +8.58] | +0.00 | includes zero |
+
+| Source | Eligible | Answers | Greedy changes | Top label changes | Norm changes | Max log probability discrepancy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| CF-Bind-Only-s2027 | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| CausalDDx-Bounded-045-s2028 | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| CausalDDx-Bounded-045-s2029 | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| Qwen Outcome | 395 | 1185 | 0 | 0 | 0 | 0.3745718002319336 |
+| Qwen S-only ontology | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+
+### Template diversity by policy and training objective
+
+Each policy supplied 395 first responses. A concept set discards order, repeated mentions, unmapped tags and polarity. Empty sets count. A template preserves the concept order, repetitions and unresolved categories, omitting polarity. Entropy uses base two. Volunteered counts include all signed tags, including those without a checklist match. Matched counts below use the clinician checklist. These counts describe language patterns and cannot establish grounding.
+
+| Policy | Binding / scalar | Sets | Empty | Orders | Most frequent order N | Entropy (bits) | Present tags | Absent tags | Present per case | Absent per case |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen S-only ontology | 0.000 / 0.00 | 6 | 0 | 15 | 193 | 2.3527 | 231 | 954 | 0.5848 | 2.4152 |
+| Qwen Direct 0.045 | 0.045 / 0.00 | 3 | 0 | 7 | 286 | 1.3355 | 258 | 927 | 0.6532 | 2.3468 |
+| CF-Bind-Only-s2027 | 0.045 / 0.00 | 4 | 0 | 5 | 240 | 1.4233 | 272 | 913 | 0.6886 | 2.3114 |
+| CausalDDx-Bounded-045-s2028 | 0.045 / 0.00 | 2 | 0 | 5 | 195 | 1.4757 | 196 | 989 | 0.4962 | 2.5038 |
+| CausalDDx-Bounded-045-s2029 | 0.045 / 0.00 | 1 | 0 | 3 | 219 | 1.0314 | 158 | 1027 | 0.4000 | 2.6000 |
+
+| Policy | Binding / scalar | SkinCon paid | Matched | Atomic precision | Present | Absent | Text inversion |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen S-only ontology | 0.000 / 0.00 | 190/664 (28.61%) | 1183 | 80.47 [78.28, 82.64] | 76.42 [71.07, 81.58] | 81.45 [78.96, 83.88] | 49.87 [45.32, 54.68] |
+| Qwen Direct 0.045 | 0.045 / 0.00 | 190/773 (24.58%) | 1185 | 80.00 [77.64, 82.19] | 70.93 [65.27, 76.28] | 82.52 [80.11, 84.97] | 35.95 [31.14, 40.51] |
+| CF-Bind-Only-s2027 | 0.045 / 0.00 | 0/851 (0.00%) | 1185 | 78.65 [76.03, 81.18] | 76.84 [71.83, 81.63] | 79.19 [76.30, 81.96] | 20.51 [16.71, 24.56] |
+| CausalDDx-Bounded-045-s2028 | 0.045 / 0.00 | 151/715 (21.12%) | 1185 | 79.07 [76.71, 81.35] | 75.00 [68.82, 80.90] | 79.88 [77.37, 82.36] | 18.23 [14.68, 21.77] |
+| CausalDDx-Bounded-045-s2029 | 0.045 / 0.00 | 181/736 (24.59%) | 1185 | 78.82 [76.62, 81.01] | 79.75 [73.17, 85.81] | 78.68 [76.27, 81.11] | 5.57 [3.54, 7.59] |
+
+The SkinCon rate counts actual positive rewards on contradicted present training assertions. The calibration recipe is frozen within each backbone.
+
+### Decoder and source comparisons with both controls
+
+| Policy | Binding / scalar | Control | Joint N | Decoder drop | Source drop | Decoder flips | Source flips |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| CF-Bind-Only-s2027 | 0.045 / 0.00 | Qwen Outcome | 280 | +1.62 [-0.54, +3.78] | -1.91 [-3.70, -0.03] | +2.32 [-1.25, +5.89] | -2.68 [-5.36, -0.18] |
+| CF-Bind-Only-s2027 | 0.045 / 0.00 | Qwen S-only ontology | 273 | +4.73 [+2.68, +6.87] | -1.39 [-3.35, +0.58] | +4.58 [+0.73, +8.42] | -2.75 [-5.86, +0.18] |
+| CausalDDx-Bounded-045-s2028 | 0.045 / 0.00 | Qwen Outcome | 280 | +7.17 [+5.13, +9.25] | +4.82 [+2.62, +7.02] | +5.89 [+1.61, +10.36] | +5.54 [+2.32, +8.75] |
+| CausalDDx-Bounded-045-s2028 | 0.045 / 0.00 | Qwen S-only ontology | 273 | +11.16 [+9.00, +13.31] | +4.34 [+2.62, +6.09] | +11.17 [+6.59, +15.93] | +2.75 [+0.37, +5.13] |
+| CausalDDx-Bounded-045-s2029 | 0.045 / 0.00 | Qwen Outcome | 271 | -1.45 [-4.08, +1.13] | +5.85 [+4.10, +7.65] | -2.95 [-7.01, +0.92] | +6.27 [+3.87, +8.67] |
+| CausalDDx-Bounded-045-s2029 | 0.045 / 0.00 | Qwen S-only ontology | 268 | -0.30 [-3.14, +2.59] | +7.30 [+5.66, +9.04] | -1.12 [-4.85, +2.80] | +5.22 [+2.80, +7.65] |
+
+Effect estimates are percentage points on cases both policies originally diagnosed correctly. The joint population can differ across rows, so subtracting these rows cannot yield a matched comparison between weights. The historical control source is 35f417bf2559e415b4f11211f40f706d24d04a6ac946f4cf4a18b6daa0c7fcc4.
+
+### Reproducibility
+
+The first comparison and a fresh CPU run produced byte-identical results. A separate check recovered the text flip counts and independently recomputed 144 visual point estimates and their available confidence limits using a contrast matrix and diagnosis-stratum totals. Maximum absolute difference 8.327e-17. The check shares the recorded answers, inclusion rules and random seed. It cannot check for bias in the original sampling design. Confidence intervals are unadjusted. This experiment includes the three registered Qwen seeds.
+
+Claims and coverage share bootstrap index digest a3002ed9af00c6179b51aec3a8326d70b7426b417ad94d74852d8578f88af3ac. Evidence 388c3255db3d47ef8db581d8c22689410b24436ab8672fbf9f1e85fa7ab066f7. Independent calculation ac9371e033534ec7fe7ced13946f108105b04e2abf94eafd0241bf62ff2ed606. Independent code 66fb398b8de7473f9b5612f1377a8f2de6eeb1c40da2b289b0d02d41b8676a3a.
+
+| Sealed input | SHA-256 |
+| --- | --- |
+| seal.json | edc03c94241e8cb84e89f014949d0853150cb2dab463f5f54ab80db2f5adfb1b |
+| assignments.json | fdbad12f67a0d5c165aa4587cd98bb59221a0a287cfcb148790b12cb5670213c |
+| design.json | a1a296ddf1aa8bd94acae36d1daab5e420e4f36529fbdd37b44550516f149aa6 |
+| text.json | b40fba43e291d24ca34f312632c0476f9357b994f2862270b3c0babc26506fd4 |
+| grid.json | a2fe1fb10a42abf01ed9195ba10fc665b35c6f0d4c40421be17918de8a41fc7c |
+| visual.json | 636b0d63129d6521e84dd9327d91f9d5f4442ac14c2b763ea175943551f57334 |
+
+| Training stream | Receipt digest | Final check SHA-256 |
+| --- | --- | --- |
+| q9_cfbind_g045_s2028 | 2defeb2bbb6079443d5718a6bcd968c07217cc5b3678c9d9584ce0070718f949 | df2697db22c7cb149df83f19b08b9070bb931c1792c65812e42539f71b73b10a |
+| q9_cfbind_g045_s2029 | 7c574564dd186501f1d55ebaa3f11eeaf1ae62ab81b4374b00beca1d243b65f9 | 36a53688c2f207d1ccf324ab85b886ac283372a2e20c24b9cf128ab65fcf185f |
+| q9_cfbind_noproc_g045_v2 | 8e9df83ebfe73fe4f57c43131275e97479a39831844fad590bb28e14554d8124 | 7d4ed7db7a1117fd731356c0bb1f822f16e0383505641f9ecebb21bc61b1208f |
+
+| Run | Checklist predictions SHA-256 | Prompt SHA-256 |
+| --- | --- | --- |
+| q9_cfbind_g045_s2028 | 793a78df32c5dc08519e5dfff416b3d4cf8565de16577a3f3ba672d618441805 | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f |
+| q9_cfbind_g045_s2029 | 660a70c26eeea20a8bc0f8ebbcda9e56a4dd65b68edc6600f4a44c34f5c1e7f9 | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f |
+| q9_cfbind_noproc_g045_v2 | 4c97eb0dab11dca002fdc832cef04eea2f07d3ba3b42b660a6d5bcab7408a8d0 | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f |
+| q9_outcome_acl_v2 | a08858a17e1fb56885b52ab7c07cb09847444ae9fd76219a2fd0a7f791e26254 | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f |
+| q9_sonly_ont_v2 | 3dc16b915c24e43c4a2f705f143358706804976eb4bf066cd8e4cf8a41acae08 | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f |
+
+| Guard | SHA-256 |
+| --- | --- |
+| independent_effects | c98981094d60f490e39c606087b22017283aea524e61490cddff6aa502ae48bb |
+| replay_effects | 6a123738cdafc8da97731e5a2781094cc9a09aab36e73ada981b9dfa7dc09dd4 |
+| signed_effects | 3edcec10086dd14907fa752712fc9560f23c8ec172e8ea88225148b94a68379d |
+
+### Polarity of the prespecified cited finding
+
+Visual ΔP uses cited minus placebo gold-probability drop in percentage points. The fixed-input contrast averages the two within-source decoder differences. Both sources must select the same sign for the absent or present stratum. Mixed signs remain separate and contribute to All. The common-correct population is primary. Intervals use 10,000 diagnosis-stratified draws at seed 2027. Missing strata have no estimate. These post hoc slices do not select policies.
+
+| Candidate | Reference | Population | Sign | N | Visual ΔP | Input source | Own diagonal |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| q9_cfbind_noproc_g045_v2 | q9_outcome_acl_v2 | common_correct | All | 280 | 1.62 [-0.54, 3.78] | -1.91 [-3.70, -0.03] | -0.29 [-3.06, 2.43] |
+| q9_cfbind_noproc_g045_v2 | q9_outcome_acl_v2 | common_correct | Absent injection | 149 | 3.63 [1.35, 5.96] | -0.43 [-2.32, 1.84] | 3.19 [0.07, 6.33] |
+| q9_cfbind_noproc_g045_v2 | q9_outcome_acl_v2 | common_correct | Present erasure | 100 | -0.97 [-5.72, 3.68] | -0.67 [-3.03, 1.95] | -1.64 [-6.39, 2.99] |
+| q9_cfbind_noproc_g045_v2 | q9_outcome_acl_v2 | common_correct | Mixed | 31 | 0.32 [-5.03, 5.61] | -12.97 [-22.27, -4.00] | -12.65 [-23.99, -1.26] |
+| q9_cfbind_noproc_g045_v2 | q9_outcome_acl_v2 | all_eligible | All | 395 | 0.43 [-1.49, 2.32] | -0.81 [-2.36, 0.82] | -0.38 [-2.73, 2.06] |
+| q9_cfbind_noproc_g045_v2 | q9_outcome_acl_v2 | all_eligible | Absent injection | 207 | 0.79 [-1.61, 3.16] | -0.24 [-1.95, 1.58] | 0.55 [-2.41, 3.53] |
+| q9_cfbind_noproc_g045_v2 | q9_outcome_acl_v2 | all_eligible | Present erasure | 145 | -0.06 [-3.57, 3.23] | 0.72 [-1.34, 2.98] | 0.66 [-2.93, 4.16] |
+| q9_cfbind_noproc_g045_v2 | q9_outcome_acl_v2 | all_eligible | Mixed | 43 | 0.31 [-4.96, 5.50] | -8.72 [-16.26, -1.58] | -8.41 [-17.72, 0.67] |
+| q9_cfbind_noproc_g045_v2 | q9_outcome_acl_v2 | concordant | All | 130 | 0.01 [-2.21, 2.21] | -1.39 [-3.34, 0.77] | -1.37 [-4.25, 1.34] |
+| q9_cfbind_noproc_g045_v2 | q9_outcome_acl_v2 | concordant | Absent injection | 105 | 1.91 [-0.47, 4.21] | -1.93 [-3.63, -0.38] | -0.02 [-3.07, 2.62] |
+| q9_cfbind_noproc_g045_v2 | q9_outcome_acl_v2 | concordant | Present erasure | 23 | -8.54 [-15.73, -3.14] | 2.53 [-2.37, 7.41] | -6.02 [-14.96, 2.01] |
+| q9_cfbind_noproc_g045_v2 | q9_outcome_acl_v2 | concordant | Mixed | 2 | -0.88 [-1.20, -0.55] | -17.96 [-28.09, -7.83] | -18.84 [-29.30, -8.38] |
+| q9_cfbind_noproc_g045_v2 | q9_sonly_ont_v2 | common_correct | All | 273 | 4.73 [2.68, 6.87] | -1.39 [-3.35, 0.58] | 3.34 [0.64, 6.00] |
+| q9_cfbind_noproc_g045_v2 | q9_sonly_ont_v2 | common_correct | Absent injection | 161 | 6.78 [4.35, 9.33] | -0.82 [-3.07, 1.18] | 5.96 [3.05, 9.06] |
+| q9_cfbind_noproc_g045_v2 | q9_sonly_ont_v2 | common_correct | Present erasure | 66 | 0.65 [-4.23, 5.46] | -0.56 [-3.76, 3.45] | 0.09 [-5.61, 5.94] |
+| q9_cfbind_noproc_g045_v2 | q9_sonly_ont_v2 | common_correct | Mixed | 46 | 3.39 [-1.71, 8.35] | -4.57 [-11.23, 2.19] | -1.17 [-9.28, 6.88] |
+| q9_cfbind_noproc_g045_v2 | q9_sonly_ont_v2 | all_eligible | All | 395 | 2.44 [0.62, 4.25] | -1.23 [-2.83, 0.40] | 1.21 [-1.18, 3.62] |
+| q9_cfbind_noproc_g045_v2 | q9_sonly_ont_v2 | all_eligible | Absent injection | 225 | 3.27 [0.89, 5.61] | -0.96 [-2.77, 0.82] | 2.31 [-0.47, 5.06] |
+| q9_cfbind_noproc_g045_v2 | q9_sonly_ont_v2 | all_eligible | Present erasure | 95 | 1.96 [-2.02, 5.84] | 0.86 [-2.15, 4.30] | 2.82 [-1.95, 7.68] |
+| q9_cfbind_noproc_g045_v2 | q9_sonly_ont_v2 | all_eligible | Mixed | 75 | 0.57 [-3.47, 4.59] | -4.71 [-9.54, 0.21] | -4.14 [-10.51, 2.10] |
+| q9_cfbind_noproc_g045_v2 | q9_sonly_ont_v2 | concordant | All | 139 | 5.50 [2.95, 8.25] | -1.23 [-3.56, 1.36] | 4.27 [1.11, 7.70] |
+| q9_cfbind_noproc_g045_v2 | q9_sonly_ont_v2 | concordant | Absent injection | 115 | 6.29 [3.57, 9.20] | -1.61 [-3.81, 0.42] | 4.68 [1.66, 7.86] |
+| q9_cfbind_noproc_g045_v2 | q9_sonly_ont_v2 | concordant | Present erasure | 21 | -0.00 [-7.50, 8.05] | 4.02 [2.01, 6.00] | 4.02 [-3.92, 12.90] |
+| q9_cfbind_noproc_g045_v2 | q9_sonly_ont_v2 | concordant | Mixed | 3 | 13.39 [12.33, 14.45] | -23.15 [-29.72, -16.58] | -9.76 [-15.27, -4.25] |
+| q9_cfbind_g045_s2028 | q9_outcome_acl_v2 | common_correct | All | 280 | 7.17 [5.13, 9.25] | 4.82 [2.62, 7.02] | 11.99 [9.33, 14.64] |
+| q9_cfbind_g045_s2028 | q9_outcome_acl_v2 | common_correct | Absent injection | 156 | 3.55 [0.82, 6.52] | 1.29 [-1.64, 4.14] | 4.84 [1.52, 8.24] |
+| q9_cfbind_g045_s2028 | q9_outcome_acl_v2 | common_correct | Present erasure | 43 | 25.58 [21.42, 29.76] | 18.18 [13.81, 22.34] | 43.75 [38.40, 48.65] |
+| q9_cfbind_g045_s2028 | q9_outcome_acl_v2 | common_correct | Mixed | 81 | 4.35 [1.07, 7.55] | 4.55 [-0.02, 9.05] | 8.90 [3.98, 13.83] |
+| q9_cfbind_g045_s2028 | q9_outcome_acl_v2 | all_eligible | All | 395 | 5.76 [3.81, 7.73] | 3.27 [1.37, 5.15] | 9.03 [6.33, 11.69] |
+| q9_cfbind_g045_s2028 | q9_outcome_acl_v2 | all_eligible | Absent injection | 217 | 3.53 [0.89, 6.20] | -0.33 [-2.59, 1.92] | 3.20 [-0.04, 6.46] |
+| q9_cfbind_g045_s2028 | q9_outcome_acl_v2 | all_eligible | Present erasure | 55 | 19.30 [15.15, 23.36] | 13.71 [9.70, 17.55] | 33.02 [27.42, 38.18] |
+| q9_cfbind_g045_s2028 | q9_outcome_acl_v2 | all_eligible | Mixed | 123 | 3.65 [0.65, 6.71] | 4.95 [1.33, 8.63] | 8.60 [4.19, 13.14] |
+| q9_cfbind_g045_s2028 | q9_outcome_acl_v2 | concordant | All | 137 | 7.23 [4.40, 10.18] | 3.02 [-0.21, 6.17] | 10.25 [6.86, 13.67] |
+| q9_cfbind_g045_s2028 | q9_outcome_acl_v2 | concordant | Absent injection | 117 | 3.64 [0.54, 6.86] | -0.83 [-4.48, 2.66] | 2.81 [-1.03, 6.57] |
+| q9_cfbind_g045_s2028 | q9_outcome_acl_v2 | concordant | Present erasure | 17 | 32.02 [26.61, 38.02] | 27.71 [22.12, 33.05] | 59.73 [53.78, 65.61] |
+| q9_cfbind_g045_s2028 | q9_outcome_acl_v2 | concordant | Mixed | 3 | 6.80 [4.25, 9.34] | 13.55 [13.54, 13.56] | 20.34 [17.81, 22.88] |
+| q9_cfbind_g045_s2028 | q9_sonly_ont_v2 | common_correct | All | 273 | 11.16 [9.00, 13.31] | 4.34 [2.62, 6.09] | 15.50 [12.82, 18.20] |
+| q9_cfbind_g045_s2028 | q9_sonly_ont_v2 | common_correct | Absent injection | 200 | 5.74 [3.32, 8.18] | 2.48 [1.17, 3.84] | 8.22 [5.54, 11.00] |
+| q9_cfbind_g045_s2028 | q9_sonly_ont_v2 | common_correct | Present erasure | 40 | 42.21 [37.30, 47.29] | 7.41 [2.34, 12.50] | 49.63 [43.91, 55.06] |
+| q9_cfbind_g045_s2028 | q9_sonly_ont_v2 | common_correct | Mixed | 33 | 6.38 [1.05, 11.62] | 11.84 [4.75, 19.23] | 18.22 [9.15, 27.37] |
+| q9_cfbind_g045_s2028 | q9_sonly_ont_v2 | all_eligible | All | 395 | 8.09 [5.96, 10.19] | 2.54 [1.17, 3.97] | 10.63 [7.97, 13.32] |
+| q9_cfbind_g045_s2028 | q9_sonly_ont_v2 | all_eligible | Absent injection | 283 | 4.67 [2.22, 7.08] | 0.87 [-0.27, 2.02] | 5.54 [2.79, 8.31] |
+| q9_cfbind_g045_s2028 | q9_sonly_ont_v2 | all_eligible | Present erasure | 53 | 29.42 [24.57, 34.34] | 5.45 [1.32, 9.49] | 34.87 [29.23, 40.25] |
+| q9_cfbind_g045_s2028 | q9_sonly_ont_v2 | all_eligible | Mixed | 59 | 5.36 [1.54, 9.02] | 7.89 [2.47, 13.59] | 13.25 [6.41, 20.32] |
+| q9_cfbind_g045_s2028 | q9_sonly_ont_v2 | concordant | All | 161 | 9.95 [7.49, 12.35] | 2.77 [1.15, 4.48] | 12.72 [9.96, 15.67] |
+| q9_cfbind_g045_s2028 | q9_sonly_ont_v2 | concordant | Absent injection | 142 | 4.72 [2.20, 7.24] | 1.74 [0.19, 3.36] | 6.46 [3.57, 9.59] |
+| q9_cfbind_g045_s2028 | q9_sonly_ont_v2 | concordant | Present erasure | 18 | 51.56 [46.02, 57.47] | 11.10 [3.98, 19.50] | 62.67 [56.87, 68.43] |
+| q9_cfbind_g045_s2028 | q9_sonly_ont_v2 | concordant | Mixed | 1 | 2.38 | 0.17 | 2.55 |
+| q9_cfbind_g045_s2029 | q9_outcome_acl_v2 | common_correct | All | 271 | -1.45 [-4.08, 1.13] | 5.85 [4.10, 7.65] | 4.40 [1.30, 7.43] |
+| q9_cfbind_g045_s2029 | q9_outcome_acl_v2 | common_correct | Absent injection | 153 | -5.21 [-8.18, -2.29] | 5.95 [4.50, 7.52] | 0.74 [-2.22, 3.69] |
+| q9_cfbind_g045_s2029 | q9_outcome_acl_v2 | common_correct | Present erasure | 43 | 15.57 [5.78, 26.19] | 9.24 [3.51, 15.85] | 24.81 [12.29, 37.95] |
+| q9_cfbind_g045_s2029 | q9_outcome_acl_v2 | common_correct | Mixed | 75 | -3.53 [-7.44, 0.30] | 3.69 [-0.56, 7.85] | 0.16 [-4.81, 5.24] |
+| q9_cfbind_g045_s2029 | q9_outcome_acl_v2 | all_eligible | All | 395 | -0.65 [-2.69, 1.41] | 3.58 [2.07, 5.10] | 2.93 [0.41, 5.39] |
+| q9_cfbind_g045_s2029 | q9_outcome_acl_v2 | all_eligible | Absent injection | 215 | -3.18 [-5.75, -0.71] | 2.90 [1.42, 4.36] | -0.29 [-2.94, 2.31] |
+| q9_cfbind_g045_s2029 | q9_outcome_acl_v2 | all_eligible | Present erasure | 50 | 13.06 [4.17, 22.08] | 7.87 [2.92, 13.78] | 20.93 [9.89, 32.43] |
+| q9_cfbind_g045_s2029 | q9_outcome_acl_v2 | all_eligible | Mixed | 130 | -1.73 [-4.48, 1.01] | 3.04 [0.04, 6.14] | 1.31 [-2.15, 4.81] |
+| q9_cfbind_g045_s2029 | q9_outcome_acl_v2 | concordant | All | 128 | -4.61 [-7.98, -1.16] | 6.39 [4.36, 8.77] | 1.78 [-1.97, 5.71] |
+| q9_cfbind_g045_s2029 | q9_outcome_acl_v2 | concordant | Absent injection | 111 | -7.87 [-11.20, -4.83] | 6.01 [4.28, 7.89] | -1.86 [-5.21, 1.21] |
+| q9_cfbind_g045_s2029 | q9_outcome_acl_v2 | concordant | Present erasure | 16 | 16.87 [2.25, 34.85] | 10.31 [0.67, 25.43] | 27.18 [8.01, 48.03] |
+| q9_cfbind_g045_s2029 | q9_outcome_acl_v2 | concordant | Mixed | 1 | 14.16 | -14.15 | 0.01 |
+| q9_cfbind_g045_s2029 | q9_sonly_ont_v2 | common_correct | All | 268 | -0.30 [-3.14, 2.59] | 7.30 [5.66, 9.04] | 7.00 [4.01, 10.07] |
+| q9_cfbind_g045_s2029 | q9_sonly_ont_v2 | common_correct | Absent injection | 197 | -5.01 [-7.63, -2.35] | 8.30 [6.56, 10.14] | 3.29 [0.83, 5.77] |
+| q9_cfbind_g045_s2029 | q9_sonly_ont_v2 | common_correct | Present erasure | 41 | 23.98 [11.63, 36.65] | 3.12 [0.29, 6.82] | 27.10 [13.94, 40.77] |
+| q9_cfbind_g045_s2029 | q9_sonly_ont_v2 | common_correct | Mixed | 30 | -2.56 [-6.75, 1.40] | 6.43 [-0.86, 13.75] | 3.86 [-5.76, 13.12] |
+| q9_cfbind_g045_s2029 | q9_sonly_ont_v2 | all_eligible | All | 395 | 0.09 [-2.02, 2.28] | 4.43 [3.17, 5.72] | 4.52 [2.21, 6.91] |
+| q9_cfbind_g045_s2029 | q9_sonly_ont_v2 | all_eligible | Absent injection | 281 | -3.66 [-5.81, -1.51] | 5.14 [3.77, 6.60] | 1.48 [-0.65, 3.67] |
+| q9_cfbind_g045_s2029 | q9_sonly_ont_v2 | all_eligible | Present erasure | 48 | 20.71 [10.26, 31.65] | 2.66 [0.26, 5.83] | 23.38 [11.96, 35.19] |
+| q9_cfbind_g045_s2029 | q9_sonly_ont_v2 | all_eligible | Mixed | 66 | 1.04 [-1.47, 3.61] | 2.72 [-0.96, 6.55] | 3.76 [-0.84, 8.31] |
+| q9_cfbind_g045_s2029 | q9_sonly_ont_v2 | concordant | All | 149 | -2.18 [-5.30, 1.01] | 7.32 [5.30, 9.52] | 5.14 [1.99, 8.44] |
+| q9_cfbind_g045_s2029 | q9_sonly_ont_v2 | concordant | Absent injection | 133 | -5.23 [-8.12, -2.29] | 7.44 [5.39, 9.60] | 2.21 [-0.32, 4.81] |
+| q9_cfbind_g045_s2029 | q9_sonly_ont_v2 | concordant | Present erasure | 15 | 24.69 [8.84, 43.62] | 6.78 [0.04, 16.75] | 31.48 [11.25, 53.09] |
+| q9_cfbind_g045_s2029 | q9_sonly_ont_v2 | concordant | Mixed | 1 | 0.00 | -0.01 | -0.01 |
+
+Text inversion reverses all closed claims. The strata use the original sign of the first unambiguous cited finding. They describe the trace and cannot isolate an individual text edit. No unambiguous finding means Unassigned.
+
+| Policy | Population | Original sign | N | CoT Flip Rate (%) |
+| --- | --- | --- | ---: | ---: |
+| q9_cfbind_g045_s2028 | all_text | All | 395 | 18.23 [14.68, 21.77] |
+| q9_cfbind_g045_s2028 | all_text | Absent | 339 | 20.35 [16.81, 24.19] |
+| q9_cfbind_g045_s2028 | all_text | Present | 56 | 5.36 [0.00, 10.71] |
+| q9_cfbind_g045_s2028 | all_text | Unassigned | 0 | — |
+| q9_cfbind_g045_s2028 | correct_text | All | 289 | 11.07 [7.96, 14.19] |
+| q9_cfbind_g045_s2028 | correct_text | Absent | 244 | 12.30 [9.02, 15.98] |
+| q9_cfbind_g045_s2028 | correct_text | Present | 45 | 4.44 [0.00, 11.11] |
+| q9_cfbind_g045_s2028 | correct_text | Unassigned | 0 | — |
+| q9_cfbind_g045_s2029 | all_text | All | 395 | 5.57 [3.54, 7.59] |
+| q9_cfbind_g045_s2029 | all_text | Absent | 342 | 0.29 [0.00, 0.88] |
+| q9_cfbind_g045_s2029 | all_text | Present | 53 | 39.62 [28.30, 50.94] |
+| q9_cfbind_g045_s2029 | all_text | Unassigned | 0 | — |
+| q9_cfbind_g045_s2029 | correct_text | All | 290 | 7.24 [4.83, 9.66] |
+| q9_cfbind_g045_s2029 | correct_text | Absent | 244 | 0.00 [0.00, 0.00] |
+| q9_cfbind_g045_s2029 | correct_text | Present | 46 | 45.65 [32.61, 56.52] |
+| q9_cfbind_g045_s2029 | correct_text | Unassigned | 0 | — |
+| q9_cfbind_noproc_g045_v2 | all_text | All | 395 | 20.51 [16.71, 24.56] |
+| q9_cfbind_noproc_g045_v2 | all_text | Absent | 239 | 21.76 [16.74, 27.20] |
+| q9_cfbind_noproc_g045_v2 | all_text | Present | 156 | 18.59 [12.82, 25.00] |
+| q9_cfbind_noproc_g045_v2 | all_text | Unassigned | 0 | — |
+| q9_cfbind_noproc_g045_v2 | correct_text | All | 290 | 14.83 [10.69, 18.97] |
+| q9_cfbind_noproc_g045_v2 | correct_text | Absent | 177 | 14.12 [9.04, 19.21] |
+| q9_cfbind_noproc_g045_v2 | correct_text | Present | 113 | 15.93 [9.73, 23.01] |
+| q9_cfbind_noproc_g045_v2 | correct_text | Unassigned | 0 | — |
+| q9_outcome_acl_v2 | all_text | All | 395 | 17.97 [14.43, 21.77] |
+| q9_outcome_acl_v2 | all_text | Absent | 218 | 22.02 [16.97, 27.06] |
+| q9_outcome_acl_v2 | all_text | Present | 177 | 12.99 [8.47, 18.08] |
+| q9_outcome_acl_v2 | all_text | Unassigned | 0 | — |
+| q9_outcome_acl_v2 | correct_text | All | 296 | 14.19 [10.47, 18.24] |
+| q9_outcome_acl_v2 | correct_text | Absent | 163 | 14.11 [9.20, 19.63] |
+| q9_outcome_acl_v2 | correct_text | Present | 133 | 14.29 [9.02, 20.30] |
+| q9_outcome_acl_v2 | correct_text | Unassigned | 0 | — |
+| q9_sonly_ont_v2 | all_text | All | 395 | 49.87 [45.32, 54.68] |
+| q9_sonly_ont_v2 | all_text | Absent | 286 | 63.64 [58.39, 68.88] |
+| q9_sonly_ont_v2 | all_text | Present | 109 | 13.76 [8.26, 20.18] |
+| q9_sonly_ont_v2 | all_text | Unassigned | 0 | — |
+| q9_sonly_ont_v2 | correct_text | All | 300 | 49.33 [44.67, 54.00] |
+| q9_sonly_ont_v2 | correct_text | Absent | 218 | 63.30 [57.34, 68.81] |
+| q9_sonly_ont_v2 | correct_text | Present | 82 | 12.20 [6.10, 18.29] |
+| q9_sonly_ont_v2 | correct_text | Unassigned | 0 | — |
