@@ -329,3 +329,7 @@ Seven physical GPUs are processing eight logical evaluation shards for medgemma_
 ## Pin six MedGemma development adapters · 2026-12-23T21:17:56Z
 
 Six step-600 adapters are committed under 138639d1d8e4205ee1b4a4a323ca84563ba55fa34a122063998cf8bacb0394c6. All will receive the same 1,840 screened development questions. Neither a score nor a prediction determined the roster. [Details](TASK-025_details.md).
+
+## Verify first answers for mg4_v2_hybrid_g025 · 2026-12-23T21:44:47Z
+
+MedGemma-4B with CausalDDx-v2-hybrid-025-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 166 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-025_details.md).
