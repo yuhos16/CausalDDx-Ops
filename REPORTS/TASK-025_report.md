@@ -305,3 +305,7 @@ Across all 329 updates completed by the stopped MedGemma 0.075 arm, findings acc
 ## mg4_v2_hybrid_g025 step=400 elapsed=2.849h · 2026-12-23T19:50:41Z
 
 Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 75.07%, with 2 invalid traces and 0 at the token limit. The ranks generated 6,288,229 tokens. Mean update time was 25.22 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## mg4_v2_hybrid_g025 step=468 elapsed=3.329h · 2026-12-23T20:19:29Z
+
+Verified 468 optimizer updates and 119,808 sampled responses. Mean training accuracy was 74.91%, with 2 invalid traces and 0 at the token limit. The ranks generated 7,363,354 tokens. Mean update time was 25.24 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-025_details.md).
