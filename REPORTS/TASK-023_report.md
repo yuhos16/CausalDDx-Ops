@@ -185,3 +185,7 @@ Controller action requested for TASK-024 row 11. The supplied digest for mg4_son
 ## Verify the transfer inventory and queue TASK-024 behind TASK-023 · 2026-12-23T07:13:06Z
 
 The detached supervisor has queued TASK-024 after TASK-023. It will use 62,240 prior raw first answers and issue 138,408 new generations, including 6,314 structured VQA-RAD diagnostics. The disputed MedGemma S-Only control runs last and remains blocked pending the row 11 correction. No transfer inference has started. [Details](TASK-023_details.md).
+
+## mg4_cfbind_obs_noproc_g015_v3 step=374 elapsed=2.094h · 2026-12-23T07:25:21Z
+
+Verified 374 optimizer updates and 95,744 sampled responses. Mean training accuracy was 76.15%, with 7 invalid traces and 0 at the token limit. The ranks generated 5,754,470 tokens. Mean update time was 19.61 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-023_details.md).

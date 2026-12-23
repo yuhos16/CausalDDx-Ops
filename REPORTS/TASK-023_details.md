@@ -114,3 +114,13 @@ The detached supervisor has queued TASK-024 after TASK-023. It will use 62,240 p
 All 6,101 new inputs, 128 archived rank files, four model layouts, and the 65 frozen paper files and writing guidelines passed offline verification. The exact allocation dry run covered 82 new cells and 16 archive cells. A temporary counting fixture served only to exercise the plan reader. The real GPU overlap screen will run when TASK-023 closes. No evaluation predictions or estimates were created.
 
 The isolated comparison and transition suite passed all 116 tests. The ACL regression suite passed 1,910 tests. Each of the three other configurations passed 1,909 with one skip. Each backbone has five fixed paired contrasts, including both process-only controls against their own locked endpoints. Approval checks exclude the early step-3 adapter. The staged code remains outside the active checkout until the prior study finishes.
+
+## mg4_cfbind_obs_noproc_g015_v3 step=374 elapsed=2.094h · 2026-12-23T07:25:21Z
+
+Verified 374 optimizer updates and 95,744 sampled responses. Mean training accuracy was 76.15%, with 7 invalid traces and 0 at the token limit. The ranks generated 5,754,470 tokens. Mean update time was 19.61 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 6bcf9d90f27225d6d56950a0d14e78d6e7ad951a3354603cf0df6e55bbaa7358. Adapter e5f43ea4a802332b3de70f8e3c2ab760af2910874f708710f94f1dd6116eec0d. Snapshot 08728068f225c3c375a482d85bb7bb312a0d14103ab48e4a52b2724579a9d0be across 17 files. Audit 2351e175ad3fe91cea11b67e431d159951128e5770ec6d64b42999d7eef437b9. Signed rank receipts 7ab3d9bc6964538ba4aebd7300cf88f11edb7fd77a391b3d2b6d3ad22f05dfdb.
+
+The independent receipt calculation verified 160,277 directed observations, 94 repeated observations, 0 attenuated responses and 39,904 cited and placebo comparisons. Positive unscaled contrasts occurred on 6,141 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.355614, mean placebo minus cited log probability 0.106565, active fraction 0.928180, and mean squared placebo drift 0.907884. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 39,904 eligible pairs used the direct prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
