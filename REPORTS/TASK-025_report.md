@@ -361,3 +361,7 @@ Verified 200 optimizer updates and 51,200 sampled responses. Mean training accur
 ## Measure answer boundary effects in Qwen full-domain training · 2026-12-23T23:04:56Z
 
 On the first 200 Qwen v2 updates, 8,560 of 36,884 eligible pairs had a different token path under the legacy split encoding. All revised pairs used the joint encoding. Of 17,744 finding pairs, 334 assigned at least 0.999 to the training answer under all three inputs. These measurements leave the registered inference protocols unchanged. [Details](TASK-025_details.md).
+
+## q9_v2_direct_g045 step=279 elapsed=1.763h · 2026-12-23T23:31:46Z
+
+Verified 279 optimizer updates and 71,424 sampled responses. Mean training accuracy was 79.81%, with 2 invalid traces and 0 at the token limit. The ranks generated 4,261,493 tokens. Mean update time was 21.94 seconds. Highest policy allocation was 42.59 GiB. Status RUNNING. [Details](TASK-025_details.md).

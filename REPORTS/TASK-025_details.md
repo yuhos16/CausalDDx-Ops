@@ -2082,3 +2082,20 @@ The legacy arms encode the opening tag and label separately. The three amended a
 | q9_v2_direct_g045 | IU-Xray/finding | 3,169 | 2,726 | 43 | 0 | 0 | 435 | 38 | 0 | 3.185% |
 
 Code dc6a7ac27ee94560ceebb93e9e1fdfe31fa687ad. Training audit f7599b98754155f6d747971dd53eb52851feb68c001452dbf7d26c1128b67fc2. Ordered prompt digest e6c78f4831c0c844510de53eaf08e63574a52612a30fd319b16d74bb0b4661c2. MedGemma receipt a4d0cc3b9132aa8eafddb8e3061c469f7eeedc173321a9308d370be88e51f47b. Qwen receipt 5387460cc446f407cd459e98da6e151517c787695c40169447c7d16e2809f6c3. A second guarded pass reproduced both files byte for byte.
+
+## q9_v2_direct_g045 step=279 elapsed=1.763h · 2026-12-23T23:31:46Z
+
+Verified 279 optimizer updates and 71,424 sampled responses. Mean training accuracy was 79.81%, with 2 invalid traces and 0 at the token limit. The ranks generated 4,261,493 tokens. Mean update time was 21.94 seconds. Highest policy allocation was 42.59 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 768465b01c9bc66a9871f8fd6ced9974c9689b1abec49f041cc059fe50706502. Adapter 6ba9baee300ab060c3d07ead37131d5a9067437cc8af148c9a220fce8a453440. Snapshot 770ed2ba5ab3d3cfdd6c69b751fc1020d8ba4c1b3c3dea38e9a35b6de8640ba4 across 17 files. Audit 289c1c2c96670ebb9853b2b6c6eca9a86e0cdeca596c2ba384a2bf0d9acb8067. Signed rank receipts c2d973099b1f3ac9dc74548979277083258631785023a1e4bc4f3bd94c3fce16.
+
+The independent receipt calculation verified 115,751 directed observations, 15 repeated observations, 3,266 attenuated responses and 51,938 cited and placebo comparisons. Positive unscaled contrasts occurred on 43,087 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.234558, mean placebo minus cited log probability 1.671264, active fraction 0.434458, and mean squared placebo drift 0.295521. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. We verified 0 observation-conditioned and 51,938 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 0.0116153. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 20382 |
+| Derm7pt | 14370 |
+| SkinCon | 12753 |
+| IU-Xray | 4433 |
