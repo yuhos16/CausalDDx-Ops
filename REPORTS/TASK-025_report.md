@@ -169,3 +169,7 @@ Verified 466 optimizer updates and 119,296 sampled responses. Mean training accu
 ## mg4_v2_obs_g045 step=531 elapsed=3.816h · 2026-12-23T13:30:35Z
 
 Verified 531 optimizer updates and 135,936 sampled responses. Mean training accuracy was 74.41%, with 10 invalid traces and 0 at the token limit. The ranks generated 8,346,277 tokens. Mean update time was 25.56 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## mg4_v2_obs_g045 step=597 elapsed=4.292h · 2026-12-23T13:59:09Z
+
+Verified 597 optimizer updates and 152,832 sampled responses. Mean training accuracy was 74.60%, with 11 invalid traces and 0 at the token limit. The ranks generated 9,388,028 tokens. Mean update time was 25.60 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-025_details.md).
