@@ -106,3 +106,22 @@ A rendezvous conflict during the Qwen clinical pass left one GPU waiting for the
 ## mg4_cfbind_obs_noproc_g015_v3 step=92 elapsed=0.547h · 2026-12-23T05:52:30Z
 
 Verified 92 optimizer updates and 23,552 sampled responses. Mean training accuracy was 74.07%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,425,543 tokens. Mean update time was 19.35 seconds. Highest policy allocation was 32.15 GiB. Status RUNNING. [Details](TASK-023_details.md).
+
+## Runtime checkpoint · 2026-12-23T05:56:20Z
+
+Active job mg4_cfbind_obs_noproc_g015_v3, last verified step 92. Supervisor {'pid': 369201, 'alive': True}, idle guard PID 22760 (dormant), sampler {'pid': 3810, 'alive': True}. The guard polls every 15 seconds and yields to the real-job lock. The requested idle target is 50–70%. Keepalive periods are logged in outputs/d7_dec21_idle*.log and are excluded from claims of experimental throughput.
+
+One-second hardware observations over up to one hour ending at this checkpoint include startup and idle periods. Gaps over three seconds are excluded. Short windows do not certify the hour target.
+
+| Device | Covered s | Mean utilization % | Longest continuous <70% in s |
+| --- | ---: | ---: | ---: |
+| 0 | 3599.6 | 40.87 | 162.2 |
+| 1 | 3599.6 | 41.99 | 202.2 |
+| 2 | 3599.6 | 41.83 | 163.2 |
+| 3 | 3599.6 | 41.38 | 208.3 |
+| 4 | 3599.6 | 74.66 | 138.2 |
+| 5 | 3599.6 | 76.18 | 191.3 |
+| 6 | 3599.6 | 76.15 | 137.2 |
+| 7 | 3599.6 | 76.83 | 216.3 |
+
+A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {'pid': 392291, 'alive': False, 'module': 'A2', 'status': ['COMPLETED', 'COMPLETED']}. Ledger through 2026-12-23T07:14:55.122451+08:00 has 42,418 settlements across modules, CNY 188.48080260 settled and CNY 31.94880000 reserved. No peak admissions. A2 Part 1 COMPLETED, Part 2 COMPLETED. A2 admissions 19,890, settled CNY 91.80350566, reserved CNY 0.00000000. No clinical rows are inferred from partial results. Live training log through step 105. Only audited snapshots are eligible for resume. A5 admitted 3,760/3,760 cases, including any unsettled requests. Full independent replay covers 3,760 cases. A5 settlements total CNY 18.22272350.
