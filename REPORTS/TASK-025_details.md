@@ -1466,3 +1466,20 @@ Preserve all raw samples and include their original bytes in the source-window d
 The recorded training window lasted 4,968.0 seconds. The least coverage among the seven cards was 4967.290 seconds. An independent computation from raw timestamps and levels reproduced all fourteen per-device means across the two streams. The physical counter audit changes no training parameters or evaluation data.
 
 Excluded line SHA-256 bd3e7f10fa3de627958407ad2ac62eb9ec89bd9be073f08f17e57ee010eb0506. Audit SHA-256 f67e3bcf14908b208c603eb60afd5b2d57914f7bbb2807d07f67922c0c816358. One-second and ten-second source windows bdabbbd1df516c2c4dd9f0636cfde586f1ae2ab5463f1f1d8545da390ea3a19c and 5a55222eb12f42cb89b81faf87234c7ec99c30faeeed5b1a976f9555cf5ac9ad.
+
+## mg4_v2_hybrid_g025 step=268 elapsed=1.903h · 2026-12-23T18:53:51Z
+
+Verified 268 optimizer updates and 68,608 sampled responses. Mean training accuracy was 74.56%, with 2 invalid traces and 0 at the token limit. The ranks generated 4,202,985 tokens. Mean update time was 25.01 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 339ff1badf51c5ef20838f3108a6e5fcf239e2cc462254c18f03f467ac58e275. Adapter c482f8d6268192af62851d6f3b85f701d12674b1a7c818ce037454b651991663. Snapshot c3f65de95a80f0728bb3a8cf468263284a5c118391f97feff8ecf33abdcaa3aa across 17 files. Audit 3e7ad339ef6d2974685b12b0750b0607146278c730979892ddba439764d86595. Signed rank receipts b51050ab36e46bec9cf78ba209647dc564c7236534da3f7c7afa8a22343239c7.
+
+The independent receipt calculation verified 116,403 directed observations, 51 repeated observations, 5,975 attenuated responses and 47,165 cited and placebo comparisons. Positive unscaled contrasts occurred on 22,959 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.427099, mean placebo minus cited log probability 1.174528, active fraction 0.757085, and mean squared placebo drift 4.409662. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. We verified 24,118 observation-conditioned and 23,047 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 0.0276934. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 19348 |
+| Derm7pt | 11510 |
+| SkinCon | 12112 |
+| IU-Xray | 4195 |
