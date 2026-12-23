@@ -20,3 +20,20 @@ The 41 focused tests verify zero additional process gradient in the first cell, 
 ## Start mg4_cfbind_obs_noproc_g015_v3 · 2026-12-23T05:18:50Z
 
 The 70-hour guard registered mg4_cfbind_obs_noproc_g015_v3 at 2026-12-23T05:18:48.725553+00:00 with registered training source 06207379d448db674a2a3d3cd6af6e1a89a29c6d. The launch revision is 06207379d448db674a2a3d3cd6af6e1a89a29c6d. Four asynchronous rollout workers and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.0, flip coefficient 0.0 and binding coefficient 0.015. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d.
+
+## Flag the Qwen sign reversal for Phase I reporting · 2026-12-23T05:19:22Z
+
+The [Qwen replications](TASK-022_report.md) do not support a consistent benefit for Absent Injection. The estimated Visual ΔP relative to the fixed Outcome reference is positive in 2027 and 2028 and negative in 2029. Present Erasure is positive in all three runs. Please report this sign reversal alongside the three-seed summary. MedGemma follows the locked schedule.
+
+### Qwen Visual ΔP relative to Outcome
+
+The table gives percentage points on each pair's common-correct subset. Each entry gives the estimate, the paired 95% interval and sample size. The intervals describe variation within a seed. Each comparison reuses the same Outcome reference and the eligible examples can differ across runs.
+
+| Seed | All | Absent Injection | Present Erasure |
+| --- | --- | --- | --- |
+| 2027 | +14.28 [+12.04, +16.50] (n=264) | +16.06 [+13.15, +18.91] (n=150) | +17.06 [+12.25, +21.66] (n=54) |
+| 2028 | +7.17 [+5.13, +9.25] (n=280) | +3.55 [+0.82, +6.52] (n=156) | +25.58 [+21.42, +29.76] (n=43) |
+| 2029 | -1.45 [-4.08, +1.13] (n=271) | -5.21 [-8.18, -2.29] (n=153) | +15.57 [+5.78, +26.19] (n=43) |
+| Mean ± sample SD | +6.67 ± 7.88 | +4.80 ± 10.69 | +19.40 ± 5.40 |
+
+The three-seed summary weights each run equally. This is retrospective reporting on previously reviewed panels. Blind judging covers the locked 2027 adapters only. The result changes no model choice, threshold, run allocation or judging request.
