@@ -1529,3 +1529,20 @@ A format failure can still contain the correct answer or an eligible citation. T
 | SkinCon/finding/present | 5288 | 0 | 26 | 0 | 0 |
 
 No response reached the token limit. Label counts and task mix affect these rates. The three training recipes differ on multiple dimensions, the responses in a group are dependent and this is a single seed. These observations do not isolate a cause, measure clinical accuracy or guide model selection. The stopped policy was read only from training logs. The two guarded passes agreed on SHA-256 393ccdeee554bef90501c48e67bd049288945da049aaf14dbddac2e6595c28da. Prompt-order digest 8060e15113e73677174e20130b67c556ff2e63182b5549c135a8eae6207e09b6.
+
+## mg4_v2_hybrid_g025 step=400 elapsed=2.849h · 2026-12-23T19:50:41Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 75.07%, with 2 invalid traces and 0 at the token limit. The ranks generated 6,288,229 tokens. Mean update time was 25.22 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. Adapter e850021680cce71e417e8f59462927a406b588b0cf5ef8ae2229f960141c9ce8. Snapshot 24a8ac27ebde576eb5acbec3a70538002d30a821c76ce2ae7bd3d56787c2680e across 17 files. Audit b5e669e1d540ecaadd83c6e8ae17d332ebf042cb1984e5d3a2ea7c24ef589c11. Signed rank receipts 41559bfe6e8c9d554708ad1b3743ad48e7b9b595236ee41b8c607cf218028f12.
+
+The independent receipt calculation verified 173,723 directed observations, 80 repeated observations, 8,067 attenuated responses and 71,624 cited and placebo comparisons. Positive unscaled contrasts occurred on 33,102 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.424386, mean placebo minus cited log probability 1.545542, active fraction 0.756113, and mean squared placebo drift 6.414195. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. We verified 37,116 observation-conditioned and 34,508 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 0.0653702. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 29660 |
+| Derm7pt | 17619 |
+| SkinCon | 18069 |
+| IU-Xray | 6276 |
