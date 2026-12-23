@@ -160,3 +160,13 @@ FEEDBACK/029 supersedes the second and third MedGemma seeds before launch. The 2
 TASK-025 now takes priority. The prespecified sequence is MedGemma Obs 0.045 and 0.075, followed by Qwen Direct 0.045 and 0.030. Only this study may use the expanded Derm1M placebo pool and the wider bounded loss. The new doses and reader settings are hypotheses. Actual activation, absent and present effects, missing observations and non-improvements will all be reported. No external supervision or additional API call is authorized.
 
 Keep the two Phase I checkpoints as frozen retrospective references. The controller has seen earlier test results. The next table uses the same cohorts and cannot support an untouched confirmatory claim. No test result drives selection, early stopping, threshold fitting or calibration. Any operating point estimated from a test ROC is descriptive and cannot establish clinical safety or the number of biopsies avoided.
+
+## mg4_cfbind_obs_noproc_g015_v3 step=573 elapsed=3.189h · 2026-12-23T08:31:10Z
+
+Verified 573 optimizer updates and 146,688 sampled responses. Mean training accuracy was 76.82%, with 10 invalid traces and 1 at the token limit. The ranks generated 8,777,012 tokens. Mean update time was 19.67 seconds. Highest policy allocation was 32.64 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 0de8a28b195e3f8ffb4d9538b3bcfbf61c4ff5d61e971e58d929e1dd4da1c7a5. Adapter d6e609e68bb3cb07cc8132eb555ddb7a59433972cc79a0004325c0032ef120a4. Snapshot 77964edb145df8b5b25a602d08f5c6883200aa1d0a18edef7789b320fcee31bf across 17 files. Audit c32ea8bd6b708934e9405fa8a97159281df24dd204fbaef2ba5d23d8151eefd0. Signed rank receipts 1f70a9179eb9871fafc1c456ecb332ad5bdcffdeb680720980fd278670340d69.
+
+The independent receipt calculation verified 243,429 directed observations, 137 repeated observations, 0 attenuated responses and 61,722 cited and placebo comparisons. Positive unscaled contrasts occurred on 8,023 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.360585, mean placebo minus cited log probability 0.092006, active fraction 0.929234, and mean squared placebo drift 1.441693. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 61,722 eligible pairs used the direct prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.

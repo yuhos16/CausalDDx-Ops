@@ -243,3 +243,7 @@ At the 16:00 CST milestone, the two canonical seed-2027 step-600 adapters matche
 ## Apply FEEDBACK/029 and queue the four v2 runs after factorial forensics · 2026-12-23T08:30:38Z
 
 FEEDBACK/029 supersedes the second and third MedGemma seeds before launch. The 2027 factorial run will finish all 600 updates, the seven panels, paired comparisons, prefix verification and polarity-sliced forensics. The detached supervisor has withdrawn the transfer queue. TASK-024 is paused until new endpoints are released. The step-600 MedGemma S-Only correction is registered. [Details](TASK-023_details.md).
+
+## mg4_cfbind_obs_noproc_g015_v3 step=573 elapsed=3.189h · 2026-12-23T08:31:10Z
+
+Verified 573 optimizer updates and 146,688 sampled responses. Mean training accuracy was 76.82%, with 10 invalid traces and 1 at the token limit. The ranks generated 8,777,012 tokens. Mean update time was 19.67 seconds. Highest policy allocation was 32.64 GiB. Status RUNNING. [Details](TASK-023_details.md).
