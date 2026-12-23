@@ -177,3 +177,7 @@ Unregistered task files under review. 024_phase2_locked_cross_specialty_transfer
 ## mg4_cfbind_obs_noproc_g015_v3 step=287 elapsed=1.618h · 2026-12-23T06:57:15Z
 
 Verified 287 optimizer updates and 73,472 sampled responses. Mean training accuracy was 75.82%, with 6 invalid traces and 0 at the token limit. The ranks generated 4,429,148 tokens. Mean update time was 19.60 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-023_details.md).
+
+## TASK-024 row 11 needs a controller correction before MedGemma S-Only inference · 2026-12-23T06:57:59Z
+
+Controller action requested for TASK-024 row 11. The supplied digest for mg4_sonly_ont_v2 matches step 3 exactly. The TASK-019 clinical endpoint and TASK-020, TASK-021 and TASK-023 controls use step 600. Please confirm the step-600 digest in a FEEDBACK correction before inference for this control. All nine other adapter digests matched. TASK-023 continues on schedule. [Details](TASK-023_details.md).

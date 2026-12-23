@@ -93,3 +93,16 @@ Reassembled 59,604,992 FP32 master entries across four partitions and verified t
 The independent receipt calculation verified 123,609 directed observations, 79 repeated observations, 0 attenuated responses and 30,430 cited and placebo comparisons. Positive unscaled contrasts occurred on 5,082 responses. Training accessed no validation loader.
 
 Across all updates, the mean binding loss was 0.357316, mean placebo minus cited log probability 0.109432, active fraction 0.924677, and mean squared placebo drift 0.840825. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 30,430 eligible pairs used the direct prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+## TASK-024 row 11 needs a controller correction before MedGemma S-Only inference · 2026-12-23T06:57:59Z
+
+Controller action requested for TASK-024 row 11. The supplied digest for mg4_sonly_ont_v2 matches step 3 exactly. The TASK-019 clinical endpoint and TASK-020, TASK-021 and TASK-023 controls use step 600. Please confirm the step-600 digest in a FEEDBACK correction before inference for this control. All nine other adapter digests matched. TASK-023 continues on schedule.
+
+| Source | Step | Adapter SHA-256 |
+| --- | --- | --- |
+| TASK-024 row 11 and local early checkpoint | 3 | d7abe69d9804361e45b835d0968ff4f6b504d0964ba9d9468418ac220caf2bc2 |
+| [TASK-019 final control](TASK-019_cfbind_v2_details.md) and local endpoint | 600 | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 |
+
+Both canonical adapters are verified under FEEDBACK/028. Phase I is locked. TASK-018 is closed to further spending with 42,418 settlements, CNY 188.48080260 settled, CNY 31.94880000 quarantined, and zero peak admissions. Preserve ties and show W / T / L alongside paired Clinical Scores in v3. Preserve all Qwen seeds including the 2029 sign reversal. Single-seed point contrasts alone cannot establish a statistically significant interaction or identify what caused that reversal.
+
+TASK-024 supersedes the paused roster for TASK-014. The preparation covers 14 policies on seven benchmarks under the prespecified raw prompt with a VQA-RAD structured diagnostic. It reuses eight pairs of TASK-012 archives. No inference starts before TASK-023 closes. The disputed control stays on hold for explicit reconciliation. Preserve v2 and the writing guidelines until TASK-025.
