@@ -193,3 +193,7 @@ On eight Derm7pt training cases under three MedGemma policies, cached versus ful
 ## Verify first answers for mg4_v2_obs_g045 · 2026-12-23T14:27:20Z
 
 MedGemma-4B with CausalDDx-v2-obs-045-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 25 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-025_details.md).
+
+## Prespecify the MedGemma C2 arithmetic sensitivity · 2026-12-23T14:27:38Z
+
+The training-only checks in 17be778 motivate an additional numerical sensitivity analysis. The registered BF16 C2 results remain primary. Fix the secondary calculation to all eight MedGemma policies and all 4,051 original C2 requests per policy, for 32,408 scores plus the same eligible Derm7pt edits. DDI V–VI stays a nested subgroup. Neither precision can determine a training choice, model ranking, operating threshold for deployment or calibration step. [Details](TASK-025_details.md).
