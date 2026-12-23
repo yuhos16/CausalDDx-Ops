@@ -278,3 +278,7 @@ All eight evaluation ranks are launching for medgemma_4b at the 600-update endpo
 ## Resume the 600-step clinical evaluation on seven GPUs · 2026-12-23T08:55:57Z
 
 The restarted node exposes seven RTX 4090 cards with 49,140 MiB each. The preflight found no residual CUDA or zombie processes. The last training endpoint is complete. The adapter, 476 tensors, four ZeRO optimizer shards and four RNG archives passed the registered step-600 audit. Evaluation resumed from 5,590 unique first answers and will verify each saved file prefix before scoring. The worker pool schedules the original eight logical shards across seven physical devices. No train step was repeated and no partial scores entered the ledger. [Details](TASK-023_details.md).
+
+## Replay sampled prefixes against actual training receipts for mg4_cfbind_obs_noproc_g015_v3 · 2026-12-23T09:05:24Z
+
+A separate CPU check matched 2,304 queued training rollouts for mg4_cfbind_obs_noproc_g015_v3 to the next update's rank receipts across 9 saved training queues. All 952 eligible contrasts reproduced their exact masked-prefix digests. The check used 28,831 sampled observation tokens and verified the lengths of 1,750 gold tokens. It found zero ddx, differential or answer tags inside these observation prefixes. Every intact score agreed with its recorded anchor. Unassigned cases had neither a pair nor a prefix receipt. This audits the stored queues only. The observation-conditioned prefix is confirmed for this arm. [Details](TASK-023_details.md).
