@@ -102,3 +102,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## Isolate a pre-inference port conflict to the affected rank · 2026-12-23T05:26:42Z
 
 A rendezvous conflict during the Qwen clinical pass left one GPU waiting for the other seven workers to finish before recovery. For TASK-023, the supervisor can retry one affected clinical worker immediately on its assigned GPU. This applies only to a failed distributed socket bind before the worker has written any panel metadata or predictions. [Details](TASK-023_details.md).
+
+## mg4_cfbind_obs_noproc_g015_v3 step=92 elapsed=0.547h · 2026-12-23T05:52:30Z
+
+Verified 92 optimizer updates and 23,552 sampled responses. Mean training accuracy was 74.07%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,425,543 tokens. Mean update time was 19.35 seconds. Highest policy allocation was 32.15 GiB. Status RUNNING. [Details](TASK-023_details.md).
