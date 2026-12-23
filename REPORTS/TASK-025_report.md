@@ -177,3 +177,7 @@ Verified 597 optimizer updates and 152,832 sampled responses. Mean training accu
 ## mg4_v2_obs_g045 step=600 elapsed=4.312h · 2026-12-23T14:00:24Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 74.60%, with 11 invalid traces and 0 at the token limit. The ranks generated 9,435,039 tokens. Mean update time was 25.59 seconds. Highest policy allocation was 32.65 GiB. Status COMPLETED. [Details](TASK-025_details.md).
+
+## Start mg4_v2_obs_g045 clinical evaluation · 2026-12-23T14:00:45Z
+
+Seven physical GPUs are processing eight logical evaluation shards for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-025_details.md).

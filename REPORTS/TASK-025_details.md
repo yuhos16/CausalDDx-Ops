@@ -505,3 +505,9 @@ Across all updates, the mean binding loss was 0.620728, mean placebo minus cited
 | Derm7pt | 25946 |
 | SkinCon | 27025 |
 | IU-Xray | 9393 |
+
+## Start mg4_v2_obs_g045 clinical evaluation · 2026-12-23T14:00:45Z
+
+Seven physical GPUs are processing eight logical evaluation shards for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_mg4_v2_obs_g045. Adapter SHA-256 is 7672890c684aa1663277e6b29f55ef15651073ed7b3c664b339fb15cc4ffb24d.
