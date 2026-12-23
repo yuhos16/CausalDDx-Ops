@@ -1082,3 +1082,24 @@ Left revision c202236235762e1c871ad0ccb60c8ee5ba337b9a+eaa6f1d04231eba0d845e8a56
 | Fitzpatrick17k | Acc | 3000 | 3000 | 78.03 | 78.87 | -0.83 [-1.80, +0.17] |
 | Fitzpatrick17k | BAcc | 3000 | 3000 | 78.03 | 78.87 | -0.83 [-1.79, +0.13] |
 | Fitzpatrick17k | Sensitivity | 3000 | 3000 | 68.33 | 74.53 | -6.20 [-7.69, -4.74] |
+
+## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-23T04:59:40Z
+
+Compare each Qwen run with Outcome and S-Only Ont. Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. Existing support-only and outcome-only measurements retain their original file hashes. This retrospective protocol uses only the frozen Qwen clinical cohort. There is no model selection.
+
+| Left | Right |
+| --- | --- |
+| q9_cfbind_noproc_g045_v2 | q9_outcome_acl_v2 |
+| q9_cfbind_noproc_g045_v2 | q9_sonly_ont_v2 |
+| q9_cfbind_g045_s2028 | q9_outcome_acl_v2 |
+| q9_cfbind_g045_s2028 | q9_sonly_ont_v2 |
+| q9_cfbind_g045_s2029 | q9_outcome_acl_v2 |
+| q9_cfbind_g045_s2029 | q9_sonly_ont_v2 |
+
+For each pair A and B measure four cells. Each source chooses its own cited and control interventions according to the existing evaluation rules. Both decoders answer on those exact inputs. Compare the two self cells with the independent own-policy pass. Use A minus B, average the two within-source decoder contrasts, and average the two within-decoder source contrasts. These averages must sum to the self-cell difference. The interaction is the decoder contrast on A inputs minus the decoder contrast on B inputs. Reusing the diagonal for each policy gives five self cells and 12 transfers. The 17 cells have 6,715 total slots in 136 shards. Require matching input digests across the decoders.
+
+The primary visual population contains jointly eligible cases originally diagnosed correctly by both policies. Also report all jointly eligible cases and the concordant subset. The two outcomes are cited minus placebo change in gold-label probability and cited minus placebo answer flip rate. Text inversion uses the existing matched wording baseline with intact vision. Show the answer flip rate including original errors and also conditioning on a correct initial diagnosis. Conditioning can change the population.
+
+Reconstruct seven-criterion opportunities and claim precision from the same traces. Count omitted and contradictory mentions separately. Shared-position denominators require an unambiguous claim by both policies. Estimate uncertainty by resampling lesions within diagnosis strata 10,000 times at seed 2027. Intervals are marginal and do not cover training randomness. Use all contradicted present observations with binary training labels as the paid-error denominator on SkinCon. Check both raw scores and first occurrences separately. No target is used for calibration here. For diversity, count mapped concept sets without order, repetition or signs. Retain the empty set. Ordered templates keep repetitions and mapping failures. Calculate Shannon entropy of those orders in bits. Count all volunteered, signed tags by polarity and separately show matched mentions. Compare against the direct reference using the same 395 first responses per policy.
+
+Release 567521e7d2637407487e898f5e1c891074ee1e11. ACL tests 1,905. Protocol 2b7ef1652d003a9cce23a2bfd3984feebb096116bdc015e4440b914dd8f20fb2. Inference 2a214ffa1e11bb9ae045c43ffc03a73cef94bd3db00ae2e18ee7343e546cc8b9. Readout 81b0ca5ea2c2c39ac25b6f3c30007fe2c5681a4d7ca691905aea115d09014cd2. Independent matrix calculation 66fb398b8de7473f9b5612f1377a8f2de6eeb1c40da2b289b0d02d41b8676a3a.
