@@ -117,3 +117,7 @@ Before any new clinical score or signature prediction, two deterministic impleme
 ## mg4_v2_obs_g045 step=72 elapsed=0.540h · 2026-12-23T10:13:55Z
 
 Verified 72 optimizer updates and 18,432 sampled responses. Mean training accuracy was 72.38%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,122,025 tokens. Mean update time was 24.99 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## Prespecify the signature comparisons before clinical scoring · 2026-12-23T10:18:53Z
+
+Before any v2 clinical run, we committed the two inference and analysis protocols at b89b09fd503b0ef70f821783560becce8e9ed282. The release adds only signature modules and tests. All registered training and clinical file hashes remain unchanged. The four v2 arms, 600 updates, dose order, fixed seed and 12 clinical contrasts are unchanged. Neither signature will choose or modify any model. The earlier C1 subset commitment remains ab6f6bdee4d2ae9f54b32ffe69b181e95cc7edab4443d0b22496af2928c3bd1b. [Details](TASK-025_details.md).
