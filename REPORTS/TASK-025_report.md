@@ -285,3 +285,7 @@ Over 200 matched MedGemma updates, 4,107/17,104 (24.012%) hybrid finding pairs a
 ## Audit matched training stability through step 200 · 2026-12-23T18:27:42Z
 
 Through update 200, MedGemma hybrid 0.025 produced 2 malformed traces and a maximum sampled KL of 0.0123673. MedGemma 0.045 produced 3 malformed traces and a maximum sampled KL of 0.105277 on the same 51,200 response slots. We report the interrupted 0.075 trajectory separately through step 329 with 1,169 malformed responses and 15 episodes. [Details](TASK-025_details.md).
+
+## Reconcile a single invalid GPU counter sample during hybrid training · 2026-12-23T18:29:03Z
+
+The first 200 hybrid updates averaged 66.53% utilization over seven devices. The four policy cards averaged 91.92%, the two dedicated generation engines 24.24%, and the shared generation engine 49.51%. One one-second utilization reading from GPU 3 at 2026-12-23T18:05:51.331Z was 7,407,936%, outside the valid range. Both adjacent readings were 100%. [Details](TASK-025_details.md).
