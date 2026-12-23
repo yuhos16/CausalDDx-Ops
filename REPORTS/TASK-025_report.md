@@ -237,3 +237,7 @@ Through update 200, MedGemma 0.075 produced 546 invalid traces in 51,200 sampled
 ## Record the recurring MedGemma KL spike at update 208 · 2026-12-23T15:59:29Z
 
 Sampled KL rose again on MedGemma 0.075 at update 208, reaching 3,217,809.5 with gradient norm 615,626,176 before clipping. Only 5/256 traces failed the format check at that update. The matched 0.045 run recorded KL 0.0247466. The latest full restoration point remains update 200. This incident does not change the locked protocol. [Details](TASK-025_details.md).
+
+## mg4_v2_obs_g075 step=269 elapsed=1.923h · 2026-12-23T16:24:16Z
+
+Verified 269 optimizer updates and 68,864 sampled responses. Mean training accuracy was 71.67%, with 1,124 invalid traces and 0 at the token limit. The ranks generated 4,190,677 tokens. Mean update time was 24.96 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).

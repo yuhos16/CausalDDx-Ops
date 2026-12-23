@@ -1116,3 +1116,20 @@ The following live observations include the four rank receipts for each update. 
 | --- | --- | --- |
 | mg4_v2_obs_g045 | 041d47fad78250831801e48cebefe28794b1b017b82dbb3a1baee07b2063590a | 6af538fb55ce76f55a7f9dd343de43bfda56f060c3b6b0f67ebaaa5fe8fca77e |
 | mg4_v2_obs_g075 | dd615f949cfb6cf159b8f32d6e8fe0a9258b16b94f05bb0218f36d5b2ca66130 | 7c81321e8ef0743e18e0d70473d9db3e7cdbcb81e28f757bc24be6602a365957 |
+
+## mg4_v2_obs_g075 step=269 elapsed=1.923h · 2026-12-23T16:24:16Z
+
+Verified 269 optimizer updates and 68,864 sampled responses. Mean training accuracy was 71.67%, with 1,124 invalid traces and 0 at the token limit. The ranks generated 4,190,677 tokens. Mean update time was 24.96 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 5c93f98b1ec148476a2c9cbce3245fd5ee77ed67b7aee38075d72e66fe13df4e. Adapter d565cd6700a269c85deae5fff234161c21c320914a125c58dcac37e571965120. Snapshot 7f3a848ea0e6ca63730267e9a0ff9b0c2bc76a6074f4fc5a67a7f5d4a4411a86 across 17 files. Audit fbeb8724a8a02c39991c59a40f2589a75148854062298305c50182edc8dae7f3. Signed rank receipts f5f26806b320bceea9a0d5723f73c9e27ec9869a4f247eb4d413186dd64b0847.
+
+The independent receipt calculation verified 116,734 directed observations, 50 repeated observations, 6,250 attenuated responses and 44,852 cited and placebo comparisons. Positive unscaled contrasts occurred on 12,442 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.819382, mean placebo minus cited log probability 0.321620, active fraction 0.780611, and mean squared placebo drift 14.186035. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 44,852 eligible pairs used the observation-conditioned prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 18342 |
+| Derm7pt | 10640 |
+| SkinCon | 11718 |
+| IU-Xray | 4152 |
