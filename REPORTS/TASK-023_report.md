@@ -27,30 +27,7 @@
 
 The four policies share the 600-step prompt stream. The process component includes clinical risk shaping and the support gate. Both zero-process policies use the Outcome accuracy and format reward. CF-Bind Only retains the reader for pair selection. The comparison cannot isolate the local bonus within the full process component.
 
-### Table 2 · CausalDDx stability across three seeds
-
-| Seed | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2027 | 54.42 | 53.47 | 63.76 | 55.56 | 57.21 | 39.58 | 75.23 | 63.67 | 44.31 |
-| 2028 | — | — | — | — | — | — | — | — | — |
-| 2029 | — | — | — | — | — | — | — | — | — |
-| Mean ± SD | — | — | — | — | — | — | — | — | — |
-
-| Seed | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2027 | 52.25 | 91.00 | 57.84 | 92.81 | 62.05 | 92.40 | 21.44 | 94.27 | 85.42 | 99.28 |
-| 2028 | — | — | — | — | — | — | — | — | — | — |
-| 2029 | — | — | — | — | — | — | — | — | — | — |
-| Mean ± SD | — | — | — | — | — | — | — | — | — | — |
-
-| Seed | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2027 | 82.87 | 87.36 | 59.04 | 23.29 | 22.51 | 46.15 | 0.07 | 1.16 | 1.92 | 26.18 | 3.14 |
-| 2028 | — | — | — | — | — | — | — | — | — | — | — |
-| 2029 | — | — | — | — | — | — | — | — | — | — | — |
-| Mean ± SD | — | — | — | — | — | — | — | — | — | — | — |
-
-Each seed uses its own training order and rollout draws. Means are unweighted and SD uses two degrees of freedom. A dash denotes an unavailable or inapplicable measurement. A summary needs all three estimates. The controller reviewed these clinical panels before selecting the 2027 configuration. Replication measures training variability on the same panels.
+FEEDBACK/029 stopped the 2028 and 2029 replications before launch. This factorial comparison covers seed 2027 only. The earlier locked policy was selected after review of the existing panels.
 
 Clinical metrics use structured first answers with invalid responses counted as errors. DDI V–VI is nested in DDI. Mal. Sens. measures melanoma recall on Derm7pt and malignant recall elsewhere. Clinical metrics, FActScore, CoT Flip Rate and Blind Win Rate are percentages. FActScore uses mapped claims. Text flips use all eligible inputs. Visual ΔP is the fixed-input decoder contrast against Outcome in percentage points on jointly eligible, jointly correct cases. This population can differ by seed. Both source signs must agree for a visual polarity slice. Mixed signs remain in All. The external columns refer to the locked policy against Outcome, with Clinical Score on the 1–5 scale. The external audit does not cover additional seeds.
 
@@ -290,3 +267,7 @@ MedGemma-4B with Obs CF-Bind-Only-s2027 produced 78,302 responses to 39,151 ques
 ## Pair clinical outcomes for mg4_cfbind_obs_noproc_g015_v3 · 2026-12-23T09:20:12Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 f4adcff3157b1f697df0409f307929247ccaaf1c32aab9b0b4f322e55dc3cfb5. [Details](TASK-023_details.md).
+
+## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-23T09:20:55Z
+
+Compare each MedGemma run with Outcome and S-Only Ont. Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. Existing support-only and outcome-only measurements retain their original file hashes. This retrospective protocol uses only the frozen MedGemma clinical cohort. There is no model selection. [Details](TASK-023_details.md).
