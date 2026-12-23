@@ -1214,3 +1214,7 @@ The counts below apply separately to direct and observation prefixes. Changed co
 | q9 | SkinCon/finding | 7872 | 0 | 0 | 0 |
 
 Source cebc560fd1411f5bc38b71b84d5f073b73b95a6e. Updated design 282130aa67cb2755a2125a4b0d8c7df70ef711ac60ab6173aba860bd77274d1e. Original design f6e50aabaa7b7cbe755fe8595f93042235f3ebce08f08278385d2960c86add71. Two matching CPU audits aac376baf4b6d979b5793025329fee055e837f7ec7ce9a74982b6ba5aceeed42. The focused suite passed 120 tests. The ACL cohort passed 2,060 tests. Each alternate cohort passed 2,059 tests with one expected skip. The original clinical measurements, ledger prefix and signature inputs are preserved. Test outcomes are reserved for reporting. API spending remains closed and TASK-024 remains paused.
+
+## Start mg4_v2_hybrid_g025 · 2026-12-23T16:58:44Z
+
+The 70-hour guard registered mg4_v2_hybrid_g025 at 2026-12-23T16:58:42.385729+00:00 with registered training source cebc560fd1411f5bc38b71b84d5f073b73b95a6e. The launch revision is cebc560fd1411f5bc38b71b84d5f073b73b95a6e. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.025. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d.
