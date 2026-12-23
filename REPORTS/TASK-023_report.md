@@ -235,3 +235,7 @@ A4 admitted 6,419/6,419 unique requests including unsettled calls. API process {
 ## mg4_cfbind_obs_noproc_g015_v3 step=486 elapsed=2.711h · 2026-12-23T08:02:26Z
 
 Verified 486 optimizer updates and 124,416 sampled responses. Mean training accuracy was 76.50%, with 7 invalid traces and 0 at the token limit. The ranks generated 7,453,461 tokens. Mean update time was 19.66 seconds. Highest policy allocation was 32.64 GiB. Status RUNNING. [Details](TASK-023_details.md).
+
+## Verify the Phase I lock at 16:00 CST and preserve the small blind-score interval · 2026-12-23T08:03:14Z
+
+At the 16:00 CST milestone, the two canonical seed-2027 step-600 adapters matched the controller hashes. All 65 paper files and the writing guidelines matched their frozen digests. TASK-018 remains closed. The MedGemma replication is running under the separate Phase II release. [Details](TASK-023_details.md).

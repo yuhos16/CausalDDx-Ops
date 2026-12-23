@@ -144,3 +144,11 @@ Reassembled 59,604,992 FP32 master entries across four partitions and verified t
 The independent receipt calculation verified 207,073 directed observations, 116 repeated observations, 0 attenuated responses and 52,139 cited and placebo comparisons. Positive unscaled contrasts occurred on 7,240 responses. Training accessed no validation loader.
 
 Across all updates, the mean binding loss was 0.357684, mean placebo minus cited log probability 0.096992, active fraction 0.928004, and mean squared placebo drift 0.934850. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 52,139 eligible pairs used the direct prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+## Verify the Phase I lock at 16:00 CST and preserve the small blind-score interval · 2026-12-23T08:03:14Z
+
+At the 16:00 CST milestone, the two canonical seed-2027 step-600 adapters matched the controller hashes. All 65 paper files and the writing guidelines matched their frozen digests. TASK-018 remains closed. The MedGemma replication is running under the separate Phase II release.
+
+For the v3 blind evaluation table, retain enough decimal places to distinguish a near-zero lower bound from zero. Qwen versus S-Only Ont has a paired Clinical Score difference of +0.016389 [+0.000130, +0.033169] on the 1–5 scale. The win, tie and loss counts are 265, 1,483 and 174, respectively. The 13.79% win rate includes ties in its denominator. The five pointwise intervals exclude zero before rounding. No multiplicity-adjusted inference is implied. The [blind evaluation report](TASK-018_a2_blind_judge.md) retains the case coverage and subgroup results.
+
+The immutable adapters were designated after earlier panels had been reviewed. Three-seed summaries quantify sensitivity on these panels. They cannot be described as independent confirmation on an untouched test set.
