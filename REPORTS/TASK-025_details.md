@@ -238,3 +238,31 @@ Across all updates, the mean binding loss was 0.605838, mean placebo minus cited
 | Derm7pt | 8101 |
 | SkinCon | 8969 |
 | IU-Xray | 3126 |
+
+## Measure utilization by GPU role through step 200 · 2026-12-23T11:11:16Z
+
+On the first MedGemma run, the two dedicated rollout engines averaged 24.14% across the two cards. The shared engine averaged 49.60%, and the four policy ranks averaged 92.15%. Rank 0 spent 0.0151% of logged step time in the post-update interval, which includes waiting for the queued rollout, verifying it and reducing the metrics.
+
+The windows run from the first completed update to the indicated checkpoint. Times are from the UTC training log with one-second resolution. They include checkpoint overhead between updates. Mean step time and the wait fraction use the finer monotonic step timers. The post-update interval includes CPU handling and distributed synchronization and cannot isolate queue latency by itself. Generation and policy computations overlap. The number of sampled responses per second divides the number of updates in each window times 256 by wall-clock seconds.
+
+| Run | Updates | Mean step s | Mean post-update ms | P95 ms | Max ms | Post-update share | Responses/s | Min rollout free GiB | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 199 | 24.987 | 3.78 | 4.44 | 6.40 | 0.0151% | 10.228 | 8.61 | 32.40 |
+
+| Run | First completion | End | Wall s | Least observed s per card | Gaps over 30 s across cards | Mean GPU % |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 2026-12-23T09:43:54.000Z | 2026-12-23T11:06:55.000Z | 4981.0 | 4979.81 | 0 | 66.64 |
+
+Utilization and memory means are time weighted. A second 10-second sampler fills only intervals above three seconds in the one-second series. Intervals still longer than thirty seconds are excluded. The independent 10-second mean is also shown. GPU 2 serves two logical queues sequentially with a single resident engine. These observations describe this seven-device execution. They cannot establish identical throughput or numerical trajectories on eight devices.
+
+| Run | GPU | Assignment | GPU % | 10 s series % | Memory % | Peak memory % | Largest gap s | Extra samples |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 0 | Rollout 0 | 23.567 | 22.674 | 80.761 | 80.7957 | 1.279 | 0 |
+| mg4_v2_obs_g045 | 1 | Rollout 1 | 24.719 | 24.584 | 80.725 | 80.7957 | 1.201 | 0 |
+| mg4_v2_obs_g045 | 2 | Rollout 2 and 3 | 49.604 | 49.981 | 80.654 | 80.6573 | 1.2 | 0 |
+| mg4_v2_obs_g045 | 3 | Policy 0 | 91.665 | 91.434 | 70.604 | 72.21 | 1.193 | 0 |
+| mg4_v2_obs_g045 | 4 | Policy 1 | 92.203 | 92.155 | 71.14 | 71.3757 | 1.193 | 0 |
+| mg4_v2_obs_g045 | 5 | Policy 2 | 92.579 | 92.477 | 70.367 | 71.4571 | 1.178 | 0 |
+| mg4_v2_obs_g045 | 6 | Policy 3 | 92.163 | 91.725 | 70.947 | 71.4571 | 1.179 | 0 |
+
+Summary ead492ac4890fd924e0dc648876a92924f607215c8a6fbfcc1589f1d6d6712f9. Source-window digests for the one-second and ten-second logs are 89646257dffc820acd234263f179bd4198e89b4d6c53370fe5cf63860c434eda and effbd908b186020fac961309fc0650cd2f8fa23ec64cc132f7f2a4952b39f48e. A second guarded computation independently reread both streams and matched the summary byte for byte.

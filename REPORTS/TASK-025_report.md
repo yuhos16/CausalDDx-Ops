@@ -137,3 +137,7 @@ The supplementary development audit uses the previously locked image screen. It 
 ## mg4_v2_obs_g045 step=200 elapsed=1.433h · 2026-12-23T11:08:30Z
 
 Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 73.40%, with 3 invalid traces and 0 at the token limit. The ranks generated 3,124,073 tokens. Mean update time was 25.04 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## Measure utilization by GPU role through step 200 · 2026-12-23T11:11:16Z
+
+On the first MedGemma run, the two dedicated rollout engines averaged 24.14% across the two cards. The shared engine averaged 49.60%, and the four policy ranks averaged 92.15%. Rank 0 spent 0.0151% of logged step time in the post-update interval, which includes waiting for the queued rollout, verifying it and reducing the metrics. [Details](TASK-025_details.md).
