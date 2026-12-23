@@ -101,3 +101,7 @@ Code revision dad9067c930cdff4629044f372d7a03580a184fd. We rechecked 14 sealed O
 ## Verify full-domain binding and the locked prompt stream · 2026-12-23T09:40:20Z
 
 All four runs use the locked 2027 stream of 19,200 training prompts, four ZeRO-2 policy ranks and three rollout engines serving four logical ranks. Process weight is 0.25. Both gamma and the flip coefficient are zero. Derm1M keeps global SFT support with information weight 1 and now admits 45 cited directions and 38 unmentioned placebo candidates before trace filtering. No new Derm1M finding annotations enter training. Correctness still uses the training diagnosis. The detached Smooth L1 anchor has beta 0.25. Margin is 0.50 and loss is capped at 1.5. The step 600 optimizer and RNG states stay on disk for controller review. [Details](TASK-025_details.md).
+
+## Start mg4_v2_obs_g045 · 2026-12-23T09:40:42Z
+
+The 70-hour guard registered mg4_v2_obs_g045 at 2026-12-23T09:40:40.270820+00:00 with registered training source dad9067c930cdff4629044f372d7a03580a184fd. The launch revision is dad9067c930cdff4629044f372d7a03580a184fd. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.045. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d. [Details](TASK-025_details.md).

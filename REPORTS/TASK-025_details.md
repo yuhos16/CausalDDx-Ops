@@ -44,3 +44,7 @@ MedGemma-4B matched 640/640 generated sequences and 10/10 paired outputs. On equ
 Qwen3.5-9B matched 384/384 generated sequences and 6/6 paired outputs. On equal sequences, 22,810/22,810 old-policy token log probabilities matched exactly. The maximum absolute difference was 0.
 
 Both five-step MedGemma probes reproduced every sequence and all paired outputs. We used the faster of those two configurations. It retains the ordinary attention backend. Both use single-writer LoRA projections and reset encoder state for each batch. The earlier two-step adapter fixture stopped on the fourth request because it exposed only two adapter generations. We archived those failed guards and repeated both five-step checks with all four generations mapped to the same SFT weights. No policy updates occurred in any probe.
+
+## Start mg4_v2_obs_g045 · 2026-12-23T09:40:42Z
+
+The 70-hour guard registered mg4_v2_obs_g045 at 2026-12-23T09:40:40.270820+00:00 with registered training source dad9067c930cdff4629044f372d7a03580a184fd. The launch revision is dad9067c930cdff4629044f372d7a03580a184fd. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.045. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d.
