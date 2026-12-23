@@ -987,3 +987,20 @@ The optimizer uses ZeRO-2 with a 1.0 global gradient clipping threshold. Its ins
 | mg4_v2_obs_g075 log through update 141 | 04d70ed3382229399b3a35d79081bc81db494923f527e0a4bb9e27167955f6f1 |
 | Step 141 verification | 0589c8a30b660a0f773267d3acfa9f0b2d7bac8fb14f2af74b7674ad0cef08e8 |
 | ZeRO stage 1 and 2 implementation | e6c4be8e272c4cb6aa23c5ad9d10b3253749664bd7d3e2ca9a804417363d6793 |
+
+## mg4_v2_obs_g075 step=200 elapsed=1.447h · 2026-12-23T15:55:41Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 71.89%, with 546 invalid traces and 0 at the token limit. The ranks generated 3,112,102 tokens. Mean update time was 25.01 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. Adapter f51bc8b5578c7e94530961074f271a750e8038ae5fbaee93859e978fa192b8be. Snapshot 8ef210429cff8214feee9e8eec950be171005aecf8e9674a645ce4a56e057fa9 across 17 files. Audit 17193aee8b2e2ba52b08fd513144d2f859de9451ec85942fd9eb917c8cb77691. Signed rank receipts 4c63c4b797d5e679adcae15d6846d6c9c5c80d121cc127eee8dd66fa17d8b663.
+
+The independent receipt calculation verified 86,675 directed observations, 35 repeated observations, 4,797 attenuated responses and 33,383 cited and placebo comparisons. Positive unscaled contrasts occurred on 6,999 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.742234, mean placebo minus cited log probability 0.008971, active fraction 0.856313, and mean squared placebo drift 9.502990. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 33,383 eligible pairs used the observation-conditioned prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 13738 |
+| Derm7pt | 7923 |
+| SkinCon | 8628 |
+| IU-Xray | 3094 |

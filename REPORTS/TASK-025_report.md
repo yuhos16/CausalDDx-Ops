@@ -225,3 +225,7 @@ Verified 141 optimizer updates and 36,096 sampled responses. Mean training accur
 ## Report the MedGemma 0.075 training spike at step 138 · 2026-12-23T15:33:09Z
 
 The MedGemma 0.075 training run recorded a finite loss spike at step 138. Its sampled KL estimate reached 14,845.9629 and the gradient norm before clipping was 2,208,813.25. Updates 137–141 had 134 invalid traces among 1,280 sampled responses. On identical scheduled prompts, the 0.045 run had 0. Step 141 passed the full checkpoint audit. The registered horizon, learning rate, objective and seed are unchanged. [Details](TASK-025_details.md).
+
+## mg4_v2_obs_g075 step=200 elapsed=1.447h · 2026-12-23T15:55:41Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 71.89%, with 546 invalid traces and 0 at the token limit. The ranks generated 3,112,102 tokens. Mean update time was 25.01 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).
