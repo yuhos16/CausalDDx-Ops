@@ -341,3 +341,7 @@ The 70-hour guard registered q9_v2_direct_g045 at 2026-12-23T21:45:09.026727+00:
 ## Pair clinical outcomes for mg4_v2_hybrid_g025 · 2026-12-23T21:45:41Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 bbea6c5c6b79e7502fa9bbcbd8524f50f291d80d1a3778127a4bfa2624b082bd. [Details](TASK-025_details.md).
+
+## q9_v2_direct_g045 step=3 elapsed=0.104h · 2026-12-23T21:52:19Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.12%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,518 tokens. Mean update time was 52.23 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-025_details.md).

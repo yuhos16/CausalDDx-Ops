@@ -1959,3 +1959,20 @@ Left revision 290cda5eeccbee130f987c4ad74a59ae6f196408+07220c1c790b2bad53354ae49
 | Fitzpatrick17k | Acc | 3000 | 3000 | 73.73 | 75.23 | -1.50 [-2.20, -0.80] |
 | Fitzpatrick17k | BAcc | 3000 | 3000 | 73.73 | 75.23 | -1.50 [-2.22, -0.79] |
 | Fitzpatrick17k | Sensitivity | 3000 | 3000 | 60.73 | 63.67 | -2.93 [-4.14, -1.73] |
+
+## q9_v2_direct_g045 step=3 elapsed=0.104h · 2026-12-23T21:52:19Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.12%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,518 tokens. Mean update time was 52.23 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter de0513d6abc44876dda55530638521d2b4bf15fb6868a1cebc78ac2db9c56146. Snapshot 8e3236d523b06521a1b4d99972b109b0ed71e96002f5c3dad699a03ff730f067 across 17 files. Audit 6d4007c775885ed23d1b792834f2b4c4261d37838e1b40ba0903427269bf8892. Signed rank receipts d88ea27f96506d308fd300a15536c7a6f620188b67e3ac8ebbee97fd2570b816.
+
+The independent receipt calculation verified 1,275 directed observations, 0 repeated observations, 47 attenuated responses and 571 cited and placebo comparisons. Positive unscaled contrasts occurred on 425 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.311053, mean placebo minus cited log probability 0.542762, active fraction 0.690088, and mean squared placebo drift 0.197638. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. We verified 0 observation-conditioned and 571 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 4.65498e-05. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 249 |
+| Derm7pt | 140 |
+| SkinCon | 134 |
+| IU-Xray | 48 |
