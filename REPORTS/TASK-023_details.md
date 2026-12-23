@@ -73,3 +73,13 @@ Reassembled 59,604,992 FP32 master entries across four partitions and verified t
 The independent receipt calculation verified 77,141 directed observations, 55 repeated observations, 0 attenuated responses and 18,694 cited and placebo comparisons. Positive unscaled contrasts occurred on 1,933 responses. Training accessed no validation loader.
 
 Across all updates, the mean binding loss was 0.359220, mean placebo minus cited log probability 0.100962, active fraction 0.928291, and mean squared placebo drift 0.782834. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 18,694 eligible pairs used the direct prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+## mg4_cfbind_obs_noproc_g015_v3 step=200 elapsed=1.140h · 2026-12-23T06:28:08Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 75.24%, with 3 invalid traces and 0 at the token limit. The ranks generated 3,087,803 tokens. Mean update time was 19.55 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. Adapter 37942cd505b62ac2cc7ceb64bd7123b5e26e4a965f8775f3babb60dbbbe23c7e. Snapshot 955d6f0f5684d4feac89643ea2aa679a055a2dce31a528addabd0eec31ce1aba across 17 files. Audit eeaf2d4ecd2b1059952e91e12a1334c22d945a1846c2f8a08ec60b3a5a9f5f61. Signed rank receipts cce79418ddfb7e7b7c97b2c8f08476dc29c22822f82514bf9446ae6e04010cbd.
+
+The independent receipt calculation verified 86,112 directed observations, 60 repeated observations, 0 attenuated responses and 20,971 cited and placebo comparisons. Positive unscaled contrasts occurred on 2,386 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.359549, mean placebo minus cited log probability 0.114229, active fraction 0.926697, and mean squared placebo drift 0.867465. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 20,971 eligible pairs used the direct prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
