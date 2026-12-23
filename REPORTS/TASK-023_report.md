@@ -283,3 +283,7 @@ The new policy returned 395 entries including ineligible traces. Each eligibilit
 ## Seal the own visual intervention measurements · 2026-12-23T09:28:07Z
 
 The new policy returned 395 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-023_details.md).
+
+## Seal the full visual crossover before scoring · 2026-12-23T09:32:40Z
+
+The eight ranks returned all 56 shards. Of 2,765 assigned slots, 2,765 admit interventions. The same edited tensor hashes were verified before and after each decoder change. The unit of inference is the lesion. Multiple decoder responses to the same case do not count as independent samples. [Details](TASK-023_details.md).
