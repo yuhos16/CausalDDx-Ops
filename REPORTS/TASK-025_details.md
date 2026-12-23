@@ -437,3 +437,20 @@ Across all updates, the mean binding loss was 0.630983, mean placebo minus cited
 | Derm7pt | 16827 |
 | SkinCon | 17969 |
 | IU-Xray | 6262 |
+
+## mg4_v2_obs_g045 step=466 elapsed=3.340h · 2026-12-23T13:02:06Z
+
+Verified 466 optimizer updates and 119,296 sampled responses. Mean training accuracy was 74.23%, with 9 invalid traces and 0 at the token limit. The ranks generated 7,317,672 tokens. Mean update time was 25.46 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 3e9c2620111b39cdfc5b2b86d028d040506c9f5847e19d5ef0df3a06c0483c30. Adapter 6f62defeed95ea26ce7575f6a186424f7d08ac5e55adf5fe9144c53136bc38a5. Snapshot a752d6fe88edfcac8d5aa9a1b773d2d3fe35ee66390d52a539b1e7244d789fd8 across 17 files. Audit dd60320fb9033b1a99175a13000dc6707dc9ed08e48034a2fdd03f4b7f0bd0cb. Signed rank receipts 0ddca6b09439a4b6d0336466fff296a3c316e34f56aa7ee0b41fe887e6b1247d.
+
+The independent receipt calculation verified 202,762 directed observations, 91 repeated observations, 10,218 attenuated responses and 81,858 cited and placebo comparisons. Positive unscaled contrasts occurred on 14,157 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.624531, mean placebo minus cited log probability 0.097112, active fraction 0.889404, and mean squared placebo drift 3.573197. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 81,858 eligible pairs used the observation-conditioned prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 33826 |
+| Derm7pt | 19794 |
+| SkinCon | 20932 |
+| IU-Xray | 7306 |
