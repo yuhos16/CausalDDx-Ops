@@ -1305,3 +1305,89 @@ Across all updates, the mean binding loss was 0.430351, mean placebo minus cited
 | Derm7pt | 8519 |
 | SkinCon | 8990 |
 | IU-Xray | 3128 |
+
+## Measure finding saturation after hybrid training through update 200 · 2026-12-23T18:27:24Z
+
+Over 200 matched MedGemma updates, 4,107/17,104 (24.012%) hybrid finding pairs assigned at least 0.999 probability to the training answer in every view, compared with 17,040/17,047 (99.959%) for the earlier observation-conditioned run. All three stored log probabilities were zero for 1,848 hybrid pairs and 16,138 earlier pairs. Pair composition, dose and loss also changed. This comparison cannot isolate the effect of prefix alone.
+
+This is an exploratory diagnostic on signed training responses. The cutoffs below describe the observed distribution. They do not define a selection rule. At seed 2027 each policy received 6,400 prompt occurrences and 51,200 sampled completions. Each backbone has a historical matched-dose comparison of direct and observation-conditioned training. The realized answers, labels of selected citations, eligible groups and checkpoint trajectories can differ. The two v2 settings also change other training factors. The tables do not isolate an effect of the prefix on a fixed policy.
+
+### Binary finding tasks
+
+The finding tasks are Derm7pt checklist, SkinCon and IU-Xray. Focus match requires that the single chosen observation has both the concept asked about and its reference sign. A score is the exponential of the summed log probabilities of the training answer tokens after the supplied prefix, without a closing tag or normalization over alternatives. The high column requires this score to be at least 0.999 for intact, cited and control inputs. Zero means that all three stored log probabilities are zero at recorded precision. The second high count uses the separate no-gradient scoring pass with its own batching. Equal edited scores can coexist with an open hinge. The records alone cannot establish the gradient magnitude at any layer.
+
+| Policy | λ binding | Pairs | Focus match | High on all three | All logs zero | Edited logs equal | Below margin and cap | High on separate pass |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | 0.015 | 17,293 | 17,288 | 3,131/17,293 (18.106%) | 19 | 79 | 11,287 | 3,102 |
+| mg4_cfbind_obs_g015_v3 | 0.015 | 17,170 | 17,169 | 17,168/17,170 (99.988%) | 16,875 | 16,914 | 17,170 | 17,170 |
+| mg4_v2_obs_g045 | 0.045 | 17,047 | 17,046 | 17,040/17,047 (99.959%) | 16,138 | 16,278 | 17,047 | 17,032 |
+| mg4_v2_hybrid_g025 | 0.025 | 17,104 | 17,103 | 4,107/17,104 (24.012%) | 1,848 | 1,926 | 11,556 | 4,103 |
+
+### All training tasks
+
+Low requires all three scores at most 0.001. The raw combined loss must be strictly below the cap and the placebo minus cited log-probability gap strictly below the margin to count as below both. A cap discrepancy means that the no-gradient and update passes disagree about exceeding the cap on the same pair. The update pass supplies the actual training loss. The signed replay reconciles that loss, the open-hinge test before the cap and the mean squared placebo shift at every optimizer step.
+
+| Policy | Pairs | Absent | Below margin | Below both | High and below both | Low | At cap | Over cap | Cap discrepancy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | 21,199 | 16,364 | 14,821 | 14,172 | 4,623 | 709 | 6 | 908 | 96 |
+| mg4_cfbind_obs_g015_v3 | 20,807 | 15,995 | 19,621 | 18,234 | 17,941 | 2,678 | 24 | 2,024 | 500 |
+| mg4_v2_obs_g045 | 34,287 | 15,725 | 32,049 | 29,614 | 27,903 | 4,483 | 45 | 3,258 | 775 |
+| mg4_v2_hybrid_g025 | 34,897 | 16,088 | 26,203 | 22,381 | 13,277 | 5,256 | 17 | 5,448 | 816 |
+
+The following table decomposes the step-mean squared shift of the placebo log probability relative to the intact one. Each step has equal weight and repeated pairs keep their multiplicity. Large means an absolute change greater than 5 log-probability units. Every such pair exceeded its combined-loss cap. The repeat count additionally requires an absolute shift above 5 in the same direction on the separate pass. The two share columns refer to contributions to the squared shift. The objective itself uses a bounded Smooth L1 anchor plus a hinge.
+
+| Policy | Mean squared shift | Large | Repeated large | Share from large | Share from over-cap | Mean bounded loss |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | 0.43749 | 77 | 71 | 58.556% | 97.539% | 0.247941 |
+| mg4_cfbind_obs_g015_v3 | 8.3142 | 293 | 238 | 95.311% | 99.857% | 0.372215 |
+| mg4_v2_obs_g045 | 3.9373 | 636 | 581 | 88.547% | 99.156% | 0.605838 |
+| mg4_v2_hybrid_g025 | 3.8388 | 862 | 807 | 83.106% | 99.402% | 0.430351 |
+
+| Policy | Steps | Pairs | Mean squared shift | Large | Over cap | Share from large | Share from over-cap |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 1–50 | 8,412 | 1.1517 | 59 | 656 | 68.575% | 97.062% |
+| mg4_v2_obs_g045 | 51–100 | 8,500 | 2.3536 | 151 | 820 | 78.297% | 98.523% |
+| mg4_v2_obs_g045 | 101–150 | 8,644 | 4.5738 | 181 | 844 | 90.660% | 99.343% |
+| mg4_v2_obs_g045 | 151–200 | 8,731 | 7.6703 | 245 | 938 | 93.432% | 99.554% |
+| mg4_v2_hybrid_g025 | 1–50 | 8,478 | 1.4039 | 84 | 1,316 | 62.034% | 98.169% |
+| mg4_v2_hybrid_g025 | 51–100 | 8,651 | 3.9678 | 298 | 1,637 | 77.496% | 99.395% |
+| mg4_v2_hybrid_g025 | 101–150 | 8,899 | 4.8314 | 247 | 1,267 | 87.571% | 99.506% |
+| mg4_v2_hybrid_g025 | 151–200 | 8,869 | 5.1519 | 233 | 1,228 | 88.982% | 99.647% |
+
+### Tokenization at the training answer boundary
+
+The legacy arms encode the opening tag and label separately. The three amended arms use the joint path. In these tables a changed boundary counts the difference between these two encodings, even where the training run already used the corrected path. For the conditioning marker with and without its leading newline the equality test gave identical results. A boundary change denotes different token IDs when encoding the two strings jointly. This distinction can affect the scored answer path. It does not demonstrate an error in the decoded text or a change in a first-answer label. The prespecified C2 likelihood calculation already tokenizes complete canonical strings jointly.
+
+| Policy | Derm1M choice occurrences | Changed boundary | Occurrences paired | Choice pairs | Choice pairs changed | All pairs changed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | 1,200 | 0 | 0 | 0 | 0 | 0/21,199 (0.000%) |
+| mg4_cfbind_obs_g015_v3 | 1,200 | 0 | 0 | 0 | 0 | 0/20,807 (0.000%) |
+| mg4_v2_obs_g045 | 1,200 | 0 | 1,175 | 7,156 | 0 | 0/34,287 (0.000%) |
+| mg4_v2_hybrid_g025 | 1,200 | 0 | 1,170 | 7,206 | 0 | 0/34,897 (0.000%) |
+
+| Policy | Source and format | Pairs | Absent | High | All logs zero | Low | Below both | Over cap | Boundary change | Share of squared shift |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | Derm7pt/disease | 3,906 | 3,215 | 1,492 | 1,024 | 709 | 2,885 | 706 | 0 | 81.899% |
+| mg4_cfbind_g015_v2 | Derm7pt/finding | 5,096 | 4,271 | 438 | 0 | 0 | 4,477 | 25 | 0 | 0.559% |
+| mg4_cfbind_g015_v2 | SkinCon/finding | 9,057 | 6,154 | 2,504 | 3 | 0 | 6,418 | 136 | 0 | 12.290% |
+| mg4_cfbind_g015_v2 | IU-Xray/finding | 3,140 | 2,724 | 189 | 16 | 0 | 392 | 41 | 0 | 5.252% |
+| mg4_cfbind_obs_g015_v3 | Derm7pt/disease | 3,637 | 3,001 | 773 | 674 | 2,678 | 1,064 | 2,024 | 0 | 100.000% |
+| mg4_cfbind_obs_g015_v3 | Derm7pt/finding | 5,024 | 4,164 | 5,022 | 4,947 | 0 | 5,024 | 0 | 0 | 0.000% |
+| mg4_cfbind_obs_g015_v3 | SkinCon/finding | 9,012 | 6,108 | 9,012 | 8,794 | 0 | 9,012 | 0 | 0 | 0.000% |
+| mg4_cfbind_obs_g015_v3 | IU-Xray/finding | 3,134 | 2,722 | 3,134 | 3,134 | 0 | 3,134 | 0 | 0 | 0.000% |
+| mg4_v2_obs_g045 | Derm1M/disease | 692 | 0 | 10 | 0 | 553 | 150 | 427 | 0 | 7.721% |
+| mg4_v2_obs_g045 | Derm1M/choice | 7,156 | 0 | 5,773 | 4,986 | 553 | 6,096 | 873 | 0 | 78.720% |
+| mg4_v2_obs_g045 | Derm1M/risk | 6,243 | 0 | 4,348 | 3,767 | 1,055 | 5,070 | 822 | 0 | 6.410% |
+| mg4_v2_obs_g045 | Derm7pt/disease | 3,149 | 2,737 | 732 | 704 | 2,322 | 1,251 | 1,136 | 0 | 7.149% |
+| mg4_v2_obs_g045 | Derm7pt/finding | 4,952 | 4,179 | 4,952 | 4,746 | 0 | 4,952 | 0 | 0 | 0.000% |
+| mg4_v2_obs_g045 | SkinCon/finding | 8,969 | 6,087 | 8,962 | 8,359 | 0 | 8,969 | 0 | 0 | 0.000% |
+| mg4_v2_obs_g045 | IU-Xray/finding | 3,126 | 2,722 | 3,126 | 3,033 | 0 | 3,126 | 0 | 0 | 0.000% |
+| mg4_v2_hybrid_g025 | Derm1M/disease | 740 | 0 | 13 | 1 | 544 | 103 | 550 | 0 | 9.584% |
+| mg4_v2_hybrid_g025 | Derm1M/choice | 7,206 | 0 | 5,921 | 5,111 | 440 | 6,232 | 831 | 0 | 54.293% |
+| mg4_v2_hybrid_g025 | Derm1M/risk | 6,314 | 0 | 2,589 | 1,620 | 1,547 | 3,519 | 2,086 | 0 | 21.054% |
+| mg4_v2_hybrid_g025 | Derm7pt/disease | 3,533 | 3,038 | 647 | 548 | 2,723 | 971 | 1,744 | 0 | 10.430% |
+| mg4_v2_hybrid_g025 | Derm7pt/finding | 4,986 | 4,215 | 362 | 8 | 0 | 4,465 | 31 | 0 | 0.038% |
+| mg4_v2_hybrid_g025 | SkinCon/finding | 8,990 | 6,113 | 3,460 | 1,664 | 2 | 6,686 | 156 | 0 | 3.015% |
+| mg4_v2_hybrid_g025 | IU-Xray/finding | 3,128 | 2,722 | 285 | 176 | 0 | 405 | 50 | 0 | 1.587% |
+
+Code dc6a7ac27ee94560ceebb93e9e1fdfe31fa687ad. Training audit f7599b98754155f6d747971dd53eb52851feb68c001452dbf7d26c1128b67fc2. Ordered prompt digest e6c78f4831c0c844510de53eaf08e63574a52612a30fd319b16d74bb0b4661c2. MedGemma receipt a4d0cc3b9132aa8eafddb8e3061c469f7eeedc173321a9308d370be88e51f47b. Qwen receipt 3f0fc840afab6055290cb5f60520f2e3644c94c5e890c4bd72499e4f6a9fc65b. A second guarded pass reproduced both files byte for byte.
