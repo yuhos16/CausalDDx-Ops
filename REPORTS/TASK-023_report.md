@@ -355,3 +355,9 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 ## Audit GPU utilization across the recorded windows · 2026-12-23T09:33:53Z
 
 From 2026-12-23T08:52:49.911Z through 2026-12-23T09:33:52.955Z the seven devices averaged 28.61–41.79% utilization per card. The supervisor, sampler and preemptible guard have PIDs 2457, 1903 and 3131. Guard mode at the last poll was idle. No optimizer step is inferred from telemetry. [Details](TASK-023_details.md).
+
+## Close the MedGemma factorial arm and retire the two replications · 2026-12-23T09:34:07Z
+
+The seed-2027 factorial arm completed 600 updates, 153,600 training responses, 78,302 clinical first answers, 24 clinical rows and three paired clinical comparisons. The two visual policy contrasts cover seven cells, 2,765 slots and 56 shards. FEEDBACK/029 superseded the two other seeds before launch. There is no estimate of MedGemma training-seed variability.
+
+The detached supervisor now prioritizes TASK-025. TASK-024 remains paused. The original Phase I checkpoints, the v2 paper files, the writing guidelines and the closed API ledger are unchanged.
