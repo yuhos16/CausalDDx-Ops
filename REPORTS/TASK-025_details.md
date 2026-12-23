@@ -602,3 +602,7 @@ Use the same archived responses, visual features, FiLM interventions, answer tok
 Require separate immutable outputs for the secondary calculation. Seal all 32,408 before its reference join. Report within-policy changes in AUROC, average precision, specificity at 90% and 95% sensitivity and the prespecified cited-minus-placebo risk and flip contrasts with paired cluster resampling, 10,000 draws and seed 2027. Verify changes in normalized risk and in top classes. Retain original decision rules and denominators. No held-out performance informed this extension.
 
 Policy order is mg4_zero, mg4_sft_acl_v2, mg4_outcome_acl_v2, mg4_occlusion_acl_v2, mg4_sonly_ont_v2, mg4_cfbind_obs_g015_v3, mg4_v2_obs_g045, mg4_v2_obs_g075. Train fixture SHA-256 a065ed4ff6cac1baf8edf9537e7fba12937cbfbd2ea19a06f372b697f934d1a4. Intent SHA-256 b480f3efde77ffd6f4e2b11b65683e9b74b2ed37449d41a47b091bd48eb1b074.
+
+## Start mg4_v2_obs_g075 · 2026-12-23T14:27:54Z
+
+The 70-hour guard registered mg4_v2_obs_g075 at 2026-12-23T14:27:52.436604+00:00 with registered training source dad9067c930cdff4629044f372d7a03580a184fd. The launch revision is 6aa8f7b2e679a9c2dcf71c007d9fa03986293f00. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.075. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d.

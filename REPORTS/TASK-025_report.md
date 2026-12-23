@@ -197,3 +197,7 @@ MedGemma-4B with CausalDDx-v2-obs-045-s2027 produced 78,302 responses to 39,151 
 ## Prespecify the MedGemma C2 arithmetic sensitivity · 2026-12-23T14:27:38Z
 
 The training-only checks in 17be778 motivate an additional numerical sensitivity analysis. The registered BF16 C2 results remain primary. Fix the secondary calculation to all eight MedGemma policies and all 4,051 original C2 requests per policy, for 32,408 scores plus the same eligible Derm7pt edits. DDI V–VI stays a nested subgroup. Neither precision can determine a training choice, model ranking, operating threshold for deployment or calibration step. [Details](TASK-025_details.md).
+
+## Start mg4_v2_obs_g075 · 2026-12-23T14:27:54Z
+
+The 70-hour guard registered mg4_v2_obs_g075 at 2026-12-23T14:27:52.436604+00:00 with registered training source dad9067c930cdff4629044f372d7a03580a184fd. The launch revision is 6aa8f7b2e679a9c2dcf71c007d9fa03986293f00. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.075. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d. [Details](TASK-025_details.md).
