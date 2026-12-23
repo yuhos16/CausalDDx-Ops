@@ -217,3 +217,7 @@ Revision 52b89c3b96ec91852d33cf6493f9412e0cad6ee5 fixes the eight MedGemma polic
 ## mg4_v2_obs_g075 step=73 elapsed=0.561h · 2026-12-23T15:02:25Z
 
 Verified 73 optimizer updates and 18,688 sampled responses. Mean training accuracy was 72.19%, with 2 invalid traces and 0 at the token limit. The ranks generated 1,135,078 tokens. Mean update time was 24.93 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## mg4_v2_obs_g075 step=141 elapsed=1.037h · 2026-12-23T15:31:04Z
+
+Verified 141 optimizer updates and 36,096 sampled responses. Mean training accuracy was 72.70%, with 137 invalid traces and 0 at the token limit. The ranks generated 2,193,584 tokens. Mean update time was 25.03 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).
