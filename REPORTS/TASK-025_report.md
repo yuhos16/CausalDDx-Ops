@@ -245,3 +245,7 @@ Verified 269 optimizer updates and 68,864 sampled responses. Mean training accur
 ## Verify effective clipping against stored AdamW second moments · 2026-12-23T16:25:11Z
 
 The saved optimizer moments support gradient clipping at the MedGemma spikes. The total across all four partitions agreed with the clipped-norm calculation at five checkpoints, including steps 141 and 269 of MedGemma 0.075. The largest relative discrepancy was 6.815e-08. That run had 578 malformed training traces in 17,664 responses from updates 201 to 269. [Details](TASK-025_details.md).
+
+## STOPPED_DIVERGED · mg4_v2_obs_g075 at step 329 · 2026-12-23T16:52:09Z
+
+FEEDBACK/031 stopped MedGemma 0.075 after 329 updates and 84,224 responses. We verified 1,169 malformed traces and a peak sampled KL of 3,217,809.5 at update 208 with a pre-clipping gradient norm of 615,626,176. In updates 137–144, 210 of 216 malformed traces were findings and six were Derm1M disease diagnoses. In the completed 0.045 arm, 17,040 of 17,047 finding pairs at step 200 had gold probability ≥0.999 in all three views, including 16,138 with three exact zero log probabilities. These findings motivate the hybrid control. They do not establish the cause of the KL spike. We retained the 0.045 clinical measurements and archived the 0.075 state without resuming or running clinical evaluation. [Details](TASK-025_details.md).

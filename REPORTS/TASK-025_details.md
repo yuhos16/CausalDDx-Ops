@@ -1164,3 +1164,24 @@ Each pass verified the complete signed snapshot and coverage of four optimizer p
 | mg4_v2_obs_g075 | 141 | cd4c3756b80ccf11f72f4138afe013cc900830d6d162cd1f1c067b07e446089a |
 | mg4_v2_obs_g075 | 200 | a28296f11e071aac5dc96fafc5f10cb1f76a240b7d8840b8d6d11c0f9e6590ef |
 | mg4_v2_obs_g075 | 269 | 23b3f96d2c8fcf2eb79fb0a5457f15807fc75e8676c566040f60fd3393769e48 |
+
+## STOPPED_DIVERGED · mg4_v2_obs_g075 at step 329 · 2026-12-23T16:52:09Z
+
+FEEDBACK/031 stopped MedGemma 0.075 after 329 updates and 84,224 responses. We verified 1,169 malformed traces and a peak sampled KL of 3,217,809.5 at update 208 with a pre-clipping gradient norm of 615,626,176. In updates 137–144, 210 of 216 malformed traces were findings and six were Derm1M disease diagnoses. In the completed 0.045 arm, 17,040 of 17,047 finding pairs at step 200 had gold probability ≥0.999 in all three views, including 16,138 with three exact zero log probabilities. These findings motivate the hybrid control. They do not establish the cause of the KL spike. We retained the 0.045 clinical measurements and archived the 0.075 state without resuming or running clinical evaluation.
+
+Verified 329 optimizer updates and 84,224 sampled responses. Mean training accuracy was 71.91%, with 1,169 invalid traces and 0 at the token limit. The ranks generated 5,132,595 tokens. Mean update time was 25.07 seconds. Highest policy allocation was 32.40 GiB. Status CHECKPOINTED.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 059cbfbbdd6a3bad382499a0f153306117b11b01207944af581d7582a33f1c09. Adapter 40596744c57a8d704a8478e3996fa8e6303aec2da35eaeb6832d7cfde89738c5. Snapshot 554f9239d697fcca2495adc130910373c256799830e59435d87af73d645620b6 across 17 files. Audit 53e6c20b63f83658914b1a172beeeafb43e6728363efb36d10b4735e79875faf. Signed rank receipts ec20ebb1a71656dcefe20f1acf41620d5e0798e34f8c9a9b7dfea00aa80c9f2d.
+
+The independent receipt calculation verified 142,954 directed observations, 64 repeated observations, 7,285 attenuated responses and 55,190 cited and placebo comparisons. Positive unscaled contrasts occurred on 17,590 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.850039, mean placebo minus cited log probability 0.423726, active fraction 0.740355, and mean squared placebo drift 15.688297. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 55,190 eligible pairs used the observation-conditioned prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 22517 |
+| Derm7pt | 13185 |
+| SkinCon | 14385 |
+| IU-Xray | 5103 |
+
+The controller requested a clean stop during training. All rollout and policy processes returned successfully. The supervisor was retired before any retry. Guard status CHECKPOINTED records the technical save. The research disposition is STOPPED_DIVERGED. The preserved snapshot, signed training records and optimizer checks remain on disk. The prior saturation table, matched direct comparison, episode counts, gradient clipping and moment checks above remain part of this record. The replacement uses only training evidence for its stability criteria. Test panels are excluded from model selection. No ledger row was created for the stopped experiment.
