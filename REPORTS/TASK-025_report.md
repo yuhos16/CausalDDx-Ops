@@ -145,3 +145,7 @@ On the first MedGemma run, the two dedicated rollout engines averaged 24.14% acr
 ## Check whether added training pairs still distinguish the visual interventions · 2026-12-23T11:23:47Z
 
 At step 200, 17,040 of 17,047 MedGemma v2 finding pairs assigned at least 0.999 to the training answer under all three inputs. In 16,138 pairs, all three stored log probabilities were exactly zero. All 17,047 finding pairs were inside the active hinge and below the cap. Counting pairs or open hinges alone can overstate the amount of useful learning signal. The four scheduled policies remain fixed. [Details](TASK-025_details.md).
+
+## mg4_v2_obs_g045 step=267 elapsed=1.907h · 2026-12-23T11:36:01Z
+
+Verified 267 optimizer updates and 68,352 sampled responses. Mean training accuracy was 73.69%, with 7 invalid traces and 0 at the token limit. The ranks generated 4,180,064 tokens. Mean update time was 25.14 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-025_details.md).

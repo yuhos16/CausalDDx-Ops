@@ -372,3 +372,20 @@ The reference table is over the unique training record inventory. The first two 
 | q9_cfbind_obs_g045_v3 | IU-Xray/finding | 3,168 | 2,728 | 1,261 | 0 | 0 | 2,404 | 3 | 0 | 0.608% |
 
 Code bd119b28179b4d03e2462fc77953eef7eca1c26a. Training audit b0c50b545be975ea51aad6f9ea4dfb6435fa84826bd8a16acd3c34aad37d88c8. Ordered prompt digest e6c78f4831c0c844510de53eaf08e63574a52612a30fd319b16d74bb0b4661c2. MedGemma receipt cd4dab1ce55e5ef6da1885906adfbd508d7506e2a464067487b2ac301b1f9750. Qwen receipt 2c57f5a670f7ab542c0ed28614a6e5a6f4e543d40e6d83ea1eb9544510a93e03. A second guarded pass reproduced both files byte for byte. An independently tabulated audit matched the key diagnostic counts and a separate tokenizer run matched the boundary counts. The 62 focused tests include seven checks of the diagnostic arithmetic and boundary logic. All 2,003 ACL tests passed and each alternate cohort passed 2,002 with one expected skip.
+
+## mg4_v2_obs_g045 step=267 elapsed=1.907h · 2026-12-23T11:36:01Z
+
+Verified 267 optimizer updates and 68,352 sampled responses. Mean training accuracy was 73.69%, with 7 invalid traces and 0 at the token limit. The ranks generated 4,180,064 tokens. Mean update time was 25.14 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 50e06086a41c7237c34009791fc2d2552535e21d8d342e1690478f47fed51ea5. Adapter 488dfec0c8b4da930b79913f2ef9702ffbeb6b24f3bfc96decd53fbd62b836d4. Snapshot 4fcfc9873f520339aa2588103f74fc8c98b7b4df358cb3b7df2371ecca6904bd across 17 files. Audit 587b3d800f5d0dc1825a5be9963dac71d0c61dfee25fb20aee065561a131bbfe. Signed rank receipts 3e3047643e5599a368deb37938bcbf34d5a8aedb9d982da300203136176132f6.
+
+The independent receipt calculation verified 116,249 directed observations, 43 repeated observations, 6,532 attenuated responses and 46,085 cited and placebo comparisons. Positive unscaled contrasts occurred on 6,773 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.617936, mean placebo minus cited log probability 0.000709, active fraction 0.922437, and mean squared placebo drift 4.871118. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 46,085 eligible pairs used the observation-conditioned prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 18924 |
+| Derm7pt | 10973 |
+| SkinCon | 12014 |
+| IU-Xray | 4174 |
