@@ -37,3 +37,13 @@ The table gives percentage points on each pair's common-correct subset. Each ent
 | Mean ± sample SD | +6.67 ± 7.88 | +4.80 ± 10.69 | +19.40 ± 5.40 |
 
 The three-seed summary weights each run equally. This is retrospective reporting on previously reviewed panels. Blind judging covers the locked 2027 adapters only. The result changes no model choice, threshold, run allocation or judging request.
+
+## mg4_cfbind_obs_noproc_g015_v3 step=3 elapsed=0.070h · 2026-12-23T05:23:51Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.43%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,598 tokens. Mean update time was 21.80 seconds. Highest policy allocation was 31.23 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter 67b1381886881733fa4f2c42eb0f3ca396d4316124f7c52d06d46749fb35b0e6. Snapshot 2437f668507da5db3cb6ad17f1d23b39bb1e58e2ebe8e2ff6790fd1e28313530 across 17 files. Audit c514482c34564000a0896c7d3904c2b923487878fe8df0b4f2c58ba540a48686. Signed rank receipts 0470252aa868fcf293eb270b6734862b123432957aa79bff65420cf545e62b9c.
+
+The independent receipt calculation verified 1,292 directed observations, 2 repeated observations, 0 attenuated responses and 324 cited and placebo comparisons. Positive unscaled contrasts occurred on 94 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.354379, mean placebo minus cited log probability -0.017936, active fraction 0.960000, and mean squared placebo drift 0.126233. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. All 324 eligible pairs used the direct prefix. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.

@@ -75,3 +75,7 @@ The 70-hour guard registered mg4_cfbind_obs_noproc_g015_v3 at 2026-12-23T05:18:4
 ## Flag the Qwen sign reversal for Phase I reporting · 2026-12-23T05:19:22Z
 
 The [Qwen replications](TASK-022_report.md) do not support a consistent benefit for Absent Injection. The estimated Visual ΔP relative to the fixed Outcome reference is positive in 2027 and 2028 and negative in 2029. Present Erasure is positive in all three runs. Please report this sign reversal alongside the three-seed summary. MedGemma follows the locked schedule. [Details](TASK-023_details.md).
+
+## mg4_cfbind_obs_noproc_g015_v3 step=3 elapsed=0.070h · 2026-12-23T05:23:51Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.43%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,598 tokens. Mean update time was 21.80 seconds. Highest policy allocation was 31.23 GiB. Status RUNNING. [Details](TASK-023_details.md).
