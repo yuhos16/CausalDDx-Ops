@@ -900,3 +900,22 @@ Across all updates, the mean binding loss was 0.594424, mean placebo minus cited
 | Derm7pt | 135 |
 | SkinCon | 140 |
 | IU-Xray | 48 |
+
+## Pin the independent MedGemma arithmetic replay · 2026-12-23T14:41:10Z
+
+Revision 52b89c3b96ec91852d33cf6493f9412e0cad6ee5 fixes the eight MedGemma policies and 32,408 intact requests in the arithmetic plan. For each request, a second BF16 run and an FP32 decoder run must match the primary response context and any edited tensors. The original BF16 run remains primary. None of these comparisons can select a model or alter training.
+
+The 89 focused tests and 2,030 locked-cohort tests passed. Each alternate cohort passed 2,029 tests with one expected skip. All registered signature scoring, sampling and analysis hashes agree with the prior release. Both primary suites must be sealed before the secondary run, and both replay variants must be sealed together before their reference join. TF32 is disabled for the upcast. Tests cover adapter swaps, empty subgroups, tied scores and seven-device allocation.
+
+| File | SHA-256 |
+| --- | --- |
+| scripts/precision_check.py | 7c7a3e4d09bcbbada27c01175b33c9697f013798fd5967d63bb7421362b770b3 |
+| scripts/precision_replay.py | 6ebe96d37b468983ab59abee842aeefbb48a7ea6c9324460e72d6cb8d651c3c7 |
+| scripts/precision_results.py | 022449e8f88f097fe7a1536cb1ddf0d456a417d82b88cc79a9f1c669d50907eb |
+
+| Cohort | Tests passed | Log SHA-256 |
+| --- | --- | --- |
+| derm7pt_acl_v1 | 2030 | 30038e42367b8ebbd248ef2fbfcd601b852292ff0d34994ac4aa28e7ee64bc70 |
+| derm7pt_v1 | 2029 | c558f69c78dfa5ae4496f09bb1c9ae87262f81163592ecec1c251be15635f636 |
+| train_filtered_v1 | 2029 | 268506de9a220f32bc18a944a8198da3d3662146e3c7beae180f5f8376cc6218 |
+| original | 2029 | 6e1ee1a3b5fa08c04d74041a4a0bbecb792982d9b82a49628532b39e539f60b9 |

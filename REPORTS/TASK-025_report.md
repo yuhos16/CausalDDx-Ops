@@ -209,3 +209,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## mg4_v2_obs_g075 step=3 elapsed=0.081h · 2026-12-23T14:33:37Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.17%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,666 tokens. Mean update time was 31.91 seconds. Highest policy allocation was 31.23 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## Pin the independent MedGemma arithmetic replay · 2026-12-23T14:41:10Z
+
+Revision 52b89c3b96ec91852d33cf6493f9412e0cad6ee5 fixes the eight MedGemma policies and 32,408 intact requests in the arithmetic plan. For each request, a second BF16 run and an FP32 decoder run must match the primary response context and any edited tensors. The original BF16 run remains primary. None of these comparisons can select a model or alter training. [Details](TASK-025_details.md).
