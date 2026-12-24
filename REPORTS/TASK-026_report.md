@@ -376,3 +376,7 @@ Both Qwen runs, their clinical panels and all TASK-026 Part C checks retain prio
 ## q9_anchor_direct_g045 step=200 elapsed=0.996h · 2026-12-24T16:04:16Z
 
 Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 81.20%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,056,401 tokens. Mean update time was 16.93 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-026_details.md).
+
+## q9_anchor_direct_g045 step=250 elapsed=1.224h · 2026-12-24T16:18:01Z
+
+Verified 250 optimizer updates and 64,000 sampled responses. Mean training accuracy was 81.41%, with 3 invalid traces and 0 at the token limit. The ranks generated 3,832,579 tokens. Mean update time was 16.83 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-026_details.md).
