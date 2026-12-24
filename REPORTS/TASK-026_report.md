@@ -1156,3 +1156,7 @@ Verified 384 shard files and their metadata, covering 32,408 intact scores and 1
 ## Verify the within-policy MedGemma precision comparisons · 2026-12-24T22:50:01Z
 
 Across 32,408 MedGemma policy and image combinations, the top option differed from the original BF16 run on 0 BF16 repeats and 179 upcast runs. Mean absolute risk differences were 0 and 0.47742 percentage points, respectively. Every primary BF16 curve and all eligible BF16 escalation estimates matched the main tables. All comparisons reuse the same cases within each policy. The original BF16 analysis remains primary. [Details](TASK-026_details.md).
+
+## Audit GPU utilization across the recorded windows · 2026-12-24T22:50:23Z
+
+From 2026-12-24T08:31:54.067Z through 2026-12-24T22:50:24.760Z the seven devices averaged 42.16–81.37% utilization per card. The supervisor, sampler and preemptible guard have PIDs 400431, 1903 and 3131. Guard mode at the last poll was keepalive. No optimizer step is inferred from telemetry. [Details](TASK-026_details.md).
