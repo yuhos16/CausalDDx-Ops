@@ -804,3 +804,7 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 ## Verify the masked development panel and paired intervals · 2026-12-24T22:07:39Z
 
 The 12 fixed policies each returned 1,840 screened development responses. A direct replay and an independent computation verified all 216 estimates and intervals. The clinical leaderboard remains reserved for its prespecified clinical rows. This development analysis did not select a policy or alter training. [Details](TASK-026_details.md).
+
+## Verify paired development differences across fixed policies · 2026-12-24T22:08:32Z
+
+The 10 fixed step-600 policies share the same 573 screened development cases. We verified 160 point estimates and 224 paired differences in two implementations. The analysis uses development responses only. It does not rank policies, change parameters or add clinical leaderboard rows. [Details](TASK-026_details.md).
