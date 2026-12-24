@@ -484,3 +484,7 @@ Verified 200 optimizer updates and 51,200 sampled responses. Mean training accur
 ## Replay both process weights on the same training mentions (initial) · 2026-12-24T19:26:07Z
 
 A negative local credit can coexist with a positive combined advantage. The check below isolates the arithmetic of the two registered process weights on fixed training responses. It keeps the original terminal gate and uses no evaluation scores. It cannot predict how sampling, gradients or accuracy will change under retraining. [Details](TASK-026_details.md).
+
+## q9_anchor_hybrid_g045 step=250 elapsed=1.215h · 2026-12-24T19:32:31Z
+
+Verified 250 optimizer updates and 64,000 sampled responses. Mean training accuracy was 81.38%, with 3 invalid traces and 0 at the token limit. The ranks generated 3,824,141 tokens. Mean update time was 16.87 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-026_details.md).
