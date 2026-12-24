@@ -600,3 +600,7 @@ The saved rollout queues after updates 3, 200, 250, 251 and 400 supply updates 4
 ## Measure training agreement before and after the first binding update · 2026-12-24T21:39:48Z
 
 Both pairs used the same registered prompt sequence through all six comparison points. At the end of warmup, the relative distance between the effective LoRA updates was 0.370129 for MedGemma and 0.263164 for Qwen. The pending training queues matched in 219 and 247 of 256 draws, respectively. This is a reproducibility check on a single seed. No training or evaluation decision depends on it. [Details](TASK-026_details.md).
+
+## Compare training drift on the fixed prompt sequence · 2026-12-24T21:40:10Z
+
+The four in-domain runs produced 162,049 eligible training pairs from 614,400 sampled traces. None used Derm1M. Absent injections accounted for 122,538 pairs (75.62%). Each policy saw the same 19,200 prompt occurrences. A separate scalar replay reproduced the full-domain per-step mean squared drift and all four domain contributions for each earlier policy. This analysis uses only training receipts. [Details](TASK-026_details.md).

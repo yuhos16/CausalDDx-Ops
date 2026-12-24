@@ -5719,3 +5719,145 @@ Within each family the columns follow registration order. MedGemma compares hybr
 A pending draw requires equal token sequence and truncation flag at the same training position. The queue at 250 feeds the first binding update, sampled from step 249. The queue at 251 uses step 250. Neither contains responses from a model updated with the new binding loss. There is no queue after step 600. Matched schedules permit divergence before binding through the realized sampling and numerical path. Differences later in training cannot by themselves establish a causal effect.
 
 Both independent passes verified each snapshot against its original digest. MedGemma receipt a18d406ada862249bcb7a0d4d3ffc3f19ca1f30615a28340019cbed7a0ec6bbc. Qwen receipt d4145f7069c95141424e931ca6ca2b9761d64c328810ba1fd89989f51e9ffa57.
+
+## Compare training drift on the fixed prompt sequence · 2026-12-24T21:40:10Z
+
+The four in-domain runs produced 162,049 eligible training pairs from 614,400 sampled traces. None used Derm1M. Absent injections accounted for 122,538 pairs (75.62%). Each policy saw the same 19,200 prompt occurrences. A separate scalar replay reproduced the full-domain per-step mean squared drift and all four domain contributions for each earlier policy. This analysis uses only training receipts.
+
+The first table aligns the last 350 updates of both studies, covering 11,200 prompts per policy. It excludes warmup. The earlier restricted column recomputes the average on in-domain pairs at those same updates. New minus restricted compares policies with different trajectories. It does not identify an isolated causal effect.
+
+| New | Earlier | New pairs | Earlier restricted pairs | Earlier all | Earlier restricted | New | New minus restricted |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | mg4_v2_hybrid_g025 | 39,072 | 37,494 | 10.640030 | 3.363557 | 7.226674 | +3.863117 |
+| mg4_anchor_hybrid_g040 | mg4_v2_hybrid_g025 | 38,678 | 37,494 | 10.640030 | 3.363557 | 4.420066 | +1.056509 |
+| q9_anchor_direct_g045 | q9_v2_direct_g045 | 42,203 | 41,305 | 0.460860 | 0.266353 | 0.475230 | +0.208878 |
+| q9_anchor_hybrid_g045 | q9_v2_direct_g045 | 42,096 | 41,305 | 0.460860 | 0.266353 | 0.380279 | +0.113926 |
+
+For a pair the drift is the squared difference of placebo and intact log probabilities of the training answer. We average within each optimizer step, use zero for an empty step and average over 600 updates. The 250 structural zeroes during process-only warmup reduce the 600-step mean for every new run by construction. The pooled mean weights each observed pair equally. The Derm1M share divides its contribution by the all-domain step mean. The restricted column retains only in-domain pairs and recomputes each denominator while holding every observed score fixed.
+
+| Policy | Pairs | Absent | Absent % | Derm1M | Derm1M share % | Step mean | Restricted | Pooled | Empty restricted steps |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 106,421 | 48,642 | 45.71 | 44,057 | 85.70 | 3.134717 | 0.765131 | 3.119819 | 0 |
+| mg4_v2_hybrid_g025 | 109,149 | 48,867 | 44.77 | 45,753 | 82.12 | 8.038062 | 2.465138 | 8.107368 | 0 |
+| mg4_anchor_hybrid_g020 | 39,072 | 30,171 | 77.22 | 0 | 0.00 | 4.215560 | 4.215560 | 7.363206 | 250 |
+| mg4_anchor_hybrid_g040 | 38,678 | 29,783 | 77.00 | 0 | 0.00 | 2.578372 | 2.578372 | 4.419671 | 250 |
+| q9_v2_direct_g045 | 115,075 | 51,752 | 44.97 | 45,587 | 69.48 | 0.393608 | 0.198550 | 0.397715 | 0 |
+| q9_v2_direct_g030 | 115,989 | 51,985 | 44.82 | 46,064 | 48.45 | 0.405534 | 0.343443 | 0.409017 | 0 |
+| q9_anchor_direct_g045 | 42,203 | 31,329 | 74.23 | 0 | 0.00 | 0.277218 | 0.277218 | 0.473277 | 250 |
+| q9_anchor_hybrid_g045 | 42,096 | 31,255 | 74.25 | 0 | 0.00 | 0.221829 | 0.221829 | 0.381080 | 250 |
+
+The first difference below removes Derm1M pairs from the earlier log arithmetically. The second compares the new policy with this restricted log. These two differences add to the total change. The residual includes changes in generated findings, eligibility, the learned policy and all recipe differences. The margin, timing and likelihood term also changed. No comparison identifies an isolated training effect of removing Derm1M.
+
+| In-domain | Earlier | Earlier mean | Restricted | New mean | Deletion | Residual | Total change |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | mg4_v2_hybrid_g025 | 8.038062 | 2.465138 | 4.215560 | -5.572924 | +1.750422 | -3.822502 |
+| mg4_anchor_hybrid_g040 | mg4_v2_hybrid_g025 | 8.038062 | 2.465138 | 2.578372 | -5.572924 | +0.113234 | -5.459690 |
+| q9_anchor_direct_g045 | q9_v2_direct_g045 | 0.393608 | 0.198550 | 0.277218 | -0.195059 | +0.078668 | -0.116391 |
+| q9_anchor_hybrid_g045 | q9_v2_direct_g045 | 0.393608 | 0.198550 | 0.221829 | -0.195059 | +0.023279 | -0.171779 |
+
+Within the three editor domains we also align prompt occurrences by training step, rank and group. Each reached occurrence has at least one eligible response. The last column averages the difference of within-occurrence mean drifts where both policies had pairs. The generated findings can differ even within a shared prompt.
+
+| In-domain | Earlier | Both | Earlier only | New only | Neither | Change on shared occurrences |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | mg4_v2_hybrid_g025 | 4,938 | 3,804 | 176 | 682 | +3.808363 |
+| mg4_anchor_hybrid_g040 | mg4_v2_hybrid_g025 | 4,893 | 3,849 | 144 | 714 | +0.575451 |
+| q9_anchor_direct_g045 | q9_v2_direct_g045 | 5,360 | 3,848 | 30 | 362 | +0.199997 |
+| q9_anchor_hybrid_g045 | q9_v2_direct_g045 | 5,356 | 3,852 | 25 | 367 | +0.115230 |
+
+Domain contributions use the original all-domain denominator at every step. They sum to the all-domain step mean. Low and high require all three probabilities to be at most 0.001 or at least 0.999 respectively. Above cap counts losses strictly above the clipping threshold before clipping. Open hinge requires a positive hinge and an unclipped loss below that threshold. Neither count measures the parameter gradient.
+
+| Policy | Domain | Traces | Pairs | Absent | Present | Low | High | Above cap | Open hinge | Contribution | Pooled |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | Derm1M | 76,800 | 44,057 | 0 | 44,057 | 16,651 | 24,961 | 7,805 | 29,707 | 2.686373 | 6.433920 |
+| mg4_v2_obs_g045 | Derm7pt | 38,400 | 25,946 | 22,331 | 3,615 | 8,495 | 17,311 | 3,942 | 18,931 | 0.448095 | 1.870305 |
+| mg4_v2_obs_g045 | SkinCon | 28,800 | 27,025 | 18,109 | 8,916 | 0 | 26,981 | 2 | 27,023 | 0.000249 | 0.001038 |
+| mg4_v2_obs_g045 | IU-Xray | 9,600 | 9,393 | 8,202 | 1,191 | 0 | 9,391 | 0 | 9,393 | 0.000000 | 0.000000 |
+| mg4_v2_hybrid_g025 | Derm1M | 76,800 | 45,753 | 0 | 45,753 | 8,194 | 33,099 | 8,786 | 34,925 | 6.601068 | 15.855998 |
+| mg4_v2_hybrid_g025 | Derm7pt | 38,400 | 26,808 | 22,389 | 4,419 | 8,981 | 4,026 | 6,436 | 16,073 | 0.934691 | 3.899702 |
+| mg4_v2_hybrid_g025 | SkinCon | 28,800 | 27,175 | 18,274 | 8,901 | 6 | 11,472 | 559 | 19,370 | 0.276065 | 1.113584 |
+| mg4_v2_hybrid_g025 | IU-Xray | 9,600 | 9,413 | 8,204 | 1,209 | 1 | 897 | 141 | 1,118 | 0.226238 | 2.618383 |
+| mg4_anchor_hybrid_g020 | Derm1M | 76,800 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.000000 | — |
+| mg4_anchor_hybrid_g020 | Derm7pt | 38,400 | 17,573 | 14,566 | 3,007 | 6,187 | 8,662 | 4,446 | 10,379 | 2.611332 | 10.136936 |
+| mg4_anchor_hybrid_g020 | SkinCon | 28,800 | 16,002 | 10,776 | 5,226 | 2 | 11,302 | 331 | 12,517 | 0.989505 | 4.184678 |
+| mg4_anchor_hybrid_g020 | IU-Xray | 9,600 | 5,497 | 4,829 | 668 | 5 | 717 | 65 | 766 | 0.614723 | 7.748882 |
+| mg4_anchor_hybrid_g040 | Derm1M | 76,800 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.000000 | — |
+| mg4_anchor_hybrid_g040 | Derm7pt | 38,400 | 17,178 | 14,209 | 2,969 | 2,349 | 10,979 | 2,264 | 12,838 | 1.107113 | 4.294998 |
+| mg4_anchor_hybrid_g040 | SkinCon | 28,800 | 15,994 | 10,742 | 5,252 | 5 | 10,676 | 331 | 12,282 | 1.176406 | 4.860560 |
+| mg4_anchor_hybrid_g040 | IU-Xray | 9,600 | 5,506 | 4,832 | 674 | 0 | 691 | 55 | 800 | 0.294853 | 3.527928 |
+| q9_v2_direct_g045 | Derm1M | 76,800 | 45,587 | 0 | 45,587 | 1,825 | 948 | 4,731 | 17,711 | 0.273460 | 0.697257 |
+| q9_v2_direct_g045 | Derm7pt | 38,400 | 32,367 | 25,067 | 7,300 | 135 | 838 | 1,776 | 11,197 | 0.079552 | 0.287222 |
+| q9_v2_direct_g045 | SkinCon | 28,800 | 27,607 | 18,465 | 9,142 | 0 | 1,255 | 301 | 3,246 | 0.017327 | 0.071590 |
+| q9_v2_direct_g045 | IU-Xray | 9,600 | 9,514 | 8,220 | 1,294 | 0 | 352 | 105 | 1,216 | 0.023271 | 0.284668 |
+| q9_v2_direct_g030 | Derm1M | 76,800 | 46,064 | 0 | 46,064 | 768 | 4 | 4,323 | 14,951 | 0.196472 | 0.497894 |
+| q9_v2_direct_g030 | Derm7pt | 38,400 | 32,746 | 25,266 | 7,480 | 228 | 299 | 1,634 | 11,920 | 0.177765 | 0.637299 |
+| q9_v2_direct_g030 | SkinCon | 28,800 | 27,658 | 18,494 | 9,164 | 0 | 828 | 281 | 3,416 | 0.013872 | 0.057592 |
+| q9_v2_direct_g030 | IU-Xray | 9,600 | 9,521 | 8,225 | 1,296 | 0 | 128 | 106 | 1,216 | 0.017425 | 0.214750 |
+| q9_anchor_direct_g045 | Derm1M | 76,800 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.000000 | — |
+| q9_anchor_direct_g045 | Derm7pt | 38,400 | 20,400 | 15,602 | 4,798 | 1 | 3,828 | 759 | 9,412 | 0.146976 | 0.518955 |
+| q9_anchor_direct_g045 | SkinCon | 28,800 | 16,252 | 10,887 | 5,365 | 0 | 1,611 | 249 | 3,144 | 0.051779 | 0.226509 |
+| q9_anchor_direct_g045 | IU-Xray | 9,600 | 5,551 | 4,840 | 711 | 0 | 541 | 67 | 731 | 0.078463 | 1.027890 |
+| q9_anchor_hybrid_g045 | Derm1M | 76,800 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.000000 | — |
+| q9_anchor_hybrid_g045 | Derm7pt | 38,400 | 20,280 | 15,520 | 4,760 | 1 | 3,118 | 673 | 8,858 | 0.092233 | 0.330642 |
+| q9_anchor_hybrid_g045 | SkinCon | 28,800 | 16,266 | 10,895 | 5,371 | 0 | 1,492 | 257 | 2,872 | 0.050115 | 0.219224 |
+| q9_anchor_hybrid_g045 | IU-Xray | 9,600 | 5,550 | 4,840 | 710 | 0 | 516 | 67 | 729 | 0.079481 | 1.039752 |
+
+### Where the model found the cited concept
+
+The prompt domain, the information weight and the editor direction are separate properties. The Derm1M columns count all aligned claims with global information weight 1.0 and all eligible counterfactual pairs, respectively. For the earlier full-domain policies Derm1M used borrowed dermatology directions. The next five columns cover only Derm7pt, SkinCon and IU-Xray training prompts.
+
+Each of the 54 frozen operator entries was matched by name using both backbone files. Local denotes an exact direction from the same training domain. Other trained denotes an exact direction from another domain. Prevalence only denotes an extra IU-Xray name with a known frequency and no dedicated direction. Other projected covers the remaining names with no exact direction. Both projected categories use the frozen model's concept embedding and direction mixture. The uncited control always uses an exact registered direction. Counts include repeated response pairs.
+
+| Policy | Derm1M claims | Derm1M pairs | In-domain pairs | Local | Other trained | Prevalence only | Other projected |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 145,682 | 44,057 | 62,364 | 61,117 | 3 | 714 | 530 |
+| mg4_v2_hybrid_g025 | 144,865 | 45,753 | 63,396 | 62,303 | 26 | 714 | 353 |
+| mg4_anchor_hybrid_g020 | 150,009 | 0 | 39,072 | 34,176 | 2,307 | 416 | 2,173 |
+| mg4_anchor_hybrid_g040 | 149,749 | 0 | 38,678 | 34,933 | 2,283 | 416 | 1,046 |
+| q9_v2_direct_g045 | 133,199 | 45,587 | 69,488 | 68,762 | 2 | 720 | 4 |
+| q9_v2_direct_g030 | 132,869 | 46,064 | 69,925 | 69,198 | 3 | 720 | 4 |
+| q9_anchor_direct_g045 | 133,175 | 0 | 42,203 | 41,784 | 1 | 416 | 2 |
+| q9_anchor_hybrid_g045 | 133,012 | 0 | 42,096 | 41,675 | 2 | 416 | 3 |
+
+The contribution column preserves the original step denominator, including any Derm1M pairs. Empty groups are omitted. The historical and new estimates are descriptive because generated citations vary between policies.
+
+| Policy | Cited concept category | Pairs | Absent | Above cap | Contribution |
+| --- | --- | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | local | 61,117 | 48,121 | 3,757 | 0.437383 |
+| mg4_v2_obs_g045 | other trained | 3 | 1 | 1 | 0.000057 |
+| mg4_v2_obs_g045 | prevalence only | 714 | 0 | 0 | 0.000000 |
+| mg4_v2_obs_g045 | other projected | 530 | 520 | 186 | 0.010904 |
+| mg4_v2_hybrid_g025 | local | 62,303 | 48,509 | 6,924 | 1.421211 |
+| mg4_v2_hybrid_g025 | other trained | 26 | 16 | 16 | 0.002713 |
+| mg4_v2_hybrid_g025 | prevalence only | 714 | 0 | 0 | 0.000000 |
+| mg4_v2_hybrid_g025 | other projected | 353 | 342 | 196 | 0.013070 |
+| mg4_anchor_hybrid_g020 | local | 34,176 | 25,830 | 2,668 | 3.744547 |
+| mg4_anchor_hybrid_g020 | other trained | 2,307 | 2,202 | 1,077 | 0.177168 |
+| mg4_anchor_hybrid_g020 | prevalence only | 416 | 0 | 1 | 0.002124 |
+| mg4_anchor_hybrid_g020 | other projected | 2,173 | 2,139 | 1,096 | 0.291720 |
+| mg4_anchor_hybrid_g040 | local | 34,933 | 26,613 | 1,815 | 2.274376 |
+| mg4_anchor_hybrid_g040 | other trained | 2,283 | 2,167 | 440 | 0.221280 |
+| mg4_anchor_hybrid_g040 | prevalence only | 416 | 0 | 3 | 0.001659 |
+| mg4_anchor_hybrid_g040 | other projected | 1,046 | 1,003 | 392 | 0.081057 |
+| q9_v2_direct_g045 | local | 68,762 | 51,749 | 2,179 | 0.120089 |
+| q9_v2_direct_g045 | other trained | 2 | 0 | 0 | 0.000000 |
+| q9_v2_direct_g045 | prevalence only | 720 | 0 | 2 | 0.000051 |
+| q9_v2_direct_g045 | other projected | 4 | 3 | 1 | 0.000008 |
+| q9_v2_direct_g030 | local | 69,198 | 51,984 | 2,016 | 0.208986 |
+| q9_v2_direct_g030 | other trained | 3 | 0 | 0 | 0.000000 |
+| q9_v2_direct_g030 | prevalence only | 720 | 0 | 2 | 0.000062 |
+| q9_v2_direct_g030 | other projected | 4 | 1 | 3 | 0.000013 |
+| q9_anchor_direct_g045 | local | 41,784 | 31,328 | 1,072 | 0.276939 |
+| q9_anchor_direct_g045 | other trained | 1 | 0 | 0 | 0.000000 |
+| q9_anchor_direct_g045 | prevalence only | 416 | 0 | 2 | 0.000141 |
+| q9_anchor_direct_g045 | other projected | 2 | 1 | 1 | 0.000138 |
+| q9_anchor_hybrid_g045 | local | 41,675 | 31,253 | 994 | 0.221297 |
+| q9_anchor_hybrid_g045 | other trained | 2 | 0 | 0 | 0.000000 |
+| q9_anchor_hybrid_g045 | prevalence only | 416 | 0 | 2 | 0.000157 |
+| q9_anchor_hybrid_g045 | other projected | 3 | 2 | 1 | 0.000375 |
+
+Training split eaae2a153d1492d0cc0eae2474eecdb58210b2be6cabb584dc1d29365e0148ea. Ordered prompt digest 7cc0440e3d5725424201ad3b1b83729b130766f2133329d33c7593c42debbd84. Program 157dc68bf5795e4f26bd5d905e22dc53d076c359084f390d639db8f89709e42d. Each receipt reproduced byte for byte on a separate CPU pass.
+
+| Backbone | Previous signed replay | Paired replay |
+| --- | ---: | ---: |
+| mg4 | 280c722afeed324a20850df71f5d8867da9fc3afda0af78f0f8ddb30b556f3b1 | bc60b457fb391f6c33c60d03248e4c351e7b0ce34c88d9d6d32bce4c60a0215a |
+| q9 | 098deea4e474c309fe18937fcf082e847edbb627e2ce069f1b7554d24392c930 | 48aa572a1472e30ebb4b64e7c7976a527cbd8eb2e15c73e1fd71133f4a51f5dc |
