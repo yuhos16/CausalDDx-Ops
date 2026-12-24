@@ -180,3 +180,31 @@ The effective coefficient at update 200 was 0.000. The first 200 updates had zer
 | Derm7pt | 0 |
 | SkinCon | 0 |
 | IU-Xray | 0 |
+
+## Measure utilization by GPU role through step 200 · 2026-12-24T09:33:02Z
+
+On the first MedGemma run, the two dedicated rollout engines averaged 36.34% across the two cards. The shared engine averaged 75.10%, and the four policy ranks averaged 73.75%. Rank 0 spent 60.1792% of logged step time in the post-update interval, which includes waiting for the queued rollout, verifying it and reducing the metrics.
+
+The windows run from the first completed update to the indicated checkpoint. Times are from the UTC training log with one-second resolution. They include checkpoint overhead between updates. Mean step time and the wait fraction use the finer monotonic step timers. The post-update interval includes CPU handling and distributed synchronization and cannot isolate queue latency by itself. Generation and policy computations overlap. The number of sampled responses per second divides the number of updates in each window times 256 by wall-clock seconds.
+
+| Run | Updates | Mean step s | Mean post-update ms | P95 ms | Max ms | Post-update share | Responses/s | Min rollout free GiB | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | 199 | 16.259 | 9784.65 | 10929.97 | 12011.31 | 60.1792% | 15.709 | 8.61 | 32.65 |
+
+| Run | First completion | End | Wall s | Least observed s per card | Gaps over 30 s across cards | Mean GPU % |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | 2026-12-24T08:37:42.000Z | 2026-12-24T09:31:45.000Z | 3243.0 | 3241.75 | 0 | 63.25 |
+
+Utilization and memory means are time weighted. A second 10-second sampler fills only intervals above three seconds in the one-second series. Intervals still longer than thirty seconds are excluded. The independent 10-second mean is also shown. GPU 2 serves two logical queues sequentially with a single resident engine. These observations describe this seven-device execution. They cannot establish identical throughput or numerical trajectories on eight devices.
+
+| Run | GPU | Assignment | GPU % | 10 s series % | Memory % | Peak memory % | Largest gap s | Extra samples |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | 0 | Rollout 0 | 36.007 | 35.793 | 80.76 | 80.7957 | 1.183 | 0 |
+| mg4_anchor_hybrid_g020 | 1 | Rollout 1 | 36.68 | 35.093 | 80.723 | 80.7957 | 1.135 | 0 |
+| mg4_anchor_hybrid_g020 | 2 | Rollout 2 and 3 | 75.101 | 74.337 | 80.655 | 80.6573 | 1.135 | 0 |
+| mg4_anchor_hybrid_g020 | 3 | Policy 0 | 86.222 | 86.615 | 71.216 | 72.6984 | 1.16 | 0 |
+| mg4_anchor_hybrid_g020 | 4 | Policy 1 | 86.459 | 88.127 | 69.874 | 71.9048 | 1.185 | 0 |
+| mg4_anchor_hybrid_g020 | 5 | Policy 2 | 69.69 | 71.233 | 69.887 | 71.4571 | 1.185 | 0 |
+| mg4_anchor_hybrid_g020 | 6 | Policy 3 | 52.617 | 53.778 | 70.299 | 71.9862 | 1.183 | 0 |
+
+Summary d9c477ed7d30b2c1c2ad6123df3e4ed1b1f8afd959404ea75f56bac0cf13c36d. Source-window digests for the one-second and ten-second logs are 8a2616c5b022877578e7cccd1ef7db502186eb3e8d222bcccadbcc5d3b37b6ad and 4caaef937730689fddf6ab431fcaf69f1ab881da7cfeb2568aa645861e926316. A second guarded computation independently reread both streams and matched the summary byte for byte.
