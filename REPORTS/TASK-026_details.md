@@ -5681,3 +5681,16 @@ Utilization and memory means are time weighted. A second 10-second sampler fills
 | q9_anchor_hybrid_g045 | 6 | Policy 3 | 76.056 | 75.469 | 91.806 | 92.5519 | 24.483 | 0 |
 
 Summary 147f8442f65ccf4d4d1f9b0d62eb250df1d3045146a2b395d746c0711597d06f. Source-window digests for the one-second and ten-second logs are a8d4d0d14ac6e1059bdeb5a97ad2948fa6f9e78cdbb621eab4c6c957206b26b0 and 29e4491fb6652e994269d5368c11fe582c327a1e3e32b38652c7148dfbca883d. A second guarded computation independently reread both streams and matched the summary byte for byte.
+
+## Replay training answer paths across twenty training snapshots · 2026-12-24T21:39:36Z
+
+The saved rollout queues after updates 3, 200, 250, 251 and 400 supply updates 4, 201, 251, 252 and 401. The first two queues produced no edits. The 96 prompts shared with the prior audit matched its digest. Replaying all 160 matched prompt occurrences per policy recovers each selected training citation, the answer token sequence and the first scored position. For observation-conditioned pairs, an independent linear scan of the generated tokens located the last complete observation. All stored masked-prefix digests and scored-span lengths agreed with this reconstruction. Direct pairs had no observation-prefix receipt. The direct check compares tokenizer output with the registered path and does not observe the GPU input tensor. Every observed Derm1M claim carried unit information weight and every corresponding response had zero counterfactual pairs.
+
+| Policy | Training responses | Eligible pairs | Observation prefix | Direct prefix | Joint and split differ | Derm1M global claims |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | 1280 | 342 | 70 | 272 | 0 | 1210 |
+| mg4_anchor_hybrid_g040 | 1280 | 348 | 71 | 277 | 0 | 1203 |
+| q9_anchor_direct_g045 | 1280 | 368 | 0 | 368 | 0 | 1077 |
+| q9_anchor_hybrid_g045 | 1280 | 368 | 88 | 280 | 0 | 1081 |
+
+For these eligible in-domain pairs the joint and split token sequences were identical. The last column counts aligned Derm1M claims, including repeated occurrences. These training questions remain in the reader objective. The sampled steps audit implementation, with no performance comparison or selection. Training queue replay SHA-256 efce18fa9f8811d045ef297e038d28c159ff2c14e7ae548759430e8993331702. No generated text, prompt identifiers or images are published.
