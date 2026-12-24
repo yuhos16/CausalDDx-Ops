@@ -800,3 +800,7 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 | q9_sonly_ont_v2 | correct_text | Absent | 218 | 63.30 [57.34, 68.81] |
 | q9_sonly_ont_v2 | correct_text | Present | 82 | 12.20 [6.10, 18.29] |
 | q9_sonly_ont_v2 | correct_text | Unassigned | 0 | — |
+
+## Verify the masked development panel and paired intervals · 2026-12-24T22:07:39Z
+
+The 12 fixed policies each returned 1,840 screened development responses. A direct replay and an independent computation verified all 216 estimates and intervals. The clinical leaderboard remains reserved for its prespecified clinical rows. This development analysis did not select a policy or alter training. [Details](TASK-026_details.md).

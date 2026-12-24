@@ -6538,3 +6538,179 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 | q9_sonly_ont_v2 | correct_text | Absent | 218 | 63.30 [57.34, 68.81] |
 | q9_sonly_ont_v2 | correct_text | Present | 82 | 12.20 [6.10, 18.29] |
 | q9_sonly_ont_v2 | correct_text | Unassigned | 0 | — |
+
+## Verify the masked development panel and paired intervals · 2026-12-24T22:07:39Z
+
+The 12 fixed policies each returned 1,840 screened development responses. A direct replay and an independent computation verified all 216 estimates and intervals. The clinical leaderboard remains reserved for its prespecified clinical rows. This development analysis did not select a policy or alter training.
+
+The first four panels use the primary development fold. The last two are sensitivity analyses excluding five lesions with the same image in both slots. A contrast subtracts the right-hand policy from the left-hand policy. Values are percentages, differences are percentage points, and brackets show paired 95% intervals.
+
+### Derm7pt diagnosis
+
+181 questions from 181 cases. Reference counts are basal cell carcinoma 7, melanoma 56, nevus 88, other 22, seborrheic keratosis 8.
+
+| Policy | BAcc | Mal. Sens. | Invalid |
+| --- | ---: | ---: | ---: |
+| MedGemma Outcome-GRPO | 60.58 [54.12, 67.92] | 51.79 [39.29, 64.29] | 0 |
+| MedGemma Occlusion | 57.24 [52.08, 62.27] | 58.93 [46.43, 71.43] | 2 |
+| MedGemma CausalDDx-GRPO-only | 61.92 [53.08, 70.36] | 62.50 [50.00, 75.00] | 0 |
+| MedGemma CausalDDx v1 | 58.44 [53.15, 63.57] | 53.57 [41.07, 66.07] | 0 |
+| MedGemma CausalDDx in-domain hybrid 0.020 | 56.59 [50.16, 63.96] | 50.00 [37.50, 62.50] | 1 |
+| MedGemma CausalDDx in-domain hybrid 0.040 | 58.21 [51.72, 65.71] | 53.57 [41.07, 66.07] | 2 |
+| Qwen Outcome-GRPO | 61.30 [51.40, 71.33] | 57.14 [44.64, 69.64] | 0 |
+| Qwen Occlusion | 59.29 [49.80, 68.86] | 60.71 [48.21, 73.21] | 0 |
+| Qwen CausalDDx-GRPO-only | 56.79 [47.89, 65.29] | 60.71 [48.21, 73.21] | 0 |
+| Qwen CausalDDx v1 | 56.30 [47.44, 65.03] | 57.14 [44.64, 69.64] | 0 |
+| Qwen CausalDDx in-domain direct 0.045 | 62.53 [52.69, 72.47] | 55.36 [42.86, 67.86] | 0 |
+| Qwen CausalDDx in-domain hybrid 0.045 | 60.71 [51.04, 70.39] | 55.36 [42.86, 67.86] | 0 |
+
+| Left | Right | BAcc | Mal. Sens. |
+| --- | --- | ---: | ---: |
+| MedGemma CausalDDx in-domain hybrid 0.020 | MedGemma CausalDDx v1 | -1.85 [-8.18, +5.39] | -3.57 [-14.29, +7.14] |
+| MedGemma CausalDDx in-domain hybrid 0.040 | MedGemma CausalDDx v1 | -0.23 [-6.33, +6.72] | +0.00 [-10.71, +10.71] |
+| MedGemma CausalDDx in-domain hybrid 0.040 | MedGemma CausalDDx in-domain hybrid 0.020 | +1.62 [-2.70, +6.30] | +3.57 [-5.36, +12.50] |
+| Qwen CausalDDx in-domain direct 0.045 | Qwen CausalDDx v1 | +6.23 [-0.42, +13.83] | -1.79 [-10.71, +7.14] |
+| Qwen CausalDDx in-domain hybrid 0.045 | Qwen CausalDDx v1 | +4.42 [-1.30, +10.94] | -1.79 [-10.71, +7.14] |
+| Qwen CausalDDx in-domain hybrid 0.045 | Qwen CausalDDx in-domain direct 0.045 | -1.82 [-7.50, +2.05] | +0.00 [+0.00, +0.00] |
+
+### Derm7pt checklist
+
+1,267 questions from 181 cases. Reference counts are absent 929, present 338.
+
+| Policy | Pos. F1 | Neg. Spec. | Invalid |
+| --- | ---: | ---: | ---: |
+| MedGemma Outcome-GRPO | 52.56 [47.35, 57.40] | 88.37 [85.62, 90.93] | 0 |
+| MedGemma Occlusion | 43.82 [37.80, 49.44] | 88.81 [85.98, 91.38] | 29 |
+| MedGemma CausalDDx-GRPO-only | 50.77 [45.05, 56.15] | 89.56 [86.88, 92.00] | 0 |
+| MedGemma CausalDDx v1 | 51.95 [46.38, 56.92] | 89.45 [86.62, 92.02] | 0 |
+| MedGemma CausalDDx in-domain hybrid 0.020 | 45.95 [40.00, 51.39] | 92.36 [90.05, 94.38] | 0 |
+| MedGemma CausalDDx in-domain hybrid 0.040 | 49.29 [43.71, 54.48] | 90.64 [88.13, 92.89] | 0 |
+| Qwen Outcome-GRPO | 64.15 [59.74, 68.39] | 88.05 [85.64, 90.33] | 0 |
+| Qwen Occlusion | 66.49 [62.62, 70.26] | 81.70 [78.64, 84.66] | 0 |
+| Qwen CausalDDx-GRPO-only | 58.64 [53.36, 63.60] | 92.79 [90.80, 94.66] | 0 |
+| Qwen CausalDDx v1 | 61.29 [56.16, 65.99] | 91.07 [88.96, 92.99] | 0 |
+| Qwen CausalDDx in-domain direct 0.045 | 59.56 [54.31, 64.51] | 91.71 [89.66, 93.65] | 0 |
+| Qwen CausalDDx in-domain hybrid 0.045 | 57.71 [51.89, 63.05] | 93.65 [91.76, 95.41] | 0 |
+
+| Left | Right | Pos. F1 | Neg. Spec. |
+| --- | --- | ---: | ---: |
+| MedGemma CausalDDx in-domain hybrid 0.020 | MedGemma CausalDDx v1 | -6.00 [-9.13, -3.05] | +2.91 [+1.67, +4.26] |
+| MedGemma CausalDDx in-domain hybrid 0.040 | MedGemma CausalDDx v1 | -2.66 [-6.21, +0.80] | +1.18 [-0.11, +2.60] |
+| MedGemma CausalDDx in-domain hybrid 0.040 | MedGemma CausalDDx in-domain hybrid 0.020 | +3.34 [+0.38, +6.56] | -1.72 [-3.02, -0.42] |
+| Qwen CausalDDx in-domain direct 0.045 | Qwen CausalDDx v1 | -1.72 [-4.07, +0.66] | +0.65 [-0.43, +1.83] |
+| Qwen CausalDDx in-domain hybrid 0.045 | Qwen CausalDDx v1 | -3.58 [-6.25, -0.96] | +2.58 [+1.52, +3.80] |
+| Qwen CausalDDx in-domain hybrid 0.045 | Qwen CausalDDx in-domain direct 0.045 | -1.85 [-4.29, +0.39] | +1.94 [+1.07, +2.89] |
+
+### SkinCon, seen findings only
+
+301 questions from 301 cases. Reference counts are absent 163, present 138.
+
+| Policy | Pos. F1 | Neg. Spec. | Invalid |
+| --- | ---: | ---: | ---: |
+| MedGemma Outcome-GRPO | 87.36 [83.33, 91.24] | 88.96 [84.05, 93.25] | 0 |
+| MedGemma Occlusion | 86.23 [81.92, 90.21] | 88.34 [83.44, 93.25] | 1 |
+| MedGemma CausalDDx-GRPO-only | 88.00 [83.94, 91.81] | 90.18 [85.28, 94.48] | 0 |
+| MedGemma CausalDDx v1 | 87.05 [82.91, 90.91] | 88.34 [83.44, 93.25] | 0 |
+| MedGemma CausalDDx in-domain hybrid 0.020 | 86.64 [82.40, 90.53] | 88.34 [83.44, 93.25] | 0 |
+| MedGemma CausalDDx in-domain hybrid 0.040 | 87.68 [83.58, 91.49] | 89.57 [84.66, 93.87] | 0 |
+| Qwen Outcome-GRPO | 88.57 [84.67, 92.20] | 88.96 [84.05, 93.25] | 0 |
+| Qwen Occlusion | 88.50 [84.81, 91.99] | 86.50 [80.98, 91.41] | 0 |
+| Qwen CausalDDx-GRPO-only | 89.05 [85.19, 92.70] | 91.41 [87.12, 95.71] | 0 |
+| Qwen CausalDDx v1 | 89.61 [85.92, 93.09] | 90.18 [85.28, 94.48] | 0 |
+| Qwen CausalDDx in-domain direct 0.045 | 88.89 [85.03, 92.42] | 89.57 [84.66, 93.87] | 0 |
+| Qwen CausalDDx in-domain hybrid 0.045 | 89.21 [85.41, 92.75] | 90.18 [85.28, 94.48] | 0 |
+
+| Left | Right | Pos. F1 | Neg. Spec. |
+| --- | --- | ---: | ---: |
+| MedGemma CausalDDx in-domain hybrid 0.020 | MedGemma CausalDDx v1 | -0.41 [-1.69, +0.64] | +0.00 [-1.84, +1.84] |
+| MedGemma CausalDDx in-domain hybrid 0.040 | MedGemma CausalDDx v1 | +0.63 [-0.62, +1.92] | +1.23 [-1.23, +3.68] |
+| MedGemma CausalDDx in-domain hybrid 0.040 | MedGemma CausalDDx in-domain hybrid 0.020 | +1.04 [+0.00, +2.35] | +1.23 [+0.00, +3.07] |
+| Qwen CausalDDx in-domain direct 0.045 | Qwen CausalDDx v1 | -0.72 [-1.87, +0.00] | -0.61 [-1.84, +0.00] |
+| Qwen CausalDDx in-domain hybrid 0.045 | Qwen CausalDDx v1 | -0.40 [-1.24, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen CausalDDx in-domain hybrid 0.045 | Qwen CausalDDx in-domain direct 0.045 | +0.32 [+0.00, +0.99] | +0.61 [+0.00, +1.84] |
+
+### IU-Xray
+
+91 questions from 91 cases. Reference counts are absent 78, present 13.
+
+| Policy | Pos. F1 | Neg. Spec. | Invalid |
+| --- | ---: | ---: | ---: |
+| MedGemma Outcome-GRPO | 88.00 [72.73, 100.00] | 98.72 [96.15, 100.00] | 0 |
+| MedGemma Occlusion | 78.26 [55.56, 96.00] | 98.72 [96.15, 100.00] | 0 |
+| MedGemma CausalDDx-GRPO-only | 88.00 [72.73, 100.00] | 98.72 [96.15, 100.00] | 0 |
+| MedGemma CausalDDx v1 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| MedGemma CausalDDx in-domain hybrid 0.020 | 88.00 [72.73, 100.00] | 98.72 [96.15, 100.00] | 0 |
+| MedGemma CausalDDx in-domain hybrid 0.040 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| Qwen Outcome-GRPO | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| Qwen Occlusion | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| Qwen CausalDDx-GRPO-only | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| Qwen CausalDDx v1 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| Qwen CausalDDx in-domain direct 0.045 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| Qwen CausalDDx in-domain hybrid 0.045 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+
+| Left | Right | Pos. F1 | Neg. Spec. |
+| --- | --- | ---: | ---: |
+| MedGemma CausalDDx in-domain hybrid 0.020 | MedGemma CausalDDx v1 | -3.67 [-10.29, +0.00] | -1.28 [-3.85, +0.00] |
+| MedGemma CausalDDx in-domain hybrid 0.040 | MedGemma CausalDDx v1 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| MedGemma CausalDDx in-domain hybrid 0.040 | MedGemma CausalDDx in-domain hybrid 0.020 | +3.67 [+0.00, +10.29] | +1.28 [+0.00, +3.85] |
+| Qwen CausalDDx in-domain direct 0.045 | Qwen CausalDDx v1 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen CausalDDx in-domain hybrid 0.045 | Qwen CausalDDx v1 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen CausalDDx in-domain hybrid 0.045 | Qwen CausalDDx in-domain direct 0.045 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+
+### Derm7pt diagnosis, distinct views
+
+176 questions from 176 cases. Reference counts are basal cell carcinoma 7, melanoma 54, nevus 88, other 19, seborrheic keratosis 8.
+
+| Policy | BAcc | Mal. Sens. | Invalid |
+| --- | ---: | ---: | ---: |
+| MedGemma Outcome-GRPO | 62.69 [56.12, 70.02] | 53.70 [40.74, 66.67] | 0 |
+| MedGemma Occlusion | 59.11 [53.73, 64.37] | 61.11 [48.15, 74.07] | 2 |
+| MedGemma CausalDDx-GRPO-only | 64.53 [55.83, 72.89] | 64.81 [51.85, 77.78] | 0 |
+| MedGemma CausalDDx v1 | 60.70 [55.41, 65.66] | 55.56 [42.59, 68.52] | 0 |
+| MedGemma CausalDDx in-domain hybrid 0.020 | 58.25 [51.59, 65.62] | 51.85 [38.89, 64.81] | 1 |
+| MedGemma CausalDDx in-domain hybrid 0.040 | 60.05 [53.38, 67.44] | 55.56 [42.59, 68.52] | 2 |
+| Qwen Outcome-GRPO | 62.87 [52.79, 72.62] | 59.26 [46.30, 72.22] | 0 |
+| Qwen Occlusion | 60.88 [51.34, 70.11] | 62.96 [50.00, 75.93] | 0 |
+| Qwen CausalDDx-GRPO-only | 58.67 [49.71, 67.30] | 62.96 [50.00, 75.93] | 0 |
+| Qwen CausalDDx v1 | 57.10 [48.13, 65.85] | 59.26 [46.30, 72.22] | 0 |
+| Qwen CausalDDx in-domain direct 0.045 | 64.23 [54.01, 73.98] | 57.41 [44.44, 70.37] | 0 |
+| Qwen CausalDDx in-domain hybrid 0.045 | 61.51 [51.82, 70.88] | 57.41 [44.44, 70.37] | 0 |
+
+| Left | Right | BAcc | Mal. Sens. |
+| --- | --- | ---: | ---: |
+| MedGemma CausalDDx in-domain hybrid 0.020 | MedGemma CausalDDx v1 | -2.45 [-9.14, +5.05] | -3.70 [-14.81, +7.41] |
+| MedGemma CausalDDx in-domain hybrid 0.040 | MedGemma CausalDDx v1 | -0.66 [-7.03, +6.53] | +0.00 [-11.11, +11.11] |
+| MedGemma CausalDDx in-domain hybrid 0.040 | MedGemma CausalDDx in-domain hybrid 0.020 | +1.79 [-3.39, +6.97] | +3.70 [-5.56, +12.96] |
+| Qwen CausalDDx in-domain direct 0.045 | Qwen CausalDDx v1 | +7.13 [+0.61, +14.40] | -1.85 [-11.11, +7.41] |
+| Qwen CausalDDx in-domain hybrid 0.045 | Qwen CausalDDx v1 | +4.40 [-0.83, +10.80] | -1.85 [-11.11, +7.41] |
+| Qwen CausalDDx in-domain hybrid 0.045 | Qwen CausalDDx in-domain direct 0.045 | -2.73 [-7.95, +0.23] | +0.00 [+0.00, +0.00] |
+
+### Derm7pt checklist, distinct views
+
+1,232 questions from 176 cases. Reference counts are absent 901, present 331.
+
+| Policy | Pos. F1 | Neg. Spec. | Invalid |
+| --- | ---: | ---: | ---: |
+| MedGemma Outcome-GRPO | 53.31 [48.06, 58.11] | 88.79 [86.02, 91.39] | 0 |
+| MedGemma Occlusion | 44.73 [38.65, 50.26] | 89.35 [86.59, 91.92] | 26 |
+| MedGemma CausalDDx-GRPO-only | 51.67 [45.89, 57.05] | 89.90 [87.24, 92.35] | 0 |
+| MedGemma CausalDDx v1 | 52.71 [47.13, 57.69] | 89.90 [87.07, 92.50] | 0 |
+| MedGemma CausalDDx in-domain hybrid 0.020 | 46.54 [40.40, 52.09] | 92.45 [90.15, 94.59] | 0 |
+| MedGemma CausalDDx in-domain hybrid 0.040 | 50.09 [44.53, 55.17] | 90.90 [88.43, 93.18] | 0 |
+| Qwen Outcome-GRPO | 64.71 [60.26, 68.81] | 88.24 [85.71, 90.54] | 0 |
+| Qwen Occlusion | 66.94 [63.03, 70.69] | 82.02 [78.88, 84.95] | 0 |
+| Qwen CausalDDx-GRPO-only | 59.18 [53.86, 64.07] | 92.90 [90.83, 94.73] | 0 |
+| Qwen CausalDDx v1 | 61.85 [56.62, 66.48] | 91.12 [88.98, 93.13] | 0 |
+| Qwen CausalDDx in-domain direct 0.045 | 59.97 [54.61, 64.87] | 91.90 [89.78, 93.82] | 0 |
+| Qwen CausalDDx in-domain hybrid 0.045 | 57.88 [52.01, 63.23] | 93.67 [91.67, 95.42] | 0 |
+
+| Left | Right | Pos. F1 | Neg. Spec. |
+| --- | --- | ---: | ---: |
+| MedGemma CausalDDx in-domain hybrid 0.020 | MedGemma CausalDDx v1 | -6.17 [-9.38, -3.22] | +2.55 [+1.39, +3.82] |
+| MedGemma CausalDDx in-domain hybrid 0.040 | MedGemma CausalDDx v1 | -2.61 [-6.16, +0.74] | +1.00 [-0.22, +2.38] |
+| MedGemma CausalDDx in-domain hybrid 0.040 | MedGemma CausalDDx in-domain hybrid 0.020 | +3.55 [+0.57, +6.86] | -1.55 [-2.80, -0.22] |
+| Qwen CausalDDx in-domain direct 0.045 | Qwen CausalDDx v1 | -1.88 [-4.21, +0.43] | +0.78 [-0.23, +1.88] |
+| Qwen CausalDDx in-domain hybrid 0.045 | Qwen CausalDDx v1 | -3.97 [-6.59, -1.44] | +2.55 [+1.48, +3.72] |
+| Qwen CausalDDx in-domain hybrid 0.045 | Qwen CausalDDx in-domain direct 0.045 | -2.09 [-4.54, +0.20] | +1.78 [+0.89, +2.72] |
+
+Estimates d3b08b71d813237feed92c95622b6ad463c3ca6197dd2087da24544cb06478bb. Independent verification d68257a59a6f2614e3a3c1fdb1250072495acc7b6df944428785daba1a73c158. Maximum absolute discrepancy 1.11e-16. The intervals condition on one training seed and the screened development sample.
