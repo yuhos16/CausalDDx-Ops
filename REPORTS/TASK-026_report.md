@@ -480,3 +480,7 @@ In the exploratory MedGemma-4B training comparison, Hybrid 0.040 minus Hybrid 0.
 ## q9_anchor_hybrid_g045 step=200 elapsed=0.988h · 2026-12-24T19:18:58Z
 
 Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 81.20%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,051,612 tokens. Mean update time was 17.00 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-026_details.md).
+
+## Replay both process weights on the same training mentions (initial) · 2026-12-24T19:26:07Z
+
+A negative local credit can coexist with a positive combined advantage. The check below isolates the arithmetic of the two registered process weights on fixed training responses. It keeps the original terminal gate and uses no evaluation scores. It cannot predict how sampling, gradients or accuracy will change under retraining. [Details](TASK-026_details.md).

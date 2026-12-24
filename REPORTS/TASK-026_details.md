@@ -3947,3 +3947,120 @@ The effective coefficient at update 200 was 0.000. The first 200 updates had zer
 | Derm7pt | 0 |
 | SkinCon | 0 |
 | IU-Xray | 0 |
+
+## Replay both process weights on the same training mentions (initial) · 2026-12-24T19:26:07Z
+
+A negative local credit can coexist with a positive combined advantage. The check below isolates the arithmetic of the two registered process weights on fixed training responses. It keeps the original terminal gate and uses no evaluation scores. It cannot predict how sampling, gradients or accuracy will change under retraining.
+
+mg4_anchor_hybrid_g020 (training weight 0.250) had 170 repeated mentions. With the same outcomes and claims, 25 had positive combined advantage at 0.250 and 33 at 0.125. Among 11,595 contradicted first mentions, 105 gained a positive sign and 0 lost it on halving the weight. On SkinCon the corresponding changes were 0 and 0 of 1,425.
+
+mg4_anchor_hybrid_g040 (training weight 0.250) had 95 repeated mentions. With the same outcomes and claims, 18 had positive combined advantage at 0.250 and 20 at 0.125. Among 12,000 contradicted first mentions, 115 gained a positive sign and 0 lost it on halving the weight. On SkinCon the corresponding changes were 0 and 0 of 1,416.
+
+q9_anchor_direct_g045 (training weight 0.250) had 39 repeated mentions. With the same outcomes and claims, 2 had positive combined advantage at 0.250 and 2 at 0.125. Among 9,321 contradicted first mentions, 28 gained a positive sign and 32 lost it on halving the weight. On SkinCon the corresponding changes were 0 and 0 of 1,035.
+
+Each of the 19,200 groups per policy contains eight responses. We reconstructed the gated, standardized terminal reward and added the local score times the process weight divided by the group population standard deviation of all process scores plus 0.25. At each mention we used one isolated position and checked one position outside the spans. Repeated concepts incur a local penalty of −0.5 irrespective of polarity. The terminal gate depends on unweighted scores. Halving the process term reduces both positive and negative local contributions while leaving that gate fixed.
+
+Labels come only from explicit training annotations. First true and first false refer to agreement and contradiction respectively. Missing labels stay separate, including all Derm1M observations. Repeats form a separate category even when a binary annotation exists. Counts use mentions as the unit without token-length weighting. Positive local counts use strict positivity. Combined and terminal values within 1e−8 of zero count as neutral. Gain and loss track changes in positivity from 0.250 to 0.125 on the identical mention. The two penalty columns count positive combined values with a strictly negative process term. A positive sign alone does not imply a positive parameter update. These observations cannot establish a result on unseen SkinCon findings.
+
+| Run | Scope | Mention | Count | Positive local | Positive gated outcome | Positive at 0.250 | Positive at 0.125 | Gain | Loss | Positive despite penalty at 0.250 | Positive despite penalty at 0.125 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| mg4_anchor_hybrid_g020 | All | first true | 92461 | 71897 | 9931 | 71266 | 71816 | 553 | 3 | 2689 | 3242 |
+| mg4_anchor_hybrid_g020 | All | first false | 11595 | 1988 | 1496 | 2860 | 2965 | 105 | 0 | 959 | 1064 |
+| mg4_anchor_hybrid_g020 | All | repeated | 170 | 0 | 35 | 25 | 33 | 8 | 0 | 25 | 33 |
+| mg4_anchor_hybrid_g020 | All | missing | 161161 | 116279 | 23022 | 107120 | 106719 | 906 | 1307 | 4100 | 5006 |
+| mg4_anchor_hybrid_g040 | All | first true | 95426 | 73816 | 9222 | 73319 | 73837 | 521 | 3 | 2666 | 3187 |
+| mg4_anchor_hybrid_g040 | All | first false | 12000 | 2018 | 1296 | 2743 | 2858 | 115 | 0 | 798 | 913 |
+| mg4_anchor_hybrid_g040 | All | repeated | 95 | 0 | 21 | 18 | 20 | 2 | 0 | 18 | 20 |
+| mg4_anchor_hybrid_g040 | All | missing | 157501 | 113161 | 21651 | 104579 | 104139 | 900 | 1340 | 3840 | 4740 |
+| q9_anchor_direct_g045 | All | first true | 105661 | 89840 | 5990 | 90122 | 90276 | 206 | 52 | 1602 | 1808 |
+| q9_anchor_direct_g045 | All | first false | 9321 | 2124 | 491 | 2352 | 2348 | 28 | 32 | 339 | 367 |
+| q9_anchor_direct_g045 | All | repeated | 39 | 0 | 2 | 2 | 2 | 0 | 0 | 2 | 2 |
+| q9_anchor_direct_g045 | All | missing | 133343 | 104156 | 16855 | 95488 | 94691 | 487 | 1284 | 2233 | 2720 |
+
+| Run | Training domain | Mention | Count | Positive local | Positive gated outcome | Positive at 0.250 | Positive at 0.125 | Gain | Loss | Positive despite penalty at 0.250 | Positive despite penalty at 0.125 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| mg4_anchor_hybrid_g020 | SkinCon | first true present | 9008 | 7498 | 484 | 7586 | 7674 | 88 | 0 | 77 | 165 |
+| mg4_anchor_hybrid_g020 | SkinCon | first true absent | 18368 | 16580 | 338 | 16737 | 16827 | 90 | 0 | 157 | 247 |
+| mg4_anchor_hybrid_g020 | SkinCon | first false present | 930 | 276 | 2 | 267 | 267 | 0 | 0 | 1 | 1 |
+| mg4_anchor_hybrid_g020 | SkinCon | first false absent | 495 | 80 | 0 | 80 | 80 | 0 | 0 | 0 | 0 |
+| mg4_anchor_hybrid_g020 | Derm7pt | first true present | 7568 | 3573 | 1726 | 4333 | 4343 | 13 | 3 | 952 | 965 |
+| mg4_anchor_hybrid_g020 | Derm7pt | first true absent | 48126 | 35520 | 7301 | 33877 | 34239 | 362 | 0 | 1496 | 1858 |
+| mg4_anchor_hybrid_g020 | Derm7pt | first false present | 4840 | 679 | 911 | 1357 | 1374 | 17 | 0 | 688 | 705 |
+| mg4_anchor_hybrid_g020 | Derm7pt | first false absent | 5164 | 929 | 583 | 1132 | 1220 | 88 | 0 | 270 | 358 |
+| mg4_anchor_hybrid_g020 | IU-Xray | first true present | 1215 | 856 | 42 | 856 | 856 | 0 | 0 | 0 | 0 |
+| mg4_anchor_hybrid_g020 | IU-Xray | first true absent | 8176 | 7870 | 40 | 7877 | 7877 | 0 | 0 | 7 | 7 |
+| mg4_anchor_hybrid_g020 | IU-Xray | first false present | 55 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mg4_anchor_hybrid_g020 | IU-Xray | first false absent | 111 | 24 | 0 | 24 | 24 | 0 | 0 | 0 | 0 |
+| mg4_anchor_hybrid_g040 | SkinCon | first true present | 9054 | 7497 | 459 | 7572 | 7625 | 53 | 0 | 78 | 131 |
+| mg4_anchor_hybrid_g040 | SkinCon | first true absent | 18333 | 16583 | 381 | 16765 | 16849 | 84 | 0 | 175 | 259 |
+| mg4_anchor_hybrid_g040 | SkinCon | first false present | 963 | 270 | 0 | 256 | 256 | 0 | 0 | 0 | 0 |
+| mg4_anchor_hybrid_g040 | SkinCon | first false absent | 453 | 80 | 0 | 80 | 80 | 0 | 0 | 0 | 0 |
+| mg4_anchor_hybrid_g040 | Derm7pt | first true present | 7670 | 3636 | 1548 | 4364 | 4376 | 15 | 3 | 923 | 938 |
+| mg4_anchor_hybrid_g040 | Derm7pt | first true absent | 50939 | 37342 | 6763 | 35853 | 36222 | 369 | 0 | 1483 | 1852 |
+| mg4_anchor_hybrid_g040 | Derm7pt | first false present | 4760 | 669 | 674 | 1172 | 1195 | 23 | 0 | 511 | 534 |
+| mg4_anchor_hybrid_g040 | Derm7pt | first false absent | 5663 | 975 | 622 | 1211 | 1303 | 92 | 0 | 287 | 379 |
+| mg4_anchor_hybrid_g040 | IU-Xray | first true present | 1219 | 856 | 43 | 856 | 856 | 0 | 0 | 0 | 0 |
+| mg4_anchor_hybrid_g040 | IU-Xray | first true absent | 8211 | 7902 | 28 | 7909 | 7909 | 0 | 0 | 7 | 7 |
+| mg4_anchor_hybrid_g040 | IU-Xray | first false present | 52 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mg4_anchor_hybrid_g040 | IU-Xray | first false absent | 109 | 24 | 0 | 24 | 24 | 0 | 0 | 0 | 0 |
+| q9_anchor_direct_g045 | SkinCon | first true present | 9189 | 7851 | 549 | 7917 | 8040 | 123 | 0 | 33 | 156 |
+| q9_anchor_direct_g045 | SkinCon | first true absent | 18576 | 17706 | 448 | 18024 | 18024 | 0 | 0 | 295 | 295 |
+| q9_anchor_direct_g045 | SkinCon | first false present | 728 | 190 | 0 | 176 | 176 | 0 | 0 | 0 | 0 |
+| q9_anchor_direct_g045 | SkinCon | first false absent | 307 | 62 | 0 | 48 | 48 | 0 | 0 | 0 | 0 |
+| q9_anchor_direct_g045 | Derm7pt | first true present | 12456 | 9370 | 1322 | 9342 | 9323 | 33 | 52 | 46 | 79 |
+| q9_anchor_direct_g045 | Derm7pt | first true absent | 55921 | 45753 | 3624 | 45673 | 45707 | 34 | 0 | 1222 | 1256 |
+| q9_anchor_direct_g045 | Derm7pt | first false present | 1556 | 511 | 99 | 512 | 496 | 16 | 32 | 21 | 37 |
+| q9_anchor_direct_g045 | Derm7pt | first false absent | 6649 | 1361 | 392 | 1616 | 1628 | 12 | 0 | 318 | 330 |
+| q9_anchor_direct_g045 | IU-Xray | first true present | 1294 | 1128 | 22 | 1134 | 1143 | 9 | 0 | 6 | 15 |
+| q9_anchor_direct_g045 | IU-Xray | first true absent | 8225 | 8032 | 25 | 8032 | 8039 | 7 | 0 | 0 | 7 |
+| q9_anchor_direct_g045 | IU-Xray | first false present | 39 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| q9_anchor_direct_g045 | IU-Xray | first false absent | 42 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| Run | Steps | Mention | Count | Positive local | Positive gated outcome | Positive at 0.250 | Positive at 0.125 | Gain | Loss | Positive despite penalty at 0.250 | Positive despite penalty at 0.125 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| mg4_anchor_hybrid_g020 | 1–150 | first false present | 1814 | 287 | 367 | 530 | 543 | 13 | 0 | 263 | 276 |
+| mg4_anchor_hybrid_g020 | 1–150 | first false absent | 2088 | 266 | 292 | 397 | 454 | 57 | 0 | 153 | 210 |
+| mg4_anchor_hybrid_g020 | 1–150 | repeated present | 19 | 0 | 4 | 3 | 4 | 1 | 0 | 3 | 4 |
+| mg4_anchor_hybrid_g020 | 1–150 | repeated absent | 37 | 0 | 9 | 4 | 9 | 5 | 0 | 4 | 9 |
+| mg4_anchor_hybrid_g020 | 151–250 | first false present | 1063 | 154 | 151 | 283 | 285 | 2 | 0 | 126 | 128 |
+| mg4_anchor_hybrid_g020 | 151–250 | first false absent | 984 | 205 | 89 | 238 | 248 | 10 | 0 | 41 | 51 |
+| mg4_anchor_hybrid_g020 | 151–250 | repeated present | 20 | 0 | 6 | 5 | 6 | 1 | 0 | 5 | 6 |
+| mg4_anchor_hybrid_g020 | 151–250 | repeated absent | 23 | 0 | 3 | 1 | 2 | 1 | 0 | 1 | 2 |
+| mg4_anchor_hybrid_g020 | 251–600 | first false present | 2948 | 514 | 395 | 811 | 813 | 2 | 0 | 300 | 302 |
+| mg4_anchor_hybrid_g020 | 251–600 | first false absent | 2698 | 562 | 202 | 601 | 622 | 21 | 0 | 76 | 97 |
+| mg4_anchor_hybrid_g020 | 251–600 | repeated present | 68 | 0 | 12 | 12 | 12 | 0 | 0 | 12 | 12 |
+| mg4_anchor_hybrid_g020 | 251–600 | repeated absent | 3 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mg4_anchor_hybrid_g040 | 1–150 | first false present | 1788 | 279 | 327 | 499 | 514 | 15 | 0 | 232 | 247 |
+| mg4_anchor_hybrid_g040 | 1–150 | first false absent | 2091 | 258 | 276 | 380 | 431 | 51 | 0 | 144 | 195 |
+| mg4_anchor_hybrid_g040 | 1–150 | repeated present | 17 | 0 | 4 | 3 | 4 | 1 | 0 | 3 | 4 |
+| mg4_anchor_hybrid_g040 | 1–150 | repeated absent | 4 | 0 | 1 | 0 | 1 | 1 | 0 | 0 | 1 |
+| mg4_anchor_hybrid_g040 | 151–250 | first false present | 1148 | 154 | 132 | 261 | 262 | 1 | 0 | 118 | 119 |
+| mg4_anchor_hybrid_g040 | 151–250 | first false absent | 1010 | 207 | 101 | 242 | 255 | 13 | 0 | 45 | 58 |
+| mg4_anchor_hybrid_g040 | 151–250 | repeated present | 18 | 0 | 6 | 6 | 6 | 0 | 0 | 6 | 6 |
+| mg4_anchor_hybrid_g040 | 151–250 | repeated absent | 0 | — | — | — | — | — | — | — | — |
+| mg4_anchor_hybrid_g040 | 251–600 | first false present | 2839 | 506 | 215 | 668 | 675 | 7 | 0 | 161 | 168 |
+| mg4_anchor_hybrid_g040 | 251–600 | first false absent | 3124 | 614 | 245 | 693 | 721 | 28 | 0 | 98 | 126 |
+| mg4_anchor_hybrid_g040 | 251–600 | repeated present | 56 | 0 | 10 | 9 | 9 | 0 | 0 | 9 | 9 |
+| mg4_anchor_hybrid_g040 | 251–600 | repeated absent | 0 | — | — | — | — | — | — | — | — |
+| q9_anchor_direct_g045 | 1–150 | first false present | 744 | 146 | 83 | 142 | 145 | 14 | 11 | 17 | 31 |
+| q9_anchor_direct_g045 | 1–150 | first false absent | 1968 | 347 | 249 | 529 | 539 | 10 | 0 | 220 | 230 |
+| q9_anchor_direct_g045 | 1–150 | repeated present | 6 | 0 | 1 | 1 | 1 | 0 | 0 | 1 | 1 |
+| q9_anchor_direct_g045 | 1–150 | repeated absent | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| q9_anchor_direct_g045 | 151–250 | first false present | 280 | 90 | 6 | 86 | 80 | 1 | 7 | 1 | 2 |
+| q9_anchor_direct_g045 | 151–250 | first false absent | 1236 | 286 | 55 | 309 | 311 | 2 | 0 | 45 | 47 |
+| q9_anchor_direct_g045 | 151–250 | repeated present | 5 | 0 | 1 | 1 | 1 | 0 | 0 | 1 | 1 |
+| q9_anchor_direct_g045 | 151–250 | repeated absent | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| q9_anchor_direct_g045 | 251–600 | first false present | 1299 | 465 | 10 | 460 | 447 | 1 | 14 | 3 | 4 |
+| q9_anchor_direct_g045 | 251–600 | first false absent | 3794 | 790 | 88 | 826 | 826 | 0 | 0 | 53 | 53 |
+| q9_anchor_direct_g045 | 251–600 | repeated present | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| q9_anchor_direct_g045 | 251–600 | repeated absent | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+The scalar reconstruction and the training implementation agreed on all signs. A first unit fixture averaged decimal outcomes with a different summation order and disagreed at a gate tie. The fixture now uses the training reduction for that marker. The independent scalar comparison retains its own arithmetic. All seven tests passed. Both passes verified all 2,400 rank receipts per policy against the signed training archive. The errors below are maximum absolute discrepancies over the two weights.
+
+| Run | Training weight | Aligned mentions | Max error | Input SHA-256 | Summary SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| mg4_anchor_hybrid_g020 | 0.25 | 265387 | 5.11e-15 | 2f75873af89b9b2c9f837d31004d66edc343131ce386e9147160c70d3b54a416 | 80f704c4565de740652f7d44ef80abfb4875688325f369bd63701048cdff32de |
+| mg4_anchor_hybrid_g040 | 0.25 | 265022 | 8.88e-16 | 39fcee7ea09c630c8c60d47a87a146ebf3b1ba39a38266fee07c1753b5109be0 | fbe9a396683de5a022e8139c0bde2fd11051e1d91afd5e8a4eae5fdbef5bdc76 |
+| q9_anchor_direct_g045 | 0.25 | 248364 | 1.78e-15 | 6c5a3d12544c446c6040409e02b188befb8e5422dd114498f5eb638e9e8413f9 | d6340db9f8b960c4ceb079da099b912fa098e9f716809814c4051f8e7eb06e06 |
+
+Code at analysis/task027-process-credit 2f984ebbcf3fa420d02b27e4084ac69dadb48ab8. Design c98df4aacdf2c61029460e37971250cf97ca4f28ba817a95e88a5b60c9b4a606. No changes to training, preset stops, policy selection or clinical records.
