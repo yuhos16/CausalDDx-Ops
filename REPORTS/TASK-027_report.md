@@ -200,3 +200,7 @@ We will check how much the teacher-forced probability of the same diagnosis chan
 ## Register a paired development check of the first diagnosis under fixed text · 2026-12-24T22:55:52Z
 
 We will score every allowed label for the same 573 screened development items per backbone. The direct condition covers Derm7pt (181), SkinCon (301) and IU-Xray (91). For Derm7pt, we will also use two fixed contexts per case. We take the archived development text from Outcome-GRPO and CausalDDx-GRPO-only (ontology), stopping before the first of the five diagnostic names in the differential. We re-encode the text jointly with each option. Training continues to use the exact sampled tokens. No reference labels enter plan construction or inference. [Details](TASK-027_details.md).
+
+## Distinguish the first class named, the first gold mention and the emitted diagnosis · 2026-12-24T22:56:54Z
+
+The TASK-026 training archive contains 160 Derm7pt diagnosis draws for each of four policies in the five saved queues. On all 640 draws the first class named in the differential matched the final answer. This includes 109 incorrect answers. None of these paired spans used identical token IDs. The amount of leading whitespace inside the aligned label tokens differed on all 640 draws. Case matched on all 640 and token count differed on 142. The earlier observation has therefore been reproduced with a tokenization caveat. [Details](TASK-027_details.md).
