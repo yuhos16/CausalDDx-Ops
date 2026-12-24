@@ -432,3 +432,7 @@ At updates 251–600 of q9_anchor_direct_g045, the intact negative log likelihoo
 ## Locate repeated diagnostic labels in saved training responses for q9_anchor_direct_g045 · 2026-12-24T17:54:36Z
 
 For q9_anchor_direct_g045, the first literal class in the differential agreed with the final answer in 160 of 160 sampled Derm7pt training diagnoses. This included 15 of 15 incorrect completions. The differential named more than one distinct class in 0 draws. We found 0 earlier mentions, 160 aligned pairs and 160 usable pairs. The retained first and final label tokens were identical in 0 pairs. Mean sampled negative log likelihood for the whole emitted label was 0.041387 nats in the differential and 1.5818e-06 in the final answer. [Details](TASK-026_details.md).
+
+## Check training gradient alignment for q9_anchor_direct_g045 · 2026-12-24T18:09:22Z
+
+Qwen CausalDDx T026 direct 0.045. On the 34 fixed training cases at update 600, the median ratio of cited to placebo LoRA gradient norms was 1.2667e+05. A ratio between four and twenty accounted for 6.62% of the defined case-weighted mass. Under direct differentiation of the losses, an intact term increased the leave-one-case-out derivative on 33 cases and decreased it on 1. The mean change was -0.049147. These derivatives describe the direction at the saved parameters. They do not measure the effect of a training intervention on clinical accuracy. [Details](TASK-026_details.md).

@@ -3265,3 +3265,57 @@ The next columns separate the first token from the full label. The frozen SFT mo
 | Queue 400 | 6.0384e-06 | 8.9034e-07 | 0.0037153 | 2.6822e-06 |
 
 Program revision 59e84777695145f0283e9fb55e5b8c1e92e23385. Local synthetic checks covered 60 responses and rejected 13 corrupted inputs. The ACL suite passed 2,151 tests. Each other cohort passed 2,150 and skipped one. A second read reproduced the result byte for byte. Independent SQL checked 612 fields with maximum absolute error 0. Input digest 4aeeff6ffc9e440b8ddd8eb0d6e1370a200f97fc3bf073a1093fcaaf0eae1ab8. Aggregate 98f638f9e502dc546e109010d329746f7c625d3fe4dc3be5af80d485e844f53e.
+
+## Check training gradient alignment for q9_anchor_direct_g045 · 2026-12-24T18:09:22Z
+
+Qwen CausalDDx T026 direct 0.045. On the 34 fixed training cases at update 600, the median ratio of cited to placebo LoRA gradient norms was 1.2667e+05. A ratio between four and twenty accounted for 6.62% of the defined case-weighted mass. Under direct differentiation of the losses, an intact term increased the leave-one-case-out derivative on 33 cases and decreased it on 1. The mean change was -0.049147. These derivatives describe the direction at the saved parameters. They do not measure the effect of a training intervention on clinical accuracy.
+
+The signed training panel supplied 265 eligible binary finding occurrences from a previous policy. The 205 distinct direct-view inputs retained all repeated counts within each case. All rows use the same direct answer prefix and the 0.30 margin loss with and without the 0.50 intact term. The earlier T025 policy originally trained at margin 0.40. The historical CausalDDx-GRPO-only comparator never trained with the visual loss. Neither historical objective has been relabeled. The 250-update snapshot precedes activation. No gradients were applied and all outputs are conditional on the earlier panel.
+
+### Parameter gradients on selected visual edits
+
+The numerator is the Euclidean norm of the gradient of the cited log probability of the gold answer with respect to all trainable LoRA parameters. The denominator is the corresponding placebo norm. We compute a weighted median and quartiles over occurrences. Cases contribute equal mass and retain within-case multiplicity. Active restricts to nonzero cited hinge coefficients after the contrast cap. Defined excludes zero placebo norms, and subsequent proportions condition on the defined mass. A dash indicates a missing denominator.
+
+| Policy | Step | Set | Cases | Defined % | Median | Q1 | Q3 | Below 1 % | 4 to 20 % | Above 20 % |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CausalDDx T025 direct 0.045 | 600 | All | 34 | 100.00 | 463.83 | 39.65 | 2123.9 | 9.19 | 8.93 | 80.41 |
+| CausalDDx T025 direct 0.045 | 600 | Active | 6 | 100.00 | 8.7224 | 0.81338 | 26.083 | 33.33 | 29.17 | 37.50 |
+| CausalDDx T026 direct 0.045 | 250 | All | 34 | 100.00 | 62.116 | 4.0628 | 1634.7 | 10.34 | 10.68 | 64.36 |
+| CausalDDx T026 direct 0.045 | 250 | Active | 22 | 100.00 | 31.652 | 3.4543 | 295.45 | 15.69 | 13.66 | 57.14 |
+| CausalDDx T026 direct 0.045 | 600 | All | 34 | 100.00 | 1.2667e+05 | 145.4 | 5.7391e+05 | 8.09 | 6.62 | 81.74 |
+| CausalDDx T026 direct 0.045 | 600 | Active | 8 | 100.00 | 14.906 | 1.1401 | 44255 | 20.31 | 21.88 | 44.27 |
+
+### Directional change in intact log likelihood
+
+For each case we form the inner product of its mean intact log-likelihood gradient with a negative mean loss gradient. Other averages the loss gradients of the other 33 cases. Own uses that same case. All includes all 34. The gradients average the repeated occurrences within each case. View combines three separately differentiated log-likelihood gradients using scalar coefficients. Joint differentiates each complete loss directly. BF16 backpropagation can make these paths differ. Base omits the extra intact term. Live includes it. Entries are raw changes per unit step along the negative loss gradient. Δ is Live minus Base. The last six columns count cases using the strict numerical sign. A transition ends at zero or above in the negative-to-nonnegative column and below zero in the opposite column. No tolerance band is imposed. Inspect magnitudes alongside signs.
+
+| Policy | Step | Path | Source | Base | Live | Mean Δ | Median Δ | Up | Down | Base negative | Live negative | Neg to nonneg | Nonneg to neg |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CausalDDx T025 direct 0.045 | 600 | view | other | -2.1423 | -2.4402 | -0.29789 | 0.0049229 | 32 | 2 | 8 | 6 | 2 | 0 |
+| CausalDDx T025 direct 0.045 | 600 | view | own | -1428.5 | -1427.4 | 1.1223 | 0.0055331 | 33 | 0 | 7 | 5 | 2 | 0 |
+| CausalDDx T025 direct 0.045 | 600 | view | all | -44.094 | -44.35 | -0.25612 | 0.0055022 | 33 | 1 | 8 | 6 | 2 | 0 |
+| CausalDDx T025 direct 0.045 | 600 | joint | other | -2.1426 | -2.4397 | -0.29707 | 0.0049319 | 32 | 2 | 8 | 6 | 2 | 0 |
+| CausalDDx T025 direct 0.045 | 600 | joint | own | -1427.6 | -1426.4 | 1.1722 | 0.0085149 | 34 | 0 | 7 | 5 | 2 | 0 |
+| CausalDDx T025 direct 0.045 | 600 | joint | all | -44.067 | -44.321 | -0.25386 | 0.0055433 | 33 | 1 | 8 | 6 | 2 | 0 |
+| CausalDDx T026 direct 0.045 | 250 | view | other | -3.2104 | -4.0295 | -0.81911 | 0.0006738 | 32 | 2 | 21 | 21 | 0 | 0 |
+| CausalDDx T026 direct 0.045 | 250 | view | own | 26.062 | 32.236 | 6.1732 | 0.00027341 | 33 | 0 | 18 | 17 | 1 | 0 |
+| CausalDDx T026 direct 0.045 | 250 | view | all | -2.3495 | -2.9629 | -0.61345 | 0.00065882 | 32 | 2 | 21 | 21 | 0 | 0 |
+| CausalDDx T026 direct 0.045 | 250 | joint | other | -3.2121 | -4.031 | -0.81893 | 0.00067787 | 32 | 2 | 21 | 21 | 0 | 0 |
+| CausalDDx T026 direct 0.045 | 250 | joint | own | 26.081 | 32.242 | 6.1609 | 0.00027521 | 33 | 0 | 18 | 17 | 1 | 0 |
+| CausalDDx T026 direct 0.045 | 250 | joint | all | -2.3505 | -2.9642 | -0.61364 | 0.00066282 | 32 | 2 | 21 | 21 | 0 | 0 |
+| CausalDDx T026 direct 0.045 | 600 | view | other | -0.29478 | -0.34321 | -0.048431 | 1.1126e-06 | 32 | 2 | 31 | 31 | 0 | 0 |
+| CausalDDx T026 direct 0.045 | 600 | view | own | 0.025824 | 0.043157 | 0.017333 | 2.1242e-07 | 33 | 0 | 8 | 6 | 2 | 0 |
+| CausalDDx T026 direct 0.045 | 600 | view | all | -0.28535 | -0.33185 | -0.046497 | 1.1862e-06 | 33 | 1 | 29 | 29 | 0 | 0 |
+| CausalDDx T026 direct 0.045 | 600 | joint | other | -0.29868 | -0.34783 | -0.049147 | 1.3072e-06 | 33 | 1 | 31 | 31 | 0 | 0 |
+| CausalDDx T026 direct 0.045 | 600 | joint | own | 0.025838 | 0.043164 | 0.017326 | 2.6269e-07 | 31 | 2 | 8 | 6 | 2 | 0 |
+| CausalDDx T026 direct 0.045 | 600 | joint | all | -0.28914 | -0.33633 | -0.047192 | 1.2731e-06 | 33 | 1 | 29 | 29 | 0 | 0 |
+
+The case's own gradient contributes mechanically whenever the likelihood penalty is active. Whether other cases benefit depends on cross-case alignment. These are local directional derivatives, before GRPO, binding weights, gradient clipping or AdamW. They cannot identify a causal explanation for changes between trained checkpoints. Results are descriptive and have no role in selection.
+
+| Policy | Step | LoRA parameters | Active hinge % | Uncapped intact term % | Largest view vs joint score difference |
+| --- | --- | ---: | ---: | ---: | ---: |
+| CausalDDx T025 direct 0.045 | 600 | 58195968 | 17.65 | 97.06 | 0 |
+| CausalDDx T026 direct 0.045 | 250 | 58195968 | 62.07 | 97.06 | 0 |
+| CausalDDx T026 direct 0.045 | 600 | 58195968 | 23.53 | 97.06 | 0 |
+
+The two calculations used identical input feature digests within and across policies. The maximum score difference refers to the three log probabilities before differentiating. Report digest 8568a8325e01c9a6599474bc7c3605a0b057030e57c84c8dad48594e2230a17c. Design 8c35d6fa84b40c23750495421e5159c19f4a3b7acf2decc6be716ef65c513df5. No gradients, responses or example identifiers are included.
