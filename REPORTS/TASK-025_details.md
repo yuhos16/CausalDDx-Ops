@@ -3997,3 +3997,24 @@ The four new policies returned 1,580 entries including ineligible traces. Each e
 | Artifact | SHA-256 |
 | --- | --- |
 | text.json | 67e4d7e6eddd1d8ef1cdcdcb559d5fdb6a64b6e11ebffe4e7985496e0ae5baa1 |
+
+## Bind the paired training prefix diagnostic at steps 200 and 600 · 2026-12-24T06:14:20Z
+
+We extend the existing training-only diagnostic to both signed checkpoints of each completed policy. This is a post hoc analysis. Its design is recorded before the six new forward passes. No training, early stopping, selection or further model configuration depends on the results. The interrupted policy remains excluded.
+
+Each family retains its locked train-only finding sample from three saved rollout queues, including occurrence multiplicity and order, with the original tensor digests. Both observation and direct contexts score the same answer on identical intact, cited and placebo visual tensors. The two existing 200-step replays are reused. All eight snapshots passed checks of adapter, optimizer, RNG and archived contents. The terminal checkpoints have no pending rollout queue.
+
+| Policy | Step | Action | Occurrences | Adapter SHA-256 |
+| --- | --- | --- | ---: | ---: |
+| mg4_v2_obs_g045 | 200 | Reuse | 243 | 13e75b244a678bbb0b66f81bd3ad862192b101ad4fe4609e00a676fbdbe2ee7e |
+| mg4_v2_obs_g045 | 600 | Replay | 243 | 7672890c684aa1663277e6b29f55ef15651073ed7b3c664b339fb15cc4ffb24d |
+| mg4_v2_hybrid_g025 | 200 | Replay | 243 | 8d4b9542130232387f2d5557191c3a63136d415de7d23ba45f70f4388ae4f825 |
+| mg4_v2_hybrid_g025 | 600 | Replay | 243 | 07220c1c790b2bad53354ae493d4026aec05a709c5d01e758fbd8595a7f4bd5c |
+| q9_v2_direct_g045 | 200 | Reuse | 265 | b84286505b109e641cbd7bb44a898541547480a11e0832ee31d7d00f53903622 |
+| q9_v2_direct_g045 | 600 | Replay | 265 | aee38a39e1a93333b31f58ef00b70a9cac5f82dd02567f53bb170e27e993ce23 |
+| q9_v2_direct_g030 | 200 | Replay | 265 | b8102502aacdf352f7304ffcaad28379185ad01bf0fedf5c1324b28e2ade2829 |
+| q9_v2_direct_g030 | 600 | Replay | 265 | 5ff2746b9b550569364ecf5fc155f03366034e7b88378e0878a5d68d7a58f3a7 |
+
+We retain the original statistics, including saturation at 0.999 on all three inputs and absolute derivatives with respect to the detached answer logits. We average occurrences within training case, then give each case equal weight. We compare observation minus direct within checkpoint and 600 minus 200 within prefix with 10,000 paired case resamples, seed 2027, overall and by finding polarity. The comparisons describe responses to fixed training examples. They condition on eligible traces from an anchor policy and cannot estimate the effect of training a different policy. The two backbones have separate response sets.
+
+Earlier training audit 87b907521e230ea8d3b0b27169e7da4f657e0fe0c607c2e367e17bf41e40ca9b. Program bfbb510b74b9e75817314c415252f86b010ba255bc905551c934c2dd27833245. Supplement plan 14c60152f63e4c4d6ac1f447f91f6b8fafd4d002c9d85fa8faeb0b2d20422eb3.
