@@ -3854,3 +3854,25 @@ The rows below include all 2,048 training responses per policy in updates 137–
 The archived, stopped 0.075 checkpoint at step 141 preserved the training queue consumed at update 142. That queue came from policy step 140. Rechecking the entire snapshot and decoding all 256 completions reproduced every correctness and format indicator. All 37 failures had a parsed observation and differential diagnosis and an opening answer tag, but lacked its closing tag. All 37 ended on a stop token before the length cap. Their median length was 38 tokens. Median final-token log probabilities recorded by the rollout model and the frozen SFT reference were -2.43184e-05 and -135.625. These are archived scores on sampled terminal tokens. They do not reconstruct the per-token policy likelihoods used at update 138, establish the source of that spike or estimate a clinical effect.
 
 Training order of the active arms 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Matched rank and prompt sequence 7cc0440e3d5725424201ad3b1b83729b130766f2133329d33c7593c42debbd84. Checkpoint 48c9809dbe870ee3008841bbabe8ae342fc0d976daecb26f3e98ff89da09ef84. Audit program 55f9b66174d0044e7e8a8f2cfa8e9258b3551e4601b41303e9a518383ec45443 at dc6a7ac27ee94560ceebb93e9e1fdfe31fa687ad. The two guarded CPU passes reproduced SHA-256 2391b852dd732f53a55cec64f4e07fedd1affe80652484bbf43463b16feb87b6. The original event window has been preserved in full. Each amended policy uses its registered loss and the same prompt order.
+
+## Check the final optimizer moments for every locked run · 2026-12-24T06:08:00Z
+
+All four step-600 AdamW archives matched the clipped gradient calculations. Across the 16 ZeRO-2 partitions, the largest relative discrepancy in a run total was 2.217e-08. This aggregate check cannot detect a rotation of the gradients or guarantee well-behaved outputs.
+
+Each comparison uses the sum of all stored, uncorrected AdamW second moments, computed in FP64. The expected value starts at zero. At each update multiply the previous value by 0.95 and add 0.05 times the squared global gradient norm after dividing that norm by max(1, norm + 10⁻⁶). The table counts logged norms above 1. An independent recurrence with 60-digit decimal arithmetic agreed with the direct weighted sum to 1.11e-16 absolute. The last column evaluates the raw logged norms on the same fixed trajectory. It cannot predict the result of training with clipping disabled.
+
+| Policy | Step | Norm > 1 | Saved sum | Expected sum | Relative gap | Sum from raw norms |
+| --- | --- | --- | --- | --- | --- | --- |
+| mg4_v2_obs_g045 | 600 | 215 | 0.7248569451 | 0.7248569290 | 2.2175e-08 | 229.341 |
+| mg4_v2_hybrid_g025 | 600 | 12 | 0.2262478013 | 0.2262478000 | 5.6556e-09 | 0.234957 |
+| q9_v2_direct_g045 | 600 | 0 | 0.0321230345 | 0.0321230345 | 2.0478e-09 | 0.032123 |
+| q9_v2_direct_g030 | 600 | 1 | 0.0174210361 | 0.0174210359 | 1.6131e-08 | 0.0176013 |
+
+Each pass verified the complete signed snapshot and coverage of four optimizer partitions with no contribution from alignment padding. Two CPU passes reproduced the output bytes. Code dc6a7ac27ee94560ceebb93e9e1fdfe31fa687ad, script SHA-256 7c6e527c562dd637ca83ecedfae57b4f1b918c6c45a019a19c4ea7c1ee0e3100. The amended audit release passed 129 focused tests and 2,069 primary-cohort tests. Each alternate cohort passed 2,068 tests with one expected skip.
+
+| Run | Step | Moment receipt SHA-256 |
+| --- | --- | --- |
+| mg4_v2_obs_g045 | 600 | cf5541ca26ef3cc0ea642c596f5dc5ed6f42aa2ced327f7a1683df8c7b0d4dd8 |
+| mg4_v2_hybrid_g025 | 600 | ca26cfb7f225f735e1e96f3f896b3decce1d3fc586150072fcbe369265861ca9 |
+| q9_v2_direct_g045 | 600 | 14650bec4552c6631b062fee618accd5d9f5f2e7605475f6ea67620578819b87 |
+| q9_v2_direct_g030 | 600 | dd60b71968e9d09212f5232053a6402b465946718b5989c969a123c452040f06 |

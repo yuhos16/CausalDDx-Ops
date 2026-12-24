@@ -527,3 +527,7 @@ All 600-step training streams matched on prompt order. The tables retain each ob
 ## Audit matched training stability through step 600 · 2026-12-24T06:07:54Z
 
 Through update 600, MedGemma hybrid 0.025 produced 2 malformed traces and a maximum sampled KL of 0.100545. MedGemma 0.045 produced 11 malformed traces and a maximum sampled KL of 0.556979 on the same 153,600 response slots. We report the interrupted 0.075 trajectory separately through step 329 with 1,169 malformed responses and 15 episodes. The corresponding Qwen counts were 7 at 0.045 and 7 at 0.030. [Details](TASK-025_details.md).
+
+## Check the final optimizer moments for every locked run · 2026-12-24T06:08:00Z
+
+All four step-600 AdamW archives matched the clipped gradient calculations. Across the 16 ZeRO-2 partitions, the largest relative discrepancy in a run total was 2.217e-08. This aggregate check cannot detect a rotation of the gradients or guarantee well-behaved outputs. [Details](TASK-025_details.md).
