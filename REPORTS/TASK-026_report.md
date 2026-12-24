@@ -184,3 +184,7 @@ Verified 200 optimizer updates and 51,200 sampled responses. Mean training accur
 ## Measure utilization by GPU role through step 200 · 2026-12-24T09:33:02Z
 
 On the first MedGemma run, the two dedicated rollout engines averaged 36.34% across the two cards. The shared engine averaged 75.10%, and the four policy ranks averaged 73.75%. Rank 0 spent 60.1792% of logged step time in the post-update interval, which includes waiting for the queued rollout, verifying it and reducing the metrics. [Details](TASK-026_details.md).
+
+## mg4_anchor_hybrid_g020 step=250 elapsed=1.188h · 2026-12-24T09:45:57Z
+
+Verified 250 optimizer updates and 64,000 sampled responses. Mean training accuracy was 76.66%, with 8 invalid traces and 0 at the token limit. The ranks generated 3,965,109 tokens. Mean update time was 16.26 seconds. Highest policy allocation was 32.90 GiB. Status RUNNING. [Details](TASK-026_details.md).
