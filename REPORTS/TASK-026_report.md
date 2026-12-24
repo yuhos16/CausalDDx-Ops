@@ -1144,3 +1144,7 @@ The signed C2 seal be0f37b94056ef4960e9a62ce87fc62dcf70fd19a1ed8bc161f37414a4f1d
 ## Verify the leading-suggestion and retrospective risk estimates · 2026-12-24T22:38:11Z
 
 The deterministic replay matched the statistical file byte for byte. A separate calculation checked 5,163 point estimates with 5,163 available intervals. Maximum absolute difference was 5.218e-15. The 241 lesions without the three major checklist criteria include 229 non-melanomas and 12 melanomas. Under the named risk categories there are 182 named benign, 25 named malignant and 34 other diagnoses. See the signature tables at the top of the report. [Details](TASK-026_details.md).
+
+## Audit seven GPU timelines through analysis · 2026-12-24T22:46:36Z
+
+Across seven GPUs from 2026-12-24T08:31:54.000Z through the end of analysis at 2026-12-24T22:45:29.562Z, the wall-time weighted utilization was 66.55%. The four completed training windows averaged 70.33%. The overall figure includes keepalive periods and time outside the identified jobs. [Details](TASK-026_details.md).
