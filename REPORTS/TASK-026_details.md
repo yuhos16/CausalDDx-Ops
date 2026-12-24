@@ -2324,3 +2324,66 @@ The independent replay checked 87 point estimates using scikit-learn 1.6.1. It s
 ## Start q9_anchor_direct_g045 · 2026-12-24T15:03:54Z
 
 The 70-hour guard registered q9_anchor_direct_g045 at 2026-12-24T15:03:52.411177+00:00 with registered training source 459f3393571630aebbd07b0e886caa04105ada86. The launch revision is 459f3393571630aebbd07b0e886caa04105ada86. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and a binding coefficient of zero through 250, then 0.045 from 251 through 600. The intact NLL weight inside binding is 0.50. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f.
+
+## Check counterfactual training edits at two diagnosis mentions on mg4 · 2026-12-24T15:04:20Z
+
+This exploratory check reuses the original training image tokens, signed assignments and frozen editor. All three image conditions within a row share exactly the same language input. The first occurrence and the final answer preserve their sampled text. The two constructed alternatives restrict the context to the answer tag or the sampled observations and the answer tag. The label is the emitted correct diagnosis. No model update or policy selection used these results.
+
+Each contrast subtracts the cited score from the placebo score. A positive probability difference means that the label was more probable under the unmentioned control edit. These are full label sequence probabilities, without five-way normalization. We average paired draws within an occurrence before giving equal weight to occurrences. Log contrasts and negative log likelihoods use nats. Both caps exceeded means intact NLL above 2 and uncapped contrast loss above 1. The reordered pass swaps the edited inputs, restores their identities and sums token scores in double precision. Its first-token column uses only the first label token.
+
+The eligible population is small and conditional on correct sampled responses. A difference across contexts may reflect the prefix, tokenization or order of presentation. The first literal name need not represent the timing of a clinical decision. These figures are descriptive training diagnostics and are separate from the locked reciprocal crossover on clinical data.
+
+### mg4_anchor_hybrid_g020
+
+Of 70 assigned correct training responses, 70 from 10 prompt occurrences had all four contexts aligned. Exclusions were none. Identical label token IDs at the two sampled locations were available for 0 draws.
+
+| Label location | NLL | NLL per token | Intact above 2 (%) | Both caps exceeded (%) | Log contrast | Probability difference (pp) | Reordered difference (pp) | First-token difference (pp) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Direct answer | 42.351 | 21.052 | 60 | 37.5 | 1.5911 | 2.9689 | 2.9689 | 2.9696 |
+| Observation to answer (training context) | 67.867 | 33.629 | 78.75 | 45.952 | 0.13122 | 0.80662 | 0.80662 | 0.80662 |
+| First name in differential | 0.34929 | 0.28816 | 10 | 0 | 0.0014445 | 1.3117 | 1.3117 | 1.3118 |
+| Answer after differential | 2.5272e-06 | 1.2351e-06 | 0 | 0 | -6.7204e-07 | -6.7203e-05 | -6.7203e-05 | -6.7203e-05 |
+
+| Training subset | Draws | Occurrences | Direct (pp) | Observation (pp) | First mention (pp) | Final answer (pp) |
+| --- | --- | --- | --- | --- | --- | --- |
+| All | 70 | 10 | 2.9689 | 0.80662 | 1.3117 | -6.7203e-05 |
+| Excluding other | 69 | 9 | 3.1663 | 0.89552 | 1.4701 | -7.467e-05 |
+| Cited present | 8 | 1 | 13.847 | 7.5759 | 4.1097 | 0 |
+| Cited absent | 62 | 9 | 1.7602 | 0.054476 | 1.0008 | -7.467e-05 |
+| Identical label token IDs | 0 | 0 | — | — | — | — |
+
+The largest log probability difference after swapping the two edited views and independently accumulating the token scores was 4.7684e-07 nats. The largest absolute difference from an original training log probability in the corresponding context was 1.25 nats. The one-pair replay and the original microbatches can differ numerically. The independent SQL reduction checked 160 estimates with maximum absolute error 0.
+
+Verified summary 32de6e78836db40b1eeae89da2c84c3a6a81cfd19a5a0c4699d6a2ba2236b2fa.
+
+### mg4_anchor_hybrid_g040
+
+Of 71 assigned correct training responses, 71 from 9 prompt occurrences had all four contexts aligned. Exclusions were none. Identical label token IDs at the two sampled locations were available for 0 draws.
+
+| Label location | NLL | NLL per token | Intact above 2 (%) | Both caps exceeded (%) | Log contrast | Probability difference (pp) | Reordered difference (pp) | First-token difference (pp) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Direct answer | 3.1966 | 1.3997 | 44.444 | 21.627 | -0.082116 | 1.8488 | 1.8488 | 1.8486 |
+| Observation to answer (training context) | 11.645 | 5.4967 | 88.889 | 62.103 | 0.66535 | 4.271 | 4.271 | 4.271 |
+| First name in differential | 0.070773 | 0.026092 | 0 | 0 | -0.010667 | -0.21455 | -0.21455 | -0.21447 |
+| Answer after differential | 0.00013826 | 6.9096e-05 | 0 | 0 | -3.2786e-05 | -0.0032773 | -0.0032773 | -0.0032773 |
+
+| Training subset | Draws | Occurrences | Direct (pp) | Observation (pp) | First mention (pp) | Final answer (pp) |
+| --- | --- | --- | --- | --- | --- | --- |
+| All | 71 | 9 | 1.8488 | 4.271 | -0.21455 | -0.0032773 |
+| Excluding other | 71 | 9 | 1.8488 | 4.271 | -0.21455 | -0.0032773 |
+| Cited present | 7 | 1 | 39.969 | 34.787 | 4.6507 | 0 |
+| Cited absent | 64 | 9 | -5.7185 | -1.6571 | -1.7125 | -0.0032773 |
+| Identical label token IDs | 0 | 0 | — | — | — | — |
+
+The largest log probability difference after swapping the two edited views and independently accumulating the token scores was 4.7682e-07 nats. The largest absolute difference from an original training log probability in the corresponding context was 1.25 nats. The one-pair replay and the original microbatches can differ numerically. The independent SQL reduction checked 160 estimates with maximum absolute error 0.
+
+Verified summary 9b99616e0018e7fc922e74b6c36f41196dcb395e0a7db180f7c6b1308aafba90.
+
+| Arm | Checkpoint | Device | Worker SHA-256 | Guard SHA-256 |
+| --- | --- | --- | --- | --- |
+| mg4_anchor_hybrid_g020 | 250 | 0 | 8b383d47f68ccbee00bd0b8f52df99da3aa8fc803810687ea33992af78af7a39 | b9b67582acbd9031b398ffd4f09c70793ceecfdbb4b5dccc3f9cb588de8f72dc |
+| mg4_anchor_hybrid_g020 | 251 | 1 | 022809b31a3db01724f8c63c90fc892ea15f4f11557cfee4faf26846da5c0b55 | b730905a51b33fbb9bfbeefce1f4c39b6fee2dd2cfc5759ad8d9f732517dc8e0 |
+| mg4_anchor_hybrid_g020 | 400 | 2 | d1e25435b0fa686cc20cc680a19008ddba6e775b2966906d4c140caeea35197f | fa9262d637794ac4e7d378609da3415057c7f23f721bc1ae53c930a1c5421c56 |
+| mg4_anchor_hybrid_g040 | 250 | 3 | d509f0fec953b2b3eb02379e83a8eb4dbc5f66b15a62826b5cd196cfed949b85 | cc3a74351b4a64161f202cdce6bbd75e31e9060df495fee289de8bc848ca9261 |
+| mg4_anchor_hybrid_g040 | 251 | 5 | 95ac580bb33876654bbb13aada45ecb0e2ee5c73bc2c32fc52727c8eb1c45bc4 | e49cddc4aebf1f4e191b20e998d2d4cf605154a73fe5c0d761a465b52dbd2304 |
+| mg4_anchor_hybrid_g040 | 400 | 6 | d7f65399a07ddb068718594d77e4417a591645156a9e0e77e5f33b517373c585 | 4fbbf137c90640a23e84c0515934693abe43521741386a126e8de7ce893aa181 |
