@@ -427,3 +427,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 From 2026-12-24T00:58:58.960Z through 2026-12-24T01:58:57.815Z the seven devices averaged 39.20–70.06% utilization per card. The supervisor, sampler and preemptible guard have PIDs 165996, 1903 and 3131. Guard mode at the last poll was dormant. No optimizer step is inferred from telemetry.
 
 One-second telemetry is time weighted. We use the independent ten-second series only inside gaps above three seconds and omit intervals above thirty seconds. Hardware counters include startup, transitions, separate training-input parity checks and any idle numerical checks. They do not measure training throughput.
+
+## q9_v2_direct_g030 step=3 elapsed=0.083h · 2026-12-24T02:00:53Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.38%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,420 tokens. Mean update time was 27.36 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-025_details.md).
