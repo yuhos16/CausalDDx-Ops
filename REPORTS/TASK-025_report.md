@@ -551,3 +551,7 @@ We extend the existing training-only diagnostic to both signed checkpoints of ea
 ## Seal the own visual intervention measurements · 2026-12-24T06:18:34Z
 
 The four new policies returned 1,580 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-025_details.md).
+
+## Apply FEEDBACK/033 to the unstarted TASK-026 queue · 2026-12-24T06:19:43Z
+
+FEEDBACK/033 replaces the pending TASK-026 draft. No draft policy was launched. The four completed TASK-025 runs, current reciprocal interventions, both signature suites and the arithmetic check continue under the existing protocol. TASK-024 stays paused and the paid API stays closed. [Details](TASK-025_details.md).

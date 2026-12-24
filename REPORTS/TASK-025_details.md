@@ -4034,3 +4034,18 @@ The four new policies returned 1,580 entries including ineligible traces. Each e
 | --- | --- |
 | grid.json | ce2f71aad9b21dbb4c9c898e4f0e7da9684d1c40b8714c2f1c0c9a9e829052e0 |
 | visual.json | ebddde980cd599e8e497acceffc9099a7616a5ae9ada783ecea5015d1d9e5da2 |
+
+## Apply FEEDBACK/033 to the unstarted TASK-026 queue · 2026-12-24T06:19:43Z
+
+FEEDBACK/033 replaces the pending TASK-026 draft. No draft policy was launched. The four completed TASK-025 runs, current reciprocal interventions, both signature suites and the arithmetic check continue under the existing protocol. TASK-024 stays paused and the paid API stays closed.
+
+The amended queue uses process RL alone through step 250. From step 251 through 600, the live unedited view receives a separate capped negative log-likelihood term with coefficient 0.50. The target for the placebo term remains detached. Microbatches hold two triplets. Derm1M retains global support and no counterfactual intervention. Training still uses the original seed-2027 prompt sequence.
+
+| Policy | Prefix | Active coefficient |
+| --- | --- | ---: |
+| mg4_anchor_hybrid_g020 | Hybrid | 0.020 |
+| mg4_anchor_hybrid_g040 | Hybrid | 0.040 |
+| q9_anchor_direct_g045 | Direct | 0.045 |
+| q9_anchor_hybrid_g045 | Hybrid | 0.045 |
+
+We will verify the derivatives, the 250 to 251 transition, the in-domain assignments and the additional MedGemma S-Only comparator before release. The preceding fixed-score diagnostic compared only the domain filter and the margin and cap in the earlier draft. It does not estimate the added loss, curriculum or clinical response. The proposed protective effect of the intact term is a hypothesis. All four settings remain fixed without test-based selection.
