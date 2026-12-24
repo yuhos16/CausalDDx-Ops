@@ -4885,3 +4885,30 @@ The last two columns compare supervised decoding before and after swapping to th
 The differences in the small replay occurred only without an active adapter. The four zero-shot blocks matched in 55 of 96 positions. With an active adapter 144 of 144 responses matched. Whole-response comparisons cannot establish whether the final labels changed. Different execution times and hardware assignments may also contribute.
 
 We register a supplementary training-only diagnostic before the larger replay. Use the first distinct image tuples from Derm7pt training records in file order, cycling three prespecified finding prompts. Use the deployed C1 batch sizes of 128 for MedGemma and 192 for Qwen. Run both vLLM modes with adapter support through base, SFT, Outcome-GRPO and repeated SFT. Also run the in-process standalone base. Compare complete response digests, parsed labels including invalid outcomes, invalid counts and changes between two valid labels. Check repeated SFT within each mode and the two base configurations within the in-process setting. All outputs remain separate from the clinical analysis. This check is descriptive, has no reference join, and cannot replace answers or revise any endpoint. Plan SHA-256 493e484386d9fb48e8ea9fa38df15428e39a8578a508691c581a7df69c3623c2.
+
+## Check full responses and parsed labels at both C1 batch sizes · 2026-12-24T07:50:47Z
+
+With an active adapter at the C1 batch sizes, 954/960 complete responses and 954/960 parsed labels agreed. There were 6 switches between two valid labels. Without an active adapter in an adapter-enabled engine, 188/320 complete responses and 316/320 parsed labels agreed. There were 4 switches between two valid labels. The diagnostic used training images only. No clinical reference, accuracy estimate or policy selection entered this check.
+
+| Model | Comparison | N | Exact text | Same label | Valid switches | Invalid left | Invalid right | Both invalid |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Base, IPC vs local | 128 | 43 | 127 | 1 | 0 | 0 | 0 |
+| MedGemma-4B | SFT, IPC vs local | 128 | 128 | 128 | 0 | 0 | 0 | 0 |
+| MedGemma-4B | Outcome-GRPO, IPC vs local | 128 | 128 | 128 | 0 | 0 | 0 | 0 |
+| MedGemma-4B | SFT repeat, IPC vs local | 128 | 127 | 127 | 1 | 0 | 0 | 0 |
+| MedGemma-4B | IPC, SFT vs repeated SFT | 128 | 127 | 127 | 1 | 0 | 0 | 0 |
+| MedGemma-4B | Local, SFT vs repeated SFT | 128 | 128 | 128 | 0 | 0 | 0 | 0 |
+| MedGemma-4B | Local, standalone vs adapter-enabled base | 128 | 128 | 128 | 0 | 0 | 0 | 0 |
+| Qwen3.5-9B | Base, IPC vs local | 192 | 145 | 189 | 3 | 0 | 0 | 0 |
+| Qwen3.5-9B | SFT, IPC vs local | 192 | 191 | 191 | 1 | 0 | 0 | 0 |
+| Qwen3.5-9B | Outcome-GRPO, IPC vs local | 192 | 190 | 190 | 2 | 0 | 0 | 0 |
+| Qwen3.5-9B | SFT repeat, IPC vs local | 192 | 190 | 190 | 2 | 0 | 0 | 0 |
+| Qwen3.5-9B | IPC, SFT vs repeated SFT | 192 | 191 | 191 | 1 | 0 | 0 | 0 |
+| Qwen3.5-9B | Local, SFT vs repeated SFT | 192 | 190 | 190 | 2 | 0 | 0 | 0 |
+| Qwen3.5-9B | Local, standalone vs adapter-enabled base | 192 | 131 | 190 | 2 | 0 | 0 | 0 |
+
+IPC denotes vLLM's utility channel across processes. Local denotes its in-process client. Equal labels include shared invalid outputs. Valid switches count present to absent and absent to present. Each row uses the same ordered images and prompts within a backbone. Repeated SFT follows a swap to Outcome-GRPO and back. Standalone refers to the same unadapted model with adapter support disabled. Only the first four rows per model enter the cross-mode totals.
+
+The training sample uses the first 128 MedGemma and 192 Qwen distinct Derm7pt image tuples in training file order. The three finding questions rotate by position and are independent of the labels. Batches and passes share images, so these comparisons are dependent. Engine configuration, hardware assignments and execution schedules can all contribute to differences. This check cannot attribute a disagreement uniquely to transport or estimate its impact on clinical accuracy. Every sealed-suite first response is retained with the registered decoder. Counter totals and separate vectorized counts agreed on both passes.
+
+Plan SHA-256 493e484386d9fb48e8ea9fa38df15428e39a8578a508691c581a7df69c3623c2. Measurement manifest SHA-256 bd00d85cb8d7b41e410cd828c18a64027f316894bef7d77dbaf27be51b4521d3. Report SHA-256 d73bd1bb6c3c9e5fb383109f2617a668b1d301f7333ca1364d6e70b2e5bd9fce.

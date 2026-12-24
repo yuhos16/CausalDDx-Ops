@@ -773,3 +773,7 @@ The first seven Qwen workers finished all eight C1 policies and exited successfu
 ## Compare training responses across the two vLLM execution modes · 2026-12-24T07:44:50Z
 
 In the planned training-only replay, 199 of 240 full-response SHA-256 comparisons agreed between the original vLLM process configuration and the in-process configuration. Four released GPUs ran the same preflight source on the same training images as before. The comparison includes every prompt, including repeated supervised decoding, without pooling decisions across prompts. [Details](TASK-025_details.md).
+
+## Check full responses and parsed labels at both C1 batch sizes · 2026-12-24T07:50:47Z
+
+With an active adapter at the C1 batch sizes, 954/960 complete responses and 954/960 parsed labels agreed. There were 6 switches between two valid labels. Without an active adapter in an adapter-enabled engine, 188/320 complete responses and 316/320 parsed labels agreed. There were 4 switches between two valid labels. The diagnostic used training images only. No clinical reference, accuracy estimate or policy selection entered this check. [Details](TASK-025_details.md).
