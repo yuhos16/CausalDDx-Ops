@@ -2,13 +2,15 @@
 
 ## Unified Canonical Scorecard
 
+CausalDDx-GRPO-only (full outcome + finding-mediated process RL without counterfactual visual binding `L_CF-bind`).
+
 ### MedGemma-4B
 
 | Policy (λ_proc, λ_cf) | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome-GRPO | 55.62 | 52.48 | 61.97 | 53.22 | 54.91 | 37.50 | 76.77 | 66.47 | 44.31 |
 | Occlusion-VPMI-GRPO | 54.32 | 50.50 | 61.83 | 47.37 | 58.81 | 33.33 | 72.87 | 57.60 | 43.89 |
-| S-Only Ont (0.25, 0) | 58.05 | 54.46 | 61.20 | 54.97 | 54.19 | 35.42 | 76.67 | 67.60 | 44.31 |
+| CausalDDx-GRPO-only (0.25, 0) | 58.05 | 54.46 | 61.20 | 54.97 | 54.19 | 35.42 | 76.67 | 67.60 | 44.31 |
 | CausalDDx-v1 (0.25, 0.015) | 54.42 | 53.47 | 63.76 | 55.56 | 57.21 | 39.58 | 75.23 | 63.67 | 44.31 |
 | CausalDDx-v2 (0.25, 0.045) | 52.45 | 32.67 | 62.42 | 52.05 | 58.04 | 43.75 | 72.30 | 62.13 | 42.08 |
 | CausalDDx-v2 (0.25, 0.025) | 53.52 | 46.53 | 63.03 | 52.05 | 58.88 | 41.67 | 73.73 | 60.73 | 43.19 |
@@ -17,7 +19,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome-GRPO | 54.26 | 91.19 | 59.97 | 93.55 | 62.92 | 92.70 | 25.85 | 96.64 | 83.33 | 99.10 |
 | Occlusion-VPMI-GRPO | 47.98 | 91.05 | 57.12 | 92.90 | 60.28 | 92.06 | 23.14 | 95.94 | 82.61 | 99.46 |
-| S-Only Ont (0.25, 0) | 53.53 | 92.64 | 49.82 | 89.84 | 63.30 | 93.12 | 8.72 | 77.97 | 83.87 | 99.46 |
+| CausalDDx-GRPO-only (0.25, 0) | 53.53 | 92.64 | 49.82 | 89.84 | 63.30 | 93.12 | 8.72 | 77.97 | 83.87 | 99.46 |
 | CausalDDx-v1 (0.25, 0.015) | 52.25 | 91.00 | 57.84 | 92.81 | 62.05 | 92.40 | 21.44 | 94.27 | 85.42 | 99.28 |
 | CausalDDx-v2 (0.25, 0.045) | 52.09 | 91.09 | 58.68 | 93.07 | 61.39 | 92.12 | 27.89 | 96.47 | 85.42 | 99.28 |
 | CausalDDx-v2 (0.25, 0.025) | 51.74 | 91.67 | 58.67 | 93.24 | 62.39 | 92.69 | 23.51 | 95.23 | 85.42 | 99.28 |
@@ -26,7 +28,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome-GRPO | 79.83 | 85.17 | 56.56 | 47.59 | 55.79 | 7.46 | — | — | — | — | — |
 | Occlusion-VPMI-GRPO | 59.34 | 84.16 | 47.06 | 23.65 | 17.04 | 33.13 | — | — | — | — | — |
-| S-Only Ont (0.25, 0) | 84.89 | 88.82 | 64.58 | 35.70 | 36.08 | 14.29 | -1.92 | -1.83 | -0.27 | — | — |
+| CausalDDx-GRPO-only (0.25, 0) | 84.89 | 88.82 | 64.58 | 35.70 | 36.08 | 14.29 | -1.92 | -1.83 | -0.27 | — | — |
 | CausalDDx-v1 (0.25, 0.015) | 82.87 | 87.36 | 59.04 | 23.29 | 22.51 | 46.15 | 0.07 | 1.16 | 1.92 | 26.18 | 3.14 |
 | CausalDDx-v2 (0.25, 0.045) | — | — | — | — | — | — | — | — | — | — | — |
 | CausalDDx-v2 (0.25, 0.025) | — | — | — | — | — | — | — | — | — | — | — |
@@ -37,7 +39,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome-GRPO | 57.20 | 60.40 | 64.85 | 71.35 | 59.04 | 58.33 | 77.67 | 70.20 | 43.33 |
 | Occlusion-VPMI-GRPO | 58.30 | 63.37 | 63.26 | 65.50 | 56.03 | 47.92 | 76.70 | 68.07 | 44.03 |
-| S-Only Ont (0.25, 0) | 61.58 | 67.33 | 64.13 | 74.85 | 61.01 | 66.67 | 78.87 | 74.53 | 43.19 |
+| CausalDDx-GRPO-only (0.25, 0) | 61.58 | 67.33 | 64.13 | 74.85 | 61.01 | 66.67 | 78.87 | 74.53 | 43.19 |
 | CausalDDx-v1 (0.25, 0.045) | 63.00 | 63.37 | 64.90 | 69.59 | 58.84 | 54.17 | 77.90 | 70.53 | 44.31 |
 | CausalDDx-v2 (0.25, 0.045) | 53.66 | 61.39 | 64.18 | 69.59 | 59.16 | 54.17 | 77.77 | 70.40 | 44.03 |
 | CausalDDx-v2 (0.25, 0.030) | 55.60 | 65.35 | 65.58 | 67.25 | 58.65 | 50.00 | 77.87 | 68.00 | 43.06 |
@@ -46,7 +48,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome-GRPO | 61.98 | 89.21 | 62.85 | 94.42 | 65.59 | 93.58 | 28.28 | 97.44 | 86.02 | 99.64 |
 | Occlusion-VPMI-GRPO | 64.94 | 82.09 | 57.85 | 92.08 | 60.83 | 91.23 | 28.37 | 95.15 | 87.23 | 99.64 |
-| S-Only Ont (0.25, 0) | 58.00 | 93.90 | 64.52 | 95.30 | 67.13 | 94.50 | 28.57 | 98.17 | 86.02 | 99.64 |
+| CausalDDx-GRPO-only (0.25, 0) | 58.00 | 93.90 | 64.52 | 95.30 | 67.13 | 94.50 | 28.57 | 98.17 | 86.02 | 99.64 |
 | CausalDDx-v1 (0.25, 0.045) | 59.85 | 92.35 | 62.08 | 94.11 | 64.98 | 93.35 | 28.97 | 96.83 | 88.42 | 99.64 |
 | CausalDDx-v2 (0.25, 0.045) | 57.24 | 93.03 | 62.08 | 93.99 | 64.80 | 93.20 | 31.05 | 96.87 | 87.50 | 99.46 |
 | CausalDDx-v2 (0.25, 0.030) | 59.02 | 92.79 | 62.72 | 94.40 | 65.33 | 93.62 | 31.96 | 97.23 | 88.42 | 99.64 |
@@ -55,7 +57,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome-GRPO | 78.82 | 82.50 | 68.94 | 17.97 | 22.02 | 12.99 | — | — | — | — | — |
 | Occlusion-VPMI-GRPO | 73.57 | 93.33 | 58.75 | 8.76 | 14.71 | 8.43 | — | — | — | — | — |
-| S-Only Ont (0.25, 0) | 80.47 | 81.45 | 76.42 | 49.87 | 63.64 | 13.76 | -1.28 | -1.56 | -0.73 | — | — |
+| CausalDDx-GRPO-only (0.25, 0) | 80.47 | 81.45 | 76.42 | 49.87 | 63.64 | 13.76 | -1.28 | -1.56 | -0.73 | — | — |
 | CausalDDx-v1 (0.25, 0.045) | 80.00 | 82.52 | 70.93 | 35.95 | 35.67 | 36.84 | 14.28 | 16.06 | 17.06 | 25.37 | 3.23 |
 | CausalDDx-v2 (0.25, 0.045) | — | — | — | — | — | — | — | — | — | — | — |
 | CausalDDx-v2 (0.25, 0.030) | — | — | — | — | — | — | — | — | — | — | — |
@@ -74,7 +76,7 @@ The external columns above report v1 versus Outcome. The archived Occlusion cros
 | MedGemma-4B | Outcome-GRPO | 1914 | 75 | 501 / 1,053 / 360 | 26.18 | 3.143 / 3.106 | +0.036 [+0.009, +0.063] |
 | Qwen3.5-9B | Occlusion-VPMI-GRPO | 1920 | 69 | 809 / 803 / 308 | 42.14 | 3.290 / 3.021 | +0.269 [+0.240, +0.299] |
 | Qwen3.5-9B | Outcome-GRPO | 1939 | 50 | 492 / 1,208 / 239 | 25.37 | 3.228 / 3.126 | +0.103 [+0.079, +0.126] |
-| Qwen3.5-9B | S-Only Ont (0.25, 0) | 1922 | 67 | 265 / 1,483 / 174 | 13.79 | 3.168 / 3.151 | +0.016 [+0.000, +0.033] |
+| Qwen3.5-9B | CausalDDx-GRPO-only (0.25, 0) | 1922 | 67 | 265 / 1,483 / 174 | 13.79 | 3.168 / 3.151 | +0.016 [+0.000, +0.033] |
 
 Win rate includes ties in the denominator. Incomplete order pairs are reported separately. Clinical Score averages four ratings on a 1–5 scale. No new calls were made.
 
@@ -559,3 +561,7 @@ FEEDBACK/033 replaces the pending TASK-026 draft. No draft policy was launched. 
 ## Verify paired training prefix responses across both checkpoints · 2026-12-24T06:32:18Z
 
 We reconstructed both previously recorded 200-step results, including their paired intervals. We then checked all six additional replays against the original byte digests of the visual inputs, the ordered sample keys and all eight signed adapters. All actions used training cases. Each family includes 34 cases. MedGemma has 243 eligible finding occurrences and Qwen has 265. Repetitions of a case share one bootstrap draw. [Details](TASK-025_details.md).
+
+## Adopt the controller's factorial display names · 2026-12-24T06:36:46Z
+
+CausalDDx-GRPO-only (full outcome + finding-mediated process RL without counterfactual visual binding `L_CF-bind`). The display rule from FEEDBACK/034 applies to new tables and exports. MedGemma has both an original and an ontology variant. These retain distinct internal IDs and labels for the variant where both appear. The other three cells are Outcome-GRPO, CausalDDx-CFBind-only and CausalDDx. [Details](TASK-025_details.md).

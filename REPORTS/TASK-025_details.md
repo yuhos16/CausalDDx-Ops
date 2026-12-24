@@ -4130,3 +4130,9 @@ The proposed fourfold to twentyfold dominance of the cited derivative in FEEDBAC
 A model may have an open hinge in log-probability space and a nearly zero gradient on the logits when the answer is already near probability one. The measured derivatives are local to the answer logits. Neither their sizes nor the gap identify parameter updates or performance on unseen images. Prefix changes here reuse identical observed text and cues from the anchor traces whenever that prefix is included. They do not regenerate traces under the new policy. The cases were conditioned on successful assignments in the original training sample.
 
 Plan 14c60152f63e4c4d6ac1f447f91f6b8fafd4d002c9d85fa8faeb0b2d20422eb3. Report 27484dc4e5b8eec1d34db159208ca5b624913efc0ae1d1793d31baa88132f775. Two analysis runs produced identical bytes.
+
+## Adopt the controller's factorial display names · 2026-12-24T06:36:46Z
+
+CausalDDx-GRPO-only (full outcome + finding-mediated process RL without counterfactual visual binding `L_CF-bind`). The display rule from FEEDBACK/034 applies to new tables and exports. MedGemma has both an original and an ontology variant. These retain distinct internal IDs and labels for the variant where both appear. The other three cells are Outcome-GRPO, CausalDDx-CFBind-only and CausalDDx.
+
+The internal IDs, checkpoints, score computations, earlier audit entries and historical leaderboard rows are unchanged. All four TASK-026 schedules remain fixed. TASK-024 stays paused. No running worker was interrupted.
