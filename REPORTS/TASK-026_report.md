@@ -268,3 +268,7 @@ Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy w
 ## Locate repeated diagnostic labels in saved training responses for mg4_anchor_hybrid_g020 · 2026-12-24T12:02:11Z
 
 For mg4_anchor_hybrid_g020, the first literal class in the differential agreed with the final answer in 160 of 160 sampled Derm7pt training diagnoses. This included 42 of 42 incorrect completions. The differential named more than one distinct class in 0 draws. We found 0 earlier mentions, 160 aligned pairs and 160 usable pairs. The retained first and final label tokens were identical in 0 pairs. Mean sampled negative log likelihood for the whole emitted label was 0.17756 nats in the differential and 7.5251e-08 in the final answer. [Details](TASK-026_details.md).
+
+## Register training-only visual edits at the first and final diagnosis mentions · 2026-12-24T12:10:50Z
+
+The first recorded MedGemma training sample repeated its first named class on all 160 outputs, including 42 wrong ones. We will check how the assigned latent edits affect the emitted label when it first occurs in the differential and when it recurs in the answer. This is an exploratory training analysis motivated by the saved token audit. The analyses share prompts and do not constitute independent evidence. There is no change to training, clinical evaluation or selection. [Details](TASK-026_details.md).
