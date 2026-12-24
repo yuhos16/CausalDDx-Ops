@@ -612,3 +612,7 @@ The four new policies returned 1,580 entries including ineligible traces. Each e
 ## Seal the own visual intervention measurements · 2026-12-24T21:48:48Z
 
 The four new policies returned 1,580 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-026_details.md).
+
+## Verify development option sums at microbatch boundaries · 2026-12-24T21:58:17Z
+
+We checked 13,752 case and snapshot combinations on the 573 screened development inputs across 24 frozen adapters. The maximum excess of the sum of the listed option scores over one was 0.06212781. All 26 excesses above 0.000001 occurred among the 3,312 combinations that crossed an eight-option batch boundary. None occurred among the 10,440 combinations within one forward call. These combinations include repeated cases across snapshots. The counts describe numerical behavior and do not estimate prevalence. [Details](TASK-026_details.md).

@@ -5892,3 +5892,28 @@ The four new policies returned 1,580 entries including ineligible traces. Each e
 | --- | --- |
 | grid.json | fd3ff0ae273f1c47c56713f6dca1828a2c288c6d720a3fad5d32b63cbc2e47c2 |
 | visual.json | fc7e1c87d12c3eb19613bb40a0a135450f28f188d1bd31b46473d9bb014eab94 |
+
+## Verify development option sums at microbatch boundaries · 2026-12-24T21:58:17Z
+
+We checked 13,752 case and snapshot combinations on the 573 screened development inputs across 24 frozen adapters. The maximum excess of the sum of the listed option scores over one was 0.06212781. All 26 excesses above 0.000001 occurred among the 3,312 combinations that crossed an eight-option batch boundary. None occurred among the 10,440 combinations within one forward call. These combinations include repeated cases across snapshots. The counts describe numerical behavior and do not estimate prevalence.
+
+The listed sequences are prefix-free and use a common answer prefix. A single exact conditional distribution would assign their union probability at most one. The archived scores came from separate teacher-forced continuations. We summed exp(−span NLL) using both compensated summation and 45-digit decimal arithmetic. The largest absolute difference between those calculations was 2.22e-16. Two independent reconstructions of batch membership agreed. We inspected the original scores before choosing these reporting thresholds.
+
+| Model | Development panel | Batch | Case × snapshot | Excess > 1e−6 | > 1e−4 | > 1e−3 | Maximum excess | Minimum ties |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4 | Derm7pt | split | 1080 | 0 | 0 | 0 | 7.364124466e-08 | 4 |
+| mg4 | SkinCon | split | 480 | 22 | 16 | 10 | 0.06212780697 | 0 |
+| mg4 | IU-Xray | split | 96 | 0 | 0 | 0 | 1.444980247e-07 | 0 |
+| q9 | Derm7pt | split | 1080 | 2 | 2 | 0 | 0.0007530256421 | 2 |
+| q9 | SkinCon | split | 480 | 2 | 1 | 0 | 0.0001793512787 | 0 |
+| q9 | IU-Xray | split | 96 | 0 | 0 | 0 | 0 | 0 |
+| mg4 | Derm7pt | same | 1092 | 0 | 0 | 0 | 3.982418351e-08 | 7 |
+| mg4 | SkinCon | same | 3132 | 0 | 0 | 0 | 5.315785256e-08 | 4 |
+| mg4 | IU-Xray | same | 996 | 0 | 0 | 0 | 4.139937726e-08 | 1 |
+| q9 | Derm7pt | same | 1092 | 0 | 0 | 0 | 0 | 1 |
+| q9 | SkinCon | same | 3132 | 0 | 0 | 0 | 0 | 0 |
+| q9 | IU-Xray | same | 996 | 0 | 0 | 0 | 0 | 0 |
+
+The association with split batches warrants a controlled replay. It does not identify the kernel or the source of the error. We retain the archived values without clipping. For these diagnostics the sum is an empirical normalizer. It should not be interpreted as a calibrated probability. Normalization across the listed choices remains defined. The earlier bootstrap intervals condition on the original computation and omit numerical variation across batches.
+
+During TASK-027 we plan to score all choices for a case in one forward call on the released devices. For overlapping policies we will compare the same direct inputs, labels, weights and image features with the archived results. The separate context analysis will condition on two fixed control texts, cut before the first diagnosis name and re-encoded with every listed diagnosis. We will disclose the differences and retain all cases. No training update, model selection, test score, clinical first response or ledger row changes. Code 40b889cb384d54df6e1206dd9df8dea72d76ff99 on analysis/task027-development-context. Aggregate 3b6ab1198d76ffe66cf1aaa51c0302c531a48dba1b9621db5384c35fd55c2183.
