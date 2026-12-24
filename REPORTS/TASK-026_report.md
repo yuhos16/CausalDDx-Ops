@@ -212,3 +212,7 @@ At updates 251–400 of mg4_anchor_hybrid_g020, the intact negative log likeliho
 ## Register the matched training diagnosis context replay · 2026-12-24T10:37:26Z
 
 The first two binding updates of mg4_anchor_hybrid_g020 yielded 46 assigned training diagnosis pairs from seven prompt occurrences. In every pair the sampled differential contained the correct label string. None of the observation prefixes contained it. The binding prefix skipped 14 to 19 tokens before the same scored label tokens. This prompted an exploratory comparison of fixed contexts on unchanged training images. No scores from this replay have been observed. [Details](TASK-026_details.md).
+
+## mg4_anchor_hybrid_g020 step=504 elapsed=2.352h · 2026-12-24T10:55:48Z
+
+Verified 504 optimizer updates and 129,024 sampled responses. Mean training accuracy was 77.57%, with 32 invalid traces and 0 at the token limit. The ranks generated 8,056,687 tokens. Mean update time was 16.35 seconds. Highest policy allocation was 32.90 GiB. Status RUNNING. [Details](TASK-026_details.md).
