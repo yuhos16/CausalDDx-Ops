@@ -400,3 +400,7 @@ FEEDBACK-036 permanently retires the previous cross-specialty matrix and OmniMed
 ## Freeze the RFMiD vocabulary before acquiring test references · 2026-12-24T16:57:12Z
 
 The RFMiD selection rule is now frozen. We used only the 1,920-row Training_Set CSV at ctmedtech/RFMID revision 16ee0cf528e9cb6ec38a6d7b1f3e4580172bc1da. Its 45 independent binary columns are explicit. The first training Parquet schema inspected at bumbledeep/rfmid exposes image, Disease_Risk and one string label field. We chose the named CSV to preserve all original findings. No test image or test reference has yet been acquired. [Details](TASK-026_details.md).
+
+## q9_anchor_direct_g045 step=400 elapsed=1.904h · 2026-12-24T16:58:54Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 82.20%, with 6 invalid traces and 0 at the token limit. The ranks generated 6,149,269 tokens. Mean update time was 16.63 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-026_details.md).

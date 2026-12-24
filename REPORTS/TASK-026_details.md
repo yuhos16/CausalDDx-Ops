@@ -2929,3 +2929,31 @@ The RFMiD selection rule is now frozen. We used only the 1,920-row Training_Set 
 Two independent parsers agreed on all 45 training counts. Exactly 24 fields have at least ten training positives. In source order these are DR, ARMD, MH, DN, MYA, BRVO, TSLN, ERM, LS, MS, CSR, ODC, CRVO, AH, ODP, ODE, AION, PT, RT, RS, CRS, EDN, RPEC, MHL. This commits to 15,360 finding questions if all 640 official test images pass verification. There will be no adjustment using test frequencies.
 
 Training CSV SHA-256 03f3d0afcbe6829eef111ceb73ee6fe1e1c1b18531f6a789502279bfda371878. Vocabulary and all training count receipts SHA-256 2a0268f5e8baa894c0d4c3eac3ea7001aa882fbb3e78a765de1c229227f3f215. TASK-028 remains CPU only. The seven GPUs remain on TASK-026.
+
+## q9_anchor_direct_g045 step=400 elapsed=1.904h · 2026-12-24T16:58:54Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 82.20%, with 6 invalid traces and 0 at the token limit. The ranks generated 6,149,269 tokens. Mean update time was 16.63 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. Adapter dd5ced713b49998545aec7efb75310d6564d02cd2acebba99149bba1ea964c39. Snapshot 9361bc7285336f160c3ae1b676dab89334137bdd9be936101b7facfd3551ce50 across 17 files. Audit 3d52000e723d856452e788514da46a4b429b686d286e211b7392fa9ff29b7f00. Signed rank receipts 815b07ce83615bb6b9a550802d97c6d4d8d1598611cdf53de57340b64aa4a48c.
+
+The independent receipt calculation verified 166,583 directed observations, 22 repeated observations, 2,894 attenuated responses and 17,950 cited and placebo comparisons. Positive unscaled contrasts occurred on 15,420 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.058954, mean placebo minus cited log probability 1.258152, active fraction 0.147623, and mean squared placebo drift 0.102211. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 0 observation-conditioned and 17,950 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 0.0767248. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 400 was 0.045. The first 250 updates had zero interventions. The active phase has 150 updates and 3 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Active phase | Steps | Effective λ | Intact NLL | Capped NLL | Contrast | Binding loss | Placebo MSE | Over NLL cap % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_anchor_direct_g045 | 150 | 0.045 | 0.026811 | 0.025389 | 0.144516 | 0.157210 | 0.272563 | 0.108 |
+
+| Update | Effective λ | Pairs | Intact NLL | Binding loss | Placebo MSE | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 250 | 0.0 | 0 | 0.00000 | 0.00000 | 0.00000 | 42.23068 |
+| 251 | 0.045 | 128 | 0.00617 | 0.20713 | 0.00022 | 42.23068 |
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 8653 |
+| SkinCon | 6906 |
+| IU-Xray | 2391 |
