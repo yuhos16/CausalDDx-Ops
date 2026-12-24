@@ -5520,3 +5520,66 @@ Internal IDs `q9_anchor_hybrid_g045` and `q9_cfbind_g045_v2`. Left revision c202
 | Fitzpatrick17k | Acc | 3000 | 3000 | 77.60 | 77.90 | -0.30 [-1.07, +0.47] |
 | Fitzpatrick17k | BAcc | 3000 | 3000 | 77.60 | 77.90 | -0.30 [-1.06, +0.45] |
 | Fitzpatrick17k | Sensitivity | 3000 | 3000 | 68.20 | 70.53 | -2.33 [-3.53, -1.14] |
+
+## Check counterfactual training edits at two diagnosis mentions on q9 · 2026-12-24T21:37:09Z
+
+This exploratory check reuses the original training image tokens, signed assignments and frozen editor. All three image conditions within a row share exactly the same language input. The first occurrence and the final answer preserve their sampled text. The two constructed alternatives restrict the context to the answer tag or the sampled observations and the answer tag. The label is the emitted correct diagnosis. No model update or policy selection used these results.
+
+Each contrast subtracts the cited score from the placebo score. A positive probability difference means that the label was more probable under the unmentioned control edit. These are full label sequence probabilities, without five-way normalization. We average paired draws within an occurrence before giving equal weight to occurrences. Log contrasts and negative log likelihoods use nats. Both caps exceeded means intact NLL above 2 and uncapped contrast loss above 1. The reordered pass swaps the edited inputs, restores their identities and sums token scores in double precision. Its first-token column uses only the first label token.
+
+The eligible population is small and conditional on correct sampled responses. A difference across contexts may reflect the prefix, tokenization or order of presentation. The first literal name need not represent the timing of a clinical decision. These figures are descriptive training diagnostics and are separate from the locked reciprocal crossover on clinical data.
+
+### q9_anchor_direct_g045
+
+Of 88 assigned correct training responses, 88 from 11 prompt occurrences had all four contexts aligned. Exclusions were none. Identical label token IDs at the two sampled locations were available for 0 draws.
+
+| Label location | NLL | NLL per token | Intact above 2 (%) | Both caps exceeded (%) | Log contrast | Probability difference (pp) | Reordered difference (pp) | First-token difference (pp) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Direct answer (training context) | 0.011497 | 0.0042825 | 0 | 0 | 0.011807 | 1.4465 | 1.4465 | 1.4464 |
+| Observation to answer | 0.0098731 | 0.0036001 | 0 | 0 | 0.0066437 | 0.59797 | 0.59797 | 0.59778 |
+| First name in differential | 0.0013555 | 0.00074517 | 0 | 0 | 0.015392 | 1.3634 | 1.3634 | 1.3629 |
+| Answer after differential | 1.6895e-05 | 6.8277e-06 | 0 | 0 | -5.1203e-07 | -5.12e-05 | -5.12e-05 | -5.7296e-05 |
+
+| Training subset | Draws | Occurrences | Direct (pp) | Observation (pp) | First mention (pp) | Final answer (pp) |
+| --- | --- | --- | --- | --- | --- | --- |
+| All | 88 | 11 | 1.4465 | 0.59797 | 1.3634 | -5.12e-05 |
+| Excluding other | 80 | 10 | 0.32057 | 0.47934 | 0.28004 | -5.6321e-05 |
+| Cited present | 15 | 3 | 3.2117 | 0.91167 | 0.43867 | -0.00044452 |
+| Cited absent | 73 | 10 | 0.78905 | 0.94882 | 1.4726 | -8.8755e-06 |
+| Identical label token IDs | 0 | 0 | — | — | — | — |
+
+The largest log probability difference after swapping the two edited views and independently accumulating the token scores was 1.4142e-09 nats. The largest absolute difference from an original training log probability in the corresponding context was 0.077539 nats. The one-pair replay and the original microbatches can differ numerically. The independent SQL reduction checked 160 estimates with maximum absolute error 0.
+
+Verified summary 9b53989897541197a13c2a784c50b04c2251d02e1c084e5773149c470a852107.
+
+### q9_anchor_hybrid_g045
+
+Of 88 assigned correct training responses, 88 from 11 prompt occurrences had all four contexts aligned. Exclusions were none. Identical label token IDs at the two sampled locations were available for 0 draws.
+
+| Label location | NLL | NLL per token | Intact above 2 (%) | Both caps exceeded (%) | Log contrast | Probability difference (pp) | Reordered difference (pp) | First-token difference (pp) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Direct answer | 0.013181 | 0.0047129 | 0 | 0 | 0.06602 | 4.4956 | 4.4956 | 4.4953 |
+| Observation to answer (training context) | 0.0103 | 0.0038032 | 0 | 0 | 0.02773 | 2.1495 | 2.1495 | 2.1493 |
+| First name in differential | 0.002074 | 0.0012463 | 0 | 0 | 0.049744 | 3.6688 | 3.6688 | 3.6681 |
+| Answer after differential | 1.8526e-05 | 7.6962e-06 | 0 | 0 | -4.0776e-07 | -4.0777e-05 | -4.0777e-05 | -4.5653e-05 |
+
+| Training subset | Draws | Occurrences | Direct (pp) | Observation (pp) | First mention (pp) | Final answer (pp) |
+| --- | --- | --- | --- | --- | --- | --- |
+| All | 88 | 11 | 4.4956 | 2.1495 | 3.6688 | -4.0777e-05 |
+| Excluding other | 80 | 10 | 3.3619 | 2.149 | 1.178 | -4.4854e-05 |
+| Cited present | 17 | 3 | -2.772 | -2.7061 | 0.097314 | -0.00057464 |
+| Cited absent | 71 | 10 | 4.7823 | 3.0442 | 4.0274 | 2.3091e-05 |
+| Identical label token IDs | 0 | 0 | — | — | — | — |
+
+The largest log probability difference after swapping the two edited views and independently accumulating the token scores was 2.3998e-09 nats. The largest absolute difference from an original training log probability in the corresponding context was 0.074646 nats. The one-pair replay and the original microbatches can differ numerically. The independent SQL reduction checked 160 estimates with maximum absolute error 0.
+
+Verified summary b52c7657326a830689ce89b6f6729d573e4236653c4b22aeb4bf7be5606730f0.
+
+| Arm | Checkpoint | Device | Worker SHA-256 | Guard SHA-256 |
+| --- | --- | --- | --- | --- |
+| q9_anchor_direct_g045 | 250 | 1 | d994e5c9774dbed20320c4f60b9f765c11ef3976ac4f80de69d2381aed4683a4 | ae7a3dc640346d29bf41130cc5a889c308dc726d06241c197701da1621535e8d |
+| q9_anchor_direct_g045 | 251 | 2 | 15ca04980b878b2864a0821f62e806ec6cbc554e488a82ce54a584ebd9f51390 | 4bed25b9838a0c6d0e7e0a3f94c7820751b6dbb5be69dfc2089f98b07a6e5223 |
+| q9_anchor_direct_g045 | 400 | 3 | 14b1f182dfdb063fa6d390ced84f46147275fe8870cbeba3c3c1b67554ccf13b | 3673917d4d810746c4f1a4f2c938ecdd8e155f3549841c653345ceeb7950b641 |
+| q9_anchor_hybrid_g045 | 250 | 4 | 20f52fef2026f29c86468aace926244f98cdbefd918a1a32f99ea450d21bda46 | 716583ac2b2ad83fb2b0556b1087621c3dcf379b8c23f4c1f02e430697dd8f3c |
+| q9_anchor_hybrid_g045 | 251 | 5 | 54978eb639bf51962570234b210234a2354531c77b4033124383e6f2ddb9581c | 6519fe101667e9328b53c6bfb0c9aa9d5827c9be7adf39ac9b240e6dfadb6d7e |
+| q9_anchor_hybrid_g045 | 400 | 6 | efc6b445cb283cc911d7d8585d273b0cd334ca42f6f0e1a983d23b6c279608ca | 5e929093a085615665abc4b9acdf3bf5186284a54b9c0ac0efd022d7dbf5fc86 |

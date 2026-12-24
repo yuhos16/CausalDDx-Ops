@@ -576,3 +576,7 @@ The seven cards averaged 58.68% utilization over the four clinical windows and 7
 ## Pair clinical outcomes for q9_anchor_hybrid_g045 · 2026-12-24T21:36:45Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 47eb117dc51382d1347dea9e11963d64e85dd17a28c501f8068d2ca90af440d8. [Details](TASK-026_details.md).
+
+## Check counterfactual training edits at two diagnosis mentions on q9 · 2026-12-24T21:37:09Z
+
+This exploratory check reuses the original training image tokens, signed assignments and frozen editor. All three image conditions within a row share exactly the same language input. The first occurrence and the final answer preserve their sampled text. The two constructed alternatives restrict the context to the answer tag or the sampled observations and the answer tag. The label is the emitted correct diagnosis. No model update or policy selection used these results. [Details](TASK-026_details.md).
