@@ -4770,3 +4770,45 @@ Across seven GPUs from 2026-12-23T09:39:51.000Z through the end of clinical infe
 Each guarded window includes initialization and shutdown. Overlapping auxiliary work contributes to measured utilization within that window. Guard times do not isolate kernels by process. Keepalive uses recorded worker launch and release times, including startup. Other covers transitions and computation outside these windows. The utilization integral sums the observed fractions across devices and time. It does not measure useful FLOPs. A zero reading refers to that sampling interval.
 
 The one-second GPU series is supplemented from the ten-second series only for gaps above three seconds. Gaps over 30 seconds after merging contribute no measured time. The source files retain 2 out-of-range readings, excluded before aggregation. The second pass matched the complete receipt. SHA-256 20c7f54dcbcccd76b4a582f8b7d09206a4cfefe30806007961000479ccca3f7c. Raw one-second input 507eb8e11ee4397ee4a65efa83b0b5e8b1950dd41b009563ea8bbec831da3d03. Raw ten-second input d50d3c101527149479bbf26fc6783f0cd4a988f3c078c390b1158a44c2bb147e. Keepalive log 007c92f3298c4547c3a53c45c5f32bf623d895461f3137f075495c6c4a765fe2.
+
+## Lock the 16 signature policies and 96 historical panel sources · 2026-12-24T06:40:58Z
+
+Design c443d5c1269edb4eda148af1cdc3e914398d60426a71cff67969b111d36b4d3f fixes all 16 policies, both signature suites and eight logical shards per source. The worker pool is bounded by the seven visible devices. Follow-up releases added the training coverage and probability audits, an isolated development comparison and their tests. All registered signature workers, scoring programs, analysis programs and sampling code retain their original hashes.
+
+Revision 6aa8f7b adds only the train-only matched prefix control, its worker, statistics and tests. The registered signature code is unchanged.
+
+Revision 52b89c3 adds a separate MedGemma arithmetic replay, its paired analysis, independent verifier and tests. The replay requires the primary C1 and C2 seal. It preserves the locked primary calculations.
+
+Revision 8f54c73 adds a training-only stability audit and its tests following a sampled KL spike. It reads the saved responses and step receipts with the original parsing and scoring code. It has no role in sampling or evaluating the clinical suites.
+
+Revision 84e6f89 adds an independent check of training gradient clipping against all four AdamW partitions and tests. It leaves the original signed code unchanged.
+
+FEEDBACK/031 replaced the interrupted MedGemma 0.075 policy with the hybrid 0.025 arm and changed the three remaining training recipes. Revision cebc560 implements those policies. Revision dc6a7ac verifies their provenance and binds the two training designs to their respective checkpoints. The sampling frame, evaluation prompts, outcome reconstruction, bootstrap, independent analysis, and FP32 replay logic retain their original hashes. The roster and training validation code changed. All revised measurements use the replacement arm. The released code is dc6a7ac27ee94560ceebb93e9e1fdfe31fa687ad. The input commitment for SkinCon was reproduced from the sampling frame and matched byte for byte.
+
+A training-only preflight compared standalone zero-shot decoding with an engine that supports adapters, switched between frozen language adapters, and repeated SFT. The independent teacher-forced pass used the same complete answer paths as the cached decoder. Gaps record BF16 numerical differences before any normalization of the log scores and absolute differences after finite-option normalization.
+
+| Backbone | Zero answers matching standalone | SFT repeats | Probability requests | Edited pairs | Max absolute logp gap | Max probability gap | Repeated score blocks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma | 18/24 | 24/24 | 64 | 24 | 1.20488 | 0.0718278 | 2/2 |
+| Qwen | 16/24 | 24/24 | 48 | 16 | 0.0981051 | 0.0240441 | 2/2 |
+
+Training preflight SHA-256 cfdae253fb1a43e9485fdc634ba8dc00c7e5b620a70b861e6b2d38c08d5367ae. The quantities above are implementation checks. The signature evaluation will retain 85,952 leading first answers and 64,816 diagnostic rows including cases without observations. The DDI V–VI panel shares the DDI forward pass. No case is selected using a model score.
+
+| Policy | Checkpoint step | Adapter SHA-256 or base revision | Digest of all six archived prediction receipts |
+| --- | ---: | ---: | ---: |
+| MedGemma Zero-shot | 0 | 290cda5eeccbee130f987c4ad74a59ae6f196408 | 551cb699c6561051224bd2c362d666c27b264a7700a1f65bc29ae2c5966a48db |
+| MedGemma SFT | 2643 | 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535 | 7404bb5785f8b4ce913b04e8d10660448f1169998030c304288977bc4972f5cd |
+| MedGemma Outcome-GRPO | 600 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 6fc338dcd96d75409140dd8b3bba5655ff23b2557c24c7e373aecb3f4027b25a |
+| MedGemma Occlusion | 600 | f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98 | 864226b20ce3d64dbc87c593f9c8abdef474aa3dd3af210d3703b4d6eb96b2c0 |
+| MedGemma CausalDDx-GRPO-only | 600 | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | c851f8ba45402c44342383dc2e1e28b0ccbe864a8be58272ac610bfa8729b083 |
+| MedGemma CausalDDx v1 | 600 | fddc562acd3cc2ca12a776ec9235cfd19726c861e736109f34fc4ff31ad4a18c | c99bdf3a43b06108327cc94854ddfd32aaed7f2614e6cf57f2fd4a9afdc724ad |
+| MedGemma CausalDDx v2 0.045 | 600 | 7672890c684aa1663277e6b29f55ef15651073ed7b3c664b339fb15cc4ffb24d | c2a9c4ccdc5709013c28cb7de8753a6ed3ab825b95c64e626a05371857321ae1 |
+| MedGemma CausalDDx v2 0.025 | 600 | 07220c1c790b2bad53354ae493d4026aec05a709c5d01e758fbd8595a7f4bd5c | 61ec8226764f88300266f3fa2cd1485be8c255a2755c444aea4893b3e60590ee |
+| Qwen Zero-shot | 0 | c202236235762e1c871ad0ccb60c8ee5ba337b9a | f5ece9fb3e03078944f999a5175a6818186d9886328225903785ff9a98aa1f46 |
+| Qwen SFT | 2643 | 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd | 1a40ef1d9fe5715ca3fd74b25acd6662c016cd26f1f66447122af2c10a9aa7a9 |
+| Qwen Outcome-GRPO | 600 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 136d1a8f87e6fe28e707ebbde5e6d8144181031fff7c4978d7a71418d92ba3fc |
+| Qwen Occlusion | 600 | 37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3 | 085c0b304f3c69c82d52c986c7a011a0b6527d51472c99e1711b206f1aa03fca |
+| Qwen CausalDDx-GRPO-only | 600 | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 6102b5905459904ea46edc40611d2d37d4a7b21c39c4109aa8c10317a544bdd0 |
+| Qwen CausalDDx v1 | 600 | b8c662b519700bce04561979bb49468d97b9b262bd7328f9d51dd7a4b4fbfe95 | 9abe58fcf3bad5730674271ef9baceb0c38567b377e5d44a282c20207101578b |
+| Qwen CausalDDx v2 0.045 | 600 | aee38a39e1a93333b31f58ef00b70a9cac5f82dd02567f53bb170e27e993ce23 | 8ae4d66dc355e777214438f5c9f97304cefbae9b3f78c9a2383623cedc95abfe |
+| Qwen CausalDDx v2 0.030 | 600 | 5ff2746b9b550569364ecf5fc155f03366034e7b88378e0878a5d68d7a58f3a7 | f81d1e876a1878afadfb4eab251f8a593b90a6f23c902c96e034d8225bf4d541 |

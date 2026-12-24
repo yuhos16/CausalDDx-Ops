@@ -749,3 +749,7 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 ## Audit seven GPU timelines through clinical inference · 2026-12-24T06:40:40Z
 
 Across seven GPUs from 2026-12-23T09:39:51.000Z through the end of clinical inference at 2026-12-24T06:03:36.122Z, the wall-time weighted utilization was 66.76%. The four completed training windows averaged 68.99%. The stopped arm, keepalive periods and time outside the identified jobs are separate. The overall figure includes all of them. [Details](TASK-025_details.md).
+
+## Lock the 16 signature policies and 96 historical panel sources · 2026-12-24T06:40:58Z
+
+Design c443d5c1269edb4eda148af1cdc3e914398d60426a71cff67969b111d36b4d3f fixes all 16 policies, both signature suites and eight logical shards per source. The worker pool is bounded by the seven visible devices. Follow-up releases added the training coverage and probability audits, an isolated development comparison and their tests. All registered signature workers, scoring programs, analysis programs and sampling code retain their original hashes. [Details](TASK-025_details.md).
