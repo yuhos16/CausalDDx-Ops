@@ -227,3 +227,31 @@ Each row compares the saved uncorrected second moment sum with the geometric sum
 | 151 | 1 | 121 | 6.78073 | 1.227585 | 0.0161726444 | 0.01617264463 | 0.4988770125 | 1.4e-08 |
 
 Thirteen CPU tests included corrupted first and second moments, parameters and step numbers. Two reconstructions agreed for each of four previous training runs and this update. All checkpoint file hashes and archive CRCs were verified before loading tensors. Reproduction uses scripts/training_checks/optimizer_transition.py at 55ed94774e39c3adc7c92adccb15a8b1ce60c3d2 with the pinned training checkout on the Python path. Source digest e9d32d2cd44de1503ad981eb2191e52798f2566bf831e7125fbadb613d8d1c94. History c5362b3e04b9e715bb4b5a12cf4968a6497d6740341cc01c378b5d566684da1b. Training log prefix daade9e88bc03257a2278c19d529b513bf4185959cbbfce1ec67cf026122c0bb. Result 9450f2aee5b24daa6d3e53c380d6314e6df3581f3a35efd85b6eccdd4468bdef.
+
+## mg4_ddx_anchor_p125_g025 step=200 elapsed=0.997h · 2026-12-24T23:54:19Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 76.54%, with 3 invalid traces and 1 at the token limit. The ranks generated 3,138,408 tokens. Mean update time was 16.84 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. Adapter d6d43463e6382f791c8851d9f7732f3d1c164f5f3b75e5d6c1547055f0b218a7. Snapshot c000ed10a6eedc84598befea4b7bb3129013c90259f490194feb6e64a639790c across 17 files. Audit e4abc0917f64a293789c52c60f38fb362fa675cb1c8c34dba97a9197162d797c. Signed rank receipts 78b19fb2b5ea0a0f7cdcd20757d4bf48ecfe75f0d0994dd48c88851e71979935.
+
+The independent receipt calculation verified 87,101 directed observations, 46 repeated observations, 3,519 attenuated responses and 5,515 cited and placebo comparisons. Positive unscaled contrasts occurred on 3,693 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.069221, mean placebo minus cited log probability 0.511600, active fraction 0.192415, and mean squared placebo drift 0.077911. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 1,097 first-mention pairs, 0 diagnostic fallbacks and 4,418 direct binary pairs. The first-mention path keeps sampled token IDs. Direct answers use joint encoding. The peak sampled KL was 0.0135728. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 200 was 0.025. The first 150 updates had zero interventions. The active phase has 50 updates and 1 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Active phase | Steps | Effective λ | Intact NLL | Capped NLL | Contrast | Binding loss | Placebo MSE | Over NLL cap % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_ddx_anchor_p125_g025 | 50 | 0.025 | 0.056267 | 0.051349 | 0.251210 | 0.276885 | 0.311644 | 0.280 |
+
+| Update | Effective λ | Pairs | Intact NLL | Binding loss | Placebo MSE | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 150 | 0.0 | 0 | 0.00000 | 0.00000 | 0.00000 | 32.40081 |
+| 151 | 0.025 | 126 | 0.00904 | 0.23518 | 0.00023 | 32.40081 |
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 2464 |
+| SkinCon | 2278 |
+| IU-Xray | 773 |

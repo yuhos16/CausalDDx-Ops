@@ -228,3 +228,7 @@ Verified 151 optimizer updates and 38,656 sampled responses. Mean training accur
 ## Check AdamW across the first active update for mg4_ddx_anchor_p125_g025 · 2026-12-24T23:41:58Z
 
 The saved AdamW states on all four ranks agree with the first active update of mg4_ddx_anchor_p125_g025 at step 151. Of 59,604,992 FP32 master values, 59,584,130 changed. The relative L2 difference between the observed change and the double-precision AdamW reference was 0.04746%. The stored second moment at step 150 rules out applying the full logged peak of 6.7807 at step 121. Nonnegative contributions bound its optimizer input norm by 1.2105, even without using the other logged norms. [Details](TASK-027_details.md).
+
+## mg4_ddx_anchor_p125_g025 step=200 elapsed=0.997h · 2026-12-24T23:54:19Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 76.54%, with 3 invalid traces and 1 at the token limit. The ranks generated 3,138,408 tokens. Mean update time was 16.84 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-027_details.md).
