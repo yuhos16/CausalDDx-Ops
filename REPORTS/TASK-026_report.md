@@ -308,3 +308,7 @@ At updates 251–400 of mg4_anchor_hybrid_g040, the intact negative log likeliho
 ## mg4_anchor_hybrid_g040 step=506 elapsed=2.323h · 2026-12-24T14:09:49Z
 
 Verified 506 optimizer updates and 129,536 sampled responses. Mean training accuracy was 77.44%, with 4 invalid traces and 1 at the token limit. The ranks generated 8,075,360 tokens. Mean update time was 16.22 seconds. Highest policy allocation was 33.91 GiB. Status RUNNING. [Details](TASK-026_details.md).
+
+## mg4_anchor_hybrid_g040 step=600 elapsed=2.747h · 2026-12-24T14:35:15Z
+
+Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 77.66%, with 4 invalid traces and 1 at the token limit. The ranks generated 9,572,578 tokens. Mean update time was 16.22 seconds. Highest policy allocation was 33.91 GiB. Status COMPLETED. [Details](TASK-026_details.md).
