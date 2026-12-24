@@ -364,3 +364,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## q9_anchor_direct_g045 step=3 elapsed=0.072h · 2026-12-24T15:08:57Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.25%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,490 tokens. Mean update time was 21.15 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-026_details.md).
+
+## q9_anchor_direct_g045 step=103 elapsed=0.546h · 2026-12-24T15:37:19Z
+
+Verified 103 optimizer updates and 26,368 sampled responses. Mean training accuracy was 79.63%, with 0 invalid traces and 0 at the token limit. The ranks generated 1,569,426 tokens. Mean update time was 17.18 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-026_details.md).
