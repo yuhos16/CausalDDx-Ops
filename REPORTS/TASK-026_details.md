@@ -3490,3 +3490,36 @@ The view path combines separately computed gradients. The joint path differentia
 | influence_q9_anchor_direct_g045 | b78f06eb444dd3e8a70464012a6514674d9f1fe5c1f45a805853bbf3532c89b4 |
 | influence_q9_anchor_direct_g045_verify | a6ac5c45cb5cd5e9d88d3594922ad6f4fd85593417b12592bc45447e99e43c70 |
 | Analysis | 02f7894747babdc47045e749cc7b9664cbc3967d1beafc639872b25a86e0e573 |
+
+## Repeat the diagnosis context scores on different devices for q9_anchor_direct_g045 · 2026-12-24T18:16:02Z
+
+For q9_anchor_direct_g045, repeating the training diagnosis replay on different physical devices changed 0 of 3696 stored option or target scores. The maximum absolute difference was 0 nats. We observed 0 changes to the set of highest-scoring candidates and 0 score crossings of 2 nats. Exactly 6 of six repeated output files were byte-identical.
+
+This supplementary check followed the initial context comparison. It used the same fixed training rollouts, scoring code, frozen LoRA tensors and cached intact image features. Each worker was reassigned to a different released card during the last clinical shard. The joint workers scored five answer labels per available context. Single workers scored the target alone. Repeated draws are counted in the stored scores. The threshold count here includes all scored options, whereas the training cap applies only to the intact target. Reproducibility with this device pool says nothing about sampling variance, generalization or the effect of changing precision. No training or selection used this check.
+
+| Step | Batch | First device | Repeat device | Scores | Different | Maximum absolute difference | Crossings | Top set changes | Identical file |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 250 | joint | 0 | 4 | 1120 | 0 | 0 | 0 | 0 | 1 |
+| 250 | single | 1 | 5 | 224 | 0 | 0 | 0 | — | 1 |
+| 251 | joint | 3 | 6 | 1120 | 0 | 0 | 0 | 0 | 1 |
+| 251 | single | 4 | 0 | 224 | 0 | 0 | 0 | — | 1 |
+| 400 | joint | 5 | 1 | 840 | 0 | 0 | 0 | 0 | 1 |
+| 400 | single | 6 | 3 | 168 | 0 | 0 | 0 | — | 1 |
+
+| Audit receipt or guard | SHA-256 |
+| --- | --- |
+| Design | bdc816ef07bacdb7b3463bbfb8482980a95a116b9c83dcf9b211c9a5e55d6690 |
+| Original summary | d38684b2836d35fd4f65aa55e71c274eba55813fba4c93fbbe32944a641b87ff |
+| Repeat program | 21111695f3b677f95c4987eeecf46ac1211eb6d3d8930b29bcd6d7dfcb6a9e65 |
+| q9_anchor_direct_g045_250_joint | e4494b93ceb7a1830ee76c2918573951294363542d3787f9fb624e4c5bd1be23 |
+| q9_anchor_direct_g045_250_single | 7d7c1efa3b712382f406578b5a32ceaf79d3104f7517688f978516160feea13b |
+| q9_anchor_direct_g045_251_joint | c36c38bc2ee2cad701f598a0052aeb2ba3eb09be0d13c21c090927677dd90082 |
+| q9_anchor_direct_g045_251_single | 188b09d0d0cd6c98ad0db576acf1bd8ad831ebbd1d73dfd4d41671161bcf14df |
+| q9_anchor_direct_g045_400_joint | a9a171f5d9d5f758e74a324b08765a91eba24f8533115aadfcb482b0f49085c0 |
+| q9_anchor_direct_g045_400_single | 0cdda2060b6d964ae7c350b1fd63742a00e347339cd8f6eb13d768c564c04aee |
+| dx_repeat_q9_anchor_direct_g045_250_joint | fdae02e9bd2ffff406e2a6a224b02a3c83aa9c5c0c156e3b2db9844f67a4e0b6 |
+| dx_repeat_q9_anchor_direct_g045_250_single | 4b07ed7b532285156bfa5c1c0c4238d01846284a1876e5ee47d96caa6021b898 |
+| dx_repeat_q9_anchor_direct_g045_251_joint | 7433bbbc988ff7eb7ea6d402b9e173a80339f639a378ffb651c4734d599fcb0c |
+| dx_repeat_q9_anchor_direct_g045_251_single | 2f070393c6368759bb966482158236f043839370620b1b493bfca518293d7258 |
+| dx_repeat_q9_anchor_direct_g045_400_joint | ff758f5ace8ee8f4bb02ce7d08e62782e3f676258c51bf67904d0f0613e91fc5 |
+| dx_repeat_q9_anchor_direct_g045_400_single | 193eaa9ff75c340af137ec4c1012099c250eb8a02ee741351f779580f53c66ee |
