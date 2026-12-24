@@ -421,3 +421,9 @@ The 70-hour guard registered q9_v2_direct_g030 at 2026-12-24T01:55:12.319827+00:
 ## Pair clinical outcomes for q9_v2_direct_g045 · 2026-12-24T01:55:47Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 6f44f1bf5282a64bcb552d75d065317136a6925b9de780498b30c5f5b481fed2. [Details](TASK-025_details.md).
+
+## Seven-card runtime and progress · 2026-12-24T01:58:56Z
+
+From 2026-12-24T00:58:58.960Z through 2026-12-24T01:58:57.815Z the seven devices averaged 39.20–70.06% utilization per card. The supervisor, sampler and preemptible guard have PIDs 165996, 1903 and 3131. Guard mode at the last poll was dormant. No optimizer step is inferred from telemetry.
+
+One-second telemetry is time weighted. We use the independent ten-second series only inside gaps above three seconds and omit intervals above thirty seconds. Hardware counters include startup, transitions, separate training-input parity checks and any idle numerical checks. They do not measure training throughput.
