@@ -496,3 +496,7 @@ Verified 251 optimizer updates and 64,256 sampled responses. Mean training accur
 ## Compare all pre-binding training draws on q9 · 2026-12-24T19:33:16Z
 
 We paired all 64,000 warmup draws in q9_anchor_direct_g045 (left) and q9_anchor_hybrid_g045 (right) by update, rank, prompt occurrence and draw. The two inputs matched on all 8,000 ordered prompt occurrences, supervised initialization, recipe stream, seed and code. The auxiliary binding weight was zero throughout. The ordered concept and polarity lists differed for 3,010 draws, including 2,852 where the difference persisted after ignoring order. The correctness flag disagreed for 542 draws. The first difference in ordered signs occurred at update 3 and the first difference in correctness at update 3. Correct responses totalled 52,104 and 52,084, with 3 and 3 format failures respectively. [Details](TASK-026_details.md).
+
+## q9_anchor_hybrid_g045 step=355 elapsed=1.696h · 2026-12-24T20:01:28Z
+
+Verified 355 optimizer updates and 90,880 sampled responses. Mean training accuracy was 81.83%, with 6 invalid traces and 0 at the token limit. The ranks generated 5,441,767 tokens. Mean update time was 16.75 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-026_details.md).
