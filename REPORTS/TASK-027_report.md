@@ -188,3 +188,7 @@ The registered seed-2027 schedule preserves all prompt positions across the two 
 ## Reserve screened development comparisons before the first clinical readout · 2026-12-24T22:53:10Z
 
 The supplementary development audit uses the previously locked image screen. It will evaluate one fixed 600-step policy and four matched controls per backbone. The audit has no effect on the training schedule, weights, clinical panels, signature specifications or task selection. Future decisions can use development evidence independently of clinical test estimates. [Details](TASK-027_details.md).
+
+## Start mg4_ddx_anchor_p125_g025 · 2026-12-24T22:53:36Z
+
+The 70-hour guard registered mg4_ddx_anchor_p125_g025 at 2026-12-24T22:53:32.336363+00:00 with registered training source 2ace519e3baafec10ae1b9ead65ab99f0780e970. The launch revision is 2ace519e3baafec10ae1b9ead65ab99f0780e970. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.125, flip coefficient 0.0 and a binding coefficient of zero through 150, then 0.025 from 151 through 600. The intact NLL weight inside binding is 0.50. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d. [Details](TASK-027_details.md).
