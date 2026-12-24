@@ -620,3 +620,7 @@ We checked 13,752 case and snapshot combinations on the 573 screened development
 ## Seal the full visual crossover before scoring · 2026-12-24T22:05:15Z
 
 The eight logical ranks cover all 192 shards. Of 9,480 assigned slots, 9,480 admit interventions. The same edited tensor hashes were verified before and after each decoder change. We reproduced the control self-cell files byte for byte after restoring the old design pointer, including the original tensor hashes. The unit of inference is the lesion. Multiple decoder responses to the same case do not count as independent samples. [Details](TASK-026_details.md).
+
+## Seal all 22,080 first answers on the screened development fold · 2026-12-24T22:06:44Z
+
+Verified 96 logical shards and all six adapters per backbone against the input commitments. Each stored prompt matched its independently reconstructed template. The seal is 6a47330f2be1ef170146f856caf10fa219f82e12efb7e99a6d3ed20d010cac01. A separate CPU analysis can now join the frozen development references. [Details](TASK-026_details.md).
