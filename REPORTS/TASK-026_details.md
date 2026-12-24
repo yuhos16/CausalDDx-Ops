@@ -4248,3 +4248,31 @@ The scalar audit reconstructed every logged binding summary with maximum absolut
 | capgrad_q9_anchor_hybrid_g045_400_verify | 2802c079330a23dd90b66fc28f9cce35b5f87d72624f203b9c29180e36f01632 |
 | caps_q9_anchor_hybrid_g045_400 | a5068ed7e8d0cc2bfda4a745eddf77e42412325bb800c6e7f77d95397b810941 |
 | caps_q9_anchor_hybrid_g045_400_verify | 75f60b8739ba20c16fad7ded221c31da1b0b737896e86992d075aeb8ddc7c5db |
+
+## q9_anchor_hybrid_g045 step=504 elapsed=2.377h · 2026-12-24T20:42:20Z
+
+Verified 504 optimizer updates and 129,024 sampled responses. Mean training accuracy was 82.51%, with 6 invalid traces and 0 at the token limit. The ranks generated 7,727,892 tokens. Mean update time was 16.65 seconds. Highest policy allocation was 42.59 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order cea77c7807982946590418a3ee6240a2e1272e3463b7706b742a5b076637f294. Adapter ed4f18eb435817a936326ad2bf8f144093f98a8d65c6cb067b8c021b3d70ec96. Snapshot 51021319d400b45f3270418d4de8ca5525afe63fffe6631649f8961be3b5baa2 across 17 files. Audit e241315f82163789e987653c8650b80b69429296ec532c4a5660e5c2b95d6413. Signed rank receipts c5423a8d435bdecda707c959cf7c0880e073c9df18ff217f210d5eb029169482.
+
+The independent receipt calculation verified 208,639 directed observations, 31 repeated observations, 3,347 attenuated responses and 30,461 cited and placebo comparisons. Positive unscaled contrasts occurred on 27,331 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.067009, mean placebo minus cited log probability 2.304252, active fraction 0.165307, and mean squared placebo drift 0.185024. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 7,370 observation-conditioned and 23,091 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 0.0852632. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 504 was 0.045. The first 250 updates had zero interventions. The active phase has 254 updates and 3 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Active phase | Steps | Effective λ | Intact NLL | Capped NLL | Contrast | Binding loss | Placebo MSE | Over NLL cap % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_anchor_hybrid_g045 | 254 | 0.045 | 0.021778 | 0.020458 | 0.122734 | 0.132963 | 0.367135 | 0.088 |
+
+| Update | Effective λ | Pairs | Intact NLL | Binding loss | Placebo MSE | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 250 | 0.0 | 0 | 0.00000 | 0.00000 | 0.00000 | 42.23034 |
+| 251 | 0.045 | 128 | 0.00414 | 0.20841 | 0.00006 | 42.23034 |
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 14649 |
+| SkinCon | 11773 |
+| IU-Xray | 4039 |
