@@ -777,3 +777,7 @@ In the planned training-only replay, 199 of 240 full-response SHA-256 comparison
 ## Check full responses and parsed labels at both C1 batch sizes · 2026-12-24T07:50:47Z
 
 With an active adapter at the C1 batch sizes, 954/960 complete responses and 954/960 parsed labels agreed. There were 6 switches between two valid labels. Without an active adapter in an adapter-enabled engine, 188/320 complete responses and 316/320 parsed labels agreed. There were 4 switches between two valid labels. The diagnostic used training images only. No clinical reference, accuracy estimate or policy selection entered this check. [Details](TASK-025_details.md).
+
+## Register a training replay with exchanged worker assignments · 2026-12-24T07:51:13Z
+
+Before the next training-only check we fix one further replay on the same image tuples and the same five devices. Exchange the IPC and local devices within each model family. Keep the standalone comparison on the same device. Compare text and parsed labels between the two runs within each mode and compare the modes on the same physical device. Report the overlap of positions with differing labels across the two mode comparisons. [Details](TASK-025_details.md).

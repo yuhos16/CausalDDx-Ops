@@ -4912,3 +4912,9 @@ IPC denotes vLLM's utility channel across processes. Local denotes its in-proces
 The training sample uses the first 128 MedGemma and 192 Qwen distinct Derm7pt image tuples in training file order. The three finding questions rotate by position and are independent of the labels. Batches and passes share images, so these comparisons are dependent. Engine configuration, hardware assignments and execution schedules can all contribute to differences. This check cannot attribute a disagreement uniquely to transport or estimate its impact on clinical accuracy. Every sealed-suite first response is retained with the registered decoder. Counter totals and separate vectorized counts agreed on both passes.
 
 Plan SHA-256 493e484386d9fb48e8ea9fa38df15428e39a8578a508691c581a7df69c3623c2. Measurement manifest SHA-256 bd00d85cb8d7b41e410cd828c18a64027f316894bef7d77dbaf27be51b4521d3. Report SHA-256 d73bd1bb6c3c9e5fb383109f2617a668b1d301f7333ca1364d6e70b2e5bd9fce.
+
+## Register a training replay with exchanged worker assignments · 2026-12-24T07:51:13Z
+
+Before the next training-only check we fix one further replay on the same image tuples and the same five devices. Exchange the IPC and local devices within each model family. Keep the standalone comparison on the same device. Compare text and parsed labels between the two runs within each mode and compare the modes on the same physical device. Report the overlap of positions with differing labels across the two mode comparisons.
+
+The repeated prompts do not provide independent evidence or a new evaluation population. This diagnostic does not alter the original study or its evaluation. Replay launcher SHA-256 74155303f617792bf438eed023a0f1c5941ba48999e9a2799bc93dbf16f98dea.
