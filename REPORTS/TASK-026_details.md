@@ -1959,3 +1959,217 @@ The case's own gradient contributes mechanically whenever the likelihood penalty
 | CausalDDx T026 hybrid 0.040 | 600 | 59604992 | 61.76 | 97.06 | 0 |
 
 The two calculations used identical input feature digests within and across policies. The maximum score difference refers to the three log probabilities before differentiating. Report digest ad03675e4a18b3a10c98aa4ef71040804c5da748e65fa1ee1d14071d60136ae9. Design 8c35d6fa84b40c23750495421e5159c19f4a3b7acf2decc6be716ef65c513df5. No gradients, responses or example identifiers are included.
+
+## Verify the fixed development likelihood changes for MedGemma · 2026-12-24T15:00:19Z
+
+On the screened MedGemma development inputs, the mean change in direct answer span negative log likelihood from step 250 to 600 was CausalDDx hybrid 0.020 +89.5520, +0.7301, +0.5970 and CausalDDx hybrid 0.040 +4.2497, +0.6320, +0.0776 nats, respectively for Derm7pt, SkinCon and IU-Xray. A negative value indicates higher likelihood for the correct answer. These fixed-prefix comparisons have no role in selection or in the free first-answer clinical scorecard.
+
+All 12 snapshots scored the same 573 cases and 1,689 options each with no visual edits, sampled observations or closing tag. Each row uses the temperature-one token loss from the binding objective and sums over the joint answer span. The second loss conditions on the available label strings. A shift in the raw span loss need not change the relative scores of the options. The final column measures the share of span losses strictly above 2 nats. That threshold describes the loss cap. The diagnostic does not condition on training eligibility.
+
+Each entry has a paired, target-stratified 95% percentile interval from 10,000 case draws with seed 2027. Intervals are descriptive with no multiplicity correction. An empty stratum has no estimate, and a single case has no interval. The positive diagnosis stratum combines melanoma and basal cell carcinoma. The two-distinct-file analysis uses the 176 cases with two different image paths.
+
+### Paired development changes on intact images
+
+The process control is CausalDDx-GRPO-only (ontology). The earlier policy is CausalDDx T025 hybrid 0.025. Endpoint rows subtract the comparator at 600. Change rows subtract its 200-to-600 change from the corresponding change for the current policy. This window includes the last 50 warmup steps. The comparisons vary more than the likelihood term, and a hybrid diagnosis policy trained with an observation prefix can behave differently in this direct context.
+
+| Development group | N | Policy | Contrast | Δ span NLL (nats) | Δ option NLL (nats) | Δ above cap (pp) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Derm7pt | 181 | CausalDDx hybrid 0.020 | 600 minus 250 | +89.5520 [+83.1151, +95.8757] | +89.7574 [+83.3401, +96.0565] | +37.0166 [+29.8343, +44.1989] |
+| Derm7pt | 181 | CausalDDx hybrid 0.020 | 600 minus process control | +86.3250 [+79.8516, +92.6148] | +86.4205 [+79.9502, +92.6936] | +30.9392 [+24.3094, +37.5691] |
+| Derm7pt | 181 | CausalDDx hybrid 0.020 | Change relative to process control | +86.4162 [+79.9404, +92.7075] | +86.4660 [+79.9891, +92.7645] | +33.1492 [+26.5193, +40.3315] |
+| Derm7pt | 181 | CausalDDx hybrid 0.020 | 600 minus earlier policy | -51.1006 [-54.7562, -47.4940] | -51.1007 [-54.7562, -47.4942] | -3.8674 [-6.6298, -1.6575] |
+| Derm7pt | 181 | CausalDDx hybrid 0.020 | Change relative to earlier policy | +8.1396 [+4.0521, +12.1852] | +8.3927 [+4.3260, +12.4327] | +38.6740 [+31.4917, +45.8564] |
+| Derm7pt | 181 | CausalDDx hybrid 0.040 | 600 minus 250 | +4.2497 [+3.1014, +5.4286] | +4.4279 [+3.2793, +5.6100] | -10.4972 [-16.5746, -4.4199] |
+| Derm7pt | 181 | CausalDDx hybrid 0.040 | 600 minus process control | +1.0180 [-0.0087, +2.0410] | +1.0445 [+0.0075, +2.0851] | -18.7845 [-24.8757, -12.1547] |
+| Derm7pt | 181 | CausalDDx hybrid 0.040 | Change relative to process control | +1.0458 [+0.0323, +2.0562] | +1.0943 [+0.0710, +2.1188] | -16.0221 [-22.0994, -9.9448] |
+| Derm7pt | 181 | CausalDDx hybrid 0.040 | 600 minus earlier policy | -136.4076 [-143.0033, -129.6046] | -136.4767 [-143.0646, -129.6522] | -53.5912 [-59.6685, -47.5138] |
+| Derm7pt | 181 | CausalDDx hybrid 0.040 | Change relative to earlier policy | -77.2308 [-82.1291, -72.1005] | -76.9790 [-81.8594, -71.8827] | -10.4972 [-16.5746, -4.4199] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.020 | 600 minus 250 | +90.8405 [+84.2757, +97.2781] | +91.0503 [+84.4972, +97.4692] | +39.7727 [+32.9545, +46.5909] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.020 | 600 minus process control | +87.7596 [+81.1720, +94.2095] | +87.8577 [+81.3060, +94.3169] | +33.5227 [+27.2727, +39.7727] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.020 | Change relative to process control | +87.8548 [+81.2812, +94.3226] | +87.9068 [+81.3323, +94.3815] | +35.2273 [+28.4091, +42.0455] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.020 | 600 minus earlier policy | -51.6142 [-55.3211, -47.8715] | -51.6143 [-55.3211, -47.8717] | -3.9773 [-6.8182, -1.7045] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.020 | Change relative to earlier policy | +8.4715 [+4.1995, +12.6516] | +8.7270 [+4.4606, +12.8779] | +40.3409 [+32.9545, +47.1591] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.040 | 600 minus 250 | +3.7964 [+2.6840, +4.9630] | +3.9765 [+2.8716, +5.1535] | -10.7955 [-17.0455, -4.5455] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.040 | 600 minus process control | +0.7084 [-0.3107, +1.7842] | +0.7357 [-0.2854, +1.8207] | -19.3182 [-25.5682, -12.5000] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.040 | Change relative to process control | +0.7461 [-0.2560, +1.8097] | +0.7964 [-0.2069, +1.8700] | -17.0455 [-23.2955, -10.7955] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.040 | 600 minus earlier policy | -138.6654 [-145.4651, -131.6779] | -138.7363 [-145.5130, -131.7663] | -56.8182 [-63.0682, -50.5682] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.040 | Change relative to earlier policy | -78.6371 [-83.7021, -73.4159] | -78.3834 [-83.4517, -73.1510] | -11.9318 [-18.1818, -5.6818] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.020 | 600 minus 250 | +54.7429 [+41.2185, +68.2011] | +54.8652 [+41.3267, +68.3708] | +61.9048 [+49.2063, +73.0159] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.020 | 600 minus process control | +52.7584 [+39.7273, +65.6535] | +52.8143 [+39.7614, +65.7401] | +60.3175 [+49.2063, +71.4286] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.020 | Change relative to process control | +52.9799 [+39.8980, +65.8989] | +52.9790 [+39.8981, +65.9351] | +60.3175 [+47.6190, +73.0159] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.020 | 600 minus earlier policy | -64.5726 [-72.3779, -56.9643] | -64.5727 [-72.3780, -56.9643] | -11.1111 [-19.0476, -4.7619] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.020 | Change relative to earlier policy | -11.8803 [-19.6629, -4.1873] | -11.7151 [-19.4713, -4.0211] | +60.3175 [+47.6190, +73.0159] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.040 | 600 minus 250 | +4.9170 [+2.9654, +7.0147] | +5.0473 [+3.0936, +7.1631] | +4.7619 [-3.1746, +12.6984] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.040 | 600 minus process control | +3.1918 [+1.5270, +5.0420] | +3.2148 [+1.5306, +5.0829] | +4.7619 [-3.1746, +12.6984] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.040 | Change relative to process control | +3.0083 [+1.3769, +4.8104] | +3.0642 [+1.4172, +4.8827] | +3.1746 [-4.7619, +11.1111] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.040 | 600 minus earlier policy | -114.1391 [-129.6755, -98.2832] | -114.1722 [-129.7283, -98.3076] | -66.6667 [-77.7778, -55.5556] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.040 | Change relative to earlier policy | -61.8519 [-72.9614, -50.5625] | -61.6299 [-72.7093, -50.3624] | +3.1746 [-4.7619, +11.1111] |
+| SkinCon | 301 | CausalDDx hybrid 0.020 | 600 minus 250 | +0.7301 [+0.4079, +1.0938] | +0.7303 [+0.4084, +1.0940] | +0.9967 [-0.9967, +2.9900] |
+| SkinCon | 301 | CausalDDx hybrid 0.020 | 600 minus process control | +0.0766 [-0.1111, +0.2806] | +0.0766 [-0.1111, +0.2806] | +0.6645 [-0.9967, +2.3256] |
+| SkinCon | 301 | CausalDDx hybrid 0.020 | Change relative to process control | +0.0739 [-0.1140, +0.2750] | +0.0738 [-0.1142, +0.2749] | +1.3289 [-0.6645, +3.6545] |
+| SkinCon | 301 | CausalDDx hybrid 0.020 | 600 minus earlier policy | +0.9497 [+0.5748, +1.3780] | +0.9498 [+0.5747, +1.3781] | +2.3256 [+0.6645, +4.3189] |
+| SkinCon | 301 | CausalDDx hybrid 0.020 | Change relative to earlier policy | +0.6534 [+0.3751, +0.9739] | +0.6537 [+0.3754, +0.9740] | -1.6611 [-4.3189, +0.9967] |
+| SkinCon | 301 | CausalDDx hybrid 0.040 | 600 minus 250 | +0.6320 [+0.2137, +1.1342] | +0.6319 [+0.2136, +1.1343] | +1.3289 [-0.6645, +3.3223] |
+| SkinCon | 301 | CausalDDx hybrid 0.040 | 600 minus process control | +0.0424 [-0.2661, +0.3854] | +0.0424 [-0.2661, +0.3854] | +0.6645 [-0.9967, +2.3256] |
+| SkinCon | 301 | CausalDDx hybrid 0.040 | Change relative to process control | -0.0339 [-0.3588, +0.3179] | -0.0340 [-0.3589, +0.3179] | +1.6611 [-0.6645, +4.3189] |
+| SkinCon | 301 | CausalDDx hybrid 0.040 | 600 minus earlier policy | +0.9155 [+0.4634, +1.4628] | +0.9156 [+0.4634, +1.4626] | +2.3256 [+0.6645, +4.3189] |
+| SkinCon | 301 | CausalDDx hybrid 0.040 | Change relative to earlier policy | +0.5456 [+0.1757, +1.0072] | +0.5459 [+0.1761, +1.0073] | -1.3289 [-3.6545, +0.9967] |
+| SkinCon present | 138 | CausalDDx hybrid 0.020 | 600 minus 250 | +0.9117 [+0.4413, +1.4650] | +0.9119 [+0.4415, +1.4651] | +3.6232 [+0.7246, +7.2464] |
+| SkinCon present | 138 | CausalDDx hybrid 0.020 | 600 minus process control | +0.1951 [+0.0416, +0.3816] | +0.1951 [+0.0416, +0.3817] | +2.8986 [+0.7246, +5.7971] |
+| SkinCon present | 138 | CausalDDx hybrid 0.020 | Change relative to process control | +0.2593 [+0.0916, +0.4620] | +0.2591 [+0.0911, +0.4615] | +4.3478 [+0.7246, +9.4203] |
+| SkinCon present | 138 | CausalDDx hybrid 0.020 | 600 minus earlier policy | +1.1038 [+0.4748, +1.8409] | +1.1038 [+0.4748, +1.8410] | +2.8986 [+0.7246, +5.7971] |
+| SkinCon present | 138 | CausalDDx hybrid 0.020 | Change relative to earlier policy | +0.8847 [+0.4048, +1.4529] | +0.8851 [+0.4054, +1.4536] | -0.7246 [-5.0725, +3.6232] |
+| SkinCon present | 138 | CausalDDx hybrid 0.040 | 600 minus 250 | +1.0416 [+0.3211, +1.9425] | +1.0416 [+0.3212, +1.9425] | +5.0725 [+1.4493, +8.6957] |
+| SkinCon present | 138 | CausalDDx hybrid 0.040 | 600 minus process control | +0.2628 [-0.1966, +0.8150] | +0.2628 [-0.1966, +0.8150] | +2.8986 [+0.7246, +5.7971] |
+| SkinCon present | 138 | CausalDDx hybrid 0.040 | Change relative to process control | +0.3533 [-0.1007, +0.9117] | +0.3532 [-0.1007, +0.9116] | +5.7971 [+1.4493, +10.8696] |
+| SkinCon present | 138 | CausalDDx hybrid 0.040 | 600 minus earlier policy | +1.1716 [+0.3247, +2.2357] | +1.1715 [+0.3248, +2.2358] | +2.8986 [+0.7246, +5.7971] |
+| SkinCon present | 138 | CausalDDx hybrid 0.040 | Change relative to earlier policy | +0.9787 [+0.2492, +1.8818] | +0.9792 [+0.2495, +1.8819] | +0.7246 [-2.8986, +4.3478] |
+| IU-Xray | 91 | CausalDDx hybrid 0.020 | 600 minus 250 | +0.5970 [+0.0095, +1.4587] | +0.5970 [+0.0095, +1.4587] | +1.0989 [+0.0000, +3.2967] |
+| IU-Xray | 91 | CausalDDx hybrid 0.020 | 600 minus process control | +0.1453 [-0.1703, +0.5302] | +0.1453 [-0.1703, +0.5302] | +0.0000 [+0.0000, +0.0000] |
+| IU-Xray | 91 | CausalDDx hybrid 0.020 | Change relative to process control | +0.1435 [-0.1938, +0.5448] | +0.1435 [-0.1938, +0.5448] | +0.0000 [+0.0000, +0.0000] |
+| IU-Xray | 91 | CausalDDx hybrid 0.020 | 600 minus earlier policy | +0.4862 [+0.0100, +1.1712] | +0.4862 [+0.0100, +1.1712] | +0.0000 [+0.0000, +0.0000] |
+| IU-Xray | 91 | CausalDDx hybrid 0.020 | Change relative to earlier policy | +0.5083 [+0.0091, +1.2343] | +0.5083 [+0.0091, +1.2343] | +0.0000 [+0.0000, +0.0000] |
+| IU-Xray | 91 | CausalDDx hybrid 0.040 | 600 minus 250 | +0.0776 [-0.1924, +0.3434] | +0.0776 [-0.1924, +0.3434] | +0.0000 [-3.2967, +3.2967] |
+| IU-Xray | 91 | CausalDDx hybrid 0.040 | 600 minus process control | -0.3707 [-0.9632, +0.0550] | -0.3707 [-0.9632, +0.0550] | -1.0989 [-5.4945, +2.1978] |
+| IU-Xray | 91 | CausalDDx hybrid 0.040 | Change relative to process control | -0.3958 [-1.0397, +0.0607] | -0.3958 [-1.0397, +0.0607] | -1.0989 [-5.4945, +2.1978] |
+| IU-Xray | 91 | CausalDDx hybrid 0.040 | 600 minus earlier policy | -0.0298 [-0.1871, +0.1169] | -0.0298 [-0.1871, +0.1169] | -1.0989 [-5.4945, +2.1978] |
+| IU-Xray | 91 | CausalDDx hybrid 0.040 | Change relative to earlier policy | -0.0310 [-0.2247, +0.1421] | -0.0310 [-0.2247, +0.1421] | -1.0989 [-5.4945, +2.1978] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.020 | 600 minus 250 | +2.1435 [-0.0013, +6.3626] | +2.1435 [-0.0013, +6.3626] | +0.0000 [+0.0000, +0.0000] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.020 | 600 minus process control | +1.1518 [+0.0000, +3.3806] | +1.1518 [+0.0000, +3.3806] | +0.0000 [+0.0000, +0.0000] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.020 | Change relative to process control | +1.2198 [+0.0001, +3.5444] | +1.2197 [+0.0000, +3.5443] | +0.0000 [+0.0000, +0.0000] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.020 | 600 minus earlier policy | +1.5314 [-0.0006, +4.5237] | +1.5314 [-0.0006, +4.5237] | +0.0000 [+0.0000, +0.0000] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.020 | Change relative to earlier policy | +1.5829 [+0.0000, +4.6828] | +1.5830 [+0.0000, +4.6829] | +0.0000 [+0.0000, +0.0000] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.040 | 600 minus 250 | +1.0575 [-0.0001, +2.6923] | +1.0575 [-0.0001, +2.6923] | +7.6923 [+0.0000, +23.0769] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.040 | 600 minus process control | -0.0956 [-1.4423, +1.1553] | -0.0956 [-1.4423, +1.1553] | +7.6923 [+0.0000, +23.0769] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.040 | Change relative to process control | -0.0556 [-1.4364, +1.2579] | -0.0555 [-1.4364, +1.2580] | +7.6923 [+0.0000, +23.0769] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.040 | 600 minus earlier policy | +0.2839 [-0.2886, +1.1409] | +0.2839 [-0.2886, +1.1409] | +7.6923 [+0.0000, +23.0769] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.040 | Change relative to earlier policy | +0.3076 [-0.2289, +1.1500] | +0.3078 [-0.2289, +1.1504] | +7.6923 [+0.0000, +23.0769] |
+
+### Absolute development losses at each checkpoint
+
+| Development group | N | Policy | Step | Span NLL (nats) | Option NLL (nats) | Above cap (%) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Derm7pt | 181 | CausalDDx hybrid 0.020 | 200 | 3.0033 [2.5535, 3.4911] | 2.7500 [2.2952, 3.2468] | 44.7514 [38.1215, 51.3812] |
+| Derm7pt | 181 | CausalDDx hybrid 0.020 | 250 | 3.2454 [2.7489, 3.7732] | 3.0399 [2.5418, 3.5761] | 46.9613 [40.3315, 53.5912] |
+| Derm7pt | 181 | CausalDDx hybrid 0.020 | 400 | 80.0571 [73.9262, 86.1554] | 80.0526 [73.9183, 86.1532] | 80.6630 [76.7956, 83.9779] |
+| Derm7pt | 181 | CausalDDx hybrid 0.020 | 600 | 92.7974 [86.2586, 99.2060] | 92.7973 [86.2585, 99.2059] | 83.9779 [81.2155, 86.1878] |
+| Derm7pt | 181 | CausalDDx-GRPO-only (ontology) | 200 | 3.0945 [2.6323, 3.5909] | 2.7955 [2.3273, 3.3035] | 46.9613 [40.3315, 53.5912] |
+| Derm7pt | 181 | CausalDDx-GRPO-only (ontology) | 600 | 6.4724 [5.4597, 7.5242] | 6.3768 [5.3693, 7.4269] | 53.0387 [46.9613, 59.1160] |
+| Derm7pt | 181 | CausalDDx hybrid 0.040 | 200 | 3.0667 [2.5776, 3.5871] | 2.7457 [2.2572, 3.2763] | 44.1989 [37.5691, 50.8287] |
+| Derm7pt | 181 | CausalDDx hybrid 0.040 | 250 | 3.2407 [2.7212, 3.7940] | 2.9933 [2.4754, 3.5506] | 44.7514 [38.1215, 51.3812] |
+| Derm7pt | 181 | CausalDDx hybrid 0.040 | 400 | 11.3009 [9.8608, 12.7661] | 10.9083 [9.4456, 12.3977] | 63.5359 [58.0110, 69.0608] |
+| Derm7pt | 181 | CausalDDx hybrid 0.040 | 600 | 7.4904 [6.0241, 9.0482] | 7.4213 [5.9472, 8.9839] | 34.2541 [28.1768, 40.3315] |
+| Derm7pt | 181 | CausalDDx T025 hybrid 0.025 | 200 | 62.2436 [59.7836, 64.7321] | 62.2434 [59.7833, 64.7320] | 87.2928 [86.1878, 87.8453] |
+| Derm7pt | 181 | CausalDDx T025 hybrid 0.025 | 600 | 143.8980 [136.8000, 150.7962] | 143.8980 [136.8000, 150.7962] | 87.8453 [87.8453, 87.8453] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.020 | 200 | 2.9552 [2.4970, 3.4509] | 2.6994 [2.2349, 3.2000] | 44.3182 [37.5000, 51.1364] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.020 | 250 | 3.1683 [2.6731, 3.6990] | 2.9585 [2.4597, 3.4850] | 45.4545 [38.6364, 52.2727] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.020 | 400 | 80.9792 [74.7671, 87.1230] | 80.9746 [74.7608, 87.1165] | 81.8182 [77.8409, 85.2273] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.020 | 600 | 94.0089 [87.3944, 100.5375] | 94.0087 [87.3941, 100.5375] | 85.2273 [82.3864, 87.5000] |
+| Derm7pt two distinct files | 176 | CausalDDx-GRPO-only (ontology) | 200 | 3.0503 [2.5801, 3.5585] | 2.7485 [2.2665, 3.2664] | 46.0227 [39.2045, 52.8409] |
+| Derm7pt two distinct files | 176 | CausalDDx-GRPO-only (ontology) | 600 | 6.2493 [5.2544, 7.2973] | 6.1510 [5.1616, 7.1904] | 51.7045 [45.4545, 57.9545] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.040 | 200 | 3.0126 [2.5234, 3.5448] | 2.6878 [2.1884, 3.2245] | 43.7500 [36.9318, 50.5682] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.040 | 250 | 3.1614 [2.6456, 3.7217] | 2.9102 [2.3879, 3.4712] | 43.1818 [36.3636, 50.0000] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.040 | 400 | 10.9847 [9.5417, 12.4325] | 10.5810 [9.1187, 12.0526] | 62.5000 [56.8182, 68.1818] |
+| Derm7pt two distinct files | 176 | CausalDDx hybrid 0.040 | 600 | 6.9577 [5.5177, 8.4969] | 6.8867 [5.4474, 8.4211] | 32.3864 [26.1364, 38.6364] |
+| Derm7pt two distinct files | 176 | CausalDDx T025 hybrid 0.025 | 200 | 63.0409 [60.4971, 65.5757] | 63.0407 [60.4970, 65.5755] | 88.6364 [87.5000, 89.2045] |
+| Derm7pt two distinct files | 176 | CausalDDx T025 hybrid 0.025 | 600 | 145.6231 [138.4865, 152.6633] | 145.6231 [138.4865, 152.6633] | 89.2045 [89.2045, 89.2045] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.020 | 200 | 2.4757 [1.4933, 3.6035] | 2.3099 [1.3237, 3.4425] | 26.9841 [15.8730, 38.0952] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.020 | 250 | 2.1905 [1.2293, 3.2930] | 2.0681 [1.1150, 3.1707] | 26.9841 [15.8730, 38.0952] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.020 | 400 | 50.0372 [37.0458, 63.1878] | 50.0329 [37.0427, 63.1851] | 79.3651 [68.2540, 88.8889] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.020 | 600 | 56.9334 [42.7513, 71.0534] | 56.9333 [42.7513, 71.0534] | 88.8889 [80.9524, 95.2381] |
+| Derm7pt malignant | 63 | CausalDDx-GRPO-only (ontology) | 200 | 2.6972 [1.6568, 3.8933] | 2.4747 [1.4316, 3.6723] | 26.9841 [15.8730, 38.0952] |
+| Derm7pt malignant | 63 | CausalDDx-GRPO-only (ontology) | 600 | 4.1750 [2.2580, 6.3139] | 4.1190 [2.2042, 6.2498] | 28.5714 [17.4603, 39.6825] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.040 | 200 | 2.8807 [1.7759, 4.1223] | 2.6253 [1.5229, 3.8717] | 28.5714 [17.4603, 39.6825] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.040 | 250 | 2.4498 [1.3993, 3.6568] | 2.2866 [1.2375, 3.4887] | 28.5714 [17.4603, 39.6825] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.040 | 400 | 3.7681 [2.1117, 5.6918] | 3.5521 [1.9098, 5.4592] | 28.5714 [17.4603, 39.6825] |
+| Derm7pt malignant | 63 | CausalDDx hybrid 0.040 | 600 | 7.3669 [4.6184, 10.3753] | 7.3338 [4.5950, 10.3441] | 33.3333 [22.2222, 44.4444] |
+| Derm7pt malignant | 63 | CausalDDx T025 hybrid 0.025 | 200 | 55.1680 [48.6409, 61.7051] | 55.1675 [48.6408, 61.7051] | 98.4127 [95.2381, 100.0000] |
+| Derm7pt malignant | 63 | CausalDDx T025 hybrid 0.025 | 600 | 121.5060 [103.8361, 138.6841] | 121.5060 [103.8361, 138.6841] | 100.0000 [100.0000, 100.0000] |
+| SkinCon | 301 | CausalDDx hybrid 0.020 | 200 | 0.8502 [0.5385, 1.1962] | 0.8500 [0.5385, 1.1961] | 9.9668 [6.6445, 13.6213] |
+| SkinCon | 301 | CausalDDx hybrid 0.020 | 250 | 0.9409 [0.5956, 1.3187] | 0.9406 [0.5952, 1.3186] | 9.6346 [6.3123, 12.9568] |
+| SkinCon | 301 | CausalDDx hybrid 0.020 | 400 | 1.6271 [1.0094, 2.3203] | 1.6271 [1.0094, 2.3203] | 10.6312 [7.3090, 14.2857] |
+| SkinCon | 301 | CausalDDx hybrid 0.020 | 600 | 1.6710 [1.0315, 2.3890] | 1.6710 [1.0315, 2.3890] | 10.6312 [7.3090, 14.2857] |
+| SkinCon | 301 | CausalDDx-GRPO-only (ontology) | 200 | 0.8475 [0.5400, 1.1884] | 0.8472 [0.5395, 1.1879] | 10.6312 [7.3090, 14.2857] |
+| SkinCon | 301 | CausalDDx-GRPO-only (ontology) | 600 | 1.5944 [1.0159, 2.2225] | 1.5944 [1.0158, 2.2224] | 9.9668 [6.6445, 13.2890] |
+| SkinCon | 301 | CausalDDx hybrid 0.040 | 200 | 0.9238 [0.5866, 1.2925] | 0.9236 [0.5864, 1.2924] | 9.6346 [6.3123, 12.9568] |
+| SkinCon | 301 | CausalDDx hybrid 0.040 | 250 | 1.0048 [0.6367, 1.4032] | 1.0049 [0.6366, 1.4031] | 9.3023 [5.9801, 12.6246] |
+| SkinCon | 301 | CausalDDx hybrid 0.040 | 400 | 2.2317 [1.3429, 3.2181] | 2.2315 [1.3427, 3.2181] | 10.2990 [6.9767, 13.6213] |
+| SkinCon | 301 | CausalDDx hybrid 0.040 | 600 | 1.6368 [0.9276, 2.4476] | 1.6368 [0.9276, 2.4476] | 10.6312 [7.3090, 14.2857] |
+| SkinCon | 301 | CausalDDx T025 hybrid 0.025 | 200 | 0.5539 [0.3263, 0.8158] | 0.5539 [0.3263, 0.8158] | 5.9801 [3.3223, 8.6379] |
+| SkinCon | 301 | CausalDDx T025 hybrid 0.025 | 600 | 0.7213 [0.4007, 1.1085] | 0.7212 [0.4007, 1.1085] | 8.3056 [5.3156, 11.6279] |
+| SkinCon present | 138 | CausalDDx hybrid 0.020 | 200 | 0.5776 [0.2501, 0.9615] | 0.5772 [0.2500, 0.9614] | 7.9710 [3.6232, 12.3188] |
+| SkinCon present | 138 | CausalDDx hybrid 0.020 | 250 | 0.6457 [0.2713, 1.0872] | 0.6455 [0.2710, 1.0872] | 7.2464 [3.6232, 11.5942] |
+| SkinCon present | 138 | CausalDDx hybrid 0.020 | 400 | 1.3458 [0.6006, 2.2241] | 1.3458 [0.6006, 2.2241] | 10.1449 [5.0725, 15.2174] |
+| SkinCon present | 138 | CausalDDx hybrid 0.020 | 600 | 1.5575 [0.7221, 2.5269] | 1.5574 [0.7221, 2.5269] | 10.8696 [5.7971, 15.9420] |
+| SkinCon present | 138 | CausalDDx-GRPO-only (ontology) | 200 | 0.6419 [0.2915, 1.0504] | 0.6412 [0.2908, 1.0498] | 9.4203 [5.0725, 14.4928] |
+| SkinCon present | 138 | CausalDDx-GRPO-only (ontology) | 600 | 1.3624 [0.5696, 2.2875] | 1.3623 [0.5696, 2.2875] | 7.9710 [3.6232, 12.3188] |
+| SkinCon present | 138 | CausalDDx hybrid 0.040 | 200 | 0.5514 [0.2250, 0.9452] | 0.5508 [0.2246, 0.9446] | 6.5217 [2.8986, 10.8696] |
+| SkinCon present | 138 | CausalDDx hybrid 0.040 | 250 | 0.5836 [0.2240, 1.0193] | 0.5835 [0.2237, 1.0191] | 5.7971 [2.1739, 10.1449] |
+| SkinCon present | 138 | CausalDDx hybrid 0.040 | 400 | 1.4462 [0.5036, 2.6317] | 1.4462 [0.5035, 2.6317] | 8.6957 [4.3478, 13.7681] |
+| SkinCon present | 138 | CausalDDx hybrid 0.040 | 600 | 1.6252 [0.6000, 2.9206] | 1.6251 [0.5999, 2.9205] | 10.8696 [5.7971, 15.9420] |
+| SkinCon present | 138 | CausalDDx T025 hybrid 0.025 | 200 | 0.3585 [0.1850, 0.5618] | 0.3584 [0.1850, 0.5617] | 4.3478 [1.4493, 7.9710] |
+| SkinCon present | 138 | CausalDDx T025 hybrid 0.025 | 600 | 0.4536 [0.2416, 0.6992] | 0.4536 [0.2415, 0.6991] | 7.9710 [3.6232, 12.3188] |
+| IU-Xray | 91 | CausalDDx hybrid 0.020 | 200 | 0.3323 [0.0008, 0.9322] | 0.3323 [0.0008, 0.9322] | 2.1978 [0.0000, 5.4945] |
+| IU-Xray | 91 | CausalDDx hybrid 0.020 | 250 | 0.3863 [0.0005, 1.0885] | 0.3863 [0.0005, 1.0885] | 2.1978 [0.0000, 5.4945] |
+| IU-Xray | 91 | CausalDDx hybrid 0.020 | 400 | 0.7331 [0.0076, 1.9713] | 0.7331 [0.0076, 1.9713] | 3.2967 [0.0000, 7.6923] |
+| IU-Xray | 91 | CausalDDx hybrid 0.020 | 600 | 0.9832 [0.0107, 2.4336] | 0.9832 [0.0107, 2.4336] | 3.2967 [0.0000, 7.6923] |
+| IU-Xray | 91 | CausalDDx-GRPO-only (ontology) | 200 | 0.3305 [0.0010, 0.9272] | 0.3305 [0.0009, 0.9272] | 2.1978 [0.0000, 5.4945] |
+| IU-Xray | 91 | CausalDDx-GRPO-only (ontology) | 600 | 0.8379 [0.0000, 1.9698] | 0.8379 [0.0000, 1.9698] | 3.2967 [0.0000, 7.6923] |
+| IU-Xray | 91 | CausalDDx hybrid 0.040 | 200 | 0.3557 [0.0004, 0.9866] | 0.3556 [0.0004, 0.9866] | 2.1978 [0.0000, 5.4945] |
+| IU-Xray | 91 | CausalDDx hybrid 0.040 | 250 | 0.3897 [0.0001, 1.0715] | 0.3897 [0.0001, 1.0715] | 2.1978 [0.0000, 5.4945] |
+| IU-Xray | 91 | CausalDDx hybrid 0.040 | 400 | 0.5372 [0.0043, 1.3237] | 0.5372 [0.0043, 1.3237] | 3.2967 [0.0000, 7.6923] |
+| IU-Xray | 91 | CausalDDx hybrid 0.040 | 600 | 0.4673 [0.0007, 1.2893] | 0.4673 [0.0007, 1.2893] | 2.1978 [0.0000, 5.4945] |
+| IU-Xray | 91 | CausalDDx T025 hybrid 0.025 | 200 | 0.3544 [0.0010, 0.9572] | 0.3544 [0.0010, 0.9572] | 2.1978 [0.0000, 5.4945] |
+| IU-Xray | 91 | CausalDDx T025 hybrid 0.025 | 600 | 0.4971 [0.0007, 1.3484] | 0.4971 [0.0007, 1.3484] | 3.2967 [0.0000, 7.6923] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.020 | 200 | 1.9171 [0.0000, 5.7362] | 1.9170 [0.0000, 5.7362] | 7.6923 [0.0000, 23.0769] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.020 | 250 | 2.2391 [0.0000, 6.7077] | 2.2391 [0.0000, 6.7077] | 7.6923 [0.0000, 23.0769] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.020 | 400 | 4.2072 [0.0000, 12.5682] | 4.2072 [0.0000, 12.5682] | 7.6923 [0.0000, 23.0769] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.020 | 600 | 4.3826 [0.0000, 13.0729] | 4.3826 [0.0000, 13.0729] | 7.6923 [0.0000, 23.0769] |
+| IU-Xray present | 13 | CausalDDx-GRPO-only (ontology) | 200 | 1.9850 [0.0001, 5.9000] | 1.9849 [0.0000, 5.8999] | 7.6923 [0.0000, 23.0769] |
+| IU-Xray present | 13 | CausalDDx-GRPO-only (ontology) | 600 | 3.2308 [0.0000, 9.6923] | 3.2308 [0.0000, 9.6923] | 7.6923 [0.0000, 23.0769] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.040 | 200 | 1.9450 [0.0001, 5.8317] | 1.9448 [0.0000, 5.8315] | 7.6923 [0.0000, 23.0769] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.040 | 250 | 2.0776 [0.0000, 6.2321] | 2.0776 [0.0000, 6.2321] | 7.6923 [0.0000, 23.0769] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.040 | 400 | 2.4913 [0.0000, 7.4441] | 2.4913 [0.0000, 7.4441] | 7.6923 [0.0000, 23.0769] |
+| IU-Xray present | 13 | CausalDDx hybrid 0.040 | 600 | 3.1352 [0.0000, 9.0203] | 3.1352 [0.0000, 9.0203] | 15.3846 [0.0000, 38.4615] |
+| IU-Xray present | 13 | CausalDDx T025 hybrid 0.025 | 200 | 1.9686 [0.0000, 5.8941] | 1.9686 [0.0000, 5.8941] | 7.6923 [0.0000, 23.0769] |
+| IU-Xray present | 13 | CausalDDx T025 hybrid 0.025 | 600 | 2.8513 [0.0000, 8.5480] | 2.8512 [0.0000, 8.5480] | 7.6923 [0.0000, 23.0769] |
+
+### Signed development paths
+
+The 20,268 option scores were sealed before the reference join. The replay reproduced the complete result. An independent implementation verified 462 estimates and their available bounds with maximum absolute difference 1.4211e-13. Seal 227704151d834c11ec0be80a5de1b3a0c8182139b6d5f1f2aa101426579b25d4. Result f3264c4fb31638def1ab59e49c95ce11dc87605c6d61179fb587b0aff25cae36. Audit 9a2618d8593e0306df06f2cecc7fe08aa3a8d0a7c42ae49326f03341f20d1f99.
+
+| Policy | Step | Adapter SHA-256 | Option score SHA-256 |
+| --- | --- | --- | --- |
+| CausalDDx hybrid 0.020 | 200 | 76a66827d9e9c5356103bd36be1c04cbbcb0d38b7ea54fbdb48226f9fa34410f | 2d274b28019653347d37baf3b28229fee38916e1c5bc11a4c66343b58119e4b8 |
+| CausalDDx hybrid 0.020 | 250 | 7ad4bafb1437f64d2c7be9ebe3d71b212731882b3731c430ed043a3aaa9d0d97 | 5d0092c754981d46508ebd656393f1c549cb0ac98aae81522e95164fa5664787 |
+| CausalDDx hybrid 0.020 | 400 | f8bab7a979cdc1596aa269c142b7a6ab022e5d975d1b8eb17460755775d55412 | f54e9ebd81e5cbd7b1cda62ede616d28c033683336532791e408c0307c11ac7d |
+| CausalDDx hybrid 0.020 | 600 | e5f6a8b659b8325bc11683ad38ab10ed2cb992e1d8b39e44afb1f1f7d455cac8 | abac1ebc34d4f84c13ba41af914b15c014ca27f3567673f72e594b49415cd2a8 |
+| CausalDDx-GRPO-only (ontology) | 200 | 067ea383a448bf209ec0a63ab36d571a002641d1a699304552dec4e994012939 | ab2a82c09fd649ee64e6e63f66eea5bfeba760cef3b93ead50d1ba45b2d315ff |
+| CausalDDx-GRPO-only (ontology) | 600 | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 179d2a011e466ea8a151112d6dd044a5c66f375f45db79898483cf38c52bec87 |
+| CausalDDx hybrid 0.040 | 200 | 7d574775395d7fd2f541b81163c1e490ced9b635cc0bde33b0d3f5742ae4a515 | 509d51393dbef8501a1f7047302b41f02174a195f0476b52c1499eb34d800a9f |
+| CausalDDx hybrid 0.040 | 250 | df288265b1b0a165395519ff47ed5be2616023623b192eff69e06d5a2ad3cf39 | 53d42136d6e9ddc7235376bffc25e4a26fbe136bc5d052e67122c2349f9eae05 |
+| CausalDDx hybrid 0.040 | 400 | 96859bb7f360688acd32f5c0fd8a28541fbf44126d6b92bcd1d68c136270a306 | 4f4068c5693c8ba9c1992306bbecb915baf55eccf8c93e899cd4d956c8a0d15c |
+| CausalDDx hybrid 0.040 | 600 | 6c6b4b3bba19f37dfef39fa7b170d4c92d80375c28e4110fba722f78bd2c8fe5 | 457051609b6d33c27116e5b6e1575bfb2ec840b86b4eb52469de8b72c85c438c |
+| CausalDDx T025 hybrid 0.025 | 200 | 8d4b9542130232387f2d5557191c3a63136d415de7d23ba45f70f4388ae4f825 | 2ad5c3277335434a63039fc853536d5c3daee3ac56f54cc48f6066e63be4bf21 |
+| CausalDDx T025 hybrid 0.025 | 600 | 07220c1c790b2bad53354ae493d4026aec05a709c5d01e758fbd8595a7f4bd5c | 9dcb665d1066e6504391214e72b8b26d1fdf12ed802d63001e630e30fbaa2ce3 |
+
+| Guard | SHA-256 |
+| --- | --- |
+| devloss_mg4_audit | 919f6240bf6e32e1a0b387438b757e3b554d38d2d946893ae3dfc2b3080e2797 |
+| devloss_mg4_audit_verify | 87fb35906b87694dfa47ed2cb2da3c91bf5cbc21bd121205f89bb5011c0b6413 |
+| devloss_mg4_results | af884ced1859556684561013b621638c21b62c11ebc58da4e2719cbe1e756d08 |
+| devloss_mg4_results_verify | 455769ee6677ea0eff5e697a7842bd4c47aba6598cc9a77d60c205b6a77b995f |
+| devloss_mg4_seal | 073f7b6e9bdde794ecd5ce112c012743c56754aec8eff81baca758cf39da0b45 |
+| devloss_mg4_seal_verify | 57ffe764599980ca86b62e772262bb3ed5d52c13f710aa09f709c259479fe29a |
+| devloss_worker_mg4_anchor_hybrid_g020_200 | 1c44df77344c20e0d37281ab8f50ee8d8bc0a1aa38fe995bf5ae679356a77d60 |
+| devloss_worker_mg4_anchor_hybrid_g020_250 | 8465be9de7b81cc64047391d4de2b70b5c7f3fc29f8b5affa606aa891a6477e1 |
+| devloss_worker_mg4_anchor_hybrid_g020_400 | 741f266c03d6429bdcfcdc6830cf9b29b0ec5e5158eb3adb7afd7e4ad4f5b538 |
+| devloss_worker_mg4_anchor_hybrid_g020_600 | 73a53a6193ef9b4fd41d1d999c4b4b632d66e3567d7ddf95812b77f74d2cd1bc |
+| devloss_worker_mg4_anchor_hybrid_g040_200 | 2fae8c83a0a0d2bece6cc288b25dd94d356800993052fa9919d1d730e4a5ed22 |
+| devloss_worker_mg4_anchor_hybrid_g040_250 | 4f0cdc4efdd519d998cad3a92d1e3deda24a65f11c15851712992351008d0263 |
+| devloss_worker_mg4_anchor_hybrid_g040_400 | 2e6b2988b84fa63773e454e1a2234102ad074046d834333424d9798572363fdb |
+| devloss_worker_mg4_anchor_hybrid_g040_600 | 117832aa39a1d79c25903cb9888a2f378e58cf59bde697e02499b55813b7bafd |
+| devloss_worker_mg4_sonly_ont_v2_200 | 0c44b5845fc06c59cfc22b98e78288595a2ba40d6257a5de2cc4f5a7dd67cb6e |
+| devloss_worker_mg4_sonly_ont_v2_600 | 11703259729b2f9f615e3b86225f1e80ee9024a6c1ac6844b79f6c43d0646708 |
+| devloss_worker_mg4_v2_hybrid_g025_200 | 3adcb1f1fbe957c12e0e7638aaf9fdb4c402e710a68c42b1347a419f39b6b318 |
+| devloss_worker_mg4_v2_hybrid_g025_600 | 670069fef9cdbfeb62f7c6e42b0dc3054a54052eaefdad6232547e2cda8549ca |
