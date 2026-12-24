@@ -535,3 +535,7 @@ All four step-600 AdamW archives matched the clipped gradient calculations. Acro
 ## Verify training utilization for four matched runs · 2026-12-24T06:08:06Z
 
 We isolated 4 training windows on seven devices. Logged wall-clock throughput ranged from 9.99 to 11.76 sampled responses per second across the four runs. Clinical and signature inference, compilation before the first update, and preemptible checks outside training are excluded from these windows. [Details](TASK-025_details.md).
+
+## Separate domain exclusion from the margin change on fixed training scores · 2026-12-24T06:10:34Z
+
+This post hoc replay holds the saved training scores fixed. Across four completed runs we reconstructed 446,634 eligible response occurrences and all 2,400 signed step losses. Every run used the same training prompt sequence. We replayed each occurrence under its recorded loss and under the already registered TASK-026 loss. For each choice, we computed one mean over all pairs within each update and one mean over just the in-domain pairs, then averaged equally over the 600 updates. All retained sets were nonempty. We used no evaluation data. Both study plans remain unchanged. [Details](TASK-025_details.md).

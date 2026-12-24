@@ -3938,3 +3938,47 @@ The raw source windows contain 2 utilization readings outside 0 to 100%. Both di
 | --- | ---: | ---: | ---: | ---: |
 | 2026-12-23T18:05:51.331Z | 3 | 1 | 7407936 | bd3e7f10fa3de627958407ad2ac62eb9ec89bd9be073f08f17e57ee010eb0506 |
 | 2026-12-23T22:53:49.099Z | 1 | 1 | 7407936 | 1f15af2cd8775288c5d01000534c84514f59574ee8db9d365d6068a30c3e8b0d |
+
+## Separate domain exclusion from the margin change on fixed training scores · 2026-12-24T06:10:34Z
+
+This post hoc replay holds the saved training scores fixed. Across four completed runs we reconstructed 446,634 eligible response occurrences and all 2,400 signed step losses. Every run used the same training prompt sequence. We replayed each occurrence under its recorded loss and under the already registered TASK-026 loss. For each choice, we computed one mean over all pairs within each update and one mean over just the in-domain pairs, then averaged equally over the 600 updates. All retained sets were nonempty. We used no evaluation data. Both study plans remain unchanged.
+
+The following table separates three shares attributed to Derm1M at the original settings. The squared shift is the mean squared difference between placebo and intact gold log probabilities. Loss is the clipped binding term before multiplication by its policy coefficient. Sensitivity sums the absolute partial derivatives of this term with respect to the cited and placebo log probabilities. For each share, the numerator keeps the original denominators and zeros contributions from other domains. The numerator and denominator use the same step weights. The absent percentage is pooled over retained response occurrences.
+
+| Policy | Pairs | Derm1M | Minimum retained per step | Absent among retained | Derm1M squared shift share | Derm1M loss share | Derm1M sensitivity share |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 106421 | 44057 | 55 | 78.00% | 85.70% | 45.65% | 36.48% |
+| mg4_v2_hybrid_g025 | 109149 | 45753 | 54 | 77.08% | 82.12% | 51.16% | 47.76% |
+| q9_v2_direct_g045 | 115075 | 45587 | 78 | 74.48% | 69.48% | 59.36% | 54.39% |
+| q9_v2_direct_g030 | 115989 | 46064 | 81 | 74.34% | 48.45% | 56.60% | 50.16% |
+
+For Qwen direct 0.045, Derm1M accounted for 69.48% of squared shift, 59.36% of capped loss and 54.39% of log-probability sensitivity. For Qwen direct 0.030 those shares were 48.45%, 56.60% and 50.16%. A share of squared shift does not quantify how much learning came from a source.
+
+The new loss uses a 0.30 margin, a 1.00 cap and the same 0.25 Smooth-L1 transition. The original MedGemma observation run changes both margin and cap in this replay. The other three rows change only the margin. Letters A through D denote the four step-mean losses. B minus A changes the population and its within-step denominator. D minus B changes the loss on the retained pairs. The last column compares that loss change across the two populations.
+
+| Policy | Original margin / cap | A All original | B Retained original | C All new | D Retained new | B − A | D − B | (D − B) − (C − A) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 0.50 / 1.50 | 0.62073 | 0.57493 | 0.40129 | 0.36254 | -0.04580 | -0.21239 | 0.00705 |
+| mg4_v2_hybrid_g025 | 0.40 / 1.00 | 0.42193 | 0.35377 | 0.35663 | 0.29640 | -0.06816 | -0.05736 | 0.00793 |
+| q9_v2_direct_g045 | 0.40 / 1.00 | 0.19176 | 0.12881 | 0.16344 | 0.10678 | -0.06296 | -0.02203 | 0.00630 |
+| q9_v2_direct_g030 | 0.40 / 1.00 | 0.18086 | 0.12981 | 0.15438 | 0.10667 | -0.05105 | -0.02314 | 0.00335 |
+
+For an individual occurrence, the derivative with respect to the cited log probability is one when the hinge is active and the combined penalty passes through the cap, and zero otherwise. Automatic differentiation uses zero for an exact ReLU tie and passes the derivative at exact equality to the upper clamp. The tie columns count any occurrence at either boundary. The scalar replay and automatic differentiation of the deployed double-precision objective agreed on both partial derivatives and all per-occurrence losses. The intact target remained detached.
+
+| Policy | Retained | Active before | Lost | Gained | Active after | Ties before | Ties after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 62364 | 55414 | 685 | 0 | 54729 | 337 | 100 |
+| mg4_v2_hybrid_g025 | 63396 | 36561 | 726 | 198 | 36033 | 83 | 86 |
+| q9_v2_direct_g045 | 69488 | 15659 | 928 | 94 | 14825 | 0 | 0 |
+| q9_v2_direct_g030 | 69925 | 16552 | 965 | 77 | 15664 | 0 | 0 |
+
+The next entries average the cited derivative on absent injections, assigning zero to all other retained occurrences in each cell and using that cell's denominator. The last column covers both polarities. No Derm1M edit was an absent injection. Removing those edits therefore changes the weight placed on absent injections even when each retained score stays fixed.
+
+| Policy | A Absent | B Absent | C Absent | D Absent | D Both polarities |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 0.40302 | 0.68812 | 0.39757 | 0.67891 | 0.88033 |
+| mg4_v2_hybrid_g025 | 0.23403 | 0.40175 | 0.23095 | 0.39649 | 0.56909 |
+| q9_v2_direct_g045 | 0.09828 | 0.16202 | 0.09317 | 0.15370 | 0.21378 |
+| q9_v2_direct_g030 | 0.10203 | 0.16839 | 0.09652 | 0.15938 | 0.22444 |
+
+These are derivatives in log-probability space. The mapping to model parameters, possible cancellation, the optimizer, policy coefficient and future response changes are outside this replay. A smaller replay loss does not establish improved learning, visual grounding or clinical performance. Two passes reproduced aggregate receipt 6c423610194b5b9606cabb394740e1b76807f1ca21a591b517767f55a3293c0b. Program a70f1f2559dd856e9ba822177e315536cda39079d42730b619201b3abe804afe. Deployed objective edce048198133e944b31b0eef5f36e8663f1beb5582e2011b70cf06db7674b3c. No checkpoint was changed.
