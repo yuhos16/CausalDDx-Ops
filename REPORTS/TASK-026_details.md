@@ -592,3 +592,79 @@ The effective coefficient at update 600 was 0.020. The first 250 updates had zer
 Seven physical GPUs are processing eight logical evaluation shards for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_mg4_anchor_hybrid_g020. Adapter SHA-256 is e5f6a8b659b8325bc11683ad38ab10ed2cb992e1d8b39e44afb1f1f7d455cac8.
+
+## Check the two binding loss caps for mg4_anchor_hybrid_g020 through 600 · 2026-12-24T11:23:32Z
+
+At updates 251–600 of mg4_anchor_hybrid_g020, the intact negative log likelihood exceeded 2 nats in 6279/8253 (76.08%) diagnosis pairs and 156/30819 (0.51%) finding pairs. All three score derivatives of the binding loss were zero for 4308/8253 (52.20%) diagnosis pairs and 108/30819 (0.35%) finding pairs. These training-only results describe the reach of the auxiliary objective. They do not establish clinical benefit or harm.
+
+This exploratory check was motivated by variation in the live NLL log during the first MedGemma run. It uses the signed training receipts through the stated snapshot. Each trial corresponds to an assigned cited and placebo pair from a correct answer. The registered rule checks the answer and evidence separately from format validity. Of these paired trials, 6 had a correct parsed answer and failed the format check. All were retained. No Derm1M pair was found. Diagnosis uses sampled observations and findings use the direct prefix. Task and prefix therefore vary together. Training eligibility and sampled answers vary by policy, so these are descriptive, pair-weighted counts. Eight draws from a prompt can contribute several pairs. The columns for prompt groups and unique training IDs show that multiplicity.
+
+The raw NLL sums token losses and depends on the answer length. The two caps apply separately. Above 2 nats the intact term has zero derivative. Above 1 the contrast has zero derivative. A value exactly on a boundary is excluded from the count above it. We differentiated the actual training loss on the saved intact, cited and placebo log scores, using FP64. Both caps were exceeded on 4203 diagnosis pairs. Other paths to zero derivatives can include an inactive hinge and exactly matched placebo and intact scores. The intact target inside Smooth L1 is detached. A zero gradient with respect to all three scores leaves the separate outcome and process losses unaffected. Recorded zero NLL can follow from floating-point saturation and does not by itself prove a zero parameter gradient.
+
+| Training slice | Pairs | Prompt groups | Unique prompt IDs | Mean raw NLL | Median | P90 | Intact above 2 | Contrast above 1 | Both above | All score derivatives zero | Recorded NLL zero |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| All | 39072 | 5114 | 4071 | 27.9000 | 0.0000 | 165.6188 | 6435 | 4842 | 4311 | 4416 | 28249 |
+| Diagnosis | 8253 | 1176 | 309 | 131.9621 | 158.6250 | 244.2500 | 6279 | 4247 | 4203 | 4308 | 1395 |
+| Finding | 30819 | 3938 | 3762 | 0.0333 | 0.0000 | 0.0000 | 156 | 595 | 108 | 108 | 26854 |
+| Observation prefix | 8253 | 1176 | 309 | 131.9621 | 158.6250 | 244.2500 | 6279 | 4247 | 4203 | 4308 | 1395 |
+| Direct prefix | 30819 | 3938 | 3762 | 0.0333 | 0.0000 | 0.0000 | 156 | 595 | 108 | 108 | 26854 |
+| Derm7pt diagnosis | 8253 | 1176 | 309 | 131.9621 | 158.6250 | 244.2500 | 6279 | 4247 | 4203 | 4308 | 1395 |
+| Derm7pt finding | 9320 | 1223 | 1193 | 0.0729 | 0.0000 | 0.0009 | 116 | 199 | 71 | 71 | 7442 |
+| SkinCon finding | 16002 | 2027 | 2027 | 0.0145 | 0.0000 | 0.0000 | 35 | 331 | 32 | 32 | 13952 |
+| IU-Xray finding | 5497 | 688 | 542 | 0.0206 | 0.0000 | 0.0000 | 5 | 65 | 5 | 5 | 5460 |
+| Formatted | 39066 | 5113 | 4071 | 27.9043 | 0.0000 | 165.6250 | 6435 | 4842 | 4311 | 4416 | 28245 |
+| Malformed with a correct answer | 6 | 4 | 4 | 0.0000 | 0.0000 | 0.0001 | 0 | 0 | 0 | 0 | 4 |
+| Derm7pt diagnosis, melanoma | 1937 | 276 | 66 | 110.3310 | 139.2500 | 221.3500 | 1308 | 1004 | 968 | 975 | 113 |
+| Derm7pt diagnosis, basal cell carcinoma | 1130 | 151 | 18 | 137.3000 | 157.3750 | 202.7562 | 1061 | 708 | 701 | 709 | 8 |
+| Derm7pt diagnosis, nevus | 3457 | 481 | 187 | 188.4284 | 199.2500 | 277.7000 | 3457 | 2290 | 2290 | 2375 | 0 |
+| Derm7pt diagnosis, seborrheic keratosis | 453 | 91 | 13 | 151.9335 | 169.5000 | 199.2250 | 453 | 244 | 244 | 249 | 0 |
+| Derm7pt diagnosis, other | 1276 | 177 | 25 | 0.0000 | 0.0000 | -0.0000 | 0 | 1 | 0 | 0 | 1274 |
+| Derm7pt finding, absent | 8011 | 1028 | 1001 | 0.0293 | 0.0000 | 0.0000 | 34 | 72 | 22 | 22 | 6986 |
+| Derm7pt finding, present | 1309 | 195 | 192 | 0.3399 | 0.0000 | 0.8259 | 82 | 127 | 49 | 49 | 456 |
+| SkinCon finding, absent | 10776 | 1363 | 1363 | 0.0167 | 0.0000 | 0.0000 | 26 | 226 | 23 | 23 | 9495 |
+| SkinCon finding, present | 5226 | 664 | 664 | 0.0100 | 0.0000 | 0.0000 | 9 | 105 | 9 | 9 | 4457 |
+| IU-Xray finding, absent | 4829 | 604 | 473 | 0.0235 | 0.0000 | 0.0000 | 5 | 48 | 5 | 5 | 4800 |
+| IU-Xray finding, present | 668 | 84 | 69 | 0.0000 | 0.0000 | 0.0000 | 0 | 17 | 0 | 0 | 660 |
+
+| Active steps | Domain and task | Pairs | Mean raw NLL | Intact above 2 | Both above | Recorded NLL zero |
+| --- | --- | --- | --- | --- | --- | --- |
+| 251-300 | Derm7pt/disease | 1061 | 45.5619 | 666 | 537 | 252 |
+| 251-300 | Derm7pt/finding | 1364 | 0.0930 | 17 | 14 | 866 |
+| 251-300 | SkinCon/finding | 2291 | 0.0191 | 6 | 6 | 1824 |
+| 251-300 | IU-Xray/finding | 792 | 0.0000 | 0 | 0 | 776 |
+| 301-350 | Derm7pt/disease | 1189 | 76.9510 | 824 | 570 | 201 |
+| 301-350 | Derm7pt/finding | 1310 | 0.0324 | 11 | 6 | 1080 |
+| 301-350 | SkinCon/finding | 2270 | 0.0240 | 11 | 10 | 2008 |
+| 301-350 | IU-Xray/finding | 775 | 0.0000 | 0 | 0 | 775 |
+| 351-400 | Derm7pt/disease | 1172 | 114.4252 | 907 | 580 | 208 |
+| 351-400 | Derm7pt/finding | 1340 | 0.0888 | 21 | 10 | 1096 |
+| 351-400 | SkinCon/finding | 2313 | 0.0066 | 0 | 0 | 1968 |
+| 351-400 | IU-Xray/finding | 789 | 0.0000 | 0 | 0 | 781 |
+| 401-450 | Derm7pt/disease | 1135 | 142.2246 | 907 | 635 | 184 |
+| 401-450 | Derm7pt/finding | 1348 | 0.1108 | 27 | 20 | 1088 |
+| 401-450 | SkinCon/finding | 2285 | 0.0089 | 2 | 2 | 2016 |
+| 401-450 | IU-Xray/finding | 792 | 0.0000 | 0 | 0 | 784 |
+| 451-500 | Derm7pt/disease | 1198 | 158.9158 | 967 | 501 | 173 |
+| 451-500 | Derm7pt/finding | 1297 | 0.0735 | 17 | 10 | 1063 |
+| 451-500 | SkinCon/finding | 2238 | 0.0139 | 8 | 8 | 2023 |
+| 451-500 | IU-Xray/finding | 792 | 0.0000 | 0 | 0 | 792 |
+| 501-550 | Derm7pt/disease | 1249 | 180.6183 | 959 | 520 | 194 |
+| 501-550 | Derm7pt/finding | 1317 | 0.0600 | 11 | 4 | 1128 |
+| 501-550 | SkinCon/finding | 2298 | 0.0223 | 6 | 4 | 2048 |
+| 501-550 | IU-Xray/finding | 781 | 0.1453 | 5 | 5 | 776 |
+| 551-600 | Derm7pt/disease | 1249 | 190.3462 | 1049 | 860 | 183 |
+| 551-600 | Derm7pt/finding | 1344 | 0.0503 | 12 | 7 | 1121 |
+| 551-600 | SkinCon/finding | 2307 | 0.0067 | 2 | 2 | 2065 |
+| 551-600 | IU-Xray/finding | 776 | 0.0000 | 0 | 0 | 776 |
+
+The scalar audit reconstructed every logged binding summary with maximum absolute error 0. The autograd pass reproduced every nonempty step loss with maximum error 2.2204e-16. Both passes verified the saved claim digest and each was replayed byte for byte. No thresholds or stopping criteria changed. Input 8292901d3baf11ba0572f45edc6ebff61b472742a7ca50f7b15f1a139432a568. Slice summary 1197b1babd43359b9e03b1fd7eff1cd062978bbd5c1a8bb6d7c260370a25163e. Autograd summary 2ce9293e36a6ec28cbd84f10cc4800f3285e978eaedfec1bd26de07f085810cd.
+
+| Audit program or guard | SHA-256 |
+| --- | --- |
+| Training slice program | 9d8e3496aeea6de9df36bb1f4a64282993cf8ba5b3a8048d24ad4c18ee66ac02 |
+| Score derivative program | 87e6311e10f9d0732702621aa9f453c9c4eed5962441d1709e302eea8e9f5a0a |
+| Binding loss | 887c83a11c96df83169efebdf93f2e88aa417392691d5d556eeda94c28545390 |
+| capgrad_mg4_anchor_hybrid_g020_600 | 4beb75c28e45ba89ea3295880f144bf7cb914220cceee7f7a0e91dc2ce98953e |
+| capgrad_mg4_anchor_hybrid_g020_600_verify | f1d30f41063660a4d2ad461c6c75432680df5d7ee5d7bdc5f5ce4211e15a1c5b |
+| caps_mg4_anchor_hybrid_g020_600 | 2f1f7c114b9d5914ef4c8484389937732c6ae055e959ed7883c6867a9ac4726e |
+| caps_mg4_anchor_hybrid_g020_600_verify | 4fd714d0028664509ec56f1f36f659157cbfa870d898ac3c8cde90b69efb9ffc |
