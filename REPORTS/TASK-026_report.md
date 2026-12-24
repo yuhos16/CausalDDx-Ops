@@ -340,3 +340,7 @@ MedGemma CausalDDx T026 hybrid 0.040. On the 34 fixed training cases at update 6
 ## Verify the fixed development likelihood changes for MedGemma · 2026-12-24T15:00:19Z
 
 On the screened MedGemma development inputs, the mean change in direct answer span negative log likelihood from step 250 to 600 was CausalDDx hybrid 0.020 +89.5520, +0.7301, +0.5970 and CausalDDx hybrid 0.040 +4.2497, +0.6320, +0.0776 nats, respectively for Derm7pt, SkinCon and IU-Xray. A negative value indicates higher likelihood for the correct answer. These fixed-prefix comparisons have no role in selection or in the free first-answer clinical scorecard. [Details](TASK-026_details.md).
+
+## Replay training diagnosis contexts for mg4_anchor_hybrid_g040 · 2026-12-24T15:01:40Z
+
+For mg4_anchor_hybrid_g040, 71 assigned training diagnosis pairs came from 9 prompt occurrences. The sampled differential contained the literal target on 71 pairs. Mean answer NLL changed by -11.7641 nats over 71 pairs for the sampled path relative to the observation prefix, and by +29.1961 nats over 71 pairs when replacing the target string in a re-encoded differential. These are conditional training measurements with no role in selection. [Details](TASK-026_details.md).
