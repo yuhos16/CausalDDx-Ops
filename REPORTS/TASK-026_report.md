@@ -156,3 +156,7 @@ TASK-024 stays paused and the paid API stays closed. Revision 459f3393571630aebb
 ## Verify three domain-specific edit vocabularies and the frozen prompt order · 2026-12-24T08:32:34Z
 
 All four settings match the fixed training recipe and seed-2027 stream. Three CPU passes produced identical receipts. Checks on all 56,351 training rows, two tokenizers and two prefix modes yielded zero token mismatches and zero empty scoring spans across 225,404 trials. Each policy produced zero eligible Derm1M pairs in 108 signed probes and 108 eligible in-domain probes. These are implementation checks. We report empirical counts separately at each checkpoint. [Details](TASK-026_details.md).
+
+## Reserve screened development comparisons before the first clinical readout · 2026-12-24T08:33:21Z
+
+The supplementary development audit uses the previously locked image screen. It will evaluate the two fixed 600-step policies and four matched controls per backbone. The audit has no effect on the training schedule, weights, clinical panels, signature specifications or task selection. Future decisions can use development evidence independently of clinical test estimates. [Details](TASK-026_details.md).
