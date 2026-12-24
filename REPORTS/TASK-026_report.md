@@ -328,3 +328,7 @@ Of 229 matched Derm7pt diagnosis prompts for mg4_anchor_hybrid_g040, 47 had high
 ## Locate repeated diagnostic labels in saved training responses for mg4_anchor_hybrid_g040 · 2026-12-24T14:37:36Z
 
 For mg4_anchor_hybrid_g040, the first literal class in the differential agreed with the final answer in 160 of 160 sampled Derm7pt training diagnoses. This included 37 of 37 incorrect completions. The differential named more than one distinct class in 0 draws. We found 0 earlier mentions, 160 aligned pairs and 160 usable pairs. The retained first and final label tokens were identical in 0 pairs. Mean sampled negative log likelihood for the whole emitted label was 0.079685 nats in the differential and 9.0813e-06 in the final answer. [Details](TASK-026_details.md).
+
+## Check the two binding loss caps for mg4_anchor_hybrid_g040 through 600 · 2026-12-24T14:37:49Z
+
+At updates 251–600 of mg4_anchor_hybrid_g040, the intact negative log likelihood exceeded 2 nats in 2604/7888 (33.01%) diagnosis pairs and 109/30790 (0.35%) finding pairs. All three score derivatives of the binding loss were zero for 1852/7888 (23.48%) diagnosis pairs and 81/30790 (0.26%) finding pairs. These training-only results describe the reach of the auxiliary objective. They do not establish clinical benefit or harm. [Details](TASK-026_details.md).
