@@ -584,3 +584,7 @@ This exploratory check reuses the original training image tokens, signed assignm
 ## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-24T21:37:34Z
 
 Compare each of the four in-domain policies with Outcome-GRPO and CausalDDx-GRPO-only (ontology). Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. Existing support-only and outcome-only measurements retain their original file hashes. We retain the same 395 cases for both backbones. There is no model selection. [Details](TASK-026_details.md).
+
+## Bind eight policies to the first structured diagnosis responses · 2026-12-24T21:38:30Z
+
+The two new policies, ontology control and Outcome control share identical questions within each family. The frozen extraction covers 3,160 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-026_details.md).
