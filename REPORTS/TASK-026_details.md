@@ -4453,3 +4453,43 @@ The scalar audit reconstructed every logged binding summary with maximum absolut
 | capgrad_q9_anchor_hybrid_g045_600_verify | f1826c80b2fdf5ed9315bae547dd82b5c73c946bc75378521d75ba1374005004 |
 | caps_q9_anchor_hybrid_g045_600 | 3023db34521846198059739a53d14a6cd0eb33af65e75b25fa6b3c2d044464ac |
 | caps_q9_anchor_hybrid_g045_600_verify | 471dadb6cb80d7555253775159b94172bbfb254a8c86a13d4a9c2ddb1cdc3881 |
+
+## Locate repeated diagnostic labels in saved training responses for q9_anchor_hybrid_g045 · 2026-12-24T21:12:01Z
+
+For q9_anchor_hybrid_g045, the first literal class in the differential agreed with the final answer in 160 of 160 sampled Derm7pt training diagnoses. This included 15 of 15 incorrect completions. The differential named more than one distinct class in 0 draws. We found 0 earlier mentions, 160 aligned pairs and 160 usable pairs. The retained first and final label tokens were identical in 0 pairs. Mean sampled negative log likelihood for the whole emitted label was 0.031057 nats in the differential and 1.7501e-06 in the final answer.
+
+The source is five saved queues with 20 prompt occurrences, 20 distinct prompts and eight draws per occurrence. All correct, incorrect and malformed draws count in coverage. For probabilities we require the training format check, one differential before one answer, agreement between the first named class and answer, no earlier class mention and exact token boundaries. The match ignores case and allows leading whitespace inside the first token. One column counts draws with larger NLL at the first mention. The paired differences subtract final NLL from differential NLL. The prompt mean first averages paired differences within each prompt. Other summaries weight each retained draw equally. Queue numbers are checkpoint indices. Generation used index minus one and the following update used index plus one. These queues cover different prompts.
+
+| Training slice | Draws | Pairs | Prompt IDs | Differential NLL | Final NLL | Median difference | Prompt mean difference | Larger | Equal | Smaller |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| All | 160 | 160 | 20 | 0.031057 | 1.7501e-06 | 0.00017463 | 0.031055 | 131 | 0 | 29 |
+| Excluding answers labelled other | 144 | 144 | 18 | 0.034364 | 1.9446e-06 | 6.157e-05 | 0.034362 | 115 | 0 | 29 |
+| Correct | 145 | 145 | 19 | 0.027123 | 1.6492e-06 | 0.00018166 | 0.1969 | 121 | 0 | 24 |
+| Incorrect | 15 | 15 | 2 | 0.069083 | 2.7259e-06 | 2.0861e-05 | 0.074014 | 10 | 0 | 5 |
+| Assigned to binding | 88 | 88 | 11 | 0.00044222 | 1.1948e-06 | 2.3424e-05 | 0.00044103 | 64 | 0 | 24 |
+| Same sampled label token IDs | 0 | 0 | 0 | — | — | — | — | 0 | 0 | 0 |
+| At most one distinct class in differential | 160 | 160 | 20 | 0.031057 | 1.7501e-06 | 0.00017463 | 0.031055 | 131 | 0 | 29 |
+| Queue 3 | 32 | 32 | 4 | 0.15258 | 3.2671e-06 | 0.0052509 | 0.15257 | 32 | 0 | 0 |
+| Queue 200 | 32 | 32 | 4 | 0.00149 | 1.654e-06 | 0.00024947 | 0.0014884 | 32 | 0 | 0 |
+| Queue 250 | 32 | 32 | 4 | 0.00037339 | 8.9034e-07 | 1.5318e-05 | 0.0003725 | 32 | 0 | 0 |
+| Queue 251 | 32 | 32 | 4 | 0.00084251 | 1.6056e-06 | 0.0002024 | 0.00084091 | 32 | 0 | 0 |
+| Queue 400 | 32 | 32 | 4 | 1.6242e-06 | 1.3337e-06 | -3.5763e-07 | 2.9056e-07 | 3 | 0 | 29 |
+
+The next columns separate the first token from the full label. The frozen SFT model scores the same sampled paths. Both sets of stored log probabilities use temperature 0.8. The binding loss uses temperature 1, a different adapter state and a constructed prefix. A literal name is not necessarily a decision and a repeated answer can be wrong. Differences can also reflect tokenization, preceding text and the conditioning on agreement. This exploratory audit gives no estimate of the causal effect of an edit or of held-out accuracy. No inference, optimizer update or policy selection was performed.
+
+| Training slice | Sampled first token in differential | Sampled first token in answer | SFT whole label in differential | SFT whole label in answer |
+| --- | --- | --- | --- | --- |
+| All | 0.031055 | 1.7375e-06 | 0.30175 | 2.0839e-06 |
+| Excluding answers labelled other | 0.034363 | 1.9305e-06 | 0.18666 | 2.3155e-06 |
+| Correct | 0.027121 | 1.6352e-06 | 0.32591 | 1.9912e-06 |
+| Incorrect | 0.069083 | 2.7259e-06 | 0.068172 | 2.9802e-06 |
+| Assigned to binding | 0.00044 | 1.1731e-06 | 0.42676 | 1.7908e-06 |
+| Same sampled label token IDs | — | — | — | — |
+| At most one distinct class in differential | 0.031055 | 1.7375e-06 | 0.30175 | 2.0839e-06 |
+| Queue 3 | 0.15257 | 3.2633e-06 | 0.15023 | 3.1739e-06 |
+| Queue 200 | 0.00149 | 1.654e-06 | 0.18338 | 1.5758e-06 |
+| Queue 250 | 0.00036729 | 8.3074e-07 | 0.61521 | 1.5311e-06 |
+| Queue 251 | 0.00084251 | 1.6056e-06 | 0.5575 | 1.5683e-06 |
+| Queue 400 | 1.6242e-06 | 1.3337e-06 | 0.0024105 | 2.5704e-06 |
+
+Program revision 59e84777695145f0283e9fb55e5b8c1e92e23385. Local synthetic checks covered 60 responses and rejected 13 corrupted inputs. The ACL suite passed 2,151 tests. Each other cohort passed 2,150 and skipped one. A second read reproduced the result byte for byte. Independent SQL checked 612 fields with maximum absolute error 0. Input digest 3473fe5fe9b41a58704993094d4a83ebb2bf3cefa51923fb3f3430d14f101160. Aggregate d5bd944832059e5f3a87fbfac00b3afcc22d1bd10c31bc2b6c4aefd41303eddf.
