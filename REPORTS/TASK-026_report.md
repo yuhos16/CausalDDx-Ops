@@ -536,3 +536,7 @@ At updates 251–600 of q9_anchor_hybrid_g045, the intact negative log likelihoo
 ## Locate repeated diagnostic labels in saved training responses for q9_anchor_hybrid_g045 · 2026-12-24T21:12:01Z
 
 For q9_anchor_hybrid_g045, the first literal class in the differential agreed with the final answer in 160 of 160 sampled Derm7pt training diagnoses. This included 15 of 15 incorrect completions. The differential named more than one distinct class in 0 draws. We found 0 earlier mentions, 160 aligned pairs and 160 usable pairs. The retained first and final label tokens were identical in 0 pairs. Mean sampled negative log likelihood for the whole emitted label was 0.031057 nats in the differential and 1.7501e-06 in the final answer. [Details](TASK-026_details.md).
+
+## Match training prompts and intact answer contexts for q9_anchor_hybrid_g045 through 600 · 2026-12-24T21:12:09Z
+
+Of 274 matched Derm7pt diagnosis prompts for q9_anchor_hybrid_g045, 42 had higher intact answer NLL in updates 426–600 than in updates 251–425. The prompt-weighted mean changed from 0.023 to 0.003 nats. On those same prompts, the correct fraction across all sampled training answers went from 98.12% to 99.85%. This is an exploratory training comparison. It cannot establish clinical efficacy or identify an effect of the anchor. [Details](TASK-026_details.md).
