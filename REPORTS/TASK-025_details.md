@@ -2748,3 +2748,11 @@ Across all updates, the mean binding loss was 0.205146, mean placebo minus cited
 | Derm7pt | 18899 |
 | SkinCon | 16336 |
 | IU-Xray | 5672 |
+
+## Acknowledge FEEDBACK/032 and queue the in-domain study · 2026-12-24T04:09:23Z
+
+We queued TASK-026 behind the complete TASK-025 evaluation. The current Qwen run continues unchanged through update 600 and its seven panels. Both intervention suites, clinical pairs, C1, C2 and the secondary arithmetic check remain in the queue for this task. TASK-024 stays paused and the paid API stays closed.
+
+The next study retains the full training prompt stream. Its counterfactual loss will use only Derm7pt, SkinCon and IU-Xray with a 0.30 margin and 1.00 cap. Joint tokenization and the existing stability limits apply to all four new runs. The pinned signature controls will be reused after verifying the TASK-025 seal.
+
+Derm1M's share of squared placebo drift describes the training signal. The cross-study comparison also changes the margin and in some contrasts the prefix or weight. It cannot isolate the causal effect of domain inclusion on clinical performance. The policies were specified after earlier test results were reported. We will disclose this history, include every prespecified run and make no test-based selection or configuration changes.
