@@ -296,3 +296,7 @@ We paired all 64,000 warmup draws in mg4_anchor_hybrid_g020 (left) and mg4_ancho
 ## mg4_anchor_hybrid_g040 step=354 elapsed=1.640h · 2026-12-24T13:28:49Z
 
 Verified 354 optimizer updates and 90,624 sampled responses. Mean training accuracy was 77.11%, with 4 invalid traces and 1 at the token limit. The ranks generated 5,648,376 tokens. Mean update time was 16.26 seconds. Highest policy allocation was 33.91 GiB. Status RUNNING. [Details](TASK-026_details.md).
+
+## mg4_anchor_hybrid_g040 step=400 elapsed=1.849h · 2026-12-24T13:41:23Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 77.36%, with 4 invalid traces and 1 at the token limit. The ranks generated 6,385,537 tokens. Mean update time was 16.27 seconds. Highest policy allocation was 33.91 GiB. Status RUNNING. [Details](TASK-026_details.md).
