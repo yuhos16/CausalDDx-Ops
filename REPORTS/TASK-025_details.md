@@ -5903,3 +5903,9 @@ Each row uses the intersection of eligible cases with identical selected criteri
 | Qwen CausalDDx v2 0.045 | Qwen CausalDDx-GRPO-only | 111 | +2.48 [+0.71, +4.46] | +2.51 [+0.72, +4.50] | 107 | +0.93 [-2.80, +4.67] |
 | Qwen CausalDDx v2 0.030 | Qwen Outcome-GRPO | 106 | +1.14 [-0.70, +3.20] | +1.16 [-0.68, +3.22] | 105 | +0.95 [-1.90, +3.81] |
 | Qwen CausalDDx v2 0.030 | Qwen CausalDDx-GRPO-only | 116 | +3.74 [+2.00, +5.75] | +3.79 [+2.04, +5.79] | 111 | +1.80 [-2.70, +6.31] |
+
+## Separate the primary precision and input seal before decoder replay · 2026-12-24T08:02:50Z
+
+The arithmetic design relay overwrote the primary dtype field with the input seal. All three bounded starts failed the pre-allocation check. No arithmetic observations were written. The registered BF16 primary is restored to the primary field. The C2 input digest is retained independently in primary_seal. The frozen plan itself still stores the input digest under primary.
+
+The original registration function accepted the corrected state and reconstructed exactly the signed plan. Both measurement programs, the inference roster, BF16 and FP32 settings, fixed answers, edits and all endpoint definitions remain unchanged. The first-attempt exception log covers three starts. Its digest is 54a630506a610bf2c98b2041345df9d3c1a1307c7267962a873db6770e758a45. Final failed guard SHA-256 ea2209fede596fa66ccda302145f6b4f2895603a6b1e032bf1e1aabde6686716. Plan SHA-256 5f7bd3d446cafea2c5fd30307bf5051a3953a242eb88f70c586499a5b60ef91d.

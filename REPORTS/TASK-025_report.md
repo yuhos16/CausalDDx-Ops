@@ -1121,3 +1121,7 @@ The signed C2 seal 9aaef49d33f95d10dd77effaf4cc4d0dbd052ad0a60c3939ff037e3886a53
 ## Verify the leading-suggestion and retrospective risk estimates · 2026-12-24T08:02:43Z
 
 The deterministic replay matched the statistical file byte for byte. A separate calculation checked 5,163 point estimates with 5,163 available intervals. Maximum absolute difference was 7.216e-15. The 241 lesions without major criteria comprise 182 named benign, 25 named malignant and 34 other diagnoses. See the signature tables at the top of the report. [Details](TASK-025_details.md).
+
+## Separate the primary precision and input seal before decoder replay · 2026-12-24T08:02:50Z
+
+The arithmetic design relay overwrote the primary dtype field with the input seal. All three bounded starts failed the pre-allocation check. No arithmetic observations were written. The registered BF16 primary is restored to the primary field. The C2 input digest is retained independently in primary_seal. The frozen plan itself still stores the input digest under primary. [Details](TASK-025_details.md).
