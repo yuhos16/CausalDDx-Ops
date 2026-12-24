@@ -389,3 +389,7 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 ## Start q9_v2_direct_g045 clinical evaluation · 2026-12-24T01:29:11Z
 
 Seven physical GPUs are processing eight logical evaluation shards for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-025_details.md).
+
+## Verify the frozen training contrast for q9 · 2026-12-24T01:30:47Z
+
+Matched 265 of 265 assigned pairs from 36 binary prompt occurrences, out of 96 scheduled prompts and 768 responses from q9_v2_direct_g045. Exclusions due to unusable observation text total 0. All step-200 adapters and queue checksums, the complete training receipt digest and the selected visual cache shards passed two CPU checks. [Details](TASK-025_details.md).
