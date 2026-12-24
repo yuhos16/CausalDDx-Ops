@@ -248,3 +248,7 @@ For mg4_anchor_hybrid_g020, 70 assigned training diagnosis pairs came from 10 pr
 ## Repeat the diagnosis context scores on different devices for mg4_anchor_hybrid_g020 · 2026-12-24T11:45:41Z
 
 For mg4_anchor_hybrid_g020, repeating the training diagnosis replay on different physical devices changed 0 of 2940 stored option or target scores. The maximum absolute difference was 0 nats. We observed 0 changes to the set of highest-scoring candidates and 0 score crossings of 2 nats. Exactly 6 of six repeated output files were byte-identical. [Details](TASK-026_details.md).
+
+## Verify first answers for mg4_anchor_hybrid_g020 · 2026-12-24T11:49:07Z
+
+MedGemma-4B with CausalDDx-Anchor-hybrid-020-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 190 invalid responses and the structured prompt yielded 1. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-026_details.md).
