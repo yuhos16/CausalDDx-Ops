@@ -467,3 +467,7 @@ The 82.32% in FEEDBACK/032 describes the first 200 Qwen 0.045 updates. At 400 an
 ## q9_v2_direct_g030 step=479 elapsed=2.955h · 2026-12-24T04:53:17Z
 
 Verified 479 optimizer updates and 122,624 sampled responses. Mean training accuracy was 81.28%, with 7 invalid traces and 0 at the token limit. The ranks generated 7,337,539 tokens. Mean update time was 21.74 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## q9_v2_direct_g030 step=557 elapsed=3.431h · 2026-12-24T05:22:03Z
+
+Verified 557 optimizer updates and 142,592 sampled responses. Mean training accuracy was 81.55%, with 7 invalid traces and 0 at the token limit. The ranks generated 8,531,188 tokens. Mean update time was 21.77 seconds. Highest policy allocation was 42.60 GiB. Status RUNNING. [Details](TASK-025_details.md).
