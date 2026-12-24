@@ -1125,3 +1125,7 @@ The deterministic replay matched the statistical file byte for byte. A separate 
 ## Separate the primary precision and input seal before decoder replay · 2026-12-24T08:02:50Z
 
 The arithmetic design relay overwrote the primary dtype field with the input seal. All three bounded starts failed the pre-allocation check. No arithmetic observations were written. The registered BF16 primary is restored to the primary field. The C2 input digest is retained independently in primary_seal. The frozen plan itself still stores the input digest under primary. [Details](TASK-025_details.md).
+
+## Audit seven GPU timelines through analysis · 2026-12-24T08:27:43Z
+
+Across seven GPUs from 2026-12-23T09:39:51.000Z through the end of analysis at 2026-12-24T08:26:36.530Z, the wall-time weighted utilization was 65.85%. The four completed training windows averaged 68.99%. The stopped arm, keepalive periods and time outside the identified jobs are separate. The overall figure includes all of them. [Details](TASK-025_details.md).

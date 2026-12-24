@@ -5909,3 +5909,24 @@ Each row uses the intersection of eligible cases with identical selected criteri
 The arithmetic design relay overwrote the primary dtype field with the input seal. All three bounded starts failed the pre-allocation check. No arithmetic observations were written. The registered BF16 primary is restored to the primary field. The C2 input digest is retained independently in primary_seal. The frozen plan itself still stores the input digest under primary.
 
 The original registration function accepted the corrected state and reconstructed exactly the signed plan. Both measurement programs, the inference roster, BF16 and FP32 settings, fixed answers, edits and all endpoint definitions remain unchanged. The first-attempt exception log covers three starts. Its digest is 54a630506a610bf2c98b2041345df9d3c1a1307c7267962a873db6770e758a45. Final failed guard SHA-256 ea2209fede596fa66ccda302145f6b4f2895603a6b1e032bf1e1aabde6686716. Plan SHA-256 5f7bd3d446cafea2c5fd30307bf5051a3953a242eb88f70c586499a5b60ef91d.
+
+## Audit seven GPU timelines through analysis · 2026-12-24T08:27:43Z
+
+Across seven GPUs from 2026-12-23T09:39:51.000Z through the end of analysis at 2026-12-24T08:26:36.530Z, the wall-time weighted utilization was 65.85%. The four completed training windows averaged 68.99%. The stopped arm, keepalive periods and time outside the identified jobs are separate. The overall figure includes all of them.
+
+| Window | Wall hours | Mean utilization % | Observed % | Zero readings by time % | Utilization integral in GPU-hours |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Training | 16.0337 | 68.986 | 100.000 | 24.760 | 77.4272 |
+| Clinical | 1.7232 | 53.194 | 100.000 | 37.879 | 6.4164 |
+| Stopped | 2.3575 | 64.983 | 100.000 | 26.829 | 10.7240 |
+| Interventions | 0.4559 | 43.673 | 100.000 | 43.394 | 1.3938 |
+| First signature pass | 0.4703 | 62.700 | 100.000 | 20.295 | 2.0642 |
+| Signature restart | 0.7861 | 58.025 | 100.000 | 36.207 | 3.1929 |
+| Precision | 0.3765 | 79.790 | 100.000 | 8.821 | 2.1030 |
+| Keepalive | 0.3868 | 61.757 | 100.000 | 5.380 | 1.6720 |
+| Other | 0.1893 | 0.508 | 100.000 | 99.140 | 0.0067 |
+| All | 22.7793 | 65.849 | 100.000 | 26.668 | 105.0002 |
+
+The first signature pass covers C2 completion and the 16 C1 registration failures. The restart window, when listed, includes C2 validation and resumed C1 decoding. Both the failed work and any gap between attempts remain in the total. Each guarded window includes initialization and shutdown. Overlapping auxiliary work contributes to measured utilization within that window. Guard times do not isolate kernels by process. Keepalive uses recorded worker launch and release times, including startup. Other covers transitions and computation outside these windows. The utilization integral sums the observed fractions across devices and time. It does not measure useful FLOPs. A zero reading refers to that sampling interval.
+
+The one-second GPU series is supplemented from the ten-second series only for gaps above three seconds. Gaps over 30 seconds after merging contribute no measured time. The source files retain 2 out-of-range readings, excluded before aggregation. The second pass matched the complete receipt. SHA-256 ad074e08ea4cf3fc28e19eb8276d750853d70cfdf6675e43224baaca72cbc6f4. Raw one-second input ff098890def7e3d262d7c13502e782d9e22efb41b408e819230a027ff0503760. Raw ten-second input 90b321061c43dbe5170c67fd12d56126dc8ff96435cd3c5cd4f2d4ed092ad3d0. Keepalive log 10664744a3eea827508bf1c1e632d7759e2e6b55f425a233cd6903a06c006f61.
