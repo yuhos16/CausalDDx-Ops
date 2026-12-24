@@ -436,3 +436,7 @@ For q9_anchor_direct_g045, the first literal class in the differential agreed wi
 ## Check training gradient alignment for q9_anchor_direct_g045 · 2026-12-24T18:09:22Z
 
 Qwen CausalDDx T026 direct 0.045. On the 34 fixed training cases at update 600, the median ratio of cited to placebo LoRA gradient norms was 1.2667e+05. A ratio between four and twenty accounted for 6.62% of the defined case-weighted mass. Under direct differentiation of the losses, an intact term increased the leave-one-case-out derivative on 33 cases and decreased it on 1. The mean change was -0.049147. These derivatives describe the direction at the saved parameters. They do not measure the effect of a training intervention on clinical accuracy. [Details](TASK-026_details.md).
+
+## Replay training diagnosis contexts for q9_anchor_direct_g045 · 2026-12-24T18:13:51Z
+
+For q9_anchor_direct_g045, 88 assigned training diagnosis pairs came from 11 prompt occurrences. The sampled differential contained the literal target on 88 pairs. Mean answer NLL changed by -0.0099 nats over 88 pairs for the sampled path relative to the observation prefix, and by +0.1429 nats over 88 pairs when replacing the target string in a re-encoded differential. These are conditional training measurements with no role in selection. [Details](TASK-026_details.md).
