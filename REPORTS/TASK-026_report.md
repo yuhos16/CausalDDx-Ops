@@ -236,3 +236,7 @@ At updates 251–600 of mg4_anchor_hybrid_g020, the intact negative log likeliho
 ## Match training prompts and intact answer contexts for mg4_anchor_hybrid_g020 through 600 · 2026-12-24T11:23:40Z
 
 Of 247 matched Derm7pt diagnosis prompts for mg4_anchor_hybrid_g020, 217 had higher intact answer NLL in updates 426–600 than in updates 251–425. The prompt-weighted mean changed from 105.701 to 192.120 nats. On those same prompts, the correct fraction across all sampled training answers went from 88.62% to 92.75%. This is an exploratory training comparison. It cannot establish clinical efficacy or identify an effect of the anchor. [Details](TASK-026_details.md).
+
+## Check training gradient alignment for mg4_anchor_hybrid_g020 · 2026-12-24T11:39:16Z
+
+MedGemma CausalDDx T026 hybrid 0.020. On the 34 fixed training cases at update 600, the median ratio of cited to placebo LoRA gradient norms was 56.543. A ratio between four and twenty accounted for 9.66% of the defined case-weighted mass. Under direct differentiation of the losses, an intact term increased the leave-one-case-out derivative on 3 cases and decreased it on 31. The mean change was 0.64898. These derivatives describe the direction at the saved parameters. They do not measure the effect of a training intervention on clinical accuracy. [Details](TASK-026_details.md).
