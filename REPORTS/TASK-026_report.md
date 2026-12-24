@@ -512,3 +512,7 @@ At updates 251–400 of q9_anchor_hybrid_g045, the intact negative log likelihoo
 ## q9_anchor_hybrid_g045 step=504 elapsed=2.377h · 2026-12-24T20:42:20Z
 
 Verified 504 optimizer updates and 129,024 sampled responses. Mean training accuracy was 82.51%, with 6 invalid traces and 0 at the token limit. The ranks generated 7,727,892 tokens. Mean update time was 16.65 seconds. Highest policy allocation was 42.59 GiB. Status RUNNING. [Details](TASK-026_details.md).
+
+## q9_anchor_hybrid_g045 step=600 elapsed=2.813h · 2026-12-24T21:08:31Z
+
+Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 82.84%, with 7 invalid traces and 0 at the token limit. The ranks generated 9,200,445 tokens. Mean update time was 16.60 seconds. Highest policy allocation was 42.60 GiB. Status COMPLETED. [Details](TASK-026_details.md).
