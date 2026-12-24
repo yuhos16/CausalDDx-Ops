@@ -4785,3 +4785,48 @@ The case's own gradient contributes mechanically whenever the likelihood penalty
 | CausalDDx T026 hybrid 0.045 | 600 | 58195968 | 16.67 | 97.06 | 0 |
 
 The two calculations used identical input feature digests within and across policies. The maximum score difference refers to the three log probabilities before differentiating. Report digest 5a45b099f12bd46097a7a36f3a309244cb8e20c8a207b4434cc1523eadf08588. Design 8c35d6fa84b40c23750495421e5159c19f4a3b7acf2decc6be716ef65c513df5. No gradients, responses or example identifiers are included.
+
+## Audit gradient scale and case influence for Qwen3.5-9B hybrid 0.045 · 2026-12-24T21:30:38Z
+
+For Qwen3.5-9B hybrid 0.045 at step 600, a single training case contributed 99.829% of the sum of absolute changes in the 34 fixed directional derivatives. The mean change was -0.044828, with 33 increases and 1 decreases. Omitting each contribution once gave means from -0.04621 to 7.9252e-05. The median cited-to-placebo gradient norm ratio was 1.3515e+05 over all cases and 5.9933 among the 6 cases with an active contrast term. These local measurements do not establish clinical benefit.
+
+### Magnitudes behind the gradient ratios
+
+This exploratory check was prompted by the difference between the mean and the sign count. It uses the previously frozen training measurements only. All cases remain in the original estimates. The sources are direct answer prompts on binary findings for every policy, including those with a hybrid training objective.
+
+For each subset, cases have equal weight and occurrences have equal weight within case. Active means that the cited log probability had a nonzero coefficient in the contrast loss. A case enters that subset only when it has a qualifying occurrence. The cited and placebo columns give the separate medians of the LoRA gradient norms. The ratio is the median of the occurrence-level ratios. Dividing the separate medians generally gives a different number. Cited used reports the case-weighted percentage of occurrences with nonzero cited coefficient.
+
+| CausalDDx policy | Step | Subset | Cases | Pairs | Cited | Placebo | Ratio | Cited used % |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B hybrid 0.045 | 250 | all | 34 | 265 | 14.272 | 0.040174 | 70.777 | 59.130 |
+| Qwen3.5-9B hybrid 0.045 | 250 | active | 21 | 159 | 2.0343 | 0.036026 | 28.132 | 100.000 |
+| Qwen3.5-9B hybrid 0.045 | 600 | all | 34 | 265 | 309.15 | 0.0010152 | 1.3515e+05 | 16.667 |
+| Qwen3.5-9B hybrid 0.045 | 600 | active | 6 | 44 | 0.007677 | 0.00081817 | 5.9933 | 100.000 |
+
+### Matched change from step 250 to 600
+
+The three factors are geometric means of the step 600 value divided by the step 250 value. We average log changes across repeated occurrences inside each case, then across cases. Identical input and edit digests, order and multiplicities were verified. All compared norms were positive. An independent SQL reduction reproduced the log changes within 1e-10. The last three columns count cases with the indicated sign of the within-case mean log change.
+
+| CausalDDx policy | Cases | Pairs | Unique | Cited factor | Placebo factor | Ratio factor | Cited up | Placebo down | Ratio up |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B hybrid 0.045 | 34 | 265 | 205 | 5.4604 | 0.070494 | 77.459 | 26 | 32 | 32 |
+
+### Concentration of the change in the intact directional derivative
+
+We keep the original direction for each case, which used gradients from its other 33 cases. For each fixed set of 34 changes we recompute the mean 34 times, omitting one contribution at a time. No model or direction was refitted. Largest share is the largest absolute change divided by the sum of absolute changes. Opposite counts means whose sign differs strictly from the original mean. A very small median can coexist with a large sign count. The omission ranges describe sensitivity and have no confidence level.
+
+| CausalDDx policy | Step | Path | Up | Down | Mean | Median | Largest share % | Minimum mean | Maximum mean | Opposite |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B hybrid 0.045 | 250 | joint | 32 | 2 | -1.0089 | 0.00074054 | 93.175 | -1.0719 | 0.080387 | 1 |
+| Qwen3.5-9B hybrid 0.045 | 250 | view | 32 | 2 | -1.0094 | 0.00074142 | 93.185 | -1.0724 | 0.080305 | 1 |
+| Qwen3.5-9B hybrid 0.045 | 600 | joint | 33 | 1 | -0.044828 | 1.4407e-06 | 99.829 | -0.04621 | 7.9252e-05 | 1 |
+| Qwen3.5-9B hybrid 0.045 | 600 | view | 33 | 1 | -0.041001 | 1.4598e-06 | 99.802 | -0.042269 | 8.3908e-05 | 1 |
+
+The view path combines separately computed gradients. The joint path differentiates the complete losses. Each original source, the exploratory analysis and two full CPU passes are bound in STATE.json. No checkpoint was selected or changed.
+
+| Result or guard | SHA-256 |
+| --- | --- |
+| Qwen3.5-9B hybrid 0.045 | d0c32bd7978f773e4ea26e62121eba9dfe9ca655a549303919b60f73ee7e2e40 |
+| influence_q9_anchor_hybrid_g045 | aa1d9c05521ac9499cdda03067b00200a62afe81a6491bc16c1054b792020b3b |
+| influence_q9_anchor_hybrid_g045_verify | a0a5507b4934a26e57544d34b8104a78e82de2472b245e7326ab489a1bbd5b49 |
+| Analysis | 02f7894747babdc47045e749cc7b9664cbc3967d1beafc639872b25a86e0e573 |
