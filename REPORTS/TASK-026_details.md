@@ -2913,3 +2913,11 @@ The effective coefficient at update 356 was 0.045. The first 250 updates had zer
 | Derm7pt | 6083 |
 | SkinCon | 4882 |
 | IU-Xray | 1688 |
+
+## Acknowledge the three standalone specialty benchmarks · 2026-12-24T16:55:51Z
+
+FEEDBACK-036 permanently retires the previous cross-specialty matrix and OmniMedVQA. The TASK-024 queue entry records its supersession. The earlier acquisition record is preserved unchanged.
+
+We started anonymous CPU-only preparation for RFMiD, BUSI and PathVQA. Before reading RFMiD test references we will lock the finding list from the training split, requiring at least ten positives. BUSI masks are excluded before downloading. We will verify all eight PathVQA control archives and pin the two C1 samples before inference. Part B is held for FEEDBACK-037 and completion of both GPU studies.
+
+TASK-026 remains active on the seven cards through its full analysis. TASK-027 retains the next GPU slot. The paid API stays closed. There is no test-driven selection, retraining or change to the clinical ledger.

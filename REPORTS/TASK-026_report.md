@@ -392,3 +392,7 @@ We tested the queued TASK-027 implementation in an isolated worktree. TASK-026 r
 ## q9_anchor_direct_g045 step=356 elapsed=1.703h · 2026-12-24T16:46:45Z
 
 Verified 356 optimizer updates and 91,136 sampled responses. Mean training accuracy was 81.89%, with 6 invalid traces and 0 at the token limit. The ranks generated 5,468,521 tokens. Mean update time was 16.65 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-026_details.md).
+
+## Acknowledge the three standalone specialty benchmarks · 2026-12-24T16:55:51Z
+
+FEEDBACK-036 permanently retires the previous cross-specialty matrix and OmniMedVQA. The TASK-024 queue entry records its supersession. The earlier acquisition record is preserved unchanged. [Details](TASK-026_details.md).
