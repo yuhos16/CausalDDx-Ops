@@ -898,3 +898,36 @@ The explicit target string can expose the answer. Replacing it can change senten
 | dx_worker_mg4_anchor_hybrid_g020_251_single | 5d88bfcfd839ef78e0417b2086a1ecdf060f0e6ca62ec6298cfce90da164a021 |
 | dx_worker_mg4_anchor_hybrid_g020_400_joint | 530a4bae7bc1a839a0025a26c82d6e6f041c823fffa9b114cd600e651568eb93 |
 | dx_worker_mg4_anchor_hybrid_g020_400_single | 451afc57f159932aca1a88c6c23a141d31d8fc326d09f8eec045f718b425170e |
+
+## Repeat the diagnosis context scores on different devices for mg4_anchor_hybrid_g020 · 2026-12-24T11:45:41Z
+
+For mg4_anchor_hybrid_g020, repeating the training diagnosis replay on different physical devices changed 0 of 2940 stored option or target scores. The maximum absolute difference was 0 nats. We observed 0 changes to the set of highest-scoring candidates and 0 score crossings of 2 nats. Exactly 6 of six repeated output files were byte-identical.
+
+This supplementary check followed the initial context comparison. It used the same fixed training rollouts, scoring code, frozen LoRA tensors and cached intact image features. Each worker was reassigned to a different released card during the last clinical shard. The joint workers scored five answer labels per available context. Single workers scored the target alone. Repeated draws are counted in the stored scores. The threshold count here includes all scored options, whereas the training cap applies only to the intact target. Reproducibility with this device pool says nothing about sampling variance, generalization or the effect of changing precision. No training or selection used this check.
+
+| Step | Batch | First device | Repeat device | Scores | Different | Maximum absolute difference | Crossings | Top set changes | Identical file |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 250 | joint | 0 | 3 | 1015 | 0 | 0 | 0 | 0 | 1 |
+| 250 | single | 1 | 4 | 203 | 0 | 0 | 0 | — | 1 |
+| 251 | joint | 2 | 6 | 595 | 0 | 0 | 0 | 0 | 1 |
+| 251 | single | 3 | 0 | 119 | 0 | 0 | 0 | — | 1 |
+| 400 | joint | 4 | 1 | 840 | 0 | 0 | 0 | 0 | 1 |
+| 400 | single | 6 | 2 | 168 | 0 | 0 | 0 | — | 1 |
+
+| Audit receipt or guard | SHA-256 |
+| --- | --- |
+| Design | bdc816ef07bacdb7b3463bbfb8482980a95a116b9c83dcf9b211c9a5e55d6690 |
+| Original summary | 4c95514a3476aa311630f4f4d5093e26d9831f596cbc398325fd7ad2f2502ce8 |
+| Repeat program | 21111695f3b677f95c4987eeecf46ac1211eb6d3d8930b29bcd6d7dfcb6a9e65 |
+| mg4_anchor_hybrid_g020_250_joint | 26e08983297c094825536780407a22d970272bdc9eb0ce6520b17fb864ca2410 |
+| mg4_anchor_hybrid_g020_250_single | 04875329f1cb34302924d7c3b72b6c4857c2743f816a300bdc33c5e26557a519 |
+| mg4_anchor_hybrid_g020_251_joint | 14dfb47720c5c85021d2f630bb66d49179738b829b51decf3549c0cdb2596273 |
+| mg4_anchor_hybrid_g020_251_single | e4475f028cfd3de1efb472b457158a1b306ab32174765387c9eb834e6f2c5458 |
+| mg4_anchor_hybrid_g020_400_joint | cc3561cdd266d7ab235066ccab42df6a31715020ef09b8e121521b40921d3651 |
+| mg4_anchor_hybrid_g020_400_single | 870a728cc418dda7f756769f85586d1a5405144d573761d074eaf1eed285265a |
+| dx_repeat_mg4_anchor_hybrid_g020_250_joint | def823da75f544595a59962035807ea268d1785a6f13faf420ba32541395cf77 |
+| dx_repeat_mg4_anchor_hybrid_g020_250_single | 646c8b989cf12e41f16c29f69ee2289fe176780b2a1d8b746aaeddde567b30b6 |
+| dx_repeat_mg4_anchor_hybrid_g020_251_joint | 4594702f10abd8205c587c35cd8fa01373bda703972b0ecc944bd21397e2d856 |
+| dx_repeat_mg4_anchor_hybrid_g020_251_single | eb3b43f7494c7d9ea3e3d1f68ba7f78d24088d3d136cf7b19fbf4b4533c28a9e |
+| dx_repeat_mg4_anchor_hybrid_g020_400_joint | d0fb376c02ac97eb04f7ba1d5ec553fbf03445d42edff744acc747b700d9b049 |
+| dx_repeat_mg4_anchor_hybrid_g020_400_single | 40ac64074a80693bffa585616a5f361eaf849dd95de3b860b1af7d99a78530cf |

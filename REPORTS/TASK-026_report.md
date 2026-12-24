@@ -244,3 +244,7 @@ MedGemma CausalDDx T026 hybrid 0.020. On the 34 fixed training cases at update 6
 ## Replay training diagnosis contexts for mg4_anchor_hybrid_g020 · 2026-12-24T11:43:36Z
 
 For mg4_anchor_hybrid_g020, 70 assigned training diagnosis pairs came from 10 prompt occurrences. The sampled differential contained the literal target on 70 pairs. Mean answer NLL changed by -77.2234 nats over 70 pairs for the sampled path relative to the observation prefix, and by +72.2785 nats over 70 pairs when replacing the target string in a re-encoded differential. These are conditional training measurements with no role in selection. [Details](TASK-026_details.md).
+
+## Repeat the diagnosis context scores on different devices for mg4_anchor_hybrid_g020 · 2026-12-24T11:45:41Z
+
+For mg4_anchor_hybrid_g020, repeating the training diagnosis replay on different physical devices changed 0 of 2940 stored option or target scores. The maximum absolute difference was 0 nats. We observed 0 changes to the set of highest-scoring candidates and 0 score crossings of 2 nats. Exactly 6 of six repeated output files were byte-identical. [Details](TASK-026_details.md).
