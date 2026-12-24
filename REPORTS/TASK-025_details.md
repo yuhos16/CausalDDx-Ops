@@ -2773,3 +2773,43 @@ Across all updates, the mean binding loss was 0.199305, mean placebo minus cited
 | Derm7pt | 21311 |
 | SkinCon | 18309 |
 | IU-Xray | 6359 |
+
+## Distinguish early and full-run contributions to training drift · 2026-12-24T04:30:13Z
+
+The 82.32% in FEEDBACK/032 describes the first 200 Qwen 0.045 updates. At 400 and 600 updates, Derm1M accounted for 73.52% and 69.48% of the cumulative squared placebo shift. The full-run MedGemma hybrid value 8.038 is the overall mean. Derm1M contributed 82.12% of that mean. All four policies remain in the evaluation schedule.
+
+This post hoc training audit uses the same signed claim packets and identical ordered prompt occurrences at each shared horizon. It reads no evaluation responses or targets. The first three policies have finished training. The final Qwen policy had a verified 400-step checkpoint at the time of this comparison. Windows are cumulative, so their estimates overlap.
+
+For each update we average squared differences between placebo and intact gold-answer log probabilities over eligible training responses. Overall MSE is the unweighted mean of those step averages. The Derm1M contribution uses the same denominators, zeroing contributions from other sources. The percentage divides that contribution by the overall mean. In-domain MSE instead recomputes each denominator using only the three in-domain sources. Every step had at least one retained pair. This restricted mean uses the same policy outputs and cannot predict the result of retraining without those edits.
+
+| Policy | Through step | All pairs | Derm1M pairs | Overall MSE | Derm1M share | In-domain MSE | Absent in Derm1M | Absent among in-domain pairs |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 200 | 34,287 | 14,091 | 3.937342 | 92.851% | 0.472605 | 0/14,091 | 77.862% |
+| mg4_v2_obs_g045 | 400 | 69,909 | 28,851 | 3.957806 | 94.249% | 0.383746 | 0/28,851 | 78.119% |
+| mg4_v2_obs_g045 | 600 | 106,421 | 44,057 | 3.134717 | 85.697% | 0.765131 | 0/44,057 | 77.997% |
+| mg4_v2_hybrid_g025 | 200 | 34,897 | 14,260 | 3.838758 | 84.931% | 0.972129 | 0/14,260 | 77.957% |
+| mg4_v2_hybrid_g025 | 400 | 71,624 | 29,660 | 6.414195 | 82.385% | 1.944968 | 0/29,660 | 77.407% |
+| mg4_v2_hybrid_g025 | 600 | 109,149 | 45,753 | 8.038062 | 82.123% | 2.465138 | 0/45,753 | 77.082% |
+| q9_v2_direct_g045 | 200 | 36,884 | 14,501 | 0.299985 | 82.324% | 0.087482 | 0/14,501 | 74.400% |
+| q9_v2_direct_g045 | 400 | 75,504 | 29,869 | 0.329368 | 73.520% | 0.144154 | 0/29,869 | 74.447% |
+| q9_v2_direct_g045 | 600 | 115,075 | 45,587 | 0.393608 | 69.475% | 0.198550 | 0/45,587 | 74.476% |
+| q9_v2_direct_g030 | 200 | 37,103 | 14,625 | 0.203333 | 77.759% | 0.074585 | 0/14,625 | 74.335% |
+| q9_v2_direct_g030 | 400 | 76,116 | 30,137 | 0.313738 | 51.707% | 0.248432 | 0/30,137 | 74.308% |
+
+The next ratios use response counts. Low requires all three gold-answer probabilities at or below 0.001. Over cap denotes a raw penalty strictly greater than its clipping limit. A large squared shift need not be a large contribution to the clipped loss. These counts do not measure gradients or establish a cause of clinical performance changes.
+
+| Policy | Through step | Derm1M low / all low | Derm1M over cap / all over cap |
+| --- | --- | ---: | ---: |
+| mg4_v2_obs_g045 | 200 | 2,161/4,483 | 2,122/3,258 |
+| mg4_v2_obs_g045 | 400 | 8,786/14,041 | 6,033/8,200 |
+| mg4_v2_obs_g045 | 600 | 16,651/25,146 | 7,805/11,749 |
+| mg4_v2_hybrid_g025 | 200 | 2,531/5,256 | 3,467/5,448 |
+| mg4_v2_hybrid_g025 | 400 | 5,321/11,181 | 6,174/10,560 |
+| mg4_v2_hybrid_g025 | 600 | 8,194/17,182 | 8,786/15,922 |
+| q9_v2_direct_g045 | 200 | 1,334/1,334 | 2,006/2,593 |
+| q9_v2_direct_g045 | 400 | 1,649/1,677 | 3,424/4,736 |
+| q9_v2_direct_g045 | 600 | 1,825/1,960 | 4,731/6,913 |
+| q9_v2_direct_g030 | 200 | 303/306 | 1,787/2,333 |
+| q9_v2_direct_g030 | 400 | 540/655 | 3,099/4,371 |
+
+The deployed training analysis and a separate scalar replay agreed on counts, source-specific contributions and the sequence of assigned prompts. Deployed analysis f7599b98754155f6d747971dd53eb52851feb68c001452dbf7d26c1128b67fc2. Independent replay 9b1be2aafc44a089ca22b541803e961fb1bbec8db07fc21fbf73bdc4884f1695. The latter ran in the isolated next-study worktree. No production program changed. MedGemma receipt 24074c8657e133c8efdb751361af96a2d54220d9674a858f62f360988a894c2a. Qwen receipt 6ea6bd01d9ac02b6fc76eaea26676ae3ed7fc0f9ced54540b80883b7a58f4631.
