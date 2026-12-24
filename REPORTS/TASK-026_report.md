@@ -220,3 +220,7 @@ Verified 504 optimizer updates and 129,024 sampled responses. Mean training accu
 ## Match training prompts and intact answer contexts for mg4_anchor_hybrid_g020 through 504 · 2026-12-24T11:00:47Z
 
 Of 186 matched Derm7pt diagnosis prompts for mg4_anchor_hybrid_g020, 157 had higher intact answer NLL in updates 378–504 than in updates 251–377. The prompt-weighted mean changed from 77.365 to 157.572 nats. On those same prompts, the correct fraction across all sampled training answers went from 88.46% to 93.30%. This is an exploratory training comparison. It cannot establish clinical efficacy or identify an effect of the anchor. [Details](TASK-026_details.md).
+
+## mg4_anchor_hybrid_g020 step=600 elapsed=2.788h · 2026-12-24T11:21:56Z
+
+Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 77.86%, with 32 invalid traces and 0 at the token limit. The ranks generated 9,602,300 tokens. Mean update time was 16.34 seconds. Highest policy allocation was 32.91 GiB. Status COMPLETED. [Details](TASK-026_details.md).

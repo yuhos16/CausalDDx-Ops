@@ -558,3 +558,31 @@ An independent SQL reduction checked 336 fields with maximum absolute difference
 | --- | --- |
 | matched_mg4_anchor_hybrid_g020_504 | 3271f426839d9cf780fc705f242358a409a779be8d5a62476e811a20988c1805 |
 | matched_mg4_anchor_hybrid_g020_504_verify | 888a1fe892645f51726bf07e2495556ec3691abcf2e0a783785a718621b36711 |
+
+## mg4_anchor_hybrid_g020 step=600 elapsed=2.788h · 2026-12-24T11:21:56Z
+
+Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 77.86%, with 32 invalid traces and 0 at the token limit. The ranks generated 9,602,300 tokens. Mean update time was 16.34 seconds. Highest policy allocation was 32.91 GiB. Status COMPLETED.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 0 pending queues reconciled. Order 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Adapter e5f6a8b659b8325bc11683ad38ab10ed2cb992e1d8b39e44afb1f1f7d455cac8. Snapshot 2ad97899998b44439fd5441fcfa14cc192312f262616744a30e8a2fa250adc8c across 13 files. Audit 8292901d3baf11ba0572f45edc6ebff61b472742a7ca50f7b15f1a139432a568. Signed rank receipts 2f75873af89b9b2c9f837d31004d66edc343131ce386e9147160c70d3b54a416.
+
+The independent receipt calculation verified 265,387 directed observations, 170 repeated observations, 5,659 attenuated responses and 39,072 cited and placebo comparisons. Positive unscaled contrasts occurred on 17,569 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.288620, mean placebo minus cited log probability 3.454118, active fraction 0.394412, and mean squared placebo drift 4.215560. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 8,253 observation-conditioned and 30,819 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 0.107055. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 600 was 0.020. The first 250 updates had zero interventions. The active phase has 350 updates and 24 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Active phase | Steps | Effective λ | Intact NLL | Capped NLL | Contrast | Binding loss | Placebo MSE | Over NLL cap % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | 350 | 0.02 | 27.559957 | 0.334576 | 0.327490 | 0.494778 | 7.226674 | 16.296 |
+
+| Update | Effective λ | Pairs | Intact NLL | Binding loss | Placebo MSE | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 250 | 0.0 | 0 | 0.00000 | 0.00000 | 0.00000 | 32.90335 |
+| 251 | 0.02 | 125 | 3.16496 | 0.59986 | 2.35033 | 32.90335 |
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 17573 |
+| SkinCon | 16002 |
+| IU-Xray | 5497 |
