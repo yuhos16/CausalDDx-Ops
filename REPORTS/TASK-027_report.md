@@ -208,3 +208,7 @@ The TASK-026 training archive contains 160 Derm7pt diagnosis draws for each of f
 ## Verify the auxiliary worker environment after an early import failure · 2026-12-24T22:57:26Z
 
 Both supplemental GPU worker modules loaded with CUDA hidden. For each module, all 42 distinct combinations of one reserved clinical GPU and one released GPU passed the offline assignment check. Each of three CPU plans reproduced byte for byte with the registered training cohort. These checks cover configuration and imports. They do not measure GPU throughput or model performance. [Details](TASK-027_details.md).
+
+## mg4_ddx_anchor_p125_g025 step=3 elapsed=0.074h · 2026-12-24T22:58:51Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.30%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,648 tokens. Mean update time was 19.45 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-027_details.md).

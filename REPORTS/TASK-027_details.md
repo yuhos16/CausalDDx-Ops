@@ -125,3 +125,22 @@ Paired label NLL is restricted to valid repetitions with exact token cuts and no
 Both supplemental GPU worker modules loaded with CUDA hidden. For each module, all 42 distinct combinations of one reserved clinical GPU and one released GPU passed the offline assignment check. Each of three CPU plans reproduced byte for byte with the registered training cohort. These checks cover configuration and imports. They do not measure GPU throughput or model performance.
 
 The first CPU attempt to register the matched training prompts exited before writing a plan. The shared guard had reset the module path and the import of bridge_protocol failed. We saved the failed receipt and passed the study, cohort and module path explicitly through the guard for the auxiliary commands. The training process and weight files were unaffected. Original failure SHA-256 27459ed0dfb6876781fd26f6011cb044c51897cbea36df0be7fad1fdf8ee7c13. Verified launcher and check sources 244895360a67e359a2def375e438c91e281cc4c2e45f378b5faecc205bc67aa2.
+
+## mg4_ddx_anchor_p125_g025 step=3 elapsed=0.074h · 2026-12-24T22:58:51Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.30%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,648 tokens. Mean update time was 19.45 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter ec6c2f4f5602e8385399167fce50e77fb43fdf7f2d0e2aae3549ed7f3a2c9fac. Snapshot 53881bf1d2e3e4c7f33aa6c7add5e4689f83a216795c191794e72cd5dc67a97f across 17 files. Audit 3e33f23b07351c00c9b5334b0993ed85139b1467318e7bad4bbd81ac9ecd82c9. Signed rank receipts 217bfc7b4eb6a2761fb6775add39d4f6035d4c11bb811369417d841495bcc132.
+
+The independent receipt calculation verified 1,295 directed observations, 2 repeated observations, 68 attenuated responses and 0 cited and placebo comparisons. Positive unscaled contrasts occurred on 0 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.000000, mean placebo minus cited log probability 0.000000, active fraction 0.000000, and mean squared placebo drift 0.000000. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 0 first-mention pairs, 0 diagnostic fallbacks and 0 direct binary pairs. The first-mention path keeps sampled token IDs. Direct answers use joint encoding. The peak sampled KL was 5.13952e-05. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 3 was 0.000. The first 3 updates had zero interventions. The active phase has 0 updates and 0 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 0 |
+| SkinCon | 0 |
+| IU-Xray | 0 |
