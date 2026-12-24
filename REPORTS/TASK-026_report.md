@@ -280,3 +280,7 @@ Verified 107 optimizer updates and 27,392 sampled responses. Mean training accur
 ## mg4_anchor_hybrid_g040 step=200 elapsed=0.939h · 2026-12-24T12:46:45Z
 
 Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 76.41%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,153,390 tokens. Mean update time was 16.21 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-026_details.md).
+
+## mg4_anchor_hybrid_g040 step=250 elapsed=1.161h · 2026-12-24T13:00:07Z
+
+Verified 250 optimizer updates and 64,000 sampled responses. Mean training accuracy was 76.79%, with 3 invalid traces and 0 at the token limit. The ranks generated 3,962,011 tokens. Mean update time was 16.16 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-026_details.md).
