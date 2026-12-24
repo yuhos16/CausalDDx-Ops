@@ -3876,3 +3876,65 @@ Each pass verified the complete signed snapshot and coverage of four optimizer p
 | mg4_v2_hybrid_g025 | 600 | ca26cfb7f225f735e1e96f3f896b3decce1d3fc586150072fcbe369265861ca9 |
 | q9_v2_direct_g045 | 600 | 14650bec4552c6631b062fee618accd5d9f5f2e7605475f6ea67620578819b87 |
 | q9_v2_direct_g030 | 600 | dd60b71968e9d09212f5232053a6402b465946718b5989c969a123c452040f06 |
+
+## Verify training utilization for four matched runs · 2026-12-24T06:08:06Z
+
+We isolated 4 training windows on seven devices. Logged wall-clock throughput ranged from 9.99 to 11.76 sampled responses per second across the four runs. Clinical and signature inference, compilation before the first update, and preemptible checks outside training are excluded from these windows.
+
+The windows run from the first completed update to the indicated checkpoint. Times are from the UTC training log with one-second resolution. They include checkpoint overhead between updates. Mean step time and the wait fraction use the finer monotonic step timers. The post-update interval includes CPU handling and distributed synchronization and cannot isolate queue latency by itself. Generation and policy computations overlap. The number of sampled responses per second divides the number of updates in each window times 256 by wall-clock seconds.
+
+| Run | Updates | Mean step s | Mean post-update ms | P95 ms | Max ms | Post-update share | Responses/s | Min rollout free GiB | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 599 | 25.570 | 3.83 | 4.49 | 7.80 | 0.0150% | 9.993 | 8.61 | 32.65 |
+| mg4_v2_hybrid_g025 | 599 | 25.403 | 3.88 | 4.39 | 8.35 | 0.0153% | 10.048 | 8.61 | 32.90 |
+| q9_v2_direct_g045 | 599 | 21.733 | 6.24 | 8.22 | 12.74 | 0.0287% | 11.765 | 3.38 | 42.59 |
+| q9_v2_direct_g030 | 599 | 21.757 | 5.50 | 7.08 | 10.60 | 0.0253% | 11.754 | 3.38 | 42.60 |
+
+| Run | First completion | End | Wall s | Least observed s per card | Gaps over 30 s across cards | Mean GPU % |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 2026-12-23T09:43:54.000Z | 2026-12-23T13:59:39.000Z | 15345.0 | 15343.73 | 0 | 66.08 |
+| mg4_v2_hybrid_g025 | 2026-12-23T17:01:49.000Z | 2026-12-23T21:16:10.000Z | 15261.0 | 15259.57 | 0 | 65.80 |
+| q9_v2_direct_g045 | 2026-12-23T21:50:55.000Z | 2026-12-24T01:28:09.000Z | 13034.0 | 13033.24 | 0 | 74.76 |
+| q9_v2_direct_g030 | 2026-12-24T01:59:38.000Z | 2026-12-24T05:37:04.000Z | 13046.0 | 13044.56 | 0 | 74.75 |
+
+Utilization and memory means are time weighted. A second 10-second sampler fills only intervals above three seconds in the one-second series. Intervals still longer than thirty seconds are excluded. The independent 10-second mean is also shown. GPU 2 serves two logical queues sequentially with a single resident engine. These observations describe this seven-device execution. They cannot establish identical throughput or numerical trajectories on eight devices.
+
+| Run | GPU | Assignment | GPU % | 10 s series % | Memory % | Peak memory % | Largest gap s | Extra samples |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 0 | Rollout 0 | 23.009 | 22.193 | 80.784 | 80.7957 | 1.279 | 0 |
+| mg4_v2_obs_g045 | 1 | Rollout 1 | 23.664 | 22.961 | 80.773 | 80.7957 | 1.208 | 0 |
+| mg4_v2_obs_g045 | 2 | Rollout 2 and 3 | 47.616 | 48.181 | 80.656 | 80.6573 | 1.207 | 0 |
+| mg4_v2_obs_g045 | 3 | Policy 0 | 91.529 | 91.031 | 71.863 | 72.7391 | 1.193 | 0 |
+| mg4_v2_obs_g045 | 4 | Policy 1 | 92.063 | 92.355 | 71.299 | 71.3757 | 1.193 | 0 |
+| mg4_v2_obs_g045 | 5 | Policy 2 | 92.466 | 92.314 | 71.332 | 71.9862 | 1.207 | 0 |
+| mg4_v2_obs_g045 | 6 | Policy 3 | 92.218 | 92.172 | 71.292 | 71.4571 | 1.207 | 0 |
+| mg4_v2_hybrid_g025 | 0 | Rollout 0 | 22.829 | 23.048 | 80.785 | 80.7957 | 22.206 | 1 |
+| mg4_v2_hybrid_g025 | 1 | Rollout 1 | 23.31 | 23.923 | 80.773 | 80.7957 | 23.229 | 0 |
+| mg4_v2_hybrid_g025 | 2 | Rollout 2 and 3 | 47.126 | 47.575 | 80.656 | 80.6573 | 23.229 | 0 |
+| mg4_v2_hybrid_g025 | 3 | Policy 0 | 91.31 | 91.317 | 72.069 | 72.21 | 23.229 | 0 |
+| mg4_v2_hybrid_g025 | 4 | Policy 1 | 92.004 | 91.664 | 70.884 | 71.9048 | 23.229 | 0 |
+| mg4_v2_hybrid_g025 | 5 | Policy 2 | 91.893 | 91.459 | 71.362 | 71.9902 | 23.229 | 0 |
+| mg4_v2_hybrid_g025 | 6 | Policy 3 | 92.151 | 91.935 | 71.292 | 72.5153 | 23.229 | 0 |
+| q9_v2_direct_g045 | 0 | Rollout 0 | 34.047 | 34.008 | 91.7 | 91.7033 | 1.335 | 0 |
+| q9_v2_direct_g045 | 1 | Rollout 1 | 35.093 | 35.307 | 91.654 | 91.6545 | 2.001 | 0 |
+| q9_v2_direct_g045 | 2 | Rollout 2 and 3 | 70.367 | 71.558 | 91.646 | 91.6504 | 1.299 | 0 |
+| q9_v2_direct_g045 | 3 | Policy 0 | 95.469 | 95.704 | 92.691 | 92.7798 | 1.264 | 0 |
+| q9_v2_direct_g045 | 4 | Policy 1 | 96.323 | 96.269 | 92.474 | 92.7188 | 1.265 | 0 |
+| q9_v2_direct_g045 | 5 | Policy 2 | 95.781 | 95.924 | 92.016 | 92.1123 | 1.284 | 0 |
+| q9_v2_direct_g045 | 6 | Policy 3 | 96.215 | 96.122 | 91.997 | 92.0676 | 1.285 | 0 |
+| q9_v2_direct_g030 | 0 | Rollout 0 | 33.822 | 33.398 | 91.7 | 91.7033 | 1.292 | 0 |
+| q9_v2_direct_g030 | 1 | Rollout 1 | 34.86 | 35.411 | 91.654 | 91.6545 | 1.209 | 0 |
+| q9_v2_direct_g030 | 2 | Rollout 2 and 3 | 69.91 | 70.607 | 91.646 | 91.6504 | 1.209 | 0 |
+| q9_v2_direct_g030 | 3 | Policy 0 | 95.651 | 95.24 | 92.588 | 93.2682 | 1.196 | 0 |
+| q9_v2_direct_g030 | 4 | Policy 1 | 96.381 | 96.335 | 91.702 | 91.742 | 1.196 | 0 |
+| q9_v2_direct_g030 | 5 | Policy 2 | 96.178 | 96.076 | 91.81 | 92.5967 | 1.275 | 0 |
+| q9_v2_direct_g030 | 6 | Policy 3 | 96.453 | 96.279 | 91.753 | 91.8234 | 1.277 | 0 |
+
+Summary 087a3710343feba78cae624ec977db3b61b7d38116bb3a0465e5ded01c95e6e0. Source-window digests for the one-second and ten-second logs are e28d4d108b47299b2609726b61c7d100ccb8f257695039a4dd123d49f382f7f8 and 0bcf6352b2e1d6e6e8bd74a74edf2d4c35f2019e7386c66e895d1f24848446f1. A second guarded computation independently reread both streams and matched the summary byte for byte.
+
+The raw source windows contain 2 utilization readings outside 0 to 100%. Both digests include those lines. They are excluded from the series before time weighting, with no clipping. The previous valid value covers each short interval under the same rule used elsewhere. The summary preserves every excluded reading, timestamp and row digest.
+
+| UTC | GPU | Sampling period (s) | Raw utilization (%) | SHA-256 |
+| --- | ---: | ---: | ---: | ---: |
+| 2026-12-23T18:05:51.331Z | 3 | 1 | 7407936 | bd3e7f10fa3de627958407ad2ac62eb9ec89bd9be073f08f17e57ee010eb0506 |
+| 2026-12-23T22:53:49.099Z | 1 | 1 | 7407936 | 1f15af2cd8775288c5d01000534c84514f59574ee8db9d365d6068a30c3e8b0d |

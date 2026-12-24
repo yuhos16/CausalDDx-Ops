@@ -531,3 +531,7 @@ Through update 600, MedGemma hybrid 0.025 produced 2 malformed traces and a maxi
 ## Check the final optimizer moments for every locked run · 2026-12-24T06:08:00Z
 
 All four step-600 AdamW archives matched the clipped gradient calculations. Across the 16 ZeRO-2 partitions, the largest relative discrepancy in a run total was 2.217e-08. This aggregate check cannot detect a rotation of the gradients or guarantee well-behaved outputs. [Details](TASK-025_details.md).
+
+## Verify training utilization for four matched runs · 2026-12-24T06:08:06Z
+
+We isolated 4 training windows on seven devices. Logged wall-clock throughput ranged from 9.99 to 11.76 sampled responses per second across the four runs. Clinical and signature inference, compilation before the first update, and preemptible checks outside training are excluded from these windows. [Details](TASK-025_details.md).
