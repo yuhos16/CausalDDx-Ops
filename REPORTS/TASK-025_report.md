@@ -765,3 +765,7 @@ C1 resumed with the original adapter identity check and the same signed code. Th
 ## Audit seven GPU timelines through the first signature pass · 2026-12-24T07:14:16Z
 
 Across seven GPUs from 2026-12-23T09:39:51.000Z through the end of the first signature pass at 2026-12-24T07:09:33.445Z, the wall-time weighted utilization was 66.01%. The four completed training windows averaged 68.99%. The stopped arm, keepalive periods and time outside the identified jobs are separate. The overall figure includes all of them. [Details](TASK-025_details.md).
+
+## Verify the first seven Qwen C1 workers and the pending warmup audit · 2026-12-24T07:26:25Z
+
+The first seven Qwen workers finished all eight C1 policies and exited successfully. The 168 completed files contain 37,696 first answers. Each file agrees with its worker digest and line count. The eighth logical Qwen shard and MedGemma share the remaining pool. All 384 C2 data files and headers still agree with the first attempt. Reference joins remain closed until the joint seal. [Details](TASK-025_details.md).
