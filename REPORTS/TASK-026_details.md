@@ -18,3 +18,48 @@ TASK-024 stays paused and the paid API stays closed. Revision 459f3393571630aebb
 | mg4_anchor_hybrid_g040 | Hybrid | 1.0 | 0.04 | b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d |
 | q9_anchor_direct_g045 | Direct | 0.25 | 0.045 | 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f |
 | q9_anchor_hybrid_g045 | Hybrid | 0.25 | 0.045 | 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f |
+
+## Verify three domain-specific edit vocabularies and the frozen prompt order · 2026-12-24T08:32:34Z
+
+All four settings match the fixed training recipe and seed-2027 stream. Three CPU passes produced identical receipts. Checks on all 56,351 training rows, two tokenizers and two prefix modes yielded zero token mismatches and zero empty scoring spans across 225,404 trials. Each policy produced zero eligible Derm1M pairs in 108 signed probes and 108 eligible in-domain probes. These are implementation checks. We report empirical counts separately at each checkpoint.
+
+A direct answer prefix applies to all findings. Hybrid conditions the Derm7pt diagnosis on sampled observations. Among training rows, 44,910 Derm1M prompts retain reader support with information weight 1. None has an eligible placebo. The 341 Derm7pt diagnosis rows and 11,100 finding rows remain in scope. To clarify what domain restriction covers, the analysis will separate the training source from exact editor names, directions trained on a different source, extra IU-Xray concepts with prevalence statistics only and all other projected names. This diagnosis leaves the pre-existing citation rule intact. We will also compare the saved training queues at updates 3, 200, 250, 251 and 400 to the following updates and to the original prompt order.
+
+The first 250 updates perform no counterfactual forward or backward pass. The remaining 350 use the registered coefficients below. The 0.30 hinge margin and Smooth-L1 term with transition 0.25 share a 1.00 cap. We then add half the unedited negative log likelihood capped at 2.00. Two triplets share a microbatch. The scalar reference and automatic differentiation agreed on 4,106 inputs, including the exact cap boundaries. The maximum discrepancies for loss, intact, cited and placebo derivatives were [0.0, 0.0, 0.0, 0.0]. The unedited target had no gradient through the placebo penalty. The unedited log-probability derivative was negative on 2,027 inputs and zero on 2,079 above the keep cap.
+
+We replayed 4,096 response occurrences in a four-rank CPU integration test. The earlier queues saved at steps 3, 200 and 400 supplied the inputs. The same step-200 responses were exercised at both simulated update indices 250 and 251. The test used the real training tokenizer, frozen reader scores, assignment rules, collation and receipt verifier. It substituted a scalar policy and fixed features for the live model and editor. Each active entry contributed a known derivative of −1.5 before weighting. The test checked the global gradient after accounting for multiplicity, unequal rank loads, accumulation and zero-weight padding. Its two receipts agreed byte for byte. No Derm1M pair was assigned. Counts describe replay mechanics on archived training responses. They are not new policy outputs or evidence of improvement. Probe SHA-256 479d1877c43c10c9149461b28273db0e6ce74ba083a7484e4009549652a2172f.
+
+| Policy | Queue responses | Pairs at 4 | Pairs at 250 | Pairs at 251 | Pairs at 401 | Obs | Direct | Padding passes | Max derivative error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | 1024 | 0 | 0 | 103 | 109 | 45 | 167 | 17 | 6.39e-10 |
+| mg4_anchor_hybrid_g040 | 1024 | 0 | 0 | 103 | 109 | 45 | 167 | 17 | 1.28e-09 |
+| q9_anchor_direct_g045 | 1024 | 0 | 0 | 118 | 113 | 0 | 231 | 14 | 1.46e-09 |
+| q9_anchor_hybrid_g045 | 1024 | 0 | 0 | 118 | 113 | 56 | 175 | 15 | 1.46e-09 |
+
+We prespecify a training-only diagnostic, independent of the four primary runs. Use the archived direct finding prompts on 34 training cases per family, with 17 SkinCon, 11 Derm7pt and 6 IU-Xray cases. Preserve all 243 MedGemma and 265 Qwen assignments. Identical direct inputs can share computation, retaining their original within-case multiplicities. Average cases equally. Eligibility was determined by successful training responses from the previous study. The diagnostic does not cover diagnostic questions, unselected responses or clinical endpoints.
+
+Measure each new adapter at 250 and 600 updates and the ontology variant of CausalDDx-GRPO-only and the earlier matched-prefix T025 reference at 600. Use the same hypothetical 0.30 margin loss for every adapter, including historical controls. Compare it with the same loss plus the capped intact term. Differentiate the three views separately to measure the cited and placebo log-likelihood gradient norms across trainable LoRA coordinates. Also differentiate both combined losses directly. The primary transfer check is the first-order change in one case's intact log likelihood along the negative loss gradient averaged over the other 33 cases. We also report own-case and full-set directions, ratios between four and twenty, and the mass with zero denominator. No model update, optimizer, clipping, benchmark labels, or tuning enters this measurement. Its design digest is 8c35d6fa84b40c23750495421e5159c19f4a3b7acf2decc6be716ef65c513df5.
+
+We will check realized warmup agreement within each backbone using the paired training snapshots at updates 3, 200, 250, 251, 400 and 600. Compute the Frobenius norm of the difference between effective LoRA weight updates, aggregating squared distances over every adapted projection. Divide by the mean distance of the two updates from the same supervised initialization when that mean is nonzero. For each nonterminal snapshot, compare all 256 pending token sequences and truncation flags at the same draw positions. A queue saved at step n is sampled from step n−1 and feeds update n+1. Queues saved at 250 and 251 therefore precede any sampling from the first binding update. Identical seeds and prompt schedules alone do not establish identical model histories. These comparisons are descriptive and cannot change training or select a policy. Audit source SHA-256 a26ffaa34e6356a30d6d5b2c45596629fe05076829248834aa476dbfb0b61da7.
+
+The guard pauses at any update with sampled KL above 50. It also pauses on more than 150 malformed traces in the first 200 updates or more than 150 accumulated from the start of binding at update 251. We save additional full snapshots at 250 and 251 for transition checks. The counters and prompt order persist across resume.
+
+We register C2 arithmetic sensitivity before training. For each MedGemma adapter BF16 remains primary. A BF16 replay and a decoder promoted to FP32 after visual projection share the same request batches, edit tensors, observations and answer tokens. Six sealed controls contribute 24,306 requests per mode. The two new adapters contribute 8,102 per mode. The two sets of replay outputs must both be sealed before the secondary reference join. All contrasts use the matched 10,000 draws under seed 2027.
+
+Eight earlier intervention artifacts matched the verifier at the original revision 64e6b00262fd224d7fa7fe828ba582832288e7b9. Their verification guard digest is 5b759d0ef5f5749d744a6cab4587758e23e392aeef0418c73d9dfb4bd5f5dced.
+
+Design c49b9566fbcdc6f4bb67147fdc373f6fe6b8e50c261f4f0161a59a7b3677aac0. Training replay 50f1c32856c449285c79f049631204487f27558ce44a1b8b205c602d1118d87e. Revision 459f3393571630aebbd07b0e886caa04105ada86. Inference f1b1ab3d44d791fc0aa00268cd4d6cbb1cff2476ca23df7a8f7f52444d284113. Analysis 8951c98d25449e4ddbf09d66111699d731d01d8a9e70ba59cc530c6651639a90. Arithmetic 88197b77bdbef55a00929f94d311ef46246b9b5aca46ffcddc89b7aec5e1f507. Reciprocal interventions 69c6fae757cadbc3e3291de252c7fae13ea753785a2bd3c9f3264cce622ff0ce.
+
+| Policy | λ_cf | Prefix | Unmapped | Reader | Cache |
+| --- | --- | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | 0.02 | Hybrid | 1.0 | b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d | a4f4c6e92d4cd85249c4e7d20df69829cc3ccb4220b3db102dfc6ee90f52b604 |
+| mg4_anchor_hybrid_g040 | 0.04 | Hybrid | 1.0 | b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d | a4f4c6e92d4cd85249c4e7d20df69829cc3ccb4220b3db102dfc6ee90f52b604 |
+| q9_anchor_direct_g045 | 0.045 | Direct | 0.25 | 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f | f76a9d65ed16e63b353f1d8cbac839c42d7e40b87f0d0c9b3a1cf3b014e91f4f |
+| q9_anchor_hybrid_g045 | 0.045 | Hybrid | 0.25 | 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f | f76a9d65ed16e63b353f1d8cbac839c42d7e40b87f0d0c9b3a1cf3b014e91f4f |
+
+| Cohort | Passed | Expected skips | Log SHA-256 |
+| --- | ---: | ---: | ---: |
+| derm7pt_acl_v1 | 2150 | 0 | 13e9fcb147672cc0be00189c72176b4dba4f7780dd71987a84100cce134f6720 |
+| derm7pt_v1 | 2149 | 1 | 81995edcb89a542d8b9f4c6996414cd11e0d30e60fcdce3f15a1c8629eacb46a |
+| train_filtered_v1 | 2149 | 1 | f4210295bbf7359f4661b63611765344b6e975c7743bd7d0384762c3edbb867b |
+| original | 2149 | 1 | 2f884a9f850fb7308a68518b5ee3bf610f49767cf0a0725e2bbbd714d152f086 |
