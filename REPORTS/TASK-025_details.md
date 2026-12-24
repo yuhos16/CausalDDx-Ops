@@ -3585,3 +3585,167 @@ Training target SHA-256 eaae2a153d1492d0cc0eae2474eecdb58210b2be6cabb584dc1d2936
 | mg4_v2_hybrid_g025 | 6721f8c2045e0563d76dcf1b884733162d094b881171d26f724a4f1843d2e91e | a50d43ccc1528fa128cc22ab8734323970d2cbb9014e8ee17387d2df4e7bd955 |
 | q9_v2_direct_g045 | f5c4a3637b7e10520a8aedb6a87e6eff21a166d2bbb037729616758d49d0217d | 567f5cbc3ef68a4106e8f2a0285378281a3ad72b1ac99c3f4b631ca5a056f1da |
 | q9_v2_direct_g030 | 2a6b440b9008d3e686c99176a29218e3d43b632c2baed72971cdfc0a7c055e3c | 1f80b0835819056a0a4bfbb9c695996451684a74466268ab750895872ce7e093 |
+
+## Reconcile both prefixes and all four training endpoints · 2026-12-24T06:07:48Z
+
+All 600-step training streams matched on prompt order. The tables retain each observed answer path, including those whose opening tag and label would tokenize differently together. No clinical score enters the comparison.
+
+This is an exploratory diagnostic on signed training responses. The cutoffs below describe the observed distribution. They do not define a selection rule. At seed 2027 each policy received 19,200 prompt occurrences and 153,600 sampled completions. Each backbone has a historical matched-dose comparison of direct and observation-conditioned training. The realized answers, labels of selected citations, eligible groups and checkpoint trajectories can differ. The two v2 settings also change other training factors. The tables do not isolate an effect of the prefix on a fixed policy.
+
+### Binary finding tasks
+
+The finding tasks are Derm7pt checklist, SkinCon and IU-Xray. Focus match requires that the single chosen observation has both the concept asked about and its reference sign. A score is the exponential of the summed log probabilities of the training answer tokens after the supplied prefix, without a closing tag or normalization over alternatives. The high column requires this score to be at least 0.999 for intact, cited and control inputs. Zero means that all three stored log probabilities are zero at recorded precision. The second high count uses the separate no-gradient scoring pass with its own batching. Equal edited scores can coexist with an open hinge. The records alone cannot establish the gradient magnitude at any layer.
+
+| Policy | λ binding | Pairs | Focus match | High on all three | All logs zero | Edited logs equal | Below margin and cap | High on separate pass |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | 0.015 | 52,342 | 52,337 | 4,683/52,342 (8.947%) | 19 | 205 | 31,222 | 4,656 |
+| mg4_cfbind_obs_g015_v3 | 0.015 | 52,155 | 52,154 | 52,153/52,155 (99.996%) | 51,624 | 51,726 | 52,155 | 52,155 |
+| mg4_v2_obs_g045 | 0.045 | 51,658 | 51,657 | 51,595/51,658 (99.878%) | 49,574 | 49,866 | 51,656 | 51,585 |
+| mg4_v2_hybrid_g025 | 0.025 | 51,960 | 51,959 | 14,348/51,960 (27.614%) | 7,674 | 7,863 | 33,522 | 14,358 |
+| q9_cfbind_g045_v2 | 0.045 | 54,031 | 54,031 | 2,020/54,031 (3.739%) | 0 | 27 | 5,575 | 2,019 |
+| q9_cfbind_obs_g045_v3 | 0.045 | 53,879 | 53,879 | 10,447/53,879 (19.390%) | 0 | 31 | 19,242 | 10,460 |
+| q9_v2_direct_g045 | 0.045 | 53,930 | 53,930 | 1,607/53,930 (2.980%) | 0 | 0 | 6,026 | 1,612 |
+| q9_v2_direct_g030 | 0.03 | 54,068 | 54,068 | 956/54,068 (1.768%) | 0 | 0 | 6,351 | 943 |
+
+### All training tasks
+
+Low requires all three scores at most 0.001. The raw combined loss must be strictly below the cap and the placebo minus cited log-probability gap strictly below the margin to count as below both. A cap discrepancy means that the no-gradient and update passes disagree about exceeding the cap on the same pair. The update pass supplies the actual training loss. The signed replay reconciles that loss, the open-hinge test before the cap and the mean squared placebo shift at every optimizer step.
+
+| Policy | Pairs | Absent | Below margin | Below both | High and below both | Low | At cap | Over cap | Cap discrepancy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | 65,441 | 50,471 | 41,882 | 39,121 | 10,595 | 5,398 | 54 | 4,213 | 1,034 |
+| mg4_cfbind_obs_g015_v3 | 64,407 | 49,384 | 59,864 | 55,475 | 54,641 | 9,270 | 71 | 6,983 | 1,862 |
+| mg4_v2_obs_g045 | 106,421 | 48,642 | 93,351 | 85,054 | 78,644 | 25,146 | 229 | 11,749 | 3,706 |
+| mg4_v2_hybrid_g025 | 109,149 | 48,867 | 82,249 | 71,486 | 49,494 | 17,182 | 101 | 15,922 | 3,042 |
+| q9_cfbind_g045_v2 | 68,795 | 51,193 | 15,864 | 14,654 | 3,890 | 469 | 0 | 1,787 | 49 |
+| q9_cfbind_obs_g045_v3 | 67,352 | 50,203 | 25,753 | 24,595 | 12,261 | 5,232 | 10 | 2,539 | 202 |
+| q9_v2_direct_g045 | 115,075 | 51,752 | 38,441 | 33,370 | 3,393 | 1,960 | 0 | 6,913 | 178 |
+| q9_v2_direct_g030 | 115,989 | 51,985 | 36,161 | 31,503 | 1,259 | 996 | 0 | 6,344 | 173 |
+
+The following table decomposes the step-mean squared shift of the placebo log probability relative to the intact one. Each step has equal weight and repeated pairs keep their multiplicity. Large means an absolute change greater than 5 log-probability units. Every such pair exceeded its combined-loss cap. The repeat count additionally requires an absolute shift above 5 in the same direction on the separate pass. The two share columns refer to contributions to the squared shift. The objective itself uses a bounded Smooth L1 anchor plus a hinge.
+
+| Policy | Mean squared shift | Large | Repeated large | Share from large | Share from over-cap | Mean bounded loss |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | 0.71218 | 350 | 298 | 62.811% | 97.700% | 0.250327 |
+| mg4_cfbind_obs_g015_v3 | 15.448 | 1,567 | 1,284 | 97.022% | 99.913% | 0.381230 |
+| mg4_v2_obs_g045 | 3.1347 | 1,854 | 1,601 | 81.097% | 98.146% | 0.620728 |
+| mg4_v2_hybrid_g025 | 8.0381 | 3,087 | 2,755 | 92.460% | 99.770% | 0.421927 |
+| q9_cfbind_g045_v2 | 0.51439 | 239 | 239 | 79.374% | 97.378% | 0.102697 |
+| q9_cfbind_obs_g045_v3 | 1.095 | 486 | 468 | 86.276% | 98.803% | 0.155197 |
+| q9_v2_direct_g045 | 0.39361 | 383 | 376 | 40.904% | 94.243% | 0.191762 |
+| q9_v2_direct_g030 | 0.40553 | 416 | 412 | 48.908% | 93.970% | 0.180863 |
+
+| Policy | Steps | Pairs | Mean squared shift | Large | Over cap | Share from large | Share from over-cap |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 1–50 | 8,412 | 1.1517 | 59 | 656 | 68.575% | 97.062% |
+| mg4_v2_obs_g045 | 51–100 | 8,500 | 2.3536 | 151 | 820 | 78.297% | 98.523% |
+| mg4_v2_obs_g045 | 101–150 | 8,644 | 4.5738 | 181 | 844 | 90.660% | 99.343% |
+| mg4_v2_obs_g045 | 151–200 | 8,731 | 7.6703 | 245 | 938 | 93.432% | 99.554% |
+| mg4_v2_obs_g045 | 201–250 | 8,790 | 8.3608 | 325 | 1,186 | 91.800% | 99.380% |
+| mg4_v2_obs_g045 | 251–300 | 8,904 | 4.3638 | 305 | 1,527 | 77.993% | 98.304% |
+| mg4_v2_obs_g045 | 301–350 | 9,000 | 2.4933 | 163 | 1,436 | 62.504% | 96.520% |
+| mg4_v2_obs_g045 | 351–400 | 8,928 | 0.6952 | 33 | 793 | 28.222% | 88.615% |
+| mg4_v2_obs_g045 | 401–450 | 9,020 | 0.8747 | 72 | 768 | 44.580% | 93.017% |
+| mg4_v2_obs_g045 | 451–500 | 9,113 | 1.8051 | 96 | 880 | 69.295% | 96.742% |
+| mg4_v2_obs_g045 | 501–550 | 9,188 | 2.0584 | 156 | 944 | 70.731% | 96.996% |
+| mg4_v2_obs_g045 | 551–600 | 9,191 | 1.2159 | 68 | 957 | 51.840% | 92.495% |
+| mg4_v2_hybrid_g025 | 1–50 | 8,478 | 1.4039 | 84 | 1,316 | 62.034% | 98.169% |
+| mg4_v2_hybrid_g025 | 51–100 | 8,651 | 3.9678 | 298 | 1,637 | 77.496% | 99.395% |
+| mg4_v2_hybrid_g025 | 101–150 | 8,899 | 4.8314 | 247 | 1,267 | 87.571% | 99.506% |
+| mg4_v2_hybrid_g025 | 151–200 | 8,869 | 5.1519 | 233 | 1,228 | 88.982% | 99.647% |
+| mg4_v2_hybrid_g025 | 201–250 | 8,972 | 6.6215 | 229 | 1,192 | 93.617% | 99.738% |
+| mg4_v2_hybrid_g025 | 251–300 | 9,153 | 7.9434 | 251 | 1,266 | 92.228% | 99.791% |
+| mg4_v2_hybrid_g025 | 301–350 | 9,277 | 10.5338 | 293 | 1,393 | 94.167% | 99.856% |
+| mg4_v2_hybrid_g025 | 351–400 | 9,325 | 10.8598 | 272 | 1,261 | 95.424% | 99.821% |
+| mg4_v2_hybrid_g025 | 401–450 | 9,155 | 16.3209 | 304 | 1,208 | 97.137% | 99.902% |
+| mg4_v2_hybrid_g025 | 451–500 | 9,240 | 9.3152 | 274 | 1,237 | 93.569% | 99.831% |
+| mg4_v2_hybrid_g025 | 501–550 | 9,569 | 9.0276 | 313 | 1,507 | 91.569% | 99.856% |
+| mg4_v2_hybrid_g025 | 551–600 | 9,561 | 10.4795 | 289 | 1,410 | 93.316% | 99.844% |
+| q9_v2_direct_g045 | 1–50 | 8,940 | 0.1604 | 3 | 508 | 9.327% | 87.030% |
+| q9_v2_direct_g045 | 51–100 | 9,183 | 0.2900 | 20 | 617 | 29.883% | 91.760% |
+| q9_v2_direct_g045 | 101–150 | 9,438 | 0.3369 | 16 | 787 | 21.434% | 90.727% |
+| q9_v2_direct_g045 | 151–200 | 9,323 | 0.4126 | 30 | 681 | 34.899% | 94.581% |
+| q9_v2_direct_g045 | 201–250 | 9,512 | 0.2973 | 13 | 622 | 18.689% | 90.857% |
+| q9_v2_direct_g045 | 251–300 | 9,539 | 0.2507 | 14 | 483 | 17.966% | 91.853% |
+| q9_v2_direct_g045 | 301–350 | 9,742 | 0.3854 | 31 | 522 | 35.812% | 93.873% |
+| q9_v2_direct_g045 | 351–400 | 9,827 | 0.5016 | 47 | 516 | 53.059% | 95.423% |
+| q9_v2_direct_g045 | 401–450 | 9,779 | 0.7122 | 73 | 603 | 66.533% | 97.276% |
+| q9_v2_direct_g045 | 451–500 | 10,010 | 0.5393 | 59 | 612 | 47.700% | 96.221% |
+| q9_v2_direct_g045 | 501–550 | 9,846 | 0.3959 | 33 | 464 | 39.578% | 94.823% |
+| q9_v2_direct_g045 | 551–600 | 9,936 | 0.4409 | 44 | 498 | 50.261% | 95.657% |
+| q9_v2_direct_g030 | 1–50 | 8,947 | 0.1712 | 1 | 717 | 2.716% | 81.479% |
+| q9_v2_direct_g030 | 51–100 | 9,222 | 0.2070 | 7 | 608 | 18.253% | 83.503% |
+| q9_v2_direct_g030 | 101–150 | 9,467 | 0.1527 | 5 | 477 | 9.711% | 82.258% |
+| q9_v2_direct_g030 | 151–200 | 9,467 | 0.2824 | 15 | 531 | 24.315% | 91.262% |
+| q9_v2_direct_g030 | 201–250 | 9,615 | 0.4751 | 39 | 611 | 45.425% | 93.799% |
+| q9_v2_direct_g030 | 251–300 | 9,639 | 0.3672 | 33 | 428 | 51.840% | 94.266% |
+| q9_v2_direct_g030 | 301–350 | 9,827 | 0.3917 | 31 | 511 | 49.421% | 94.236% |
+| q9_v2_direct_g030 | 351–400 | 9,932 | 0.4626 | 51 | 488 | 54.487% | 95.204% |
+| q9_v2_direct_g030 | 401–450 | 9,871 | 0.8297 | 78 | 551 | 69.895% | 97.431% |
+| q9_v2_direct_g030 | 451–500 | 10,048 | 0.5696 | 60 | 538 | 54.634% | 96.438% |
+| q9_v2_direct_g030 | 501–550 | 9,911 | 0.4331 | 44 | 422 | 47.888% | 95.536% |
+| q9_v2_direct_g030 | 551–600 | 10,043 | 0.5241 | 52 | 462 | 57.969% | 96.263% |
+
+### Tokenization at the training answer boundary
+
+The legacy arms encode the opening tag and label separately. The three amended arms use the joint path. In these tables a changed boundary counts the difference between these two encodings, even where the training run already used the corrected path. For the conditioning marker with and without its leading newline the equality test gave identical results. A boundary change denotes different token IDs when encoding the two strings jointly. This distinction can affect the scored answer path. It does not demonstrate an error in the decoded text or a change in a first-answer label. The prespecified C2 likelihood calculation already tokenizes complete canonical strings jointly.
+
+| Policy | Derm1M choice occurrences | Changed boundary | Occurrences paired | Choice pairs | Choice pairs changed | All pairs changed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | 3,600 | 0 | 0 | 0 | 0 | 0/65,441 (0.000%) |
+| mg4_cfbind_obs_g015_v3 | 3,600 | 0 | 0 | 0 | 0 | 0/64,407 (0.000%) |
+| mg4_v2_obs_g045 | 3,600 | 0 | 3,494 | 22,195 | 0 | 0/106,421 (0.000%) |
+| mg4_v2_hybrid_g025 | 3,600 | 0 | 3,475 | 23,026 | 0 | 0/109,149 (0.000%) |
+| q9_cfbind_g045_v2 | 3,600 | 3,600 | 0 | 0 | 0 | 0/68,795 (0.000%) |
+| q9_cfbind_obs_g045_v3 | 3,600 | 3,600 | 0 | 0 | 0 | 0/67,352 (0.000%) |
+| q9_v2_direct_g045 | 3,600 | 3,600 | 3,463 | 22,238 | 22,238 | 26,775/115,075 (23.267%) |
+| q9_v2_direct_g030 | 3,600 | 3,600 | 3,460 | 22,334 | 22,334 | 26,991/115,989 (23.270%) |
+
+| Policy | Source and format | Pairs | Absent | High | All logs zero | Low | Below both | Over cap | Boundary change | Share of squared shift |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | Derm7pt/disease | 13,099 | 10,619 | 5,912 | 4,682 | 5,398 | 7,899 | 3,709 | 0 | 92.945% |
+| mg4_cfbind_g015_v2 | Derm7pt/finding | 15,595 | 13,274 | 464 | 0 | 0 | 12,436 | 97 | 0 | 0.457% |
+| mg4_cfbind_g015_v2 | SkinCon/finding | 27,323 | 18,370 | 3,832 | 3 | 0 | 17,729 | 324 | 0 | 4.458% |
+| mg4_cfbind_g015_v2 | IU-Xray/finding | 9,424 | 8,208 | 387 | 16 | 0 | 1,057 | 83 | 0 | 2.141% |
+| mg4_cfbind_obs_g015_v3 | Derm7pt/disease | 12,252 | 9,826 | 2,488 | 2,017 | 9,270 | 3,320 | 6,983 | 0 | 100.000% |
+| mg4_cfbind_obs_g015_v3 | Derm7pt/finding | 15,507 | 13,105 | 15,505 | 15,303 | 0 | 15,507 | 0 | 0 | 0.000% |
+| mg4_cfbind_obs_g015_v3 | SkinCon/finding | 27,232 | 18,250 | 27,232 | 26,937 | 0 | 27,232 | 0 | 0 | 0.000% |
+| mg4_cfbind_obs_g015_v3 | IU-Xray/finding | 9,416 | 8,203 | 9,416 | 9,384 | 0 | 9,416 | 0 | 0 | 0.000% |
+| mg4_v2_obs_g045 | Derm1M/disease | 2,268 | 0 | 10 | 0 | 2,129 | 352 | 1,434 | 0 | 7.124% |
+| mg4_v2_obs_g045 | Derm1M/choice | 22,195 | 0 | 9,635 | 6,897 | 11,084 | 13,038 | 4,061 | 0 | 70.191% |
+| mg4_v2_obs_g045 | Derm1M/risk | 19,594 | 0 | 15,316 | 14,620 | 3,438 | 16,317 | 2,310 | 0 | 8.382% |
+| mg4_v2_obs_g045 | Derm7pt/disease | 10,706 | 9,238 | 2,088 | 1,907 | 8,495 | 3,691 | 3,942 | 0 | 14.295% |
+| mg4_v2_obs_g045 | Derm7pt/finding | 15,240 | 13,093 | 15,223 | 14,633 | 0 | 15,240 | 0 | 0 | 0.000% |
+| mg4_v2_obs_g045 | SkinCon/finding | 27,025 | 18,109 | 26,981 | 25,849 | 0 | 27,023 | 2 | 0 | 0.008% |
+| mg4_v2_obs_g045 | IU-Xray/finding | 9,393 | 8,202 | 9,391 | 9,092 | 0 | 9,393 | 0 | 0 | 0.000% |
+| mg4_v2_hybrid_g025 | Derm1M/disease | 2,460 | 0 | 13 | 1 | 2,264 | 192 | 1,938 | 0 | 3.629% |
+| mg4_v2_hybrid_g025 | Derm1M/choice | 23,026 | 0 | 19,002 | 17,917 | 1,925 | 19,477 | 2,985 | 0 | 73.318% |
+| mg4_v2_hybrid_g025 | Derm1M/risk | 20,267 | 0 | 14,084 | 13,090 | 4,005 | 15,256 | 3,863 | 0 | 5.176% |
+| mg4_v2_hybrid_g025 | Derm7pt/disease | 11,436 | 9,350 | 2,047 | 1,936 | 8,981 | 3,039 | 6,295 | 0 | 11.603% |
+| mg4_v2_hybrid_g025 | Derm7pt/finding | 15,372 | 13,039 | 1,979 | 213 | 0 | 13,034 | 141 | 0 | 0.026% |
+| mg4_v2_hybrid_g025 | SkinCon/finding | 27,175 | 18,274 | 11,472 | 6,726 | 6 | 19,370 | 559 | 0 | 3.434% |
+| mg4_v2_hybrid_g025 | IU-Xray/finding | 9,413 | 8,204 | 897 | 735 | 1 | 1,118 | 141 | 0 | 2.815% |
+| q9_cfbind_g045_v2 | Derm7pt/disease | 14,764 | 10,505 | 1,870 | 0 | 469 | 9,079 | 1,315 | 0 | 76.336% |
+| q9_cfbind_g045_v2 | Derm7pt/finding | 16,858 | 13,937 | 0 | 0 | 0 | 1,332 | 79 | 0 | 1.052% |
+| q9_cfbind_g045_v2 | SkinCon/finding | 27,661 | 18,531 | 1,414 | 0 | 0 | 3,045 | 283 | 0 | 6.378% |
+| q9_cfbind_g045_v2 | IU-Xray/finding | 9,512 | 8,220 | 606 | 0 | 0 | 1,198 | 110 | 0 | 16.235% |
+| q9_cfbind_obs_g045_v3 | Derm7pt/disease | 13,473 | 9,464 | 1,814 | 936 | 5,232 | 5,353 | 2,523 | 0 | 99.807% |
+| q9_cfbind_obs_g045_v3 | Derm7pt/finding | 16,712 | 14,019 | 3,041 | 0 | 0 | 5,498 | 0 | 0 | 0.046% |
+| q9_cfbind_obs_g045_v3 | SkinCon/finding | 27,658 | 18,497 | 5,922 | 0 | 0 | 10,413 | 9 | 0 | 0.107% |
+| q9_cfbind_obs_g045_v3 | IU-Xray/finding | 9,509 | 8,223 | 1,484 | 0 | 0 | 3,331 | 7 | 0 | 0.041% |
+| q9_v2_direct_g045 | Derm1M/disease | 3,018 | 0 | 0 | 0 | 242 | 480 | 1,129 | 523 | 13.404% |
+| q9_v2_direct_g045 | Derm1M/choice | 22,238 | 0 | 943 | 0 | 511 | 10,500 | 1,505 | 22,238 | 16.128% |
+| q9_v2_direct_g045 | Derm1M/risk | 20,331 | 0 | 5 | 0 | 1,072 | 6,731 | 2,097 | 4,014 | 39.943% |
+| q9_v2_direct_g045 | Derm7pt/disease | 15,558 | 11,145 | 838 | 0 | 135 | 9,633 | 1,655 | 0 | 19.194% |
+| q9_v2_direct_g045 | Derm7pt/finding | 16,809 | 13,922 | 0 | 0 | 0 | 1,564 | 121 | 0 | 1.017% |
+| q9_v2_direct_g045 | SkinCon/finding | 27,607 | 18,465 | 1,255 | 0 | 0 | 3,246 | 301 | 0 | 4.402% |
+| q9_v2_direct_g045 | IU-Xray/finding | 9,514 | 8,220 | 352 | 0 | 0 | 1,216 | 105 | 0 | 5.912% |
+| q9_v2_direct_g030 | Derm1M/disease | 3,154 | 0 | 0 | 0 | 295 | 556 | 1,085 | 554 | 12.032% |
+| q9_v2_direct_g030 | Derm1M/choice | 22,334 | 0 | 0 | 0 | 83 | 8,106 | 1,338 | 22,334 | 11.836% |
+| q9_v2_direct_g030 | Derm1M/risk | 20,576 | 0 | 4 | 0 | 390 | 6,289 | 1,900 | 4,103 | 24.580% |
+| q9_v2_direct_g030 | Derm7pt/disease | 15,857 | 11,297 | 299 | 0 | 228 | 10,201 | 1,518 | 0 | 42.922% |
+| q9_v2_direct_g030 | Derm7pt/finding | 16,889 | 13,969 | 0 | 0 | 0 | 1,719 | 116 | 0 | 0.913% |
+| q9_v2_direct_g030 | SkinCon/finding | 27,658 | 18,494 | 828 | 0 | 0 | 3,416 | 281 | 0 | 3.421% |
+| q9_v2_direct_g030 | IU-Xray/finding | 9,521 | 8,225 | 128 | 0 | 0 | 1,216 | 106 | 0 | 4.297% |
+
+Code dc6a7ac27ee94560ceebb93e9e1fdfe31fa687ad. Training audit f7599b98754155f6d747971dd53eb52851feb68c001452dbf7d26c1128b67fc2. Ordered prompt digest 7cc0440e3d5725424201ad3b1b83729b130766f2133329d33c7593c42debbd84. MedGemma receipt 280c722afeed324a20850df71f5d8867da9fc3afda0af78f0f8ddb30b556f3b1. Qwen receipt 098deea4e474c309fe18937fcf082e847edbb627e2ce069f1b7554d24392c930. A second guarded pass reproduced both files byte for byte.

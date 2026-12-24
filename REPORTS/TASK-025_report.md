@@ -519,3 +519,7 @@ The two new policies, ontology control and Outcome control share identical quest
 ## Reconcile the four final training streams by domain and cited polarity · 2026-12-24T06:07:19Z
 
 At 600 matched updates the number of paired responses was 1.652× to 1.695× the corresponding v1 count. Derm1M provided 181,461 pairs over the four training runs. Of these, 0 cited an absent finding. The four streams reuse the same prompts. [Details](TASK-025_details.md).
+
+## Reconcile both prefixes and all four training endpoints · 2026-12-24T06:07:48Z
+
+All 600-step training streams matched on prompt order. The tables retain each observed answer path, including those whose opening tag and label would tokenize differently together. No clinical score enters the comparison. [Details](TASK-025_details.md).
