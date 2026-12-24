@@ -216,3 +216,7 @@ Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy w
 ## mg4_ddx_anchor_p125_g025 step=104 elapsed=0.549h · 2026-12-24T23:27:40Z
 
 Verified 104 optimizer updates and 26,624 sampled responses. Mean training accuracy was 75.46%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,624,215 tokens. Mean update time was 16.94 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-027_details.md).
+
+## mg4_ddx_anchor_p125_g025 step=150 elapsed=0.760h · 2026-12-24T23:40:04Z
+
+Verified 150 optimizer updates and 38,400 sampled responses. Mean training accuracy was 76.19%, with 2 invalid traces and 0 at the token limit. The ranks generated 2,348,946 tokens. Mean update time was 16.79 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-027_details.md).
