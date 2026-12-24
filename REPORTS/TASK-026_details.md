@@ -6962,3 +6962,30 @@ For diagnosis, gains count cases correct only on the left and losses count cases
 | Qwen3.5-9B | CausalDDx Hybrid 0.045 | CausalDDx Direct 0.045 | -2.09 [-4.54, +0.20] | +1.78 [+0.89, +2.72] |
 
 All 384 estimates and intervals passed. The largest discrepancy on individual bootstrap draws was 4.44e-16. The largest discrepancy in summaries was 6.49e-15. We reproduced 216 existing estimate and interval records across signed archives, including the shared controls. The second implementation used confusion counts and a direct order-statistic calculation. Plan c86652c77b62fde134b93561a331926132d2fada0c4d3d24596a5182b882305c. Result 3b86510260d0daff92a343c8f0bfdc9eca3d33a988e7967f8b87f955be2c7fad. Independent check cb27fbcf74e394c47e45b367b4c67adfb5a98e8727d73fe88ecd130426777403.
+
+## Bind the in-domain adapters and twelve sealed reference policies · 2026-12-24T22:09:34Z
+
+The four new adapters add 21,488 leading questions and 16,204 intact risk records. Twelve prior policies contribute 576 files containing 113,076 responses. Each reused file and its original metadata must match the archived seal byte for byte. Both inference suites use the same original questions, option strings, protected input order and visual editors. Only new adapters can enter the inference pool.
+
+C1 uses 2,765 Derm7pt checklist questions, 607 IU-Xray questions and the fixed 2,000-question SkinCon sample. C2 uses 395 Derm7pt, 656 DDI and 3,000 Fitzpatrick17k questions. DDI V–VI is nested. The diagnosis labels, eligible intervention subsets, and class counts enter only after the combined seal. The historical three-absence definition differs from the manipulation criteria. Every threshold is descriptive. Training and the clinical roster are frozen.
+
+SkinCon ab6f6bdee4d2ae9f54b32ffe69b181e95cc7edab4443d0b22496af2928c3bd1b. Earlier design c443d5c1269edb4eda148af1cdc3e914398d60426a71cff67969b111d36b4d3f. Earlier seal 9aaef49d33f95d10dd77effaf4cc4d0dbd052ad0a60c3939ff037e3886a539f6. Current design b791688373e97161607f4ab5522fa434fcae7d0837eeb1672a36e4d6fb9a06b0. Worker programs f1b1ab3d44d791fc0aa00268cd4d6cbb1cff2476ca23df7a8f7f52444d284113. Analysis programs 8951c98d25449e4ddbf09d66111699d731d01d8a9e70ba59cc530c6651639a90. Tested release 459f3393571630aebbd07b0e886caa04105ada86.
+
+| Policy | Checkpoint step | Adapter SHA-256 or base revision | Digest of all six archived prediction receipts |
+| --- | ---: | ---: | ---: |
+| MedGemma Zero-shot | 0 | 290cda5eeccbee130f987c4ad74a59ae6f196408 | 551cb699c6561051224bd2c362d666c27b264a7700a1f65bc29ae2c5966a48db |
+| MedGemma SFT | 2643 | 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535 | 7404bb5785f8b4ce913b04e8d10660448f1169998030c304288977bc4972f5cd |
+| MedGemma Outcome-GRPO | 600 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 6fc338dcd96d75409140dd8b3bba5655ff23b2557c24c7e373aecb3f4027b25a |
+| MedGemma Occlusion | 600 | f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98 | 864226b20ce3d64dbc87c593f9c8abdef474aa3dd3af210d3703b4d6eb96b2c0 |
+| MedGemma CausalDDx-GRPO-only | 600 | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | c851f8ba45402c44342383dc2e1e28b0ccbe864a8be58272ac610bfa8729b083 |
+| MedGemma CausalDDx v1 | 600 | fddc562acd3cc2ca12a776ec9235cfd19726c861e736109f34fc4ff31ad4a18c | c99bdf3a43b06108327cc94854ddfd32aaed7f2614e6cf57f2fd4a9afdc724ad |
+| MedGemma CausalDDx in-domain hybrid 0.020 | 600 | e5f6a8b659b8325bc11683ad38ab10ed2cb992e1d8b39e44afb1f1f7d455cac8 | 3563d49030002d84d8aa80bbce52d7582ed521c04d8be1b88a5aa88bf1b0ee28 |
+| MedGemma CausalDDx in-domain hybrid 0.040 | 600 | 6c6b4b3bba19f37dfef39fa7b170d4c92d80375c28e4110fba722f78bd2c8fe5 | a0caed079d0c17ceb9e2d9f5d142997c01e486b587f3292bada9393cc1555f16 |
+| Qwen Zero-shot | 0 | c202236235762e1c871ad0ccb60c8ee5ba337b9a | f5ece9fb3e03078944f999a5175a6818186d9886328225903785ff9a98aa1f46 |
+| Qwen SFT | 2643 | 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd | 1a40ef1d9fe5715ca3fd74b25acd6662c016cd26f1f66447122af2c10a9aa7a9 |
+| Qwen Outcome-GRPO | 600 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 136d1a8f87e6fe28e707ebbde5e6d8144181031fff7c4978d7a71418d92ba3fc |
+| Qwen Occlusion | 600 | 37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3 | 085c0b304f3c69c82d52c986c7a011a0b6527d51472c99e1711b206f1aa03fca |
+| Qwen CausalDDx-GRPO-only | 600 | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 6102b5905459904ea46edc40611d2d37d4a7b21c39c4109aa8c10317a544bdd0 |
+| Qwen CausalDDx v1 | 600 | b8c662b519700bce04561979bb49468d97b9b262bd7328f9d51dd7a4b4fbfe95 | 9abe58fcf3bad5730674271ef9baceb0c38567b377e5d44a282c20207101578b |
+| Qwen CausalDDx in-domain direct 0.045 | 600 | 279abcfe4821d08b5616c2c1730b2065a471b11ea203602c530920adb222ca63 | ca6879e390245363a9d219006dd88c953fb2d8791a1dbccbb58c5fbae8a07c15 |
+| Qwen CausalDDx in-domain hybrid 0.045 | 600 | e85718a41c425ffe535874444a59f0a282e9dfae39cb73385ce54ce953ba8be5 | 004c601ab44681cb66be3b0b3a4579cad0ccc65a28bff65ad9d8404187d0f64b |

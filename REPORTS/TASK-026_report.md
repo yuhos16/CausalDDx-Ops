@@ -808,3 +808,7 @@ The 12 fixed policies each returned 1,840 screened development responses. A dire
 ## Verify paired development differences across fixed policies · 2026-12-24T22:08:32Z
 
 The 10 fixed step-600 policies share the same 573 screened development cases. We verified 160 point estimates and 224 paired differences in two implementations. The analysis uses development responses only. It does not rank policies, change parameters or add clinical leaderboard rows. [Details](TASK-026_details.md).
+
+## Bind the in-domain adapters and twelve sealed reference policies · 2026-12-24T22:09:34Z
+
+The four new adapters add 21,488 leading questions and 16,204 intact risk records. Twelve prior policies contribute 576 files containing 113,076 responses. Each reused file and its original metadata must match the archived seal byte for byte. Both inference suites use the same original questions, option strings, protected input order and visual editors. Only new adapters can enter the inference pool. [Details](TASK-026_details.md).
