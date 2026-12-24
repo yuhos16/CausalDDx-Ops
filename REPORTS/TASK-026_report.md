@@ -188,3 +188,7 @@ On the first MedGemma run, the two dedicated rollout engines averaged 36.34% acr
 ## mg4_anchor_hybrid_g020 step=250 elapsed=1.188h · 2026-12-24T09:45:57Z
 
 Verified 250 optimizer updates and 64,000 sampled responses. Mean training accuracy was 76.66%, with 8 invalid traces and 0 at the token limit. The ranks generated 3,965,109 tokens. Mean update time was 16.26 seconds. Highest policy allocation was 32.90 GiB. Status RUNNING. [Details](TASK-026_details.md).
+
+## mg4_anchor_hybrid_g020 step=251 elapsed=1.194h · 2026-12-24T09:46:39Z
+
+Verified 251 optimizer updates and 64,256 sampled responses. Mean training accuracy was 76.71%, with 8 invalid traces and 0 at the token limit. The ranks generated 3,980,836 tokens. Mean update time was 16.26 seconds. Highest policy allocation was 32.90 GiB. Status RUNNING. [Details](TASK-026_details.md).
