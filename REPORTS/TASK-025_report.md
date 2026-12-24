@@ -523,3 +523,7 @@ At 600 matched updates the number of paired responses was 1.652× to 1.695× the
 ## Reconcile both prefixes and all four training endpoints · 2026-12-24T06:07:48Z
 
 All 600-step training streams matched on prompt order. The tables retain each observed answer path, including those whose opening tag and label would tokenize differently together. No clinical score enters the comparison. [Details](TASK-025_details.md).
+
+## Audit matched training stability through step 600 · 2026-12-24T06:07:54Z
+
+Through update 600, MedGemma hybrid 0.025 produced 2 malformed traces and a maximum sampled KL of 0.100545. MedGemma 0.045 produced 11 malformed traces and a maximum sampled KL of 0.556979 on the same 153,600 response slots. We report the interrupted 0.075 trajectory separately through step 329 with 1,169 malformed responses and 15 episodes. The corresponding Qwen counts were 7 at 0.045 and 7 at 0.030. [Details](TASK-025_details.md).
