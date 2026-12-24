@@ -785,3 +785,7 @@ Before the next training-only check we fix one further replay on the same image 
 ## Recheck training labels after exchanging execution devices · 2026-12-24T07:56:39Z
 
 After swapping the GPUs used by the two vLLM modes, parsed labels disagreed in 8 of 1,280 training positions, compared with 10 in the original assignment. Among 14 positions with a difference in either replay, 4 showed a difference in both. Switching devices within the same mode yielded 5 disagreements for IPC and 5 for local execution. [Details](TASK-025_details.md).
+
+## Audit seven GPU timelines through signature inference · 2026-12-24T07:58:17Z
+
+Across seven GPUs from 2026-12-23T09:39:51.000Z through the end of signature inference at 2026-12-24T07:56:54.016Z, the wall-time weighted utilization was 65.72%. The four completed training windows averaged 68.99%. The stopped arm, keepalive periods and time outside the identified jobs are separate. The overall figure includes all of them. [Details](TASK-025_details.md).

@@ -4949,3 +4949,23 @@ The next table counts differing parsed labels. Columns for the same GPU compare 
 | Qwen3.5-9B | SFT repeat | 192 | 2 | 1 | 0 | 3 | 1 | 2 | 2 | 1 |
 
 Every comparison preserves draw position and pass number. Shared invalid answers count as equal labels. A valid switch requires two distinct valid labels. This is one device exchange, with repeated inputs and time confounded with assignment. The diagnostic measures observed reproducibility on training prompts. It cannot establish a transport effect on accuracy. The study retains every original first answer and the original endpoint definitions. The second analysis pass matched the complete result. SHA-256 e658a434216f5e16305c65de086fd69e625d971cff35662f1a4b72f0127c5566.
+
+## Audit seven GPU timelines through signature inference · 2026-12-24T07:58:17Z
+
+Across seven GPUs from 2026-12-23T09:39:51.000Z through the end of signature inference at 2026-12-24T07:56:54.016Z, the wall-time weighted utilization was 65.72%. The four completed training windows averaged 68.99%. The stopped arm, keepalive periods and time outside the identified jobs are separate. The overall figure includes all of them.
+
+| Window | Wall hours | Mean utilization % | Observed % | Zero readings by time % | Utilization integral in GPU-hours |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Training | 16.0337 | 68.986 | 100.000 | 24.760 | 77.4272 |
+| Clinical | 1.7232 | 53.194 | 100.000 | 37.879 | 6.4164 |
+| Stopped | 2.3575 | 64.983 | 100.000 | 26.829 | 10.7240 |
+| Interventions | 0.4559 | 43.673 | 100.000 | 43.394 | 1.3938 |
+| First signature pass | 0.4703 | 62.700 | 100.000 | 20.295 | 2.0642 |
+| Signature restart | 0.7861 | 58.025 | 100.000 | 36.207 | 3.1929 |
+| Keepalive | 0.3008 | 61.650 | 100.000 | 5.592 | 1.2981 |
+| Other | 0.1567 | 0.545 | 100.000 | 99.106 | 0.0060 |
+| All | 22.2842 | 65.724 | 100.000 | 26.948 | 102.5226 |
+
+The first signature pass covers C2 completion and the 16 C1 registration failures. The restart window, when listed, includes C2 validation and resumed C1 decoding. Both the failed work and any gap between attempts remain in the total. Each guarded window includes initialization and shutdown. Overlapping auxiliary work contributes to measured utilization within that window. Guard times do not isolate kernels by process. Keepalive uses recorded worker launch and release times, including startup. Other covers transitions and computation outside these windows. The utilization integral sums the observed fractions across devices and time. It does not measure useful FLOPs. A zero reading refers to that sampling interval.
+
+The one-second GPU series is supplemented from the ten-second series only for gaps above three seconds. Gaps over 30 seconds after merging contribute no measured time. The source files retain 2 out-of-range readings, excluded before aggregation. The second pass matched the complete receipt. SHA-256 6f075b91d0e3659db47f1a60710737029080a772510e578f9ad4fb86c137c055. Raw one-second input 13db966adfc5b19f363a085aca4772f0fe5b0347a56c3ff6f744e3c0a89c9521. Raw ten-second input ea42e6160fa3fc7224ea09e5cf2cede3f90bebb1df991e4b750961cce0b56d4e. Keepalive log aa60fdd0edf55a63c1c1ae7fb5948c4424ff90e6aeed27196a6f456ebd5ff076.
