@@ -16,7 +16,7 @@ CausalDDx-GRPO-only (full outcome + finding-mediated process RL without counterf
 | CausalDDx T025 hybrid (0.25, 0.025) | 53.52 | 46.53 | 63.03 | 52.05 | 58.88 | 41.67 | 73.73 | 60.73 | 43.19 |
 | CausalDDx-GRPO-only (original) (0.25, 0) | 57.14 | 50.50 | 63.09 | 60.82 | 58.45 | 45.83 | 78.07 | 70.60 | 44.17 |
 | CausalDDx T026 anchored hybrid (0.25, 0.020) | 55.20 | 49.50 | 64.20 | 54.39 | 56.39 | 35.42 | 75.40 | 63.93 | 44.03 |
-| CausalDDx T026 anchored hybrid (0.25, 0.040) | — | — | — | — | — | — | — | — | — |
+| CausalDDx T026 anchored hybrid (0.25, 0.040) | 50.77 | 51.49 | 63.98 | 54.97 | 56.39 | 35.42 | 76.00 | 64.93 | 44.58 |
 
 | Policy (λ_proc, λ_cf) | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ CausalDDx-GRPO-only (full outcome + finding-mediated process RL without counterf
 | CausalDDx T025 hybrid (0.25, 0.025) | 51.74 | 91.67 | 58.67 | 93.24 | 62.39 | 92.69 | 23.51 | 95.23 | 85.42 | 99.28 |
 | CausalDDx-GRPO-only (original) (0.25, 0) | 47.74 | 94.63 | 57.38 | 92.91 | 64.06 | 93.37 | 15.56 | 91.25 | 83.87 | 99.46 |
 | CausalDDx T026 anchored hybrid (0.25, 0.020) | 48.33 | 94.34 | 54.48 | 91.78 | 63.25 | 92.99 | 11.70 | 87.39 | 82.98 | 99.28 |
-| CausalDDx T026 anchored hybrid (0.25, 0.040) | — | — | — | — | — | — | — | — | — | — |
+| CausalDDx T026 anchored hybrid (0.25, 0.040) | 52.15 | 92.26 | 51.67 | 90.60 | 63.16 | 92.97 | 9.52 | 82.06 | 83.87 | 99.46 |
 
 | Policy (λ_proc, λ_cf) | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -46,25 +46,25 @@ CausalDDx-GRPO-only (full outcome + finding-mediated process RL without counterf
 
 | Endpoint | Hybrid 0.020 − CausalDDx-GRPO-only (ontology) | Hybrid 0.020 − Outcome-GRPO | Hybrid 0.020 − CausalDDx-GRPO-only (original) | Hybrid 0.040 − CausalDDx-GRPO-only (ontology) | Hybrid 0.040 − Outcome-GRPO | Hybrid 0.040 − CausalDDx-GRPO-only (original) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Derm7pt BAcc | -2.85 | -0.42 | -1.93 | — | — | — |
-| Derm7pt Mal. Sens. | -4.95 | -2.97 | -0.99 | — | — | — |
-| DDI BAcc | +3.01 | +2.23 | +1.11 | — | — | — |
-| DDI Mal. Sens. | -0.58 | +1.17 | -6.43 | — | — | — |
-| DDI V–VI BAcc | +2.20 | +1.47 | -2.06 | — | — | — |
-| DDI V–VI Mal. Sens. | +0.00 | -2.08 | -10.42 | — | — | — |
-| Fitzpatrick17k BAcc | -1.27 | -1.37 | -2.67 | — | — | — |
-| Fitzpatrick17k Mal. Sens. | -3.67 | -2.53 | -6.67 | — | — | — |
-| Checklist Pos. F1 | -5.20 | -5.93 | +0.58 | — | — | — |
-| Checklist Neg. Spec. | +1.69 | +3.15 | -0.29 | — | — | — |
-| SkinCon all Pos. F1 | +4.66 | -5.49 | -2.90 | — | — | — |
-| SkinCon all Neg. Spec. | +1.94 | -1.78 | -1.14 | — | — | — |
-| SkinCon seen Pos. F1 | -0.05 | +0.32 | -0.81 | — | — | — |
-| SkinCon seen Neg. Spec. | -0.13 | +0.29 | -0.38 | — | — | — |
-| SkinCon unseen Pos. F1 | +2.98 | -14.15 | -3.87 | — | — | — |
-| SkinCon unseen Neg. Spec. | +9.42 | -9.26 | -3.87 | — | — | — |
-| IU-Xray Pos. F1 | -0.89 | -0.35 | -0.89 | — | — | — |
-| IU-Xray Neg. Spec. | -0.18 | +0.18 | -0.18 | — | — | — |
-| MedThinkVQA Acc | -0.28 | -0.28 | -0.14 | — | — | — |
+| Derm7pt BAcc | -2.85 | -0.42 | -1.93 | -7.28 | -4.86 | -6.37 |
+| Derm7pt Mal. Sens. | -4.95 | -2.97 | -0.99 | -2.97 | -0.99 | +0.99 |
+| DDI BAcc | +3.01 | +2.23 | +1.11 | +2.78 | +2.01 | +0.89 |
+| DDI Mal. Sens. | -0.58 | +1.17 | -6.43 | +0.00 | +1.75 | -5.85 |
+| DDI V–VI BAcc | +2.20 | +1.47 | -2.06 | +2.20 | +1.47 | -2.06 |
+| DDI V–VI Mal. Sens. | +0.00 | -2.08 | -10.42 | +0.00 | -2.08 | -10.42 |
+| Fitzpatrick17k BAcc | -1.27 | -1.37 | -2.67 | -0.67 | -0.77 | -2.07 |
+| Fitzpatrick17k Mal. Sens. | -3.67 | -2.53 | -6.67 | -2.67 | -1.53 | -5.67 |
+| Checklist Pos. F1 | -5.20 | -5.93 | +0.58 | -1.38 | -2.11 | +4.41 |
+| Checklist Neg. Spec. | +1.69 | +3.15 | -0.29 | -0.39 | +1.06 | -2.37 |
+| SkinCon all Pos. F1 | +4.66 | -5.49 | -2.90 | +1.85 | -8.30 | -5.71 |
+| SkinCon all Neg. Spec. | +1.94 | -1.78 | -1.14 | +0.77 | -2.95 | -2.31 |
+| SkinCon seen Pos. F1 | -0.05 | +0.32 | -0.81 | -0.14 | +0.23 | -0.90 |
+| SkinCon seen Neg. Spec. | -0.13 | +0.29 | -0.38 | -0.15 | +0.27 | -0.41 |
+| SkinCon unseen Pos. F1 | +2.98 | -14.15 | -3.87 | +0.80 | -16.33 | -6.04 |
+| SkinCon unseen Neg. Spec. | +9.42 | -9.26 | -3.87 | +4.09 | -14.59 | -9.19 |
+| IU-Xray Pos. F1 | -0.89 | -0.35 | -0.89 | +0.00 | +0.54 | +0.00 |
+| IU-Xray Neg. Spec. | -0.18 | +0.18 | -0.18 | +0.00 | +0.36 | +0.00 |
+| MedThinkVQA Acc | -0.28 | -0.28 | -0.14 | +0.28 | +0.28 | +0.42 |
 
 ### Qwen3.5-9B
 
@@ -356,3 +356,7 @@ The 70-hour guard registered q9_anchor_direct_g045 at 2026-12-24T15:03:52.411177
 ## Check counterfactual training edits at two diagnosis mentions on mg4 · 2026-12-24T15:04:20Z
 
 This exploratory check reuses the original training image tokens, signed assignments and frozen editor. All three image conditions within a row share exactly the same language input. The first occurrence and the final answer preserve their sampled text. The two constructed alternatives restrict the context to the answer tag or the sampled observations and the answer tag. The label is the emitted correct diagnosis. No model update or policy selection used these results. [Details](TASK-026_details.md).
+
+## Pair clinical outcomes for mg4_anchor_hybrid_g040 · 2026-12-24T15:04:36Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 721f284dee395149b4ce3ffbc85fd710bcaeef634e2e305b1bd50abb9d16354e. [Details](TASK-026_details.md).
