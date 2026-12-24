@@ -5626,3 +5626,58 @@ The two new policies, ontology control and Outcome control share identical quest
 | --- | --- |
 | assignments.json | 246ae66b8a2a7f52894918ec897d64ce94781b302cd68ce4f70895f8fb25fe18 |
 | design.json | 9de0f6ea5b9541a3140f32ad15adc0cddee15f909565cabbb7ddfde6900a1019 |
+
+## Verify training utilization for four matched runs · 2026-12-24T21:39:19Z
+
+We isolated 4 training windows on seven devices. Logged wall-clock throughput ranged from 15.42 to 15.76 sampled responses per second across the four runs. Clinical and signature inference, compilation before the first update, and preemptible checks outside training are excluded from these windows.
+
+The windows run from the first completed update to the indicated checkpoint. Times are from the UTC training log with one-second resolution. They include checkpoint overhead between updates. Mean step time and the wait fraction use the finer monotonic step timers. The post-update interval includes CPU handling and distributed synchronization and cannot isolate queue latency by itself. Generation and policy computations overlap. The number of sampled responses per second divides the number of updates in each window times 256 by wall-clock seconds.
+
+| Run | Updates | Mean step s | Mean post-update ms | P95 ms | Max ms | Post-update share | Responses/s | Min rollout free GiB | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | 599 | 16.330 | 4285.30 | 10642.00 | 12011.31 | 26.2423% | 15.631 | 8.61 | 32.91 |
+| mg4_anchor_hybrid_g040 | 599 | 16.206 | 4218.78 | 10566.73 | 12689.04 | 26.0324% | 15.755 | 8.61 | 33.91 |
+| q9_anchor_direct_g045 | 599 | 16.410 | 5354.26 | 11320.36 | 12705.50 | 32.6276% | 15.581 | 3.37 | 42.23 |
+| q9_anchor_hybrid_g045 | 599 | 16.583 | 4655.40 | 11368.57 | 30834.10 | 28.0725% | 15.418 | 3.37 | 42.60 |
+
+| Run | First completion | End | Wall s | Least observed s per card | Gaps over 30 s across cards | Mean GPU % |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | 2026-12-24T08:37:42.000Z | 2026-12-24T11:21:12.000Z | 9810.0 | 9809.27 | 0 | 68.74 |
+| mg4_anchor_hybrid_g040 | 2026-12-24T11:52:20.000Z | 2026-12-24T14:34:33.000Z | 9733.0 | 9732.16 | 0 | 68.67 |
+| q9_anchor_direct_g045 | 2026-12-24T15:07:51.000Z | 2026-12-24T17:51:53.000Z | 9842.0 | 9840.71 | 0 | 74.41 |
+| q9_anchor_hybrid_g045 | 2026-12-24T18:22:08.000Z | 2026-12-24T21:07:54.000Z | 9946.0 | 9945.12 | 0 | 74.78 |
+
+Utilization and memory means are time weighted. A second 10-second sampler fills only intervals above three seconds in the one-second series. Intervals still longer than thirty seconds are excluded. The independent 10-second mean is also shown. GPU 2 serves two logical queues sequentially with a single resident engine. These observations describe this seven-device execution. They cannot establish identical throughput or numerical trajectories on eight devices.
+
+| Run | GPU | Assignment | GPU % | 10 s series % | Memory % | Peak memory % | Largest gap s | Extra samples |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | 0 | Rollout 0 | 35.399 | 34.442 | 80.784 | 80.7957 | 1.359 | 0 |
+| mg4_anchor_hybrid_g020 | 1 | Rollout 1 | 36.189 | 36.099 | 80.772 | 80.7957 | 1.259 | 0 |
+| mg4_anchor_hybrid_g020 | 2 | Rollout 2 and 3 | 73.377 | 73.341 | 80.657 | 80.6573 | 1.359 | 0 |
+| mg4_anchor_hybrid_g020 | 3 | Policy 0 | 89.304 | 89.991 | 72.504 | 73.1909 | 1.36 | 0 |
+| mg4_anchor_hybrid_g020 | 4 | Policy 1 | 89.474 | 90.299 | 71.455 | 72.4339 | 1.36 | 0 |
+| mg4_anchor_hybrid_g020 | 5 | Policy 2 | 82.662 | 83.561 | 71.331 | 72.5153 | 1.36 | 0 |
+| mg4_anchor_hybrid_g020 | 6 | Policy 3 | 74.752 | 75.479 | 71.496 | 72.5153 | 1.359 | 0 |
+| mg4_anchor_hybrid_g040 | 0 | Rollout 0 | 35.064 | 35.287 | 80.784 | 80.7957 | 1.349 | 0 |
+| mg4_anchor_hybrid_g040 | 1 | Rollout 1 | 35.996 | 36.637 | 80.772 | 80.7957 | 1.3 | 0 |
+| mg4_anchor_hybrid_g040 | 2 | Rollout 2 and 3 | 73.288 | 73.577 | 80.656 | 80.6573 | 1.3 | 0 |
+| mg4_anchor_hybrid_g040 | 3 | Policy 0 | 89.229 | 88.727 | 72.475 | 73.1909 | 1.2 | 0 |
+| mg4_anchor_hybrid_g040 | 4 | Policy 1 | 89.371 | 88.889 | 72.739 | 74.591 | 1.2 | 0 |
+| mg4_anchor_hybrid_g040 | 5 | Policy 2 | 72.232 | 70.976 | 71.301 | 71.9862 | 1.262 | 0 |
+| mg4_anchor_hybrid_g040 | 6 | Policy 3 | 85.512 | 84.705 | 71.164 | 71.9862 | 1.262 | 0 |
+| q9_anchor_direct_g045 | 0 | Rollout 0 | 44.243 | 44.012 | 91.704 | 91.7074 | 1.198 | 0 |
+| q9_anchor_direct_g045 | 1 | Rollout 1 | 45.262 | 45.686 | 91.658 | 91.6585 | 1.11 | 0 |
+| q9_anchor_direct_g045 | 2 | Rollout 2 and 3 | 91.773 | 91.854 | 91.61 | 91.6138 | 1.108 | 0 |
+| q9_anchor_direct_g045 | 3 | Policy 0 | 91.237 | 91.395 | 92.442 | 92.5315 | 1.153 | 0 |
+| q9_anchor_direct_g045 | 4 | Policy 1 | 92.095 | 91.875 | 91.703 | 91.7379 | 1.155 | 0 |
+| q9_anchor_direct_g045 | 5 | Policy 2 | 68.883 | 69.225 | 91.758 | 91.86 | 1.193 | 0 |
+| q9_anchor_direct_g045 | 6 | Policy 3 | 87.353 | 87.154 | 91.75 | 91.8193 | 1.193 | 0 |
+| q9_anchor_hybrid_g045 | 0 | Rollout 0 | 43.893 | 44.693 | 91.704 | 91.7074 | 18.485 | 1 |
+| q9_anchor_hybrid_g045 | 1 | Rollout 1 | 45.134 | 46.444 | 91.658 | 91.6748 | 24.484 | 0 |
+| q9_anchor_hybrid_g045 | 2 | Rollout 2 and 3 | 90.664 | 90.762 | 91.609 | 91.6138 | 24.484 | 0 |
+| q9_anchor_hybrid_g045 | 3 | Policy 0 | 91.179 | 90.494 | 92.575 | 93.2641 | 24.484 | 0 |
+| q9_anchor_hybrid_g045 | 4 | Policy 1 | 91.919 | 91.512 | 91.705 | 91.7379 | 24.483 | 0 |
+| q9_anchor_hybrid_g045 | 5 | Policy 2 | 84.591 | 83.758 | 91.759 | 91.86 | 24.483 | 0 |
+| q9_anchor_hybrid_g045 | 6 | Policy 3 | 76.056 | 75.469 | 91.806 | 92.5519 | 24.483 | 0 |
+
+Summary 147f8442f65ccf4d4d1f9b0d62eb250df1d3045146a2b395d746c0711597d06f. Source-window digests for the one-second and ten-second logs are a8d4d0d14ac6e1059bdeb5a97ad2948fa6f9e78cdbb621eab4c6c957206b26b0 and 29e4491fb6652e994269d5368c11fe582c327a1e3e32b38652c7148dfbca883d. A second guarded computation independently reread both streams and matched the summary byte for byte.

@@ -588,3 +588,7 @@ Compare each of the four in-domain policies with Outcome-GRPO and CausalDDx-GRPO
 ## Bind eight policies to the first structured diagnosis responses · 2026-12-24T21:38:30Z
 
 The two new policies, ontology control and Outcome control share identical questions within each family. The frozen extraction covers 3,160 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-026_details.md).
+
+## Verify training utilization for four matched runs · 2026-12-24T21:39:19Z
+
+We isolated 4 training windows on seven devices. Logged wall-clock throughput ranged from 15.42 to 15.76 sampled responses per second across the four runs. Clinical and signature inference, compilation before the first update, and preemptible checks outside training are excluded from these windows. [Details](TASK-026_details.md).
