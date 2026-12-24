@@ -2865,3 +2865,23 @@ The effective coefficient at update 251 was 0.045. The first 250 updates had zer
 | Derm7pt | 64 |
 | SkinCon | 48 |
 | IU-Xray | 16 |
+
+## Check the queued first-mention implementation on archived training queues · 2026-12-24T16:24:18Z
+
+We tested the queued TASK-027 implementation in an isolated worktree. TASK-026 retains priority through both Qwen clinical evaluations, reciprocal interventions, C1, C2 and the arithmetic check. Its active revision 459f3393571630aebbd07b0e886caa04105ada86 is unchanged. The new training jobs have not started. The seven-card configuration and zero paid API spend remain in force.
+
+On the archived TASK-025 training queues at steps 3, 200 and 400, a decode-only tokenizer placed the first literal gold diagnosis inside the sampled differential. An independent exhaustive prefix scan verified the token cuts. Correct responses with usable evidence enter this check before placebo assignment. The per-token gradient check uses sampled log scores with synthetic offsets for the two edits. All token derivatives outside the scored span were zero.
+
+| Queued run | Responses | Diagnoses | Correct with evidence | Aligned | Fallback | Max gradient error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_ddx_anchor_p125_g025 | 768 | 96 | 68 | 68 | 0 | 3.47e-18 |
+| q9_ddx_anchor_p250_g045 | 768 | 96 | 81 | 81 | 0 | 0 |
+
+Four CPU ranks replayed the same step-200 queues on both sides of each planned transition. The scalar policy and fixed features exercised collation, multiplicity, loss scaling, padding and the receipt verifier. Both pre-binding indices had zero visual pairs. The following counts pool the simulated first active step and step 401. These are implementation checks on earlier training outputs. They neither estimate the new policies' performance nor establish an effect on any clinical endpoint.
+
+| Queued run | Warmup | First active | Responses | First diagnosis | Fallback | Binary direct | Derm1M | Max gradient error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_ddx_anchor_p125_g025 | 150 | 151 | 1024 | 45 | 0 | 167 | 0 | 5.37e-10 |
+| q9_ddx_anchor_p250_g045 | 200 | 201 | 1024 | 56 | 0 | 175 | 0 | 1.46e-09 |
+
+All 2,199 ACL tests passed. The other three cohorts passed 2,198 tests each with one expected skip. The screened development projection matched all 1,840 prompts. A temporary registration fixture exercised the launch protocol without writing to either repository. We will verify the live predecessor state before registration. The candidate retains all previous tests. Candidate 2ace519e3baafec10ae1b9ead65ab99f0780e970. Sampled replay 54102a3005e83e24d41960cb9f46e5eeca867b41b4ef7e37d6debcdd0e7f4414. Distributed probe 1b6ebc2741beb44776d4824e4c382e31689dbcb7472bd80e13296e4d5e0cf7f1. All tuning and selection remain restricted to training and development data.

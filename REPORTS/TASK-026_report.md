@@ -384,3 +384,7 @@ Verified 250 optimizer updates and 64,000 sampled responses. Mean training accur
 ## q9_anchor_direct_g045 step=251 elapsed=1.228h · 2026-12-24T16:18:35Z
 
 Verified 251 optimizer updates and 64,256 sampled responses. Mean training accuracy was 81.44%, with 3 invalid traces and 0 at the token limit. The ranks generated 3,848,277 tokens. Mean update time was 16.82 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-026_details.md).
+
+## Check the queued first-mention implementation on archived training queues · 2026-12-24T16:24:18Z
+
+We tested the queued TASK-027 implementation in an isolated worktree. TASK-026 retains priority through both Qwen clinical evaluations, reciprocal interventions, C1, C2 and the arithmetic check. Its active revision 459f3393571630aebbd07b0e886caa04105ada86 is unchanged. The new training jobs have not started. The seven-card configuration and zero paid API spend remain in force. [Details](TASK-026_details.md).
