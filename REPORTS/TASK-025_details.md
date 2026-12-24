@@ -4753,3 +4753,20 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 | q9_v2_direct_g045 | correct_text | Absent | 202 | 9.90 [5.94, 14.36] |
 | q9_v2_direct_g045 | correct_text | Present | 90 | 12.22 [5.56, 18.89] |
 | q9_v2_direct_g045 | correct_text | Unassigned | 0 | — |
+
+## Audit seven GPU timelines through clinical inference · 2026-12-24T06:40:40Z
+
+Across seven GPUs from 2026-12-23T09:39:51.000Z through the end of clinical inference at 2026-12-24T06:03:36.122Z, the wall-time weighted utilization was 66.76%. The four completed training windows averaged 68.99%. The stopped arm, keepalive periods and time outside the identified jobs are separate. The overall figure includes all of them.
+
+| Window | Wall hours | Mean utilization % | Observed % | Zero readings by time % | Utilization integral in GPU-hours |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Training | 16.0337 | 68.986 | 100.000 | 24.760 | 77.4272 |
+| Clinical | 1.7232 | 53.194 | 100.000 | 37.879 | 6.4164 |
+| Stopped | 2.3575 | 64.983 | 100.000 | 26.829 | 10.7240 |
+| Keepalive | 0.1725 | 60.950 | 100.000 | 6.204 | 0.7361 |
+| Other | 0.1090 | 0.706 | 100.000 | 98.835 | 0.0054 |
+| All | 20.3959 | 66.757 | 100.000 | 26.347 | 95.3091 |
+
+Each guarded window includes initialization and shutdown. Overlapping auxiliary work contributes to measured utilization within that window. Guard times do not isolate kernels by process. Keepalive uses recorded worker launch and release times, including startup. Other covers transitions and computation outside these windows. The utilization integral sums the observed fractions across devices and time. It does not measure useful FLOPs. A zero reading refers to that sampling interval.
+
+The one-second GPU series is supplemented from the ten-second series only for gaps above three seconds. Gaps over 30 seconds after merging contribute no measured time. The source files retain 2 out-of-range readings, excluded before aggregation. The second pass matched the complete receipt. SHA-256 20c7f54dcbcccd76b4a582f8b7d09206a4cfefe30806007961000479ccca3f7c. Raw one-second input 507eb8e11ee4397ee4a65efa83b0b5e8b1950dd41b009563ea8bbec831da3d03. Raw ten-second input d50d3c101527149479bbf26fc6783f0cd4a988f3c078c390b1158a44c2bb147e. Keepalive log 007c92f3298c4547c3a53c45c5f32bf623d895461f3137f075495c6c4a765fe2.

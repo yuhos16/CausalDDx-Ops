@@ -745,3 +745,7 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 | q9_v2_direct_g045 | correct_text | Absent | 202 | 9.90 [5.94, 14.36] |
 | q9_v2_direct_g045 | correct_text | Present | 90 | 12.22 [5.56, 18.89] |
 | q9_v2_direct_g045 | correct_text | Unassigned | 0 | — |
+
+## Audit seven GPU timelines through clinical inference · 2026-12-24T06:40:40Z
+
+Across seven GPUs from 2026-12-23T09:39:51.000Z through the end of clinical inference at 2026-12-24T06:03:36.122Z, the wall-time weighted utilization was 66.76%. The four completed training windows averaged 68.99%. The stopped arm, keepalive periods and time outside the identified jobs are separate. The overall figure includes all of them. [Details](TASK-025_details.md).
