@@ -3077,3 +3077,77 @@ The effective coefficient at update 600 was 0.045. The first 250 updates had zer
 Seven physical GPUs are processing eight logical evaluation shards for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_q9_anchor_direct_g045. Adapter SHA-256 is 279abcfe4821d08b5616c2c1730b2065a471b11ea203602c530920adb222ca63.
+
+## Match training prompts and intact answer contexts for q9_anchor_direct_g045 through 600 · 2026-12-24T17:54:10Z
+
+Of 301 matched Derm7pt diagnosis prompts for q9_anchor_direct_g045, 42 had higher intact answer NLL in updates 426–600 than in updates 251–425. The prompt-weighted mean changed from 0.114 to 0.043 nats. On those same prompts, the correct fraction across all sampled training answers went from 97.06% to 99.00%. This is an exploratory training comparison. It cannot establish clinical efficacy or identify an effect of the anchor.
+
+We split the signed active updates at 425, giving two windows of 175 optimizer updates each. This check was prompted by the high aggregate training NLL and the short early queue sample. No model was rerun. The comparison restricts the in-domain analysis to prompt IDs observed in both windows, then asks which had a correct assigned pair in each window, then which of those had the same direct answer tag for diagnosis and findings. The training identity fixes the cached input, answer and tokenizer within the run. The mask check uses the saved SHA-256 of the sampled IDs through the answer tag, the mask length and the scored length for observation-conditioned inputs. It makes no claim about the rest of the generated answer. No Derm1M draws enter the estimates.
+
+| Training slice | Unique IDs | IDs in both windows | Draws on repeated IDs | IDs paired in both | Matched IDs | Matched cases | Matched contexts | Early pairs | Late pairs |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Derm7pt diagnosis | 341 | 320 | 10864 | 301 | 301 | 301 | 301 | 4852 | 5127 |
+| All findings | 4019 | 154 | 2464 | 151 | 151 | 139 | 151 | 1203 | 1206 |
+| Derm7pt finding | 1368 | 18 | 288 | 17 | 17 | 17 | 17 | 131 | 134 |
+| SkinCon finding | 2100 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| IU-Xray finding | 551 | 136 | 2176 | 134 | 134 | 122 | 134 | 1072 | 1072 |
+| melanoma | 80 | 80 | 2824 | 73 | 73 | 73 | 73 | 1233 | 1279 |
+| basal cell carcinoma | 19 | 19 | 1304 | 19 | 19 | 19 | 19 | 645 | 655 |
+| nevus | 199 | 178 | 4016 | 170 | 170 | 170 | 170 | 1837 | 1951 |
+| seborrheic keratosis | 14 | 14 | 1064 | 13 | 13 | 13 | 13 | 492 | 487 |
+| other | 29 | 29 | 1656 | 26 | 26 | 26 | 26 | 645 | 755 |
+| Derm7pt absent | 1048 | 15 | 240 | 15 | 15 | 15 | 15 | 120 | 120 |
+| Derm7pt present | 320 | 3 | 48 | 2 | 2 | 2 | 2 | 11 | 14 |
+| SkinCon absent | 1416 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SkinCon present | 684 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| IU-Xray absent | 476 | 120 | 1920 | 119 | 119 | 108 | 119 | 952 | 952 |
+| IU-Xray present | 75 | 16 | 256 | 15 | 15 | 15 | 15 | 120 | 120 |
+
+For the intact NLL we average multiple paired draws of an identical context within an update, then give equal weight to updates, matched contexts within each prompt and finally prompt IDs. Late minus early is calculated per prompt. The sampled accuracy columns include all draws for the stated prompt IDs in each window, including incorrect or malformed answers. Each prompt has equal weight. Accuracy uses full training responses generated with the one-update sampling lag. It is not restricted to correct paired draws or to the shorter prefix scored by the auxiliary loss. Matching on at least one assigned correct draw in both windows selects the prompts. The two columns therefore describe different populations.
+
+| Training slice | Sampled accuracy, all repeated | Sampled accuracy, matched | Early NLL | Late NLL | Mean change | Median change | Higher | Equal | Lower |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Derm7pt diagnosis | 91.65% to 93.39% | 97.06% to 99.00% | 0.1144 | 0.0426 | -0.0719 | -0.0001 | 42 | 0 | 259 |
+| All findings | 97.65% to 97.89% | 99.59% to 99.83% | 0.0042 | 0.0013 | -0.0029 | -0.0000 | 0 | 0 | 151 |
+| Derm7pt finding | 90.97% to 93.06% | 96.32% to 98.53% | 0.0341 | 0.0111 | -0.0230 | -0.0004 | 0 | 0 | 17 |
+| SkinCon finding | — to — | — to — | — | — | — | — | 0 | 0 | 0 |
+| IU-Xray finding | 98.53% to 98.53% | 100.00% to 100.00% | 0.0004 | 0.0000 | -0.0004 | -0.0000 | 0 | 0 | 134 |
+| melanoma | 89.06% to 91.25% | 97.60% to 99.94% | 0.0876 | 0.0111 | -0.0765 | -0.0001 | 25 | 0 | 48 |
+| basal cell carcinoma | 99.51% to 99.84% | 99.51% to 99.84% | 0.0480 | 0.0059 | -0.0421 | -0.0118 | 0 | 0 | 19 |
+| nevus | 94.24% to 94.77% | 98.01% to 98.75% | 0.1408 | 0.0666 | -0.0741 | -0.0001 | 12 | 0 | 158 |
+| seborrheic keratosis | 92.01% to 92.68% | 99.09% to 99.81% | 0.0140 | 0.0045 | -0.0095 | -0.0023 | 1 | 0 | 12 |
+| other | 77.51% to 86.93% | 86.46% to 96.96% | 0.1164 | 0.0194 | -0.0969 | -0.0056 | 4 | 0 | 22 |
+| Derm7pt absent | 100.00% to 100.00% | 100.00% to 100.00% | 0.0036 | 0.0006 | -0.0030 | -0.0002 | 0 | 0 | 15 |
+| Derm7pt present | 45.83% to 58.33% | 68.75% to 87.50% | 0.2632 | 0.0901 | -0.1731 | -0.1731 | 0 | 0 | 2 |
+| SkinCon absent | — to — | — to — | — | — | — | — | 0 | 0 | 0 |
+| SkinCon present | — to — | — to — | — | — | — | — | 0 | 0 | 0 |
+| IU-Xray absent | 99.17% to 99.17% | 100.00% to 100.00% | 0.0001 | 0.0000 | -0.0001 | -0.0000 | 0 | 0 | 119 |
+| IU-Xray present | 93.75% to 93.75% | 100.00% to 100.00% | 0.0026 | 0.0001 | -0.0025 | -0.0000 | 0 | 0 | 15 |
+
+The first saturation column averages the indicator of NLL greater than 2 over the same hierarchy. The next two count prompt means crossing 2 in each direction. They need not equal the difference in individual cap counts. The final column gives the largest within-update range of intact NLL across all repeated inputs in that slice, before requiring a two-window match. BF16 and batch composition can affect otherwise equal inputs. The second observation of a case also follows additional training. These results are descriptive, with no adjustment to training or selection.
+
+| Training slice | Above 2 early to late | Prompt mean moved above | Prompt mean moved to or below | Maximum within-update range |
+| --- | --- | --- | --- | --- |
+| Derm7pt diagnosis | 1.77% to 0.66% | 0 | 2 | 0.3408 |
+| All findings | 0.00% to 0.00% | 0 | 0 | 0.1763 |
+| Derm7pt finding | 0.00% to 0.00% | 0 | 0 | 0.1763 |
+| SkinCon finding | — to — | 0 | 0 | 0.0683 |
+| IU-Xray finding | 0.00% to 0.00% | 0 | 0 | 0.0000 |
+| melanoma | 1.37% to 0.00% | 0 | 1 | 0.1764 |
+| basal cell carcinoma | 0.00% to 0.00% | 0 | 0 | 0.0199 |
+| nevus | 2.25% to 1.18% | 0 | 1 | 0.3408 |
+| seborrheic keratosis | 0.00% to 0.00% | 0 | 0 | 0.0766 |
+| other | 1.92% to 0.00% | 0 | 0 | 0.1030 |
+| Derm7pt absent | 0.00% to 0.00% | 0 | 0 | 0.1556 |
+| Derm7pt present | 0.00% to 0.00% | 0 | 0 | 0.1763 |
+| SkinCon absent | — to — | 0 | 0 | 0.0683 |
+| SkinCon present | — to — | 0 | 0 | 0.0564 |
+| IU-Xray absent | 0.00% to 0.00% | 0 | 0 | 0.0000 |
+| IU-Xray present | 0.00% to 0.00% | 0 | 0 | 0.0000 |
+
+An independent SQL reduction checked 336 fields with maximum absolute difference 0. The entire report was regenerated byte for byte. The active draw order has digest 98324d8dd779c30411c74ede15d229b4346a0cdc04747fc9d9f89d4943623fe9. Input be6bdbc377c2d976b93f7b5f348c37a2818ba2e4c8a3e7dbeccb80b1ab5610e4. Signed training claims 6c5a3d12544c446c6040409e02b188befb8e5422dd114498f5eb638e9e8413f9. Analysis program 398ba04bc879b54a10580bae79c8f99bc0b1a4997188783462fdc929fcc946fd. Aggregate 4f16471f784dad2556b7150c88b776a4a63405c47a2b1b5e17235bbeb52af402.
+
+| Verification job | Guard SHA-256 |
+| --- | --- |
+| matched_q9_anchor_direct_g045_600 | 47a86a0629b30d2e44681f6e163adfd16672d1cfe34ca6e3ac060740f28989f6 |
+| matched_q9_anchor_direct_g045_600_verify | 3ba00dd0b628b3fccccd83b063afdbabd2734a4f71040f13f67f9f5a51478efb |
