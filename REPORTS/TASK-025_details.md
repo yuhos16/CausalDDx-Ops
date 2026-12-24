@@ -4812,3 +4812,20 @@ Training preflight SHA-256 cfdae253fb1a43e9485fdc634ba8dc00c7e5b620a70b861e6b2d3
 | Qwen CausalDDx v1 | 600 | b8c662b519700bce04561979bb49468d97b9b262bd7328f9d51dd7a4b4fbfe95 | 9abe58fcf3bad5730674271ef9baceb0c38567b377e5d44a282c20207101578b |
 | Qwen CausalDDx v2 0.045 | 600 | aee38a39e1a93333b31f58ef00b70a9cac5f82dd02567f53bb170e27e993ce23 | 8ae4d66dc355e777214438f5c9f97304cefbae9b3f78c9a2383623cedc95abfe |
 | Qwen CausalDDx v2 0.030 | 600 | 5ff2746b9b550569364ecf5fc155f03366034e7b88378e0878a5d68d7a58f3a7 | f81d1e876a1878afadfb4eab251f8a593b90a6f23c902c96e034d8225bf4d541 |
+
+## Finish the CPU rehearsal for the pending intact anchor · 2026-12-24T07:03:04Z
+
+The seven GPU workers continue their TASK-025 signature suites. The CPU rehearsal of the pending TASK-026 queue finished in an isolated worktree. All 2,113 ACL tests passed. Each additional cohort passed 2,112 with one expected skip. No previously tracked test changed. The four policies remain unstarted. Main still points to the signed TASK-025 release. The candidate revision 545497f5538790083c0a3280de158fe88d44b2bb is local until TASK-025 closes.
+
+Three passes on the 56,351 training rows produced identical receipts. The objective and all three scalar log-probability derivatives agreed with automatic differentiation on 4,106 probes, including cap boundaries. These results validate implementation only. They do not determine the gradient through actual model parameters or the benefit of a clinical policy.
+
+In a separate four-rank CPU replay, saved training queues supplied 4,096 response occurrences. The same step-200 queue was exercised at simulated updates 250 and 251. This preserved the actual frozen reader outputs, tokenization and answer assignment. A scalar model and fixed visual features checked derivative scaling, variable rank loads, padding and passage through the independent receipt verifier. Derm1M had zero eligible pairs throughout. These counts come from historical training prompts and do not predict future eligibility.
+
+| Pending policy | At 4 | At 250 | At 251 | At 401 | Obs | Direct | Padding passes | Maximum derivative error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | 0 | 0 | 103 | 109 | 45 | 167 | 17 | 6.39e-10 |
+| mg4_anchor_hybrid_g040 | 0 | 0 | 103 | 109 | 45 | 167 | 17 | 1.28e-09 |
+| q9_anchor_direct_g045 | 0 | 0 | 118 | 113 | 0 | 231 | 14 | 1.46e-09 |
+| q9_anchor_hybrid_g045 | 0 | 0 | 118 | 113 | 56 | 175 | 15 | 1.46e-09 |
+
+The integration proof reproduced byte for byte. The registration rehearsal verified 14 clinical contrasts including the original MedGemma CausalDDx-GRPO-only variant, separate from the ontology variant. The fixed archive supports 13 prior policies. No new clinical metrics were published. CPU digest 50f1c32856c449285c79f049631204487f27558ce44a1b8b205c602d1118d87e. Distributed probe digest 479d1877c43c10c9149461b28273db0e6ce74ba083a7484e4009549652a2172f.

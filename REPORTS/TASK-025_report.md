@@ -753,3 +753,7 @@ Across seven GPUs from 2026-12-23T09:39:51.000Z through the end of clinical infe
 ## Lock the 16 signature policies and 96 historical panel sources · 2026-12-24T06:40:58Z
 
 Design c443d5c1269edb4eda148af1cdc3e914398d60426a71cff67969b111d36b4d3f fixes all 16 policies, both signature suites and eight logical shards per source. The worker pool is bounded by the seven visible devices. Follow-up releases added the training coverage and probability audits, an isolated development comparison and their tests. All registered signature workers, scoring programs, analysis programs and sampling code retain their original hashes. [Details](TASK-025_details.md).
+
+## Finish the CPU rehearsal for the pending intact anchor · 2026-12-24T07:03:04Z
+
+The seven GPU workers continue their TASK-025 signature suites. The CPU rehearsal of the pending TASK-026 queue finished in an isolated worktree. All 2,113 ACL tests passed. Each additional cohort passed 2,112 with one expected skip. No previously tracked test changed. The four policies remain unstarted. Main still points to the signed TASK-025 release. The candidate revision 545497f5538790083c0a3280de158fe88d44b2bb is local until TASK-025 closes. [Details](TASK-025_details.md).
