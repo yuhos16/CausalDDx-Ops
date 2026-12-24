@@ -564,3 +564,7 @@ For q9_anchor_hybrid_g045, 88 assigned training diagnosis pairs came from 11 pro
 ## Verify first answers for q9_anchor_hybrid_g045 · 2026-12-24T21:35:30Z
 
 Qwen3.5-9B with CausalDDx-Anchor-hybrid-045-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 874 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-026_details.md).
+
+## Audit seven GPU timelines through clinical inference · 2026-12-24T21:35:46Z
+
+Across seven GPUs from 2026-12-24T08:31:54.000Z through the end of clinical inference at 2026-12-24T21:34:16.501Z, the wall-time weighted utilization was 68.25%. The four completed training windows averaged 70.33%. The overall figure includes keepalive periods and time outside the identified jobs. [Details](TASK-026_details.md).

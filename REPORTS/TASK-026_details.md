@@ -5191,3 +5191,19 @@ The independent replay checked 87 point estimates using scikit-learn 1.6.1. It s
 | MedThinkVQA | c58f059f8d6f49c9868eebe07373cf5e5e6b321e0a5aa50e830363061a4755a4 | e6e55ba88263b64ce2692159044d251efc0395c8daa55ead4ff4f40bdde81083 | 8cc3dbc9f1cd1e8d6ad831a7ea4ad9d079a366ba896c1e07f5b9638b4b5f46f9 | ab34fd900b411b5ee25f6472b0b45453a589645a65b2e4532e10fa2550f254c4 |
 | DDI | 092069a7bb16a23435b924ccd4e7ae33f14ef0b2c86da3374a09e99a40d88948 | 9a0347d1c60c5dd1cd345654793a82bd224dbcacdeae955ec818145aa32e8e0c | 55b28eeef6b1b70899e3abe780918c5bacb6d5a58863ced0566ffcdec852cac5 | 2c54cb02b1c7079462d663e3731a126a355752c2234c101d5663061ffa298aa9 |
 | Fitzpatrick17k | 0b08c724f5835dd310d5e5c6aed42dc83f55335812d9046d4b6f71cf290c2bba | d6681168f555c9c8da8ceff023eb4e6dac072e884c7dacf4eb5573ac5020351b | d7ee108799c7309f90251658a0495206c9fe4b6b76435f0361f3ecd052b5876c | 8f611e37db15eb739ae11766b7e04a2e1e495d3e07eb386f35a69ccf304f582c |
+
+## Audit seven GPU timelines through clinical inference · 2026-12-24T21:35:46Z
+
+Across seven GPUs from 2026-12-24T08:31:54.000Z through the end of clinical inference at 2026-12-24T21:34:16.501Z, the wall-time weighted utilization was 68.25%. The four completed training windows averaged 70.33%. The overall figure includes keepalive periods and time outside the identified jobs.
+
+| Window | Wall hours | Mean utilization % | Observed % | Zero readings by time % | Utilization integral in GPU-hours |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Training | 11.1723 | 70.334 | 100.000 | 22.787 | 55.0056 |
+| Clinical | 1.7380 | 58.680 | 100.000 | 31.167 | 7.1389 |
+| Keepalive | 0.0399 | 51.694 | 100.000 | 17.980 | 0.1444 |
+| Other | 0.0894 | 0.643 | 100.000 | 98.950 | 0.0040 |
+| All | 13.0396 | 68.246 | 100.000 | 24.412 | 62.2930 |
+
+Each guarded window includes initialization and shutdown. Overlapping auxiliary work contributes to measured utilization within that window. Guard times do not isolate kernels by process. Keepalive uses recorded worker launch and release times, including startup. Other covers transitions and computation outside these windows. The utilization integral sums the observed fractions across devices and time. It does not measure useful FLOPs. A zero reading refers to that sampling interval.
+
+The one-second GPU series is supplemented from the ten-second series only for gaps above three seconds. Gaps over 30 seconds after merging contribute no measured time. The source files retain 0 out-of-range readings, excluded before aggregation. The second pass matched the complete receipt. SHA-256 9a02601f29e07fb1a577385cc9b9343a58aba511996a891c2b28b7a657864df3. Raw one-second input 3a9d5435eef5c791ecd04aae70cb1d67ea07b7d30d36ffdd06796ed4981e6841. Raw ten-second input 0a9ccf04f751de4e5dc9649596fe0688a678897d3b10bdc779f0fc2530143658. Keepalive log 781547fff519bcb3591267ab6e505e19e4131e6bf26ce8801ddf59b58586b53a.
