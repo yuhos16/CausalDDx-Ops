@@ -616,3 +616,7 @@ The four new policies returned 1,580 entries including ineligible traces. Each e
 ## Verify development option sums at microbatch boundaries · 2026-12-24T21:58:17Z
 
 We checked 13,752 case and snapshot combinations on the 573 screened development inputs across 24 frozen adapters. The maximum excess of the sum of the listed option scores over one was 0.06212781. All 26 excesses above 0.000001 occurred among the 3,312 combinations that crossed an eight-option batch boundary. None occurred among the 10,440 combinations within one forward call. These combinations include repeated cases across snapshots. The counts describe numerical behavior and do not estimate prevalence. [Details](TASK-026_details.md).
+
+## Seal the full visual crossover before scoring · 2026-12-24T22:05:15Z
+
+The eight logical ranks cover all 192 shards. Of 9,480 assigned slots, 9,480 admit interventions. The same edited tensor hashes were verified before and after each decoder change. We reproduced the control self-cell files byte for byte after restoring the old design pointer, including the original tensor hashes. The unit of inference is the lesion. Multiple decoder responses to the same case do not count as independent samples. [Details](TASK-026_details.md).

@@ -5917,3 +5917,11 @@ The listed sequences are prefix-free and use a common answer prefix. A single ex
 The association with split batches warrants a controlled replay. It does not identify the kernel or the source of the error. We retain the archived values without clipping. For these diagnostics the sum is an empirical normalizer. It should not be interpreted as a calibrated probability. Normalization across the listed choices remains defined. The earlier bootstrap intervals condition on the original computation and omit numerical variation across batches.
 
 During TASK-027 we plan to score all choices for a case in one forward call on the released devices. For overlapping policies we will compare the same direct inputs, labels, weights and image features with the archived results. The separate context analysis will condition on two fixed control texts, cut before the first diagnosis name and re-encoded with every listed diagnosis. We will disclose the differences and retain all cases. No training update, model selection, test score, clinical first response or ledger row changes. Code 40b889cb384d54df6e1206dd9df8dea72d76ff99 on analysis/task027-development-context. Aggregate 3b6ab1198d76ffe66cf1aaa51c0302c531a48dba1b9621db5384c35fd55c2183.
+
+## Seal the full visual crossover before scoring · 2026-12-24T22:05:15Z
+
+The eight logical ranks cover all 192 shards. Of 9,480 assigned slots, 9,480 admit interventions. The same edited tensor hashes were verified before and after each decoder change. We reproduced the control self-cell files byte for byte after restoring the old design pointer, including the original tensor hashes. The unit of inference is the lesion. Multiple decoder responses to the same case do not count as independent samples.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| seal.json | c7f77cf7fe1cd3b765e921a0637c4c8e4c6c6053e9da2bf37662427f7d6dfa6d |
