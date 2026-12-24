@@ -565,3 +565,7 @@ We reconstructed both previously recorded 200-step results, including their pair
 ## Adopt the controller's factorial display names · 2026-12-24T06:36:46Z
 
 CausalDDx-GRPO-only (full outcome + finding-mediated process RL without counterfactual visual binding `L_CF-bind`). The display rule from FEEDBACK/034 applies to new tables and exports. MedGemma has both an original and an ontology variant. These retain distinct internal IDs and labels for the variant where both appear. The other three cells are Outcome-GRPO, CausalDDx-CFBind-only and CausalDDx. [Details](TASK-025_details.md).
+
+## Seal the full visual crossover before scoring · 2026-12-24T06:37:17Z
+
+The eight ranks returned all 192 shards. Of 9,480 assigned slots, 9,480 admit interventions. The same edited tensor hashes were verified before and after each decoder change. The unit of inference is the lesion. Multiple decoder responses to the same case do not count as independent samples. [Details](TASK-025_details.md).

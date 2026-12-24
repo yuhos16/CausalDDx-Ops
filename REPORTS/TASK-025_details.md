@@ -4136,3 +4136,11 @@ Plan 14c60152f63e4c4d6ac1f447f91f6b8fafd4d002c9d85fa8faeb0b2d20422eb3. Report 27
 CausalDDx-GRPO-only (full outcome + finding-mediated process RL without counterfactual visual binding `L_CF-bind`). The display rule from FEEDBACK/034 applies to new tables and exports. MedGemma has both an original and an ontology variant. These retain distinct internal IDs and labels for the variant where both appear. The other three cells are Outcome-GRPO, CausalDDx-CFBind-only and CausalDDx.
 
 The internal IDs, checkpoints, score computations, earlier audit entries and historical leaderboard rows are unchanged. All four TASK-026 schedules remain fixed. TASK-024 stays paused. No running worker was interrupted.
+
+## Seal the full visual crossover before scoring · 2026-12-24T06:37:17Z
+
+The eight ranks returned all 192 shards. Of 9,480 assigned slots, 9,480 admit interventions. The same edited tensor hashes were verified before and after each decoder change. The unit of inference is the lesion. Multiple decoder responses to the same case do not count as independent samples.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| seal.json | 98f11772af8a123b50781783efcacacdf37379527ab6d4475d1ed4a109388086 |
