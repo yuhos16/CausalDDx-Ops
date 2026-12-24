@@ -360,3 +360,7 @@ This exploratory check reuses the original training image tokens, signed assignm
 ## Pair clinical outcomes for mg4_anchor_hybrid_g040 · 2026-12-24T15:04:36Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 721f284dee395149b4ce3ffbc85fd710bcaeef634e2e305b1bd50abb9d16354e. [Details](TASK-026_details.md).
+
+## q9_anchor_direct_g045 step=3 elapsed=0.072h · 2026-12-24T15:08:57Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.25%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,490 tokens. Mean update time was 21.15 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-026_details.md).
