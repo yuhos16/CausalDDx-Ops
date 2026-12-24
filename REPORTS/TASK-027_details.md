@@ -210,3 +210,20 @@ The effective coefficient at update 151 was 0.025. The first 150 updates had zer
 | Derm7pt | 62 |
 | SkinCon | 48 |
 | IU-Xray | 16 |
+
+## Check AdamW across the first active update for mg4_ddx_anchor_p125_g025 · 2026-12-24T23:41:58Z
+
+The saved AdamW states on all four ranks agree with the first active update of mg4_ddx_anchor_p125_g025 at step 151. Of 59,604,992 FP32 master values, 59,584,130 changed. The relative L2 difference between the observed change and the double-precision AdamW reference was 0.04746%. The stored second moment at step 150 rules out applying the full logged peak of 6.7807 at step 121. Nonnegative contributions bound its optimizer input norm by 1.2105, even without using the other logged norms.
+
+This post hoc training check followed an isolated increase in the MedGemma gradient norm during warmup. It used no validation or clinical results. At step 151, 126 intervention pairs contributed to an update that also included GRPO. The two consecutive first moments imply a combined optimizer input norm of 0.0945332552. Applying the configured clipping rule to the logged norm gives 0.0945332497. The cosine with the previous first moment was -0.01092364. These quantities cannot identify the intervention gradient separately or establish a gain in accuracy.
+
+For each element, recover the combined gradient from the change in the first moment with decay 0.9. Check the next second moment using decay 0.95. The L1 discrepancy divided by the new second moment sum was 2.18e-08. The largest residual divided by the sum of the previous, new and predicted second moments plus 1e-27 was 8.32e-08. AdamW with bias correction applied to the stored moments, step size 5e-6, weight decay 0.01 and epsilon 1e-8 predicts the new master values to a maximum absolute discrepancy of 6.65e-09. The observed L2 change was 0.0078185059.
+
+Each row compares the saved uncorrected second moment sum with the geometric sum of squared input norms. Each logged norm g is scaled to g / max(1, g + 1e-6). The upper bound assigns all saved mass to the peak step. The unscaled sum is an arithmetic check on the same log, with no alternate training trajectory.
+
+| Step | Norm > 1 | Peak step | Peak | Upper bound | Saved | Predicted | Unscaled sum | Relative gap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 150 | 1 | 121 | 6.78073 | 1.210508 | 0.01655349219 | 0.01655349249 | 0.5246633534 | 1.8e-08 |
+| 151 | 1 | 121 | 6.78073 | 1.227585 | 0.0161726444 | 0.01617264463 | 0.4988770125 | 1.4e-08 |
+
+Thirteen CPU tests included corrupted first and second moments, parameters and step numbers. Two reconstructions agreed for each of four previous training runs and this update. All checkpoint file hashes and archive CRCs were verified before loading tensors. Reproduction uses scripts/training_checks/optimizer_transition.py at 55ed94774e39c3adc7c92adccb15a8b1ce60c3d2 with the pinned training checkout on the Python path. Source digest e9d32d2cd44de1503ad981eb2191e52798f2566bf831e7125fbadb613d8d1c94. History c5362b3e04b9e715bb4b5a12cf4968a6497d6740341cc01c378b5d566684da1b. Training log prefix daade9e88bc03257a2278c19d529b513bf4185959cbbfce1ec67cf026122c0bb. Result 9450f2aee5b24daa6d3e53c380d6314e6df3581f3a35efd85b6eccdd4468bdef.
