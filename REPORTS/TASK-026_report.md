@@ -76,7 +76,7 @@ CausalDDx-GRPO-only (full outcome + finding-mediated process RL without counterf
 | CausalDDx-v1 (0.25, 0.045) | 63.00 | 63.37 | 64.90 | 69.59 | 58.84 | 54.17 | 77.90 | 70.53 | 44.31 |
 | CausalDDx T025 direct (0.25, 0.045) | 53.66 | 61.39 | 64.18 | 69.59 | 59.16 | 54.17 | 77.77 | 70.40 | 44.03 |
 | CausalDDx T025 direct (0.25, 0.030) | 55.60 | 65.35 | 65.58 | 67.25 | 58.65 | 50.00 | 77.87 | 68.00 | 43.06 |
-| CausalDDx T026 anchored direct (0.25, 0.045) | — | — | — | — | — | — | — | — | — |
+| CausalDDx T026 anchored direct (0.25, 0.045) | 55.24 | 64.36 | 64.64 | 67.84 | 59.16 | 54.17 | 77.83 | 70.13 | 43.47 |
 | CausalDDx T026 anchored hybrid (0.25, 0.045) | — | — | — | — | — | — | — | — | — |
 
 | Policy (λ_proc, λ_cf) | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
@@ -87,7 +87,7 @@ CausalDDx-GRPO-only (full outcome + finding-mediated process RL without counterf
 | CausalDDx-v1 (0.25, 0.045) | 59.85 | 92.35 | 62.08 | 94.11 | 64.98 | 93.35 | 28.97 | 96.83 | 88.42 | 99.64 |
 | CausalDDx T025 direct (0.25, 0.045) | 57.24 | 93.03 | 62.08 | 93.99 | 64.80 | 93.20 | 31.05 | 96.87 | 87.50 | 99.46 |
 | CausalDDx T025 direct (0.25, 0.030) | 59.02 | 92.79 | 62.72 | 94.40 | 65.33 | 93.62 | 31.96 | 97.23 | 88.42 | 99.64 |
-| CausalDDx T026 anchored direct (0.25, 0.045) | — | — | — | — | — | — | — | — | — | — |
+| CausalDDx T026 anchored direct (0.25, 0.045) | 58.83 | 92.26 | 62.15 | 93.96 | 65.04 | 93.21 | 29.91 | 96.69 | 88.42 | 99.64 |
 | CausalDDx T026 anchored hybrid (0.25, 0.045) | — | — | — | — | — | — | — | — | — | — |
 
 | Policy (λ_proc, λ_cf) | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
@@ -105,25 +105,25 @@ CausalDDx-GRPO-only (full outcome + finding-mediated process RL without counterf
 
 | Endpoint | Direct 0.045 − CausalDDx-GRPO-only (ontology) | Direct 0.045 − Outcome-GRPO | Hybrid 0.045 − CausalDDx-GRPO-only (ontology) | Hybrid 0.045 − Outcome-GRPO |
 | --- | --- | --- | --- | --- |
-| Derm7pt BAcc | — | — | — | — |
-| Derm7pt Mal. Sens. | — | — | — | — |
-| DDI BAcc | — | — | — | — |
-| DDI Mal. Sens. | — | — | — | — |
-| DDI V–VI BAcc | — | — | — | — |
-| DDI V–VI Mal. Sens. | — | — | — | — |
-| Fitzpatrick17k BAcc | — | — | — | — |
-| Fitzpatrick17k Mal. Sens. | — | — | — | — |
-| Checklist Pos. F1 | — | — | — | — |
-| Checklist Neg. Spec. | — | — | — | — |
-| SkinCon all Pos. F1 | — | — | — | — |
-| SkinCon all Neg. Spec. | — | — | — | — |
-| SkinCon seen Pos. F1 | — | — | — | — |
-| SkinCon seen Neg. Spec. | — | — | — | — |
-| SkinCon unseen Pos. F1 | — | — | — | — |
-| SkinCon unseen Neg. Spec. | — | — | — | — |
-| IU-Xray Pos. F1 | — | — | — | — |
-| IU-Xray Neg. Spec. | — | — | — | — |
-| MedThinkVQA Acc | — | — | — | — |
+| Derm7pt BAcc | -6.34 | -1.96 | — | — |
+| Derm7pt Mal. Sens. | -2.97 | +3.96 | — | — |
+| DDI BAcc | +0.51 | -0.21 | — | — |
+| DDI Mal. Sens. | -7.02 | -3.51 | — | — |
+| DDI V–VI BAcc | -1.85 | +0.12 | — | — |
+| DDI V–VI Mal. Sens. | -12.50 | -4.17 | — | — |
+| Fitzpatrick17k BAcc | -1.03 | +0.17 | — | — |
+| Fitzpatrick17k Mal. Sens. | -4.40 | -0.07 | — | — |
+| Checklist Pos. F1 | +0.83 | -3.14 | — | — |
+| Checklist Neg. Spec. | -1.65 | +3.05 | — | — |
+| SkinCon all Pos. F1 | -2.37 | -0.69 | — | — |
+| SkinCon all Neg. Spec. | -1.33 | -0.46 | — | — |
+| SkinCon seen Pos. F1 | -2.09 | -0.55 | — | — |
+| SkinCon seen Neg. Spec. | -1.29 | -0.37 | — | — |
+| SkinCon unseen Pos. F1 | +1.34 | +1.63 | — | — |
+| SkinCon unseen Neg. Spec. | -1.48 | -0.75 | — | — |
+| IU-Xray Pos. F1 | +2.40 | +2.40 | — | — |
+| IU-Xray Neg. Spec. | +0.00 | +0.00 | — | — |
+| MedThinkVQA Acc | +0.28 | +0.14 | — | — |
 
 Cells use the first structured response. Invalid responses count as errors. Values are percentages except Visual ΔP in percentage points and the 1–5 Clinical Score. Dashes indicate pending, inapplicable or unavailable estimates. DDI V–VI is nested in DDI. Derm7pt Mal. Sens. measures melanoma recall.
 
@@ -456,3 +456,7 @@ Qwen3.5-9B with CausalDDx-Anchor-direct-045-s2027 produced 78,302 responses to 3
 ## Start q9_anchor_hybrid_g045 · 2026-12-24T18:18:49Z
 
 The 70-hour guard registered q9_anchor_hybrid_g045 at 2026-12-24T18:18:47.431229+00:00 with registered training source 459f3393571630aebbd07b0e886caa04105ada86. The launch revision is 459f3393571630aebbd07b0e886caa04105ada86. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and a binding coefficient of zero through 250, then 0.045 from 251 through 600. The intact NLL weight inside binding is 0.50. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f. [Details](TASK-026_details.md).
+
+## Pair clinical outcomes for q9_anchor_direct_g045 · 2026-12-24T18:19:13Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 a133dd6115703b1ecd32f519d6cd5e41dd027be56814c8c51b4aa2a46536a81b. [Details](TASK-026_details.md).
