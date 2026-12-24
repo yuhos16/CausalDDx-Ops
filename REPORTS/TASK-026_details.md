@@ -3887,3 +3887,22 @@ Use 10,000 paired draws, seed 2027. Stratify by diagnosis, carry all seven crite
 Two code environments reproduced the same validation digest on 22,080 sealed TASK-025 development responses. The rehearsal recovered all 216 historical estimates and intervals and checked 576 estimates and differences. Maximum per-draw error was 4.44e-16. Maximum absolute discrepancy in summaries was 2.22e-15. All 12 regression tests passed. No TASK-026 or TASK-027 development responses were opened in this rehearsal.
 
 Plan c86652c77b62fde134b93561a331926132d2fada0c4d3d24596a5182b882305c. Analysis branch analysis/task027-development-pairs at d23a080891af85e47b17d45a035f1ce1780b64e4. Rehearsal c327d7ade0d4364266c68faaa8c733065d68df0d37e07e26aa2d5a4308b2a0b4. Development mask 27f8c8ca95f3a8151ab672a879a270001a0e5bf7202448b1a3fa13e564c773be. Projection 18b91954b02635d52c6efec6702bde7e61c9f45ff7e56852872264f682e11940.
+
+## q9_anchor_hybrid_g045 step=103 elapsed=0.534h · 2026-12-24T18:51:36Z
+
+Verified 103 optimizer updates and 26,368 sampled responses. Mean training accuracy was 79.66%, with 0 invalid traces and 0 at the token limit. The ranks generated 1,568,604 tokens. Mean update time was 17.17 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 2224380e3302e1ce1e397632a225c0e6fe9df0ef9396de55372688d23aa2e437. Adapter 3ad0f65b91d0feca72db774c12383b27f5e0502df98d4824397c79e94ffe9bd4. Snapshot 9f1113b23023664046c8d806af9db2c2925ee306a99614851e23491189476e9b across 17 files. Audit e3a12c10e87ef85befa61becd873a38600f9548fb9dd2cac2a46d7956a124a48. Signed rank receipts 82efc44f4957727da7c22e3de134212f263f958f3dfe5b56ccd25151a7009fd9.
+
+The independent receipt calculation verified 42,372 directed observations, 3 repeated observations, 1,220 attenuated responses and 0 cited and placebo comparisons. Positive unscaled contrasts occurred on 0 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.000000, mean placebo minus cited log probability 0.000000, active fraction 0.000000, and mean squared placebo drift 0.000000. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 0 observation-conditioned and 0 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 0.0127569. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 103 was 0.000. The first 103 updates had zero interventions. The active phase has 0 updates and 0 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 0 |
+| SkinCon | 0 |
+| IU-Xray | 0 |

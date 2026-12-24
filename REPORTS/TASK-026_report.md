@@ -468,3 +468,7 @@ Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy w
 ## Fix cross-study comparisons on screened development cases · 2026-12-24T18:31:01Z
 
 The screened development cases support direct paired comparisons between the fixed TASK-026 and TASK-027 policies. This supplement uses only completed development archives and commits the comparisons before either new development audit is scored. Training, clinical reporting and the champion decision remain separate. [Details](TASK-026_details.md).
+
+## q9_anchor_hybrid_g045 step=103 elapsed=0.534h · 2026-12-24T18:51:36Z
+
+Verified 103 optimizer updates and 26,368 sampled responses. Mean training accuracy was 79.66%, with 0 invalid traces and 0 at the token limit. The ranks generated 1,568,604 tokens. Mean update time was 17.17 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-026_details.md).
