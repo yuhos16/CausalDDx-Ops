@@ -3928,3 +3928,22 @@ Keep all scheduled responses for correctness, assigned pairs, pairs with intact 
 A rehearsal on both completed MedGemma runs and Qwen direct rechecked 7,200 rank receipts and the previous diagnosis cap summaries. An initial check disallowed every Derm1M citation proposal. The reader can propose a citation without a placebo. The corrected check requires zero placebo options, no compared scores and no intervention for every such proposal. Independently derived counts agreed exactly. The maximum resampling discrepancy was 2.98e-13. All 11 regression tests passed. No learning updates, stopping conditions, evaluation rules or leaderboard rows changed.
 
 Design ee8dae3ee223accf728f5614dbd47070df4a01aef854d67b23db77b8de3e43fb. Rehearsal 1c4f5e7bc282d1e0d49405636415c49306582110370c388992a73120daf1030e. Code at analysis/task027-training-cases a40f647c8ae990c2f1155e230f4371aa6127d917.
+
+## q9_anchor_hybrid_g045 step=200 elapsed=0.988h · 2026-12-24T19:18:58Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 81.20%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,051,612 tokens. Mean update time was 17.00 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. Adapter fde3f5d2e3b91fb0604e878358cf22ffe29daf77c48d1027ce0e6fd576757670. Snapshot ae10f27a0d16a6787dd30aa0fbbeeb49458eb26c31f6cbebffff2997ae3a83f2 across 17 files. Audit 9f4125b662e2396794a9481a719009291214d7e904c18b23446b4ee333a3aed5. Signed rank receipts e496d5d332f48da7b939e023c0db2a54f73ee3dc0b77abdc702282ba1b747330.
+
+The independent receipt calculation verified 82,275 directed observations, 10 repeated observations, 1,880 attenuated responses and 0 cited and placebo comparisons. Positive unscaled contrasts occurred on 0 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.000000, mean placebo minus cited log probability 0.000000, active fraction 0.000000, and mean squared placebo drift 0.000000. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 0 observation-conditioned and 0 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 0.0264639. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 200 was 0.000. The first 200 updates had zero interventions. The active phase has 0 updates and 0 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 0 |
+| SkinCon | 0 |
+| IU-Xray | 0 |
