@@ -4841,3 +4841,22 @@ The retry has persisted new C1 batches through the original identity check. Fina
 The pending TASK-026 candidate now validates one exact collection of unique positive adapter IDs across local sets and serialized lists. Empty inventories, unexpected IDs, malformed types and duplicates are covered by 26 additional tests. Only the new study uses this branch. The prior study and all training programs are unchanged. All 2,139 tests passed on the ACL cohort. Each other cohort passed 2,138 with the expected skip. CPU registration and all four launch commands were checked again. Candidate 65ed4c6b59e598ae800835539afefd6c4b13d430 remains local until TASK-025 closes.
 
 If four GPUs are released during the last C1 shards, repeat the original training-only decoding preflight using the in-process setting. Compare exact full-response digests with the preflight conducted before inference. There are 24 training prompts per backbone and five passes per prompt, consisting of standalone, adapter-enabled base, supervised, outcome and repeated supervised decoding. Report all 240 comparisons regardless of agreement. This check cannot select a policy, replace an answer, or alter generation settings. Original fixture SHA-256 7267689484fc4faf4df29bf0f95bf8a1a90b6c80e44ca9793c5f13994e565da6. Launch script SHA-256 2ea92aab82618ac272d6f868bc3b5902c9128de827b08f37ba7ffc1fbb7745e7.
+
+## Audit seven GPU timelines through the first signature pass · 2026-12-24T07:14:16Z
+
+Across seven GPUs from 2026-12-23T09:39:51.000Z through the end of the first signature pass at 2026-12-24T07:09:33.445Z, the wall-time weighted utilization was 66.01%. The four completed training windows averaged 68.99%. The stopped arm, keepalive periods and time outside the identified jobs are separate. The overall figure includes all of them.
+
+| Window | Wall hours | Mean utilization % | Observed % | Zero readings by time % | Utilization integral in GPU-hours |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Training | 16.0337 | 68.986 | 100.000 | 24.760 | 77.4272 |
+| Clinical | 1.7232 | 53.194 | 100.000 | 37.879 | 6.4164 |
+| Stopped | 2.3575 | 64.983 | 100.000 | 26.829 | 10.7240 |
+| Interventions | 0.4559 | 43.673 | 100.000 | 43.394 | 1.3938 |
+| First signature pass | 0.4703 | 62.700 | 100.000 | 20.295 | 2.0642 |
+| Keepalive | 0.3008 | 61.650 | 100.000 | 5.592 | 1.2981 |
+| Other | 0.1537 | 0.555 | 100.000 | 99.089 | 0.0060 |
+| All | 21.4951 | 66.015 | 100.000 | 26.600 | 99.3297 |
+
+The first signature pass covers C2 completion and the 16 C1 registration failures. The restart window, when listed, includes C2 validation and resumed C1 decoding. Both the failed work and any gap between attempts remain in the total. Each guarded window includes initialization and shutdown. Overlapping auxiliary work contributes to measured utilization within that window. Guard times do not isolate kernels by process. Keepalive uses recorded worker launch and release times, including startup. Other covers transitions and computation outside these windows. The utilization integral sums the observed fractions across devices and time. It does not measure useful FLOPs. A zero reading refers to that sampling interval.
+
+The one-second GPU series is supplemented from the ten-second series only for gaps above three seconds. Gaps over 30 seconds after merging contribute no measured time. The source files retain 2 out-of-range readings, excluded before aggregation. The second pass matched the complete receipt. SHA-256 d1235bbaa0587aadb2c203c4b5f8a213e5bed24f3da976f3c9277ae83caf0000. Raw one-second input f3cd083541df292ab85b48114d23af18611f1e6ce6c019d00d7d081e1cb1e832. Raw ten-second input 819f99753eb6b30343f10513433b7146c16cbc6686dbc06d345d56cef035db63. Keepalive log e36b7c5fa887b01a0b460262a4e2d7b1c0ece8cb282b489406e70c0551110704.

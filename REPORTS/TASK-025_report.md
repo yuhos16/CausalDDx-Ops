@@ -761,3 +761,7 @@ The seven GPU workers continue their TASK-025 signature suites. The CPU rehearsa
 ## Resume C1 after validating the vLLM adapter registry · 2026-12-24T07:13:51Z
 
 C1 resumed with the original adapter identity check and the same signed code. The first attempt failed at that check on all 16 logical workers before any C1 answer was committed. C2 had already completed all 64,816 measurements. Its 384 answer files and 384 headers matched the hashes saved before restart. The guarded pool checks them again and skips completed batches. No reference labels were joined. [Details](TASK-025_details.md).
+
+## Audit seven GPU timelines through the first signature pass · 2026-12-24T07:14:16Z
+
+Across seven GPUs from 2026-12-23T09:39:51.000Z through the end of the first signature pass at 2026-12-24T07:09:33.445Z, the wall-time weighted utilization was 66.01%. The four completed training windows averaged 68.99%. The stopped arm, keepalive periods and time outside the identified jobs are separate. The overall figure includes all of them. [Details](TASK-025_details.md).
