@@ -288,3 +288,7 @@ Verified 250 optimizer updates and 64,000 sampled responses. Mean training accur
 ## mg4_anchor_hybrid_g040 step=251 elapsed=1.167h · 2026-12-24T13:00:50Z
 
 Verified 251 optimizer updates and 64,256 sampled responses. Mean training accuracy was 76.83%, with 3 invalid traces and 0 at the token limit. The ranks generated 3,977,728 tokens. Mean update time was 16.16 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-026_details.md).
+
+## Compare all pre-binding training draws on mg4 · 2026-12-24T13:01:00Z
+
+We paired all 64,000 warmup draws in mg4_anchor_hybrid_g020 (left) and mg4_anchor_hybrid_g040 (right) by update, rank, prompt occurrence and draw. The two inputs matched on all 8,000 ordered prompt occurrences, supervised initialization, recipe stream, seed and code. The auxiliary binding weight was zero throughout. The ordered concept and polarity lists differed for 4,386 draws, including 4,140 where the difference persisted after ignoring order. The correctness flag disagreed for 982 draws. The first difference in ordered signs occurred at update 1 and the first difference in correctness at update 3. Correct responses totalled 49,065 and 49,143, with 8 and 3 format failures respectively. [Details](TASK-026_details.md).
