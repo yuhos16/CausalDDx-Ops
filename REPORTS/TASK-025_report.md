@@ -555,3 +555,7 @@ The four new policies returned 1,580 entries including ineligible traces. Each e
 ## Apply FEEDBACK/033 to the unstarted TASK-026 queue · 2026-12-24T06:19:43Z
 
 FEEDBACK/033 replaces the pending TASK-026 draft. No draft policy was launched. The four completed TASK-025 runs, current reciprocal interventions, both signature suites and the arithmetic check continue under the existing protocol. TASK-024 stays paused and the paid API stays closed. [Details](TASK-025_details.md).
+
+## Verify paired training prefix responses across both checkpoints · 2026-12-24T06:32:18Z
+
+We reconstructed both previously recorded 200-step results, including their paired intervals. We then checked all six additional replays against the original byte digests of the visual inputs, the ordered sample keys and all eight signed adapters. All actions used training cases. Each family includes 34 cases. MedGemma has 243 eligible finding occurrences and Qwen has 265. Repetitions of a case share one bootstrap draw. [Details](TASK-025_details.md).

@@ -4049,3 +4049,84 @@ The amended queue uses process RL alone through step 250. From step 251 through 
 | q9_anchor_hybrid_g045 | Hybrid | 0.045 |
 
 We will verify the derivatives, the 250 to 251 transition, the in-domain assignments and the additional MedGemma S-Only comparator before release. The preceding fixed-score diagnostic compared only the domain filter and the margin and cap in the earlier draft. It does not estimate the added loss, curriculum or clinical response. The proposed protective effect of the intact term is a hypothesis. All four settings remain fixed without test-based selection.
+
+## Verify paired training prefix responses across both checkpoints · 2026-12-24T06:32:18Z
+
+We reconstructed both previously recorded 200-step results, including their paired intervals. We then checked all six additional replays against the original byte digests of the visual inputs, the ordered sample keys and all eight signed adapters. All actions used training cases. Each family includes 34 cases. MedGemma has 243 eligible finding occurrences and Qwen has 265. Repetitions of a case share one bootstrap draw.
+
+The two columns in each pair are direct / observation. A high score requires an answer probability of at least 0.999 on all three inputs. The high column counts occurrences. The effect is the case-weighted difference in that rate, in percentage points. G is the L1 norm of the derivative of one clipped binding loss with respect to the two edited answer logit tensors. The intact target stays detached. The derivative is taken before multiplying by the policy weight. Effects and intervals compare observation minus direct at fixed checkpoint. Derivatives use the respective training loss. The original observation model uses margin 0.50 and cap 1.50. The other three models use 0.40 and 1.00.
+
+| Run | Step | Training polarity | Pairs | Cases | High D/O | High effect, pp [95%] | G D/O | G effect [95%] |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 200 | all | 243 | 34 | 104/214 | +43.5399 [+19.8529, +65.2311] | 0.1639 / 0.0121 | -0.1517 [-0.3002, -0.0364] |
+| mg4_v2_obs_g045 | 200 | absent | 155 | 21 | 16/153 | +89.2857 [+75.0000, +100.0000] | 0.2653 / 0.0004 | -0.2649 [-0.4898, -0.0918] |
+| mg4_v2_obs_g045 | 200 | present | 88 | 13 | 88/61 | -30.3571 [-53.5714, -9.6154] | 0.0000 / 0.0311 | +0.0311 [+0.0015, +0.0712] |
+| mg4_v2_obs_g045 | 600 | all | 243 | 34 | 104/243 | +55.8824 [+38.2353, +73.5294] | 0.1425 / 0.0000 | -0.1425 [-0.2847, -0.0425] |
+| mg4_v2_obs_g045 | 600 | absent | 155 | 21 | 16/155 | +90.4762 [+76.1905, +100.0000] | 0.2307 / 0.0000 | -0.2307 [-0.4395, -0.0767] |
+| mg4_v2_obs_g045 | 600 | present | 88 | 13 | 88/88 | +0.0000 [+0.0000, +0.0000] | 0.0000 / 0.0000 | -0.0000 [-0.0000, +0.0000] |
+| mg4_v2_hybrid_g025 | 200 | all | 243 | 34 | 71/243 | +75.1576 [+60.4517, +88.6029] | 0.3472 / 0.0000 | -0.3472 [-0.7087, -0.0744] |
+| mg4_v2_hybrid_g025 | 200 | absent | 155 | 21 | 32/155 | +80.9524 [+61.9048, +95.2381] | 0.0135 / 0.0000 | -0.0135 [-0.0231, -0.0056] |
+| mg4_v2_hybrid_g025 | 200 | present | 88 | 13 | 39/88 | +65.7967 [+41.1951, +87.9121] | 0.8864 / 0.0000 | -0.8864 [-1.7106, -0.2304] |
+| mg4_v2_hybrid_g025 | 600 | all | 243 | 34 | 67/243 | +76.1380 [+62.0448, +89.4958] | 0.2641 / 0.0000 | -0.2641 [-0.5212, -0.0700] |
+| mg4_v2_hybrid_g025 | 600 | absent | 155 | 21 | 24/155 | +85.7143 [+71.4286, +100.0000] | 0.1115 / 0.0000 | -0.1115 [-0.3013, -0.0100] |
+| mg4_v2_hybrid_g025 | 600 | present | 88 | 13 | 43/88 | +60.6685 [+36.6300, +84.6154] | 0.5108 / 0.0000 | -0.5108 [-1.0435, -0.0910] |
+| q9_v2_direct_g045 | 200 | all | 265 | 34 | 0/249 | +94.1176 [+85.2941, +100.0000] | 0.1544 / 0.0005 | -0.1539 [-0.2809, -0.0522] |
+| q9_v2_direct_g045 | 200 | absent | 159 | 21 | 0/151 | +95.2381 [+85.7143, +100.0000] | 0.1011 / 0.0003 | -0.1008 [-0.2542, -0.0129] |
+| q9_v2_direct_g045 | 200 | present | 106 | 13 | 0/98 | +92.3077 [+76.9231, +100.0000] | 0.2405 / 0.0007 | -0.2398 [-0.4476, -0.0583] |
+| q9_v2_direct_g045 | 600 | all | 265 | 34 | 8/217 | +77.9412 [+63.2353, +91.1765] | 0.1056 / 0.0015 | -0.1042 [-0.2383, -0.0202] |
+| q9_v2_direct_g045 | 600 | absent | 159 | 21 | 0/127 | +76.1905 [+57.1429, +95.2381] | 0.1169 / 0.0021 | -0.1149 [-0.3127, -0.0058] |
+| q9_v2_direct_g045 | 600 | present | 106 | 13 | 8/90 | +80.7692 [+57.6923, +100.0000] | 0.0874 / 0.0005 | -0.0869 [-0.1865, -0.0057] |
+| q9_v2_direct_g030 | 200 | all | 265 | 34 | 0/217 | +83.8235 [+70.5882, +94.1176] | 0.1810 / 0.0015 | -0.1795 [-0.3229, -0.0621] |
+| q9_v2_direct_g030 | 200 | absent | 159 | 21 | 0/127 | +80.9524 [+61.9048, +95.2381] | 0.1582 / 0.0010 | -0.1572 [-0.3596, -0.0132] |
+| q9_v2_direct_g030 | 200 | present | 106 | 13 | 0/90 | +88.4615 [+69.2308, +100.0000] | 0.2178 / 0.0022 | -0.2156 [-0.4181, -0.0369] |
+| q9_v2_direct_g030 | 600 | all | 265 | 34 | 7/217 | +78.3088 [+63.9706, +91.1765] | 0.0405 / 0.0030 | -0.0375 [-0.0759, -0.0085] |
+| q9_v2_direct_g030 | 600 | absent | 159 | 21 | 0/119 | +71.4286 [+52.3810, +90.4762] | 0.0153 / 0.0045 | -0.0108 [-0.0262, +0.0022] |
+| q9_v2_direct_g030 | 600 | present | 106 | 13 | 7/98 | +89.4231 [+73.0769, +100.0000] | 0.0813 / 0.0007 | -0.0806 [-0.1698, -0.0092] |
+
+The table below compares 600 minus 200 steps on the same training cases with the same prefix. Gap is the placebo minus cited log probability of the gold answer. All intervals use the registered paired case bootstrap with 10,000 draws and seed 2027. They are pointwise and conditional on one seed and the fixed sample. Positive and negative subsets can include some of the same cases.
+
+| Run | Polarity | Prefix | High change, pp [95%] | G change [95%] | Gap change [95%] |
+| --- | --- | --- | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | all | direct | +0.0000 [+0.0000, +0.0000] | -0.0213 [-0.0989, +0.0508] | +6.3512 [+3.5589, +9.4257] |
+| mg4_v2_obs_g045 | all | observation | +12.3424 [+3.6765, +23.4244] | -0.0121 [-0.0290, -0.0006] | +0.0135 [+0.0018, +0.0286] |
+| mg4_v2_obs_g045 | absent | direct | +0.0000 [+0.0000, +0.0000] | -0.0346 [-0.1570, +0.0849] | +10.2828 [+6.4675, +14.3145] |
+| mg4_v2_obs_g045 | absent | observation | +1.1905 [+0.0000, +3.5714] | -0.0004 [-0.0012, -0.0000] | +0.0002 [-0.0000, +0.0005] |
+| mg4_v2_obs_g045 | present | direct | +0.0000 [+0.0000, +0.0000] | -0.0000 [-0.0000, -0.0000] | +0.0000 [+0.0000, +0.0000] |
+| mg4_v2_obs_g045 | present | observation | +30.3571 [+9.6154, +53.5714] | -0.0311 [-0.0712, -0.0015] | +0.0350 [+0.0053, +0.0714] |
+| mg4_v2_hybrid_g025 | all | direct | -0.9804 [-8.8235, +5.8824] | -0.0831 [-0.2724, +0.1085] | +1.6258 [+0.5315, +3.0312] |
+| mg4_v2_hybrid_g025 | all | observation | +0.0000 [+0.0000, +0.0000] | -0.0000 [-0.0000, +0.0000] | +0.0000 [+0.0000, +0.0000] |
+| mg4_v2_hybrid_g025 | absent | direct | -4.7619 [-14.2857, +0.0000] | +0.0980 [-0.0050, +0.2897] | +2.5940 [+0.9212, +4.6798] |
+| mg4_v2_hybrid_g025 | absent | observation | +0.0000 [+0.0000, +0.0000] | -0.0000 [-0.0000, -0.0000] | +0.0000 [+0.0000, +0.0000] |
+| mg4_v2_hybrid_g025 | present | direct | +5.1282 [+0.0000, +15.3846] | -0.3756 [-0.7541, -0.0704] | +0.0619 [+0.0086, +0.1276] |
+| mg4_v2_hybrid_g025 | present | observation | +0.0000 [+0.0000, +0.0000] | -0.0000 [-0.0000, +0.0000] | +0.0000 [+0.0000, +0.0000] |
+| q9_v2_direct_g045 | all | direct | +2.9412 [+0.0000, +8.8235] | -0.0488 [-0.1178, +0.0114] | +1.2225 [+0.6977, +1.7734] |
+| q9_v2_direct_g045 | all | observation | -13.2353 [-25.0000, -2.9412] | +0.0010 [+0.0002, +0.0019] | +0.0005 [+0.0001, +0.0010] |
+| q9_v2_direct_g045 | absent | direct | +0.0000 [+0.0000, +0.0000] | +0.0158 [-0.0268, +0.0721] | +1.8885 [+1.1994, +2.5439] |
+| q9_v2_direct_g045 | absent | observation | -19.0476 [-38.0952, -4.7619] | +0.0017 [+0.0006, +0.0031] | +0.0009 [+0.0003, +0.0016] |
+| q9_v2_direct_g045 | present | direct | +7.6923 [+0.0000, +23.0769] | -0.1532 [-0.2885, -0.0311] | +0.1468 [-0.3475, +0.6495] |
+| q9_v2_direct_g045 | present | observation | -3.8462 [-11.5385, +0.0000] | -0.0002 [-0.0009, +0.0002] | -0.0001 [-0.0004, +0.0001] |
+| q9_v2_direct_g030 | all | direct | +2.5735 [+0.0000, +7.7206] | -0.1405 [-0.2728, -0.0383] | +1.2721 [+0.7569, +1.8262] |
+| q9_v2_direct_g030 | all | observation | -2.9412 [-11.7647, +5.8824] | +0.0015 [-0.0007, +0.0035] | +0.0008 [-0.0003, +0.0018] |
+| q9_v2_direct_g030 | absent | direct | +0.0000 [+0.0000, +0.0000] | -0.1429 [-0.3454, -0.0022] | +1.9226 [+1.2495, +2.6233] |
+| q9_v2_direct_g030 | absent | observation | -9.5238 [-23.8095, +0.0000] | +0.0034 [+0.0015, +0.0058] | +0.0017 [+0.0007, +0.0029] |
+| q9_v2_direct_g030 | present | direct | +6.7308 [+0.0000, +20.1923] | -0.1365 [-0.2733, -0.0151] | +0.2214 [-0.2269, +0.6545] |
+| q9_v2_direct_g030 | present | observation | +7.6923 [+0.0000, +23.0769] | -0.0015 [-0.0056, +0.0008] | -0.0008 [-0.0028, +0.0004] |
+
+These pooled case means separate the two logit derivatives and show the largest discrepancy between automatic and analytic differentiation across the two prefixes.
+
+| Run | Step | Gap D/O | Loss D/O | G cited D/O | G placebo D/O | Max absolute error |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 200 | 9.2837 / -0.0135 | 0.5957 / 0.5116 | 0.0000 / 0.0003 | 0.1639 / 0.0119 | 1.6380527267934042e-08 |
+| mg4_v2_obs_g045 | 600 | 15.6348 / 0.0000 | 0.6936 / 0.5000 | 0.0000 / 0.0000 | 0.1425 / 0.0000 | 1.6578488581941997e-11 |
+| mg4_v2_hybrid_g025 | 200 | 2.3449 / 0.0000 | 0.2682 / 0.4000 | 0.1567 / 0.0000 | 0.1905 / 0.0000 | 2.17305671235124e-08 |
+| mg4_v2_hybrid_g025 | 600 | 3.9707 / 0.0000 | 0.2635 / 0.4000 | 0.0720 / 0.0000 | 0.1922 / 0.0000 | 2.9089821218519774e-08 |
+| q9_v2_direct_g045 | 200 | 2.8315 / 0.0002 | 0.1245 / 0.3998 | 0.0361 / 0.0005 | 0.1183 / 0.0000 | 2.0589711158258694e-08 |
+| q9_v2_direct_g045 | 600 | 4.0540 / 0.0007 | 0.1123 / 0.3993 | 0.0106 / 0.0015 | 0.0951 / 0.0000 | 8.072037205320015e-09 |
+| q9_v2_direct_g030 | 200 | 2.8023 / 0.0007 | 0.1105 / 0.3993 | 0.0623 / 0.0015 | 0.1187 / 0.0000 | 3.3874374194553525e-08 |
+| q9_v2_direct_g030 | 600 | 4.0745 / 0.0015 | 0.1113 / 0.3985 | 0.0073 / 0.0030 | 0.0333 / 0.0000 | 2.674376275990653e-08 |
+
+The proposed fourfold to twentyfold dominance of the cited derivative in FEEDBACK/033 is a hypothesis about earlier learning dynamics. On these fixed training findings, the 600-step Qwen direct 0.045 model with a direct prefix had a mean absolute cited derivative of 0.01059 versus 0.09506 for the placebo. For Qwen direct 0.030 the corresponding values were 0.00725 and 0.03329. These measurements include the anchor and clipping. They do not support a universal multiplier. They cannot rule out imbalance elsewhere or establish any spillover to diagnoses. The four amended training configurations remain fixed.
+
+A model may have an open hinge in log-probability space and a nearly zero gradient on the logits when the answer is already near probability one. The measured derivatives are local to the answer logits. Neither their sizes nor the gap identify parameter updates or performance on unseen images. Prefix changes here reuse identical observed text and cues from the anchor traces whenever that prefix is included. They do not regenerate traces under the new policy. The cases were conditioned on successful assignments in the original training sample.
+
+Plan 14c60152f63e4c4d6ac1f447f91f6b8fafd4d002c9d85fa8faeb0b2d20422eb3. Report 27484dc4e5b8eec1d34db159208ca5b624913efc0ae1d1793d31baa88132f775. Two analysis runs produced identical bytes.
