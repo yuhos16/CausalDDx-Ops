@@ -4731,3 +4731,57 @@ All changes are in percentage points except intact NLL in nats. The intervals us
 | Qwen3.5-9B | Hybrid 0.045 minus Direct 0.045 | seborrheic keratosis | 13 | All three probabilities ≥0.999 | -22.635 | -22.944 |
 
 The archived per-step receipts, final adapters and training orders matched the signed records. Two arithmetic implementations agreed on every lesion sum, and the largest error over paired draws and intervals was 2.98e-13. Program revision a40f647c8ae990c2f1155e230f4371aa6127d917. Plan ee8dae3ee223accf728f5614dbd47070df4a01aef854d67b23db77b8de3e43fb. Aggregate result 899850146485929ab26acff36ae6dbcf6a9b3fdeaffc0b4aa9d0513d5b94a5b2.
+
+## Check training gradient alignment for q9_anchor_hybrid_g045 · 2026-12-24T21:29:51Z
+
+Qwen CausalDDx T026 hybrid 0.045. On the 34 fixed training cases at update 600, the median ratio of cited to placebo LoRA gradient norms was 1.3515e+05. A ratio between four and twenty accounted for 4.96% of the defined case-weighted mass. Under direct differentiation of the losses, an intact term increased the leave-one-case-out derivative on 33 cases and decreased it on 1. The mean change was -0.044828. These derivatives describe the direction at the saved parameters. They do not measure the effect of a training intervention on clinical accuracy.
+
+The signed training panel supplied 265 eligible binary finding occurrences from a previous policy. The 205 distinct direct-view inputs retained all repeated counts within each case. All rows use the same direct answer prefix and the 0.30 margin loss with and without the 0.50 intact term. The earlier T025 policy originally trained at margin 0.40. The historical CausalDDx-GRPO-only comparator never trained with the visual loss. Neither historical objective has been relabeled. The 250-update snapshot precedes activation. No gradients were applied and all outputs are conditional on the earlier panel.
+
+### Parameter gradients on selected visual edits
+
+The numerator is the Euclidean norm of the gradient of the cited log probability of the gold answer with respect to all trainable LoRA parameters. The denominator is the corresponding placebo norm. We compute a weighted median and quartiles over occurrences. Cases contribute equal mass and retain within-case multiplicity. Active restricts to nonzero cited hinge coefficients after the contrast cap. Defined excludes zero placebo norms, and subsequent proportions condition on the defined mass. A dash indicates a missing denominator.
+
+| Policy | Step | Set | Cases | Defined % | Median | Q1 | Q3 | Below 1 % | 4 to 20 % | Above 20 % |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CausalDDx-GRPO-only (ontology) | 600 | All | 34 | 100.00 | 77.981 | 4.5101 | 1752.3 | 9.50 | 11.50 | 65.01 |
+| CausalDDx-GRPO-only (ontology) | 600 | Active | 23 | 100.00 | 31.526 | 2.8844 | 221.03 | 12.68 | 14.91 | 58.80 |
+| CausalDDx T026 hybrid 0.045 | 250 | All | 34 | 100.00 | 70.777 | 4.6942 | 1880.8 | 11.07 | 10.40 | 65.75 |
+| CausalDDx T026 hybrid 0.045 | 250 | Active | 21 | 100.00 | 28.132 | 3.1558 | 266.78 | 15.84 | 14.46 | 57.34 |
+| CausalDDx T026 hybrid 0.045 | 600 | All | 34 | 100.00 | 1.3515e+05 | 171.52 | 5.8485e+05 | 7.35 | 4.96 | 82.90 |
+| CausalDDx T026 hybrid 0.045 | 600 | Active | 6 | 100.00 | 5.9933 | 0.71661 | 81.087 | 25.00 | 20.83 | 37.50 |
+
+### Directional change in intact log likelihood
+
+For each case we form the inner product of its mean intact log-likelihood gradient with a negative mean loss gradient. Other averages the loss gradients of the other 33 cases. Own uses that same case. All includes all 34. The gradients average the repeated occurrences within each case. View combines three separately differentiated log-likelihood gradients using scalar coefficients. Joint differentiates each complete loss directly. BF16 backpropagation can make these paths differ. Base omits the extra intact term. Live includes it. Entries are raw changes per unit step along the negative loss gradient. Δ is Live minus Base. The last six columns count cases using the strict numerical sign. A transition ends at zero or above in the negative-to-nonnegative column and below zero in the opposite column. No tolerance band is imposed. Inspect magnitudes alongside signs.
+
+| Policy | Step | Path | Source | Base | Live | Mean Δ | Median Δ | Up | Down | Base negative | Live negative | Neg to nonneg | Nonneg to neg |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CausalDDx-GRPO-only (ontology) | 600 | view | other | -1.2688 | -1.773 | -0.50423 | 0.00027876 | 31 | 3 | 23 | 22 | 1 | 0 |
+| CausalDDx-GRPO-only (ontology) | 600 | view | own | 9.2623 | 11.401 | 2.1389 | 8.0533e-05 | 33 | 0 | 19 | 18 | 1 | 0 |
+| CausalDDx-GRPO-only (ontology) | 600 | view | all | -0.95906 | -1.3856 | -0.42649 | 0.00030518 | 32 | 2 | 21 | 21 | 0 | 0 |
+| CausalDDx-GRPO-only (ontology) | 600 | joint | other | -1.266 | -1.7744 | -0.50835 | 0.00027901 | 31 | 3 | 23 | 22 | 1 | 0 |
+| CausalDDx-GRPO-only (ontology) | 600 | joint | own | 9.2429 | 11.396 | 2.1529 | 8.0537e-05 | 33 | 0 | 19 | 18 | 1 | 0 |
+| CausalDDx-GRPO-only (ontology) | 600 | joint | all | -0.95695 | -1.387 | -0.43008 | 0.0003049 | 32 | 2 | 21 | 21 | 0 | 0 |
+| CausalDDx T026 hybrid 0.045 | 250 | view | other | -2.4807 | -3.4901 | -1.0094 | 0.00074142 | 32 | 2 | 21 | 21 | 0 | 0 |
+| CausalDDx T026 hybrid 0.045 | 250 | view | own | 24.444 | 34.122 | 9.6781 | 0.00031848 | 33 | 0 | 16 | 16 | 0 | 0 |
+| CausalDDx T026 hybrid 0.045 | 250 | view | all | -1.6888 | -2.3839 | -0.6951 | 0.00076725 | 32 | 2 | 20 | 20 | 0 | 0 |
+| CausalDDx T026 hybrid 0.045 | 250 | joint | other | -2.4816 | -3.4905 | -1.0089 | 0.00074054 | 32 | 2 | 21 | 21 | 0 | 0 |
+| CausalDDx T026 hybrid 0.045 | 250 | joint | own | 24.422 | 34.111 | 9.689 | 0.00031002 | 33 | 0 | 16 | 16 | 0 | 0 |
+| CausalDDx T026 hybrid 0.045 | 250 | joint | all | -1.6903 | -2.3846 | -0.69423 | 0.00076529 | 32 | 2 | 20 | 20 | 0 | 0 |
+| CausalDDx T026 hybrid 0.045 | 600 | view | other | -5.5119 | -5.5529 | -0.041001 | 1.4598e-06 | 33 | 1 | 17 | 15 | 2 | 0 |
+| CausalDDx T026 hybrid 0.045 | 600 | view | own | 0.39103 | 0.40172 | 0.010693 | 1.9719e-07 | 33 | 0 | 7 | 4 | 3 | 0 |
+| CausalDDx T026 hybrid 0.045 | 600 | view | all | -5.3382 | -5.3777 | -0.03948 | 1.4205e-06 | 33 | 1 | 16 | 14 | 2 | 0 |
+| CausalDDx T026 hybrid 0.045 | 600 | joint | other | -5.5104 | -5.5552 | -0.044828 | 1.4407e-06 | 33 | 1 | 17 | 15 | 2 | 0 |
+| CausalDDx T026 hybrid 0.045 | 600 | joint | own | 0.39076 | 0.40143 | 0.010674 | 4.5261e-07 | 33 | 0 | 7 | 4 | 3 | 0 |
+| CausalDDx T026 hybrid 0.045 | 600 | joint | all | -5.3368 | -5.38 | -0.043196 | 1.4019e-06 | 33 | 1 | 16 | 14 | 2 | 0 |
+
+The case's own gradient contributes mechanically whenever the likelihood penalty is active. Whether other cases benefit depends on cross-case alignment. These are local directional derivatives, before GRPO, binding weights, gradient clipping or AdamW. They cannot identify a causal explanation for changes between trained checkpoints. Results are descriptive and have no role in selection.
+
+| Policy | Step | LoRA parameters | Active hinge % | Uncapped intact term % | Largest view vs joint score difference |
+| --- | --- | ---: | ---: | ---: | ---: |
+| CausalDDx-GRPO-only (ontology) | 600 | 58195968 | 64.64 | 97.06 | 0 |
+| CausalDDx T026 hybrid 0.045 | 250 | 58195968 | 59.13 | 97.06 | 0 |
+| CausalDDx T026 hybrid 0.045 | 600 | 58195968 | 16.67 | 97.06 | 0 |
+
+The two calculations used identical input feature digests within and across policies. The maximum score difference refers to the three log probabilities before differentiating. Report digest 5a45b099f12bd46097a7a36f3a309244cb8e20c8a207b4434cc1523eadf08588. Design 8c35d6fa84b40c23750495421e5159c19f4a3b7acf2decc6be716ef65c513df5. No gradients, responses or example identifiers are included.
