@@ -365,3 +365,7 @@ On the first 200 Qwen v2 updates, 8,560 of 36,884 eligible pairs had a different
 ## q9_v2_direct_g045 step=279 elapsed=1.763h · 2026-12-23T23:31:46Z
 
 Verified 279 optimizer updates and 71,424 sampled responses. Mean training accuracy was 79.81%, with 2 invalid traces and 0 at the token limit. The ranks generated 4,261,493 tokens. Mean update time was 21.94 seconds. Highest policy allocation was 42.59 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## q9_v2_direct_g045 step=357 elapsed=2.236h · 2026-12-24T00:00:15Z
+
+Verified 357 optimizer updates and 91,392 sampled responses. Mean training accuracy was 80.14%, with 6 invalid traces and 0 at the token limit. The ranks generated 5,466,659 tokens. Mean update time was 21.91 seconds. Highest policy allocation was 42.59 GiB. Status RUNNING. [Details](TASK-025_details.md).

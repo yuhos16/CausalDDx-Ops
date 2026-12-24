@@ -2099,3 +2099,20 @@ Across all updates, the mean binding loss was 0.234558, mean placebo minus cited
 | Derm7pt | 14370 |
 | SkinCon | 12753 |
 | IU-Xray | 4433 |
+
+## q9_v2_direct_g045 step=357 elapsed=2.236h · 2026-12-24T00:00:15Z
+
+Verified 357 optimizer updates and 91,392 sampled responses. Mean training accuracy was 80.14%, with 6 invalid traces and 0 at the token limit. The ranks generated 5,466,659 tokens. Mean update time was 21.91 seconds. Highest policy allocation was 42.59 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 209957949d641353b3fbb72dccb5665330af72480ee56e9a5cc7d186ef73941b. Adapter 6b3226544105809de0128d21bac906c306846706b4ee5f3474d1c4e7ff7abd55. Snapshot cbb618ef399104bbdc084953bd894ed4d60f55c91b3d7820a8b285dc806a1678 across 17 files. Audit f22b3873071120c3982f6485432e6992d24aace1fc19581662f2aaaa31be2378. Signed rank receipts 5ff6cfb41c4d1c8ca3d23eaabf624d03e6d15b58cbebd5ea47bebcbb8d85bc8e.
+
+The independent receipt calculation verified 148,464 directed observations, 18 repeated observations, 3,862 attenuated responses and 67,018 cited and placebo comparisons. Positive unscaled contrasts occurred on 56,551 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.219326, mean placebo minus cited log probability 1.887031, active fraction 0.400944, and mean squared placebo drift 0.308998. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. We verified 0 observation-conditioned and 67,018 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 0.0136449. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 26400 |
+| Derm7pt | 18642 |
+| SkinCon | 16303 |
+| IU-Xray | 5673 |
