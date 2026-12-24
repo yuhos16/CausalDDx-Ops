@@ -479,3 +479,7 @@ Verified 600 optimizer updates and 153,600 sampled responses. Mean training accu
 ## Replay training answer paths across twelve training snapshots · 2026-12-24T05:38:06Z
 
 The saved rollout queues after updates 3, 200 and 400 supply updates 4, 201 and 401. Replaying their 96 matched prompt occurrences per policy recovers each selected training citation, the answer token sequence and the first scored position. For observation-conditioned pairs, an independent linear scan of the generated tokens located the last complete observation. All stored masked-prefix digests and scored-span lengths agreed with this reconstruction. Direct pairs had no observation-prefix receipt. The direct check compares tokenizer output with the registered path and does not observe the GPU input tensor. The stopped arm remains outside this comparison. [Details](TASK-025_details.md).
+
+## Start q9_v2_direct_g030 clinical evaluation · 2026-12-24T05:38:31Z
+
+Seven physical GPUs are processing eight logical evaluation shards for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-025_details.md).

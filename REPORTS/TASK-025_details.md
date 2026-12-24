@@ -2877,3 +2877,9 @@ The saved rollout queues after updates 3, 200 and 400 supply updates 4, 201 and 
 | q9_v2_direct_g030 | 768 | 574 | 0 | 574 | 112 |
 
 The last column counts response pairs for which jointly encoding the answer tag and label changes the token sequence. Repeated occurrences remain in the count. All differences were in Derm1M. The sampled steps audit implementation, with no performance comparison or selection. Training queue replay SHA-256 5756b5d0eb98cb7b512a824233faf23d78727f35695638c331cb396dbe630205. No generated text, prompt identifiers or images are published.
+
+## Start q9_v2_direct_g030 clinical evaluation · 2026-12-24T05:38:31Z
+
+Seven physical GPUs are processing eight logical evaluation shards for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_q9_v2_direct_g030. Adapter SHA-256 is 5ff2746b9b550569364ecf5fc155f03366034e7b88378e0878a5d68d7a58f3a7.
