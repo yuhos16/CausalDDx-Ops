@@ -2303,3 +2303,20 @@ We passed the frozen paired inputs through the standard policy forward method to
 This checks two scoring paths with the same frozen model and batch layout. The earlier comparison against online training used a different batch layout and retains its recorded BF16 discrepancies. The forward check does not reproduce an optimizer update or measure clinical performance. The shared visual editor and label projection are outside the scope of this comparison.
 
 Six guarded receipts 07944f8160f03a6f4948ea6a0a156d38afa37167b2387e6bd56c31cef7ee4948. Standard policy 84707f9a65e9344862fafaf5147978d36a716aeb93aa29a29960f241df1edfac. Verification program e33ff70fe26c60b054928e4c491dc31226bf9213fc4dac1ee7e01726c7664159.
+
+## Recheck numerical precision for the eight MedGemma policies · 2026-12-24T01:52:58Z
+
+We exercised all eight frozen MedGemma policies on training images, in both BF16 and FP32. The seven-option template used eight Derm7pt training cases and the binary template used eight Derm1M training images. Each adapter sequence ends with a previously scored policy. All 12 within-process repeat checks matched exactly. Across fresh processes 20 of 20 long-context blocks matched the earlier check by digest. These comparisons concern numerical reproducibility on fixed requests.
+
+| Prompt | Fixture | Adapter order | Blocks across both modes | Edits per block | Peak GiB |
+| --- | --- | --- | ---: | ---: | ---: |
+| Seven options | short | 0 → 1 → 2 → 1 | 8 | 6 | 23.80 |
+| Seven options | controls | 0 → 3 → 4 → 3 | 8 | 6 | 23.80 |
+| Seven options | long | 0 → 5 → 6 → 7 → 5 | 10 | 8 | 26.61 |
+| Binary | short | 0 → 1 → 2 → 1 | 8 | 0 | 18.03 |
+| Binary | controls | 0 → 3 → 4 → 3 | 8 | 0 | 18.03 |
+| Binary | long | 0 → 5 → 6 → 7 → 5 | 10 | 0 | 19.14 |
+
+A block contains eight score requests. The policies in order from 0 through 7 are zero-shot, SFT, Outcome, Occlusion, S-Only Ont, CausalDDx v1 and the two v2 policies at 0.045 and 0.025. Short and control fixtures used the same scripted contexts with different adapters. Each precision pair retained the input IDs and feature hashes. No clinical evaluation image or label was used. These checks do not change the registered arithmetic comparison.
+
+Guard digests 9856c353d053931ba040a3b33706c1ce432d32c885dfcf8b41290e4c1895c025. Training artifacts 9d9bee5e7dcfc488af5619920690ef1b36a7fbb28855bfda2551c461a42ee3d3.

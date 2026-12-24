@@ -405,3 +405,7 @@ On the revised inference release, we compared two engine configurations without 
 ## Check the paired prefix log probabilities using the training policy · 2026-12-24T01:50:31Z
 
 We passed the frozen paired inputs through the standard policy forward method to check every recorded answer log probability from the prefix experiment. All 9,144 log sums met the absolute tolerance of 0.000001 and relative tolerance of 0.00001. Of these, 9,144 matched exactly. Each training response contributes two contexts and three visual conditions. For every policy the feature tensor digest, answer pair identifiers and step-200 adapter agreed with the existing replay. [Details](TASK-025_details.md).
+
+## Recheck numerical precision for the eight MedGemma policies · 2026-12-24T01:52:58Z
+
+We exercised all eight frozen MedGemma policies on training images, in both BF16 and FP32. The seven-option template used eight Derm7pt training cases and the binary template used eight Derm1M training images. Each adapter sequence ends with a previously scored policy. All 12 within-process repeat checks matched exactly. Across fresh processes 20 of 20 long-context blocks matched the earlier check by digest. These comparisons concern numerical reproducibility on fixed requests. [Details](TASK-025_details.md).
