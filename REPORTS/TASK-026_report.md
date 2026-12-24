@@ -560,3 +560,7 @@ On the screened Qwen development inputs, the mean change in direct answer span n
 ## Replay training diagnosis contexts for q9_anchor_hybrid_g045 · 2026-12-24T21:34:28Z
 
 For q9_anchor_hybrid_g045, 88 assigned training diagnosis pairs came from 11 prompt occurrences. The sampled differential contained the literal target on 88 pairs. Mean answer NLL changed by -0.0105 nats over 88 pairs for the sampled path relative to the observation prefix, and by +0.1278 nats over 88 pairs when replacing the target string in a re-encoded differential. These are conditional training measurements with no role in selection. [Details](TASK-026_details.md).
+
+## Verify first answers for q9_anchor_hybrid_g045 · 2026-12-24T21:35:30Z
+
+Qwen3.5-9B with CausalDDx-Anchor-hybrid-045-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 874 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-026_details.md).
