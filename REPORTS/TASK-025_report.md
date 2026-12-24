@@ -781,3 +781,7 @@ With an active adapter at the C1 batch sizes, 954/960 complete responses and 954
 ## Register a training replay with exchanged worker assignments · 2026-12-24T07:51:13Z
 
 Before the next training-only check we fix one further replay on the same image tuples and the same five devices. Exchange the IPC and local devices within each model family. Keep the standalone comparison on the same device. Compare text and parsed labels between the two runs within each mode and compare the modes on the same physical device. Report the overlap of positions with differing labels across the two mode comparisons. [Details](TASK-025_details.md).
+
+## Recheck training labels after exchanging execution devices · 2026-12-24T07:56:39Z
+
+After swapping the GPUs used by the two vLLM modes, parsed labels disagreed in 8 of 1,280 training positions, compared with 10 in the original assignment. Among 14 positions with a difference in either replay, 4 showed a difference in both. Switching devices within the same mode yielded 5 disagreements for IPC and 5 for local execution. [Details](TASK-025_details.md).

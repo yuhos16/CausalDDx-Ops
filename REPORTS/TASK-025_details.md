@@ -4918,3 +4918,34 @@ Plan SHA-256 493e484386d9fb48e8ea9fa38df15428e39a8578a508691c581a7df69c3623c2. M
 Before the next training-only check we fix one further replay on the same image tuples and the same five devices. Exchange the IPC and local devices within each model family. Keep the standalone comparison on the same device. Compare text and parsed labels between the two runs within each mode and compare the modes on the same physical device. Report the overlap of positions with differing labels across the two mode comparisons.
 
 The repeated prompts do not provide independent evidence or a new evaluation population. This diagnostic does not alter the original study or its evaluation. Replay launcher SHA-256 74155303f617792bf438eed023a0f1c5941ba48999e9a2799bc93dbf16f98dea.
+
+## Recheck training labels after exchanging execution devices · 2026-12-24T07:56:39Z
+
+After swapping the GPUs used by the two vLLM modes, parsed labels disagreed in 8 of 1,280 training positions, compared with 10 in the original assignment. Among 14 positions with a difference in either replay, 4 showed a difference in both. Switching devices within the same mode yielded 5 disagreements for IPC and 5 for local execution.
+
+| Training comparison | N | Exact responses | Same labels | Valid switches | Invalid left | Invalid right | Both invalid |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| IPC vs local, initial assignment | 1280 | 1142 | 1270 | 10 | 0 | 0 | 0 |
+| IPC vs local, exchanged assignment | 1280 | 1142 | 1272 | 8 | 0 | 0 | 0 |
+| IPC on the two devices | 1280 | 1145 | 1275 | 5 | 0 | 0 | 0 |
+| Local on the two devices | 1280 | 1275 | 1275 | 5 | 0 | 0 | 0 |
+| Same GPU, IPC then local | 1280 | 1141 | 1269 | 11 | 0 | 0 | 0 |
+| Same GPU, local then IPC | 1280 | 1143 | 1273 | 7 | 0 | 0 | 0 |
+| Standalone on the same GPU | 320 | 320 | 320 | 0 | 0 | 0 | 0 |
+| Second IPC, SFT vs repeated SFT | 320 | 320 | 320 | 0 | 0 | 0 | 0 |
+| Second local, SFT vs repeated SFT | 320 | 317 | 317 | 3 | 0 | 0 | 0 |
+
+The next table counts differing parsed labels. Columns for the same GPU compare modes in opposite orders on the two devices. The same-mode columns compare different physical devices.
+
+| Family | Stage | N | First | Exchanged | Both | Either | IPC repeat | Local repeat | Same GPU, IPC first | Same GPU, local first |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Base | 128 | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 1 |
+| MedGemma-4B | SFT | 128 | 0 | 1 | 0 | 1 | 0 | 1 | 1 | 0 |
+| MedGemma-4B | Outcome-GRPO | 128 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| MedGemma-4B | SFT repeat | 128 | 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| Qwen3.5-9B | Base | 192 | 3 | 2 | 1 | 4 | 3 | 0 | 3 | 2 |
+| Qwen3.5-9B | SFT | 192 | 1 | 1 | 0 | 2 | 0 | 2 | 1 | 1 |
+| Qwen3.5-9B | Outcome-GRPO | 192 | 2 | 2 | 2 | 2 | 0 | 0 | 2 | 2 |
+| Qwen3.5-9B | SFT repeat | 192 | 2 | 1 | 0 | 3 | 1 | 2 | 2 | 1 |
+
+Every comparison preserves draw position and pass number. Shared invalid answers count as equal labels. A valid switch requires two distinct valid labels. This is one device exchange, with repeated inputs and time confounded with assignment. The diagnostic measures observed reproducibility on training prompts. It cannot establish a transport effect on accuracy. The study retains every original first answer and the original endpoint definitions. The second analysis pass matched the complete result. SHA-256 e658a434216f5e16305c65de086fd69e625d971cff35662f1a4b72f0127c5566.
