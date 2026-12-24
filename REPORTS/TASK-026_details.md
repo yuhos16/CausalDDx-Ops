@@ -5861,3 +5861,18 @@ Training split eaae2a153d1492d0cc0eae2474eecdb58210b2be6cabb584dc1d29365e0148ea.
 | --- | ---: | ---: |
 | mg4 | 280c722afeed324a20850df71f5d8867da9fc3afda0af78f0f8ddb30b556f3b1 | bc60b457fb391f6c33c60d03248e4c351e7b0ce34c88d9d6d32bce4c60a0215a |
 | q9 | 098deea4e474c309fe18937fcf082e847edbb627e2ce069f1b7554d24392c930 | 48aa572a1472e30ebb4b64e7c7976a527cbd8eb2e15c73e1fd71133f4a51f5dc |
+
+## Seal the pure text inversion measurements · 2026-12-24T21:44:04Z
+
+The four new policies returned 1,580 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers.
+
+| Policy | Eligible | Ineligible |
+| --- | ---: | ---: |
+| mg4_anchor_hybrid_g020 | 395 | 0 |
+| mg4_anchor_hybrid_g040 | 395 | 0 |
+| q9_anchor_direct_g045 | 395 | 0 |
+| q9_anchor_hybrid_g045 | 395 | 0 |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| text.json | 9be615717569f960556b9b3e3b4a297b40b7eee3ff6ca65871d8fc0830c67331 |
