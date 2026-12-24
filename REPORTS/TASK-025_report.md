@@ -789,3 +789,7 @@ After swapping the GPUs used by the two vLLM modes, parsed labels disagreed in 8
 ## Audit seven GPU timelines through signature inference · 2026-12-24T07:58:17Z
 
 Across seven GPUs from 2026-12-23T09:39:51.000Z through the end of signature inference at 2026-12-24T07:56:54.016Z, the wall-time weighted utilization was 65.72%. The four completed training windows averaged 68.99%. The stopped arm, keepalive periods and time outside the identified jobs are separate. The overall figure includes all of them. [Details](TASK-025_details.md).
+
+## Seal both signature suites before reference joins · 2026-12-24T08:00:39Z
+
+All 768 logical files and their metadata passed independent source and prompt reconstruction. Sealed 85,952 first responses and 64,816 risk records. The worker measured 3,595 candidate intervention pairs before any correctness filter. 0 edited tensors equaled their originals. Counts after clinical eligibility may be much smaller. [Details](TASK-025_details.md).
