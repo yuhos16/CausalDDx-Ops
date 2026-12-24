@@ -5044,3 +5044,105 @@ The 20,268 option scores were sealed before the reference join. The replay repro
 | devloss_worker_q9_sonly_ont_v2_600 | 660cf9bdc9b27c893154d384a7bbe885d277fb7f0ac3432b684c07892dda5391 |
 | devloss_worker_q9_v2_direct_g045_200 | 80f220458e5788f2b3394a7d517634a71e9db51f04e03a916770aff44d0724ca |
 | devloss_worker_q9_v2_direct_g045_600 | cdcf78955395921f3d36dc0271a74f25cdb577c2e1fd977406d10dfd72c7afbd |
+
+## Replay training diagnosis contexts for q9_anchor_hybrid_g045 · 2026-12-24T21:34:28Z
+
+For q9_anchor_hybrid_g045, 88 assigned training diagnosis pairs came from 11 prompt occurrences. The sampled differential contained the literal target on 88 pairs. Mean answer NLL changed by -0.0105 nats over 88 pairs for the sampled path relative to the observation prefix, and by +0.1278 nats over 88 pairs when replacing the target string in a re-encoded differential. These are conditional training measurements with no role in selection.
+
+The fixed queues covered 96 Derm7pt training diagnosis draws from 12 prompt occurrences and 12 distinct training IDs. The answer was correct for 88 draws. Only correct draws assigned a cited and placebo pair during training enter the comparison. No edits were made to the images during this replay. The main scores use all five answer options in a single batch per context and the saved adapter preceding updates 251, 252 and 401. Sampling used the preceding generation snapshot. Only answer tokens contribute to each loss, excluding the closing tag. Raw NLL is in nats. Lower values correspond to greater likelihood. The option NLL renormalizes over the five answers. The top columns require a unique maximum over those five options. No clinical predictions were changed.
+
+0 of the paired draws failed the trace format check. The sampled answer suffix matched exactly in 88 cases. Of the paired draws, 88 had a nonempty differential between the last observation and the answer. Literal mentions appeared in the observation prefix on 0 draws. Re-encoding the intervening text exactly recovered the sampled tokens in 88 cases. The replacement uses “the condition” for each whole-word, case-insensitive occurrence of the target inside the first intervening differential. A total of 88 draws had a replacement, and 0 retained a literal match elsewhere in the intervening text. The neutral string is “Consider the differential diagnosis.” A missing or misaligned context is omitted only from measurements requiring that context. Every contrast uses its own intersection.
+
+| Context | Pairs | Groups | Mean NLL | Median | Prompt-weighted mean | Option NLL | Above 2 | Zero | Target top | Other top | Ties |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Direct answer | 88 | 11 | 0.0136 | 0.0021 | 0.0136 | 0.0109 | 0 | 0 | 88 | 8 | 0 |
+| Through last observation | 88 | 11 | 0.0105 | 0.0006 | 0.0105 | 0.0086 | 0 | 0 | 88 | 8 | 0 |
+| Empty differential | 88 | 11 | 0.0200 | 0.0012 | 0.0200 | 0.0179 | 0 | 0 | 88 | 8 | 0 |
+| Neutral differential | 88 | 11 | 0.0374 | 0.0057 | 0.0374 | 0.0330 | 0 | 0 | 88 | 8 | 0 |
+| Exact sampled path | 88 | 11 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0 | 8 | 88 | 8 | 0 |
+| Re-encoded intervening text | 88 | 11 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0 | 8 | 88 | 8 | 0 |
+| Literal target replaced | 88 | 11 | 0.1278 | 0.0444 | 0.1278 | 0.1188 | 0 | 0 | 84 | 12 | 0 |
+
+The difference is the first context minus the second. “First only” and “second only” count pairs above 2 nats under just that context. The final column counts changes in the set of top-ranked options, including ties. The all-contexts slice requires all seven paths. Prompt weighting first averages over the available draws within each prompt occurrence.
+
+| Contrast | Slice | Pairs | Groups | Mean | Median | Prompt mean | Option mean | Solo mean | Lower | Higher | First only | Second only | Top changed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Through last observation minus Direct answer | All available | 88 | 11 | -0.0031 | -0.0005 | -0.0031 | -0.0023 | -0.0029 | 72 | 16 | 0 | 0 | 0 |
+| Through last observation minus Direct answer | All contexts | 88 | 11 | -0.0031 | -0.0005 | -0.0031 | -0.0023 | -0.0029 | 72 | 16 | 0 | 0 | 0 |
+| Through last observation minus Direct answer | Excluding other | 80 | 10 | -0.0032 | -0.0001 | -0.0032 | -0.0023 | -0.0028 | 64 | 16 | 0 | 0 | 0 |
+| Through last observation minus Direct answer | Named with replacement | 80 | 10 | -0.0032 | -0.0001 | -0.0032 | -0.0023 | -0.0028 | 64 | 16 | 0 | 0 | 0 |
+| Empty differential minus Through last observation | All available | 88 | 11 | +0.0094 | +0.0006 | +0.0094 | +0.0093 | +0.0099 | 29 | 59 | 0 | 0 | 0 |
+| Empty differential minus Through last observation | All contexts | 88 | 11 | +0.0094 | +0.0006 | +0.0094 | +0.0093 | +0.0099 | 29 | 59 | 0 | 0 | 0 |
+| Empty differential minus Through last observation | Excluding other | 80 | 10 | +0.0104 | +0.0011 | +0.0104 | +0.0103 | +0.0110 | 21 | 59 | 0 | 0 | 0 |
+| Empty differential minus Through last observation | Named with replacement | 80 | 10 | +0.0104 | +0.0011 | +0.0104 | +0.0103 | +0.0110 | 21 | 59 | 0 | 0 | 0 |
+| Neutral differential minus Through last observation | All available | 88 | 11 | +0.0269 | +0.0054 | +0.0269 | +0.0244 | +0.0266 | 0 | 88 | 0 | 0 | 0 |
+| Neutral differential minus Through last observation | All contexts | 88 | 11 | +0.0269 | +0.0054 | +0.0269 | +0.0244 | +0.0266 | 0 | 88 | 0 | 0 | 0 |
+| Neutral differential minus Through last observation | Excluding other | 80 | 10 | +0.0294 | +0.0079 | +0.0294 | +0.0268 | +0.0291 | 0 | 80 | 0 | 0 | 0 |
+| Neutral differential minus Through last observation | Named with replacement | 80 | 10 | +0.0294 | +0.0079 | +0.0294 | +0.0268 | +0.0291 | 0 | 80 | 0 | 0 | 0 |
+| Exact sampled path minus Through last observation | All available | 88 | 11 | -0.0105 | -0.0006 | -0.0105 | -0.0086 | -0.0102 | 88 | 0 | 0 | 0 | 0 |
+| Exact sampled path minus Through last observation | All contexts | 88 | 11 | -0.0105 | -0.0006 | -0.0105 | -0.0086 | -0.0102 | 88 | 0 | 0 | 0 | 0 |
+| Exact sampled path minus Through last observation | Excluding other | 80 | 10 | -0.0115 | -0.0005 | -0.0115 | -0.0094 | -0.0111 | 80 | 0 | 0 | 0 | 0 |
+| Exact sampled path minus Through last observation | Named with replacement | 80 | 10 | -0.0115 | -0.0005 | -0.0115 | -0.0094 | -0.0111 | 80 | 0 | 0 | 0 | 0 |
+| Re-encoded intervening text minus Exact sampled path | All available | 88 | 11 | +0.0000 | +0.0000 | +0.0000 | +0.0000 | +0.0000 | 0 | 0 | 0 | 0 | 0 |
+| Re-encoded intervening text minus Exact sampled path | All contexts | 88 | 11 | +0.0000 | +0.0000 | +0.0000 | +0.0000 | +0.0000 | 0 | 0 | 0 | 0 | 0 |
+| Re-encoded intervening text minus Exact sampled path | Excluding other | 80 | 10 | +0.0000 | +0.0000 | +0.0000 | +0.0000 | +0.0000 | 0 | 0 | 0 | 0 | 0 |
+| Re-encoded intervening text minus Exact sampled path | Named with replacement | 80 | 10 | +0.0000 | +0.0000 | +0.0000 | +0.0000 | +0.0000 | 0 | 0 | 0 | 0 | 0 |
+| Literal target replaced minus Re-encoded intervening text | All available | 88 | 11 | +0.1278 | +0.0443 | +0.1278 | +0.1188 | +0.1255 | 0 | 88 | 0 | 0 | 4 |
+| Literal target replaced minus Re-encoded intervening text | All contexts | 88 | 11 | +0.1278 | +0.0443 | +0.1278 | +0.1188 | +0.1255 | 0 | 88 | 0 | 0 | 4 |
+| Literal target replaced minus Re-encoded intervening text | Excluding other | 80 | 10 | +0.1402 | +0.0556 | +0.1402 | +0.1304 | +0.1377 | 0 | 80 | 0 | 0 | 4 |
+| Literal target replaced minus Re-encoded intervening text | Named with replacement | 80 | 10 | +0.1402 | +0.0556 | +0.1402 | +0.1304 | +0.1377 | 0 | 80 | 0 | 0 | 4 |
+| Literal target replaced minus Through last observation | All available | 88 | 11 | +0.1173 | +0.0437 | +0.1173 | +0.1102 | +0.1153 | 0 | 88 | 0 | 0 | 4 |
+| Literal target replaced minus Through last observation | All contexts | 88 | 11 | +0.1173 | +0.0437 | +0.1173 | +0.1102 | +0.1153 | 0 | 88 | 0 | 0 | 4 |
+| Literal target replaced minus Through last observation | Excluding other | 80 | 10 | +0.1288 | +0.0539 | +0.1288 | +0.1211 | +0.1266 | 0 | 80 | 0 | 0 | 4 |
+| Literal target replaced minus Through last observation | Named with replacement | 80 | 10 | +0.1288 | +0.0539 | +0.1288 | +0.1211 | +0.1266 | 0 | 80 | 0 | 0 | 4 |
+
+| Slice | Pairs | Groups | Mentions | Logged above 2 | Direct | Observation | Empty | Neutral | Sampled | Re-encoded | Replaced |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Update 251 | 32 | 4 | 32 | 0 | 0.0119 | 0.0049 | 0.0131 | 0.0345 | 0.0000 | 0.0000 | 0.1021 |
+| Update 252 | 32 | 4 | 32 | 0 | 0.0255 | 0.0240 | 0.0417 | 0.0682 | 0.0000 | 0.0000 | 0.2492 |
+| Update 401 | 24 | 3 | 24 | 0 | 0.0001 | 0.0000 | 0.0000 | 0.0001 | 0.0000 | 0.0000 | 0.0004 |
+| Target in differential | 88 | 11 | 88 | 0 | 0.0136 | 0.0105 | 0.0200 | 0.0374 | 0.0000 | 0.0000 | 0.1278 |
+| Differential without literal target | 0 | 0 | 0 | 0 | — | — | — | — | — | — | — |
+| melanoma | 8 | 1 | 8 | 0 | 0.0006 | 0.0002 | 0.0018 | 0.0021 | 0.0000 | 0.0000 | 0.0098 |
+| nevus | 56 | 7 | 56 | 0 | 0.0109 | 0.0089 | 0.0100 | 0.0227 | 0.0000 | 0.0000 | 0.0663 |
+| basal cell carcinoma | 8 | 1 | 8 | 0 | 0.0298 | 0.0376 | 0.1032 | 0.1472 | 0.0000 | 0.0000 | 0.7176 |
+| seborrheic keratosis | 8 | 1 | 8 | 0 | 0.0395 | 0.0149 | 0.0442 | 0.1011 | 0.0000 | 0.0000 | 0.2110 |
+| other | 8 | 1 | 8 | 0 | 0.0034 | 0.0007 | 0.0005 | 0.0020 | 0.0000 | 0.0000 | 0.0036 |
+
+| Context | Pairs | Five options | Single target | Mean absolute gap | Maximum absolute gap | Crossings of 2 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Direct answer | 88 | 0.0136 | 0.0131 | 0.0008 | 0.0064 | 0 |
+| Through last observation | 88 | 0.0105 | 0.0102 | 0.0009 | 0.0321 | 0 |
+| Empty differential | 88 | 0.0200 | 0.0202 | 0.0005 | 0.0059 | 0 |
+| Neutral differential | 88 | 0.0374 | 0.0368 | 0.0021 | 0.0210 | 0 |
+| Exact sampled path | 88 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0 |
+| Re-encoded intervening text | 88 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0 |
+| Literal target replaced | 88 | 0.1278 | 0.1255 | 0.0080 | 0.0893 | 0 |
+
+The registered training prefix for this arm is through last observation. Its five-option replay differed from the recorded three-view intact score by 0.0005 nats in mean absolute error and 0.0155 at maximum, with 0 changes in whether NLL exceeded 2. The single-target replay separately checks batch-shape sensitivity. The replay uses the same LoRA tensors and cached unedited image features, with different batch composition. Its numbers cannot replace the logged training derivatives.
+
+The explicit target string can expose the answer. Replacing it can change sentence length, grammar and semantics. Literal matching misses synonyms, and “other” is ambiguous. A single prompt can supply multiple correlated draws. Consequently these diagnostics alone establish neither a grounding benefit nor a clinical effect. The independent reduction checked 2709 fields with a maximum absolute discrepancy of 2.22e-16.
+
+| File or job | SHA-256 |
+| --- | --- |
+| Plan | bdc816ef07bacdb7b3463bbfb8482980a95a116b9c83dcf9b211c9a5e55d6690 |
+| Input summary | 28de6a514c74d315616fdd8ffb8c5d8a442a4924415ab461dd6727dc2fd1ea80 |
+| Aggregate | e713cb18b09913bae4e3f02a6bab40a9317f7d27e85a16ecdc4f35ab2d0b7120 |
+| Independent audit | d610465d4bf7f8f829d9cf4d53fbc02d301f1e111784f73a2ab2d56010e073b8 |
+| q9_anchor_hybrid_g045_250_joint | f9a0eb2d5b73cffdca9e3e4a0d004e2f3ce55d0f8a7b00a09a2e5b2404613b15 |
+| q9_anchor_hybrid_g045_250_single | 5d31562eaff29017022de2fad6cb217ce305502cd0c978e5b92847a857200d6c |
+| q9_anchor_hybrid_g045_251_joint | 0d57c5e99bbe1fc8a2a8e458b04f911439d6937d1c556a01382c35d901e62fd3 |
+| q9_anchor_hybrid_g045_251_single | 544ce263e2bb797ed9d7b6d8652468a2314cf8b7267783a002c47fcdcfe8e5c2 |
+| q9_anchor_hybrid_g045_400_joint | 76c42fcef01bd8ab871c9351ea0f94de21fcae32b9a0e0530feccf1a0cf8ae24 |
+| q9_anchor_hybrid_g045_400_single | 95d74e4577290c217d551fb6480d2e57586470b1ecbecc02c97513717ae180da |
+| dx_context_q9_anchor_hybrid_g045_600 | 8f96bf79d6829cda9b509c61f21603e285406e54650177c276044ebe2c7023c6 |
+| dx_context_q9_anchor_hybrid_g045_600_verify | 200a7cdfa1eae5f3b325bc216c1c913c34e3e8fccd2d00a19ef7f4423cc1235c |
+| dx_independent_q9_anchor_hybrid_g045 | a894746a94d08ccd6eccb25313fb6559323956e9d6b3da30c3e102f619c6f7b9 |
+| dx_summary_q9_anchor_hybrid_g045 | 87170d0eb07850240d871d55869445e4548884441aa4c23bb20174b927559c09 |
+| dx_summary_q9_anchor_hybrid_g045_verify | 6c388e94d5dfef35c93d5c2da975c8f9b6d0f915c62af8faf5230b0a6ced61b3 |
+| dx_worker_q9_anchor_hybrid_g045_250_joint | 538920fe5623e6713a777313809ac7c59d0f6f189e91bfada7880c835987537e |
+| dx_worker_q9_anchor_hybrid_g045_250_single | 1c3a07256458c6ff0d56dbfa1af656204b008c6c36d3f0154856094d36de7738 |
+| dx_worker_q9_anchor_hybrid_g045_251_joint | 8511dc34173f5115a6af8cd6e29fde5064289efc6cf0a0e4103f99f0c269dea1 |
+| dx_worker_q9_anchor_hybrid_g045_251_single | 6fb3fd4395eafddef69fad2e92a07d64bb5cef6e5b23daedc95cf4e7f905e4ff |
+| dx_worker_q9_anchor_hybrid_g045_400_joint | 4f7776512fc90b1fc5dbd54ab9e201439e5734384743d1efef4db4e14da85581 |
+| dx_worker_q9_anchor_hybrid_g045_400_single | 9ab29837f7ac4f36b89568813f8ba9f88f992f276e982c191236d337e081fbaf |
