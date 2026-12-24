@@ -1526,3 +1526,31 @@ We paired all 64,000 warmup draws in mg4_anchor_hybrid_g020 (left) and mg4_ancho
 A multiset retains repeated concepts and their polarities. The scores column counts changes in the stored score arrays at equal ordered evidence. The other columns can overlap. A match on correctness allows two different wrong diagnoses. The stored records omit generated prose, so this table cannot establish identical text. The pending queues support a separate token-level check at the snapshot boundaries. The observation that trajectories can differ before either arm uses binding limits the attribution of later differences to a single hyperparameter. These are two training runs with a common seed and no held-out score was used.
 
 This exploratory check followed the first MedGemma comparison at step 200. Both passes verified the full ordered receipt digests and produced identical aggregate bytes. Program 166e08db70937da197b335f94a2f51ab4ff38a9b989ce3b590cdf5fc36b6e248. Ordered prompts 2b6f78afceea2cb3e61fb24698d7994cdba34492ed2d8f27f38c005c379eaced. Summary 62689ac5bf74b061aba69ac2de5c1a59c93481f28dbd227c4414dc35b8246119.
+
+## mg4_anchor_hybrid_g040 step=354 elapsed=1.640h · 2026-12-24T13:28:49Z
+
+Verified 354 optimizer updates and 90,624 sampled responses. Mean training accuracy was 77.11%, with 4 invalid traces and 1 at the token limit. The ranks generated 5,648,376 tokens. Mean update time was 16.26 seconds. Highest policy allocation was 33.91 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order a44d73826851e89cc09621b6a45fe0c6f5febd9df528d0cf5692e90d510399e2. Adapter 436a87139055a39895881db6c7bb033f4d969ccca0280fc9b6dcd5ef75785534. Snapshot 890342526c1924c22d6fc444694baf863de2fd2f0f0c86c67fcc148a27730f87 across 17 files. Audit e2a93f935f9fa1e0605d1659ef4c13419ae5896a6cf02c9e50e1af43e11d7b0b. Signed rank receipts 8b44e028225afef6243127970b835ed3c34927153f4e7f0f6886d7906b027320.
+
+The independent receipt calculation verified 156,675 directed observations, 56 repeated observations, 4,149 attenuated responses and 11,384 cited and placebo comparisons. Positive unscaled contrasts occurred on 5,064 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.134144, mean placebo minus cited log probability 1.233336, active fraction 0.206343, and mean squared placebo drift 1.474859. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 2,218 observation-conditioned and 9,166 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 0.0570983. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 354 was 0.040. The first 250 updates had zero interventions. The active phase has 104 updates and 1 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Active phase | Steps | Effective λ | Intact NLL | Capped NLL | Contrast | Binding loss | Placebo MSE | Over NLL cap % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g040 | 104 | 0.04 | 12.857311 | 0.275015 | 0.319099 | 0.456607 | 5.020193 | 13.206 |
+
+| Update | Effective λ | Pairs | Intact NLL | Binding loss | Placebo MSE | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 250 | 0.0 | 0 | 0.00000 | 0.00000 | 0.00000 | 32.65253 |
+| 251 | 0.04 | 127 | 3.43029 | 0.63395 | 1.61903 | 32.65253 |
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 5014 |
+| SkinCon | 4739 |
+| IU-Xray | 1631 |
