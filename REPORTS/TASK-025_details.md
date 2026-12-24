@@ -2184,3 +2184,9 @@ Across all updates, the mean binding loss was 0.191762, mean placebo minus cited
 | Derm7pt | 32367 |
 | SkinCon | 27607 |
 | IU-Xray | 9514 |
+
+## Start q9_v2_direct_g045 clinical evaluation · 2026-12-24T01:29:11Z
+
+Seven physical GPUs are processing eight logical evaluation shards for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_q9_v2_direct_g045. Adapter SHA-256 is aee38a39e1a93333b31f58ef00b70a9cac5f82dd02567f53bb170e27e993ce23.
