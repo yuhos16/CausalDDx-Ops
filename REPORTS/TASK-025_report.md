@@ -769,3 +769,7 @@ Across seven GPUs from 2026-12-23T09:39:51.000Z through the end of the first sig
 ## Verify the first seven Qwen C1 workers and the pending warmup audit · 2026-12-24T07:26:25Z
 
 The first seven Qwen workers finished all eight C1 policies and exited successfully. The 168 completed files contain 37,696 first answers. Each file agrees with its worker digest and line count. The eighth logical Qwen shard and MedGemma share the remaining pool. All 384 C2 data files and headers still agree with the first attempt. Reference joins remain closed until the joint seal. [Details](TASK-025_details.md).
+
+## Compare training responses across the two vLLM execution modes · 2026-12-24T07:44:50Z
+
+In the planned training-only replay, 199 of 240 full-response SHA-256 comparisons agreed between the original vLLM process configuration and the in-process configuration. Four released GPUs ran the same preflight source on the same training images as before. The comparison includes every prompt, including repeated supervised decoding, without pooling decisions across prompts. [Details](TASK-025_details.md).
