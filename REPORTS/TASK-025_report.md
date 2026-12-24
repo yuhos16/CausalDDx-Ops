@@ -495,3 +495,7 @@ Verified 96 logical shards and all six adapters per backbone against the input c
 ## Verify the masked development panel and paired intervals · 2026-12-24T06:00:09Z
 
 The 12 fixed policies each returned 1,840 screened development responses. A direct replay and an independent computation verified all 216 estimates and intervals. The clinical leaderboard remains reserved for its prespecified clinical rows. This development analysis did not select a policy or alter training. [Details](TASK-025_details.md).
+
+## Verify first answers for q9_v2_direct_g030 · 2026-12-24T06:03:58Z
+
+Qwen3.5-9B with CausalDDx-v2-direct-030-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 767 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-025_details.md).
