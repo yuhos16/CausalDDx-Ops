@@ -91,3 +91,7 @@ The plan covers 12 policies with six fixed members per backbone. Eight reference
 | q9 | Qwen CausalDDx in-domain hybrid 0.045 | Qwen CausalDDx in-domain direct 0.045 | first minus second |
 
 Development design b0370e8ddfb91a90c8484587aca53566a89fd7817851f7adb4e749a94c36cfd3. Mask 27f8c8ca95f3a8151ab672a879a270001a0e5bf7202448b1a3fa13e564c773be. Prompt projection 18b91954b02635d52c6efec6702bde7e61c9f45ff7e56852872264f682e11940. Image digest 1c08178355b13e41c9e1d7bc228b4dd8c486dcbacce84fee38763f1e4cfe4afd. Code 459f3393571630aebbd07b0e886caa04105ada86. The full regression passed 2150 tests in the ACL cohort. Each other cohort has one expected skip. Previous seal cf612778e8d0a83f85285b33d2ccb09e6703d5bc78a804a3128a49e6bf1fad26.
+
+## Start mg4_anchor_hybrid_g020 · 2026-12-24T08:33:42Z
+
+The 70-hour guard registered mg4_anchor_hybrid_g020 at 2026-12-24T08:33:40.691307+00:00 with registered training source 459f3393571630aebbd07b0e886caa04105ada86. The launch revision is 459f3393571630aebbd07b0e886caa04105ada86. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and a binding coefficient of zero through 250, then 0.02 from 251 through 600. The intact NLL weight inside binding is 0.50. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d.
