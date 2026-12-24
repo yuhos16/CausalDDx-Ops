@@ -204,3 +204,7 @@ At updates 251–355 of mg4_anchor_hybrid_g020, the intact negative log likeliho
 ## mg4_anchor_hybrid_g020 step=400 elapsed=1.876h · 2026-12-24T10:27:06Z
 
 Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 77.39%, with 32 invalid traces and 0 at the token limit. The ranks generated 6,390,194 tokens. Mean update time was 16.33 seconds. Highest policy allocation was 32.90 GiB. Status RUNNING. [Details](TASK-026_details.md).
+
+## Check the two binding loss caps for mg4_anchor_hybrid_g020 through 400 · 2026-12-24T10:28:09Z
+
+At updates 251–400 of mg4_anchor_hybrid_g020, the intact negative log likelihood exceeded 2 nats in 2397/3422 (70.05%) diagnosis pairs and 66/13244 (0.50%) finding pairs. All three score derivatives of the binding loss were zero for 1699/3422 (49.65%) diagnosis pairs and 46/13244 (0.35%) finding pairs. These training-only results describe the reach of the auxiliary objective. They do not establish clinical benefit or harm. [Details](TASK-026_details.md).
