@@ -260,3 +260,7 @@ The 70-hour guard registered mg4_anchor_hybrid_g040 at 2026-12-24T11:49:29.49286
 ## Pair clinical outcomes for mg4_anchor_hybrid_g020 · 2026-12-24T11:50:11Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 72662a2ae3e6403ab5caa056826b34a7ed5238b0de6af248735592825487edac. [Details](TASK-026_details.md).
+
+## mg4_anchor_hybrid_g040 step=3 elapsed=0.052h · 2026-12-24T11:53:32Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.17%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,620 tokens. Mean update time was 18.84 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-026_details.md).

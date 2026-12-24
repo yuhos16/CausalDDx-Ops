@@ -1348,3 +1348,22 @@ Internal IDs `mg4_anchor_hybrid_g020` and `mg4_sonly_v1`. Left revision 290cda5e
 | Fitzpatrick17k | Acc | 3000 | 3000 | 75.40 | 78.07 | -2.67 [-3.63, -1.73] |
 | Fitzpatrick17k | BAcc | 3000 | 3000 | 75.40 | 78.07 | -2.67 [-3.62, -1.73] |
 | Fitzpatrick17k | Sensitivity | 3000 | 3000 | 63.93 | 70.60 | -6.67 [-8.23, -5.13] |
+
+## mg4_anchor_hybrid_g040 step=3 elapsed=0.052h · 2026-12-24T11:53:32Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.17%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,620 tokens. Mean update time was 18.84 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter 318edf3dd6748103b312bf6384248b49202a209836fca707dfca4c54ab7a6310. Snapshot c5dd3778883d8ff300b8a08ebd5aeda0d0c2f368dcdc000fb7c38990dd8fa11f across 17 files. Audit c8091bd8474da0b6aee6b312e5c0e90bf37f0225e9b5e21f35c342aaac77c1a1. Signed rank receipts fa376c5ca382967dec90090cf62d8ec1f080dde14986d76cb060ca32ed7d7ca6.
+
+The independent receipt calculation verified 1,293 directed observations, 2 repeated observations, 68 attenuated responses and 0 cited and placebo comparisons. Positive unscaled contrasts occurred on 0 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.000000, mean placebo minus cited log probability 0.000000, active fraction 0.000000, and mean squared placebo drift 0.000000. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 0 observation-conditioned and 0 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 4.77069e-05. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 3 was 0.000. The first 3 updates had zero interventions. The active phase has 0 updates and 0 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 0 |
+| SkinCon | 0 |
+| IU-Xray | 0 |
