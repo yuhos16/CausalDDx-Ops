@@ -608,3 +608,7 @@ The four in-domain runs produced 162,049 eligible training pairs from 614,400 sa
 ## Seal the pure text inversion measurements · 2026-12-24T21:44:04Z
 
 The four new policies returned 1,580 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-026_details.md).
+
+## Seal the own visual intervention measurements · 2026-12-24T21:48:48Z
+
+The four new policies returned 1,580 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-026_details.md).
