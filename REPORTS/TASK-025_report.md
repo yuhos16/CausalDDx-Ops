@@ -793,3 +793,7 @@ Across seven GPUs from 2026-12-23T09:39:51.000Z through the end of signature inf
 ## Seal both signature suites before reference joins · 2026-12-24T08:00:39Z
 
 All 768 logical files and their metadata passed independent source and prompt reconstruction. Sealed 85,952 first responses and 64,816 risk records. The worker measured 3,595 candidate intervention pairs before any correctness filter. 0 edited tensors equaled their originals. Counts after clinical eligibility may be much smaller. [Details](TASK-025_details.md).
+
+## Bind the numerical comparison to the sealed C2 requests · 2026-12-24T08:01:11Z
+
+The signed C2 seal 9aaef49d33f95d10dd77effaf4cc4d0dbd052ad0a60c3939ff037e3886a539f6 fixes the original contexts and intervention tensors. The secondary design binds all eight MedGemma policies, three source datasets and eight logical shards to independent BF16 and FP32 replay. The two precision modes must agree on 4,051 projected image digests, with 32,408 intact scores in each mode. [Details](TASK-025_details.md).

@@ -4977,3 +4977,14 @@ All 768 logical files and their metadata passed independent source and prompt re
 The 384 C2 data files and 384 headers in the joint seal match the first attempt byte for byte. All 64,816 risk records predate the restart. The first attempt committed zero C1 responses. C2 content manifest SHA-256 19e496539770bce1b4fb4086763d28d43017e8f2527d273c1f7ba64b1e12a6cb. C2 header manifest SHA-256 176f87335b83ca568c59a16e75909aa340447ff853c2fd53fc3a409bb106fe99.
 
 The 48 additional single-case no-cache teacher-forced checks have maximum absolute log probability discrepancy 3 and maximum option probability discrepancy 0.0305027. Both paths evaluate the same strings. Differences are retained as numerical diagnostics. No response or score was replaced. The joint seal is 9aaef49d33f95d10dd77effaf4cc4d0dbd052ad0a60c3939ff037e3886a539f6. Only now may the statistical program read references.
+
+## Bind the numerical comparison to the sealed C2 requests · 2026-12-24T08:01:11Z
+
+The signed C2 seal 9aaef49d33f95d10dd77effaf4cc4d0dbd052ad0a60c3939ff037e3886a539f6 fixes the original contexts and intervention tensors. The secondary design binds all eight MedGemma policies, three source datasets and eight logical shards to independent BF16 and FP32 replay. The two precision modes must agree on 4,051 projected image digests, with 32,408 intact scores in each mode.
+
+Plan SHA-256 5f7bd3d446cafea2c5fd30307bf5051a3953a242eb88f70c586499a5b60ef91d. Replay and verification receipts follow.
+
+| Guard | SHA-256 |
+| --- | --- |
+| design | 59ee638353e44747a3fcf4014f33ce2bf0db616b3d48ee1e24b02614a80ccb37 |
+| design_verify | e91c641785ebace016c6825bb0b4f8d53310dbcb1aa70a9e71559bbc1dafb1bc |
