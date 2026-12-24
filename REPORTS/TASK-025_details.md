@@ -2271,3 +2271,18 @@ For the step-200 queue and natural prefix, compare the replay to the actual thre
 | q9_v2_direct_g045 | direct | 86 | 258 | 0.0159701 | 0.12309 |
 
 Replayed summary SHA-256 87b907521e230ea8d3b0b27169e7da4f657e0fe0c607c2e367e17bf41e40ca9b. The 10,000-draw seed-2027 case bootstrap has no role in selecting a checkpoint or policy.
+
+## Check parsed answer agreement and long contexts on training examples · 2026-12-24T01:48:06Z
+
+On the revised inference release, we compared two engine configurations without a loaded adapter. The initial and repeated measures each count matching full responses on 24 fixed training prompts. The repeated check also compares extracted binary answers, counting a match only if both outputs parse. The SFT column checks reloading the same adapter after switching policies in the initial run. All counts have denominator 24.
+
+| Model | Initial text | Repeated text | Repeated valid answers | Standalone invalid | Enabled invalid | SFT repeat |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4 | 18 | 13 | 24 | 0 | 0 | 24 |
+| q9 | 16 | 17 | 24 | 0 | 0 | 24 |
+
+Each backbone used eight training images per source from Derm7pt, IU-Xray and SkinCon. No training target was used to judge these generations. Agreement is a check of engine behavior and says nothing about correctness. Greedy decoding need not reproduce the full wording across two runs.
+
+We also scored scripted contexts longer than 128 shared tokens on eight Derm7pt training cases and eight Derm1M training images, with the second group receiving a binary prompt. Each pass exercised the unadapted MedGemma model, its earlier reference and both registered v2 policies before returning to the earlier reference. Repeated blocks matched exactly within each arithmetic mode. Both BF16 and FP32 preserved the requests, features and adapter order. Peak allocated memory was 26.61 GiB on the seven-option prompt and 19.14 GiB on the binary prompt. This check leaves the primary and secondary protocol unchanged.
+
+Six guard records 549c9cbc1ef0fbb72ed02f91dde1f6c79849d3490b9542f5726e4532fad4b44a. Probe summary cfdae253fb1a43e9485fdc634ba8dc00c7e5b620a70b861e6b2d38c08d5367ae. Additional training fixtures 79e2f07c171df9fcad0b6f619203c3baade9d4c71e00f7334ba177abdaec8ab2.

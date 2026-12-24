@@ -397,3 +397,7 @@ Matched 265 of 265 assigned pairs from 36 binary prompt occurrences, out of 96 s
 ## Compare matched training prefixes on six frozen policies · 2026-12-24T01:46:25Z
 
 Three frozen step-200 policies per backbone scored the same paired edits within that backbone. All visual tensor hashes match within backbone. On the v2 anchor policies, case-mean changes in the L1 norm at the edited answer logits were -0.15171 [-0.30015, -0.036359] on MedGemma and -0.15395 [-0.2809, -0.05217] on Qwen. These exploratory training diagnostics do not establish a change in model parameters or clinical accuracy. [Details](TASK-025_details.md).
+
+## Check parsed answer agreement and long contexts on training examples · 2026-12-24T01:48:06Z
+
+On the revised inference release, we compared two engine configurations without a loaded adapter. The initial and repeated measures each count matching full responses on 24 fixed training prompts. The repeated check also compares extracted binary answers, counting a match only if both outputs parse. The SFT column checks reloading the same adapter after switching policies in the initial run. All counts have denominator 24. [Details](TASK-025_details.md).
