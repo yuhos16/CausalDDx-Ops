@@ -332,3 +332,7 @@ For mg4_anchor_hybrid_g040, the first literal class in the differential agreed w
 ## Check the two binding loss caps for mg4_anchor_hybrid_g040 through 600 · 2026-12-24T14:37:49Z
 
 At updates 251–600 of mg4_anchor_hybrid_g040, the intact negative log likelihood exceeded 2 nats in 2604/7888 (33.01%) diagnosis pairs and 109/30790 (0.35%) finding pairs. All three score derivatives of the binding loss were zero for 1852/7888 (23.48%) diagnosis pairs and 81/30790 (0.26%) finding pairs. These training-only results describe the reach of the auxiliary objective. They do not establish clinical benefit or harm. [Details](TASK-026_details.md).
+
+## Check training gradient alignment for mg4_anchor_hybrid_g040 · 2026-12-24T14:56:51Z
+
+MedGemma CausalDDx T026 hybrid 0.040. On the 34 fixed training cases at update 600, the median ratio of cited to placebo LoRA gradient norms was 17.042. A ratio between four and twenty accounted for 7.34% of the defined case-weighted mass. Under direct differentiation of the losses, an intact term increased the leave-one-case-out derivative on 14 cases and decreased it on 20. The mean change was -7.4163. These derivatives describe the direction at the saved parameters. They do not measure the effect of a training intervention on clinical accuracy. [Details](TASK-026_details.md).
