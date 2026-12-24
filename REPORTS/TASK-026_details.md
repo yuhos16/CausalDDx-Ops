@@ -1419,3 +1419,22 @@ Use every eligible assigned, correct Derm7pt training diagnosis from the signed 
 At temperature 1, report intact negative log likelihood, the placebo minus cited label probability in percentage points and the fraction above the intact NLL cap. Average within prompt occurrence before averaging occurrences equally. Show the first-token contrast and the effect of swapping the two edited inputs in a second forward pass. Also separate positive and negative evidence, omit the ambiguous class other in a sensitivity check and count exact token matches across the two sampled locations. Context, casing and tokenization can differ across locations. This comparison identifies neither a latent decision time nor an effect on clinical accuracy.
 
 Only use the six devices released by the initial clinical workers while the final worker continues on the seventh. This optional check yields to every scheduled task. Report any incomplete coverage. A CPU fixture used the recorded 70 assigned draws and surrogate scores to verify edits and span masks without running a model. Seventeen targeted tests passed. The full ACL configuration passed 2,217 tests. Each other cohort passed 2,216 and skipped one. Program 9b2cd99c79e7cb9d5c1478596fee523225e7e8b6. Design 235ca1a35c2410fddee65ac1d5ae38eb28b0301c4cc95a4ce5bbe8166b2a4647. The released training revision is unchanged.
+
+## mg4_anchor_hybrid_g040 step=107 elapsed=0.527h · 2026-12-24T12:21:58Z
+
+Verified 107 optimizer updates and 27,392 sampled responses. Mean training accuracy was 75.52%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,678,289 tokens. Mean update time was 16.48 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 7d11f62eca2eb254db084ca191e3d949508c7cc91645bee6d1300021cea11dd4. Adapter 1e4fb364860a840ca6fc802032f8e3178fd15c1a076f15f45332fc0785ab6c5c. Snapshot a517a68021874d98847854d3733e42ac45fa945d4d002fb6230cb1847f9a2e2b across 17 files. Audit f6f1152b762fdbbef24fed5cf76cf3586575e94c99e3c7c16bb6589ebe739cf8. Signed rank receipts 72573d305bca9b4bb585e8bbd5b5310cb154935af5cd16144409887e365a49b4.
+
+The independent receipt calculation verified 46,518 directed observations, 16 repeated observations, 2,112 attenuated responses and 0 cited and placebo comparisons. Positive unscaled contrasts occurred on 0 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.000000, mean placebo minus cited log probability 0.000000, active fraction 0.000000, and mean squared placebo drift 0.000000. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 0 observation-conditioned and 0 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 0.00975034. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 107 was 0.000. The first 107 updates had zero interventions. The active phase has 0 updates and 0 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 0 |
+| SkinCon | 0 |
+| IU-Xray | 0 |
