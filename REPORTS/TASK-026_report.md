@@ -464,3 +464,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## q9_anchor_hybrid_g045 step=3 elapsed=0.060h · 2026-12-24T18:23:22Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.12%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,322 tokens. Mean update time was 21.08 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-026_details.md).
+
+## Fix cross-study comparisons on screened development cases · 2026-12-24T18:31:01Z
+
+The screened development cases support direct paired comparisons between the fixed TASK-026 and TASK-027 policies. This supplement uses only completed development archives and commits the comparisons before either new development audit is scored. Training, clinical reporting and the champion decision remain separate. [Details](TASK-026_details.md).

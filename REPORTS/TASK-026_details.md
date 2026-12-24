@@ -3868,3 +3868,22 @@ The effective coefficient at update 3 was 0.000. The first 3 updates had zero in
 | Derm7pt | 0 |
 | SkinCon | 0 |
 | IU-Xray | 0 |
+
+## Fix cross-study comparisons on screened development cases · 2026-12-24T18:31:01Z
+
+The screened development cases support direct paired comparisons between the fixed TASK-026 and TASK-027 policies. This supplement uses only completed development archives and commits the comparisons before either new development audit is scored. Training, clinical reporting and the champion decision remain separate.
+
+CausalDDx-GRPO-only uses the full outcome reward and finding-mediated process RL without counterfactual visual binding. The three controls are Outcome-GRPO, Occlusion-VPMI-GRPO and CausalDDx-GRPO-only (ontology). Each backbone uses its own fixed order. MedGemma-4B compares hybrid 0.020, hybrid 0.040, then first mention 0.025. Qwen3.5-9B compares direct 0.045, hybrid 0.045, then first mention 0.045. Compare every candidate with all three controls and each later candidate with every earlier candidate. All policies use step 600. No cross-backbone subtraction, endpoint pooling, significance ranking, automatic promotion or parameter search is planned. The first-mention comparisons include curriculum changes and, for MedGemma, a different process weight. They measure whole policies.
+
+| Release | Policies | Fixed pairs | Point estimates | Differences |
+| --- | ---: | ---: | ---: | ---: |
+| TASK-026 | 10 | 14 | 160 | 224 |
+| TASK-027 cumulative | 12 | 24 | 192 | 384 |
+
+Require a matching screen, identical prompts, identical reference policies and byte-identical control files across studies. Keep all 573 screened development cases, including the five lesions with one repeated view. Show a second analysis on the 176 distinct-view lesions. For diagnosis report Acc, BAcc, Macro-F1 and melanoma sensitivity, with gains and losses in correct calls for Acc and melanoma sensitivity. For the seven-question Derm7pt checklist, SkinCon seen findings and IU-Xray report Pos. F1 and Neg. Spec. Invalid answers count as errors. The 1,840 questions per policy come from a previously used development fold. SkinCon unseen findings and external populations are outside its scope.
+
+Use 10,000 paired draws, seed 2027. Stratify by diagnosis, carry all seven criteria of each lesion together, and share draw indices with the diagnosis panel. The single-question finding datasets use polarity strata. Report marginal 95% percentile intervals without multiplicity adjustment. For an independent check, replay every draw with case-level confusion counts, scikit-learn point estimates and sorted quantiles.
+
+Two code environments reproduced the same validation digest on 22,080 sealed TASK-025 development responses. The rehearsal recovered all 216 historical estimates and intervals and checked 576 estimates and differences. Maximum per-draw error was 4.44e-16. Maximum absolute discrepancy in summaries was 2.22e-15. All 12 regression tests passed. No TASK-026 or TASK-027 development responses were opened in this rehearsal.
+
+Plan c86652c77b62fde134b93561a331926132d2fada0c4d3d24596a5182b882305c. Analysis branch analysis/task027-development-pairs at d23a080891af85e47b17d45a035f1ce1780b64e4. Rehearsal c327d7ade0d4364266c68faaa8c733065d68df0d37e07e26aa2d5a4308b2a0b4. Development mask 27f8c8ca95f3a8151ab672a879a270001a0e5bf7202448b1a3fa13e564c773be. Projection 18b91954b02635d52c6efec6702bde7e61c9f45ff7e56852872264f682e11940.
