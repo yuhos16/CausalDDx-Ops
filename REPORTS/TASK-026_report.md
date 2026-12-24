@@ -164,3 +164,7 @@ The supplementary development audit uses the previously locked image screen. It 
 ## Start mg4_anchor_hybrid_g020 · 2026-12-24T08:33:42Z
 
 The 70-hour guard registered mg4_anchor_hybrid_g020 at 2026-12-24T08:33:40.691307+00:00 with registered training source 459f3393571630aebbd07b0e886caa04105ada86. The launch revision is 459f3393571630aebbd07b0e886caa04105ada86. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and a binding coefficient of zero through 250, then 0.02 from 251 through 600. The intact NLL weight inside binding is 0.50. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d. [Details](TASK-026_details.md).
+
+## mg4_anchor_hybrid_g020 step=3 elapsed=0.072h · 2026-12-24T08:38:55Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.04%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,658 tokens. Mean update time was 18.82 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-026_details.md).
