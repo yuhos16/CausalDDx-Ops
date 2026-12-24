@@ -504,3 +504,7 @@ Verified 355 optimizer updates and 90,880 sampled responses. Mean training accur
 ## q9_anchor_hybrid_g045 step=400 elapsed=1.904h · 2026-12-24T20:13:56Z
 
 Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 82.12%, with 6 invalid traces and 0 at the token limit. The ranks generated 6,139,168 tokens. Mean update time was 16.74 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-026_details.md).
+
+## Check the two binding loss caps for q9_anchor_hybrid_g045 through 400 · 2026-12-24T20:14:52Z
+
+At updates 251–400 of q9_anchor_hybrid_g045, the intact negative log likelihood exceeded 2 nats in 8/4323 (0.19%) diagnosis pairs and 8/13556 (0.06%) finding pairs. All three score derivatives of the binding loss were zero for 6/4323 (0.14%) diagnosis pairs and 3/13556 (0.02%) finding pairs. These training-only results describe the reach of the auxiliary objective. They do not establish clinical benefit or harm. [Details](TASK-026_details.md).
