@@ -393,3 +393,7 @@ Seven physical GPUs are processing eight logical evaluation shards for qwen3_5_9
 ## Verify the frozen training contrast for q9 · 2026-12-24T01:30:47Z
 
 Matched 265 of 265 assigned pairs from 36 binary prompt occurrences, out of 96 scheduled prompts and 768 responses from q9_v2_direct_g045. Exclusions due to unusable observation text total 0. All step-200 adapters and queue checksums, the complete training receipt digest and the selected visual cache shards passed two CPU checks. [Details](TASK-025_details.md).
+
+## Compare matched training prefixes on six frozen policies · 2026-12-24T01:46:25Z
+
+Three frozen step-200 policies per backbone scored the same paired edits within that backbone. All visual tensor hashes match within backbone. On the v2 anchor policies, case-mean changes in the L1 norm at the edited answer logits were -0.15171 [-0.30015, -0.036359] on MedGemma and -0.15395 [-0.2809, -0.05217] on Qwen. These exploratory training diagnostics do not establish a change in model parameters or clinical accuracy. [Details](TASK-025_details.md).

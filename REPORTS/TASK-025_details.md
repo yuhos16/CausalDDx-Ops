@@ -2196,3 +2196,78 @@ The 70-hour guard is d7_clinical_q9_v2_direct_g045. Adapter SHA-256 is aee38a39e
 Matched 265 of 265 assigned pairs from 36 binary prompt occurrences, out of 96 scheduled prompts and 768 responses from q9_v2_direct_g045. Exclusions due to unusable observation text total 0. All step-200 adapters and queue checksums, the complete training receipt digest and the selected visual cache shards passed two CPU checks.
 
 Binding SHA-256 375ab30bd182dd12ecc45ce67e08ee7bbc04bc76ecb139200cff324879cee0d1. Matched sample SHA-256 3882eb2b84cbb78006cf424b1fba9284e6a2eb6b9c4619df65116a80b2739933. Input features SHA-256 aedb80f9752f2c61847710453cb0147c77905cd6ba60fe762c1c7ade20cd6713. Counts {"assigned": 265, "finding_prompts": 36, "finding_responses": 288, "included": 265, "responses": 768}.
+
+## Compare matched training prefixes on six frozen policies · 2026-12-24T01:46:25Z
+
+Three frozen step-200 policies per backbone scored the same paired edits within that backbone. All visual tensor hashes match within backbone. On the v2 anchor policies, case-mean changes in the L1 norm at the edited answer logits were -0.15171 [-0.30015, -0.036359] on MedGemma and -0.15395 [-0.2809, -0.05217] on Qwen. These exploratory training diagnostics do not establish a change in model parameters or clinical accuracy.
+
+All paired cells show direct / observation, and differences show observation minus direct with paired 95% case bootstrap intervals. Each training case has equal weight in means. High means that the exponentiated gold sequence log sum reached 0.999 for all three views. The unscaled derivative norm is with respect to the FP32 answer logits of the two edited views only. The prefix manipulation changes both content and position. Only correctly answered training rollouts with assigned interventions enter. These are descriptive intervals without multiplicity adjustment.
+
+| Backbone | Pairs | Matching question and sign | Citation in domain | Outside |
+| --- | ---: | ---: | ---: | ---: |
+| mg4 | 243 | 243 | 235 | 8 |
+| q9 | 265 | 265 | 257 | 8 |
+
+| Policy | Target | Cases | Pairs | High | Δ high | Gradient L1 | Δ gradient L1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | all | 34 | 243 | 0.029412 / 0.97059 | +0.94118 [+0.85294, +1] | 0.33122 / 0.00021479 | -0.331 [-0.54166, -0.16194] |
+| mg4_cfbind_g015_v2 | present | 13 | 88 | 0 / 0.92308 | +0.92308 [+0.76923, +1] | 0.65933 / 0.00055394 | -0.65878 [-1.098, -0.29365] |
+| mg4_cfbind_g015_v2 | absent | 21 | 155 | 0.047619 / 1 | +0.95238 [+0.85714, +1] | 0.1281 / 4.842e-06 | -0.1281 [-0.24933, -0.044278] |
+| mg4_cfbind_obs_g015_v3 | all | 34 | 243 | 0.36064 / 1 | +0.63936 [+0.47479, +0.79622] | 0.13307 / 2.3096e-16 | -0.13307 [-0.30821, -0.012695] |
+| mg4_cfbind_obs_g015_v3 | present | 13 | 88 | 0.63553 / 1 | +0.36447 [+0.1337, +0.62088] | 0.30372 / 7.2137e-17 | -0.30372 [-0.71999, -0.0042158] |
+| mg4_cfbind_obs_g015_v3 | absent | 21 | 155 | 0.19048 / 1 | +0.80952 [+0.61905, +0.95238] | 0.027423 / 3.2928e-16 | -0.027423 [-0.061761, -0.0032667] |
+| mg4_v2_obs_g045 | all | 34 | 243 | 0.44118 / 0.87658 | +0.4354 [+0.19853, +0.65231] | 0.16386 / 0.012147 | -0.15171 [-0.30015, -0.036359] |
+| mg4_v2_obs_g045 | present | 13 | 88 | 1 / 0.69643 | -0.30357 [-0.53571, -0.096154] | 8.1193e-07 / 0.031105 | +0.031105 [+0.0015208, +0.071207] |
+| mg4_v2_obs_g045 | absent | 21 | 155 | 0.095238 / 0.9881 | +0.89286 [+0.75, +1] | 0.2653 / 0.0004104 | -0.26489 [-0.4898, -0.091844] |
+| q9_cfbind_g045_v2 | all | 34 | 265 | 0.014706 / 0.94118 | +0.92647 [+0.83824, +1] | 0.12868 / 0.00031546 | -0.12836 [-0.27305, -0.027378] |
+| q9_cfbind_g045_v2 | present | 13 | 106 | 0.038462 / 0.92308 | +0.88462 [+0.69231, +1] | 0.14998 / 0.00034885 | -0.14963 [-0.33783, -0.021871] |
+| q9_cfbind_g045_v2 | absent | 21 | 159 | 0 / 0.95238 | +0.95238 [+0.85714, +1] | 0.11549 / 0.00029479 | -0.11519 [-0.30849, -0.0085011] |
+| q9_cfbind_obs_g045_v3 | all | 34 | 265 | 0 / 0 | +0 [+0, +0] | 0.14135 / 0.27736 | +0.13601 [+0.04845, +0.24094] |
+| q9_cfbind_obs_g045_v3 | present | 13 | 106 | 0 / 0 | +0 [+0, +0] | 0.27057 / 0.44687 | +0.1763 [+0.068963, +0.30832] |
+| q9_cfbind_obs_g045_v3 | absent | 21 | 159 | 0 / 0 | +0 [+0, +0] | 0.061362 / 0.17243 | +0.11106 [-0.0051702, +0.26767] |
+| q9_v2_direct_g045 | all | 34 | 265 | 0 / 0.94118 | +0.94118 [+0.85294, +1] | 0.15443 / 0.0004766 | -0.15395 [-0.2809, -0.05217] |
+| q9_v2_direct_g045 | present | 13 | 106 | 0 / 0.92308 | +0.92308 [+0.76923, +1] | 0.24054 / 0.00071725 | -0.23983 [-0.44762, -0.058318] |
+| q9_v2_direct_g045 | absent | 21 | 159 | 0 / 0.95238 | +0.95238 [+0.85714, +1] | 0.10111 / 0.00032762 | -0.10079 [-0.25416, -0.012859] |
+
+The next table uses raw response counts. Open counts hinges below the raw loss cap. Capped counts losses strictly above it before clipping. Exact zero denotes all three recorded log sums equal to zero.
+
+| Policy | Target | High | Open | Capped | Zero gradient | Exact zero |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | all | 8 / 237 | 148 / 243 | 0 / 0 | 0 / 0 | 0 / 0 |
+| mg4_cfbind_g015_v2 | present | 0 / 82 | 73 / 88 | 0 / 0 | 0 / 0 | 0 / 0 |
+| mg4_cfbind_g015_v2 | absent | 8 / 155 | 75 / 155 | 0 / 0 | 0 / 0 | 0 / 0 |
+| mg4_cfbind_obs_g015_v3 | all | 100 / 243 | 163 / 243 | 1 / 0 | 27 / 0 | 47 / 243 |
+| mg4_cfbind_obs_g015_v3 | present | 68 / 88 | 88 / 88 | 0 / 0 | 0 / 0 | 39 / 88 |
+| mg4_cfbind_obs_g015_v3 | absent | 32 / 155 | 75 / 155 | 1 / 0 | 27 / 0 | 8 / 155 |
+| mg4_v2_obs_g045 | all | 104 / 214 | 104 / 241 | 53 / 2 | 91 / 2 | 98 / 22 |
+| mg4_v2_obs_g045 | present | 88 / 61 | 88 / 86 | 0 / 2 | 0 / 2 | 82 / 14 |
+| mg4_v2_obs_g045 | absent | 16 / 153 | 16 / 155 | 53 / 0 | 91 / 0 | 16 / 8 |
+| q9_cfbind_g045_v2 | all | 4 / 249 | 45 / 265 | 4 / 0 | 4 / 0 | 0 / 0 |
+| q9_cfbind_g045_v2 | present | 4 / 98 | 20 / 106 | 4 / 0 | 4 / 0 | 0 / 0 |
+| q9_cfbind_g045_v2 | absent | 0 / 151 | 25 / 159 | 0 / 0 | 0 / 0 | 0 / 0 |
+| q9_cfbind_obs_g045_v3 | all | 0 / 0 | 59 / 117 | 4 / 0 | 4 / 0 | 0 / 0 |
+| q9_cfbind_obs_g045_v3 | present | 0 / 0 | 22 / 45 | 3 / 0 | 3 / 0 | 0 / 0 |
+| q9_cfbind_obs_g045_v3 | absent | 0 / 0 | 37 / 72 | 1 / 0 | 1 / 0 | 0 / 0 |
+| q9_v2_direct_g045 | all | 0 / 249 | 53 / 265 | 4 / 0 | 4 / 0 | 0 / 0 |
+| q9_v2_direct_g045 | present | 0 / 98 | 28 / 106 | 4 / 0 | 4 / 0 | 0 / 0 |
+| q9_v2_direct_g045 | absent | 0 / 151 | 25 / 159 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+Gap is placebo minus cited gold log sum. Errors compare autograd with the analytic derivative.
+
+| Policy | Gap | Δ gap | Cited L1 | Placebo L1 | Loss | Max derivative error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | 0.74911 / 5.467e-05 | -0.74906 [-1.1935, -0.3712] | 0.12851 / 0.00016201 | 0.2027 / 5.2781e-05 | 0.17082 / 0.29995 | 4.336e-08 |
+| mg4_cfbind_obs_g015_v3 | 3.6738 / 0 | -3.6738 [-6.9658, -1.0078] | 0.04615 / 1.6045e-16 | 0.086916 / 7.051e-17 | 0.24355 / 0.3 | 3.686e-08 |
+| mg4_v2_obs_g045 | 9.2837 / -0.013494 | -9.2972 [-13.586, -5.3864] | 1.2238e-10 / 0.00028057 | 0.16386 / 0.011866 | 0.59566 / 0.5116 | 1.638e-08 |
+| q9_cfbind_g045_v2 | 3.2196 / 0.00015255 | -3.2194 [-4.0793, -2.3847] | 0.015882 / 0.00031018 | 0.11279 / 5.2754e-06 | 0.10413 / 0.29985 | 3.766e-08 |
+| q9_cfbind_obs_g045_v3 | 2.5873 / 0.33367 | -2.2536 [-2.9842, -1.5632] | 0.042363 / 0.16564 | 0.098992 / 0.11172 | 0.12278 / 0.091536 | 8.292e-08 |
+| q9_v2_direct_g045 | 2.8315 / 0.00022199 | -2.8312 [-3.5999, -2.1] | 0.036086 / 0.00046009 | 0.11834 / 1.6512e-05 | 0.12453 / 0.39978 | 2.059e-08 |
+
+For the step-200 queue and natural prefix, compare the replay to the actual three log sums recorded at update 201. BF16 batch grouping, evaluation mode and lower-level kernels can affect numerical agreement.
+
+| Policy | Prefix | Pairs | Unequal log sums | Mean absolute error | Maximum absolute error |
+| --- | --- | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | observation | 81 | 141 | 0.000297994 | 0.0301343 |
+| q9_v2_direct_g045 | direct | 86 | 258 | 0.0159701 | 0.12309 |
+
+Replayed summary SHA-256 87b907521e230ea8d3b0b27169e7da4f657e0fe0c607c2e367e17bf41e40ca9b. The 10,000-draw seed-2027 case bootstrap has no role in selecting a checkpoint or policy.
