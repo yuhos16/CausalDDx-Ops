@@ -5930,3 +5930,16 @@ Across seven GPUs from 2026-12-23T09:39:51.000Z through the end of analysis at 2
 The first signature pass covers C2 completion and the 16 C1 registration failures. The restart window, when listed, includes C2 validation and resumed C1 decoding. Both the failed work and any gap between attempts remain in the total. Each guarded window includes initialization and shutdown. Overlapping auxiliary work contributes to measured utilization within that window. Guard times do not isolate kernels by process. Keepalive uses recorded worker launch and release times, including startup. Other covers transitions and computation outside these windows. The utilization integral sums the observed fractions across devices and time. It does not measure useful FLOPs. A zero reading refers to that sampling interval.
 
 The one-second GPU series is supplemented from the ten-second series only for gaps above three seconds. Gaps over 30 seconds after merging contribute no measured time. The source files retain 2 out-of-range readings, excluded before aggregation. The second pass matched the complete receipt. SHA-256 ad074e08ea4cf3fc28e19eb8276d750853d70cfdf6675e43224baaca72cbc6f4. Raw one-second input ff098890def7e3d262d7c13502e782d9e22efb41b408e819230a027ff0503760. Raw ten-second input 90b321061c43dbe5170c67fd12d56126dc8ff96435cd3c5cd4f2d4ed092ad3d0. Keepalive log 10664744a3eea827508bf1c1e632d7759e2e6b55f425a233cd6903a06c006f61.
+
+## Seal both secondary decoder replays before the clinical join · 2026-12-24T08:28:19Z
+
+Verified 384 shard files and their metadata, covering 32,408 intact scores and 1,433 candidate edits per mode. The visual projections matched across policies and precisions. Each replay matched the primary answer tokens, observations and any edited tensors. Clinical eligibility will be checked in the separate reference join.
+
+The independent teacher-forced check used the first request in logical rank zero for each dataset, policy and precision. Maximum gaps compare the cached path and the teacher-forced path within each arithmetic mode. They do not measure discrimination.
+
+| Decoder | Checks | Largest absolute log probability gap | Largest option probability gap (pp) |
+| --- | --- | --- | --- |
+| bf16 | 24 | 3 | 0.476081 |
+| fp32 | 24 | 0.000457764 | 0.000713063 |
+
+Projection commitment 281a1b544b75231d2cab484810dec974843875e985236dd998909602a8b36274. Joint arithmetic seal af7ebd313569d7e2929f0f7c578f3bd3dedf847bfea84a68fd57b537786514bb.
