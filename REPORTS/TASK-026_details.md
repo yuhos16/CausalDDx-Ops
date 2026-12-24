@@ -6989,3 +6989,9 @@ SkinCon ab6f6bdee4d2ae9f54b32ffe69b181e95cc7edab4443d0b22496af2928c3bd1b. Earlie
 | Qwen CausalDDx v1 | 600 | b8c662b519700bce04561979bb49468d97b9b262bd7328f9d51dd7a4b4fbfe95 | 9abe58fcf3bad5730674271ef9baceb0c38567b377e5d44a282c20207101578b |
 | Qwen CausalDDx in-domain direct 0.045 | 600 | 279abcfe4821d08b5616c2c1730b2065a471b11ea203602c530920adb222ca63 | ca6879e390245363a9d219006dd88c953fb2d8791a1dbccbb58c5fbae8a07c15 |
 | Qwen CausalDDx in-domain hybrid 0.045 | 600 | e85718a41c425ffe535874444a59f0a282e9dfae39cb73385ce54ce953ba8be5 | 004c601ab44681cb66be3b0b3a4579cad0ccc65a28bff65ad9d8404187d0f64b |
+
+## Seal both signature suites before reference joins · 2026-12-24T22:35:52Z
+
+All 768 logical files and their metadata passed independent source and prompt reconstruction. The 192 new files and 576 sealed references contain 85,952 first responses and 64,816 risk records. The worker measured 3,502 candidate intervention pairs before any correctness filter. 0 edited tensors equaled their originals. Counts after clinical eligibility may be much smaller.
+
+The 48 single-case no-cache teacher-forced checks have maximum absolute log probability discrepancy 2 and maximum option probability discrepancy 0.0309671. Both paths evaluate the same strings. Differences are retained as numerical diagnostics. No response or score was replaced. The joint seal is be0f37b94056ef4960e9a62ce87fc62dcf70fd19a1ed8bc161f37414a4f1d586. Only now may the statistical program read references.

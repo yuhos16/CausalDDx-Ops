@@ -812,3 +812,7 @@ The 10 fixed step-600 policies share the same 573 screened development cases. We
 ## Bind the in-domain adapters and twelve sealed reference policies · 2026-12-24T22:09:34Z
 
 The four new adapters add 21,488 leading questions and 16,204 intact risk records. Twelve prior policies contribute 576 files containing 113,076 responses. Each reused file and its original metadata must match the archived seal byte for byte. Both inference suites use the same original questions, option strings, protected input order and visual editors. Only new adapters can enter the inference pool. [Details](TASK-026_details.md).
+
+## Seal both signature suites before reference joins · 2026-12-24T22:35:52Z
+
+All 768 logical files and their metadata passed independent source and prompt reconstruction. The 192 new files and 576 sealed references contain 85,952 first responses and 64,816 risk records. The worker measured 3,502 candidate intervention pairs before any correctness filter. 0 edited tensors equaled their originals. Counts after clinical eligibility may be much smaller. [Details](TASK-026_details.md).
