@@ -5929,3 +5929,612 @@ The eight logical ranks cover all 192 shards. Of 9,480 assigned slots, 9,480 adm
 ## Seal all 22,080 first answers on the screened development fold · 2026-12-24T22:06:44Z
 
 Verified 96 logical shards and all six adapters per backbone against the input commitments. Each stored prompt matched its independently reconstructed template. The seal is 6a47330f2be1ef170146f856caf10fa219f82e12efb7e99a6d3ed20d010cac01. A separate CPU analysis can now join the frozen development references.
+
+## Check calibration drift, checklist coverage and fixed-input effects · 2026-12-24T22:07:01Z
+
+Paid SkinCon false-present reward rates were MedGemma CausalDDx-Anchor-hybrid-020-s2027 276/930 (29.68%), MedGemma CausalDDx-Anchor-hybrid-040-s2027 270/963 (28.04%), Qwen CausalDDx-Anchor-direct-045-s2027 190/728 (26.10%), Qwen CausalDDx-Anchor-hybrid-045-s2027 190/725 (26.21%). Among eight comparisons on jointly correct cases, 4/8 Visual ΔP intervals were wholly positive. Each interval describes a fixed pair of policies. The next stage uses the frozen signature tasks.
+
+### On-policy reward drift
+
+Entries show how often a contradicted present claim received a positive score. The primary paid rate uses all such claims, with a repeat charged −0.5 in process-enabled policies. The first-occurrence rate removes repeats. The raw rate evaluates the calibrated score before applying that penalty. Missing binary labels contribute to none of these denominators. The [older 600-update streams](TASK-005_drift.md) recorded 428/720 (59.44%) for Qwen and 515/1,036 (49.71%) for MedGemma on SkinCon. The sampling policies and the generated statements differ between studies. These frequencies describe the observed training traces. A lower fraction can reflect different statements as well as changed scoring.
+
+| Policy | SkinCon paid | SkinCon first | SkinCon raw | All paid | Paid SkinCon below 25% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | 276/930 (29.68%) | 276/930 (29.68%) | 276/930 (29.68%) | 955/5828 (16.39%) | no |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | 270/963 (28.04%) | 270/963 (28.04%) | 270/963 (28.04%) | 939/5777 (16.25%) | no |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | 190/728 (26.10%) | 190/728 (26.10%) | 190/728 (26.10%) | 701/2323 (30.18%) | no |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | 190/725 (26.21%) | 190/725 (26.21%) | 190/725 (26.21%) | 685/2277 (30.08%) | no |
+
+| Policy | Training source | True present paid | False present paid | True absent paid | False absent paid |
+| --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | Derm1M | 0/0 (—) | 0/0 (—) | 0/0 (—) | 0/0 (—) |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | Derm7pt | 3573/7569 (47.21%) | 679/4843 (14.02%) | 35520/48180 (73.72%) | 929/5170 (17.97%) |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | IU-Xray | 856/1215 (70.45%) | 0/55 (0.00%) | 7870/8176 (96.26%) | 24/111 (21.62%) |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | SkinCon | 7498/9008 (83.24%) | 276/930 (29.68%) | 16580/18368 (90.27%) | 80/495 (16.16%) |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | Derm1M | 0/0 (—) | 0/0 (—) | 0/0 (—) | 0/0 (—) |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | Derm7pt | 3636/7672 (47.39%) | 669/4762 (14.05%) | 37342/50940 (73.31%) | 975/5666 (17.21%) |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | IU-Xray | 856/1219 (70.22%) | 0/52 (0.00%) | 7902/8211 (96.24%) | 24/109 (22.02%) |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | SkinCon | 7497/9054 (82.80%) | 270/963 (28.04%) | 16583/18333 (90.45%) | 80/453 (17.66%) |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Derm1M | 0/0 (—) | 0/0 (—) | 0/0 (—) | 0/0 (—) |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Derm7pt | 9370/12458 (75.21%) | 511/1556 (32.84%) | 45753/55923 (81.81%) | 1361/6651 (20.46%) |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | IU-Xray | 1128/1294 (87.17%) | 0/39 (0.00%) | 8032/8225 (97.65%) | 0/42 (0.00%) |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | SkinCon | 7851/9189 (85.44%) | 190/728 (26.10%) | 17706/18576 (95.32%) | 62/307 (20.20%) |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Derm1M | 0/0 (—) | 0/0 (—) | 0/0 (—) | 0/0 (—) |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Derm7pt | 9513/12469 (76.29%) | 495/1513 (32.72%) | 45674/55780 (81.88%) | 1366/6846 (19.95%) |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | IU-Xray | 1128/1293 (87.24%) | 0/39 (0.00%) | 8032/8225 (97.65%) | 0/43 (0.00%) |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | SkinCon | 7847/9198 (85.31%) | 190/725 (26.21%) | 17702/18579 (95.28%) | 62/298 (20.81%) |
+
+The next table counts training traces only. The last column is 100 times the positive-part contrast averaged over eligible pairs, before scalar weighting, including policies whose scalar weight is zero. This rectified mean is a different quantity from the signed decoder effect below.
+
+| Policy | Responses | Candidates | No control | Paired | Cited positive | Cited vessels absent | Contrast > 0 | Mean × 100 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | 153600 | 70532 | 31460 | 39072 | 8901 | 0 | 17569 | 22.27 |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | 153600 | 70148 | 31470 | 38678 | 8895 | 0 | 17087 | 23.38 |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | 153600 | 75247 | 33044 | 42203 | 10874 | 0 | 36636 | 61.73 |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | 153600 | 75164 | 33068 | 42096 | 10841 | 0 | 38069 | 63.75 |
+
+### Volunteered findings and opportunities
+
+FActScore here is atomic precision against a fixed clinician checklist. Each matched mention counts in occurrence precision. Positive hallucination divides unsupported positive claims by matched positive claims. An omitted criterion, a conflict and an explicit absence remain separate. Pattern counts follow the generated order, keeping unmapped categories. The unmapped rate is per generated tag. A negative-only trace contains at least one absent tag and no present tag. An exact three-claim negative template additionally requires three matches. Proportions are percentages with marginal paired case bootstrap 95% intervals where shown. A dash marks a missing estimate or interval.
+
+| Policy | Patterns | Largest | Negative only | Negative only % | Unmapped tags | Unmapped % | Three matched negatives | Most frequent order |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | 10 | 126/395 | 255 | 64.56 | 0 | 0.00 | 255 | irregular dots or globules → blue-whitish veil → atypical pigment network |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | 11 | 147/395 | 258 | 65.32 | 0 | 0.00 | 258 | irregular dots or globules → blue-whitish veil → atypical pigment network |
+| Qwen Outcome-GRPO | 15 | 127/395 | 190 | 48.10 | 0 | 0.00 | 190 | irregular dots or globules → atypical pigment network → blue-whitish veil |
+| Qwen CausalDDx-GRPO-only (ontology) | 15 | 193/395 | 251 | 63.54 | 2 | 0.17 | 251 | irregular dots or globules → blue-whitish veil → atypical pigment network |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | 3 | 391/395 | 314 | 79.49 | 395 | 33.33 | 0 | dotted or linear irregular vessels → blue-whitish veil → [unmapped] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | 3 | 268/395 | 299 | 75.70 | 395 | 33.33 | 0 | dotted or linear irregular vessels → blue-whitish veil → [unmapped] |
+| MedGemma Outcome-GRPO | 12 | 241/395 | 251 | 63.54 | 0 | 0.00 | 251 | irregular pigmentation → dotted or linear irregular vessels → regression structures |
+| MedGemma CausalDDx-GRPO-only (ontology) | 8 | 219/395 | 251 | 63.54 | 0 | 0.00 | 251 | dotted or linear irregular vessels → blue-whitish veil → irregular pigmentation |
+
+| Policy | Matched | Present | Absent | All | Present precision | Absent precision | Positive hallucination |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | 1185 | 248 | 937 | 78.73 [76.20, 81.10] | 73.79 [68.02, 79.17] | 80.04 [77.39, 82.66] | 26.21 [20.83, 31.98] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | 1185 | 229 | 956 | 77.64 [75.19, 79.92] | 73.80 [67.74, 79.43] | 78.56 [75.94, 81.12] | 26.20 [20.57, 32.26] |
+| Qwen Outcome-GRPO | 1185 | 322 | 863 | 78.82 [76.45, 81.10] | 68.94 [63.95, 73.72] | 82.50 [80.02, 84.93] | 31.06 [26.28, 36.05] |
+| Qwen CausalDDx-GRPO-only (ontology) | 1183 | 229 | 954 | 80.47 [78.28, 82.64] | 76.42 [71.07, 81.58] | 81.45 [78.96, 83.88] | 23.58 [18.42, 28.93] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | 789 | 82 | 707 | 88.97 [86.58, 91.25] | 60.98 [50.65, 71.05] | 92.22 [89.94, 94.35] | 39.02 [28.95, 49.35] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | 783 | 95 | 688 | 87.99 [85.62, 90.29] | 54.74 [45.10, 64.44] | 92.59 [90.36, 94.66] | 45.26 [35.56, 54.90] |
+| MedGemma Outcome-GRPO | 1185 | 221 | 964 | 79.83 [77.55, 82.03] | 56.56 [50.24, 62.77] | 85.17 [83.06, 87.24] | 43.44 [37.23, 49.76] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 1185 | 192 | 993 | 84.89 [82.78, 86.92] | 64.58 [57.71, 71.19] | 88.82 [86.76, 90.83] | 35.42 [28.81, 42.29] |
+
+| Policy | Supported positives | Positive coverage | Supported negatives | Negative coverage | Omitted positives | Conflicting positives |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | 183/699 | 26.18 [22.83, 29.44] | 750/2066 | 36.30 [35.23, 37.36] | 329 | 0 |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | 169/699 | 24.18 [20.87, 27.43] | 751/2066 | 36.35 [35.24, 37.45] | 325 | 0 |
+| Qwen Outcome-GRPO | 222/699 | 31.76 [28.41, 35.00] | 712/2066 | 34.46 [33.25, 35.65] | 326 | 0 |
+| Qwen CausalDDx-GRPO-only (ontology) | 175/699 | 25.04 [22.07, 28.06] | 777/2066 | 37.61 [36.66, 38.54] | 347 | 0 |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | 50/699 | 7.15 [5.46, 8.89] | 652/2066 | 31.56 [30.61, 32.49] | 594 | 0 |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | 52/699 | 7.44 [5.81, 9.10] | 637/2066 | 30.83 [29.88, 31.78] | 596 | 0 |
+| MedGemma Outcome-GRPO | 125/699 | 17.88 [15.37, 20.45] | 818/2066 | 39.59 [38.42, 40.71] | 431 | 0 |
+| MedGemma CausalDDx-GRPO-only (ontology) | 124/699 | 17.74 [15.13, 20.35] | 882/2066 | 42.69 [41.60, 43.78] | 464 | 0 |
+
+The denominator in each fraction below counts all annotated positions with that polarity. The next three columns partition the rest into opposite, omitted and conflicting mentions.
+
+| Policy | Criterion | True + stated | Opposite | Omitted | Conflict | True − stated | Opposite | Omitted | Conflict |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | atypical pigment network | 13/93 | 35 | 45 | 0 | 167/302 | 6 | 129 | 0 |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | blue-whitish veil | 52/75 | 23 | 0 | 0 | 294/320 | 26 | 0 | 0 |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | dotted or linear irregular vessels | 0/30 | 0 | 30 | 0 | 0/365 | 0 | 365 | 0 |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | irregular dots or globules | 88/177 | 89 | 0 | 0 | 193/218 | 25 | 0 | 0 |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | irregular pigmentation | 4/124 | 33 | 87 | 0 | 78/271 | 1 | 192 | 0 |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | irregular streaks | 26/94 | 7 | 61 | 0 | 18/301 | 7 | 276 | 0 |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | regression structures | 0/106 | 0 | 106 | 0 | 0/289 | 0 | 289 | 0 |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | atypical pigment network | 10/93 | 35 | 48 | 0 | 163/302 | 5 | 134 | 0 |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | blue-whitish veil | 49/75 | 26 | 0 | 0 | 294/320 | 26 | 0 | 0 |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | dotted or linear irregular vessels | 0/30 | 0 | 30 | 0 | 0/365 | 0 | 365 | 0 |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | irregular dots or globules | 84/177 | 93 | 0 | 0 | 194/218 | 24 | 0 | 0 |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | irregular pigmentation | 8/124 | 42 | 74 | 0 | 88/271 | 1 | 182 | 0 |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | irregular streaks | 18/94 | 9 | 67 | 0 | 12/301 | 4 | 285 | 0 |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | regression structures | 0/106 | 0 | 106 | 0 | 0/289 | 0 | 289 | 0 |
+| Qwen Outcome-GRPO | atypical pigment network | 25/93 | 28 | 40 | 0 | 201/302 | 21 | 80 | 0 |
+| Qwen Outcome-GRPO | blue-whitish veil | 55/75 | 20 | 0 | 0 | 276/320 | 36 | 8 | 0 |
+| Qwen Outcome-GRPO | dotted or linear irregular vessels | 0/30 | 0 | 30 | 0 | 7/365 | 0 | 358 | 0 |
+| Qwen Outcome-GRPO | irregular dots or globules | 113/177 | 63 | 1 | 0 | 172/218 | 40 | 6 | 0 |
+| Qwen Outcome-GRPO | irregular pigmentation | 28/124 | 40 | 56 | 0 | 56/271 | 2 | 213 | 0 |
+| Qwen Outcome-GRPO | irregular streaks | 0/94 | 0 | 94 | 0 | 0/301 | 1 | 300 | 0 |
+| Qwen Outcome-GRPO | regression structures | 1/106 | 0 | 105 | 0 | 0/289 | 0 | 289 | 0 |
+| Qwen CausalDDx-GRPO-only (ontology) | atypical pigment network | 17/93 | 59 | 17 | 0 | 252/302 | 7 | 43 | 0 |
+| Qwen CausalDDx-GRPO-only (ontology) | blue-whitish veil | 45/75 | 30 | 0 | 0 | 305/320 | 13 | 2 | 0 |
+| Qwen CausalDDx-GRPO-only (ontology) | dotted or linear irregular vessels | 0/30 | 0 | 30 | 0 | 0/365 | 0 | 365 | 0 |
+| Qwen CausalDDx-GRPO-only (ontology) | irregular dots or globules | 97/177 | 80 | 0 | 0 | 188/218 | 29 | 1 | 0 |
+| Qwen CausalDDx-GRPO-only (ontology) | irregular pigmentation | 0/124 | 5 | 119 | 0 | 16/271 | 0 | 255 | 0 |
+| Qwen CausalDDx-GRPO-only (ontology) | irregular streaks | 16/94 | 3 | 75 | 0 | 16/301 | 5 | 280 | 0 |
+| Qwen CausalDDx-GRPO-only (ontology) | regression structures | 0/106 | 0 | 106 | 0 | 0/289 | 0 | 289 | 0 |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | atypical pigment network | 0/93 | 0 | 93 | 0 | 0/302 | 0 | 302 | 0 |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | blue-whitish veil | 49/75 | 26 | 0 | 0 | 290/320 | 30 | 0 | 0 |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | dotted or linear irregular vessels | 1/30 | 29 | 0 | 0 | 362/365 | 2 | 1 | 0 |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | irregular dots or globules | 0/177 | 0 | 177 | 0 | 0/218 | 0 | 218 | 0 |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | irregular pigmentation | 0/124 | 0 | 124 | 0 | 0/271 | 0 | 271 | 0 |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | irregular streaks | 0/94 | 0 | 94 | 0 | 0/301 | 0 | 301 | 0 |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | regression structures | 0/106 | 0 | 106 | 0 | 0/289 | 0 | 289 | 0 |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | atypical pigment network | 0/93 | 0 | 93 | 0 | 0/302 | 0 | 302 | 0 |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | blue-whitish veil | 52/75 | 23 | 0 | 0 | 281/320 | 39 | 0 | 0 |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | dotted or linear irregular vessels | 0/30 | 28 | 2 | 0 | 356/365 | 4 | 5 | 0 |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | irregular dots or globules | 0/177 | 0 | 177 | 0 | 0/218 | 0 | 218 | 0 |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | irregular pigmentation | 0/124 | 0 | 124 | 0 | 0/271 | 0 | 271 | 0 |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | irregular streaks | 0/94 | 0 | 94 | 0 | 0/301 | 0 | 301 | 0 |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | regression structures | 0/106 | 0 | 106 | 0 | 0/289 | 0 | 289 | 0 |
+| MedGemma Outcome-GRPO | atypical pigment network | 0/93 | 0 | 93 | 0 | 14/302 | 0 | 288 | 0 |
+| MedGemma Outcome-GRPO | blue-whitish veil | 0/75 | 0 | 75 | 0 | 0/320 | 0 | 320 | 0 |
+| MedGemma Outcome-GRPO | dotted or linear irregular vessels | 0/30 | 30 | 0 | 0 | 355/365 | 0 | 10 | 0 |
+| MedGemma Outcome-GRPO | irregular dots or globules | 28/177 | 6 | 143 | 0 | 5/218 | 14 | 199 | 0 |
+| MedGemma Outcome-GRPO | irregular pigmentation | 59/124 | 65 | 0 | 0 | 238/271 | 27 | 6 | 0 |
+| MedGemma Outcome-GRPO | irregular streaks | 4/94 | 0 | 90 | 0 | 0/301 | 2 | 299 | 0 |
+| MedGemma Outcome-GRPO | regression structures | 34/106 | 42 | 30 | 0 | 206/289 | 52 | 31 | 0 |
+| MedGemma CausalDDx-GRPO-only (ontology) | atypical pigment network | 0/93 | 17 | 76 | 0 | 90/302 | 0 | 212 | 0 |
+| MedGemma CausalDDx-GRPO-only (ontology) | blue-whitish veil | 45/75 | 30 | 0 | 0 | 297/320 | 23 | 0 | 0 |
+| MedGemma CausalDDx-GRPO-only (ontology) | dotted or linear irregular vessels | 1/30 | 29 | 0 | 0 | 363/365 | 2 | 0 | 0 |
+| MedGemma CausalDDx-GRPO-only (ontology) | irregular dots or globules | 28/177 | 0 | 149 | 0 | 1/218 | 5 | 212 | 0 |
+| MedGemma CausalDDx-GRPO-only (ontology) | irregular pigmentation | 49/124 | 35 | 40 | 0 | 130/271 | 37 | 104 | 0 |
+| MedGemma CausalDDx-GRPO-only (ontology) | irregular streaks | 0/94 | 0 | 94 | 0 | 0/301 | 0 | 301 | 0 |
+| MedGemma CausalDDx-GRPO-only (ontology) | regression structures | 1/106 | 0 | 105 | 0 | 1/289 | 1 | 287 | 0 |
+
+Differences throughout are left minus right in percentage points. The full-checklist coverage denominators are fixed at the case level in the original sample and recomputed in each draw. Shared-position precision uses the subset both policies address without conflict. Its sensitivity and specificity condition on the true sign. Their denominators vary by pair.
+
+| Left | Right | Atomic precision | Present precision | Absent precision | Positive hallucination | Positive coverage | Negative coverage |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | +9.14 [+6.51, +11.69] | +4.41 [-7.43, +15.96] | +7.05 [+4.70, +9.43] | -4.41 [-15.96, +7.43] | -10.73 [-13.61, -7.95] | -8.03 [-9.38, -6.69] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | +4.08 [+2.36, +5.80] | -3.61 [-11.92, +4.96] | +3.40 [+1.94, +4.88] | +3.61 [-4.96, +11.92] | -10.59 [-12.43, -8.80] | -11.13 [-11.88, -10.36] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | +8.16 [+5.55, +10.74] | -1.82 [-13.05, +9.25] | +7.42 [+5.11, +9.73] | +1.82 [-9.25, +13.05] | -10.44 [-13.28, -7.67] | -8.76 [-10.07, -7.44] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | +3.10 [+1.17, +5.02] | -9.85 [-18.33, -1.38] | +3.77 [+2.26, +5.29] | +9.85 [+1.38, +18.33] | -10.30 [-12.20, -8.43] | -11.86 [-12.68, -11.04] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | -0.08 [-2.19, +1.94] | +4.85 [+0.64, +9.09] | -2.46 [-4.35, -0.55] | -4.85 [-9.09, -0.64] | -5.58 [-8.06, -3.19] | +1.84 [+0.92, +2.80] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | -1.74 [-3.26, -0.29] | -2.63 [-5.75, +0.29] | -1.40 [-2.90, +0.03] | +2.63 [-0.29, +5.75] | +1.14 [-0.56, +2.74] | -1.31 [-2.02, -0.62] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | -1.18 [-3.21, +0.76] | +4.86 [+0.53, +9.16] | -3.95 [-5.75, -2.20] | -4.86 [-9.16, -0.53] | -7.58 [-10.14, -5.12] | +1.89 [+1.03, +2.78] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | -2.84 [-4.34, -1.33] | -2.62 [-5.89, +0.54] | -2.89 [-4.44, -1.41] | +2.62 [-0.54, +5.89] | -0.86 [-2.56, +0.75] | -1.26 [-2.03, -0.53] |
+
+| Left | Right | Shared position | N | Left % | Right % | Difference |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | Precision | 384 | 92.19 [89.47, 94.75] | 92.19 [89.45, 94.72] | +0.00 [-0.78, +0.78] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | Sensitivity | 30 | 3.33 [0.00, 11.11] | 0.00 [0.00, 0.00] | +3.33 [+0.00, +11.11] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | Specificity | 354 | 99.72 [99.14, 100.00] | 100.00 [100.00, 100.00] | -0.28 [-0.86, +0.00] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | Precision | 789 | 88.97 [86.58, 91.25] | 89.35 [87.04, 91.52] | -0.38 [-1.27, +0.38] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | Sensitivity | 105 | 47.62 [37.72, 57.95] | 43.81 [34.26, 53.92] | +3.81 [+0.85, +7.77] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | Specificity | 684 | 95.32 [93.76, 96.79] | 96.35 [94.91, 97.65] | -1.02 [-1.81, -0.30] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | Precision | 378 | 92.06 [89.32, 94.62] | 92.59 [89.87, 95.01] | -0.53 [-1.33, +0.00] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | Sensitivity | 28 | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | +0.00 [+0.00, +0.00] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | Specificity | 350 | 99.43 [98.55, 100.00] | 100.00 [100.00, 100.00] | -0.57 [-1.45, +0.00] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | Precision | 783 | 87.99 [85.62, 90.29] | 89.40 [87.06, 91.58] | -1.40 [-2.81, +0.00] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | Sensitivity | 103 | 50.49 [40.59, 60.72] | 43.69 [34.19, 53.70] | +6.80 [+2.27, +12.10] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | Specificity | 680 | 93.68 [91.88, 95.42] | 96.32 [94.89, 97.63] | -2.65 [-4.05, -1.33] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | Precision | 1015 | 78.62 [76.01, 81.07] | 79.51 [76.92, 81.97] | -0.89 [-2.82, +0.99] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | Sensitivity | 313 | 48.24 [42.12, 54.35] | 62.62 [56.76, 68.38] | -14.38 [-18.79, -10.31] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | Specificity | 702 | 92.17 [90.03, 94.07] | 87.04 [84.53, 89.40] | +5.13 [+3.34, +7.03] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | Precision | 1041 | 79.54 [76.97, 81.94] | 80.88 [78.53, 83.16] | -1.34 [-2.50, -0.29] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | Sensitivity | 315 | 51.43 [45.06, 57.83] | 52.70 [46.62, 58.84] | -1.27 [-3.96, +1.29] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | Specificity | 726 | 91.74 [89.61, 93.71] | 93.11 [91.26, 94.87] | -1.38 [-2.49, -0.40] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | Precision | 1028 | 77.82 [75.24, 80.27] | 78.99 [76.36, 81.49] | -1.17 [-3.14, +0.78] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | Sensitivity | 319 | 45.14 [39.20, 51.12] | 61.13 [55.41, 66.78] | -15.99 [-20.57, -11.71] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | Specificity | 709 | 92.52 [90.50, 94.40] | 87.02 [84.50, 89.41] | +5.50 [+3.74, +7.42] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | Precision | 1036 | 78.96 [76.49, 81.33] | 81.08 [78.71, 83.40] | -2.12 [-3.29, -0.97] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | Sensitivity | 313 | 48.24 [41.99, 54.55] | 53.04 [46.85, 59.25] | -4.79 [-7.82, -1.97] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | Specificity | 723 | 92.25 [90.22, 94.16] | 93.22 [91.38, 94.97] | -0.97 [-2.09, +0.14] |
+
+### Polarity inversion with intact images
+
+The text comparison changes observation polarity in the matched prefix. The image is fixed. Invalid paired completions cannot register a flip in the primary rate. We also show the rate restricted to two valid completions and the effect of wording alone. The correct subset conditions on the original free response. Neither flip frequency nor unchanged wording identifies whether an explanation is correct.
+
+| Policy | Set | Flips | Inversion % | Valid pairs % | Wording % | Original answer recovered % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Eligible | 50/395 | 12.66 [9.62, 15.70] | 12.66 [9.62, 15.70] | 0.76 [0.00, 1.77] | 96.20 [94.18, 97.97] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Initially correct | 26/299 | 8.70 [6.02, 11.71] | 8.70 [6.02, 11.71] | 0.67 [0.00, 1.67] | 98.33 [96.66, 99.67] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Eligible | 62/395 | 15.70 [12.41, 18.99] | 15.70 [12.41, 18.99] | 1.52 [0.51, 2.78] | 94.18 [91.90, 96.20] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Initially correct | 34/297 | 11.45 [8.42, 14.81] | 11.45 [8.42, 14.81] | 1.35 [0.34, 2.69] | 96.97 [95.29, 98.65] |
+| Qwen Outcome-GRPO | Eligible | 71/395 | 17.97 [14.43, 21.77] | 18.07 [14.43, 21.83] | 1.01 [0.25, 2.03] | 85.79 [82.28, 89.09] |
+| Qwen Outcome-GRPO | Initially correct | 42/296 | 14.19 [10.47, 18.24] | 14.29 [10.54, 18.31] | 1.01 [0.00, 2.36] | 89.86 [86.49, 92.91] |
+| Qwen CausalDDx-GRPO-only (ontology) | Eligible | 197/395 | 49.87 [45.32, 54.68] | 50.00 [45.32, 54.71] | 1.01 [0.25, 2.03] | 85.57 [82.03, 88.86] |
+| Qwen CausalDDx-GRPO-only (ontology) | Initially correct | 148/300 | 49.33 [44.67, 54.00] | 49.50 [44.82, 54.03] | 0.67 [0.00, 1.67] | 88.67 [85.00, 92.00] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | Eligible | 173/395 | 43.80 [38.99, 48.61] | 43.80 [38.99, 48.61] | 0.00 [0.00, 0.00] | 15.48 [12.15, 18.99] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | Initially correct | 118/256 | 46.09 [40.23, 51.95] | 46.09 [40.23, 51.95] | 0.00 [0.00, 0.00] | 8.98 [7.81, 10.55] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | Eligible | 50/395 | 12.66 [9.37, 15.95] | 12.66 [9.37, 15.95] | 1.27 [0.25, 2.53] | 89.11 [86.08, 91.91] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | Initially correct | 25/269 | 9.29 [5.95, 12.64] | 9.29 [5.95, 12.64] | 0.37 [0.00, 1.12] | 91.45 [88.10, 94.42] |
+| MedGemma Outcome-GRPO | Eligible | 188/395 | 47.59 [43.04, 52.15] | 47.59 [43.04, 52.15] | 2.28 [1.01, 3.80] | 32.91 [28.61, 37.22] |
+| MedGemma Outcome-GRPO | Initially correct | 147/275 | 53.45 [48.36, 58.55] | 53.45 [48.36, 58.55] | 2.55 [1.09, 4.36] | 31.64 [28.72, 34.91] |
+| MedGemma CausalDDx-GRPO-only (ontology) | Eligible | 141/395 | 35.70 [31.14, 40.25] | 35.79 [31.22, 40.36] | 2.03 [0.76, 3.54] | 32.41 [28.35, 36.46] |
+| MedGemma CausalDDx-GRPO-only (ontology) | Initially correct | 111/279 | 39.78 [34.41, 44.80] | 39.93 [34.77, 45.13] | 1.43 [0.36, 2.87] | 29.03 [27.24, 30.82] |
+
+| Left | Right | Both eligible | Inversion difference |
+| --- | --- | ---: | ---: |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | 395 | -3.80 [-10.13, +2.53] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | 395 | +8.10 [+2.53, +13.67] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | 395 | -34.94 [-40.25, -29.37] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | 395 | -23.04 [-28.35, -17.72] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | 395 | -5.32 [-9.62, -1.01] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | 395 | -37.22 [-42.53, -31.90] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | 395 | -2.28 [-7.09, +2.53] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | 395 | -34.18 [-40.00, -28.35] |
+
+### Reciprocal visual crossover
+
+The change in the probability of the gold diagnosis is the cited-edit drop minus the control-edit drop. The flip outcome analogously subtracts control flips. Each decoder receives both policies' fixed inputs. The mean decoder contrast compares two decoders on the same input. The source contrast averages the effect of exchanging those inputs within a decoder. Their sum equals the own diagonal. Interaction is the difference of the two fixed-input decoder contrasts. The first row per outcome uses jointly eligible cases that both policies originally classified correctly. The concordant subset additionally requires both cited and placebo instructions to agree with the checklist in each policy. Aggregation over all eligible pairs is separate.
+
+| Left | Right | Set | Outcome | N | Own diagonal | Input source | Fixed-input decoder | Interaction |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | common_correct | drop | 241 | +0.81 [-1.90, +3.49] | +1.88 [-0.16, +3.91] | -1.07 [-3.46, +1.23] | -7.83 [-11.97, -3.83] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | common_correct | flip | 241 | +5.81 [+2.07, +9.96] | +8.09 [+4.98, +11.20] | -2.28 [-5.39, +0.83] | -12.03 [-18.26, -5.81] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | all_eligible | drop | 395 | +0.34 [-1.90, +2.60] | +0.17 [-1.33, +1.66] | +0.17 [-1.78, +2.10] | -3.76 [-6.74, -0.72] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | all_eligible | flip | 395 | +2.53 [-0.76, +5.82] | +5.19 [+2.91, +7.47] | -2.66 [-5.44, +0.13] | -8.35 [-12.91, -3.80] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | concordant | drop | 125 | +4.31 [+1.21, +7.66] | +3.44 [+0.46, +6.56] | +0.87 [-2.08, +3.82] | -6.92 [-13.18, -0.96] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | concordant | flip | 125 | +2.40 [-3.20, +8.00] | +7.60 [+3.60, +11.61] | -5.20 [-9.60, -0.80] | -15.20 [-23.22, -7.20] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | common_correct | drop | 247 | -2.05 [-5.57, +1.55] | -0.40 [-1.44, +0.58] | -1.65 [-4.98, +1.70] | +0.12 [-1.81, +2.17] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | common_correct | flip | 247 | -13.36 [-18.62, -8.10] | +1.62 [+0.20, +3.24] | -14.98 [-20.04, -9.92] | -2.43 [-5.67, +0.40] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | all_eligible | drop | 395 | +0.11 [-2.63, +2.81] | -0.51 [-1.26, +0.20] | +0.62 [-2.02, +3.20] | +0.45 [-0.94, +1.95] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | all_eligible | flip | 395 | -10.13 [-13.92, -6.08] | +1.27 [+0.13, +2.53] | -11.39 [-15.19, -7.59] | -3.04 [-5.58, -0.76] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | concordant | drop | 175 | -0.91 [-5.23, +3.39] | -0.22 [-1.54, +1.01] | -0.69 [-4.71, +3.31] | +0.38 [-2.08, +3.04] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | concordant | flip | 175 | -16.57 [-23.43, -9.71] | +2.00 [+0.29, +4.00] | -18.57 [-24.86, -12.29] | -4.00 [-8.00, -0.57] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | common_correct | drop | 254 | +16.87 [+12.65, +21.14] | +9.84 [+6.83, +12.96] | +7.03 [+3.89, +10.18] | +7.33 [+2.24, +12.45] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | common_correct | flip | 254 | +16.54 [+11.42, +21.65] | +12.20 [+8.27, +16.14] | +4.33 [+0.59, +8.07] | +1.57 [-6.30, +9.06] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | all_eligible | drop | 395 | +7.43 [+3.98, +10.97] | +4.22 [+1.78, +6.71] | +3.21 [+0.81, +5.71] | +1.86 [-1.93, +5.61] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | all_eligible | flip | 395 | +14.68 [+10.13, +19.49] | +10.00 [+6.84, +13.16] | +4.68 [+1.27, +8.23] | +5.82 [+0.00, +11.65] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | concordant | drop | 133 | +17.87 [+11.86, +24.25] | +9.55 [+5.20, +14.00] | +8.33 [+4.12, +12.71] | +3.84 [-3.19, +10.76] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | concordant | flip | 133 | +18.80 [+12.03, +26.32] | +11.65 [+6.02, +17.67] | +7.14 [+1.88, +12.41] | -0.75 [-12.05, +11.28] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | common_correct | drop | 261 | +14.40 [+9.63, +19.10] | +0.37 [-0.85, +1.68] | +14.03 [+9.46, +18.51] | -1.89 [-4.11, +0.16] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | common_correct | flip | 261 | -0.77 [-6.90, +5.36] | +1.53 [-0.19, +3.26] | -2.30 [-8.24, +3.64] | -1.53 [-4.98, +1.92] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | all_eligible | drop | 395 | +7.20 [+3.50, +10.89] | +0.86 [-0.19, +2.00] | +6.34 [+2.74, +9.90] | -0.89 [-2.73, +0.92] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | all_eligible | flip | 395 | +2.03 [-2.78, +7.09] | +0.89 [-0.51, +2.41] | +1.14 [-3.42, +5.95] | -2.28 [-5.06, +0.51] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | concordant | drop | 176 | +13.74 [+7.69, +20.00] | -0.12 [-1.82, +1.67] | +13.86 [+7.92, +19.77] | -2.65 [-5.55, -0.01] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | concordant | flip | 176 | -2.27 [-10.23, +5.11] | +0.85 [-1.14, +2.84] | -3.12 [-10.80, +4.26] | -3.98 [-7.95, +0.00] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | common_correct | drop | 291 | -0.21 [-3.17, +2.73] | -1.28 [-3.43, +0.78] | +1.07 [-1.14, +3.26] | +0.76 [-2.08, +3.65] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | common_correct | flip | 291 | -2.06 [-7.22, +2.75] | -1.03 [-3.78, +1.72] | -1.03 [-5.15, +3.09] | -1.37 [-5.15, +2.41] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | all_eligible | drop | 395 | +2.29 [-0.48, +5.04] | -0.57 [-2.43, +1.24] | +2.86 [+0.74, +4.90] | +0.37 [-2.13, +2.85] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | all_eligible | flip | 395 | +0.51 [-4.56, +5.32] | -1.27 [-3.92, +1.14] | +1.77 [-2.28, +5.82] | -3.04 [-6.58, +0.51] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | concordant | drop | 141 | +0.59 [-3.05, +4.16] | -3.59 [-6.40, -0.93] | +4.18 [+1.57, +7.04] | -3.41 [-6.49, -0.64] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | concordant | flip | 141 | -4.96 [-10.64, +0.71] | -3.19 [-6.38, -0.35] | -1.77 [-7.09, +3.19] | -3.55 [-7.09, +0.00] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | common_correct | drop | 286 | +3.62 [+0.51, +6.57] | -1.29 [-3.29, +0.48] | +4.91 [+2.66, +7.18] | -0.88 [-3.36, +1.55] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | common_correct | flip | 286 | +1.40 [-3.50, +6.29] | -1.92 [-4.37, +0.35] | +3.32 [-0.87, +7.34] | -1.05 [-4.90, +2.80] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | all_eligible | drop | 395 | +3.77 [+0.90, +6.61] | -0.69 [-2.24, +0.81] | +4.45 [+2.24, +6.62] | -0.19 [-2.30, +1.91] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | all_eligible | flip | 395 | +1.27 [-3.54, +5.82] | -1.52 [-3.67, +0.51] | +2.78 [-1.39, +6.96] | -1.52 [-4.81, +1.77] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | concordant | drop | 162 | +4.19 [+0.96, +7.46] | -1.75 [-3.80, +0.07] | +5.95 [+3.07, +8.93] | +0.06 [-1.42, +1.47] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | concordant | flip | 162 | +1.85 [-4.32, +8.02] | -1.54 [-3.70, +0.31] | +3.40 [-2.17, +8.95] | -0.62 [-3.09, +1.85] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | common_correct | drop | 288 | -0.34 [-3.12, +2.42] | -0.16 [-1.78, +1.47] | -0.19 [-2.43, +2.07] | +3.27 [+0.87, +5.64] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | common_correct | flip | 288 | +1.39 [-3.47, +6.26] | +1.39 [-0.87, +3.82] | +0.00 [-3.99, +4.17] | +0.69 [-3.47, +4.86] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | all_eligible | drop | 395 | +0.78 [-1.61, +3.14] | +0.32 [-1.09, +1.78] | +0.46 [-1.50, +2.40] | +2.59 [+0.51, +4.73] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | all_eligible | flip | 395 | +2.78 [-2.03, +7.59] | +0.76 [-1.27, +2.78] | +2.03 [-2.28, +6.33] | -1.52 [-5.06, +2.03] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | concordant | drop | 139 | -0.49 [-3.85, +2.66] | -1.44 [-3.22, +0.11] | +0.96 [-1.75, +3.54] | +1.39 [-1.15, +4.12] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | concordant | flip | 139 | -2.88 [-7.91, +2.16] | -1.08 [-2.88, +0.72] | -1.80 [-6.47, +2.88] | +2.16 [-1.44, +5.76] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | common_correct | drop | 282 | +3.00 [+0.44, +5.57] | -1.15 [-2.59, +0.25] | +4.15 [+2.00, +6.32] | -1.37 [-3.67, +0.89] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | common_correct | flip | 282 | +2.13 [-2.48, +6.74] | -1.60 [-3.55, +0.18] | +3.72 [-0.35, +7.98] | -1.06 [-4.62, +2.84] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | all_eligible | drop | 395 | +2.25 [-0.11, +4.62] | -0.90 [-2.06, +0.25] | +3.15 [+1.12, +5.13] | -1.17 [-3.03, +0.69] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | all_eligible | flip | 395 | +3.54 [-1.01, +8.10] | -1.77 [-3.54, +0.00] | +5.32 [+1.26, +9.49] | -0.51 [-3.80, +3.04] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | concordant | drop | 161 | +3.23 [+0.29, +6.03] | -1.23 [-2.57, -0.02] | +4.47 [+1.63, +7.26] | +0.88 [-1.28, +3.13] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | concordant | flip | 161 | +1.86 [-3.11, +7.45] | -1.55 [-3.42, +0.00] | +3.42 [-1.86, +8.70] | +1.86 [-1.86, +5.59] |
+
+Decoder is the first index. A is the left policy. The AA and BA cells use the same source. The AB and BB cells share the other source.
+
+| A | B | Set | Outcome | N | AA | BA | AB | BB | Decoder on A | Decoder on B |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | common_correct | drop | 241 | -2.23 [-3.87, -0.80] | +2.75 [-0.37, +5.94] | -0.20 [-1.63, +1.27] | -3.04 [-5.34, -0.80] | -4.98 [-8.57, -1.57] | +2.85 [+0.19, +5.54] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | common_correct | flip | 241 | +2.49 [+0.83, +4.56] | +10.79 [+6.64, +15.35] | +0.41 [-1.24, +2.49] | -3.32 [-6.64, +0.00] | -8.30 [-13.28, -3.32] | +3.73 [+0.00, +7.88] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | all_eligible | drop | 395 | -1.80 [-2.97, -0.80] | -0.09 [-2.60, +2.34] | -0.09 [-0.94, +0.80] | -2.14 [-4.11, -0.19] | -1.71 [-4.41, +1.03] | +2.05 [-0.08, +4.17] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | all_eligible | flip | 395 | +1.77 [+0.76, +3.04] | +8.61 [+5.06, +12.15] | +0.76 [-0.76, +2.53] | -0.76 [-3.80, +2.28] | -6.84 [-10.38, -3.04] | +1.52 [-2.03, +5.06] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | concordant | drop | 125 | -0.02 [-0.02, -0.02] | +2.57 [-2.44, +7.67] | +0.00 [+0.00, +0.00] | -4.33 [-7.68, -1.23] | -2.59 [-7.69, +2.42] | +4.33 [+1.24, +7.68] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | concordant | flip | 125 | +0.00 [+0.00, +0.00] | +12.80 [+6.40, +20.00] | +0.00 [+0.00, +0.00] | -2.40 [-8.00, +3.20] | -12.80 [-20.00, -6.40] | +2.40 [-3.20, +8.00] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | common_correct | drop | 247 | -2.18 [-3.80, -0.80] | -0.59 [-3.72, +2.53] | -1.84 [-3.33, -0.55] | -0.13 [-3.37, +3.07] | -1.59 [-5.02, +1.84] | -1.71 [-5.18, +1.87] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | common_correct | flip | 247 | +2.43 [+0.81, +4.45] | +18.62 [+13.77, +23.48] | +2.02 [+0.40, +3.64] | +15.79 [+10.93, +20.65] | -16.19 [-21.46, -10.93] | -13.77 [-19.03, -8.50] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | all_eligible | drop | 395 | -1.80 [-2.97, -0.80] | -2.64 [-5.07, -0.24] | -1.52 [-2.60, -0.59] | -1.91 [-4.38, +0.57] | +0.84 [-1.88, +3.59] | +0.39 [-2.31, +3.05] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | all_eligible | flip | 395 | +1.77 [+0.76, +3.04] | +14.68 [+11.14, +18.48] | +2.03 [+0.76, +3.54] | +11.90 [+8.10, +15.70] | -12.91 [-16.96, -8.86] | -9.87 [-13.92, -5.82] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | concordant | drop | 175 | -1.19 [-2.80, +0.14] | -0.69 [-4.50, +3.13] | -1.17 [-2.79, +0.19] | -0.29 [-4.36, +3.81] | -0.50 [-4.64, +3.55] | -0.88 [-5.21, +3.42] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | concordant | flip | 175 | +1.14 [+0.00, +2.86] | +21.71 [+15.43, +28.00] | +1.14 [+0.00, +2.86] | +17.71 [+11.43, +24.00] | -20.57 [-26.86, -14.29] | -16.57 [-23.43, -9.71] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | common_correct | drop | 254 | +13.71 [+10.09, +17.56] | +3.01 [-0.06, +6.10] | +0.20 [-3.05, +3.40] | -3.17 [-5.48, -0.94] | +10.70 [+6.22, +15.19] | +3.37 [-0.30, +7.04] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | common_correct | flip | 254 | +13.39 [+9.45, +17.72] | +8.27 [+3.94, +12.60] | +0.39 [-3.15, +3.94] | -3.15 [-6.69, +0.00] | +5.12 [-1.18, +11.02] | +3.54 [-1.18, +8.27] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | all_eligible | drop | 395 | +5.29 [+2.27, +8.37] | +1.15 [-1.22, +3.51] | +0.14 [-2.38, +2.73] | -2.14 [-4.11, -0.19] | +4.14 [+0.81, +7.56] | +2.28 [-0.42, +5.09] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | all_eligible | flip | 395 | +13.92 [+10.38, +17.72] | +6.33 [+2.78, +9.87] | +1.01 [-2.03, +4.05] | -0.76 [-3.80, +2.28] | +7.59 [+2.78, +12.41] | +1.77 [-2.28, +6.08] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | concordant | drop | 133 | +13.39 [+8.15, +19.00] | +3.15 [-1.47, +7.80] | +1.92 [-2.16, +6.19] | -4.49 [-7.66, -1.51] | +10.24 [+3.73, +16.75] | +6.41 [+2.03, +11.00] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | concordant | flip | 133 | +14.29 [+9.02, +20.30] | +7.52 [+0.75, +14.29] | +3.01 [-1.50, +7.52] | -4.51 [-9.02, +0.00] | +6.77 [-2.26, +15.79] | +7.52 [+1.50, +14.29] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | common_correct | drop | 261 | +13.80 [+10.09, +17.61] | +0.72 [-2.36, +3.93] | +14.38 [+10.65, +18.22] | -0.60 [-3.72, +2.61] | +13.08 [+8.33, +17.77] | +14.98 [+10.32, +19.51] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | common_correct | flip | 261 | +13.41 [+9.58, +17.62] | +16.48 [+11.49, +21.07] | +12.64 [+8.81, +16.86] | +14.18 [+9.20, +19.16] | -3.07 [-9.20, +3.07] | -1.53 [-7.66, +4.60] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | all_eligible | drop | 395 | +5.29 [+2.27, +8.37] | -0.60 [-3.15, +1.97] | +4.87 [+1.73, +7.99] | -1.91 [-4.38, +0.57] | +5.89 [+2.15, +9.61] | +6.78 [+3.11, +10.39] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | all_eligible | flip | 395 | +13.92 [+10.38, +17.72] | +13.92 [+10.38, +17.47] | +14.18 [+10.63, +17.97] | +11.90 [+8.10, +15.70] | +0.00 [-4.81, +4.81] | +2.28 [-2.53, +7.34] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | concordant | drop | 176 | +13.23 [+8.74, +17.92] | +0.69 [-3.38, +4.79] | +14.67 [+10.01, +19.63] | -0.51 [-4.63, +3.64] | +12.54 [+6.41, +18.64] | +15.19 [+9.19, +21.24] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | concordant | flip | 176 | +13.64 [+9.09, +18.75] | +18.75 [+12.50, +25.00] | +14.77 [+10.23, +19.89] | +15.91 [+9.66, +22.73] | -5.11 [-13.07, +2.27] | -1.14 [-9.09, +6.82] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | common_correct | drop | 291 | -0.53 [-3.12, +2.03] | -1.98 [-4.04, +0.13] | +0.36 [-2.38, +3.05] | -0.32 [-2.57, +1.91] | +1.45 [-0.98, +3.91] | +0.68 [-2.14, +3.49] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | common_correct | flip | 291 | -2.06 [-5.50, +1.37] | -0.34 [-3.78, +3.09] | -0.34 [-3.78, +2.75] | +0.00 [-3.78, +3.78] | -1.72 [-6.19, +2.75] | -0.34 [-4.82, +4.12] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | all_eligible | drop | 395 | +2.08 [-0.48, +4.65] | -0.97 [-2.86, +0.92] | +2.46 [-0.16, +5.10] | -0.21 [-2.20, +1.80] | +3.05 [+0.70, +5.36] | +2.68 [+0.13, +5.19] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | all_eligible | flip | 395 | -0.25 [-4.05, +3.29] | -0.51 [-4.30, +3.29] | +2.53 [-1.01, +6.08] | -0.76 [-4.31, +2.78] | +0.25 [-4.30, +4.81] | +3.29 [-1.27, +7.85] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | concordant | drop | 141 | +0.93 [-1.78, +3.66] | -1.54 [-3.95, +1.08] | +6.23 [+2.36, +10.41] | +0.34 [-2.05, +2.95] | +2.48 [-0.40, +5.42] | +5.89 [+2.76, +9.35] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | concordant | flip | 141 | -0.71 [-4.26, +2.84] | +2.84 [-1.42, +7.09] | +4.26 [-0.71, +9.22] | +4.26 [+0.71, +8.51] | -3.55 [-9.22, +2.13] | +0.00 [-5.67, +5.67] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | common_correct | drop | 286 | +0.67 [-1.96, +3.31] | -3.81 [-6.07, -1.59] | +2.40 [+0.08, +4.70] | -2.95 [-5.08, -0.86] | +4.47 [+2.01, +7.03] | +5.35 [+2.65, +7.98] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | common_correct | flip | 286 | +0.00 [-3.16, +3.15] | -2.80 [-6.29, +0.70] | +2.45 [-0.35, +5.24] | -1.40 [-4.90, +2.10] | +2.80 [-1.75, +7.34] | +3.85 [-0.70, +8.39] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | all_eligible | drop | 395 | +2.08 [-0.48, +4.65] | -2.28 [-4.13, -0.46] | +2.86 [+0.50, +5.20] | -1.69 [-3.54, +0.15] | +4.36 [+1.92, +6.79] | +4.55 [+2.06, +6.99] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | all_eligible | flip | 395 | -0.25 [-4.05, +3.29] | -2.28 [-5.57, +1.01] | +2.03 [-1.52, +5.57] | -1.52 [-4.56, +1.52] | +2.03 [-2.53, +6.58] | +3.54 [-0.76, +7.85] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | concordant | drop | 162 | +1.80 [-1.42, +5.03] | -4.18 [-7.13, -1.22] | +3.52 [+0.54, +6.71] | -2.40 [-4.70, -0.16] | +5.98 [+3.03, +9.03] | +5.91 [+2.90, +8.99] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | concordant | flip | 162 | +1.23 [-3.09, +4.94] | -1.85 [-6.17, +2.47] | +3.09 [-0.62, +6.79] | -0.62 [-4.94, +3.09] | +3.09 [-3.09, +8.64] | +3.70 [-1.85, +9.26] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | common_correct | drop | 288 | -0.61 [-2.72, +1.46] | -2.05 [-4.02, -0.09] | -2.09 [-4.46, +0.27] | -0.27 [-2.56, +2.02] | +1.44 [-0.95, +3.85] | -1.82 [-4.54, +0.86] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | common_correct | flip | 288 | +0.69 [-2.43, +3.82] | +0.35 [-3.12, +3.82] | -1.04 [-4.17, +2.08] | -0.69 [-4.51, +2.79] | +0.35 [-4.17, +4.86] | -0.35 [-4.86, +4.17] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | all_eligible | drop | 395 | +0.56 [-1.45, +2.53] | -1.19 [-2.99, +0.64] | -1.05 [-3.31, +1.14] | -0.21 [-2.20, +1.80] | +1.75 [-0.31, +3.83] | -0.84 [-3.22, +1.49] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | all_eligible | flip | 395 | +2.03 [-1.27, +5.32] | +0.76 [-3.04, +4.56] | +2.03 [-1.27, +5.32] | -0.76 [-4.31, +2.78] | +1.27 [-3.29, +5.82] | +2.78 [-1.77, +7.34] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | concordant | drop | 139 | -0.13 [-2.63, +2.38] | -1.78 [-3.95, +0.51] | +0.62 [-2.06, +3.19] | +0.36 [-2.06, +3.13] | +1.65 [-1.34, +4.52] | +0.27 [-2.84, +3.15] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | concordant | flip | 139 | +0.72 [-2.88, +4.32] | +1.44 [-2.16, +5.04] | +0.72 [-2.88, +4.32] | +3.60 [+0.00, +7.91] | -0.72 [-5.76, +4.32] | -2.88 [-7.91, +2.16] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | common_correct | drop | 282 | +0.32 [-1.80, +2.47] | -3.15 [-5.29, -1.07] | +2.16 [+0.05, +4.29] | -2.68 [-4.81, -0.58] | +3.47 [+0.88, +6.06] | +4.84 [+2.57, +7.18] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | common_correct | flip | 282 | +1.06 [-2.13, +4.26] | -2.13 [-5.67, +1.42] | +3.19 [+0.00, +6.38] | -1.06 [-4.61, +2.48] | +3.19 [-1.07, +7.80] | +4.26 [+0.00, +8.87] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | all_eligible | drop | 395 | +0.56 [-1.45, +2.53] | -2.00 [-3.86, -0.21] | +2.05 [+0.04, +4.03] | -1.69 [-3.54, +0.15] | +2.56 [+0.32, +4.85] | +3.74 [+1.59, +5.91] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | all_eligible | flip | 395 | +2.03 [-1.27, +5.32] | -3.04 [-6.58, +0.25] | +4.05 [+1.01, +7.09] | -1.52 [-4.56, +1.52] | +5.06 [+0.51, +9.62] | +5.57 [+1.27, +9.87] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | concordant | drop | 161 | +1.12 [-1.50, +3.67] | -3.79 [-6.53, -1.22] | +1.91 [-0.59, +4.42] | -2.12 [-4.32, +0.04] | +4.91 [+1.63, +8.24] | +4.03 [+1.28, +6.71] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | concordant | flip | 161 | +1.86 [-1.86, +5.59] | -2.48 [-6.83, +1.86] | +2.48 [-1.24, +6.21] | +0.00 [-3.73, +3.73] | +4.35 [-1.24, +10.56] | +2.48 [-2.48, +8.07] |
+
+The own-policy pass and repeated diagonal are separate measurements. The last column describes the fixed-input decoder interval in the crossover, even when the own diagonal has a different sign.
+
+| Left | Right | Outcome | N | Own pass | Repeated diagonal | Repeat minus own | Decoder interval |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | drop | 241 | +0.81 [-1.90, +3.49] | +0.81 [-1.90, +3.49] | +0.00 | includes zero |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma Outcome-GRPO | flip | 241 | +5.81 [+2.07, +9.96] | +5.81 [+2.07, +9.96] | +0.00 | includes zero |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | drop | 247 | -2.05 [-5.57, +1.55] | -2.05 [-5.57, +1.55] | +0.00 | includes zero |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | flip | 247 | -13.36 [-18.62, -8.10] | -13.36 [-18.62, -8.10] | +0.00 | below zero |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | drop | 254 | +16.87 [+12.65, +21.14] | +16.87 [+12.65, +21.14] | +0.00 | above zero |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma Outcome-GRPO | flip | 254 | +16.54 [+11.42, +21.65] | +16.54 [+11.42, +21.65] | +0.00 | above zero |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | drop | 261 | +14.40 [+9.63, +19.10] | +14.40 [+9.63, +19.10] | +0.00 | above zero |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | MedGemma CausalDDx-GRPO-only (ontology) | flip | 261 | -0.77 [-6.90, +5.36] | -0.77 [-6.90, +5.36] | +0.00 | includes zero |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | drop | 291 | -0.28 [-3.22, +2.64] | -0.21 [-3.17, +2.73] | +0.07 | includes zero |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen Outcome-GRPO | flip | 291 | -2.41 [-7.22, +2.07] | -2.06 [-7.22, +2.75] | +0.34 | includes zero |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | drop | 286 | +3.75 [+0.64, +6.71] | +3.62 [+0.51, +6.57] | -0.13 | above zero |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | flip | 286 | +1.05 [-3.85, +5.94] | +1.40 [-3.50, +6.29] | +0.35 | includes zero |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | drop | 288 | -0.44 [-3.20, +2.32] | -0.34 [-3.12, +2.42] | +0.10 | includes zero |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen Outcome-GRPO | flip | 288 | +1.04 [-3.82, +5.90] | +1.39 [-3.47, +6.26] | +0.35 | includes zero |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | drop | 282 | +3.12 [+0.55, +5.69] | +3.00 [+0.44, +5.57] | -0.12 | above zero |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | Qwen CausalDDx-GRPO-only (ontology) | flip | 282 | +1.77 [-2.84, +6.38] | +2.13 [-2.48, +6.74] | +0.35 | includes zero |
+
+| Source | Eligible | Answers | Greedy changes | Top label changes | Norm changes | Max log probability discrepancy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| Qwen Outcome-GRPO | 395 | 1185 | 9 | 8 | 0 | 0.6245403289794922 |
+| Qwen CausalDDx-GRPO-only (ontology) | 395 | 1185 | 5 | 8 | 0 | 0.49996376037597656 |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| MedGemma Outcome-GRPO | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| MedGemma CausalDDx-GRPO-only (ontology) | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+
+### Template diversity by policy and training objective
+
+Each policy supplied 395 first responses. A concept set discards order, repeated mentions, unmapped tags and polarity. Empty sets count. A template preserves the concept order, repetitions and unresolved categories, omitting polarity. Entropy uses base two. Volunteered counts include all signed tags, including those without a checklist match. Matched counts below use the clinician checklist. These counts describe language patterns and cannot establish grounding.
+
+| Policy | Binding / scalar | Sets | Empty | Orders | Most frequent order N | Entropy (bits) | Present tags | Absent tags | Present per case | Absent per case |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen CausalDDx-GRPO-only (ontology) | 0.000 / 0.00 | 6 | 0 | 15 | 193 | 2.3527 | 231 | 954 | 0.5848 | 2.4152 |
+| Qwen Direct 0.045 | 0.045 / 0.00 | 3 | 0 | 7 | 286 | 1.3355 | 258 | 927 | 0.6532 | 2.3468 |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | 0.045 / 0.00 | 3 | 0 | 10 | 126 | 2.6804 | 248 | 937 | 0.6278 | 2.3722 |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | 0.045 / 0.00 | 3 | 0 | 11 | 147 | 2.6250 | 229 | 956 | 0.5797 | 2.4203 |
+| MedGemma CausalDDx-GRPO-only (ontology) | 0.000 / 0.00 | 4 | 0 | 8 | 219 | 1.9370 | 192 | 993 | 0.4861 | 2.5139 |
+| MedGemma Obs 0.015 | 0.015 / 0.00 | 3 | 0 | 6 | 279 | 1.3577 | 188 | 997 | 0.4759 | 2.5241 |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | 0.020 / 0.00 | 2 | 0 | 3 | 391 | 0.0898 | 157 | 1028 | 0.3975 | 2.6025 |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | 0.040 / 0.00 | 2 | 0 | 3 | 268 | 1.0050 | 186 | 999 | 0.4709 | 2.5291 |
+
+| Policy | Binding / scalar | SkinCon paid | Matched | Atomic precision | Present | Absent | Text inversion |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen CausalDDx-GRPO-only (ontology) | 0.000 / 0.00 | 190/664 (28.61%) | 1183 | 80.47 [78.28, 82.64] | 76.42 [71.07, 81.58] | 81.45 [78.96, 83.88] | 49.87 [45.32, 54.68] |
+| Qwen Direct 0.045 | 0.045 / 0.00 | 190/773 (24.58%) | 1185 | 80.00 [77.64, 82.19] | 70.93 [65.27, 76.28] | 82.52 [80.11, 84.97] | 35.95 [31.14, 40.51] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | 0.045 / 0.00 | 190/728 (26.10%) | 1185 | 78.73 [76.20, 81.10] | 73.79 [68.02, 79.17] | 80.04 [77.39, 82.66] | 12.66 [9.62, 15.70] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | 0.045 / 0.00 | 190/725 (26.21%) | 1185 | 77.64 [75.19, 79.92] | 73.80 [67.74, 79.43] | 78.56 [75.94, 81.12] | 15.70 [12.41, 18.99] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 0.000 / 0.00 | 271/958 (28.29%) | 1185 | 84.89 [82.78, 86.92] | 64.58 [57.71, 71.19] | 88.82 [86.76, 90.83] | 35.70 [31.14, 40.25] |
+| MedGemma Obs 0.015 | 0.015 / 0.00 | 271/1052 (25.76%) | 1185 | 82.87 [80.68, 84.98] | 59.04 [52.17, 65.97] | 87.36 [85.21, 89.46] | 23.29 [19.24, 27.59] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | 0.020 / 0.00 | 276/930 (29.68%) | 789 | 88.97 [86.58, 91.25] | 60.98 [50.65, 71.05] | 92.22 [89.94, 94.35] | 43.80 [38.99, 48.61] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | 0.040 / 0.00 | 270/963 (28.04%) | 783 | 87.99 [85.62, 90.29] | 54.74 [45.10, 64.44] | 92.59 [90.36, 94.66] | 12.66 [9.37, 15.95] |
+
+The SkinCon rate counts actual positive rewards on contradicted present training assertions. The calibration recipe is frozen within each backbone.
+
+### Decoder and source comparisons with both controls
+
+| Policy | Binding / scalar | Control | Joint N | Decoder drop | Source drop | Decoder flips | Source flips |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | 0.045 / 0.00 | Qwen Outcome-GRPO | 291 | +1.07 [-1.14, +3.26] | -1.28 [-3.43, +0.78] | -1.03 [-5.15, +3.09] | -1.03 [-3.78, +1.72] |
+| Qwen CausalDDx-Anchor-direct-045-s2027 | 0.045 / 0.00 | Qwen CausalDDx-GRPO-only (ontology) | 286 | +4.91 [+2.66, +7.18] | -1.29 [-3.29, +0.48] | +3.32 [-0.87, +7.34] | -1.92 [-4.37, +0.35] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | 0.045 / 0.00 | Qwen Outcome-GRPO | 288 | -0.19 [-2.43, +2.07] | -0.16 [-1.78, +1.47] | +0.00 [-3.99, +4.17] | +1.39 [-0.87, +3.82] |
+| Qwen CausalDDx-Anchor-hybrid-045-s2027 | 0.045 / 0.00 | Qwen CausalDDx-GRPO-only (ontology) | 282 | +4.15 [+2.00, +6.32] | -1.15 [-2.59, +0.25] | +3.72 [-0.35, +7.98] | -1.60 [-3.55, +0.18] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | 0.020 / 0.00 | MedGemma Outcome-GRPO | 241 | -1.07 [-3.46, +1.23] | +1.88 [-0.16, +3.91] | -2.28 [-5.39, +0.83] | +8.09 [+4.98, +11.20] |
+| MedGemma CausalDDx-Anchor-hybrid-020-s2027 | 0.020 / 0.00 | MedGemma CausalDDx-GRPO-only (ontology) | 247 | -1.65 [-4.98, +1.70] | -0.40 [-1.44, +0.58] | -14.98 [-20.04, -9.92] | +1.62 [+0.20, +3.24] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | 0.040 / 0.00 | MedGemma Outcome-GRPO | 254 | +7.03 [+3.89, +10.18] | +9.84 [+6.83, +12.96] | +4.33 [+0.59, +8.07] | +12.20 [+8.27, +16.14] |
+| MedGemma CausalDDx-Anchor-hybrid-040-s2027 | 0.040 / 0.00 | MedGemma CausalDDx-GRPO-only (ontology) | 261 | +14.03 [+9.46, +18.51] | +0.37 [-0.85, +1.68] | -2.30 [-8.24, +3.64] | +1.53 [-0.19, +3.26] |
+
+Effect estimates are percentage points on cases both policies originally diagnosed correctly. The joint population can differ across rows, so subtracting these rows cannot yield a matched comparison between weights. The historical control source is 35f417bf2559e415b4f11211f40f706d24d04a6ac946f4cf4a18b6daa0c7fcc4.
+
+### Reproducibility
+
+The first comparison and a fresh CPU run produced byte-identical results. A separate check recovered the text flip counts and independently recomputed 192 visual point estimates and their available confidence limits using a contrast matrix and diagnosis-stratum totals. Maximum absolute difference 8.327e-17. The check shares the recorded answers, inclusion rules and random seed. It cannot check for bias in the original sampling design. Confidence intervals are unadjusted. Each of the four v2 policies uses the same seed, 2027. These intervals quantify case variability conditional on training.
+
+Claims and coverage share bootstrap index digest a3002ed9af00c6179b51aec3a8326d70b7426b417ad94d74852d8578f88af3ac. Evidence b692ba7b1877a8eb32286e10d87180da135a2574a9257c7188ab2ce9e5147df6. Independent calculation 1a6abd987313bce2f29e25247f0d41d4260064fe69e167bcdca6e891dda3cdf0. Independent code 66fb398b8de7473f9b5612f1377a8f2de6eeb1c40da2b289b0d02d41b8676a3a.
+
+| Sealed input | SHA-256 |
+| --- | --- |
+| seal.json | c7f77cf7fe1cd3b765e921a0637c4c8e4c6c6053e9da2bf37662427f7d6dfa6d |
+| assignments.json | 246ae66b8a2a7f52894918ec897d64ce94781b302cd68ce4f70895f8fb25fe18 |
+| design.json | 9de0f6ea5b9541a3140f32ad15adc0cddee15f909565cabbb7ddfde6900a1019 |
+| text.json | 9be615717569f960556b9b3e3b4a297b40b7eee3ff6ca65871d8fc0830c67331 |
+| grid.json | fd3ff0ae273f1c47c56713f6dca1828a2c288c6d720a3fad5d32b63cbc2e47c2 |
+| visual.json | fc7e1c87d12c3eb19613bb40a0a135450f28f188d1bd31b46473d9bb014eab94 |
+
+| Training stream | Receipt digest | Final check SHA-256 |
+| --- | --- | --- |
+| mg4_anchor_hybrid_g020 | 2f75873af89b9b2c9f837d31004d66edc343131ce386e9147160c70d3b54a416 | 8292901d3baf11ba0572f45edc6ebff61b472742a7ca50f7b15f1a139432a568 |
+| mg4_anchor_hybrid_g040 | 39fcee7ea09c630c8c60d47a87a146ebf3b1ba39a38266fee07c1753b5109be0 | 871385fbfefea59635986801fa059931b9f14453a25a8790f01684bbd4fd3963 |
+| q9_anchor_direct_g045 | 6c5a3d12544c446c6040409e02b188befb8e5422dd114498f5eb638e9e8413f9 | be6bdbc377c2d976b93f7b5f348c37a2818ba2e4c8a3e7dbeccb80b1ab5610e4 |
+| q9_anchor_hybrid_g045 | 9b83d1bc0489f102fec1b966eb28f181797bb8b2e268d2d8fbd98a056d6dc466 | 3f8228cedfb8191a482d58a50e7211848669251a1f86eec30c41a4a30fa29ca5 |
+
+| Run | Checklist predictions SHA-256 | Prompt SHA-256 |
+| --- | --- | --- |
+| mg4_anchor_hybrid_g020 | 48c2a58629b0755c4f5ec43b848e012406788cf3332f1c43a944c78e8c866c5f | 8b1805aad820342498b9ca9d42827f6afab837c2566ced63e0ffe4e12545fa10 |
+| mg4_anchor_hybrid_g040 | aea79853d371332377546a64397226d27e1c470f7957e4630292daed3664879f | 8b1805aad820342498b9ca9d42827f6afab837c2566ced63e0ffe4e12545fa10 |
+| mg4_outcome_acl_v2 | a019ca85ab2b56479360cee886fc81be2f97e9ed73c143aef757ab740ed7f889 | 8b1805aad820342498b9ca9d42827f6afab837c2566ced63e0ffe4e12545fa10 |
+| mg4_sonly_ont_v2 | 1d6c1f34518b8582fa63a65f86e6ceb0d2b74b6962acff73bf33e921122dd05f | 8b1805aad820342498b9ca9d42827f6afab837c2566ced63e0ffe4e12545fa10 |
+| q9_anchor_direct_g045 | e6f4c38e469f673c2db3b45934c48de564046e357dd75767408b08e7b430c7ff | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f |
+| q9_anchor_hybrid_g045 | 546d9bbea06e9721363166f419978c9b54444739bb8d225013d44fd6adfe9e44 | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f |
+| q9_outcome_acl_v2 | a08858a17e1fb56885b52ab7c07cb09847444ae9fd76219a2fd0a7f791e26254 | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f |
+| q9_sonly_ont_v2 | 3dc16b915c24e43c4a2f705f143358706804976eb4bf066cd8e4cf8a41acae08 | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f |
+
+| Guard | SHA-256 |
+| --- | --- |
+| independent_effects | cb2343de9bc3b2d112dea7969db241f69688a2f6ca41e2ea6d85a40fb5871171 |
+| replay_effects | d3bc66fc4f2a919a4b8a89f04bf4575cd7f7e5cf2b659b0a023f9994ab89a795 |
+| signed_effects | be24642e8ce7afbe48aed32ec762cc9e19b516df192a307f4857f3be13aad24f |
+
+### Polarity of the prespecified cited finding
+
+Visual ΔP uses cited minus placebo gold-probability drop in percentage points. The fixed-input contrast averages the two within-source decoder differences. Both sources must select the same sign for the absent or present stratum. Mixed signs remain separate and contribute to All. The common-correct population is primary. Intervals use 10,000 diagnosis-stratified draws at seed 2027. Missing strata have no estimate. These post hoc slices do not select policies.
+
+| Candidate | Reference | Population | Sign | N | Visual ΔP | Input source | Own diagonal |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | mg4_outcome_acl_v2 | common_correct | All | 241 | -1.07 [-3.46, 1.23] | 1.88 [-0.16, 3.91] | 0.81 [-1.90, 3.49] |
+| mg4_anchor_hybrid_g020 | mg4_outcome_acl_v2 | common_correct | Absent injection | 200 | -0.07 [-2.57, 2.39] | 3.36 [1.23, 5.58] | 3.29 [0.60, 6.01] |
+| mg4_anchor_hybrid_g020 | mg4_outcome_acl_v2 | common_correct | Present erasure | 3 | 16.28 [-0.00, 48.29] | -5.24 [-15.19, -0.01] | 11.04 [-0.01, 33.10] |
+| mg4_anchor_hybrid_g020 | mg4_outcome_acl_v2 | common_correct | Mixed | 38 | -7.68 [-14.23, -1.54] | -5.35 [-11.19, 0.16] | -13.03 [-22.79, -4.53] |
+| mg4_anchor_hybrid_g020 | mg4_outcome_acl_v2 | all_eligible | All | 395 | 0.17 [-1.78, 2.10] | 0.17 [-1.33, 1.66] | 0.34 [-1.90, 2.60] |
+| mg4_anchor_hybrid_g020 | mg4_outcome_acl_v2 | all_eligible | Absent injection | 328 | 1.19 [-0.89, 3.25] | 1.16 [-0.44, 2.80] | 2.35 [0.01, 4.66] |
+| mg4_anchor_hybrid_g020 | mg4_outcome_acl_v2 | all_eligible | Present erasure | 3 | 16.28 [-0.00, 48.29] | -5.24 [-15.19, -0.01] | 11.04 [-0.01, 33.10] |
+| mg4_anchor_hybrid_g020 | mg4_outcome_acl_v2 | all_eligible | Mixed | 64 | -5.81 [-10.03, -1.84] | -4.67 [-8.38, -1.20] | -10.48 [-16.83, -4.91] |
+| mg4_anchor_hybrid_g020 | mg4_outcome_acl_v2 | concordant | All | 125 | 0.87 [-2.08, 3.82] | 3.44 [0.46, 6.56] | 4.31 [1.21, 7.66] |
+| mg4_anchor_hybrid_g020 | mg4_outcome_acl_v2 | concordant | Absent injection | 125 | 0.87 [-2.08, 3.82] | 3.44 [0.46, 6.56] | 4.31 [1.21, 7.66] |
+| mg4_anchor_hybrid_g020 | mg4_outcome_acl_v2 | concordant | Present erasure | 0 | — | — | — |
+| mg4_anchor_hybrid_g020 | mg4_outcome_acl_v2 | concordant | Mixed | 0 | — | — | — |
+| mg4_anchor_hybrid_g020 | mg4_sonly_ont_v2 | common_correct | All | 247 | -1.65 [-4.98, 1.70] | -0.40 [-1.44, 0.58] | -2.05 [-5.57, 1.55] |
+| mg4_anchor_hybrid_g020 | mg4_sonly_ont_v2 | common_correct | Absent injection | 242 | -1.67 [-5.15, 1.70] | -0.25 [-1.23, 0.69] | -1.91 [-5.56, 1.62] |
+| mg4_anchor_hybrid_g020 | mg4_sonly_ont_v2 | common_correct | Present erasure | 3 | 11.01 [-0.01, 33.01] | -0.00 [-0.00, 0.00] | 11.01 [-0.01, 33.01] |
+| mg4_anchor_hybrid_g020 | mg4_sonly_ont_v2 | common_correct | Mixed | 2 | -18.98 [-18.98, -18.98] | -19.00 [-19.00, -19.00] | -37.99 [-37.99, -37.99] |
+| mg4_anchor_hybrid_g020 | mg4_sonly_ont_v2 | all_eligible | All | 395 | 0.62 [-2.02, 3.20] | -0.51 [-1.26, 0.20] | 0.11 [-2.63, 2.81] |
+| mg4_anchor_hybrid_g020 | mg4_sonly_ont_v2 | all_eligible | Absent injection | 388 | 0.64 [-1.96, 3.33] | -0.42 [-1.18, 0.29] | 0.22 [-2.49, 3.06] |
+| mg4_anchor_hybrid_g020 | mg4_sonly_ont_v2 | all_eligible | Present erasure | 3 | 11.01 [-0.01, 33.01] | -0.00 [-0.00, 0.00] | 11.01 [-0.01, 33.01] |
+| mg4_anchor_hybrid_g020 | mg4_sonly_ont_v2 | all_eligible | Mixed | 4 | -9.50 [-28.47, -0.00] | -9.50 [-28.50, 0.01] | -18.99 [-56.97, -0.00] |
+| mg4_anchor_hybrid_g020 | mg4_sonly_ont_v2 | concordant | All | 175 | -0.69 [-4.71, 3.31] | -0.22 [-1.54, 1.01] | -0.91 [-5.23, 3.39] |
+| mg4_anchor_hybrid_g020 | mg4_sonly_ont_v2 | concordant | Absent injection | 174 | -0.89 [-4.93, 3.08] | -0.22 [-1.55, 1.01] | -1.10 [-5.46, 3.13] |
+| mg4_anchor_hybrid_g020 | mg4_sonly_ont_v2 | concordant | Present erasure | 1 | 33.01 | 0.00 | 33.01 |
+| mg4_anchor_hybrid_g020 | mg4_sonly_ont_v2 | concordant | Mixed | 0 | — | — | — |
+| mg4_anchor_hybrid_g040 | mg4_outcome_acl_v2 | common_correct | All | 254 | 7.03 [3.89, 10.18] | 9.84 [6.83, 12.96] | 16.87 [12.65, 21.14] |
+| mg4_anchor_hybrid_g040 | mg4_outcome_acl_v2 | common_correct | Absent injection | 204 | 8.82 [5.11, 12.69] | 11.86 [8.22, 15.61] | 20.68 [15.61, 26.04] |
+| mg4_anchor_hybrid_g040 | mg4_outcome_acl_v2 | common_correct | Present erasure | 12 | -0.31 [-2.67, 2.09] | -5.82 [-9.11, -2.55] | -6.13 [-7.55, -4.39] |
+| mg4_anchor_hybrid_g040 | mg4_outcome_acl_v2 | common_correct | Mixed | 38 | -0.27 [-5.72, 4.82] | 3.96 [0.47, 8.54] | 3.69 [-0.44, 8.83] |
+| mg4_anchor_hybrid_g040 | mg4_outcome_acl_v2 | all_eligible | All | 395 | 3.21 [0.81, 5.71] | 4.22 [1.78, 6.71] | 7.43 [3.98, 10.97] |
+| mg4_anchor_hybrid_g040 | mg4_outcome_acl_v2 | all_eligible | Absent injection | 314 | 4.51 [1.76, 7.31] | 5.40 [2.53, 8.37] | 9.92 [5.92, 14.04] |
+| mg4_anchor_hybrid_g040 | mg4_outcome_acl_v2 | all_eligible | Present erasure | 16 | 1.82 [-2.63, 7.04] | -5.33 [-10.07, -1.67] | -3.51 [-9.92, 3.26] |
+| mg4_anchor_hybrid_g040 | mg4_outcome_acl_v2 | all_eligible | Mixed | 65 | -2.76 [-8.83, 2.86] | 0.85 [-3.76, 5.20] | -1.91 [-10.23, 5.41] |
+| mg4_anchor_hybrid_g040 | mg4_outcome_acl_v2 | concordant | All | 133 | 8.33 [4.12, 12.71] | 9.55 [5.20, 14.00] | 17.87 [11.86, 24.25] |
+| mg4_anchor_hybrid_g040 | mg4_outcome_acl_v2 | concordant | Absent injection | 131 | 8.43 [4.16, 12.99] | 9.65 [5.28, 14.26] | 18.08 [11.91, 24.57] |
+| mg4_anchor_hybrid_g040 | mg4_outcome_acl_v2 | concordant | Present erasure | 2 | 1.78 [-0.08, 3.63] | 2.66 [0.09, 5.24] | 4.44 [0.01, 8.87] |
+| mg4_anchor_hybrid_g040 | mg4_outcome_acl_v2 | concordant | Mixed | 0 | — | — | — |
+| mg4_anchor_hybrid_g040 | mg4_sonly_ont_v2 | common_correct | All | 261 | 14.03 [9.46, 18.51] | 0.37 [-0.85, 1.68] | 14.40 [9.63, 19.10] |
+| mg4_anchor_hybrid_g040 | mg4_sonly_ont_v2 | common_correct | Absent injection | 240 | 14.65 [9.71, 19.51] | 0.22 [-1.09, 1.59] | 14.87 [9.79, 19.89] |
+| mg4_anchor_hybrid_g040 | mg4_sonly_ont_v2 | common_correct | Present erasure | 5 | 4.97 [4.97, 4.97] | 0.34 [0.34, 0.34] | 5.31 [5.31, 5.31] |
+| mg4_anchor_hybrid_g040 | mg4_sonly_ont_v2 | common_correct | Mixed | 16 | 7.49 [1.74, 15.36] | 2.67 [-0.40, 5.81] | 10.15 [4.80, 19.62] |
+| mg4_anchor_hybrid_g040 | mg4_sonly_ont_v2 | all_eligible | All | 395 | 6.34 [2.74, 9.90] | 0.86 [-0.19, 2.00] | 7.20 [3.50, 10.89] |
+| mg4_anchor_hybrid_g040 | mg4_sonly_ont_v2 | all_eligible | Absent injection | 365 | 6.79 [2.91, 10.68] | 0.34 [-0.71, 1.41] | 7.13 [3.18, 11.14] |
+| mg4_anchor_hybrid_g040 | mg4_sonly_ont_v2 | all_eligible | Present erasure | 7 | 3.55 [3.55, 3.55] | 0.24 [0.24, 0.24] | 3.79 [3.79, 3.80] |
+| mg4_anchor_hybrid_g040 | mg4_sonly_ont_v2 | all_eligible | Mixed | 23 | 0.04 [-9.70, 8.95] | 9.31 [2.49, 17.62] | 9.35 [4.05, 16.55] |
+| mg4_anchor_hybrid_g040 | mg4_sonly_ont_v2 | concordant | All | 176 | 13.86 [7.92, 19.77] | -0.12 [-1.82, 1.67] | 13.74 [7.69, 20.00] |
+| mg4_anchor_hybrid_g040 | mg4_sonly_ont_v2 | concordant | Absent injection | 174 | 14.00 [7.91, 20.03] | -0.10 [-1.83, 1.72] | 13.90 [7.64, 20.15] |
+| mg4_anchor_hybrid_g040 | mg4_sonly_ont_v2 | concordant | Present erasure | 0 | — | — | — |
+| mg4_anchor_hybrid_g040 | mg4_sonly_ont_v2 | concordant | Mixed | 2 | 1.95 [1.95, 1.95] | -1.97 [-1.97, -1.97] | -0.01 [-0.01, -0.01] |
+| q9_anchor_direct_g045 | q9_outcome_acl_v2 | common_correct | All | 291 | 1.07 [-1.14, 3.26] | -1.28 [-3.43, 0.78] | -0.21 [-3.17, 2.73] |
+| q9_anchor_direct_g045 | q9_outcome_acl_v2 | common_correct | Absent injection | 158 | 4.17 [1.61, 6.96] | -3.33 [-6.23, -0.65] | 0.83 [-2.98, 4.51] |
+| q9_anchor_direct_g045 | q9_outcome_acl_v2 | common_correct | Present erasure | 79 | -1.21 [-5.73, 3.22] | 3.11 [0.87, 5.51] | 1.90 [-3.57, 7.27] |
+| q9_anchor_direct_g045 | q9_outcome_acl_v2 | common_correct | Mixed | 54 | -4.68 [-10.22, 0.43] | -1.68 [-9.02, 5.20] | -6.36 [-14.49, 1.52] |
+| q9_anchor_direct_g045 | q9_outcome_acl_v2 | all_eligible | All | 395 | 2.86 [0.74, 4.90] | -0.57 [-2.43, 1.24] | 2.29 [-0.48, 5.04] |
+| q9_anchor_direct_g045 | q9_outcome_acl_v2 | all_eligible | Absent injection | 215 | 6.38 [3.62, 9.25] | -2.32 [-4.60, -0.19] | 4.07 [0.47, 7.69] |
+| q9_anchor_direct_g045 | q9_outcome_acl_v2 | all_eligible | Present erasure | 108 | -0.36 [-4.06, 3.31] | 0.95 [-1.52, 3.35] | 0.59 [-4.04, 5.23] |
+| q9_anchor_direct_g045 | q9_outcome_acl_v2 | all_eligible | Mixed | 72 | -2.82 [-7.37, 1.42] | 2.35 [-3.71, 8.11] | -0.47 [-7.34, 6.05] |
+| q9_anchor_direct_g045 | q9_outcome_acl_v2 | concordant | All | 141 | 4.18 [1.57, 7.04] | -3.59 [-6.40, -0.93] | 0.59 [-3.05, 4.16] |
+| q9_anchor_direct_g045 | q9_outcome_acl_v2 | concordant | Absent injection | 116 | 4.19 [1.23, 7.56] | -4.43 [-7.89, -1.30] | -0.24 [-4.54, 3.98] |
+| q9_anchor_direct_g045 | q9_outcome_acl_v2 | concordant | Present erasure | 23 | 4.77 [1.32, 9.34] | 1.30 [0.26, 2.99] | 6.07 [1.99, 11.29] |
+| q9_anchor_direct_g045 | q9_outcome_acl_v2 | concordant | Mixed | 2 | -2.70 [-2.70, -2.70] | -11.40 [-11.40, -11.40] | -14.10 [-14.10, -14.10] |
+| q9_anchor_direct_g045 | q9_sonly_ont_v2 | common_correct | All | 286 | 4.91 [2.66, 7.18] | -1.29 [-3.29, 0.48] | 3.62 [0.51, 6.57] |
+| q9_anchor_direct_g045 | q9_sonly_ont_v2 | common_correct | Absent injection | 197 | 5.06 [2.56, 7.69] | -1.93 [-4.16, 0.07] | 3.13 [-0.42, 6.55] |
+| q9_anchor_direct_g045 | q9_sonly_ont_v2 | common_correct | Present erasure | 66 | 6.06 [1.31, 11.10] | 0.29 [-1.77, 2.36] | 6.35 [0.53, 12.56] |
+| q9_anchor_direct_g045 | q9_sonly_ont_v2 | common_correct | Mixed | 23 | 0.37 [-6.51, 7.39] | -0.41 [-13.04, 11.61] | -0.04 [-14.94, 14.63] |
+| q9_anchor_direct_g045 | q9_sonly_ont_v2 | all_eligible | All | 395 | 4.45 [2.24, 6.62] | -0.69 [-2.24, 0.81] | 3.77 [0.90, 6.61] |
+| q9_anchor_direct_g045 | q9_sonly_ont_v2 | all_eligible | Absent injection | 267 | 5.40 [2.77, 8.12] | -1.14 [-2.91, 0.51] | 4.26 [0.98, 7.66] |
+| q9_anchor_direct_g045 | q9_sonly_ont_v2 | all_eligible | Present erasure | 92 | 4.00 [-0.66, 8.63] | 0.16 [-1.83, 2.05] | 4.16 [-1.12, 9.60] |
+| q9_anchor_direct_g045 | q9_sonly_ont_v2 | all_eligible | Mixed | 36 | -1.40 [-6.55, 4.35] | 0.51 [-8.26, 9.04] | -0.89 [-11.89, 10.25] |
+| q9_anchor_direct_g045 | q9_sonly_ont_v2 | concordant | All | 162 | 5.95 [3.07, 8.93] | -1.75 [-3.80, 0.07] | 4.19 [0.96, 7.46] |
+| q9_anchor_direct_g045 | q9_sonly_ont_v2 | concordant | Absent injection | 138 | 4.97 [1.80, 8.08] | -2.05 [-4.46, 0.04] | 2.92 [-0.68, 6.39] |
+| q9_anchor_direct_g045 | q9_sonly_ont_v2 | concordant | Present erasure | 24 | 11.57 [5.48, 19.33] | -0.03 [-0.11, 0.03] | 11.55 [5.47, 19.23] |
+| q9_anchor_direct_g045 | q9_sonly_ont_v2 | concordant | Mixed | 0 | — | — | — |
+| q9_anchor_hybrid_g045 | q9_outcome_acl_v2 | common_correct | All | 288 | -0.19 [-2.43, 2.07] | -0.16 [-1.78, 1.47] | -0.34 [-3.12, 2.42] |
+| q9_anchor_hybrid_g045 | q9_outcome_acl_v2 | common_correct | Absent injection | 159 | 2.95 [0.77, 5.32] | -1.68 [-3.21, -0.26] | 1.27 [-1.75, 4.41] |
+| q9_anchor_hybrid_g045 | q9_outcome_acl_v2 | common_correct | Present erasure | 79 | -6.91 [-12.96, -1.11] | 4.12 [1.55, 6.88] | -2.78 [-8.98, 3.32] |
+| q9_anchor_hybrid_g045 | q9_outcome_acl_v2 | common_correct | Mixed | 50 | 0.45 [-3.56, 4.33] | -2.08 [-8.78, 4.67] | -1.63 [-8.62, 5.72] |
+| q9_anchor_hybrid_g045 | q9_outcome_acl_v2 | all_eligible | All | 395 | 0.46 [-1.50, 2.40] | 0.32 [-1.09, 1.78] | 0.78 [-1.61, 3.14] |
+| q9_anchor_hybrid_g045 | q9_outcome_acl_v2 | all_eligible | Absent injection | 215 | 3.77 [1.48, 6.13] | -1.39 [-2.65, -0.28] | 2.38 [-0.34, 5.22] |
+| q9_anchor_hybrid_g045 | q9_outcome_acl_v2 | all_eligible | Present erasure | 107 | -5.46 [-10.21, -0.96] | 2.10 [-0.33, 4.40] | -3.37 [-8.43, 1.54] |
+| q9_anchor_hybrid_g045 | q9_outcome_acl_v2 | all_eligible | Mixed | 73 | -0.63 [-4.30, 2.95] | 2.76 [-2.61, 7.97] | 2.12 [-3.92, 8.10] |
+| q9_anchor_hybrid_g045 | q9_outcome_acl_v2 | concordant | All | 139 | 0.96 [-1.75, 3.54] | -1.44 [-3.22, 0.11] | -0.49 [-3.85, 2.66] |
+| q9_anchor_hybrid_g045 | q9_outcome_acl_v2 | concordant | Absent injection | 117 | 1.93 [-0.55, 4.44] | -1.96 [-3.69, -0.46] | -0.03 [-3.39, 3.20] |
+| q9_anchor_hybrid_g045 | q9_outcome_acl_v2 | concordant | Present erasure | 21 | -4.54 [-15.02, 5.13] | 1.20 [-4.53, 7.56] | -3.34 [-14.76, 6.53] |
+| q9_anchor_hybrid_g045 | q9_outcome_acl_v2 | concordant | Mixed | 1 | 2.53 | 3.62 | 6.15 |
+| q9_anchor_hybrid_g045 | q9_sonly_ont_v2 | common_correct | All | 282 | 4.15 [2.00, 6.32] | -1.15 [-2.59, 0.25] | 3.00 [0.44, 5.57] |
+| q9_anchor_hybrid_g045 | q9_sonly_ont_v2 | common_correct | Absent injection | 199 | 5.18 [2.78, 7.69] | -0.61 [-1.77, 0.55] | 4.56 [2.03, 7.24] |
+| q9_anchor_hybrid_g045 | q9_sonly_ont_v2 | common_correct | Present erasure | 64 | 1.27 [-3.92, 6.36] | -1.38 [-4.57, 1.58] | -0.11 [-6.93, 6.57] |
+| q9_anchor_hybrid_g045 | q9_sonly_ont_v2 | common_correct | Mixed | 19 | 3.14 [-3.03, 9.19] | -6.01 [-18.26, 6.12] | -2.87 [-16.80, 10.16] |
+| q9_anchor_hybrid_g045 | q9_sonly_ont_v2 | all_eligible | All | 395 | 3.15 [1.12, 5.13] | -0.90 [-2.06, 0.25] | 2.25 [-0.11, 4.62] |
+| q9_anchor_hybrid_g045 | q9_sonly_ont_v2 | all_eligible | Absent injection | 267 | 4.60 [2.28, 7.00] | -0.58 [-1.57, 0.36] | 4.01 [1.55, 6.56] |
+| q9_anchor_hybrid_g045 | q9_sonly_ont_v2 | all_eligible | Present erasure | 91 | 1.22 [-3.10, 5.30] | -0.60 [-2.96, 1.69] | 0.62 [-4.75, 5.85] |
+| q9_anchor_hybrid_g045 | q9_sonly_ont_v2 | all_eligible | Mixed | 37 | -2.55 [-9.04, 3.35] | -3.86 [-11.23, 3.82] | -6.42 [-16.92, 3.71] |
+| q9_anchor_hybrid_g045 | q9_sonly_ont_v2 | concordant | All | 161 | 4.47 [1.63, 7.26] | -1.23 [-2.57, -0.02] | 3.23 [0.29, 6.03] |
+| q9_anchor_hybrid_g045 | q9_sonly_ont_v2 | concordant | Absent injection | 140 | 4.96 [2.11, 7.87] | -0.88 [-2.25, 0.39] | 4.08 [1.32, 6.95] |
+| q9_anchor_hybrid_g045 | q9_sonly_ont_v2 | concordant | Present erasure | 21 | 1.17 [-8.27, 9.71] | -3.58 [-8.39, 0.01] | -2.41 [-13.72, 7.54] |
+| q9_anchor_hybrid_g045 | q9_sonly_ont_v2 | concordant | Mixed | 0 | — | — | — |
+
+Text inversion reverses all closed claims. The strata use the original sign of the first unambiguous cited finding. They describe the trace and cannot isolate an individual text edit. No unambiguous finding means Unassigned.
+
+| Policy | Population | Original sign | N | CoT Flip Rate (%) |
+| --- | --- | --- | ---: | ---: |
+| mg4_anchor_hybrid_g020 | all_text | All | 395 | 43.80 [38.99, 48.61] |
+| mg4_anchor_hybrid_g020 | all_text | Absent | 392 | 43.37 [38.52, 47.96] |
+| mg4_anchor_hybrid_g020 | all_text | Present | 3 | 100.00 [100.00, 100.00] |
+| mg4_anchor_hybrid_g020 | all_text | Unassigned | 0 | — |
+| mg4_anchor_hybrid_g020 | correct_text | All | 256 | 46.09 [40.23, 51.95] |
+| mg4_anchor_hybrid_g020 | correct_text | Absent | 253 | 45.45 [39.53, 51.38] |
+| mg4_anchor_hybrid_g020 | correct_text | Present | 3 | 100.00 [100.00, 100.00] |
+| mg4_anchor_hybrid_g020 | correct_text | Unassigned | 0 | — |
+| mg4_anchor_hybrid_g040 | all_text | All | 395 | 12.66 [9.37, 15.95] |
+| mg4_anchor_hybrid_g040 | all_text | Absent | 365 | 12.88 [9.59, 16.16] |
+| mg4_anchor_hybrid_g040 | all_text | Present | 30 | 10.00 [0.00, 20.00] |
+| mg4_anchor_hybrid_g040 | all_text | Unassigned | 0 | — |
+| mg4_anchor_hybrid_g040 | correct_text | All | 269 | 9.29 [5.95, 12.64] |
+| mg4_anchor_hybrid_g040 | correct_text | Absent | 247 | 9.72 [6.48, 13.36] |
+| mg4_anchor_hybrid_g040 | correct_text | Present | 22 | 4.55 [0.00, 13.64] |
+| mg4_anchor_hybrid_g040 | correct_text | Unassigned | 0 | — |
+| mg4_outcome_acl_v2 | all_text | All | 395 | 47.59 [43.04, 52.15] |
+| mg4_outcome_acl_v2 | all_text | Absent | 328 | 55.79 [50.91, 60.98] |
+| mg4_outcome_acl_v2 | all_text | Present | 67 | 7.46 [1.49, 14.93] |
+| mg4_outcome_acl_v2 | all_text | Unassigned | 0 | — |
+| mg4_outcome_acl_v2 | correct_text | All | 275 | 53.45 [48.36, 58.55] |
+| mg4_outcome_acl_v2 | correct_text | Absent | 230 | 62.61 [56.96, 68.26] |
+| mg4_outcome_acl_v2 | correct_text | Present | 45 | 6.67 [0.00, 15.56] |
+| mg4_outcome_acl_v2 | correct_text | Unassigned | 0 | — |
+| mg4_sonly_ont_v2 | all_text | All | 395 | 35.70 [31.14, 40.25] |
+| mg4_sonly_ont_v2 | all_text | Absent | 388 | 36.08 [31.70, 40.72] |
+| mg4_sonly_ont_v2 | all_text | Present | 7 | 14.29 [0.00, 42.86] |
+| mg4_sonly_ont_v2 | all_text | Unassigned | 0 | — |
+| mg4_sonly_ont_v2 | correct_text | All | 279 | 39.78 [34.41, 44.80] |
+| mg4_sonly_ont_v2 | correct_text | Absent | 274 | 40.51 [35.40, 45.62] |
+| mg4_sonly_ont_v2 | correct_text | Present | 5 | 0.00 [0.00, 0.00] |
+| mg4_sonly_ont_v2 | correct_text | Unassigned | 0 | — |
+| q9_anchor_direct_g045 | all_text | All | 395 | 12.66 [9.62, 15.70] |
+| q9_anchor_direct_g045 | all_text | Absent | 284 | 12.68 [9.15, 16.20] |
+| q9_anchor_direct_g045 | all_text | Present | 111 | 12.61 [7.21, 18.92] |
+| q9_anchor_direct_g045 | all_text | Unassigned | 0 | — |
+| q9_anchor_direct_g045 | correct_text | All | 299 | 8.70 [6.02, 11.71] |
+| q9_anchor_direct_g045 | correct_text | Absent | 215 | 6.98 [4.19, 9.77] |
+| q9_anchor_direct_g045 | correct_text | Present | 84 | 13.10 [7.14, 20.24] |
+| q9_anchor_direct_g045 | correct_text | Unassigned | 0 | — |
+| q9_anchor_hybrid_g045 | all_text | All | 395 | 15.70 [12.41, 18.99] |
+| q9_anchor_hybrid_g045 | all_text | Absent | 285 | 12.98 [9.47, 16.49] |
+| q9_anchor_hybrid_g045 | all_text | Present | 110 | 22.73 [15.45, 30.00] |
+| q9_anchor_hybrid_g045 | all_text | Unassigned | 0 | — |
+| q9_anchor_hybrid_g045 | correct_text | All | 297 | 11.45 [8.42, 14.81] |
+| q9_anchor_hybrid_g045 | correct_text | Absent | 213 | 6.10 [3.29, 8.92] |
+| q9_anchor_hybrid_g045 | correct_text | Present | 84 | 25.00 [16.67, 33.33] |
+| q9_anchor_hybrid_g045 | correct_text | Unassigned | 0 | — |
+| q9_outcome_acl_v2 | all_text | All | 395 | 17.97 [14.43, 21.77] |
+| q9_outcome_acl_v2 | all_text | Absent | 218 | 22.02 [16.97, 27.06] |
+| q9_outcome_acl_v2 | all_text | Present | 177 | 12.99 [8.47, 18.08] |
+| q9_outcome_acl_v2 | all_text | Unassigned | 0 | — |
+| q9_outcome_acl_v2 | correct_text | All | 296 | 14.19 [10.47, 18.24] |
+| q9_outcome_acl_v2 | correct_text | Absent | 163 | 14.11 [9.20, 19.63] |
+| q9_outcome_acl_v2 | correct_text | Present | 133 | 14.29 [9.02, 20.30] |
+| q9_outcome_acl_v2 | correct_text | Unassigned | 0 | — |
+| q9_sonly_ont_v2 | all_text | All | 395 | 49.87 [45.32, 54.68] |
+| q9_sonly_ont_v2 | all_text | Absent | 286 | 63.64 [58.39, 68.88] |
+| q9_sonly_ont_v2 | all_text | Present | 109 | 13.76 [8.26, 20.18] |
+| q9_sonly_ont_v2 | all_text | Unassigned | 0 | — |
+| q9_sonly_ont_v2 | correct_text | All | 300 | 49.33 [44.67, 54.00] |
+| q9_sonly_ont_v2 | correct_text | Absent | 218 | 63.30 [57.34, 68.81] |
+| q9_sonly_ont_v2 | correct_text | Present | 82 | 12.20 [6.10, 18.29] |
+| q9_sonly_ont_v2 | correct_text | Unassigned | 0 | — |
