@@ -204,3 +204,7 @@ We will score every allowed label for the same 573 screened development items pe
 ## Distinguish the first class named, the first gold mention and the emitted diagnosis · 2026-12-24T22:56:54Z
 
 The TASK-026 training archive contains 160 Derm7pt diagnosis draws for each of four policies in the five saved queues. On all 640 draws the first class named in the differential matched the final answer. This includes 109 incorrect answers. None of these paired spans used identical token IDs. The amount of leading whitespace inside the aligned label tokens differed on all 640 draws. Case matched on all 640 and token count differed on 142. The earlier observation has therefore been reproduced with a tokenization caveat. [Details](TASK-027_details.md).
+
+## Verify the auxiliary worker environment after an early import failure · 2026-12-24T22:57:26Z
+
+Both supplemental GPU worker modules loaded with CUDA hidden. For each module, all 42 distinct combinations of one reserved clinical GPU and one released GPU passed the offline assignment check. Each of three CPU plans reproduced byte for byte with the registered training cohort. These checks cover configuration and imports. They do not measure GPU throughput or model performance. [Details](TASK-027_details.md).
