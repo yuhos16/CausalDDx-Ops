@@ -440,3 +440,7 @@ Qwen CausalDDx T026 direct 0.045. On the 34 fixed training cases at update 600, 
 ## Replay training diagnosis contexts for q9_anchor_direct_g045 · 2026-12-24T18:13:51Z
 
 For q9_anchor_direct_g045, 88 assigned training diagnosis pairs came from 11 prompt occurrences. The sampled differential contained the literal target on 88 pairs. Mean answer NLL changed by -0.0099 nats over 88 pairs for the sampled path relative to the observation prefix, and by +0.1429 nats over 88 pairs when replacing the target string in a re-encoded differential. These are conditional training measurements with no role in selection. [Details](TASK-026_details.md).
+
+## Audit gradient scale and case influence for Qwen3.5-9B direct 0.045 · 2026-12-24T18:15:26Z
+
+For Qwen3.5-9B direct 0.045 at step 600, a single training case contributed 99.875% of the sum of absolute changes in the 34 fixed directional derivatives. The mean change was -0.049147, with 33 increases and 1 decreases. Omitting each contribution once gave means from -0.050662 to 6.3467e-05. The median cited-to-placebo gradient norm ratio was 1.2667e+05 over all cases and 14.906 among the 8 cases with an active contrast term. These local measurements do not establish clinical benefit. [Details](TASK-026_details.md).

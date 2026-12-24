@@ -3421,3 +3421,72 @@ The explicit target string can expose the answer. Replacing it can change senten
 | dx_worker_q9_anchor_direct_g045_251_single | a8ca045759988c2764e4fa8e6ed638a1f30f9928b8d087d92c564d5b14f03a2f |
 | dx_worker_q9_anchor_direct_g045_400_joint | e5222a95aa2fec5fbd5b4551bee7999e1ddecd155981970ab767c584e7905b63 |
 | dx_worker_q9_anchor_direct_g045_400_single | ee8429eedbc034727648ddba446f5642299a3b36baed2aa6ee9af170c8b54b1d |
+
+## Audit gradient scale and case influence for Qwen3.5-9B direct 0.045 · 2026-12-24T18:15:26Z
+
+For Qwen3.5-9B direct 0.045 at step 600, a single training case contributed 99.875% of the sum of absolute changes in the 34 fixed directional derivatives. The mean change was -0.049147, with 33 increases and 1 decreases. Omitting each contribution once gave means from -0.050662 to 6.3467e-05. The median cited-to-placebo gradient norm ratio was 1.2667e+05 over all cases and 14.906 among the 8 cases with an active contrast term. These local measurements do not establish clinical benefit.
+
+### Magnitudes behind the gradient ratios
+
+This exploratory check was prompted by the difference between the mean and the sign count. It uses the previously frozen training measurements only. All cases remain in the original estimates. The sources are direct answer prompts on binary findings for every policy, including those with a hybrid training objective.
+
+For each subset, cases have equal weight and occurrences have equal weight within case. Active means that the cited log probability had a nonzero coefficient in the contrast loss. A case enters that subset only when it has a qualifying occurrence. The cited and placebo columns give the separate medians of the LoRA gradient norms. The ratio is the median of the occurrence-level ratios. Dividing the separate medians generally gives a different number. Cited used reports the case-weighted percentage of occurrences with nonzero cited coefficient.
+
+| CausalDDx policy | Step | Subset | Cases | Pairs | Cited | Placebo | Ratio | Cited used % |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma-4B hybrid 0.020 | 250 | all | 34 | 243 | 0.050725 | 0.00012312 | 14.314 | 67.157 |
+| MedGemma-4B hybrid 0.020 | 250 | active | 23 | 167 | 0.0025036 | 0.00013301 | 2.4657 | 100.000 |
+| MedGemma-4B hybrid 0.020 | 600 | all | 34 | 243 | 1.262e-06 | 3.9054e-11 | 56.543 | 61.765 |
+| MedGemma-4B hybrid 0.020 | 600 | active | 21 | 154 | 1.2755e-09 | 3.6904e-11 | 4.9258 | 100.000 |
+| MedGemma-4B hybrid 0.040 | 250 | all | 34 | 243 | 0.046786 | 4.906e-05 | 10.397 | 67.647 |
+| MedGemma-4B hybrid 0.040 | 250 | active | 24 | 166 | 0.0057905 | 0.00031269 | 1.8446 | 100.000 |
+| MedGemma-4B hybrid 0.040 | 600 | all | 34 | 243 | 0.0069622 | 1.291e-12 | 17.042 | 61.765 |
+| MedGemma-4B hybrid 0.040 | 600 | active | 21 | 153 | 2.8586e-10 | 2.393e-12 | 1.6326 | 100.000 |
+| Qwen3.5-9B direct 0.045 | 250 | all | 34 | 265 | 17.694 | 0.052652 | 62.116 | 62.071 |
+| Qwen3.5-9B direct 0.045 | 250 | active | 22 | 167 | 2.5545 | 0.050921 | 31.652 | 100.000 |
+| Qwen3.5-9B direct 0.045 | 600 | all | 34 | 265 | 316.12 | 0.0010601 | 1.2667e+05 | 23.529 |
+| Qwen3.5-9B direct 0.045 | 600 | active | 8 | 60 | 0.026605 | 0.00029863 | 14.906 | 100.000 |
+
+### Matched change from step 250 to 600
+
+The three factors are geometric means of the step 600 value divided by the step 250 value. We average log changes across repeated occurrences inside each case, then across cases. Identical input and edit digests, order and multiplicities were verified. All compared norms were positive. An independent SQL reduction reproduced the log changes within 1e-10. The last three columns count cases with the indicated sign of the within-case mean log change.
+
+| CausalDDx policy | Cases | Pairs | Unique | Cited factor | Placebo factor | Ratio factor | Cited up | Placebo down | Ratio up |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma-4B hybrid 0.020 | 34 | 243 | 195 | 0.00059146 | 4.0296e-06 | 146.78 | 14 | 31 | 23 |
+| MedGemma-4B hybrid 0.040 | 34 | 243 | 195 | 0.00039256 | 7.8469e-07 | 500.27 | 12 | 30 | 24 |
+| Qwen3.5-9B direct 0.045 | 34 | 265 | 205 | 4.1099 | 0.059593 | 68.967 | 23 | 32 | 31 |
+
+### Concentration of the change in the intact directional derivative
+
+We keep the original direction for each case, which used gradients from its other 33 cases. For each fixed set of 34 changes we recompute the mean 34 times, omitting one contribution at a time. No model or direction was refitted. Largest share is the largest absolute change divided by the sum of absolute changes. Opposite counts means whose sign differs strictly from the original mean. A very small median can coexist with a large sign count. The omission ranges describe sensitivity and have no confidence level.
+
+| CausalDDx policy | Step | Path | Up | Down | Mean | Median | Largest share % | Minimum mean | Maximum mean | Opposite |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma-4B hybrid 0.020 | 250 | joint | 20 | 14 | -11.606 | 5.7582e-10 | 91.830 | -12.563 | 1.1458 | 1 |
+| MedGemma-4B hybrid 0.020 | 250 | view | 20 | 14 | -11.67 | 5.7402e-10 | 92.268 | -12.57 | 1.0779 | 1 |
+| MedGemma-4B hybrid 0.020 | 600 | joint | 3 | 31 | 0.64898 | -1.2203e-13 | 57.167 | -1.9974 | 2.6662 | 1 |
+| MedGemma-4B hybrid 0.020 | 600 | view | 3 | 31 | 0.68226 | -1.2036e-13 | 57.494 | -1.9923 | 2.6954 | 1 |
+| MedGemma-4B hybrid 0.040 | 250 | joint | 12 | 22 | -5.7122 | -1.3158e-08 | 78.551 | -6.9763 | 2.1525 | 1 |
+| MedGemma-4B hybrid 0.040 | 250 | view | 12 | 22 | -5.6739 | -1.3245e-08 | 78.473 | -6.9368 | 2.1516 | 1 |
+| MedGemma-4B hybrid 0.040 | 600 | joint | 14 | 20 | -7.4163 | -3.0192e-16 | 97.932 | -7.7235 | 0.16323 | 1 |
+| MedGemma-4B hybrid 0.040 | 600 | view | 14 | 20 | -7.453 | -3.0224e-16 | 97.940 | -7.7613 | 0.16331 | 1 |
+| Qwen3.5-9B direct 0.045 | 250 | joint | 32 | 2 | -0.81893 | 0.00067787 | 93.949 | -0.86368 | 0.057249 | 1 |
+| Qwen3.5-9B direct 0.045 | 250 | view | 32 | 2 | -0.81911 | 0.0006738 | 93.946 | -0.86387 | 0.057283 | 1 |
+| Qwen3.5-9B direct 0.045 | 600 | joint | 33 | 1 | -0.049147 | 1.3072e-06 | 99.875 | -0.050662 | 6.3467e-05 | 1 |
+| Qwen3.5-9B direct 0.045 | 600 | view | 32 | 2 | -0.048431 | 1.1126e-06 | 99.918 | -0.049908 | 4.0694e-05 | 1 |
+
+The view path combines separately computed gradients. The joint path differentiates the complete losses. Each original source, the exploratory analysis and two full CPU passes are bound in STATE.json. No checkpoint was selected or changed.
+
+| Result or guard | SHA-256 |
+| --- | --- |
+| MedGemma-4B hybrid 0.020 | b49da521c95baa540e801770d4234132265dc4288ddb7cb51af9e4ee6fe63b08 |
+| influence_mg4_anchor_hybrid_g020 | dece5630a636096d0ca2897ed121374dbd101c9c909044b73e3d33de45910e0d |
+| influence_mg4_anchor_hybrid_g020_verify | c39991af27a0226f2c0c9bb8a0275613661edc326bc7262807209686caa49e5d |
+| MedGemma-4B hybrid 0.040 | bebfb18ccebb16c8ff85e7521b9055bb3300afde0376ffeb4b7c62c5a346fe8f |
+| influence_mg4_anchor_hybrid_g040 | 8da9b048cb6b3cc34ea31da11016fb766b9f445259420bb254f6b4d82a4c0fbb |
+| influence_mg4_anchor_hybrid_g040_verify | 6931bc271a538d3755145f53a663aa4fbe6320f69c3e403009c50648ddb05b9d |
+| Qwen3.5-9B direct 0.045 | 4109e0ad45f104187cdfb56da4bce92fb7d74fee95796eca53707a18c1084c87 |
+| influence_q9_anchor_direct_g045 | b78f06eb444dd3e8a70464012a6514674d9f1fe5c1f45a805853bbf3532c89b4 |
+| influence_q9_anchor_direct_g045_verify | a6ac5c45cb5cd5e9d88d3594922ad6f4fd85593417b12592bc45447e99e43c70 |
+| Analysis | 02f7894747babdc47045e749cc7b9664cbc3967d1beafc639872b25a86e0e573 |
