@@ -2813,3 +2813,20 @@ The next ratios use response counts. Low requires all three gold-answer probabil
 | q9_v2_direct_g030 | 400 | 540/655 | 3,099/4,371 |
 
 The deployed training analysis and a separate scalar replay agreed on counts, source-specific contributions and the sequence of assigned prompts. Deployed analysis f7599b98754155f6d747971dd53eb52851feb68c001452dbf7d26c1128b67fc2. Independent replay 9b1be2aafc44a089ca22b541803e961fb1bbec8db07fc21fbf73bdc4884f1695. The latter ran in the isolated next-study worktree. No production program changed. MedGemma receipt 24074c8657e133c8efdb751361af96a2d54220d9674a858f62f360988a894c2a. Qwen receipt 6ea6bd01d9ac02b6fc76eaea26676ae3ed7fc0f9ced54540b80883b7a58f4631.
+
+## q9_v2_direct_g030 step=479 elapsed=2.955h · 2026-12-24T04:53:17Z
+
+Verified 479 optimizer updates and 122,624 sampled responses. Mean training accuracy was 81.28%, with 7 invalid traces and 0 at the token limit. The ranks generated 7,337,539 tokens. Mean update time was 21.74 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 594346899c1becba0882e584f0bf952fb7fff655e9c25efe2742edc4702c6541. Adapter a7c7e73db6ab2c841510b41b54b5cf1a4f5bc2251f5682b653b3f9a58c3d2ce5. Snapshot 0312f34e7a8f4a2c5fbdc70e128a63d5f1ce89452868493f1f524ef3d1f4809e across 17 files. Audit ff3010bf127e3c93e1a99fbe0207666f67381047558b22d9289a472823dd93a2. Signed rank receipts c3fbdb25a9918fafb5d0bb0874e03d4bc3f7f10c23c4b14ef5e72fcd4983fdbd.
+
+The independent receipt calculation verified 198,794 directed observations, 28 repeated observations, 4,379 attenuated responses and 91,836 cited and placebo comparisons. Positive unscaled contrasts occurred on 80,061 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.191559, mean placebo minus cited log probability 2.040840, active fraction 0.336629, and mean squared placebo drift 0.384901. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. We verified 0 observation-conditioned and 91,836 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 0.503188. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 36373 |
+| Derm7pt | 25852 |
+| SkinCon | 22005 |
+| IU-Xray | 7606 |

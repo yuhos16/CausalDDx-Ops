@@ -463,3 +463,7 @@ Verified 400 optimizer updates and 102,400 sampled responses. Mean training accu
 ## Distinguish early and full-run contributions to training drift · 2026-12-24T04:30:13Z
 
 The 82.32% in FEEDBACK/032 describes the first 200 Qwen 0.045 updates. At 400 and 600 updates, Derm1M accounted for 73.52% and 69.48% of the cumulative squared placebo shift. The full-run MedGemma hybrid value 8.038 is the overall mean. Derm1M contributed 82.12% of that mean. All four policies remain in the evaluation schedule. [Details](TASK-025_details.md).
+
+## q9_v2_direct_g030 step=479 elapsed=2.955h · 2026-12-24T04:53:17Z
+
+Verified 479 optimizer updates and 122,624 sampled responses. Mean training accuracy was 81.28%, with 7 invalid traces and 0 at the token limit. The ranks generated 7,337,539 tokens. Mean update time was 21.74 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-025_details.md).
