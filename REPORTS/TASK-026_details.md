@@ -5207,3 +5207,39 @@ Across seven GPUs from 2026-12-24T08:31:54.000Z through the end of clinical infe
 Each guarded window includes initialization and shutdown. Overlapping auxiliary work contributes to measured utilization within that window. Guard times do not isolate kernels by process. Keepalive uses recorded worker launch and release times, including startup. Other covers transitions and computation outside these windows. The utilization integral sums the observed fractions across devices and time. It does not measure useful FLOPs. A zero reading refers to that sampling interval.
 
 The one-second GPU series is supplemented from the ten-second series only for gaps above three seconds. Gaps over 30 seconds after merging contribute no measured time. The source files retain 0 out-of-range readings, excluded before aggregation. The second pass matched the complete receipt. SHA-256 9a02601f29e07fb1a577385cc9b9343a58aba511996a891c2b28b7a657864df3. Raw one-second input 3a9d5435eef5c791ecd04aae70cb1d67ea07b7d30d36ffdd06796ed4981e6841. Raw ten-second input 0a9ccf04f751de4e5dc9649596fe0688a678897d3b10bdc779f0fc2530143658. Keepalive log 781547fff519bcb3591267ab6e505e19e4131e6bf26ce8801ddf59b58586b53a.
+
+## Separate clinical and concurrent work on the seven devices · 2026-12-24T21:36:26Z
+
+The seven cards averaged 58.68% utilization over the four clinical windows and 74.56% during the clinical child processes themselves. The six devices outside each final shard supplied 5.11914 GPU-hours after their initial ranks exited. Named auxiliary jobs held those devices for 3.32832 GPU-hours, or 65.02% of the available time. Those jobs are reported separately below.
+
+| Arm | Final device | Elapsed min | Released GPU-h | Reassigned GPU-h | Assigned % | Auxiliary jobs | Maximum overrun s | Window utilization % |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| mg4_anchor_hybrid_g020 | 5 | 26.44 | 1.30027 | 0.64439 | 49.56 | 24 | 0.000 | 51.74 |
+| mg4_anchor_hybrid_g040 | 4 | 27.25 | 1.34253 | 0.98107 | 73.08 | 30 | 0.000 | 56.14 |
+| q9_anchor_direct_g045 | 2 | 25.21 | 1.23995 | 0.69329 | 55.91 | 24 | 0.000 | 61.67 |
+| q9_anchor_hybrid_g045 | 0 | 25.38 | 1.23639 | 1.00957 | 81.66 | 30 | 40.477 | 65.67 |
+
+| Activity | Allocated GPU-h | Observed GPU-h | Coverage % | Utilization integral GPU-h | Utilization % | Time at zero % | Mean memory % |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Visual edits at diagnosis mentions | 0.18664 | 0.18664 | 100.00 | 0.04731 | 25.35 | 52.32 | 12.64 |
+| Repeat on a different device | 0.20141 | 0.20141 | 100.00 | 0.06510 | 32.32 | 48.98 | 17.12 |
+| Initial clinical ranks | 6.17605 | 6.17605 | 100.00 | 4.60517 | 74.56 | 14.62 | 83.18 |
+| Last clinical rank | 0.86978 | 0.86978 | 100.00 | 0.64809 | 74.51 | 14.52 | 85.00 |
+| Development generation | 0.65441 | 0.65441 | 100.00 | 0.29667 | 45.33 | 47.73 | 56.12 |
+| Gradient comparison | 1.11795 | 1.11795 | 100.00 | 0.79294 | 70.93 | 14.18 | 42.70 |
+| Development likelihood | 0.76285 | 0.76285 | 100.00 | 0.54311 | 71.19 | 16.18 | 24.86 |
+| Training context replay | 0.40505 | 0.40505 | 100.00 | 0.13164 | 32.50 | 47.63 | 16.97 |
+| Released outside named work | 1.79082 | 1.79082 | 100.00 | 0.00886 | 0.49 | 99.28 | 0.18 |
+| Startup and transitions | 0.00093 | 0.00093 | 100.00 | 0.00005 | 5.24 | 90.18 | 0.00 |
+| Entire clinical windows | 12.16591 | 12.16591 | 100.00 | 7.13893 | 58.68 | 31.17 | 57.88 |
+
+Each clinical process was observed by Linux process descriptor. Process start times use kernel birth ticks and exit times use descriptor readiness. The process windows include startup and shutdown. For the six devices outside the final rank, released time begins at the exit of each initial process and ends when the clinical guard closes. The auxiliary guards identify a single device each. Their windows are clipped to the clinical guard for this accounting. A positive overrun denotes work continuing past that boundary. Intervals outside named work can include dispatch latency. Every card interval is counted once.
+
+One-second hardware counters are integrated by duration. The independent ten-second series supplements gaps longer than three seconds. After merging, gaps over thirty seconds are excluded. The time integral of observed utilization does not identify kernels, energy or useful operations. We verified each profile by byte replay. All figures concern scheduling only.
+
+| Arm | Clinical process timings | Window accounting | One-second samples | Ten-second samples |
+| --- | --- | --- | --- | --- |
+| mg4_anchor_hybrid_g020 | f0849e79ccce087b60109a0c0508fdc77f8531bd9802335f326a6eea58ed9b2c | 3802ba401ebebd5273453fe1a7052c5b8c9a7e12e2f0b4e42e9e479d1ed94a7c | 2f694711933d44d3f0f789819c0e828157aac2b95848948c1b0986f8d61438a8 | a2fe2c4ebbfd25cc253132b900f891f65f507ee6a91ad6161988c1e919afb82d |
+| mg4_anchor_hybrid_g040 | e19472e96c284cb7408f0f32cbdfe66640a6a3a4b4ce28b93c0841edeadcbaab | c2588e2f2c63d64404431295eb0b4f751f29c4e74367e28b3466db418e47109d | 3a7988e624f296e07a02b7573ff29228231787e6cc5457b0cc975ef571948244 | 18149113c18d59b3376e42d76bd00c82764e6f51ddcebfb7e099085d5dc18265 |
+| q9_anchor_direct_g045 | 67b17282b27c2a851c14540445854dbaf8d2cd8be163bd9f9a1b713b688992d0 | d76ccd949f371aa404282bbd08fa6c3d8cceb18660f17c7d755d6e2cd190d71f | e3c976129b813eee4b875c432eefa34591cc03b8edab08ab9f76bc6bd814f567 | 15bfd81b15103e8ee2116fc41de16f72896a5e95f909aa721a0181e5a12c7b49 |
+| q9_anchor_hybrid_g045 | ae35bd43f47647a25d9e76a8f78fd7c6025fc2dac40a247e4e1499145c5f9a8b | 128c7e8c410b7f2bd2d17a7c33c232382bb02a918f808e540c6da915ed3cfede | e660e53811be979e987b08591febb6b809d18517cb55ebf415c84be365ec5f36 | 0b19941abb2ea4d613040092f0fab4e898909bd4f84ecd327413679c39feb5fa |
