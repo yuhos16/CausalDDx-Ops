@@ -196,3 +196,7 @@ The 70-hour guard registered mg4_ddx_anchor_p125_g025 at 2026-12-24T22:53:32.336
 ## Fix a training-only comparison of the same label spans across adapters · 2026-12-24T22:54:42Z
 
 We will check how much the teacher-forced probability of the same diagnosis changes under a visual edit. We use the exact correct Derm7pt training responses with an assigned intervention from the earlier step-250, 251 and 400 queues. Eligibility also requires aligned first and final label spans. The previous study fixed these training examples before the new policies produced scores. We retain repeated responses but assign equal total weight to each distinct training prompt. [Details](TASK-027_details.md).
+
+## Register a paired development check of the first diagnosis under fixed text · 2026-12-24T22:55:52Z
+
+We will score every allowed label for the same 573 screened development items per backbone. The direct condition covers Derm7pt (181), SkinCon (301) and IU-Xray (91). For Derm7pt, we will also use two fixed contexts per case. We take the archived development text from Outcome-GRPO and CausalDDx-GRPO-only (ontology), stopping before the first of the five diagnostic names in the differential. We re-encode the text jointly with each option. Training continues to use the exact sampled tokens. No reference labels enter plan construction or inference. [Details](TASK-027_details.md).
