@@ -3906,3 +3906,25 @@ The effective coefficient at update 103 was 0.000. The first 103 updates had zer
 | Derm7pt | 0 |
 | SkinCon | 0 |
 | IU-Xray | 0 |
+
+## Check how repeated training lesions affect the MedGemma comparison · 2026-12-24T19:02:17Z
+
+In the exploratory MedGemma-4B training comparison, Hybrid 0.040 minus Hybrid 0.020, the change in the fraction of correct responses was -3.26 [-5.20, -1.25] percentage points when pooling all sampled responses and +0.44 [-1.33, +2.32] points when weighting lesions equally. The second interval includes zero. These are training observations from changing policies, with no use for checkpoint selection or clinical ranking.
+
+The same 341 Derm7pt lesions supply 1,400 diagnosis prompts at steps 251–600 in each run. Each appearance has eight sampled responses. A lesion appears between one and eleven times. The 29 lesions in the other class and 14 seborrheic keratoses account for 43 of 341 lesions and 2,720 of 11,200 responses. Both classes had lower training correctness in the higher-weight run. This distribution gives those classes more influence on a pooled comparison.
+
+| Class | Lesions | Responses per policy | Pooled change (pp) | Equal-lesion change (pp) |
+| --- | --- | --- | --- | --- |
+| basal cell carcinoma | 19 | 1304 | +3.91 | +4.09 |
+| melanoma | 80 | 2824 | +2.69 | +2.82 |
+| nevus | 199 | 4352 | +3.61 | +4.23 |
+| other | 29 | 1656 | -22.95 | -22.24 |
+| seborrheic keratosis | 14 | 1064 | -25.28 | -24.90 |
+
+The signed training window uses the same steps and prompt order across both tasks after all warmups. It excludes earlier active steps of TASK-027. For each backbone compare the second TASK-026 policy with the first. Then compare the TASK-027 policy with each. Recipes differ in several ways, including the warmup and the MedGemma process weight. Each contrast describes whole policy trajectories with one seed. A prompt can generate different answers under different policies.
+
+Keep all scheduled responses for correctness, assigned pairs, pairs with intact NLL at most 2, responses with repeated concepts and responses with both signs among distinct first mentions. For the second table restrict both sides to lesions with a pair under each policy. Each side keeps its own assigned responses on those lesions. Show support and denominators. Compare absent citations, citation fallback, intact NLL, intact cap, both caps and high probability on all three views. Weight either each observation or each lesion equally. Use 10,000 paired lesion draws stratified by diagnosis, seed 2027. The marginal percentile 95% intervals quantify case composition at fixed training traces. They omit training-seed variability and temporal dependence. Report class-specific points without intervals.
+
+A rehearsal on both completed MedGemma runs and Qwen direct rechecked 7,200 rank receipts and the previous diagnosis cap summaries. An initial check disallowed every Derm1M citation proposal. The reader can propose a citation without a placebo. The corrected check requires zero placebo options, no compared scores and no intervention for every such proposal. Independently derived counts agreed exactly. The maximum resampling discrepancy was 2.98e-13. All 11 regression tests passed. No learning updates, stopping conditions, evaluation rules or leaderboard rows changed.
+
+Design ee8dae3ee223accf728f5614dbd47070df4a01aef854d67b23db77b8de3e43fb. Rehearsal 1c4f5e7bc282d1e0d49405636415c49306582110370c388992a73120daf1030e. Code at analysis/task027-training-cases a40f647c8ae990c2f1155e230f4371aa6127d917.
