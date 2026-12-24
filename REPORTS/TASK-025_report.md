@@ -439,3 +439,7 @@ Verified 83 optimizer updates and 21,248 sampled responses. Mean training accura
 ## q9_v2_direct_g030 step=162 elapsed=1.036h · 2026-12-24T02:58:09Z
 
 Verified 162 optimizer updates and 41,472 sampled responses. Mean training accuracy was 79.56%, with 1 invalid traces and 0 at the token limit. The ranks generated 2,465,060 tokens. Mean update time was 21.67 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## q9_v2_direct_g030 step=200 elapsed=1.265h · 2026-12-24T03:11:51Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 79.83%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,045,666 tokens. Mean update time was 21.67 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-025_details.md).
