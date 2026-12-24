@@ -413,3 +413,7 @@ We exercised all eight frozen MedGemma policies on training images, in both BF16
 ## Verify first answers for q9_v2_direct_g045 · 2026-12-24T01:54:51Z
 
 Qwen3.5-9B with CausalDDx-v2-direct-045-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 879 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-025_details.md).
+
+## Start q9_v2_direct_g030 · 2026-12-24T01:55:14Z
+
+The 70-hour guard registered q9_v2_direct_g030 at 2026-12-24T01:55:12.319827+00:00 with registered training source cebc560fd1411f5bc38b71b84d5f073b73b95a6e. The launch revision is dc6a7ac27ee94560ceebb93e9e1fdfe31fa687ad. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and binding coefficient 0.03. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f. [Details](TASK-025_details.md).
