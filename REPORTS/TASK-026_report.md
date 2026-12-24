@@ -344,3 +344,7 @@ On the screened MedGemma development inputs, the mean change in direct answer sp
 ## Replay training diagnosis contexts for mg4_anchor_hybrid_g040 · 2026-12-24T15:01:40Z
 
 For mg4_anchor_hybrid_g040, 71 assigned training diagnosis pairs came from 9 prompt occurrences. The sampled differential contained the literal target on 71 pairs. Mean answer NLL changed by -11.7641 nats over 71 pairs for the sampled path relative to the observation prefix, and by +29.1961 nats over 71 pairs when replacing the target string in a re-encoded differential. These are conditional training measurements with no role in selection. [Details](TASK-026_details.md).
+
+## Verify first answers for mg4_anchor_hybrid_g040 · 2026-12-24T15:03:24Z
+
+MedGemma-4B with CausalDDx-Anchor-hybrid-040-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,086 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-026_details.md).
