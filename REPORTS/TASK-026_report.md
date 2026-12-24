@@ -580,3 +580,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## Check counterfactual training edits at two diagnosis mentions on q9 · 2026-12-24T21:37:09Z
 
 This exploratory check reuses the original training image tokens, signed assignments and frozen editor. All three image conditions within a row share exactly the same language input. The first occurrence and the final answer preserve their sampled text. The two constructed alternatives restrict the context to the answer tag or the sampled observations and the answer tag. The label is the emitted correct diagnosis. No model update or policy selection used these results. [Details](TASK-026_details.md).
+
+## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-24T21:37:34Z
+
+Compare each of the four in-domain policies with Outcome-GRPO and CausalDDx-GRPO-only (ontology). Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. Existing support-only and outcome-only measurements retain their original file hashes. We retain the same 395 cases for both backbones. There is no model selection. [Details](TASK-026_details.md).
