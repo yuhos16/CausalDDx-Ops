@@ -3982,3 +3982,18 @@ The next entries average the cited derivative on absent injections, assigning ze
 | q9_v2_direct_g030 | 0.10203 | 0.16839 | 0.09652 | 0.15938 | 0.22444 |
 
 These are derivatives in log-probability space. The mapping to model parameters, possible cancellation, the optimizer, policy coefficient and future response changes are outside this replay. A smaller replay loss does not establish improved learning, visual grounding or clinical performance. Two passes reproduced aggregate receipt 6c423610194b5b9606cabb394740e1b76807f1ca21a591b517767f55a3293c0b. Program a70f1f2559dd856e9ba822177e315536cda39079d42730b619201b3abe804afe. Deployed objective edce048198133e944b31b0eef5f36e8663f1beb5582e2011b70cf06db7674b3c. No checkpoint was changed.
+
+## Seal the pure text inversion measurements · 2026-12-24T06:13:17Z
+
+The four new policies returned 1,580 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers.
+
+| Policy | Eligible | Ineligible |
+| --- | ---: | ---: |
+| mg4_v2_hybrid_g025 | 395 | 0 |
+| mg4_v2_obs_g045 | 395 | 0 |
+| q9_v2_direct_g030 | 395 | 0 |
+| q9_v2_direct_g045 | 395 | 0 |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| text.json | 67e4d7e6eddd1d8ef1cdcdcb559d5fdb6a64b6e11ebffe4e7985496e0ae5baa1 |

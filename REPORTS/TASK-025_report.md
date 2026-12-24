@@ -539,3 +539,7 @@ We isolated 4 training windows on seven devices. Logged wall-clock throughput ra
 ## Separate domain exclusion from the margin change on fixed training scores · 2026-12-24T06:10:34Z
 
 This post hoc replay holds the saved training scores fixed. Across four completed runs we reconstructed 446,634 eligible response occurrences and all 2,400 signed step losses. Every run used the same training prompt sequence. We replayed each occurrence under its recorded loss and under the already registered TASK-026 loss. For each choice, we computed one mean over all pairs within each update and one mean over just the in-domain pairs, then averaged equally over the 600 updates. All retained sets were nonempty. We used no evaluation data. Both study plans remain unchanged. [Details](TASK-025_details.md).
+
+## Seal the pure text inversion measurements · 2026-12-24T06:13:17Z
+
+The four new policies returned 1,580 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-025_details.md).
