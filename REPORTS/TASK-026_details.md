@@ -5694,3 +5694,28 @@ The saved rollout queues after updates 3, 200, 250, 251 and 400 supply updates 4
 | q9_anchor_hybrid_g045 | 1280 | 368 | 88 | 280 | 0 | 1081 |
 
 For these eligible in-domain pairs the joint and split token sequences were identical. The last column counts aligned Derm1M claims, including repeated occurrences. These training questions remain in the reader objective. The sampled steps audit implementation, with no performance comparison or selection. Training queue replay SHA-256 efce18fa9f8811d045ef297e038d28c159ff2c14e7ae548759430e8993331702. No generated text, prompt identifiers or images are published.
+
+## Measure training agreement before and after the first binding update · 2026-12-24T21:39:48Z
+
+Both pairs used the same registered prompt sequence through all six comparison points. At the end of warmup, the relative distance between the effective LoRA updates was 0.370129 for MedGemma and 0.263164 for Qwen. The pending training queues matched in 219 and 247 of 256 draws, respectively. This is a reproducibility check on a single seed. No training or evaluation decision depends on it.
+
+| Family | Step | Left from SFT | Right from SFT | Between | Relative | Exact factor pairs | Sampling step | Exact pending draws |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma-4B | 3 | 0.0639797 | 0.0639505 | 0.0135359 | 0.211614 | 0/238 | 2 | 246/256 |
+| MedGemma-4B | 200 | 1.61256 | 1.65335 | 0.624984 | 0.382731 | 0/238 | 199 | 228/256 |
+| MedGemma-4B | 250 | 1.80979 | 1.81774 | 0.671329 | 0.370129 | 0/238 | 249 | 219/256 |
+| MedGemma-4B | 251 | 1.81387 | 1.82088 | 0.67271 | 0.370155 | 0/238 | 250 | 224/256 |
+| MedGemma-4B | 400 | 2.26199 | 2.14751 | 1.25836 | 0.570747 | 0/238 | 399 | 213/256 |
+| MedGemma-4B | 600 | 2.85374 | 2.3887 | 2.15595 | 0.822499 | 0/238 | — | — |
+| Qwen3.5-9B | 3 | 0.0819221 | 0.0819189 | 0.0143396 | 0.175043 | 0/128 | 2 | 246/256 |
+| Qwen3.5-9B | 200 | 1.85829 | 1.85452 | 0.469122 | 0.252704 | 0/128 | 199 | 238/256 |
+| Qwen3.5-9B | 250 | 2.06327 | 2.06888 | 0.543717 | 0.263164 | 0/128 | 249 | 247/256 |
+| Qwen3.5-9B | 251 | 2.06626 | 2.07095 | 0.54631 | 0.264096 | 0/128 | 250 | 242/256 |
+| Qwen3.5-9B | 400 | 2.5272 | 2.50777 | 0.841351 | 0.334203 | 0/128 | 399 | 234/256 |
+| Qwen3.5-9B | 600 | 2.98582 | 2.98356 | 1.15115 | 0.385687 | 0/128 | — | — |
+
+Within each family the columns follow registration order. MedGemma compares hybrid 0.020 with hybrid 0.040. Qwen compares direct 0.045 with hybrid 0.045. Each distance uses the Frobenius norm over the effective LoRA matrices with the registered scaling. Relative distance divides the between-policy distance by the mean of their distances from SFT. Exact factor pairs require equality of both matrices at the projection. The two quantities need not agree because different factorizations can produce the same effective weight.
+
+A pending draw requires equal token sequence and truncation flag at the same training position. The queue at 250 feeds the first binding update, sampled from step 249. The queue at 251 uses step 250. Neither contains responses from a model updated with the new binding loss. There is no queue after step 600. Matched schedules permit divergence before binding through the realized sampling and numerical path. Differences later in training cannot by themselves establish a causal effect.
+
+Both independent passes verified each snapshot against its original digest. MedGemma receipt a18d406ada862249bcb7a0d4d3ffc3f19ca1f30615a28340019cbed7a0ec6bbc. Qwen receipt d4145f7069c95141424e931ca6ca2b9761d64c328810ba1fd89989f51e9ffa57.
