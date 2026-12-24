@@ -1367,3 +1367,45 @@ The effective coefficient at update 3 was 0.000. The first 3 updates had zero in
 | Derm7pt | 0 |
 | SkinCon | 0 |
 | IU-Xray | 0 |
+
+## Locate repeated diagnostic labels in saved training responses for mg4_anchor_hybrid_g020 · 2026-12-24T12:02:11Z
+
+For mg4_anchor_hybrid_g020, the first literal class in the differential agreed with the final answer in 160 of 160 sampled Derm7pt training diagnoses. This included 42 of 42 incorrect completions. The differential named more than one distinct class in 0 draws. We found 0 earlier mentions, 160 aligned pairs and 160 usable pairs. The retained first and final label tokens were identical in 0 pairs. Mean sampled negative log likelihood for the whole emitted label was 0.17756 nats in the differential and 7.5251e-08 in the final answer.
+
+The source is five saved queues with 20 prompt occurrences, 20 distinct prompts and eight draws per occurrence. All correct, incorrect and malformed draws count in coverage. For probabilities we require the training format check, one differential before one answer, agreement between the first named class and answer, no earlier class mention and exact token boundaries. The match ignores case and allows leading whitespace inside the first token. One column counts draws with larger NLL at the first mention. The paired differences subtract final NLL from differential NLL. The prompt mean first averages paired differences within each prompt. Other summaries weight each retained draw equally. Queue numbers are checkpoint indices. Generation used index minus one and the following update used index plus one. These queues cover different prompts.
+
+| Training slice | Draws | Pairs | Prompt IDs | Differential NLL | Final NLL | Median difference | Prompt mean difference | Larger | Equal | Smaller |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| All | 160 | 160 | 20 | 0.17756 | 7.5251e-08 | 0.0083534 | 0.17756 | 160 | 0 | 0 |
+| Excluding answers labelled other | 157 | 157 | 20 | 0.12423 | 7.6689e-08 | 0.008336 | 0.12554 | 157 | 0 | 0 |
+| Correct | 118 | 118 | 17 | 0.07976 | 4.142e-08 | 0.0053053 | 0.29077 | 118 | 0 | 0 |
+| Incorrect | 42 | 42 | 8 | 0.45234 | 1.703e-07 | 0.0445 | 1.7289 | 42 | 0 | 0 |
+| Assigned to binding | 70 | 70 | 10 | 0.10492 | 6.9823e-08 | 0.0043079 | 0.38317 | 70 | 0 | 0 |
+| Same sampled label token IDs | 0 | 0 | 0 | — | — | — | — | 0 | 0 | 0 |
+| At most one distinct class in differential | 160 | 160 | 20 | 0.17756 | 7.5251e-08 | 0.0083534 | 0.17756 | 160 | 0 | 0 |
+| Queue 3 | 32 | 32 | 4 | 0.23713 | 0 | 0.0066583 | 0.23713 | 32 | 0 | 0 |
+| Queue 200 | 32 | 32 | 4 | 0.16547 | 0 | 0.051007 | 0.16547 | 32 | 0 | 0 |
+| Queue 250 | 32 | 32 | 4 | 0.33684 | 3.7253e-09 | 0.024606 | 0.33684 | 32 | 0 | 0 |
+| Queue 251 | 32 | 32 | 4 | 0.14632 | 3.7253e-09 | 0.041295 | 0.14632 | 32 | 0 | 0 |
+| Queue 400 | 32 | 32 | 4 | 0.0020475 | 3.688e-07 | 0.00022514 | 0.0020471 | 32 | 0 | 0 |
+
+The next columns separate the first token from the full label. The frozen SFT model scores the same sampled paths. Both sets of stored log probabilities use temperature 0.8. The binding loss uses temperature 1, a different adapter state and a constructed prefix. A literal name is not necessarily a decision and a repeated answer can be wrong. Differences can also reflect tokenization, preceding text and the conditioning on agreement. This exploratory audit gives no estimate of the causal effect of an edit or of held-out accuracy. No inference, optimizer update or policy selection was performed.
+
+| Training slice | Sampled first token in differential | Sampled first token in answer | SFT whole label in differential | SFT whole label in answer |
+| --- | --- | --- | --- | --- |
+| All | 0.17756 | 7.5251e-08 | 1.1224 | 1.1921e-08 |
+| Excluding answers labelled other | 0.12422 | 7.6689e-08 | 1.1113 | 1.2149e-08 |
+| Correct | 0.079758 | 4.142e-08 | 0.67932 | 8.082e-09 |
+| Incorrect | 0.45234 | 1.703e-07 | 2.3671 | 2.2707e-08 |
+| Assigned to binding | 0.10492 | 6.9823e-08 | 0.74765 | 0 |
+| Same sampled label token IDs | — | — | — | — |
+| At most one distinct class in differential | 0.17756 | 7.5251e-08 | 1.1224 | 1.1921e-08 |
+| Queue 3 | 0.23713 | 0 | 0.2366 | 0 |
+| Queue 200 | 0.16547 | 0 | 1.6784 | 5.5879e-08 |
+| Queue 250 | 0.33683 | 3.7253e-09 | 1.015 | 0 |
+| Queue 251 | 0.14632 | 3.7253e-09 | 2.6776 | 3.7253e-09 |
+| Queue 400 | 0.0020475 | 3.688e-07 | 0.0042825 | 0 |
+
+Program revision 59e84777695145f0283e9fb55e5b8c1e92e23385. Local synthetic checks covered 60 responses and rejected 13 corrupted inputs. The ACL suite passed 2,151 tests. Each other cohort passed 2,150 and skipped one. A second read reproduced the result byte for byte. Independent SQL checked 612 fields with maximum absolute error 0. Input digest 3fdad67de209235090bec7b69632c385e80e639761df027ac738f6bfc97599f2. Aggregate 04482c6cc5d886dd76019683a0e2bf9e88c8f4c22a66662d801e2aae938fe607.
+
+The initial side-worktree write stopped at the symbolic link check. No result was written. The identical scripts ran from the main data root for both successful passes.
