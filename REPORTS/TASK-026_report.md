@@ -424,3 +424,7 @@ Seven physical GPUs are processing eight logical evaluation shards for qwen3_5_9
 ## Match training prompts and intact answer contexts for q9_anchor_direct_g045 through 600 · 2026-12-24T17:54:10Z
 
 Of 301 matched Derm7pt diagnosis prompts for q9_anchor_direct_g045, 42 had higher intact answer NLL in updates 426–600 than in updates 251–425. The prompt-weighted mean changed from 0.114 to 0.043 nats. On those same prompts, the correct fraction across all sampled training answers went from 97.06% to 99.00%. This is an exploratory training comparison. It cannot establish clinical efficacy or identify an effect of the anchor. [Details](TASK-026_details.md).
+
+## Check the two binding loss caps for q9_anchor_direct_g045 through 600 · 2026-12-24T17:54:24Z
+
+At updates 251–600 of q9_anchor_direct_g045, the intact negative log likelihood exceeded 2 nats in 25/10336 (0.24%) diagnosis pairs and 8/31867 (0.03%) finding pairs. All three score derivatives of the binding loss were zero for 24/10336 (0.23%) diagnosis pairs and 3/31867 (0.01%) finding pairs. These training-only results describe the reach of the auxiliary objective. They do not establish clinical benefit or harm. [Details](TASK-026_details.md).
