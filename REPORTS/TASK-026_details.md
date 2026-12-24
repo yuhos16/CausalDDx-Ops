@@ -2793,3 +2793,9 @@ The effective coefficient at update 103 was 0.000. The first 103 updates had zer
 | Derm7pt | 0 |
 | SkinCon | 0 |
 | IU-Xray | 0 |
+
+## Queue the two first-mention policies under FEEDBACK/035 · 2026-12-24T15:59:35Z
+
+Both Qwen runs, their clinical panels and all TASK-026 Part C checks retain priority. We queued TASK-027 for MedGemma and Qwen in that order. TASK-024 remains staged and paused pending explicit release. TASK-018 stays closed with zero spend.
+
+TASK-027 targets the first token-aligned occurrence of the gold diagnosis within a differential block on sampled training paths. We will report direct fallback counts separately and retain direct scoring for binary findings. Both prespecified policies will run on the locked training order. The training probe at 4ae0571 is descriptive. It measured a selected subset of correct training responses and does not establish the cause of any held-out score. The controller proposed these configurations after seeing earlier evaluations. We will disclose that history, keep all results and use only train or development data for any decisions. No test-based model or threshold selection is authorized.
