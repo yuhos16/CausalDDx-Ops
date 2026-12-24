@@ -4111,3 +4111,25 @@ The effective coefficient at update 251 was 0.045. The first 250 updates had zer
 | Derm7pt | 64 |
 | SkinCon | 48 |
 | IU-Xray | 16 |
+
+## Compare all pre-binding training draws on q9 · 2026-12-24T19:33:16Z
+
+We paired all 64,000 warmup draws in q9_anchor_direct_g045 (left) and q9_anchor_hybrid_g045 (right) by update, rank, prompt occurrence and draw. The two inputs matched on all 8,000 ordered prompt occurrences, supervised initialization, recipe stream, seed and code. The auxiliary binding weight was zero throughout. The ordered concept and polarity lists differed for 3,010 draws, including 2,852 where the difference persisted after ignoring order. The correctness flag disagreed for 542 draws. The first difference in ordered signs occurred at update 3 and the first difference in correctness at update 3. Correct responses totalled 52,104 and 52,084, with 3 and 3 format failures respectively.
+
+| Training slice | Draws | Ordered evidence differs | Multiset differs | Scores differ with same evidence | Format differs | Correct flag differs | Left correct only | Right correct only | Any recorded difference |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| All | 64000 | 3010 | 2852 | 3965 | 0 | 542 | 281 | 261 | 7370 |
+| Updates 1–1 | 256 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Updates 2–50 | 12544 | 405 | 398 | 588 | 0 | 68 | 28 | 40 | 1069 |
+| Updates 51–100 | 12800 | 547 | 528 | 664 | 0 | 116 | 61 | 55 | 1261 |
+| Updates 101–150 | 12800 | 696 | 660 | 895 | 0 | 119 | 55 | 64 | 1690 |
+| Updates 151–200 | 12800 | 632 | 590 | 681 | 0 | 92 | 54 | 38 | 1383 |
+| Updates 201–250 | 12800 | 730 | 676 | 1137 | 0 | 147 | 83 | 64 | 1967 |
+| Rank 0 | 16000 | 733 | 696 | 998 | 0 | 128 | 56 | 72 | 1811 |
+| Rank 1 | 16000 | 751 | 705 | 955 | 0 | 122 | 59 | 63 | 1797 |
+| Rank 2 | 16000 | 770 | 734 | 910 | 0 | 157 | 91 | 66 | 1802 |
+| Rank 3 | 16000 | 756 | 717 | 1102 | 0 | 135 | 75 | 60 | 1960 |
+
+A multiset retains repeated concepts and their polarities. The scores column counts changes in the stored score arrays at equal ordered evidence. The other columns can overlap. A match on correctness allows two different wrong diagnoses. The stored records omit generated prose, so this table cannot establish identical text. The pending queues support a separate token-level check at the snapshot boundaries. The observation that trajectories can differ before either arm uses binding limits the attribution of later differences to a single hyperparameter. These are two training runs with a common seed and no held-out score was used.
+
+This exploratory check followed the first MedGemma comparison at step 200. Both passes verified the full ordered receipt digests and produced identical aggregate bytes. Program 166e08db70937da197b335f94a2f51ab4ff38a9b989ce3b590cdf5fc36b6e248. Ordered prompts 2b6f78afceea2cb3e61fb24698d7994cdba34492ed2d8f27f38c005c379eaced. Summary ab1fc2eb94ada38c46f0c76af40a2561ed530e433a4e7f93a9a9230fa0bbbf78.
