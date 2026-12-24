@@ -196,3 +196,7 @@ Verified 251 optimizer updates and 64,256 sampled responses. Mean training accur
 ## mg4_anchor_hybrid_g020 step=355 elapsed=1.670h · 2026-12-24T10:14:49Z
 
 Verified 355 optimizer updates and 90,880 sampled responses. Mean training accuracy was 77.16%, with 32 invalid traces and 0 at the token limit. The ranks generated 5,667,095 tokens. Mean update time was 16.32 seconds. Highest policy allocation was 32.90 GiB. Status RUNNING. [Details](TASK-026_details.md).
+
+## Check the two binding loss caps for mg4_anchor_hybrid_g020 through 355 · 2026-12-24T10:20:12Z
+
+At updates 251–355 of mg4_anchor_hybrid_g020, the intact negative log likelihood exceeded 2 nats in 1578/2353 (67.06%) diagnosis pairs and 45/9271 (0.49%) finding pairs. All three score derivatives of the binding loss were zero for 1177/2353 (50.02%) diagnosis pairs and 36/9271 (0.39%) finding pairs. These training-only results describe the reach of the auxiliary objective. They do not establish clinical benefit or harm. [Details](TASK-026_details.md).
