@@ -431,3 +431,28 @@ The scalar audit reconstructed every logged binding summary with maximum absolut
 | capgrad_mg4_anchor_hybrid_g020_400_verify | 1de1dde7ca64c71d28b7da21e811ff6119d71fb05620216811b9f49818c3f248 |
 | caps_mg4_anchor_hybrid_g020_400 | 5047b3232135f6c10872f08954bc7e39d6e4ee96a858956a185c8d7f620406b7 |
 | caps_mg4_anchor_hybrid_g020_400_verify | ea1839adf784e52f84b0faeb89dd9b48729cd2f7636881978c28268376e5274a |
+
+## Register the matched training diagnosis context replay · 2026-12-24T10:37:26Z
+
+The first two binding updates of mg4_anchor_hybrid_g020 yielded 46 assigned training diagnosis pairs from seven prompt occurrences. In every pair the sampled differential contained the correct label string. None of the observation prefixes contained it. The binding prefix skipped 14 to 19 tokens before the same scored label tokens. This prompted an exploratory comparison of fixed contexts on unchanged training images. No scores from this replay have been observed.
+
+Of 64 diagnosis draws at updates 251 and 252, 46 answered correctly and all 46 contributed assigned pairs. Exactly 36 of these pairs exceeded the intact NLL cap. Each answer matched the joint tag and label suffix, including the position at which scoring begins. All 46 sampled context token sequences were exactly recovered by re-encoding just the intervening text in this subset. Explicit label mention uses case-insensitive whole words. That definition includes the ambiguous word "other". A separate named-diagnosis slice excludes it. Neither matching nor replacing the literal string rules out synonyms or clinical cues.
+
+The same diagnostic will cover the four locked policies, using only queues saved at steps 250, 251 and 400 and the assigned Derm7pt diagnosis pairs from the following updates. The sampled draws use the generation snapshot one update behind the saved adapter. Each replay evaluates the adapter at the saved step, before the next optimizer update. No comparison uses the sampler's own log probabilities. Raw training scores and the replay can differ with BF16 kernels and batch shapes. Both the absolute differences and crossings of the cap will be retained.
+
+The seven contexts are a direct answer, sampled observations alone, the same observations with empty differential tags, the same observations with neutral differential text, the exact sampled path to the label, the re-encoded differential and a matched re-encoding with literal target mentions replaced by "the condition". The last comparison changes text and can change length. The sampled path can contain the answer in plain text. Its result cannot measure visual grounding. No replacement text is used to train a model, choose a policy, set a threshold or score a clinical endpoint.
+
+Each input uses unedited cached visual tokens. A five-option batch measures the summed negative log likelihood of the answer span with the same joint token boundary at temperature one, excluding the closing tag. A second worker independently scores only the correct answer. The analysis will retain the observed multiplicity, report prompt-weighted means as a sensitivity check, count ties explicitly and compare contexts only where both spans exist. Missing or unaligned paths have their own denominator. The design is exploratory and conditional on correct assigned training trajectories. It does not identify an intervention effect on an unselected population.
+
+The analysis branch is analysis/task026-training-diagnosis-context at ba2425ffeffc4c9eee88c602512f874cce7f822c. All 49 new tests passed. The regression counts were 2,199 for the ACL cohort and 2,198 with one expected skip for each of the other three cohorts. Real training features with synthetic scores exercised all 46 draws. A four-arm fixture checked 11,604 summary fields across 216 synthetic draws and rejected eight modified result files. The fixture compares the newly calculated seal with the original bytes and checks original worker hashes. Input summary f6fc2b02269c108e7a518af3d528f387b2df298c170b741ca0ffec2623ae028c. Design bdc816ef07bacdb7b3463bbfb8482980a95a116b9c83dcf9b211c9a5e55d6690.
+
+| Verification job | Guard SHA-256 |
+| --- | --- |
+| dx_context_mg4_anchor_hybrid_g020_400 | 90cd26fdafc891ec172c87719d4487ff4cda2f53abb7ddacd489166690c78ecb |
+| dx_context_mg4_anchor_hybrid_g020_400_verify | 7d6c58232cf220168201cf91f6d6fa78d5265565fc2850a539287c32b55bdfc4 |
+| dx_design | 1d2de23732132363bfb000ba520c0c70b6f155ccdb7ca335fb60d1aebf6bf1fb |
+| dx_design_verify | 1d7e0186094fbebb5050228b160ed3df128f0c9a7129a3b0ef2f13cdc96bfc38 |
+| dx_fixture_b | c0b234688a342a5c78e6247352e822f73c39464d1197d22c6ee5e6e3e0bf07a9 |
+| dx_materialize_a | d66baee938ae3a8b651f8a96fdfa3bf14e91e95ac6a5171464d210bb9bd92d86 |
+| dx_unit_a | 64bc995e017186983d2880f31ab21c9388c81d58f8317d4e573fa44980ef3f23 |
+| reg_dx_context34 | bddf2a7b94bbe36d6a2a77621fafe56c4271eef3fa4bbc96638f19d9e046803c |
