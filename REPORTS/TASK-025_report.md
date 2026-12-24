@@ -757,3 +757,7 @@ Design c443d5c1269edb4eda148af1cdc3e914398d60426a71cff67969b111d36b4d3f fixes al
 ## Finish the CPU rehearsal for the pending intact anchor · 2026-12-24T07:03:04Z
 
 The seven GPU workers continue their TASK-025 signature suites. The CPU rehearsal of the pending TASK-026 queue finished in an isolated worktree. All 2,113 ACL tests passed. Each additional cohort passed 2,112 with one expected skip. No previously tracked test changed. The four policies remain unstarted. Main still points to the signed TASK-025 release. The candidate revision 545497f5538790083c0a3280de158fe88d44b2bb is local until TASK-025 closes. [Details](TASK-025_details.md).
+
+## Resume C1 after validating the vLLM adapter registry · 2026-12-24T07:13:51Z
+
+C1 resumed with the original adapter identity check and the same signed code. The first attempt failed at that check on all 16 logical workers before any C1 answer was committed. C2 had already completed all 64,816 measurements. Its 384 answer files and 384 headers matched the hashes saved before restart. The guarded pool checks them again and skips completed batches. No reference labels were joined. [Details](TASK-025_details.md).
