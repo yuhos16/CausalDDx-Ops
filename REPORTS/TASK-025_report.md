@@ -475,3 +475,7 @@ Verified 557 optimizer updates and 142,592 sampled responses. Mean training accu
 ## q9_v2_direct_g030 step=600 elapsed=3.693h · 2026-12-24T05:37:43Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 81.79%, with 7 invalid traces and 0 at the token limit. The ranks generated 9,179,664 tokens. Mean update time was 21.78 seconds. Highest policy allocation was 42.60 GiB. Status COMPLETED. [Details](TASK-025_details.md).
+
+## Replay training answer paths across twelve training snapshots · 2026-12-24T05:38:06Z
+
+The saved rollout queues after updates 3, 200 and 400 supply updates 4, 201 and 401. Replaying their 96 matched prompt occurrences per policy recovers each selected training citation, the answer token sequence and the first scored position. For observation-conditioned pairs, an independent linear scan of the generated tokens located the last complete observation. All stored masked-prefix digests and scored-span lengths agreed with this reconstruction. Direct pairs had no observation-prefix receipt. The direct check compares tokenizer output with the registered path and does not observe the GPU input tensor. The stopped arm remains outside this comparison. [Details](TASK-025_details.md).

@@ -2864,3 +2864,16 @@ Across all updates, the mean binding loss was 0.180863, mean placebo minus cited
 | Derm7pt | 32746 |
 | SkinCon | 27658 |
 | IU-Xray | 9521 |
+
+## Replay training answer paths across twelve training snapshots · 2026-12-24T05:38:06Z
+
+The saved rollout queues after updates 3, 200 and 400 supply updates 4, 201 and 401. Replaying their 96 matched prompt occurrences per policy recovers each selected training citation, the answer token sequence and the first scored position. For observation-conditioned pairs, an independent linear scan of the generated tokens located the last complete observation. All stored masked-prefix digests and scored-span lengths agreed with this reconstruction. Direct pairs had no observation-prefix receipt. The direct check compares tokenizer output with the registered path and does not observe the GPU input tensor. The stopped arm remains outside this comparison.
+
+| Policy | Training responses | Eligible pairs | Observation prefix | Direct prefix | Joint and split differ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | 768 | 534 | 534 | 0 | 0 |
+| mg4_v2_hybrid_g025 | 768 | 539 | 293 | 246 | 0 |
+| q9_v2_direct_g045 | 768 | 573 | 0 | 573 | 111 |
+| q9_v2_direct_g030 | 768 | 574 | 0 | 574 | 112 |
+
+The last column counts response pairs for which jointly encoding the answer tag and label changes the token sequence. Repeated occurrences remain in the count. All differences were in Derm1M. The sampled steps audit implementation, with no performance comparison or selection. Training queue replay SHA-256 5756b5d0eb98cb7b512a824233faf23d78727f35695638c331cb396dbe630205. No generated text, prompt identifiers or images are published.
