@@ -4018,3 +4018,19 @@ Each family retains its locked train-only finding sample from three saved rollou
 We retain the original statistics, including saturation at 0.999 on all three inputs and absolute derivatives with respect to the detached answer logits. We average occurrences within training case, then give each case equal weight. We compare observation minus direct within checkpoint and 600 minus 200 within prefix with 10,000 paired case resamples, seed 2027, overall and by finding polarity. The comparisons describe responses to fixed training examples. They condition on eligible traces from an anchor policy and cannot estimate the effect of training a different policy. The two backbones have separate response sets.
 
 Earlier training audit 87b907521e230ea8d3b0b27169e7da4f657e0fe0c607c2e367e17bf41e40ca9b. Program bfbb510b74b9e75817314c415252f86b010ba255bc905551c934c2dd27833245. Supplement plan 14c60152f63e4c4d6ac1f447f91f6b8fafd4d002c9d85fa8faeb0b2d20422eb3.
+
+## Seal the own visual intervention measurements · 2026-12-24T06:18:34Z
+
+The four new policies returned 1,580 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers.
+
+| Policy | Eligible | Ineligible |
+| --- | ---: | ---: |
+| mg4_v2_hybrid_g025 | 395 | 0 |
+| mg4_v2_obs_g045 | 395 | 0 |
+| q9_v2_direct_g030 | 395 | 0 |
+| q9_v2_direct_g045 | 395 | 0 |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| grid.json | ce2f71aad9b21dbb4c9c898e4f0e7da9684d1c40b8714c2f1c0c9a9e829052e0 |
+| visual.json | ebddde980cd599e8e497acceffc9099a7616a5ae9ada783ecea5015d1d9e5da2 |

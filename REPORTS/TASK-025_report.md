@@ -547,3 +547,7 @@ The four new policies returned 1,580 entries including ineligible traces. Each e
 ## Bind the paired training prefix diagnostic at steps 200 and 600 · 2026-12-24T06:14:20Z
 
 We extend the existing training-only diagnostic to both signed checkpoints of each completed policy. This is a post hoc analysis. Its design is recorded before the six new forward passes. No training, early stopping, selection or further model configuration depends on the results. The interrupted policy remains excluded. [Details](TASK-025_details.md).
+
+## Seal the own visual intervention measurements · 2026-12-24T06:18:34Z
+
+The four new policies returned 1,580 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-025_details.md).
