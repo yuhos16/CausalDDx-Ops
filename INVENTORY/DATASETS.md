@@ -167,3 +167,17 @@ OmniMedVQA encountered a transport failure. The retry preserved completed blocks
 | PMC-VQA | images.zip | 18945102275 | cc9f909d6804d0b58111ec8aa7c7b564eece237f24fdcb701916c47beec8285e |
 | PMC-VQA | test_clean.csv | 418686 | 8523073108666b8f5231c3d40004a7b74a57381ea54ec9a3019edf1b33eab8f7 |
 | OmniMedVQA | OmniMedVQA.zip | 10698178715 | 12245e0f99afbc7d6f70e4ca3c2e5a7979a01816cd8159ae34539f4aa76adee0 |
+
+## TASK-028 standalone specialty inputs
+
+Registered 2026-12-24T17:20:52Z under /225045038/Dataset/specialty_benchmarks. [Staging receipt](../REPORTS/TASK-028_staging.md). These are evaluation-only projections. The source objects, separate model inputs and restricted reference records remain on the server.
+
+| Benchmark | Source | Revision | Verified image or Parquet bytes |
+| --- | --- | --- | --- |
+| [RFMiD](https://www.mdpi.com/2306-5729/6/2/14) | [ctmedtech/RFMID](https://huggingface.co/datasets/ctmedtech/RFMID/tree/16ee0cf528e9cb6ec38a6d7b1f3e4580172bc1da) | 16ee0cf528e9cb6ec38a6d7b1f3e4580172bc1da | 1,742,379,195 |
+| [BUSI](https://pubmed.ncbi.nlm.nih.gov/31867417/) | [theshoaibme/panorgan-busi-breast-ultrasound](https://huggingface.co/datasets/theshoaibme/panorgan-busi-breast-ultrasound/tree/9e9f53547548f9b127a56b2c746af408c62caf1b) | 9e9f53547548f9b127a56b2c746af408c62caf1b | 265,595,029 |
+| [PathVQA](https://arxiv.org/abs/2003.10286) | [flaviagiammarino/path-vqa](https://huggingface.co/datasets/flaviagiammarino/path-vqa/tree/1685832883334b5bb5beaf4e4b333fdeecaa4ad9) | 1685832883334b5bb5beaf4e4b333fdeecaa4ad9 | 156,396,827 |
+
+RFMiD has 640 test photographs, 45 binary findings and the Disease_Risk field. The training-only rule selected 24 finding names before test acquisition. BUSI has 780 raw entries after excluding 798 masks, with 779 RGB images in 611 duplicate-aware resampling groups. One identical pair carries opposite benign and malignant labels. PathVQA retains the original 6,719 questions and 858 images. Eight archived controls were checked byte for byte.
+
+Staging seal SHA-256 1fcfca4665442964220c8097a6c9cad153d71548cc0aa3dc33d2d4cacfbd83b8. RFMiD training vocabulary SHA-256 2a0268f5e8baa894c0d4c3eac3ea7001aa882fbb3e78a765de1c229227f3f215. The per-file image and reference manifests are committed by the seal. The historical TASK-024 evaluation is superseded.
