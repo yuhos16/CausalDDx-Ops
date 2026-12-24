@@ -431,3 +431,7 @@ One-second telemetry is time weighted. We use the independent ten-second series 
 ## q9_v2_direct_g030 step=3 elapsed=0.083h · 2026-12-24T02:00:53Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.38%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,420 tokens. Mean update time was 27.36 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-025_details.md).
+
+## q9_v2_direct_g030 step=83 elapsed=0.561h · 2026-12-24T02:29:37Z
+
+Verified 83 optimizer updates and 21,248 sampled responses. Mean training accuracy was 78.54%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,263,054 tokens. Mean update time was 21.70 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-025_details.md).
