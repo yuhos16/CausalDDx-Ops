@@ -1160,3 +1160,26 @@ Across 32,408 MedGemma policy and image combinations, the top option differed fr
 ## Audit GPU utilization across the recorded windows · 2026-12-24T22:50:23Z
 
 From 2026-12-24T08:31:54.067Z through 2026-12-24T22:50:24.760Z the seven devices averaged 42.16–81.37% utilization per card. The supervisor, sampler and preemptible guard have PIDs 400431, 1903 and 3131. Guard mode at the last poll was keepalive. No optimizer step is inferred from telemetry. [Details](TASK-026_details.md).
+
+## Verify 96 clinical rows and both 16-policy signature suites · 2026-12-24T22:51:03Z
+
+The four completed arms under the fixed in-domain design account for 2,400 optimizer updates and 614,400 sampled training responses. Of 162,049 paired interventions, 0 came from Derm1M. The four training streams retained the same seed and 19,200 prompts each. This study does not estimate variability across training seeds.
+
+These comparisons use the same prompt occurrences across policies. The earlier and current policies also differ in their curriculum, intact-image term, clipping, margins, prefix rules or binding weights. The training decomposition separates the arithmetic effect of dropping earlier Derm1M scores from the remaining change on in-domain pairs. It does not isolate a domain effect on downstream performance.
+
+Each step-600 checkpoint passed an additional CPU verification against its registered snapshot after training. The complete FP32 masters, AdamW partitions and rank RNG states remain available. No extension or test-based model choice was made.
+
+| Policy | Pairs | Derm1M pairs | Adapter SHA-256 | Step-600 snapshot SHA-256 |
+| --- | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | 39072 | 0 | e5f6a8b659b8325bc11683ad38ab10ed2cb992e1d8b39e44afb1f1f7d455cac8 | 2ad97899998b44439fd5441fcfa14cc192312f262616744a30e8a2fa250adc8c |
+| mg4_anchor_hybrid_g040 | 38678 | 0 | 6c6b4b3bba19f37dfef39fa7b170d4c92d80375c28e4110fba722f78bd2c8fe5 | 1eb0593bf12f14407ff041437ac43a24af6ac223c955402803d7dd9fadea68d2 |
+| q9_anchor_direct_g045 | 42203 | 0 | 279abcfe4821d08b5616c2c1730b2065a471b11ea203602c530920adb222ca63 | c052dbab57d0317b1decf4a7be03674fbff039b4e0fd26ffdd6f07f57ec048ed |
+| q9_anchor_hybrid_g045 | 42096 | 0 | e85718a41c425ffe535874444a59f0a282e9dfae39cb73385ce54ce953ba8be5 | ef3f7883caee2b458c6d77dceb89553bad69ae0abe031d559c82cd1ec1001e78 |
+
+Queue verification covered twenty archived training snapshots and the 5,120 responses that followed them. The clinical audit covers 313,208 first answers in 224 shards, 96 new rows and 14 matched contrasts. The reciprocal analysis covers 24 cells, 9,480 slots and 192 shards. The separate signature audit covers 85,952 first answers to leading questions and 64,816 risk records across 16 policies. The independent calculation checked 5,163 estimates. See the canonical scorecard and the C1 and C2 tables above.
+
+The two additional MedGemma decoder passes covered 32,408 requests each with 1,458 independently checked estimates. The primary risk comparisons use the original BF16 scores. Across the two modes, we reused 288 previously sealed files and added 96 new files. Primary C1 and C2 reused 576 files with 192 new ones. All 204 control-panel estimates and interval sets agreed with the signed archive.
+
+The separately sealed development fold covers 22,080 first answers, including 7,360 new ones, and 216 estimates and intervals. It did not change any configuration, training path or clinical ledger row.
+
+FEEDBACK-036 superseded TASK-024 with TASK-028. The paid API remains closed. Prior ledger entries, frozen reports, the writing guidelines and the released paper were preserved.
