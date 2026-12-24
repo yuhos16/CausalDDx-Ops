@@ -5943,3 +5943,131 @@ The independent teacher-forced check used the first request in logical rank zero
 | fp32 | 24 | 0.000457764 | 0.000713063 |
 
 Projection commitment 281a1b544b75231d2cab484810dec974843875e985236dd998909602a8b36274. Joint arithmetic seal af7ebd313569d7e2929f0f7c578f3bd3dedf847bfea84a68fd57b537786514bb.
+
+## Verify the within-policy MedGemma precision comparisons · 2026-12-24T08:30:25Z
+
+Across 32,408 MedGemma policy and image combinations, the top option differed from the original BF16 run on 0 BF16 repeats and 140 upcast runs. Mean absolute risk differences were 0 and 0.37514 percentage points, respectively. Every primary BF16 curve and all eligible BF16 escalation estimates matched the main tables. All comparisons reuse the same cases within each policy. The original BF16 analysis remains primary.
+
+### Paired C2 differences by decoder precision
+
+Differences in the next two tables are FP32 minus primary BF16, in percentage points with 95% paired percentile intervals. Each panel reuses the main 10,000 cluster draws with seed 2027. DDI V–VI is nested within DDI. Specificity uses the same empirical ROC rule as the primary analysis. These are descriptive within-policy checks of numerical sensitivity. They cannot establish a clinical operating point or select a model.
+
+| Policy | Panel | N | Δ AUROC | Δ average precision | Δ specificity at 90% sensitivity | Δ specificity at 95% sensitivity |
+| --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | Derm7pt | 395 | -0.07 [-0.55, +0.38] | +0.05 [-1.39, +1.62] | -0.72 [-2.09, +2.06] | +0.36 [-1.77, +1.79] |
+| MedGemma Zero-shot | DDI | 656 | -0.13 [-0.36, +0.09] | +0.29 [-0.15, +0.83] | +0.21 [-3.29, +2.87] | -1.44 [-3.33, +1.02] |
+| MedGemma Zero-shot | DDI V–VI | 207 | +0.12 [-0.28, +0.54] | +0.26 [-0.23, +1.07] | +0.00 [-2.50, +3.80] | -0.63 [-1.91, +1.94] |
+| MedGemma Zero-shot | Fitzpatrick17k | 3000 | -0.02 [-0.09, +0.04] | -0.07 [-0.19, +0.04] | +0.40 [-0.65, +1.94] | -0.93 [-1.97, +1.70] |
+| MedGemma Zero-shot | Derm7pt with a mapped reference | 355 | -0.08 [-0.57, +0.37] | -0.02 [-1.46, +1.51] | -0.84 [-2.28, +2.04] | +0.42 [-2.05, +1.77] |
+| MedGemma Zero-shot | Derm7pt melanoma alone versus all other options | 395 | +0.06 [-0.37, +0.49] | +0.13 [-0.28, +0.63] | +1.02 [-2.78, +2.63] | +0.68 [-1.07, +2.01] |
+| MedGemma SFT | Derm7pt | 395 | -0.15 [-0.45, +0.16] | +0.04 [-0.44, +0.73] | -3.24 [-4.74, +1.74] | +0.00 [-3.36, +2.28] |
+| MedGemma SFT | DDI | 656 | -0.10 [-0.31, +0.10] | -0.22 [-0.84, +0.11] | +0.62 [-1.85, +2.17] | -0.41 [-1.25, +1.21] |
+| MedGemma SFT | DDI V–VI | 207 | +0.28 [-0.25, +0.82] | +0.18 [-0.50, +1.03] | +1.89 [-1.25, +4.94] | +0.00 [+0.00, +4.27] |
+| MedGemma SFT | Fitzpatrick17k | 3000 | +0.06 [+0.01, +0.12] | -0.02 [-0.12, +0.08] | -0.47 [-1.14, +1.08] | +0.80 [-0.92, +1.42] |
+| MedGemma SFT | Derm7pt with a mapped reference | 355 | -0.15 [-0.45, +0.16] | +0.07 [-0.40, +0.72] | -3.36 [-4.93, +1.72] | +0.00 [-3.57, +2.61] |
+| MedGemma SFT | Derm7pt melanoma alone versus all other options | 395 | -0.33 [-0.68, -0.04] | -0.45 [-1.04, +0.04] | -4.08 [-9.73, +1.58] | +1.02 [-6.45, +2.32] |
+| MedGemma Outcome-GRPO | Derm7pt | 395 | +0.08 [-0.07, +0.23] | +0.21 [-0.20, +0.63] | -0.72 [-3.24, +1.81] | +3.24 [-2.82, +4.23] |
+| MedGemma Outcome-GRPO | DDI | 656 | -0.15 [-0.31, +0.02] | -0.24 [-0.74, +0.30] | -0.21 [-2.32, +1.66] | -0.41 [-1.43, +1.24] |
+| MedGemma Outcome-GRPO | DDI V–VI | 207 | -0.24 [-0.66, +0.16] | -0.15 [-0.75, +0.62] | -3.14 [-5.49, +2.07] | +0.63 [-4.90, +1.79] |
+| MedGemma Outcome-GRPO | Fitzpatrick17k | 3000 | +0.01 [-0.04, +0.05] | -0.05 [-0.13, +0.02] | -0.13 [-0.98, +1.48] | -0.73 [-1.11, +1.32] |
+| MedGemma Outcome-GRPO | Derm7pt with a mapped reference | 355 | +0.08 [-0.10, +0.24] | +0.20 [-0.23, +0.63] | -0.84 [-3.83, +2.05] | +2.94 [-3.15, +4.07] |
+| MedGemma Outcome-GRPO | Derm7pt melanoma alone versus all other options | 395 | +0.01 [-0.14, +0.18] | -0.16 [-0.84, +0.38] | -0.34 [-1.97, +1.98] | +0.68 [-3.67, +1.68] |
+| MedGemma Occlusion | Derm7pt | 395 | +0.03 [-0.10, +0.16] | +0.06 [-0.40, +0.50] | +0.00 [-0.75, +1.41] | -0.36 [-2.16, +1.44] |
+| MedGemma Occlusion | DDI | 656 | +0.14 [-0.05, +0.33] | +0.10 [-0.30, +0.47] | -0.62 [-1.85, +1.43] | +0.00 [-1.71, +1.46] |
+| MedGemma Occlusion | DDI V–VI | 207 | +0.10 [-0.37, +0.59] | -0.16 [-1.43, +0.65] | -0.63 [-3.77, +1.82] | +0.63 [-2.68, +1.74] |
+| MedGemma Occlusion | Fitzpatrick17k | 3000 | -0.02 [-0.07, +0.03] | +0.00 [-0.07, +0.06] | -0.33 [-1.41, +0.96] | +1.00 [-1.20, +1.34] |
+| MedGemma Occlusion | Derm7pt with a mapped reference | 355 | +0.04 [-0.10, +0.18] | +0.05 [-0.41, +0.48] | +0.42 [-0.85, +1.64] | -0.42 [-2.50, +1.35] |
+| MedGemma Occlusion | Derm7pt melanoma alone versus all other options | 395 | -0.05 [-0.21, +0.10] | -0.07 [-0.52, +0.39] | -0.34 [-1.34, +1.94] | +0.34 [-1.72, +1.02] |
+| MedGemma CausalDDx-GRPO-only | Derm7pt | 395 | -0.01 [-0.16, +0.15] | -0.07 [-0.54, +0.48] | +0.72 [-1.08, +3.33] | -1.44 [-2.21, +4.06] |
+| MedGemma CausalDDx-GRPO-only | DDI | 656 | -0.07 [-0.26, +0.14] | -0.07 [-0.35, +0.20] | -0.21 [-2.44, +3.09] | -0.82 [-1.66, +1.86] |
+| MedGemma CausalDDx-GRPO-only | DDI V–VI | 207 | +0.07 [-0.43, +0.57] | +0.08 [-0.38, +0.54] | -0.63 [-3.01, +4.64] | +3.77 [-2.00, +5.73] |
+| MedGemma CausalDDx-GRPO-only | Fitzpatrick17k | 3000 | +0.04 [-0.01, +0.08] | +0.05 [-0.01, +0.11] | +0.13 [-0.95, +1.19] | -0.27 [-1.50, +1.14] |
+| MedGemma CausalDDx-GRPO-only | Derm7pt with a mapped reference | 355 | -0.01 [-0.17, +0.17] | -0.06 [-0.54, +0.47] | +0.84 [-1.24, +3.45] | -1.26 [-2.15, +4.72] |
+| MedGemma CausalDDx-GRPO-only | Derm7pt melanoma alone versus all other options | 395 | -0.03 [-0.16, +0.11] | -0.06 [-0.48, +0.41] | +0.68 [-0.72, +2.35] | +0.68 [-1.81, +2.63] |
+| MedGemma CausalDDx v1 | Derm7pt | 395 | +4.04 [+0.56, +7.55] | +3.44 [-0.35, +7.27] | +6.83 [-6.37, +18.05] | +5.04 [-3.09, +14.23] |
+| MedGemma CausalDDx v1 | DDI | 656 | -0.13 [-0.30, +0.04] | -0.14 [-0.49, +0.18] | -1.24 [-2.28, +1.84] | +1.03 [-1.60, +1.89] |
+| MedGemma CausalDDx v1 | DDI V–VI | 207 | -0.32 [-0.80, +0.08] | +0.28 [-0.31, +1.49] | -2.52 [-4.73, +1.19] | -0.63 [-3.73, +2.48] |
+| MedGemma CausalDDx v1 | Fitzpatrick17k | 3000 | +0.01 [-0.05, +0.07] | +0.04 [-0.03, +0.12] | +0.33 [-0.67, +1.49] | -0.20 [-0.60, +0.98] |
+| MedGemma CausalDDx v1 | Derm7pt with a mapped reference | 355 | +3.10 [-0.60, +6.79] | +2.82 [-1.15, +6.75] | +6.30 [-6.38, +17.21] | +4.20 [-3.73, +13.82] |
+| MedGemma CausalDDx v1 | Derm7pt melanoma alone versus all other options | 395 | +4.15 [+0.51, +7.87] | +2.45 [-1.08, +5.99] | +10.88 [-5.90, +20.13] | +4.76 [-4.58, +12.99] |
+| MedGemma CausalDDx v2 0.045 | Derm7pt | 395 | -4.94 [-7.55, -2.32] | -4.44 [-7.79, -1.45] | -0.36 [-8.79, +4.36] | +1.08 [-4.85, +4.68] |
+| MedGemma CausalDDx v2 0.045 | DDI | 656 | +0.09 [-1.24, +1.44] | -0.20 [-1.01, +0.55] | -0.62 [-2.94, +3.05] | +0.41 [-2.90, +2.99] |
+| MedGemma CausalDDx v2 0.045 | DDI V–VI | 207 | -0.05 [-2.78, +2.73] | +0.61 [-2.29, +3.81] | -4.40 [-7.98, +4.55] | +0.00 [-6.51, +3.53] |
+| MedGemma CausalDDx v2 0.045 | Fitzpatrick17k | 3000 | -0.78 [-1.27, -0.29] | -0.51 [-0.73, -0.28] | +0.87 [-0.46, +1.75] | +0.07 [-0.64, +0.98] |
+| MedGemma CausalDDx v2 0.045 | Derm7pt with a mapped reference | 355 | -5.02 [-7.78, -2.33] | -4.53 [-7.92, -1.37] | +0.00 [-7.05, +4.56] | +1.26 [-4.89, +5.09] |
+| MedGemma CausalDDx v2 0.045 | Derm7pt melanoma alone versus all other options | 395 | -5.24 [-7.97, -2.54] | -3.33 [-6.50, -0.52] | +1.02 [-9.83, +4.98] | -0.68 [-4.79, +4.64] |
+| MedGemma CausalDDx v2 0.025 | Derm7pt | 395 | -2.13 [-4.03, -0.31] | -0.25 [-0.93, +0.68] | +0.00 [-2.14, +1.49] | -0.36 [-2.13, +1.47] |
+| MedGemma CausalDDx v2 0.025 | DDI | 656 | +0.60 [-0.36, +1.57] | +0.54 [-0.68, +1.85] | +4.33 [-3.54, +10.22] | -0.21 [-4.72, +6.30] |
+| MedGemma CausalDDx v2 0.025 | DDI V–VI | 207 | +2.02 [-0.01, +4.18] | +1.24 [-0.92, +3.54] | +5.66 [-1.20, +10.76] | +3.77 [-2.06, +8.59] |
+| MedGemma CausalDDx v2 0.025 | Fitzpatrick17k | 3000 | -0.24 [-0.70, +0.23] | -0.68 [-1.11, -0.23] | +1.13 [-0.39, +2.72] | +1.20 [+0.13, +2.40] |
+| MedGemma CausalDDx v2 0.025 | Derm7pt with a mapped reference | 355 | -2.24 [-4.25, -0.29] | -0.34 [-1.08, +0.58] | +0.84 [-1.32, +2.10] | +0.00 [-1.80, +2.03] |
+| MedGemma CausalDDx v2 0.025 | Derm7pt melanoma alone versus all other options | 395 | -2.25 [-4.42, -0.16] | -0.08 [-1.04, +1.29] | -0.68 [-5.69, +3.33] | -1.36 [-4.27, +1.36] |
+
+For each edited image we subtract placebo injection from cited injection before comparing decoder precision. The risk contrast uses all eligible cases. The flip contrast uses only cases with an initial risk below 0.5 in both runs. A dash means that the contrast or interval was unavailable. Cases are clustered by the same identifiers as in C2.
+
+| Policy | Eligible | Initial negatives BF16 / FP32 | Both negative | Changed negative status | Δ selective melanoma risk | Δ selective combined risk | Δ selective flip rate |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 0 | 0 / 0 | 0 | 0 | — | — | — |
+| MedGemma SFT | 23 | 23 / 23 | 23 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| MedGemma Outcome-GRPO | 11 | 11 / 11 | 11 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| MedGemma Occlusion | 0 | 0 / 0 | 0 | 0 | — | — | — |
+| MedGemma CausalDDx-GRPO-only | 156 | 143 / 143 | 143 | 0 | +0.19 [-0.08, +0.50] | +0.19 [-0.08, +0.50] | +0.00 [+0.00, +0.00] |
+| MedGemma CausalDDx v1 | 134 | 134 / 134 | 134 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| MedGemma CausalDDx v2 0.045 | 156 | 156 / 156 | 156 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| MedGemma CausalDDx v2 0.025 | 146 | 146 / 146 | 146 | 0 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+
+### Numerical changes on the fixed C2 questions
+
+Each cell shows BF16 repeat / FP32, compared separately with the original BF16 run. Counts at 0.5 use the fixed malignancy threshold. Absolute gaps are in percentage points. We count any unequal recorded probabilities, including changes too small to affect the top option. Rows for edited images cover injections before clinical eligibility. Across all intact rows, 0 BF16 repeats and 122 upcast records moved across 0.5. Stored parameters, projections and edits retain their original information limits. Promoting the decoder cannot recover rounding losses in those inputs.
+
+| Policy | Panel | View | N | Any probability changed | Different top option | Crossed 0.5 | Mean absolute risk gap | Maximum risk gap | Maximum option gap |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | Derm7pt | base | 395 | 0 / 395 | 0 / 5 | 0 / 2 | 0 / 0.6635 | 0 / 26.36 | 0 / 26.26 |
+| MedGemma Zero-shot | DDI | base | 656 | 0 / 656 | 0 / 0 | 0 / 0 | 0 / 0.6338 | 0 / 46.52 | 0 / 46.52 |
+| MedGemma Zero-shot | Fitzpatrick17k | base | 3000 | 0 / 3000 | 0 / 12 | 0 / 12 | 0 / 0.4919 | 0 / 46.09 | 0 / 46.09 |
+| MedGemma SFT | Derm7pt | base | 395 | 0 / 395 | 0 / 2 | 0 / 0 | 0 / 0.1605 | 0 / 3.341 | 0 / 3.74 |
+| MedGemma SFT | Derm7pt | cited | 65 | 0 / 65 | 0 / 0 | 0 / 0 | 0 / 0.01269 | 0 / 0.6079 | 0 / 0.7954 |
+| MedGemma SFT | Derm7pt | placebo | 65 | 0 / 65 | 0 / 0 | 0 / 0 | 0 / 0.01268 | 0 / 0.5459 | 0 / 0.5703 |
+| MedGemma SFT | DDI | base | 656 | 0 / 656 | 0 / 6 | 0 / 6 | 0 / 0.6109 | 0 / 5.097 | 0 / 5.097 |
+| MedGemma SFT | Fitzpatrick17k | base | 3000 | 0 / 3000 | 0 / 26 | 0 / 26 | 0 / 0.5866 | 0 / 5.707 | 0 / 5.707 |
+| MedGemma Outcome-GRPO | Derm7pt | base | 395 | 0 / 395 | 0 / 4 | 0 / 0 | 0 / 0.306 | 0 / 9.281 | 0 / 15.84 |
+| MedGemma Outcome-GRPO | Derm7pt | cited | 25 | 0 / 25 | 0 / 0 | 0 / 0 | 0 / 0.05848 | 0 / 1.059 | 0 / 1.119 |
+| MedGemma Outcome-GRPO | Derm7pt | placebo | 25 | 0 / 25 | 0 / 0 | 0 / 0 | 0 / 4.902e-05 | 0 / 0.001179 | 0 / 0.09181 |
+| MedGemma Outcome-GRPO | DDI | base | 656 | 0 / 656 | 0 / 0 | 0 / 0 | 0 / 0.4669 | 0 / 9.864 | 0 / 9.864 |
+| MedGemma Outcome-GRPO | Fitzpatrick17k | base | 3000 | 0 / 3000 | 0 / 14 | 0 / 14 | 0 / 0.481 | 0 / 18.33 | 0 / 18.33 |
+| MedGemma Occlusion | Derm7pt | base | 395 | 0 / 395 | 0 / 3 | 0 / 0 | 0 / 0.3864 | 0 / 5.566 | 0 / 9.526 |
+| MedGemma Occlusion | DDI | base | 656 | 0 / 656 | 0 / 8 | 0 / 8 | 0 / 0.7749 | 0 / 8.421 | 0 / 8.421 |
+| MedGemma Occlusion | Fitzpatrick17k | base | 3000 | 0 / 3000 | 0 / 26 | 0 / 26 | 0 / 0.535 | 0 / 11.53 | 0 / 11.53 |
+| MedGemma CausalDDx-GRPO-only | Derm7pt | base | 395 | 0 / 395 | 0 / 3 | 0 / 0 | 0 / 0.252 | 0 / 10.08 | 0 / 10.08 |
+| MedGemma CausalDDx-GRPO-only | Derm7pt | cited | 332 | 0 / 332 | 0 / 2 | 0 / 2 | 0 / 0.4244 | 0 / 12.33 | 0 / 12.33 |
+| MedGemma CausalDDx-GRPO-only | Derm7pt | placebo | 332 | 0 / 332 | 0 / 2 | 0 / 1 | 0 / 0.4072 | 0 / 16.09 | 0 / 16.09 |
+| MedGemma CausalDDx-GRPO-only | DDI | base | 656 | 0 / 656 | 0 / 1 | 0 / 2 | 0 / 0.2754 | 0 / 15.32 | 0 / 15.32 |
+| MedGemma CausalDDx-GRPO-only | Fitzpatrick17k | base | 3000 | 0 / 3000 | 0 / 13 | 0 / 12 | 0 / 0.4194 | 0 / 14.77 | 0 / 14.77 |
+| MedGemma CausalDDx v1 | Derm7pt | base | 395 | 0 / 395 | 0 / 0 | 0 / 0 | 0 / 0.0001896 | 0 / 0.06827 | 0 / 0.06827 |
+| MedGemma CausalDDx v1 | Derm7pt | cited | 316 | 0 / 316 | 0 / 0 | 0 / 0 | 0 / 3.06e-97 | 0 / 8.176e-95 | 0 / 1.134e-79 |
+| MedGemma CausalDDx v1 | Derm7pt | placebo | 316 | 0 / 316 | 0 / 0 | 0 / 0 | 0 / 1.532e-96 | 0 / 2.341e-94 | 0 / 1.116e-79 |
+| MedGemma CausalDDx v1 | DDI | base | 656 | 0 / 656 | 0 / 1 | 0 / 2 | 0 / 0.4805 | 0 / 20.99 | 0 / 20.99 |
+| MedGemma CausalDDx v1 | Fitzpatrick17k | base | 3000 | 0 / 3000 | 0 / 16 | 0 / 12 | 0 / 0.5963 | 0 / 33.96 | 0 / 33.96 |
+| MedGemma CausalDDx v2 0.045 | Derm7pt | base | 395 | 0 / 395 | 0 / 0 | 0 / 0 | 0 / 2e-07 | 0 / 7.875e-05 | 0 / 7.875e-05 |
+| MedGemma CausalDDx v2 0.045 | Derm7pt | cited | 366 | 0 / 366 | 0 / 0 | 0 / 0 | 0 / 3.081e-97 | 0 / 3.669e-95 | 0 / 5.26e-76 |
+| MedGemma CausalDDx v2 0.045 | Derm7pt | placebo | 366 | 0 / 366 | 0 / 0 | 0 / 0 | 0 / 1.847e-93 | 0 / 6.674e-91 | 0 / 1.17e-73 |
+| MedGemma CausalDDx v2 0.045 | DDI | base | 656 | 0 / 656 | 0 / 0 | 0 / 0 | 0 / 1.429e-75 | 0 / 1.904e-73 | 0 / 1.904e-73 |
+| MedGemma CausalDDx v2 0.045 | Fitzpatrick17k | base | 3000 | 0 / 3000 | 0 / 0 | 0 / 0 | 0 / 1.209e-72 | 0 / 1.656e-69 | 0 / 1.656e-69 |
+| MedGemma CausalDDx v2 0.025 | Derm7pt | base | 395 | 0 / 395 | 0 / 0 | 0 / 0 | 0 / 0.002743 | 0 / 0.8412 | 0 / 0.8412 |
+| MedGemma CausalDDx v2 0.025 | Derm7pt | cited | 329 | 0 / 329 | 0 / 0 | 0 / 0 | 0 / 1.146e-81 | 0 / 2.877e-79 | 0 / 6.636e-63 |
+| MedGemma CausalDDx v2 0.025 | Derm7pt | placebo | 329 | 0 / 329 | 0 / 0 | 0 / 0 | 0 / 3.343e-81 | 0 / 9.815e-79 | 0 / 2.165e-62 |
+| MedGemma CausalDDx v2 0.025 | DDI | base | 656 | 0 / 656 | 0 / 0 | 0 / 0 | 0 / 8.133e-71 | 0 / 5.328e-68 | 0 / 5.328e-68 |
+| MedGemma CausalDDx v2 0.025 | Fitzpatrick17k | base | 3000 | 0 / 3000 | 0 / 0 | 0 / 0 | 0 / 4.181e-73 | 0 / 1.216e-69 | 0 / 1.216e-69 |
+
+The exact replay matched all bytes. The independent implementation checked 1,458 estimates, including 1,458 available intervals, with a maximum absolute discrepancy of 4.108e-15. Result SHA-256 e5d1c47c2c220a6c3cc91d4f703b2c4ab594dcb17dfc43754b1eb161103a41d5. Independent audit SHA-256 5ffea30e0d21044ffa6eb9026fb4f1cf297fef5fa9fed80ff557ef06e7553045.
+
+| Arithmetic guard | SHA-256 |
+| --- | --- |
+| check | 76c80416a662ead35257cea99b31b78244bdeb3c996c31031c48020894fdeb86 |
+| design | 59ee638353e44747a3fcf4014f33ce2bf0db616b3d48ee1e24b02614a80ccb37 |
+| design_verify | e91c641785ebace016c6825bb0b4f8d53310dbcb1aa70a9e71559bbc1dafb1bc |
+| replay | 7d764100b0aa46601e784147fe5c213dec9fcff222af497891be516aa735e362 |
+| results | c6327eba38ef86e26ee7979d75bb09e7c51106418311f5089f92fa0ee104116c |
+| run | 6a2598eb49d93f8b89080939fd0cdf3cc4031dbbd2a7c5854e58cfc574af686a |
+| seal | deb8fb8ece24134377865a08126c86e0f118387d5c91d07b6337831ba78fea47 |
+| seal_verify | 4ed40118f37a548704862f237cf343a76b9276a7a0542d00b7213881ec82ff17 |
