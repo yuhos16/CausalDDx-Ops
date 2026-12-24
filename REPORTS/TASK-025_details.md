@@ -6071,3 +6071,21 @@ The exact replay matched all bytes. The independent implementation checked 1,458
 | run | 6a2598eb49d93f8b89080939fd0cdf3cc4031dbbd2a7c5854e58cfc574af686a |
 | seal | deb8fb8ece24134377865a08126c86e0f118387d5c91d07b6337831ba78fea47 |
 | seal_verify | 4ed40118f37a548704862f237cf343a76b9276a7a0542d00b7213881ec82ff17 |
+
+## Audit GPU utilization across the recorded windows · 2026-12-24T08:30:44Z
+
+From 2026-12-23T09:39:51.381Z through 2026-12-24T08:30:46.027Z the seven devices averaged 33.04–85.22% utilization per card. The supervisor, sampler and preemptible guard have PIDs 387501, 1903 and 3131. Guard mode at the last poll was keepalive. No optimizer step is inferred from telemetry.
+
+One-second telemetry is time weighted. We use the independent ten-second series only inside gaps above three seconds and omit intervals above thirty seconds. Hardware counters include startup, transitions, separate training-input parity checks and any idle numerical checks. They do not measure training throughput. The raw streams include 2 utilization readings outside 0 to 100%. The summary excludes these samples, retaining the normal interval rule and leaving the source logs intact.
+
+| Window | GPU | Mean % | 10 s stream % | Observed s | Longest below 70% in s | Gaps over 30 s | Memory % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Current node | 0 | 34.157 | 34.195 | 82254.65 | 480.52 | 0 | 78.862 |
+| Current node | 1 | 33.04 | 33.175 | 82254.65 | 435.49 | 0 | 76.806 |
+| Current node | 2 | 55.517 | 56.109 | 82254.65 | 417.37 | 0 | 76.694 |
+| Current node | 3 | 84.014 | 84.012 | 82254.65 | 439.38 | 0 | 72.774 |
+| Current node | 4 | 84.341 | 84.362 | 82254.65 | 440.38 | 0 | 72.142 |
+| Current node | 5 | 85.224 | 85.232 | 82254.65 | 390.49 | 0 | 72.891 |
+| Current node | 6 | 84.423 | 84.438 | 82254.65 | 436.38 | 0 | 71.831 |
+
+Summary SHA-256 f484f7001b9da0c18a88ae464d4e05650868e0eef4ca6e89f8d5a7187d861a4a.
