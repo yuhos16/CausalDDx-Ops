@@ -2756,3 +2756,20 @@ We queued TASK-026 behind the complete TASK-025 evaluation. The current Qwen run
 The next study retains the full training prompt stream. Its counterfactual loss will use only Derm7pt, SkinCon and IU-Xray with a 0.30 margin and 1.00 cap. Joint tokenization and the existing stability limits apply to all four new runs. The pinned signature controls will be reused after verifying the TASK-025 seal.
 
 Derm1M's share of squared placebo drift describes the training signal. The cross-study comparison also changes the margin and in some contrasts the prefix or weight. It cannot isolate the causal effect of domain inclusion on clinical performance. The policies were specified after earlier test results were reported. We will disclose this history, include every prespecified run and make no test-based selection or configuration changes.
+
+## q9_v2_direct_g030 step=400 elapsed=2.479h · 2026-12-24T04:24:42Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 80.93%, with 6 invalid traces and 0 at the token limit. The ranks generated 6,126,657 tokens. Mean update time was 21.75 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. Adapter 7e49495989e3ff78d87fbe88b93589e72760d08adabf1f4c7bb1eb584ca925b0. Snapshot 60931c034b34c17e85fa49ee1c9f39c5c5d01ccde5a3e4309bfaf808edac5add across 17 files. Audit 4e3f486881d4ff0d2b0cce605d58c24c1d20d434b8c30959612357c20b9f5104. Signed rank receipts a78fd8db9d512a09998c7023576f815a88d7bf3e15c521eb8152de749e389fd1.
+
+The independent receipt calculation verified 166,108 directed observations, 21 repeated observations, 3,920 attenuated responses and 76,116 cited and placebo comparisons. Positive unscaled contrasts occurred on 65,794 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.199305, mean placebo minus cited log probability 1.877133, active fraction 0.355128, and mean squared placebo drift 0.313738. These are unweighted step means with zero for empty steps. The CPU replay exactly matched all five fields and the combined objective at every step. We verified 0 observation-conditioned and 76,116 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 0.0228502. The clipped Smooth L1 term uses a detached intact anchor. The loss scores only gold answer tokens.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 30137 |
+| Derm7pt | 21311 |
+| SkinCon | 18309 |
+| IU-Xray | 6359 |

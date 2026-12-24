@@ -455,3 +455,7 @@ Verified 357 optimizer updates and 91,392 sampled responses. Mean training accur
 ## Acknowledge FEEDBACK/032 and queue the in-domain study · 2026-12-24T04:09:23Z
 
 We queued TASK-026 behind the complete TASK-025 evaluation. The current Qwen run continues unchanged through update 600 and its seven panels. Both intervention suites, clinical pairs, C1, C2 and the secondary arithmetic check remain in the queue for this task. TASK-024 stays paused and the paid API stays closed. [Details](TASK-025_details.md).
+
+## q9_v2_direct_g030 step=400 elapsed=2.479h · 2026-12-24T04:24:42Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 80.93%, with 6 invalid traces and 0 at the token limit. The ranks generated 6,126,657 tokens. Mean update time was 21.75 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-025_details.md).
