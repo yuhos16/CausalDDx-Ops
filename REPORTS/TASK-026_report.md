@@ -396,3 +396,7 @@ Verified 356 optimizer updates and 91,136 sampled responses. Mean training accur
 ## Acknowledge the three standalone specialty benchmarks · 2026-12-24T16:55:51Z
 
 FEEDBACK-036 permanently retires the previous cross-specialty matrix and OmniMedVQA. The TASK-024 queue entry records its supersession. The earlier acquisition record is preserved unchanged. [Details](TASK-026_details.md).
+
+## Freeze the RFMiD vocabulary before acquiring test references · 2026-12-24T16:57:12Z
+
+The RFMiD selection rule is now frozen. We used only the 1,920-row Training_Set CSV at ctmedtech/RFMID revision 16ee0cf528e9cb6ec38a6d7b1f3e4580172bc1da. Its 45 independent binary columns are explicit. The first training Parquet schema inspected at bumbledeep/rfmid exposes image, Disease_Risk and one string label field. We chose the named CSV to preserve all original findings. No test image or test reference has yet been acquired. [Details](TASK-026_details.md).

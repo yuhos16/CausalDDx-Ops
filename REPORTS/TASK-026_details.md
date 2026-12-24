@@ -2921,3 +2921,11 @@ FEEDBACK-036 permanently retires the previous cross-specialty matrix and OmniMed
 We started anonymous CPU-only preparation for RFMiD, BUSI and PathVQA. Before reading RFMiD test references we will lock the finding list from the training split, requiring at least ten positives. BUSI masks are excluded before downloading. We will verify all eight PathVQA control archives and pin the two C1 samples before inference. Part B is held for FEEDBACK-037 and completion of both GPU studies.
 
 TASK-026 remains active on the seven cards through its full analysis. TASK-027 retains the next GPU slot. The paid API stays closed. There is no test-driven selection, retraining or change to the clinical ledger.
+
+## Freeze the RFMiD vocabulary before acquiring test references · 2026-12-24T16:57:12Z
+
+The RFMiD selection rule is now frozen. We used only the 1,920-row Training_Set CSV at ctmedtech/RFMID revision 16ee0cf528e9cb6ec38a6d7b1f3e4580172bc1da. Its 45 independent binary columns are explicit. The first training Parquet schema inspected at bumbledeep/rfmid exposes image, Disease_Risk and one string label field. We chose the named CSV to preserve all original findings. No test image or test reference has yet been acquired.
+
+Two independent parsers agreed on all 45 training counts. Exactly 24 fields have at least ten training positives. In source order these are DR, ARMD, MH, DN, MYA, BRVO, TSLN, ERM, LS, MS, CSR, ODC, CRVO, AH, ODP, ODE, AION, PT, RT, RS, CRS, EDN, RPEC, MHL. This commits to 15,360 finding questions if all 640 official test images pass verification. There will be no adjustment using test frequencies.
+
+Training CSV SHA-256 03f3d0afcbe6829eef111ceb73ee6fe1e1c1b18531f6a789502279bfda371878. Vocabulary and all training count receipts SHA-256 2a0268f5e8baa894c0d4c3eac3ea7001aa882fbb3e78a765de1c229227f3f215. TASK-028 remains CPU only. The seven GPUs remain on TASK-026.
