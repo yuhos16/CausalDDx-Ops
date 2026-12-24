@@ -2286,3 +2286,20 @@ Each backbone used eight training images per source from Derm7pt, IU-Xray and Sk
 We also scored scripted contexts longer than 128 shared tokens on eight Derm7pt training cases and eight Derm1M training images, with the second group receiving a binary prompt. Each pass exercised the unadapted MedGemma model, its earlier reference and both registered v2 policies before returning to the earlier reference. Repeated blocks matched exactly within each arithmetic mode. Both BF16 and FP32 preserved the requests, features and adapter order. Peak allocated memory was 26.61 GiB on the seven-option prompt and 19.14 GiB on the binary prompt. This check leaves the primary and secondary protocol unchanged.
 
 Six guard records 549c9cbc1ef0fbb72ed02f91dde1f6c79849d3490b9542f5726e4532fad4b44a. Probe summary cfdae253fb1a43e9485fdc634ba8dc00c7e5b620a70b861e6b2d38c08d5367ae. Additional training fixtures 79e2f07c171df9fcad0b6f619203c3baade9d4c71e00f7334ba177abdaec8ab2.
+
+## Check the paired prefix log probabilities using the training policy · 2026-12-24T01:50:31Z
+
+We passed the frozen paired inputs through the standard policy forward method to check every recorded answer log probability from the prefix experiment. All 9,144 log sums met the absolute tolerance of 0.000001 and relative tolerance of 0.00001. Of these, 9,144 matched exactly. Each training response contributes two contexts and three visual conditions. For every policy the feature tensor digest, answer pair identifiers and step-200 adapter agreed with the existing replay.
+
+| Policy | Assigned pairs | Log sums | Exact | Max absolute difference |
+| --- | ---: | ---: | ---: | ---: |
+| mg4_cfbind_g015_v2 | 243 | 1458 | 1458 | 0 |
+| mg4_cfbind_obs_g015_v3 | 243 | 1458 | 1458 | 0 |
+| mg4_v2_obs_g045 | 243 | 1458 | 1458 | 0 |
+| q9_cfbind_g045_v2 | 265 | 1590 | 1590 | 0 |
+| q9_cfbind_obs_g045_v3 | 265 | 1590 | 1590 | 0 |
+| q9_v2_direct_g045 | 265 | 1590 | 1590 | 0 |
+
+This checks two scoring paths with the same frozen model and batch layout. The earlier comparison against online training used a different batch layout and retains its recorded BF16 discrepancies. The forward check does not reproduce an optimizer update or measure clinical performance. The shared visual editor and label projection are outside the scope of this comparison.
+
+Six guarded receipts 07944f8160f03a6f4948ea6a0a156d38afa37167b2387e6bd56c31cef7ee4948. Standard policy 84707f9a65e9344862fafaf5147978d36a716aeb93aa29a29960f241df1edfac. Verification program e33ff70fe26c60b054928e4c491dc31226bf9213fc4dac1ee7e01726c7664159.

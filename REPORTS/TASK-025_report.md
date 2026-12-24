@@ -401,3 +401,7 @@ Three frozen step-200 policies per backbone scored the same paired edits within 
 ## Check parsed answer agreement and long contexts on training examples · 2026-12-24T01:48:06Z
 
 On the revised inference release, we compared two engine configurations without a loaded adapter. The initial and repeated measures each count matching full responses on 24 fixed training prompts. The repeated check also compares extracted binary answers, counting a match only if both outputs parse. The SFT column checks reloading the same adapter after switching policies in the initial run. All counts have denominator 24. [Details](TASK-025_details.md).
+
+## Check the paired prefix log probabilities using the training policy · 2026-12-24T01:50:31Z
+
+We passed the frozen paired inputs through the standard policy forward method to check every recorded answer log probability from the prefix experiment. All 9,144 log sums met the absolute tolerance of 0.000001 and relative tolerance of 0.00001. Of these, 9,144 matched exactly. Each training response contributes two contexts and three visual conditions. For every policy the feature tensor digest, answer pair identifiers and step-200 adapter agreed with the existing replay. [Details](TASK-025_details.md).
