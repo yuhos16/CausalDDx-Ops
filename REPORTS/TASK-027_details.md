@@ -86,3 +86,18 @@ Development design 2c92934f351e9f21864572ab41b7aef72b24cbd6aa130661aea81d08518fd
 ## Start mg4_ddx_anchor_p125_g025 · 2026-12-24T22:53:36Z
 
 The 70-hour guard registered mg4_ddx_anchor_p125_g025 at 2026-12-24T22:53:32.336363+00:00 with registered training source 2ace519e3baafec10ae1b9ead65ab99f0780e970. The launch revision is 2ace519e3baafec10ae1b9ead65ab99f0780e970. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.125, flip coefficient 0.0 and a binding coefficient of zero through 150, then 0.025 from 151 through 600. The intact NLL weight inside binding is 0.50. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d.
+
+## Fix a training-only comparison of the same label spans across adapters · 2026-12-24T22:54:42Z
+
+We will check how much the teacher-forced probability of the same diagnosis changes under a visual edit. We use the exact correct Derm7pt training responses with an assigned intervention from the earlier step-250, 251 and 400 queues. Eligibility also requires aligned first and final label spans. The previous study fixed these training examples before the new policies produced scores. We retain repeated responses but assign equal total weight to each distinct training prompt.
+
+| Training source | Assigned | Aligned | Projection receipt |
+| --- | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | 70 | 70 | 32de6e78836db40b1eeae89da2c84c3a6a81cfd19a5a0c4699d6a2ba2236b2fa |
+| mg4_anchor_hybrid_g040 | 71 | 71 | 9b99616e0018e7fc922e74b6c36f41196dcb395e0a7db180f7c6b1308aafba90 |
+| q9_anchor_direct_g045 | 88 | 88 | 9b53989897541197a13c2a784c50b04c2251d02e1c084e5773149c470a852107 |
+| q9_anchor_hybrid_g045 | 88 | 88 | b52c7657326a830689ce89b6f6729d573e4236653c4b22aeb4bf7be5606730f0 |
+
+For every source arm we compare its end of warmup and final weights with the current policies at their corresponding steps and the two fixed controls. Within a draw all adapters use the same token IDs, label boundaries and intact, cited and placebo features. The primary contrast is 100 × [P(label given placebo) − P(label given cited intervention)] in percentage points. We also compare the final answer, both sign strata, specific diagnoses, matching label tokenizations and equal response weighting. We will report the range after omitting each prompt in turn. This descriptive range is not a confidence interval.
+
+The subset conditions on correct earlier responses and may contain very few unique prompts. The older and current policies differ in curriculum, prefix and sometimes process weight. The comparison cannot identify the causal effect of one change. It makes no model choice or clinical claim. It uses only released devices after development inference finishes. The CPU identity replay recovered 141 responses from 10 distinct MedGemma prompts and 176 from 11 Qwen prompts. Twelve checks cover adapter restoration, input identity and aggregation. The executable sources are at 3d4f2d4a118fae7d88eebf889ea797afd0e41ee8 on analysis/task027-training-mentions. Plan 7c4561f6ef441616320317f50091ae9bc77ede0b3e043020fef7f41f09cc6f8b.
