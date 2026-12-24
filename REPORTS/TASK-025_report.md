@@ -515,3 +515,7 @@ Compare each full-domain policy with Outcome and S-Only Ont. Every contrast uses
 ## Bind eight policies to the first structured diagnosis responses · 2026-12-24T06:06:46Z
 
 The two new policies, ontology control and Outcome control share identical questions within each family. The frozen extraction covers 3,160 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-025_details.md).
+
+## Reconcile the four final training streams by domain and cited polarity · 2026-12-24T06:07:19Z
+
+At 600 matched updates the number of paired responses was 1.652× to 1.695× the corresponding v1 count. Derm1M provided 181,461 pairs over the four training runs. Of these, 0 cited an absent finding. The four streams reuse the same prompts. [Details](TASK-025_details.md).

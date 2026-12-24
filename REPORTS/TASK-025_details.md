@@ -3495,3 +3495,93 @@ The two new policies, ontology control and Outcome control share identical quest
 | --- | --- |
 | assignments.json | 6c6cf778d7322682e01fea37416b8905a4cae8c388ff5608e4ab4d068e5ea584 |
 | design.json | 8a90cff622a5f2f123a2773ab2be12517a76e3a6e9db400f9d15c0aaee644620 |
+
+## Reconcile the four final training streams by domain and cited polarity · 2026-12-24T06:07:19Z
+
+At 600 matched updates the number of paired responses was 1.652× to 1.695× the corresponding v1 count. Derm1M provided 181,461 pairs over the four training runs. Of these, 0 cited an absent finding. The four streams reuse the same prompts.
+
+Each comparison uses the same seed, step numbers and within-rank prompt order. The two policies can generate different responses. The counts retain the multiplicity used in the auxiliary loss. Sampling, coefficients, margins and support rules must be kept in mind when comparing outcomes. The signed prompt and claim streams were reconciled with the training audits. No evaluation data enter this analysis.
+
+| v2 | v1 | Paired occurrences | Paired responses | Ratio | Present erasures | Absent injections | Below margin and cap |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_obs_g045 | mg4_cfbind_obs_g015_v3 | 8,774 → 16,476 | 64,407 → 106,421 | 1.652× | 15,023 → 57,779 | 49,384 → 48,642 | 55,475 → 85,054 |
+| mg4_v2_hybrid_g025 | mg4_cfbind_obs_g015_v3 | 8,774 → 16,509 | 64,407 → 109,149 | 1.695× | 15,023 → 60,282 | 49,384 → 48,867 | 55,475 → 71,486 |
+| q9_v2_direct_g045 | q9_cfbind_g045_v2 | 9,127 → 17,000 | 68,795 → 115,075 | 1.673× | 17,602 → 63,323 | 51,193 → 51,752 | 14,654 → 33,370 |
+| q9_v2_direct_g030 | q9_cfbind_g045_v2 | 9,127 → 16,997 | 68,795 → 115,989 | 1.686× | 17,602 → 64,004 | 51,193 → 51,985 | 14,654 → 31,503 |
+
+### Training opportunities
+
+Each occurrence has eight completions. The unique column collapses repeated training prompt IDs. A prompt is covered when at least one completion has a usable pair. The correctness column is an in-training reward diagnostic. Step times use the training log, which includes different model and hardware configurations across experiments.
+
+| Policy | Paired occurrences | Paired unique prompts | Paired / correct responses | Correct / responses | Seconds / step |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_obs_g015_v3 | 8,774/19,200 (45.70%) | 6,804/16,731 (40.67%) | 64,407/117,130 (54.99%) | 117,130/153,600 (76.26%) | 19.44 |
+| mg4_v2_obs_g045 | 16,476/19,200 (85.81%) | 14,661/16,731 (87.63%) | 106,421/114,584 (92.88%) | 114,584/153,600 (74.60%) | 25.59 |
+| mg4_v2_hybrid_g025 | 16,509/19,200 (85.98%) | 14,641/16,731 (87.51%) | 109,149/115,770 (94.28%) | 115,770/153,600 (75.37%) | 25.42 |
+| q9_cfbind_g045_v2 | 9,127/19,200 (47.54%) | 6,959/16,731 (41.59%) | 68,795/124,569 (55.23%) | 124,569/153,600 (81.10%) | 15.18 |
+| q9_v2_direct_g045 | 17,000/19,200 (88.54%) | 14,754/16,731 (88.18%) | 115,075/124,938 (92.11%) | 124,938/153,600 (81.34%) | 21.88 |
+| q9_v2_direct_g030 | 16,997/19,200 (88.53%) | 14,754/16,731 (88.18%) | 115,989/125,624 (92.33%) | 125,624/153,600 (81.79%) | 21.78 |
+
+### Explicit observations in the training targets
+
+These counts refer to rendered target observations, including repeated views of a case. The signed training corpus includes no explicit absent Derm1M targets. Omission remains unknown. The reader still uses its frozen global parameters for this domain. Generated and aligned signs are audited separately from target observations.
+
+| Domain | Training prompts | Present targets | Absent targets |
+| --- | ---: | ---: | ---: |
+| Derm1M | 44,910 | 81,585 | 0 |
+| Derm7pt | 2,728 | 824 | 2,586 |
+| SkinCon | 7,872 | 2,595 | 5,277 |
+| IU-Xray | 841 | 125 | 716 |
+
+### Responses by domain
+
+Aligned mentions include repetitions across all responses. A correct response may contain both signs. Each correct response contributes once to the four mutually exclusive columns for no aligned observations, no permitted citation, no available placebo or a pair. The legacy Derm1M reader lacked a placebo vocabulary. Paired polarities refer to the single chosen citation.
+
+| Policy | Domain | Paired occurrences | Aligned present | Aligned absent | Correct with absent | Correct | No observations | No citation | No placebo | Pairs | Erasure | Injection | Below margin and cap |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_obs_g015_v3 | Derm1M | 0/9,600 (0.00%) | 145,915 | 0 | 0 | 52,722 | 0 | 0 | 52,722 | 0 | 0 | 0 | 0 |
+| mg4_cfbind_obs_g015_v3 | Derm7pt | 4,077/4,800 (84.94%) | 14,218 | 62,577 | 25,073 | 27,760 | 1 | 0 | 0 | 27,759 | 4,828 | 22,931 | 18,827 |
+| mg4_cfbind_obs_g015_v3 | SkinCon | 3,512/3,600 (97.56%) | 10,036 | 18,766 | 18,251 | 27,232 | 0 | 0 | 0 | 27,232 | 8,982 | 18,250 | 27,232 |
+| mg4_cfbind_obs_g015_v3 | IU-Xray | 1,185/1,200 (98.75%) | 1,274 | 8,326 | 8,203 | 9,416 | 0 | 0 | 0 | 9,416 | 1,213 | 8,203 | 9,416 |
+| mg4_v2_obs_g045 | Derm1M | 7,780/9,600 (81.04%) | 145,682 | 0 | 0 | 52,219 | 0 | 8,162 | 0 | 44,057 | 44,057 | 0 | 29,707 |
+| mg4_v2_obs_g045 | Derm7pt | 3,978/4,800 (82.88%) | 13,071 | 63,725 | 23,565 | 25,947 | 1 | 0 | 0 | 25,946 | 3,615 | 22,331 | 18,931 |
+| mg4_v2_obs_g045 | SkinCon | 3,532/3,600 (98.11%) | 10,111 | 18,691 | 18,109 | 27,025 | 0 | 0 | 0 | 27,025 | 8,916 | 18,109 | 27,023 |
+| mg4_v2_obs_g045 | IU-Xray | 1,186/1,200 (98.83%) | 1,253 | 8,347 | 8,202 | 9,393 | 0 | 0 | 0 | 9,393 | 1,191 | 8,202 | 9,393 |
+| mg4_v2_hybrid_g025 | Derm1M | 7,767/9,600 (80.91%) | 144,865 | 0 | 0 | 52,373 | 0 | 6,620 | 0 | 45,753 | 45,753 | 0 | 34,925 |
+| mg4_v2_hybrid_g025 | Derm7pt | 4,024/4,800 (83.83%) | 14,328 | 62,467 | 24,055 | 26,809 | 1 | 0 | 0 | 26,808 | 4,419 | 22,389 | 16,073 |
+| mg4_v2_hybrid_g025 | SkinCon | 3,531/3,600 (98.08%) | 9,931 | 18,871 | 18,274 | 27,175 | 0 | 0 | 0 | 27,175 | 8,901 | 18,274 | 19,370 |
+| mg4_v2_hybrid_g025 | IU-Xray | 1,187/1,200 (98.92%) | 1,269 | 8,331 | 8,204 | 9,413 | 0 | 0 | 0 | 9,413 | 1,209 | 8,204 | 1,118 |
+| q9_cfbind_g045_v2 | Derm1M | 0/9,600 (0.00%) | 134,630 | 0 | 0 | 55,773 | 1 | 0 | 55,772 | 0 | 0 | 0 | 0 |
+| q9_cfbind_g045_v2 | Derm7pt | 4,376/4,800 (91.17%) | 14,250 | 62,536 | 28,033 | 31,623 | 1 | 0 | 0 | 31,622 | 7,180 | 24,442 | 10,411 |
+| q9_cfbind_g045_v2 | SkinCon | 3,556/3,600 (98.78%) | 9,903 | 18,897 | 18,531 | 27,661 | 0 | 0 | 0 | 27,661 | 9,130 | 18,531 | 3,045 |
+| q9_cfbind_g045_v2 | IU-Xray | 1,195/1,200 (99.58%) | 1,336 | 8,264 | 8,220 | 9,512 | 0 | 0 | 0 | 9,512 | 1,292 | 8,220 | 1,198 |
+| q9_v2_direct_g045 | Derm1M | 7,792/9,600 (81.17%) | 133,199 | 0 | 0 | 55,449 | 1 | 9,861 | 0 | 45,587 | 45,587 | 0 | 17,711 |
+| q9_v2_direct_g045 | Derm7pt | 4,456/4,800 (92.83%) | 13,996 | 62,789 | 28,812 | 32,368 | 1 | 0 | 0 | 32,367 | 7,300 | 25,067 | 11,197 |
+| q9_v2_direct_g045 | SkinCon | 3,557/3,600 (98.81%) | 9,981 | 18,819 | 18,465 | 27,607 | 0 | 0 | 0 | 27,607 | 9,142 | 18,465 | 3,246 |
+| q9_v2_direct_g045 | IU-Xray | 1,195/1,200 (99.58%) | 1,338 | 8,262 | 8,220 | 9,514 | 0 | 0 | 0 | 9,514 | 1,294 | 8,220 | 1,216 |
+| q9_v2_direct_g030 | Derm1M | 7,803/9,600 (81.28%) | 132,869 | 0 | 0 | 55,698 | 1 | 9,633 | 0 | 46,064 | 46,064 | 0 | 14,951 |
+| q9_v2_direct_g030 | Derm7pt | 4,447/4,800 (92.65%) | 14,115 | 62,668 | 29,152 | 32,747 | 1 | 0 | 0 | 32,746 | 7,480 | 25,266 | 11,920 |
+| q9_v2_direct_g030 | SkinCon | 3,552/3,600 (98.67%) | 9,974 | 18,826 | 18,494 | 27,658 | 0 | 0 | 0 | 27,658 | 9,164 | 18,494 | 3,416 |
+| q9_v2_direct_g030 | IU-Xray | 1,195/1,200 (99.58%) | 1,335 | 8,265 | 8,225 | 9,521 | 0 | 0 | 0 | 9,521 | 1,296 | 8,225 | 1,216 |
+
+### Binding term before coefficient and gradient aggregation
+
+For each pair, define the gap as placebo minus cited gold log probability. The last two fractions average over updates with the full per-update pair count as denominator. The final column also requires a gap strictly below the margin and a raw combined loss strictly below the cap. Ties at the cap are listed separately. The margin and cap were 0.30 and 1.0 for v1, 0.50 and 1.5 for the completed MedGemma 0.045 arm, and 0.40 and 1.0 for the three amended arms. These counts cannot measure gradient magnitudes, the separate anchor gradient or clinical efficacy.
+
+| Policy | λ binding | Below margin | Over cap | At cap | Below margin and cap | Absent below both | Mean absent share | Mean absent share below both |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_cfbind_obs_g015_v3 | 0.015 | 59,864 | 6,983 | 71 | 55,475 | 42,150 | 76.61% | 65.56% |
+| mg4_v2_obs_g045 | 0.045 | 93,351 | 11,749 | 229 | 85,054 | 42,788 | 45.66% | 40.24% |
+| mg4_v2_hybrid_g025 | 0.025 | 82,249 | 15,922 | 101 | 71,486 | 25,483 | 44.76% | 23.40% |
+| q9_cfbind_g045_v2 | 0.045 | 15,864 | 1,787 | 0 | 14,654 | 10,519 | 74.37% | 15.28% |
+| q9_v2_direct_g045 | 0.045 | 38,441 | 6,913 | 0 | 33,370 | 11,257 | 45.01% | 9.83% |
+| q9_v2_direct_g030 | 0.03 | 36,161 | 6,344 | 0 | 31,503 | 11,772 | 44.85% | 10.20% |
+
+Training target SHA-256 eaae2a153d1492d0cc0eae2474eecdb58210b2be6cabb584dc1d29365e0148ea. Coverage audit and tests in dc6a7ac27ee94560ceebb93e9e1fdfe31fa687ad. The 129 focused tests include the training coverage checks. The ACL cohort passed 2,069 tests. The three alternative cohorts each had one expected skip. The registered clinical, signature and training programs remain unchanged.
+
+| Policy | Coverage receipt SHA-256 | 70-hour guard SHA-256 |
+| --- | ---: | ---: |
+| mg4_v2_obs_g045 | a6c3401e2bf1b5d8d34413f8adeb32b7c979073b7f1e270a832991092e884773 | c8d9db7af284002103cdf4a69958c83d720fe48bec1b04d1cdfb57dadbad745e |
+| mg4_v2_hybrid_g025 | 6721f8c2045e0563d76dcf1b884733162d094b881171d26f724a4f1843d2e91e | a50d43ccc1528fa128cc22ab8734323970d2cbb9014e8ee17387d2df4e7bd955 |
+| q9_v2_direct_g045 | f5c4a3637b7e10520a8aedb6a87e6eff21a166d2bbb037729616758d49d0217d | 567f5cbc3ef68a4106e8f2a0285378281a3ad72b1ac99c3f4b631ca5a056f1da |
+| q9_v2_direct_g030 | 2a6b440b9008d3e686c99176a29218e3d43b632c2baed72971cdfc0a7c055e3c | 1f80b0835819056a0a4bfbb9c695996451684a74466268ab750895872ce7e093 |
