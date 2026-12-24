@@ -2900,3 +2900,179 @@ Six step-600 adapters are committed under 939db10f4f079b76d7b358dd32de5b464afe77
 ## Seal all 22,080 first answers on the screened development fold · 2026-12-24T05:59:28Z
 
 Verified 96 logical shards and all six adapters per backbone against the input commitments. Each stored prompt matched its independently reconstructed template. The seal is cf612778e8d0a83f85285b33d2ccb09e6703d5bc78a804a3128a49e6bf1fad26. A separate CPU analysis can now join the frozen development references.
+
+## Verify the masked development panel and paired intervals · 2026-12-24T06:00:09Z
+
+The 12 fixed policies each returned 1,840 screened development responses. A direct replay and an independent computation verified all 216 estimates and intervals. The clinical leaderboard remains reserved for its prespecified clinical rows. This development analysis did not select a policy or alter training.
+
+The first four panels use the primary development fold. The last two are sensitivity analyses excluding five lesions with the same image in both slots. A contrast subtracts the right-hand policy from the left-hand policy. Values are percentages, differences are percentage points, and brackets show paired 95% intervals.
+
+### Derm7pt diagnosis
+
+181 questions from 181 cases. Reference counts are basal cell carcinoma 7, melanoma 56, nevus 88, other 22, seborrheic keratosis 8.
+
+| Policy | BAcc | Mal. Sens. | Invalid |
+| --- | ---: | ---: | ---: |
+| mg4_outcome_acl_v2 | 60.58 [54.12, 67.92] | 51.79 [39.29, 64.29] | 0 |
+| mg4_occlusion_acl_v2 | 57.24 [52.08, 62.27] | 58.93 [46.43, 71.43] | 2 |
+| mg4_sonly_ont_v2 | 61.92 [53.08, 70.36] | 62.50 [50.00, 75.00] | 0 |
+| mg4_cfbind_obs_g015_v3 | 58.44 [53.15, 63.57] | 53.57 [41.07, 66.07] | 0 |
+| mg4_v2_obs_g045 | 56.01 [50.91, 61.04] | 35.71 [23.21, 48.21] | 0 |
+| mg4_v2_hybrid_g025 | 57.37 [52.21, 62.44] | 48.21 [35.71, 60.71] | 0 |
+| q9_outcome_acl_v2 | 61.30 [51.40, 71.33] | 57.14 [44.64, 69.64] | 0 |
+| q9_occlusion_acl_v2 | 59.29 [49.80, 68.86] | 60.71 [48.21, 73.21] | 0 |
+| q9_sonly_ont_v2 | 56.79 [47.89, 65.29] | 60.71 [48.21, 73.21] | 0 |
+| q9_cfbind_g045_v2 | 56.30 [47.44, 65.03] | 57.14 [44.64, 69.64] | 0 |
+| q9_v2_direct_g045 | 62.92 [53.25, 72.34] | 60.71 [48.21, 73.21] | 0 |
+| q9_v2_direct_g030 | 61.33 [51.59, 70.94] | 60.71 [48.21, 73.21] | 0 |
+
+| Left | Right | BAcc | Mal. Sens. |
+| --- | --- | ---: | ---: |
+| mg4_v2_obs_g045 | mg4_cfbind_obs_g015_v3 | -2.44 [-4.71, -0.29] | -17.86 [-28.57, -8.93] |
+| mg4_v2_hybrid_g025 | mg4_cfbind_obs_g015_v3 | -1.07 [-3.08, +0.81] | -5.36 [-14.29, +3.57] |
+| mg4_v2_hybrid_g025 | mg4_v2_obs_g045 | +1.36 [-0.52, +3.41] | +12.50 [+5.36, +21.43] |
+| q9_v2_direct_g045 | q9_cfbind_g045_v2 | +6.62 [+1.01, +13.15] | +3.57 [-5.36, +12.50] |
+| q9_v2_direct_g030 | q9_cfbind_g045_v2 | +5.03 [-0.71, +11.66] | +3.57 [-5.36, +12.50] |
+| q9_v2_direct_g030 | q9_v2_direct_g045 | -1.59 [-4.55, +0.45] | +0.00 [+0.00, +0.00] |
+
+### Derm7pt checklist
+
+1,267 questions from 181 cases. Reference counts are absent 929, present 338.
+
+| Policy | Pos. F1 | Neg. Spec. | Invalid |
+| --- | ---: | ---: | ---: |
+| mg4_outcome_acl_v2 | 52.56 [47.35, 57.40] | 88.37 [85.62, 90.93] | 0 |
+| mg4_occlusion_acl_v2 | 43.82 [37.80, 49.44] | 88.81 [85.98, 91.38] | 29 |
+| mg4_sonly_ont_v2 | 50.77 [45.05, 56.15] | 89.56 [86.88, 92.00] | 0 |
+| mg4_cfbind_obs_g015_v3 | 51.95 [46.38, 56.92] | 89.45 [86.62, 92.02] | 0 |
+| mg4_v2_obs_g045 | 53.20 [47.49, 58.33] | 88.27 [85.27, 91.05] | 0 |
+| mg4_v2_hybrid_g025 | 49.40 [43.80, 54.51] | 89.13 [86.20, 91.76] | 0 |
+| q9_outcome_acl_v2 | 64.15 [59.74, 68.39] | 88.05 [85.64, 90.33] | 0 |
+| q9_occlusion_acl_v2 | 66.49 [62.62, 70.26] | 81.70 [78.64, 84.66] | 0 |
+| q9_sonly_ont_v2 | 58.64 [53.36, 63.60] | 92.79 [90.80, 94.66] | 0 |
+| q9_cfbind_g045_v2 | 61.29 [56.16, 65.99] | 91.07 [88.96, 92.99] | 0 |
+| q9_v2_direct_g045 | 58.66 [52.85, 64.01] | 92.03 [90.02, 93.89] | 0 |
+| q9_v2_direct_g030 | 60.43 [55.04, 65.37] | 91.39 [89.22, 93.39] | 0 |
+
+| Left | Right | Pos. F1 | Neg. Spec. |
+| --- | --- | ---: | ---: |
+| mg4_v2_obs_g045 | mg4_cfbind_obs_g015_v3 | +1.25 [-1.53, +4.19] | -1.18 [-2.51, +0.00] |
+| mg4_v2_hybrid_g025 | mg4_cfbind_obs_g015_v3 | -2.55 [-4.98, -0.11] | -0.32 [-1.38, +0.66] |
+| mg4_v2_hybrid_g025 | mg4_v2_obs_g045 | -3.80 [-6.21, -1.51] | +0.86 [-0.11, +1.90] |
+| q9_v2_direct_g045 | q9_cfbind_g045_v2 | -2.62 [-4.80, -0.67] | +0.97 [+0.22, +1.74] |
+| q9_v2_direct_g030 | q9_cfbind_g045_v2 | -0.85 [-2.58, +0.65] | +0.32 [-0.33, +1.00] |
+| q9_v2_direct_g030 | q9_v2_direct_g045 | +1.77 [-0.25, +3.93] | -0.65 [-1.32, -0.10] |
+
+### SkinCon, seen findings only
+
+301 questions from 301 cases. Reference counts are absent 163, present 138.
+
+| Policy | Pos. F1 | Neg. Spec. | Invalid |
+| --- | ---: | ---: | ---: |
+| mg4_outcome_acl_v2 | 87.36 [83.33, 91.24] | 88.96 [84.05, 93.25] | 0 |
+| mg4_occlusion_acl_v2 | 86.23 [81.92, 90.21] | 88.34 [83.44, 93.25] | 1 |
+| mg4_sonly_ont_v2 | 88.00 [83.94, 91.81] | 90.18 [85.28, 94.48] | 0 |
+| mg4_cfbind_obs_g015_v3 | 87.05 [82.91, 90.91] | 88.34 [83.44, 93.25] | 0 |
+| mg4_v2_obs_g045 | 87.54 [83.56, 91.23] | 87.73 [82.82, 92.64] | 0 |
+| mg4_v2_hybrid_g025 | 86.96 [82.78, 90.91] | 88.96 [84.05, 93.25] | 0 |
+| q9_outcome_acl_v2 | 88.57 [84.67, 92.20] | 88.96 [84.05, 93.25] | 0 |
+| q9_occlusion_acl_v2 | 88.50 [84.81, 91.99] | 86.50 [80.98, 91.41] | 0 |
+| q9_sonly_ont_v2 | 89.05 [85.19, 92.70] | 91.41 [87.12, 95.71] | 0 |
+| q9_cfbind_g045_v2 | 89.61 [85.92, 93.09] | 90.18 [85.28, 94.48] | 0 |
+| q9_v2_direct_g045 | 89.61 [85.92, 93.09] | 90.18 [85.28, 94.48] | 0 |
+| q9_v2_direct_g030 | 90.32 [86.74, 93.62] | 90.80 [85.89, 95.09] | 0 |
+
+| Left | Right | Pos. F1 | Neg. Spec. |
+| --- | --- | ---: | ---: |
+| mg4_v2_obs_g045 | mg4_cfbind_obs_g015_v3 | +0.49 [-0.63, +1.96] | -0.61 [-1.84, +0.00] |
+| mg4_v2_hybrid_g025 | mg4_cfbind_obs_g015_v3 | -0.09 [-1.89, +1.65] | +0.61 [-1.23, +3.07] |
+| mg4_v2_hybrid_g025 | mg4_v2_obs_g045 | -0.59 [-2.32, +0.93] | +1.23 [+0.00, +3.07] |
+| q9_v2_direct_g045 | q9_cfbind_g045_v2 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| q9_v2_direct_g030 | q9_cfbind_g045_v2 | +0.72 [-0.78, +2.28] | +0.61 [+0.00, +1.84] |
+| q9_v2_direct_g030 | q9_v2_direct_g045 | +0.72 [-0.78, +2.28] | +0.61 [+0.00, +1.84] |
+
+### IU-Xray
+
+91 questions from 91 cases. Reference counts are absent 78, present 13.
+
+| Policy | Pos. F1 | Neg. Spec. | Invalid |
+| --- | ---: | ---: | ---: |
+| mg4_outcome_acl_v2 | 88.00 [72.73, 100.00] | 98.72 [96.15, 100.00] | 0 |
+| mg4_occlusion_acl_v2 | 78.26 [55.56, 96.00] | 98.72 [96.15, 100.00] | 0 |
+| mg4_sonly_ont_v2 | 88.00 [72.73, 100.00] | 98.72 [96.15, 100.00] | 0 |
+| mg4_cfbind_obs_g015_v3 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| mg4_v2_obs_g045 | 88.00 [72.73, 100.00] | 98.72 [96.15, 100.00] | 0 |
+| mg4_v2_hybrid_g025 | 84.62 [69.23, 96.30] | 97.44 [93.59, 100.00] | 0 |
+| q9_outcome_acl_v2 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| q9_occlusion_acl_v2 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| q9_sonly_ont_v2 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| q9_cfbind_g045_v2 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| q9_v2_direct_g045 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| q9_v2_direct_g030 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+
+| Left | Right | Pos. F1 | Neg. Spec. |
+| --- | --- | ---: | ---: |
+| mg4_v2_obs_g045 | mg4_cfbind_obs_g015_v3 | -3.67 [-10.34, +0.00] | -1.28 [-3.85, +0.00] |
+| mg4_v2_hybrid_g025 | mg4_cfbind_obs_g015_v3 | -7.05 [-16.00, +0.00] | -2.56 [-6.41, +0.00] |
+| mg4_v2_hybrid_g025 | mg4_v2_obs_g045 | -3.38 [-10.29, +0.00] | -1.28 [-3.85, +0.00] |
+| q9_v2_direct_g045 | q9_cfbind_g045_v2 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| q9_v2_direct_g030 | q9_cfbind_g045_v2 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| q9_v2_direct_g030 | q9_v2_direct_g045 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+
+### Derm7pt diagnosis, distinct views
+
+176 questions from 176 cases. Reference counts are basal cell carcinoma 7, melanoma 54, nevus 88, other 19, seborrheic keratosis 8.
+
+| Policy | BAcc | Mal. Sens. | Invalid |
+| --- | ---: | ---: | ---: |
+| mg4_outcome_acl_v2 | 62.69 [56.12, 70.02] | 53.70 [40.74, 66.67] | 0 |
+| mg4_occlusion_acl_v2 | 59.11 [53.73, 64.37] | 61.11 [48.15, 74.07] | 2 |
+| mg4_sonly_ont_v2 | 64.53 [55.83, 72.89] | 64.81 [51.85, 77.78] | 0 |
+| mg4_cfbind_obs_g015_v3 | 60.70 [55.41, 65.66] | 55.56 [42.59, 68.52] | 0 |
+| mg4_v2_obs_g045 | 58.14 [52.96, 63.12] | 37.04 [24.07, 50.00] | 0 |
+| mg4_v2_hybrid_g025 | 59.59 [54.38, 64.63] | 50.00 [37.04, 62.96] | 0 |
+| q9_outcome_acl_v2 | 62.87 [52.79, 72.62] | 59.26 [46.30, 72.22] | 0 |
+| q9_occlusion_acl_v2 | 60.88 [51.34, 70.11] | 62.96 [50.00, 75.93] | 0 |
+| q9_sonly_ont_v2 | 58.67 [49.71, 67.30] | 62.96 [50.00, 75.93] | 0 |
+| q9_cfbind_g045_v2 | 57.10 [48.13, 65.85] | 59.26 [46.30, 72.22] | 0 |
+| q9_v2_direct_g045 | 62.99 [53.21, 72.30] | 62.96 [50.00, 75.93] | 0 |
+| q9_v2_direct_g030 | 62.16 [52.45, 71.59] | 62.96 [50.00, 75.93] | 0 |
+
+| Left | Right | BAcc | Mal. Sens. |
+| --- | --- | ---: | ---: |
+| mg4_v2_obs_g045 | mg4_cfbind_obs_g015_v3 | -2.57 [-4.93, -0.35] | -18.52 [-29.63, -9.26] |
+| mg4_v2_hybrid_g025 | mg4_cfbind_obs_g015_v3 | -1.11 [-3.19, +0.82] | -5.56 [-14.81, +3.70] |
+| mg4_v2_hybrid_g025 | mg4_v2_obs_g045 | +1.46 [-0.48, +3.54] | +12.96 [+5.56, +22.22] |
+| q9_v2_direct_g045 | q9_cfbind_g045_v2 | +5.88 [+0.23, +12.56] | +3.70 [-5.56, +12.96] |
+| q9_v2_direct_g030 | q9_cfbind_g045_v2 | +5.06 [-0.14, +11.42] | +3.70 [-5.56, +12.96] |
+| q9_v2_direct_g030 | q9_v2_direct_g045 | -0.83 [-3.39, +0.91] | +0.00 [+0.00, +0.00] |
+
+### Derm7pt checklist, distinct views
+
+1,232 questions from 176 cases. Reference counts are absent 901, present 331.
+
+| Policy | Pos. F1 | Neg. Spec. | Invalid |
+| --- | ---: | ---: | ---: |
+| mg4_outcome_acl_v2 | 53.31 [48.06, 58.11] | 88.79 [86.02, 91.39] | 0 |
+| mg4_occlusion_acl_v2 | 44.73 [38.65, 50.26] | 89.35 [86.59, 91.92] | 26 |
+| mg4_sonly_ont_v2 | 51.67 [45.89, 57.05] | 89.90 [87.24, 92.35] | 0 |
+| mg4_cfbind_obs_g015_v3 | 52.71 [47.13, 57.69] | 89.90 [87.07, 92.50] | 0 |
+| mg4_v2_obs_g045 | 53.63 [47.87, 58.66] | 88.57 [85.53, 91.41] | 0 |
+| mg4_v2_hybrid_g025 | 50.18 [44.56, 55.11] | 89.35 [86.35, 92.06] | 0 |
+| q9_outcome_acl_v2 | 64.71 [60.26, 68.81] | 88.24 [85.71, 90.54] | 0 |
+| q9_occlusion_acl_v2 | 66.94 [63.03, 70.69] | 82.02 [78.88, 84.95] | 0 |
+| q9_sonly_ont_v2 | 59.18 [53.86, 64.07] | 92.90 [90.83, 94.73] | 0 |
+| q9_cfbind_g045_v2 | 61.85 [56.62, 66.48] | 91.12 [88.98, 93.13] | 0 |
+| q9_v2_direct_g045 | 59.19 [53.36, 64.51] | 92.12 [90.06, 94.03] | 0 |
+| q9_v2_direct_g030 | 60.99 [55.46, 65.93] | 91.45 [89.21, 93.51] | 0 |
+
+| Left | Right | Pos. F1 | Neg. Spec. |
+| --- | --- | ---: | ---: |
+| mg4_v2_obs_g045 | mg4_cfbind_obs_g015_v3 | +0.92 [-1.86, +3.77] | -1.33 [-2.63, -0.22] |
+| mg4_v2_hybrid_g025 | mg4_cfbind_obs_g015_v3 | -2.53 [-4.96, -0.09] | -0.55 [-1.56, +0.35] |
+| mg4_v2_hybrid_g025 | mg4_v2_obs_g045 | -3.45 [-5.77, -1.19] | +0.78 [-0.23, +1.80] |
+| q9_v2_direct_g045 | q9_cfbind_g045_v2 | -2.65 [-4.88, -0.63] | +1.00 [+0.23, +1.77] |
+| q9_v2_direct_g030 | q9_cfbind_g045_v2 | -0.86 [-2.63, +0.71] | +0.33 [-0.34, +1.01] |
+| q9_v2_direct_g030 | q9_v2_direct_g045 | +1.79 [-0.30, +3.93] | -0.67 [-1.43, +0.00] |
+
+Estimates a4e9c7b5681ec1897e3737dd77337b159917a34b4946e10dbe4804c7b3a73c04. Independent verification 6a9b559813336548645ff89f13b0b85a2282fb25701446e84c84d915bf37f589. Maximum absolute discrepancy 1.11e-16. The intervals condition on one training seed and the screened development sample.

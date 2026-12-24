@@ -491,3 +491,7 @@ Six step-600 adapters are committed under 939db10f4f079b76d7b358dd32de5b464afe77
 ## Seal all 22,080 first answers on the screened development fold · 2026-12-24T05:59:28Z
 
 Verified 96 logical shards and all six adapters per backbone against the input commitments. Each stored prompt matched its independently reconstructed template. The seal is cf612778e8d0a83f85285b33d2ccb09e6703d5bc78a804a3128a49e6bf1fad26. A separate CPU analysis can now join the frozen development references. [Details](TASK-025_details.md).
+
+## Verify the masked development panel and paired intervals · 2026-12-24T06:00:09Z
+
+The 12 fixed policies each returned 1,840 screened development responses. A direct replay and an independent computation verified all 216 estimates and intervals. The clinical leaderboard remains reserved for its prespecified clinical rows. This development analysis did not select a policy or alter training. [Details](TASK-025_details.md).
