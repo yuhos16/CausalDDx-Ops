@@ -184,3 +184,7 @@ The paid API remains closed. FEEDBACK-036 retired TASK-024 and reserved the new 
 ## Verify sampled diagnosis spans and both training transitions · 2026-12-24T22:52:33Z
 
 The registered seed-2027 schedule preserves all prompt positions across the two backbones. The 54 editor directions at both polarities yielded 108 eligible probes in the three in-domain sources and zero of 108 in Derm1M per policy. The direct and observation answer encoders reproduced the reference token spans on both tokenizers across 225,404 checks on the 56,351 training rows. These encoder checks cover legacy paths. We audited sampled diagnosis spans separately. [Details](TASK-027_details.md).
+
+## Reserve screened development comparisons before the first clinical readout · 2026-12-24T22:53:10Z
+
+The supplementary development audit uses the previously locked image screen. It will evaluate one fixed 600-step policy and four matched controls per backbone. The audit has no effect on the training schedule, weights, clinical panels, signature specifications or task selection. Future decisions can use development evidence independently of clinical test estimates. [Details](TASK-027_details.md).

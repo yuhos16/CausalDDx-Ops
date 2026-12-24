@@ -54,3 +54,31 @@ Design e8ac53af9de760a522b9382fc964c670867366751a778dc7426e2a4926c8861b. Span re
 | derm7pt_v1 | 2198 | 1 | 9466704a1bb3211ee98559803006255701dc656890f27d608c8ae589b3e98993 |
 | train_filtered_v1 | 2198 | 1 | b3fe8db0ba4f6b26cf79a2a986765220ae77b1bcdaf753eaeb99eb0d1b84bf12 |
 | original | 2198 | 1 | 5084eff452e0241fedb81bb27acc6b4f40a3d10a448f629d78108f76af67ec60 |
+
+## Reserve screened development comparisons before the first clinical readout · 2026-12-24T22:53:10Z
+
+The supplementary development audit uses the previously locked image screen. It will evaluate one fixed 600-step policy and four matched controls per backbone. The audit has no effect on the training schedule, weights, clinical panels, signature specifications or task selection. Future decisions can use development evidence independently of clinical test estimates.
+
+The development curator removed 124 of 697 records using the existing whole-case mask, irrespective of any model output. The remaining 573 records contribute one original question each. The Derm7pt subset adds seven finding questions per lesion. A total of 1,840 prompts per policy will be processed with greedy decoding, at most 512 new tokens, and one structured answer. Model workers receive the prompt and images with a pseudonymous key. They receive no labels. The split already supported earlier development work. It is unsuitable as a prospective external cohort.
+
+| Development endpoint | Cases | Questions | Metrics |
+| --- | ---: | ---: | --- |
+| Derm7pt diagnosis | 181 | 181 | BAcc, melanoma sensitivity |
+| Derm7pt checklist | 181 | 1,267 | Pos. F1, Neg. Spec. |
+| SkinCon seen concepts | 301 | 301 | Pos. F1, Neg. Spec. |
+| IU-Xray | 91 | 91 | Pos. F1, Neg. Spec. |
+
+SkinCon and IU-Xray have one preselected finding per development case, with sampling conditional on the available label mix. Their denominators differ from the full clinical panels. The development fold cannot estimate unseen SkinCon performance. The 845 image slots contain 840 distinct files. On five Derm7pt cases the two slots use one file. Keep all cases as constructed, with a separate sensitivity analysis on 176 distinct-view lesions and 1,232 checklist questions. Across this screened fold and the 48,496 training paths, the pinned image index showed zero common paths, file digests or decoded pixel digests. We also rehashed the development files. This check cannot establish patient identity across sources.
+
+The plan covers 10 policies with five fixed members per backbone. Eight reference policies contribute 14,720 previously sealed answers. The two first-mention adapters add 3,680 new answers. Each new policy uses six devices for its eight logical ranks. After both groups are complete, seal all 18,400 first responses in 80 logical shards before joining the references. An invalid response is an error in its original class. Use marginal 95% percentile intervals from 10,000 paired draws at seed 2027. Resample lesions within diagnosis and carry each lesion's seven criteria together. Within each of the other two datasets resample cases by reference finding polarity. Use the same sampled indices across all policies. For each backbone, compare the new policy with Outcome-GRPO, CausalDDx-GRPO-only (ontology) and CausalDDx-v1. The ordering is fixed before scoring. These are descriptive comparisons on a reused development fold. There is no composite endpoint, checkpoint promotion or parameter change.
+
+| Backbone | First policy | Second policy | Reported direction |
+| --- | --- | --- | --- |
+| mg4 | MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | first minus second |
+| mg4 | MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | first minus second |
+| mg4 | MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-v1 | first minus second |
+| q9 | Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | first minus second |
+| q9 | Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | first minus second |
+| q9 | Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-v1 | first minus second |
+
+Development design 2c92934f351e9f21864572ab41b7aef72b24cbd6aa130661aea81d08518fd6fe. Mask 27f8c8ca95f3a8151ab672a879a270001a0e5bf7202448b1a3fa13e564c773be. Prompt projection 18b91954b02635d52c6efec6702bde7e61c9f45ff7e56852872264f682e11940. Image digest 1c08178355b13e41c9e1d7bc228b4dd8c486dcbacce84fee38763f1e4cfe4afd. Code 2ace519e3baafec10ae1b9ead65ab99f0780e970. The full regression passed 2199 tests in the ACL cohort. Each other cohort has one expected skip. Previous seal cf612778e8d0a83f85285b33d2ccb09e6703d5bc78a804a3128a49e6bf1fad26.
