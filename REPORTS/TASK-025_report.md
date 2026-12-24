@@ -507,3 +507,7 @@ We investigated the sensitivity of five-class balanced accuracy to sparse develo
 ## Pair clinical outcomes for q9_v2_direct_g030 · 2026-12-24T06:04:46Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 801781c9b6249f8986249b8d405192f2dacd0028722cfd9c72f8378291504903. [Details](TASK-025_details.md).
+
+## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-24T06:05:20Z
+
+Compare each full-domain policy with Outcome and S-Only Ont. Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. Existing support-only and outcome-only measurements retain their original file hashes. We retain the same 395 cases for both backbones. There is no model selection. [Details](TASK-025_details.md).
