@@ -2883,3 +2883,16 @@ The last column counts response pairs for which jointly encoding the answer tag 
 Seven physical GPUs are processing eight logical evaluation shards for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_q9_v2_direct_g030. Adapter SHA-256 is 5ff2746b9b550569364ecf5fc155f03366034e7b88378e0878a5d68d7a58f3a7.
+
+## Pin six Qwen development adapters · 2026-12-24T05:38:46Z
+
+Six step-600 adapters are committed under 939db10f4f079b76d7b358dd32de5b464afe77e966f63d870f238fc9a3623bdc. All will receive the same 1,840 screened development questions. Neither a score nor a prediction determined the roster.
+
+| Policy | Adapter SHA-256 |
+| --- | ---: |
+| q9_outcome_acl_v2 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e |
+| q9_occlusion_acl_v2 | 37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3 |
+| q9_sonly_ont_v2 | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 |
+| q9_cfbind_g045_v2 | b8c662b519700bce04561979bb49468d97b9b262bd7328f9d51dd7a4b4fbfe95 |
+| q9_v2_direct_g045 | aee38a39e1a93333b31f58ef00b70a9cac5f82dd02567f53bb170e27e993ce23 |
+| q9_v2_direct_g030 | 5ff2746b9b550569364ecf5fc155f03366034e7b88378e0878a5d68d7a58f3a7 |

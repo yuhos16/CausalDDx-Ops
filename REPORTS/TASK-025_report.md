@@ -483,3 +483,7 @@ The saved rollout queues after updates 3, 200 and 400 supply updates 4, 201 and 
 ## Start q9_v2_direct_g030 clinical evaluation · 2026-12-24T05:38:31Z
 
 Seven physical GPUs are processing eight logical evaluation shards for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-025_details.md).
+
+## Pin six Qwen development adapters · 2026-12-24T05:38:46Z
+
+Six step-600 adapters are committed under 939db10f4f079b76d7b358dd32de5b464afe77e966f63d870f238fc9a3623bdc. All will receive the same 1,840 screened development questions. Neither a score nor a prediction determined the roster. [Details](TASK-025_details.md).
