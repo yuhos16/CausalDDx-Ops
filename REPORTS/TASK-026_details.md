@@ -114,3 +114,31 @@ The effective coefficient at update 3 was 0.000. The first 3 updates had zero in
 | Derm7pt | 0 |
 | SkinCon | 0 |
 | IU-Xray | 0 |
+
+## Register the fixed development likelihood comparison · 2026-12-24T08:55:08Z
+
+We will measure the likelihood of the correct answer on 573 screened development cases at fixed checkpoints. This supplementary check addresses whether the probability assigned to a correct answer falls during training. It cannot select a model, change the training schedule or replace a free first answer. The registered clinical evaluation and the training release are unchanged.
+
+Use the original unedited development inputs for 181 Derm7pt diagnoses, 301 SkinCon findings and 91 IU-Xray findings. The separately derived checklist is outside this comparison. Each frozen policy scores all 1,689 candidate answer strings without a reference key, sampled observations, closing tag or new generations. Every string uses the same direct prefix and joint tokenization as the direct binding loss. All alternatives within a question start at the same third-token boundary and are prefix free. Each backbone uses its original screened order and frozen BF16 visual projections. The common direct prefix can differ from the prefix used in hybrid diagnosis training.
+
+For each of the four new policies use steps 200, 250, 400 and 600. For CausalDDx-GRPO-only (ontology) and the fixed prior comparison use 200 and 600. The prior comparison is the TASK-025 hybrid 0.025 policy on MedGemma and the direct 0.045 policy on Qwen. The score files for all twelve snapshots in each family must be sealed before joining that family's development answers.
+
+The main diagnostic is the change from 250 to 600 in mean negative log likelihood of the correct answer span, in nats. Also report the loss after normalizing within the option set and the share of examples strictly above the two-nat cap. Lower loss indicates greater support. For each comparator show the difference at 600 and the difference between the two 200-to-600 changes. Report the whole panels, the two-distinct-file sensitivity subset of Derm7pt and positive strata. The diagnosis positive stratum includes melanoma and basal cell carcinoma. The finding positive stratum includes present answers. Reuse the fixed seed 2027 and 10,000 paired, target-stratified case draws. Intervals are descriptive and unadjusted. The method comparisons vary several factors and do not identify the isolated effect of the likelihood term.
+
+The real-input CPU rehearsal verified cached prompt alignment and token boundaries for both backbones with a stand-in scorer. An artificial 24-snapshot fixture checked 924 estimates and rejected altered scores. These are engineering checks. No new model results have been read. The supplementary source is on `analysis/task026-development-likelihood` at cf79dc06e4e5c69d87b0cb98da3e94b0948b0075. Training stays at 459f3393571630aebbd07b0e886caa04105ada86. Plan SHA-256 36df43023318dbdee0e5039db827e7ac90165c28c85827b878156aa7e0db166d. Program digest 9b4cfe59aad40d8d283bf77971afc0c706ba93428969db4df081fd2fefb88cf2. Screened input commitment 18b91954b02635d52c6efec6702bde7e61c9f45ff7e56852872264f682e11940.
+
+| Regression cohort | Tests passed | Log digest |
+| --- | --- | --- |
+| derm7pt_acl_v1 | 2186 | 4352fbdbb4cf0fbd6d49872206255d3993f71c8900df5a0ef35badddcae882c6 |
+| derm7pt_v1 | 2185 | 668b3aa7e307b2d3f3f2072c4e4fbda516d64a02f3113a24f0a80c275d9667cb |
+| train_filtered_v1 | 2185 | 6b12fd9a803b92b5913865584b284f199890c96007fb749ce4204b4628fbb23f |
+| original | 2185 | 90077521afcda617fec4ff77f6af374a6b8de0418ab3adb5689991a5ca3f3b0d |
+
+| Verification | Guard receipt |
+| --- | --- |
+| design | ffc2a33ecedbbf0ce64c78c241c1c4f662d0e91ec2a26059306600da81da8796 |
+| design_verify | 456edc105d0aa7692957094797e366c7a5be6436d955479d2112416c0635bf4f |
+| fixture_a | 047eb6db21d909d4b839ec5f597639ede6e497fe881f5c5edd68f39d76297120 |
+| inputs_e | 94d05f9f682e1040bc8c1f1a1f8db52534ef82756bf540629f881770feb40a7e |
+| regression | a346c777857bba5fa4cac9c9021ba56e40d6a21d54a85907343660e1c8863b4c |
+| unit_a | 24496665c09051bd9fb2c21345716a74622fc22afaa8e8510e6fa89d2b5b54f9 |

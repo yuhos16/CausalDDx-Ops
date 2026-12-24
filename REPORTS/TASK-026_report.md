@@ -168,3 +168,7 @@ The 70-hour guard registered mg4_anchor_hybrid_g020 at 2026-12-24T08:33:40.69130
 ## mg4_anchor_hybrid_g020 step=3 elapsed=0.072h · 2026-12-24T08:38:55Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.04%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,658 tokens. Mean update time was 18.82 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-026_details.md).
+
+## Register the fixed development likelihood comparison · 2026-12-24T08:55:08Z
+
+We will measure the likelihood of the correct answer on 573 screened development cases at fixed checkpoints. This supplementary check addresses whether the probability assigned to a correct answer falls during training. It cannot select a model, change the training schedule or replace a free first answer. The registered clinical evaluation and the training release are unchanged. [Details](TASK-026_details.md).
