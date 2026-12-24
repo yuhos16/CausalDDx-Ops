@@ -499,3 +499,7 @@ The 12 fixed policies each returned 1,840 screened development responses. A dire
 ## Verify first answers for q9_v2_direct_g030 · 2026-12-24T06:03:58Z
 
 Qwen3.5-9B with CausalDDx-v2-direct-030-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 767 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-025_details.md).
+
+## Reconcile development balanced accuracy with paired class counts · 2026-12-24T06:04:22Z
+
+We investigated the sensitivity of five-class balanced accuracy to sparse development classes after observing different directions in the development and locked evaluation summaries. This descriptive check uses only the sealed development predictions and screened development labels. It covers all six registered comparisons on both development panels. It makes no selection, parameter change or new claim about out-of-sample performance. [Details](TASK-025_details.md).

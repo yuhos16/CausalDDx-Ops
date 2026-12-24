@@ -3121,3 +3121,57 @@ The independent replay checked 87 point estimates using scikit-learn 1.6.1. It s
 | MedThinkVQA | c58f059f8d6f49c9868eebe07373cf5e5e6b321e0a5aa50e830363061a4755a4 | cf9921cc01845c0a6c48e7ad3a6267ba0c08a96713a3bc799089d4e4ee96a909 | 8cc3dbc9f1cd1e8d6ad831a7ea4ad9d079a366ba896c1e07f5b9638b4b5f46f9 | ab34fd900b411b5ee25f6472b0b45453a589645a65b2e4532e10fa2550f254c4 |
 | DDI | 092069a7bb16a23435b924ccd4e7ae33f14ef0b2c86da3374a09e99a40d88948 | 219e814da35a5445b90fedd6549afb3c58c0571d3bc987610eee9ee91ab49b8b | 55b28eeef6b1b70899e3abe780918c5bacb6d5a58863ced0566ffcdec852cac5 | 2c54cb02b1c7079462d663e3731a126a355752c2234c101d5663061ffa298aa9 |
 | Fitzpatrick17k | 0b08c724f5835dd310d5e5c6aed42dc83f55335812d9046d4b6f71cf290c2bba | 34d7bb5edc356cfd8965fc68f1e0b70c05bc4fd6778b13de9d5ee003a76964be | d7ee108799c7309f90251658a0495206c9fe4b6b76435f0361f3ecd052b5876c | 8f611e37db15eb739ae11766b7e04a2e1e495d3e07eb386f35a69ccf304f582c |
+
+## Reconcile development balanced accuracy with paired class counts · 2026-12-24T06:04:22Z
+
+We investigated the sensitivity of five-class balanced accuracy to sparse development classes after observing different directions in the development and locked evaluation summaries. This descriptive check uses only the sealed development predictions and screened development labels. It covers all six registered comparisons on both development panels. It makes no selection, parameter change or new claim about out-of-sample performance.
+
+On the 181-case panel Qwen direct 0.045 gained 6.62 percentage points relative to its v1 control. One additional correct seborrheic keratosis classification among eight accounted for 2.50 points. Two net gains in other accounted for 1.82 points, seven in nevus for 1.59, and two in melanoma for 0.71. The basal cell carcinoma count stayed level. The same change of one correct case is worth 2.86 points for basal cell carcinoma but only 0.23 for nevus. These counts illustrate sensitivity to composition. They cannot determine why performance differed across splits.
+
+Each entry below gives correct classifications divided by class size. Distinct uses the registered 176-case subset with distinct views. These panels overlap. BCC denotes basal cell carcinoma and SK denotes seborrheic keratosis.
+
+| Development | Policy | BCC | Melanoma | Nevus | Other | SK |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Full | mg4_cfbind_obs_g015_v3 | 7/7 | 30/56 | 70/88 | 13/22 | 0/8 |
+| Full | mg4_occlusion_acl_v2 | 7/7 | 33/56 | 72/88 | 10/22 | 0/8 |
+| Full | mg4_outcome_acl_v2 | 7/7 | 29/56 | 74/88 | 12/22 | 1/8 |
+| Full | mg4_sonly_ont_v2 | 6/7 | 35/56 | 71/88 | 15/22 | 1/8 |
+| Full | mg4_v2_hybrid_g025 | 7/7 | 27/56 | 70/88 | 13/22 | 0/8 |
+| Full | mg4_v2_obs_g045 | 7/7 | 20/56 | 75/88 | 13/22 | 0/8 |
+| Full | q9_cfbind_g045_v2 | 6/7 | 32/56 | 71/88 | 10/22 | 1/8 |
+| Full | q9_occlusion_acl_v2 | 6/7 | 34/56 | 78/88 | 8/22 | 2/8 |
+| Full | q9_outcome_acl_v2 | 6/7 | 32/56 | 79/88 | 8/22 | 3/8 |
+| Full | q9_sonly_ont_v2 | 6/7 | 34/56 | 70/88 | 10/22 | 1/8 |
+| Full | q9_v2_direct_g030 | 6/7 | 34/56 | 79/88 | 10/22 | 2/8 |
+| Full | q9_v2_direct_g045 | 6/7 | 34/56 | 78/88 | 12/22 | 2/8 |
+| Distinct | mg4_cfbind_obs_g015_v3 | 7/7 | 30/54 | 70/88 | 13/19 | 0/8 |
+| Distinct | mg4_occlusion_acl_v2 | 7/7 | 33/54 | 72/88 | 10/19 | 0/8 |
+| Distinct | mg4_outcome_acl_v2 | 7/7 | 29/54 | 74/88 | 12/19 | 1/8 |
+| Distinct | mg4_sonly_ont_v2 | 6/7 | 35/54 | 71/88 | 15/19 | 1/8 |
+| Distinct | mg4_v2_hybrid_g025 | 7/7 | 27/54 | 70/88 | 13/19 | 0/8 |
+| Distinct | mg4_v2_obs_g045 | 7/7 | 20/54 | 75/88 | 13/19 | 0/8 |
+| Distinct | q9_cfbind_g045_v2 | 6/7 | 32/54 | 71/88 | 9/19 | 1/8 |
+| Distinct | q9_occlusion_acl_v2 | 6/7 | 34/54 | 78/88 | 8/19 | 2/8 |
+| Distinct | q9_outcome_acl_v2 | 6/7 | 32/54 | 79/88 | 8/19 | 3/8 |
+| Distinct | q9_sonly_ont_v2 | 6/7 | 34/54 | 70/88 | 10/19 | 1/8 |
+| Distinct | q9_v2_direct_g030 | 6/7 | 34/54 | 79/88 | 9/19 | 2/8 |
+| Distinct | q9_v2_direct_g045 | 6/7 | 34/54 | 78/88 | 10/19 | 2/8 |
+
+Each class entry below gives the counts correct only on the left / only on the right, followed in parentheses by the net contribution in percentage points. This is 100 times the count difference divided by five times that class size. Exact rational sums reproduce all twelve signed point differences. The intervals are the original paired cluster bootstrap intervals with 10,000 draws. They do not cover variation across training seeds. Rounded contributions may differ slightly from the independently rounded total.
+
+| Development | Left | Right | BCC | Melanoma | Nevus | Other | SK | BAcc difference, pp [95% interval] |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full | mg4_v2_obs_g045 | mg4_cfbind_obs_g015_v3 | 0/0 (+0.00) | 0/10 (-3.57) | 5/0 (+1.14) | 0/0 (+0.00) | 0/0 (+0.00) | -2.44 [-4.71, -0.29] |
+| Full | mg4_v2_hybrid_g025 | mg4_cfbind_obs_g015_v3 | 0/0 (+0.00) | 2/5 (-1.07) | 1/1 (+0.00) | 0/0 (+0.00) | 0/0 (+0.00) | -1.07 [-3.08, +0.81] |
+| Full | mg4_v2_hybrid_g025 | mg4_v2_obs_g045 | 0/0 (+0.00) | 7/0 (+2.50) | 0/5 (-1.14) | 0/0 (+0.00) | 0/0 (+0.00) | +1.36 [-0.52, +3.41] |
+| Full | q9_v2_direct_g045 | q9_cfbind_g045_v2 | 0/0 (+0.00) | 4/2 (+0.71) | 7/0 (+1.59) | 3/1 (+1.82) | 1/0 (+2.50) | +6.62 [+1.01, +13.15] |
+| Full | q9_v2_direct_g030 | q9_cfbind_g045_v2 | 0/0 (+0.00) | 4/2 (+0.71) | 8/0 (+1.82) | 2/2 (+0.00) | 1/0 (+2.50) | +5.03 [-0.71, +11.66] |
+| Full | q9_v2_direct_g030 | q9_v2_direct_g045 | 0/0 (+0.00) | 0/0 (+0.00) | 2/1 (+0.23) | 0/2 (-1.82) | 0/0 (+0.00) | -1.59 [-4.55, +0.45] |
+| Distinct | mg4_v2_obs_g045 | mg4_cfbind_obs_g015_v3 | 0/0 (+0.00) | 0/10 (-3.70) | 5/0 (+1.14) | 0/0 (+0.00) | 0/0 (+0.00) | -2.57 [-4.93, -0.35] |
+| Distinct | mg4_v2_hybrid_g025 | mg4_cfbind_obs_g015_v3 | 0/0 (+0.00) | 2/5 (-1.11) | 1/1 (+0.00) | 0/0 (+0.00) | 0/0 (+0.00) | -1.11 [-3.19, +0.82] |
+| Distinct | mg4_v2_hybrid_g025 | mg4_v2_obs_g045 | 0/0 (+0.00) | 7/0 (+2.59) | 0/5 (-1.14) | 0/0 (+0.00) | 0/0 (+0.00) | +1.46 [-0.48, +3.54] |
+| Distinct | q9_v2_direct_g045 | q9_cfbind_g045_v2 | 0/0 (+0.00) | 4/2 (+0.74) | 7/0 (+1.59) | 2/1 (+1.05) | 1/0 (+2.50) | +5.88 [+0.23, +12.56] |
+| Distinct | q9_v2_direct_g030 | q9_cfbind_g045_v2 | 0/0 (+0.00) | 4/2 (+0.74) | 8/0 (+1.82) | 1/1 (+0.00) | 1/0 (+2.50) | +5.06 [-0.14, +11.42] |
+| Distinct | q9_v2_direct_g030 | q9_v2_direct_g045 | 0/0 (+0.00) | 0/0 (+0.00) | 2/1 (+0.23) | 0/1 (-1.05) | 0/0 (+0.00) | -0.83 [-3.39, +0.91] |
+
+A second run reproduced the complete aggregate file byte for byte. The development receipt is a4e9c7b5681ec1897e3737dd77337b159917a34b4946e10dbe4804c7b3a73c04. Count receipt babb58df67af80f5a918d8916fca02037f642460c38c3bcdf5f61034c7e96c48. Count program d365a39d6b81a012eda59c7f9378c68c68f3a649a902f8e83d735bd02a949d6e. Both training settings and the evaluation protocol remain fixed.
