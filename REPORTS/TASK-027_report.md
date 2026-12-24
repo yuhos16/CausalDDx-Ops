@@ -232,3 +232,7 @@ The saved AdamW states on all four ranks agree with the first active update of m
 ## mg4_ddx_anchor_p125_g025 step=200 elapsed=0.997h · 2026-12-24T23:54:19Z
 
 Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 76.54%, with 3 invalid traces and 1 at the token limit. The ranks generated 3,138,408 tokens. Mean update time was 16.84 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-027_details.md).
+
+## Measure utilization by GPU role through step 200 · 2026-12-24T23:54:53Z
+
+During MedGemma training, the two dedicated rollout engines averaged 34.97% across the two cards. The shared engine averaged 72.86%, and the four policy ranks averaged 77.84%. Rank 0 spent 45.7675% of logged step time in the post-update interval, which includes waiting for the queued rollout, verifying it and reducing the metrics. [Details](TASK-027_details.md).

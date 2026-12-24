@@ -255,3 +255,31 @@ The effective coefficient at update 200 was 0.025. The first 150 updates had zer
 | Derm7pt | 2464 |
 | SkinCon | 2278 |
 | IU-Xray | 773 |
+
+## Measure utilization by GPU role through step 200 · 2026-12-24T23:54:53Z
+
+During MedGemma training, the two dedicated rollout engines averaged 34.97% across the two cards. The shared engine averaged 72.86%, and the four policy ranks averaged 77.84%. Rank 0 spent 45.7675% of logged step time in the post-update interval, which includes waiting for the queued rollout, verifying it and reducing the metrics.
+
+The windows run from the first completed update to the indicated checkpoint. Times are from the UTC training log with one-second resolution. They include checkpoint overhead between updates. Mean step time and the wait fraction use the finer monotonic step timers. The post-update interval includes CPU handling and distributed synchronization and cannot isolate queue latency by itself. Generation and policy computations overlap. The number of sampled responses per second divides the number of updates in each window times 256 by wall-clock seconds.
+
+| Run | Updates | Mean step s | Mean post-update ms | P95 ms | Max ms | Post-update share | Responses/s | Min rollout free GiB | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_ddx_anchor_p125_g025 | 199 | 16.797 | 7687.33 | 11278.72 | 12489.16 | 45.7675% | 15.185 | 8.61 | 32.65 |
+
+| Run | First completion | End | Wall s | Least observed s per card | Gaps over 30 s across cards | Mean GPU % |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| mg4_ddx_anchor_p125_g025 | 2026-12-24T22:57:43.000Z | 2026-12-24T23:53:38.000Z | 3355.0 | 3354.16 | 0 | 64.88 |
+
+Utilization and memory means are time weighted. A second 10-second sampler fills only intervals above three seconds in the one-second series. Intervals still longer than thirty seconds are excluded. The independent 10-second mean is also shown. GPU 2 serves two logical queues sequentially with a single resident engine. These observations describe this seven-device execution. They cannot establish identical throughput or numerical trajectories on eight devices.
+
+| Run | GPU | Assignment | GPU % | 10 s series % | Memory % | Peak memory % | Largest gap s | Extra samples |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_ddx_anchor_p125_g025 | 0 | Rollout 0 | 34.455 | 34.878 | 80.761 | 80.7957 | 1.272 | 0 |
+| mg4_ddx_anchor_p125_g025 | 1 | Rollout 1 | 35.491 | 35.284 | 80.725 | 80.7957 | 1.206 | 0 |
+| mg4_ddx_anchor_p125_g025 | 2 | Rollout 2 and 3 | 72.864 | 73.189 | 80.655 | 80.6573 | 1.205 | 0 |
+| mg4_ddx_anchor_p125_g025 | 3 | Policy 0 | 87.01 | 87.318 | 68.948 | 72.1693 | 1.195 | 0 |
+| mg4_ddx_anchor_p125_g025 | 4 | Policy 1 | 87.575 | 88.55 | 68.615 | 71.9048 | 1.194 | 0 |
+| mg4_ddx_anchor_p125_g025 | 5 | Policy 2 | 65.776 | 66.112 | 68.809 | 71.4571 | 1.247 | 0 |
+| mg4_ddx_anchor_p125_g025 | 6 | Policy 3 | 70.992 | 70.062 | 71.098 | 71.4571 | 1.27 | 0 |
+
+Summary 94ade3c67b374dcb61ebaf22207155b889ac990c6dd2de3f32fbd4c1114b0806. Source-window digests for the one-second and ten-second logs are 2a98cb3cb990bfbad1c976d54b61719e339b3d91a53aa1a56a85a10d790a2d53 and 7a1794af69ef7aba3a5ca60a48b4262a5d67d0f09fa745e479e87011fb7934d2. A second guarded computation independently reread both streams and matched the summary byte for byte.
