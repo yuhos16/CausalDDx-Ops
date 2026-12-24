@@ -524,3 +524,7 @@ Seven physical GPUs are processing eight logical evaluation shards for qwen3_5_9
 ## Pin six Qwen development adapters · 2026-12-24T21:09:22Z
 
 Six step-600 adapters are committed under 81f07ff658a84425079782e577eb9026182e6db1f244bd23ede4553ca3cce4f1. Four supply sealed answers to the same 1,840 screened development questions, verified byte for byte. Two will run new inference. Neither a score nor a prediction determined the roster. [Details](TASK-026_details.md).
+
+## Replay both process weights on the same training mentions (last) · 2026-12-24T21:11:18Z
+
+A negative local credit can coexist with a positive combined advantage. The check below isolates the arithmetic of the two registered process weights on fixed training responses. It keeps the original terminal gate and uses no evaluation scores. It cannot predict how sampling, gradients or accuracy will change under retraining. [Details](TASK-026_details.md).
