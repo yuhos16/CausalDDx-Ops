@@ -2799,3 +2799,22 @@ The effective coefficient at update 103 was 0.000. The first 103 updates had zer
 Both Qwen runs, their clinical panels and all TASK-026 Part C checks retain priority. We queued TASK-027 for MedGemma and Qwen in that order. TASK-024 remains staged and paused pending explicit release. TASK-018 stays closed with zero spend.
 
 TASK-027 targets the first token-aligned occurrence of the gold diagnosis within a differential block on sampled training paths. We will report direct fallback counts separately and retain direct scoring for binary findings. Both prespecified policies will run on the locked training order. The training probe at 4ae0571 is descriptive. It measured a selected subset of correct training responses and does not establish the cause of any held-out score. The controller proposed these configurations after seeing earlier evaluations. We will disclose that history, keep all results and use only train or development data for any decisions. No test-based model or threshold selection is authorized.
+
+## q9_anchor_direct_g045 step=200 elapsed=0.996h · 2026-12-24T16:04:16Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 81.20%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,056,401 tokens. Mean update time was 16.93 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. Adapter 98d425d157a3f0a073b7fd6e13d41f15195674f9c288f752b4a87787a6ce5194. Snapshot 088cbe599ba2dca473b835a3a0c0cebb84bfeff6f105ae6a524580f6db75ac1c across 17 files. Audit 54d893638fd248f92b0284125aabaf9c4d9efa5d50566733c5a34ab98f4e16e8. Signed rank receipts 145cbf70d1fd2e4df3b1e49f03b0f4b081e705fa133a35ff7f938b799a090c9a.
+
+The independent receipt calculation verified 82,594 directed observations, 11 repeated observations, 1,890 attenuated responses and 0 cited and placebo comparisons. Positive unscaled contrasts occurred on 0 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.000000, mean placebo minus cited log probability 0.000000, active fraction 0.000000, and mean squared placebo drift 0.000000. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 0 observation-conditioned and 0 direct pairs against the training prompt formats. Joint tokenization scores from the first changed token. The peak sampled KL was 0.0168604. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 200 was 0.000. The first 200 updates had zero interventions. The active phase has 0 updates and 0 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 0 |
+| SkinCon | 0 |
+| IU-Xray | 0 |
