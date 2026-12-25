@@ -266,3 +266,7 @@ We reconstructed the single selected finding in each bound Derm7pt diagnosis res
 ## Check the fixed training and development inputs for Qwen3.5-9B · 2026-12-25T16:24:45Z
 
 Both CPU passes confirm the step-600 Qwen3.5-9B CausalDDx-CFBind-only adapter matches the one bound for screened development. The archived training and validation controls have matching step-600 weights, with their original cases and prompts intact. Binding a195e9c0b09cb9d42616cb26f5a1663c66c789a1876d68cd22dc83e01a00c187. [Details](TASK-029_details.md).
+
+## Seal development responses before joining targets · 2026-12-25T16:41:09Z
+
+We verified 12,674 first structured responses across 52 shards on the two fixed endpoints. Each generated 1,840 original answers and 4,497 answers with a within-case image change. All twelve workers completed under the guard. Two CPU passes verified the prompt hashes, the original token counts and the archived controls. Response seal 3570bf0905cd05643221ad26aed3baeb45a510e36ee3264b8f63a9fa3bfc2024. [Details](TASK-029_details.md).
