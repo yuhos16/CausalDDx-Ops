@@ -509,3 +509,22 @@ Rows weight each selected response equally, including repeated draws of the same
 | Binary direct · present | 1225 | 9554 | 0.0328461 | 25/9554 (0.26%) | 208/9554 (2.18%) | 11/9554 (0.12%) | 11/9554 (0.12%) | 8045/9554 (84.21%) | 6055/9554 (63.38%) | 1.109 | 1.17649 |
 
 The pre-binding updates contain no pairs. The two CPU passes verified rank digests, route totals and the original update statistics. The diagnostic is conditional on sampled correct responses with an assigned placebo. No aggregate estimates performance on unselected responses. Training snapshot audit 7b2bbaf226feb0a386cb2261cf7ccf7acd863a9372d1b0e6f8086ab6d6407dba. Rank receipts ce715047ef743e9f56c92e2b722b049415b6708a990ce6fbb4d193596b124a3c. Diagnostic d9437360052ae2eea26a5d0c1235e0acca5d4d6710a83353ee8e617011176566. Program 511046fe49c8f7bc0887daa9d5ab00f63c30ebb5389a0d9784d33a5a9a5af6f5.
+
+## Verify frozen adapter identities for the paired mg4 training comparison · 2026-12-25T01:48:33Z
+
+| Policy | Step | Adapter SHA-256 |
+| --- | ---: | ---: |
+| mg4_anchor_hybrid_g020 | 250 | 7ad4bafb1437f64d2c7be9ebe3d71b212731882b3731c430ed043a3aaa9d0d97 |
+| mg4_anchor_hybrid_g020 | 251 | 67fdccd6afd01e552fbe92a4ea6077cb776798a2d2b8e4d1c9cff6883cc2df3c |
+| mg4_anchor_hybrid_g020 | 400 | f8bab7a979cdc1596aa269c142b7a6ab022e5d975d1b8eb17460755775d55412 |
+| mg4_anchor_hybrid_g020 | 600 | e5f6a8b659b8325bc11683ad38ab10ed2cb992e1d8b39e44afb1f1f7d455cac8 |
+| mg4_anchor_hybrid_g040 | 250 | df288265b1b0a165395519ff47ed5be2616023623b192eff69e06d5a2ad3cf39 |
+| mg4_anchor_hybrid_g040 | 251 | e7cc3e0c0b27d76ab94203e6f13f1631458949fe117301a8f0ac12b35ead80a4 |
+| mg4_anchor_hybrid_g040 | 400 | 96859bb7f360688acd32f5c0fd8a28541fbf44126d6b92bcd1d68c136270a306 |
+| mg4_anchor_hybrid_g040 | 600 | 6c6b4b3bba19f37dfef39fa7b170d4c92d80375c28e4110fba722f78bd2c8fe5 |
+| mg4_ddx_anchor_p125_g025 | 150 | 84fa08bb4027987bf9e2c953d2accd98f9de2daa10cc5f965134dfd1758e121b |
+| mg4_ddx_anchor_p125_g025 | 600 | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde |
+| mg4_outcome_acl_v2 | 600 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 |
+| mg4_sonly_ont_v2 | 600 | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 |
+
+The readback first reproduces each previous worker with its own frozen weights. Only the in-memory adapter changes between conditions. The controls are Outcome-GRPO and CausalDDx-GRPO-only (ontology). All 12 adapter digests and their source receipts were checked twice. Binding e582073e4ae0ee0504d1b9d5b3eb615ef86b5ad0d62a1b2080d271faf5113986.
