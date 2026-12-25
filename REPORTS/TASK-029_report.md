@@ -378,3 +378,7 @@ A second CPU implementation reproduced 152 policy intervals and 266 paired contr
 ## Check the clinical contrasts against simultaneous bootstrap bands · 2026-12-25T16:54:05Z
 
 Of the 266 registered contrasts, 124 marginal percentile intervals exclude zero. The secondary simultaneous bands exclude zero for 83 contrasts, with 34 positive and 49 negative. Another 172 bands include zero and 11 bootstrap distributions have negligible dispersion. This check covers the clinical family only. It does not address prior model development or variation across training seeds. [Details](TASK-029_details.md).
+
+## Seal the pure text inversion measurements · 2026-12-25T16:54:38Z
+
+The two new policies returned 790 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-029_details.md).

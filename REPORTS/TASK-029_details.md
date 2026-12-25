@@ -2219,3 +2219,16 @@ The archive passed the ordered cluster and shared draw checks for each panel. Wi
 | SkinCon unseen | 28 | 3.75517 |
 
 Registered plan 7876c176f5c1d2c00ba30ef4dc42be67733a2deb22b2e3096b512044d23d91b0. Source 591b77d3e49ed5594fa4d728f96e2956dbcce872f4c6a90fef1e04fff70fb006. Secondary result 1988053155d07ee67f5369ba07ca7c07f278bf85d61c6fde80eec48c90574930.
+
+## Seal the pure text inversion measurements · 2026-12-25T16:54:38Z
+
+The two new policies returned 790 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers.
+
+| Policy | Eligible | Ineligible |
+| --- | ---: | ---: |
+| mg4_ddx_cfbind_only_g025 | 395 | 0 |
+| q9_ddx_cfbind_only_g045 | 395 | 0 |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| text.json | 1350349da0952dff4d675fd375d97401e57c1f6c8838ef3e6e4cdda7f27e0e4f |
