@@ -1409,3 +1409,31 @@ Both CPU passes verified all 12 controls, the completed MedGemma endpoint and th
 TASK-029 is queued behind both specialty stages. Its two seed 2027 policies use the same first diagnosis span and intact anchor with zero process weight. The four requested cells use process weight 0.25 for the ontology control on both models. The full MedGemma policy uses 0.125. This difference precludes interpreting its four-cell contrast as an interaction at a single process dose. The Qwen process doses match. No further training is launched from this receipt.
 
 Dispatch 84fff69222feb462b0e4d8fb3ba4d8bd23a05695f5e22f23104726e5ea15cd17. Task f6b98d96fdb9fa96a35341ddea4cebb569276c209d3cb72ceee08fbb074dc6d1. Control identities 699bb0aa5b657c43b6f0e40190aed0767108f57f6621ecc9e139b4390496029f. Four endpoint identities ce2ba7518e2d5be10fc091932442b1a4167bdad4b177479a9e08e3ef9b9c8b24. TASK-018 remains closed with no new expenditure. TASK-024 remains superseded.
+
+## q9_ddx_anchor_p250_g045 step=400 elapsed=1.921h · 2026-12-25T04:11:18Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 82.26%, with 6 invalid traces and 0 at the token limit. The ranks generated 6,127,736 tokens. Mean update time was 16.72 seconds. Highest policy allocation was 42.59 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. Adapter 4e62f34547a7bbf8b676371ab27e2de612f5cc2bcbac24dc3186267bfa69e243. Snapshot 2e60c2615cbf57f6a1691272a65ab8c3baf08b5f7d1cb8a60be272ae572abf40 across 17 files. Audit e2b1309dae80f621a7a0553c39d5361bb021155178ca52ca540c2b264feeceb4. Signed rank receipts 82f9f38070de0cb0b86bea8c3b170cbe3316dc2c7d466e7b15fc2d52bce856a2.
+
+The independent receipt calculation verified 165,764 directed observations, 35 repeated observations, 2,968 attenuated responses and 23,985 cited and placebo comparisons. Positive unscaled contrasts occurred on 21,282 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.068182, mean placebo minus cited log probability 2.244707, active fraction 0.168924, and mean squared placebo drift 0.211766. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 5,870 first-mention pairs, 0 diagnostic fallbacks and 18,115 direct binary pairs. The first-mention path keeps sampled token IDs. Direct answers use joint encoding. The peak sampled KL was 0.0347147. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 400 was 0.045. The first 200 updates had zero interventions. The active phase has 200 updates and 5 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Active phase | Steps | Effective λ | Intact NLL | Capped NLL | Contrast | Binding loss | Placebo MSE | Over NLL cap % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_ddx_anchor_p250_g045 | 200 | 0.045 | 0.019986 | 0.019377 | 0.126675 | 0.136364 | 0.423532 | 0.098 |
+
+| Update | Effective λ | Pairs | Intact NLL | Binding loss | Placebo MSE | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 200 | 0.0 | 0 | 0.00000 | 0.00000 | 0.00000 | 42.22983 |
+| 201 | 0.045 | 118 | 0.01659 | 0.29208 | 0.04162 | 42.22983 |
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 11558 |
+| SkinCon | 9235 |
+| IU-Xray | 3192 |
