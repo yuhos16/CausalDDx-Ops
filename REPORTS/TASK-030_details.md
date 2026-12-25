@@ -209,3 +209,9 @@ The matched process control retained the mean faithfulness gate, risk shaping an
 | Derm7pt | 0 |
 | SkinCon | 0 |
 | IU-Xray | 0 |
+
+## Start mg4_grpo_only_p125_u100 clinical evaluation · 2026-12-25T20:23:02Z
+
+Seven physical GPUs are processing eight logical evaluation shards for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_mg4_grpo_only_p125_u100. Adapter SHA-256 is e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d.
