@@ -3952,3 +3952,14 @@ SkinCon ab6f6bdee4d2ae9f54b32ffe69b181e95cc7edab4443d0b22496af2928c3bd1b. Earlie
 All 672 logical files and their metadata passed independent source and prompt reconstruction. The 96 new files and 576 sealed references contain 75,208 first responses and 56,714 risk records. The worker measured 2,844 candidate intervention pairs before any correctness filter. 0 edited tensors equaled their originals. Counts after clinical eligibility may be much smaller.
 
 The 42 single-case no-cache teacher-forced checks have maximum absolute log probability discrepancy 2 and maximum option probability discrepancy 0.0865064. Both paths evaluate the same strings. Differences are retained as numerical diagnostics. No response or score was replaced. The joint seal is b3b6baa0ccde6e583e5709ee16ff8ff024fd0fd09a0b62695c2f32a6cf94376b. Only now may the statistical program read references.
+
+## Bind the numerical comparison to the sealed C2 requests · 2026-12-25T06:13:26Z
+
+The signed C2 seal b3b6baa0ccde6e583e5709ee16ff8ff024fd0fd09a0b62695c2f32a6cf94376b fixes the original contexts and intervention tensors. The secondary design binds all seven MedGemma policies, three source datasets and eight logical shards to independent BF16 and FP32 replay. The two precision modes must agree on 4,051 projected image digests, with 28,357 intact scores in each mode.
+
+Of 336 files, 288 are original references with unchanged metadata. Each mode adds 4,051 new requests from the new MedGemma policy. Plan SHA-256 41d9818a8c0dfd2dc79e6e571763af8e5e2299f8391d54d4c62070e6034f30c3. Replay and verification receipts follow.
+
+| Guard | SHA-256 |
+| --- | --- |
+| design | d043daf27f751067edd87fb0d2b6472478f61e5bdbff23c54827e7481634ec43 |
+| design_verify | 9dd3245f58225f696be1d3dfd5971121698327e1b96e6a817eaa68bd82559f9b |
