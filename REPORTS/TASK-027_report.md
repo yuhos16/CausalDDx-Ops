@@ -673,3 +673,7 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 | q9_sonly_ont_v2 | correct_text | Absent | 218 | 63.30 [57.34, 68.81] |
 | q9_sonly_ont_v2 | correct_text | Present | 82 | 12.20 [6.10, 18.29] |
 | q9_sonly_ont_v2 | correct_text | Unassigned | 0 | — |
+
+## Link structured first answers to volunteered checklist coverage · 2026-12-25T05:54:52Z
+
+These are retrospective counts at the fixed endpoints. With the ontology CausalDDx-GRPO-only reference, Qwen CausalDDx missed 13 additional DDI malignancies and recovered none. It corrected 49 benign errors and introduced two. MedGemma CausalDDx recovered 12 malignancies and lost four. On unseen SkinCon concepts, MedGemma reduced false alarms from 1,385 to 609 and true positives from 71 to 59. Qwen increased true positives from 48 to 69 and false alarms from 115 to 203. The direction of the change depends on the endpoint and the reference. The MedGemma comparisons depend on the control version. Historical structured first answers exceed the current point estimates on DDI BAcc, Derm7pt melanoma recall and IU-Xray negative specificity. We restrict comparative claims to the named references. [Details](TASK-027_details.md).
