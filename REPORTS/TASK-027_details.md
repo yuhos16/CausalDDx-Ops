@@ -4725,3 +4725,22 @@ Each row uses the intersection of eligible cases with identical selected criteri
 | Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | 55 | -0.08 [-4.54, +3.74] | -0.01 [-4.51, +3.84] | 51 | -1.96 [-9.80, +3.92] |
 | Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | 110 | +0.62 [-1.24, +2.87] | +0.69 [-1.16, +2.91] | 109 | +0.92 [-1.83, +3.67] |
 | Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | 112 | +1.97 [+0.49, +3.64] | +1.99 [+0.51, +3.67] | 109 | +0.00 [-4.59, +4.59] |
+
+## Audit seven GPU timelines through analysis · 2026-12-25T06:20:54Z
+
+Across seven GPUs from 2026-12-24T22:52:01.000Z through the end of analysis at 2026-12-25T06:19:50.841Z, the wall-time weighted utilization was 66.43%. The two completed training windows averaged 71.01%. The overall figure includes keepalive periods and time outside the identified jobs.
+
+| Window | Wall hours | Mean utilization % | Observed % | Zero readings by time % | Utilization integral in GPU-hours |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Training | 5.7063 | 71.006 | 100.000 | 21.877 | 28.3628 |
+| Clinical | 0.8742 | 61.028 | 100.000 | 28.158 | 3.7345 |
+| Interventions | 0.2466 | 34.487 | 100.000 | 48.027 | 0.5953 |
+| Signatures | 0.2265 | 44.703 | 100.000 | 42.947 | 0.7089 |
+| Precision | 0.1023 | 47.090 | 100.000 | 43.551 | 0.3371 |
+| Keepalive | 0.2178 | 63.397 | 100.000 | 5.248 | 0.9664 |
+| Other | 0.0902 | 0.571 | 100.000 | 99.032 | 0.0036 |
+| All | 7.4638 | 66.432 | 100.000 | 24.861 | 34.7085 |
+
+Each guarded window includes initialization and shutdown. Overlapping auxiliary work contributes to measured utilization within that window. Guard times do not isolate kernels by process. Keepalive uses recorded worker launch and release times, including startup. Other covers transitions and computation outside these windows. The utilization integral sums the observed fractions across devices and time. It does not measure useful FLOPs. A zero reading refers to that sampling interval.
+
+The one-second GPU series is supplemented from the ten-second series only for gaps above three seconds. Gaps over 30 seconds after merging contribute no measured time. The source files retain 0 out-of-range readings, excluded before aggregation. The second pass matched the complete receipt. SHA-256 1da57e7d2b208bd72b40b5ffe2dad6ec543c2fe31803e59057c707eb9686d8aa. Raw one-second input a40901fc1c0c8b767c164987967f77ba68e321f9b9961e534f233ae090fa1f53. Raw ten-second input 35dfac6a089e4315dd7bcfe897fb165d2ed61831cf358e37fa496c7400accea5. Keepalive log c8074d1b040a5109ae64ee63d3589daf7a54663087647535b5a76704144d23e5.
