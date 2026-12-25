@@ -177,3 +177,31 @@ We checked the first update that used binding against the two adjacent ZeRO-2 ch
 We recovered the combined gradient from the change in first moments on all four ranks, using decay 0.90. Its norm was 0.12606574 compared with 0.12606573 from the logged norm and clipping rule. The second moment recurrence with decay 0.95 had a relative L1 discrepancy of 2.32e-08. These checks cover the combined GRPO and binding update. They cannot isolate a binding gradient or establish a clinical benefit.
 
 The 13 synthetic AdamW checks passed. The same CPU arithmetic reproduced both previously recorded CausalDDx updates. Two passes agreed for the current policy. Arithmetic revision 55ed94774e39c3adc7c92adccb15a8b1ce60c3d2. Program set 7f5205505d197ea47e3f191ad507dab567eefd31efe7f769c1a6a3cb948f82dc. Training prefix ef78ceb661495f6057b324fd8a17794ee5890c82d99d46fcf8ff0cc896a60261. Checkpoint pair 9f6c54fc86bdff9909ed40bda2d5163a6fae50209ce44ed9c9da18d69d836470.
+
+## mg4_ddx_cfbind_only_g025 step=200 elapsed=1.007h · 2026-12-25T11:03:41Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 76.59%, with 2 invalid traces and 0 at the token limit. The ranks generated 3,089,797 tokens. Mean update time was 17.00 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 7bc30dbc508ff2da6138cac55ac6f1aecc14dcce5124cd76bfdc05080143f768. Adapter 7a9810e610f9b11585334fd825da89bbdc50889184ba2552f190ae9c2f2f756e. Snapshot 9342e8e2ae54db2c87f206e4c4aa7a7ae94c1a5f8c2404955893530b3a0a6189 across 17 files. Audit 3469b3137697b81b660cc5d85786c6d1500393861c03fc23798ad1ad3ec71153. Signed rank receipts 48abcdf0ea2d9a72ceea4fc9eb788dd14bd6da594e58ab15f1d378e72109aac5.
+
+The independent receipt calculation verified 85,813 directed observations, 47 repeated observations, 0 attenuated responses and 5,479 cited and placebo comparisons. Positive unscaled contrasts occurred on 3,932 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.067601, mean placebo minus cited log probability 0.392275, active fraction 0.194040, and mean squared placebo drift 0.044266. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 1,078 first-mention pairs, 0 diagnostic fallbacks and 4,401 direct binary pairs. The first-mention path keeps sampled token IDs. Direct answers use joint encoding. The peak sampled KL was 0.00689785. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 200 was 0.025. The first 150 updates had zero interventions. The active phase has 50 updates and 1 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Active phase | Steps | Effective λ | Intact NLL | Capped NLL | Contrast | Binding loss | Placebo MSE | Over NLL cap % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_ddx_cfbind_only_g025 | 50 | 0.025 | 0.049141 | 0.045588 | 0.247610 | 0.270403 | 0.177065 | 0.323 |
+
+| Update | Effective λ | Pairs | Intact NLL | Binding loss | Placebo MSE | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 150 | 0.0 | 0 | 0.00000 | 0.00000 | 0.00000 | 32.40053 |
+| 151 | 0.025 | 123 | 0.01211 | 0.23882 | 0.00759 | 32.40053 |
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 2439 |
+| SkinCon | 2267 |
+| IU-Xray | 773 |

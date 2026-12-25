@@ -122,3 +122,7 @@ Verified 151 optimizer updates and 38,656 sampled responses. Mean training accur
 ## Verify the first active CausalDDx-CFBind-only optimizer update for MedGemma-4B · 2026-12-25T10:51:41Z
 
 We checked the first update that used binding against the two adjacent ZeRO-2 checkpoints. The new update included 123 assigned pairs. On MedGemma-4B, 59,590,147 of 59,604,992 FP32 master values changed. The relative L2 discrepancy between the observed change and an independent double-precision AdamW calculation was 0.04096%. [Details](TASK-029_details.md).
+
+## mg4_ddx_cfbind_only_g025 step=200 elapsed=1.007h · 2026-12-25T11:03:41Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 76.59%, with 2 invalid traces and 0 at the token limit. The ranks generated 3,089,797 tokens. Mean update time was 17.00 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING. [Details](TASK-029_details.md).
