@@ -840,3 +840,11 @@ The effective coefficient at update 201 was 0.045. The first 200 updates had zer
 | Derm7pt | 55 |
 | SkinCon | 48 |
 | IU-Xray | 16 |
+
+## Verify the first active CausalDDx-CFBind-only optimizer update for Qwen3.5-9B · 2026-12-25T14:29:51Z
+
+We checked the first update that used binding against the two adjacent ZeRO-2 checkpoints. The new update included 119 assigned pairs. On Qwen3.5-9B, 58,184,099 of 58,195,968 FP32 master values changed. The relative L2 discrepancy between the observed change and an independent double-precision AdamW calculation was 0.0359%.
+
+We recovered the combined gradient from the change in first moments on all four ranks, using decay 0.90. Its norm was 0.16370974 compared with 0.16370974 from the logged norm and clipping rule. The second moment recurrence with decay 0.95 had a relative L1 discrepancy of 2.39e-08. These checks cover the combined GRPO and binding update. They cannot isolate a binding gradient or establish a clinical benefit.
+
+The 13 synthetic AdamW checks passed. The same CPU arithmetic reproduced both previously recorded CausalDDx updates. Two passes agreed for the current policy. Arithmetic revision 55ed94774e39c3adc7c92adccb15a8b1ce60c3d2. Program set 7f5205505d197ea47e3f191ad507dab567eefd31efe7f769c1a6a3cb948f82dc. Training prefix 869a995ac79476dc492890170181eda3db3195f2306114725e57a2a56d2fd974. Checkpoint pair 837cc2d6c5e7ce1730508362b64b2b7a4fd0b94d4fe727829cca96447a1b5b02.
