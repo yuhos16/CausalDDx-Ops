@@ -190,3 +190,7 @@ The 70-hour guard registered q9_ddx_cfbind_only_g045 at 2026-12-25T13:26:27.1932
 ## Pair clinical outcomes for MedGemma CausalDDx-CFBind-only · 2026-12-25T13:26:57Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 5cce0218a4ba7d845d7dfcb0bc724f16a4a716485412bc6a68a6ef49ae48e2c7. [Details](TASK-029_details.md).
+
+## q9_ddx_cfbind_only_g045 step=3 elapsed=0.079h · 2026-12-25T13:31:52Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 80.99%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,431 tokens. Mean update time was 21.08 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-029_details.md).
