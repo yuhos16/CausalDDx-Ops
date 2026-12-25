@@ -27,3 +27,7 @@ Committed 475,804 of 552,154 new first responses in 3,775 atomic files. The seve
 ## Part B1 responses progress · 2026-12-25T08:55:41Z
 
 Committed 548,771 of 552,154 new first responses in 4,694 atomic files. The seven devices averaged 75.77% utilization from 2026-12-25T06:31:52Z. The phase is open and no new scores have been released.
+
+## Seal all 605,906 first responses · 2026-12-25T08:59:09Z
+
+The archive now contains 552,154 new first responses. The eight reusable PathVQA controls supply another 53,752 byte-verified first responses. Two CPU passes verified model identities, native prompt tokens and complete question order before risk extraction. [Methods and verification](TASK-028_details.md).
