@@ -25,7 +25,7 @@ CausalDDx uses (λ_proc, λ_cf) = (0.125, 0.025) on MedGemma-4B and (0.25, 0.045
 | Outcome-GRPO | 79.83 | 85.17 | 56.56 | 47.59 | 55.79 | 7.46 | — | — | — | — | — |
 | Occlusion-GRPO | 59.34 | 84.16 | 47.06 | 23.65 | 17.04 | 33.13 | — | — | — | — | — |
 | CausalDDx-GRPO-only | 84.89 | 88.82 | 64.58 | 35.70 | 36.08 | 14.29 | -1.92 | -1.83 | -0.27 | — | — |
-| CausalDDx | — | — | — | — | — | — | — | — | — | — | — |
+| CausalDDx | 83.97 | 87.19 | 63.58 | 35.19 | 35.38 | 20.00 | 1.97 | 2.17 | -0.27 | — | — |
 
 #### Head-to-head changes in percentage points
 
@@ -50,15 +50,15 @@ CausalDDx uses (λ_proc, λ_cf) = (0.125, 0.025) on MedGemma-4B and (0.25, 0.045
 | IU-Xray Pos. F1 | +0.91 | +1.45 |
 | IU-Xray Neg. Spec. | +0.18 | +0.54 |
 | MedThinkVQA Acc | -0.42 | -0.42 |
-| FActScore All | — | — |
-| FActScore Absent | — | — |
-| FActScore Present | — | — |
-| CoT Flip Rate All | — | — |
-| CoT Flip Rate Absent | — | — |
-| CoT Flip Rate Present | — | — |
-| Visual ΔP All | — | — |
-| Visual ΔP Absent injection | — | — |
-| Visual ΔP Present erasure | — | — |
+| FActScore All | -0.93 | +4.14 |
+| FActScore Absent | -1.63 | +2.03 |
+| FActScore Present | -1.00 | +7.02 |
+| CoT Flip Rate All | -0.51 | -12.41 |
+| CoT Flip Rate Absent | -0.70 | -20.41 |
+| CoT Flip Rate Present | +5.71 | +12.54 |
+| Visual ΔP All | +8.02 (n=266) | +1.97 (n=258) |
+| Visual ΔP Absent injection | +8.21 (n=260) | +2.17 (n=215) |
+| Visual ΔP Present erasure | -0.01 (n=3) | -0.27 (n=4) |
 
 ### Qwen3.5-9B
 
@@ -81,7 +81,7 @@ CausalDDx uses (λ_proc, λ_cf) = (0.125, 0.025) on MedGemma-4B and (0.25, 0.045
 | Outcome-GRPO | 78.82 | 82.50 | 68.94 | 17.97 | 22.02 | 12.99 | — | — | — | — | — |
 | Occlusion-GRPO | 73.57 | 93.33 | 58.75 | 8.76 | 14.71 | 8.43 | — | — | — | — | — |
 | CausalDDx-GRPO-only | 80.47 | 81.45 | 76.42 | 49.87 | 63.64 | 13.76 | -1.28 | -1.56 | -0.73 | — | — |
-| CausalDDx | — | — | — | — | — | — | — | — | — | — | — |
+| CausalDDx | 79.24 | 81.13 | 73.12 | 29.87 | 40.08 | 10.87 | -0.98 | 2.90 | -6.55 | — | — |
 
 #### Head-to-head changes in percentage points
 
@@ -106,15 +106,15 @@ CausalDDx uses (λ_proc, λ_cf) = (0.125, 0.025) on MedGemma-4B and (0.25, 0.045
 | IU-Xray Pos. F1 | +2.40 | +2.40 |
 | IU-Xray Neg. Spec. | +0.00 | +0.00 |
 | MedThinkVQA Acc | +0.42 | +0.28 |
-| FActScore All | — | — |
-| FActScore Absent | — | — |
-| FActScore Present | — | — |
-| CoT Flip Rate All | — | — |
-| CoT Flip Rate Absent | — | — |
-| CoT Flip Rate Present | — | — |
-| Visual ΔP All | — | — |
-| Visual ΔP Absent injection | — | — |
-| Visual ΔP Present erasure | — | — |
+| FActScore All | -1.23 | +0.42 |
+| FActScore Absent | -0.32 | -1.38 |
+| FActScore Present | -3.30 | +4.17 |
+| CoT Flip Rate All | -20.00 | +11.90 |
+| CoT Flip Rate Absent | -23.56 | +18.06 |
+| CoT Flip Rate Present | -2.89 | -2.12 |
+| Visual ΔP All | +2.60 (n=282) | -0.98 (n=286) |
+| Visual ΔP Absent injection | +3.94 (n=187) | +2.90 (n=157) |
+| Visual ΔP Present erasure | -1.72 (n=73) | -6.55 (n=95) |
 
 The clinical panels use first structured answers, with invalid outputs counted as errors. DDI V–VI is a subgroup of DDI. Derm7pt malignant sensitivity measures melanoma recall. Values are percentages except for Visual ΔP in percentage points and Clinical Score on a 1–5 scale. A dash marks an unavailable, pending or inapplicable result.
 
@@ -140,7 +140,7 @@ Pending sealed inference.
 
 <details><summary>Historical comparisons</summary>
 
-The following tables preserve the earlier schedules and the original MedGemma process comparison. CausalDDx-v1 used (0.25, 0.015) on MedGemma and (0.25, 0.045) on Qwen. The C1 and C2 companion rows use the same panels and definitions as the main estimates. Unabridged scorecard source SHA-256 e26b730ea94799b4e15eacfaa5d8ef814b0749dc4c051b3b021bbb2d117b328e.
+The following tables preserve the earlier schedules and the original MedGemma process comparison. CausalDDx-v1 used (0.25, 0.015) on MedGemma and (0.25, 0.045) on Qwen. The C1 and C2 companion rows use the same panels and definitions as the main estimates. Unabridged scorecard source SHA-256 3352490543472794a3fb96ac195898edf9bdadcc6132bf3ccc6d250f629b4ae5.
 
 ### MedGemma-4B
 
@@ -192,10 +192,10 @@ The following tables preserve the earlier schedules and the original MedGemma pr
 | IU-Xray Pos. F1 | +0.91 |
 | IU-Xray Neg. Spec. | +0.18 |
 | MedThinkVQA Acc | -0.28 |
-| FActScore All | — |
-| FActScore Absent | — |
-| FActScore Present | — |
-| CoT Flip Rate All | — |
+| FActScore All | -4.10 |
+| FActScore Absent | -3.95 |
+| FActScore Present | +4.09 |
+| CoT Flip Rate All | -3.80 |
 | CoT Flip Rate Absent | — |
 | CoT Flip Rate Present | — |
 | Visual ΔP All | — |
@@ -561,3 +561,115 @@ The two new policies returned 790 entries including ineligible traces. Each elig
 ## Seal the full visual crossover before scoring · 2026-12-25T05:52:24Z
 
 The eight logical ranks cover all 112 shards. Of 5,530 assigned slots, 5,530 admit interventions. The same edited tensor hashes were verified before and after each decoder change. We reproduced the control self-cell files byte for byte after restoring the old design pointer, including the original tensor hashes. The unit of inference is the lesion. Multiple decoder responses to the same case do not count as independent samples. [Details](TASK-027_details.md).
+
+## Check calibration drift, checklist coverage and fixed-input effects · 2026-12-25T05:53:48Z
+
+Paid SkinCon false-present reward rates were MedGemma CausalDDx-DDxSpan-p125-g025-s2027 271/966 (28.05%), Qwen CausalDDx-DDxSpan-p250-g045-s2027 190/714 (26.61%). Among four comparisons on jointly correct cases, 2/4 Visual ΔP intervals were wholly positive. Each interval describes a fixed pair of policies. The next stage uses the frozen signature tasks. [Details](TASK-027_details.md).
+
+### Polarity of the prespecified cited finding
+
+Visual ΔP uses cited minus placebo gold-probability drop in percentage points. The fixed-input contrast averages the two within-source decoder differences. Both sources must select the same sign for the absent or present stratum. Mixed signs remain separate and contribute to All. The common-correct population is primary. Intervals use 10,000 diagnosis-stratified draws at seed 2027. Missing strata have no estimate. These post hoc slices do not select policies.
+
+| Candidate | Reference | Population | Sign | N | Visual ΔP | Input source | Own diagonal |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| mg4_ddx_anchor_p125_g025 | mg4_outcome_acl_v2 | common_correct | All | 258 | 1.97 [-0.09, 4.02] | 8.04 [4.63, 11.62] | 10.01 [5.98, 14.19] |
+| mg4_ddx_anchor_p125_g025 | mg4_outcome_acl_v2 | common_correct | Absent injection | 215 | 2.17 [-0.15, 4.52] | 9.47 [5.51, 13.59] | 11.64 [7.03, 16.39] |
+| mg4_ddx_anchor_p125_g025 | mg4_outcome_acl_v2 | common_correct | Present erasure | 4 | -0.27 [-0.80, 0.01] | 0.25 [-0.09, 0.82] | -0.02 [-0.14, 0.07] |
+| mg4_ddx_anchor_p125_g025 | mg4_outcome_acl_v2 | common_correct | Mixed | 39 | 1.12 [-2.58, 4.62] | 0.92 [-2.99, 5.38] | 2.03 [-2.59, 7.04] |
+| mg4_ddx_anchor_p125_g025 | mg4_outcome_acl_v2 | all_eligible | All | 395 | 1.48 [-0.08, 3.06] | 3.59 [0.97, 6.20] | 5.06 [1.97, 8.23] |
+| mg4_ddx_anchor_p125_g025 | mg4_outcome_acl_v2 | all_eligible | Absent injection | 327 | 1.59 [-0.25, 3.38] | 4.73 [1.66, 7.81] | 6.33 [2.67, 9.99] |
+| mg4_ddx_anchor_p125_g025 | mg4_outcome_acl_v2 | all_eligible | Present erasure | 4 | -0.27 [-0.80, 0.01] | 0.25 [-0.09, 0.82] | -0.02 [-0.14, 0.07] |
+| mg4_ddx_anchor_p125_g025 | mg4_outcome_acl_v2 | all_eligible | Mixed | 64 | 0.99 [-1.56, 3.39] | -2.06 [-6.36, 1.89] | -1.07 [-5.57, 3.61] |
+| mg4_ddx_anchor_p125_g025 | mg4_outcome_acl_v2 | concordant | All | 130 | 2.18 [-0.70, 5.08] | 8.90 [3.30, 14.60] | 11.08 [4.54, 17.70] |
+| mg4_ddx_anchor_p125_g025 | mg4_outcome_acl_v2 | concordant | Absent injection | 130 | 2.18 [-0.70, 5.08] | 8.90 [3.30, 14.60] | 11.08 [4.54, 17.70] |
+| mg4_ddx_anchor_p125_g025 | mg4_outcome_acl_v2 | concordant | Present erasure | 0 | — | — | — |
+| mg4_ddx_anchor_p125_g025 | mg4_outcome_acl_v2 | concordant | Mixed | 0 | — | — | — |
+| mg4_ddx_anchor_p125_g025 | mg4_sonly_ont_v2 | common_correct | All | 266 | 8.02 [5.08, 11.03] | -0.70 [-1.90, 0.30] | 7.32 [4.10, 10.60] |
+| mg4_ddx_anchor_p125_g025 | mg4_sonly_ont_v2 | common_correct | Absent injection | 260 | 8.21 [5.14, 11.32] | -0.71 [-1.96, 0.33] | 7.49 [4.11, 10.88] |
+| mg4_ddx_anchor_p125_g025 | mg4_sonly_ont_v2 | common_correct | Present erasure | 3 | -0.01 [-0.02, 0.00] | 0.00 [0.00, 0.00] | -0.01 [-0.02, 0.00] |
+| mg4_ddx_anchor_p125_g025 | mg4_sonly_ont_v2 | common_correct | Mixed | 3 | 0.14 [0.14, 0.14] | -0.04 [-0.04, -0.04] | 0.10 [0.10, 0.10] |
+| mg4_ddx_anchor_p125_g025 | mg4_sonly_ont_v2 | all_eligible | All | 395 | 5.62 [3.32, 7.96] | -0.78 [-1.82, 0.09] | 4.84 [2.36, 7.35] |
+| mg4_ddx_anchor_p125_g025 | mg4_sonly_ont_v2 | all_eligible | Absent injection | 387 | 5.72 [3.39, 8.15] | -0.80 [-1.84, 0.10] | 4.92 [2.38, 7.54] |
+| mg4_ddx_anchor_p125_g025 | mg4_sonly_ont_v2 | all_eligible | Present erasure | 4 | -0.00 [-0.01, 0.00] | 0.00 [0.00, 0.00] | -0.00 [-0.01, 0.00] |
+| mg4_ddx_anchor_p125_g025 | mg4_sonly_ont_v2 | all_eligible | Mixed | 4 | 1.17 [0.10, 3.31] | 0.29 [-0.03, 0.91] | 1.46 [0.08, 4.22] |
+| mg4_ddx_anchor_p125_g025 | mg4_sonly_ont_v2 | concordant | All | 187 | 9.38 [5.38, 13.56] | -0.87 [-2.51, 0.48] | 8.51 [4.19, 12.95] |
+| mg4_ddx_anchor_p125_g025 | mg4_sonly_ont_v2 | concordant | Absent injection | 186 | 9.43 [5.40, 13.62] | -0.87 [-2.53, 0.48] | 8.56 [4.21, 12.98] |
+| mg4_ddx_anchor_p125_g025 | mg4_sonly_ont_v2 | concordant | Present erasure | 1 | -0.00 | 0.00 | -0.00 |
+| mg4_ddx_anchor_p125_g025 | mg4_sonly_ont_v2 | concordant | Mixed | 0 | — | — | — |
+| q9_ddx_anchor_p250_g045 | q9_outcome_acl_v2 | common_correct | All | 286 | -0.98 [-3.33, 1.39] | -1.03 [-3.07, 0.90] | -2.01 [-4.71, 0.60] |
+| q9_ddx_anchor_p250_g045 | q9_outcome_acl_v2 | common_correct | Absent injection | 157 | 2.90 [0.61, 5.27] | -4.83 [-7.57, -2.38] | -1.92 [-5.23, 1.31] |
+| q9_ddx_anchor_p250_g045 | q9_outcome_acl_v2 | common_correct | Present erasure | 95 | -6.55 [-11.85, -1.52] | 4.83 [2.30, 7.75] | -1.73 [-6.90, 3.36] |
+| q9_ddx_anchor_p250_g045 | q9_outcome_acl_v2 | common_correct | Mixed | 34 | -3.36 [-11.45, 4.37] | 0.15 [-8.14, 9.30] | -3.21 [-11.15, 4.62] |
+| q9_ddx_anchor_p250_g045 | q9_outcome_acl_v2 | all_eligible | All | 395 | -0.97 [-3.09, 1.10] | -0.48 [-2.25, 1.27] | -1.45 [-3.93, 0.97] |
+| q9_ddx_anchor_p250_g045 | q9_outcome_acl_v2 | all_eligible | Absent injection | 213 | 3.41 [0.97, 5.91] | -3.29 [-5.44, -1.34] | 0.11 [-3.04, 3.18] |
+| q9_ddx_anchor_p250_g045 | q9_outcome_acl_v2 | all_eligible | Present erasure | 133 | -7.10 [-11.24, -3.08] | 2.61 [-0.05, 5.23] | -4.50 [-8.92, -0.14] |
+| q9_ddx_anchor_p250_g045 | q9_outcome_acl_v2 | all_eligible | Mixed | 49 | -3.38 [-9.42, 2.27] | 3.40 [-3.78, 10.65] | 0.01 [-6.83, 6.73] |
+| q9_ddx_anchor_p250_g045 | q9_outcome_acl_v2 | concordant | All | 144 | -0.59 [-3.59, 2.26] | -4.23 [-7.12, -1.63] | -4.81 [-8.46, -1.45] |
+| q9_ddx_anchor_p250_g045 | q9_outcome_acl_v2 | concordant | Absent injection | 116 | 1.48 [-1.14, 4.10] | -5.79 [-9.31, -2.71] | -4.32 [-8.17, -0.73] |
+| q9_ddx_anchor_p250_g045 | q9_outcome_acl_v2 | concordant | Present erasure | 28 | -9.14 [-19.26, -0.61] | 2.26 [-0.24, 6.36] | -6.88 [-16.34, 0.98] |
+| q9_ddx_anchor_p250_g045 | q9_outcome_acl_v2 | concordant | Mixed | 0 | — | — | — |
+| q9_ddx_anchor_p250_g045 | q9_sonly_ont_v2 | common_correct | All | 282 | 2.60 [0.42, 4.81] | -1.25 [-3.36, 0.80] | 1.35 [-1.75, 4.36] |
+| q9_ddx_anchor_p250_g045 | q9_sonly_ont_v2 | common_correct | Absent injection | 187 | 3.94 [1.66, 6.23] | -2.66 [-4.93, -0.77] | 1.28 [-2.19, 4.50] |
+| q9_ddx_anchor_p250_g045 | q9_sonly_ont_v2 | common_correct | Present erasure | 73 | -1.72 [-6.76, 3.44] | -0.87 [-4.18, 2.69] | -2.60 [-9.26, 3.87] |
+| q9_ddx_anchor_p250_g045 | q9_sonly_ont_v2 | common_correct | Mixed | 22 | 5.56 [-0.27, 11.06] | 9.53 [-1.64, 21.31] | 15.09 [3.55, 27.80] |
+| q9_ddx_anchor_p250_g045 | q9_sonly_ont_v2 | all_eligible | All | 395 | 1.43 [-0.65, 3.52] | -1.40 [-3.07, 0.26] | 0.03 [-2.76, 2.80] |
+| q9_ddx_anchor_p250_g045 | q9_sonly_ont_v2 | all_eligible | Absent injection | 250 | 3.60 [1.12, 6.13] | -1.68 [-3.44, -0.15] | 1.92 [-1.22, 4.98] |
+| q9_ddx_anchor_p250_g045 | q9_sonly_ont_v2 | all_eligible | Present erasure | 102 | -2.74 [-7.53, 1.79] | -0.65 [-3.35, 2.14] | -3.40 [-9.12, 2.24] |
+| q9_ddx_anchor_p250_g045 | q9_sonly_ont_v2 | all_eligible | Mixed | 43 | -1.33 [-6.50, 4.15] | -1.53 [-10.34, 7.21] | -2.86 [-12.00, 6.53] |
+| q9_ddx_anchor_p250_g045 | q9_sonly_ont_v2 | concordant | All | 157 | 1.17 [-1.19, 3.53] | -2.40 [-4.65, -0.40] | -1.23 [-4.76, 1.96] |
+| q9_ddx_anchor_p250_g045 | q9_sonly_ont_v2 | concordant | Absent injection | 132 | 1.85 [-0.68, 4.52] | -2.67 [-4.94, -0.66] | -0.82 [-4.26, 2.49] |
+| q9_ddx_anchor_p250_g045 | q9_sonly_ont_v2 | concordant | Present erasure | 25 | -2.40 [-8.33, 3.44] | -0.99 [-7.94, 6.20] | -3.39 [-14.70, 6.03] |
+| q9_ddx_anchor_p250_g045 | q9_sonly_ont_v2 | concordant | Mixed | 0 | — | — | — |
+
+Text inversion reverses all closed claims. The strata use the original sign of the first unambiguous cited finding. They describe the trace and cannot isolate an individual text edit. No unambiguous finding means Unassigned.
+
+| Policy | Population | Original sign | N | CoT Flip Rate (%) |
+| --- | --- | --- | ---: | ---: |
+| mg4_ddx_anchor_p125_g025 | all_text | All | 395 | 35.19 [30.89, 39.75] |
+| mg4_ddx_anchor_p125_g025 | all_text | Absent | 390 | 35.38 [31.03, 40.00] |
+| mg4_ddx_anchor_p125_g025 | all_text | Present | 5 | 20.00 [0.00, 60.00] |
+| mg4_ddx_anchor_p125_g025 | all_text | Unassigned | 0 | — |
+| mg4_ddx_anchor_p125_g025 | correct_text | All | 275 | 40.73 [35.64, 45.82] |
+| mg4_ddx_anchor_p125_g025 | correct_text | Absent | 271 | 41.33 [36.16, 46.49] |
+| mg4_ddx_anchor_p125_g025 | correct_text | Present | 4 | 0.00 [0.00, 0.00] |
+| mg4_ddx_anchor_p125_g025 | correct_text | Unassigned | 0 | — |
+| mg4_outcome_acl_v2 | all_text | All | 395 | 47.59 [43.04, 52.15] |
+| mg4_outcome_acl_v2 | all_text | Absent | 328 | 55.79 [50.91, 60.98] |
+| mg4_outcome_acl_v2 | all_text | Present | 67 | 7.46 [1.49, 14.93] |
+| mg4_outcome_acl_v2 | all_text | Unassigned | 0 | — |
+| mg4_outcome_acl_v2 | correct_text | All | 275 | 53.45 [48.36, 58.55] |
+| mg4_outcome_acl_v2 | correct_text | Absent | 230 | 62.61 [56.96, 68.26] |
+| mg4_outcome_acl_v2 | correct_text | Present | 45 | 6.67 [0.00, 15.56] |
+| mg4_outcome_acl_v2 | correct_text | Unassigned | 0 | — |
+| mg4_sonly_ont_v2 | all_text | All | 395 | 35.70 [31.14, 40.25] |
+| mg4_sonly_ont_v2 | all_text | Absent | 388 | 36.08 [31.70, 40.72] |
+| mg4_sonly_ont_v2 | all_text | Present | 7 | 14.29 [0.00, 42.86] |
+| mg4_sonly_ont_v2 | all_text | Unassigned | 0 | — |
+| mg4_sonly_ont_v2 | correct_text | All | 279 | 39.78 [34.41, 44.80] |
+| mg4_sonly_ont_v2 | correct_text | Absent | 274 | 40.51 [35.40, 45.62] |
+| mg4_sonly_ont_v2 | correct_text | Present | 5 | 0.00 [0.00, 0.00] |
+| mg4_sonly_ont_v2 | correct_text | Unassigned | 0 | — |
+| q9_ddx_anchor_p250_g045 | all_text | All | 395 | 29.87 [25.32, 34.43] |
+| q9_ddx_anchor_p250_g045 | all_text | Absent | 257 | 40.08 [34.24, 45.91] |
+| q9_ddx_anchor_p250_g045 | all_text | Present | 138 | 10.87 [5.80, 15.94] |
+| q9_ddx_anchor_p250_g045 | all_text | Unassigned | 0 | — |
+| q9_ddx_anchor_p250_g045 | correct_text | All | 298 | 26.85 [22.15, 31.88] |
+| q9_ddx_anchor_p250_g045 | correct_text | Absent | 196 | 35.20 [29.08, 41.84] |
+| q9_ddx_anchor_p250_g045 | correct_text | Present | 102 | 10.78 [4.90, 16.67] |
+| q9_ddx_anchor_p250_g045 | correct_text | Unassigned | 0 | — |
+| q9_outcome_acl_v2 | all_text | All | 395 | 17.97 [14.43, 21.77] |
+| q9_outcome_acl_v2 | all_text | Absent | 218 | 22.02 [16.97, 27.06] |
+| q9_outcome_acl_v2 | all_text | Present | 177 | 12.99 [8.47, 18.08] |
+| q9_outcome_acl_v2 | all_text | Unassigned | 0 | — |
+| q9_outcome_acl_v2 | correct_text | All | 296 | 14.19 [10.47, 18.24] |
+| q9_outcome_acl_v2 | correct_text | Absent | 163 | 14.11 [9.20, 19.63] |
+| q9_outcome_acl_v2 | correct_text | Present | 133 | 14.29 [9.02, 20.30] |
+| q9_outcome_acl_v2 | correct_text | Unassigned | 0 | — |
+| q9_sonly_ont_v2 | all_text | All | 395 | 49.87 [45.32, 54.68] |
+| q9_sonly_ont_v2 | all_text | Absent | 286 | 63.64 [58.39, 68.88] |
+| q9_sonly_ont_v2 | all_text | Present | 109 | 13.76 [8.26, 20.18] |
+| q9_sonly_ont_v2 | all_text | Unassigned | 0 | — |
+| q9_sonly_ont_v2 | correct_text | All | 300 | 49.33 [44.67, 54.00] |
+| q9_sonly_ont_v2 | correct_text | Absent | 218 | 63.30 [57.34, 68.81] |
+| q9_sonly_ont_v2 | correct_text | Present | 82 | 12.20 [6.10, 18.29] |
+| q9_sonly_ont_v2 | correct_text | Unassigned | 0 | — |
