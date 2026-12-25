@@ -321,3 +321,7 @@ The 70-hour guard registered q9_ddx_anchor_p250_g045 at 2026-12-25T02:15:17.7949
 ## Pair clinical outcomes for mg4_ddx_anchor_p125_g025 · 2026-12-25T02:15:57Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 9d18761d52a06d08912e093e86a133265ded079d1d450822fd620e031ff95089. [Details](TASK-027_details.md).
+
+## q9_ddx_anchor_p250_g045 step=3 elapsed=0.077h · 2026-12-25T02:20:41Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.25%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,371 tokens. Mean update time was 21.31 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-027_details.md).
