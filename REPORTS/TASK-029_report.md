@@ -39,14 +39,14 @@ Rows use (λ_proc, λ_cf) in order (0, 0), (0.25, 0), (0, 0.045), (0.25, 0.045).
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome-GRPO | 57.20 | 60.40 | 64.85 | 71.35 | 59.04 | 58.33 | 77.67 | 70.20 | 43.33 |
 | CausalDDx-GRPO-only | 61.58 | 67.33 | 64.13 | 74.85 | 61.01 | 66.67 | 78.87 | 74.53 | 43.19 |
-| CausalDDx-CFBind-only | — | — | — | — | — | — | — | — | — |
+| CausalDDx-CFBind-only | 61.06 | 55.45 | 64.62 | 71.93 | 58.73 | 58.33 | 77.93 | 71.47 | 43.19 |
 | CausalDDx | 55.70 | 62.38 | 65.17 | 67.25 | 60.83 | 56.25 | 77.50 | 68.93 | 43.61 |
 
 | Policy | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome-GRPO | 61.98 | 89.21 | 62.85 | 94.42 | 65.59 | 93.58 | 28.28 | 97.44 | 86.02 | 99.64 |
 | CausalDDx-GRPO-only | 58.00 | 93.90 | 64.52 | 95.30 | 67.13 | 94.50 | 28.57 | 98.17 | 86.02 | 99.64 |
-| CausalDDx-CFBind-only | — | — | — | — | — | — | — | — | — | — |
+| CausalDDx-CFBind-only | 61.22 | 89.06 | 61.59 | 93.76 | 64.63 | 93.04 | 28.94 | 96.36 | 88.42 | 99.64 |
 | CausalDDx | 59.97 | 91.00 | 62.33 | 94.02 | 65.13 | 93.26 | 31.01 | 96.77 | 88.42 | 99.64 |
 
 | Policy | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
@@ -290,3 +290,7 @@ Qwen3.5-9B with CausalDDx-CFBind-only-s2027 produced 78,302 responses to 39,151 
 ## Compare matched training interventions and validation likelihoods at fixed text prefixes · 2026-12-25T16:48:05Z
 
 The fixed-input comparison covers 317 historical training traces in total and 573 screened development cases per backbone. The three controls reuse earlier scores. Two CPU implementations agreed on 490 development estimates and intervals across both backbones, with a maximum absolute discrepancy of 7.1e-15 across the comparisons. The results are exploratory and excluded from endpoint selection. [Details](TASK-029_details.md).
+
+## Pair clinical outcomes for Qwen CausalDDx-CFBind-only · 2026-12-25T16:48:42Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 f7a8719b23469c4a88c1b5fd303610d5d62964aba9a9a0873ade08930ef780c9. [Details](TASK-029_details.md).
