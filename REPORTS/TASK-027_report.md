@@ -493,3 +493,7 @@ The first diagnostic mention was aligned in every eligible diagnostic pair. At t
 ## Check matched first and final training mentions for q9 · 2026-12-25T05:27:46Z
 
 All six readbacks used only training data. The projection retained 176 of 176 assigned responses across 11 distinct training prompts. Each row averages the responses within a prompt, then gives all prompts equal weight. TASK-026 rows use the corresponding source arm on each draw. Each delta compares the same input and edits. ΔP is placebo minus cited probability in percentage points. NLL is in nats. The cap columns give percentage points for differences. The omit-one range shows sensitivity to individual prompts. [Details](TASK-027_details.md).
+
+## Seal all 18,400 first answers on the screened development fold · 2026-12-25T05:30:18Z
+
+Verified 80 logical shards and all five adapters per backbone against the input commitments. Each stored prompt matched its independently reconstructed template. The seal is 0d37013f25733d4921a9d2ecd79231c10caa5008473f0067e7a59e3e2c5fab22. A separate CPU analysis can now join the frozen development references. [Details](TASK-027_details.md).

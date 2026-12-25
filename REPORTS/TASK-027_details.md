@@ -2159,3 +2159,7 @@ All six readbacks used only training data. The projection retained 176 of 176 as
 Negative and positive refer to the cited finding. The specific subset excludes the other diagnosis class. The matching-token subset has identical label tokens at both positions. The initial-token column keeps just the first label token. The reordered column swaps the two edited blocks and restores their order for scoring.
 
 The maximum difference from the earlier readback was 0 nats. Reversing the edited blocks and recomputing the label sum gave a maximum difference of 3.4978e-07 nats. SQL independently checked 1,584 reductions. These few prompts document conditional training behavior. Conditioning on correct earlier responses precludes estimating generalization. No held-out prompt, model selection or update was involved. Results 834f9f144aa9c3decf5ed0b3fe2caebf3b8398c5ff0612370ea7cfbd3aa8868e.
+
+## Seal all 18,400 first answers on the screened development fold · 2026-12-25T05:30:18Z
+
+Verified 80 logical shards and all five adapters per backbone against the input commitments. Each stored prompt matched its independently reconstructed template. The seal is 0d37013f25733d4921a9d2ecd79231c10caa5008473f0067e7a59e3e2c5fab22. A separate CPU analysis can now join the frozen development references.
