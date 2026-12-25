@@ -256,3 +256,7 @@ Across the first 400 optimizer updates of mg4_ddx_anchor_p125_g025, 6,159 eligib
 ## mg4_ddx_anchor_p125_g025 step=502 elapsed=2.412h · 2026-12-25T01:19:25Z
 
 Verified 502 optimizer updates and 128,512 sampled responses. Mean training accuracy was 78.44%, with 4 invalid traces and 2 at the token limit. The ranks generated 7,931,167 tokens. Mean update time was 16.83 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-027_details.md).
+
+## mg4_ddx_anchor_p125_g025 step=600 elapsed=2.868h · 2026-12-25T01:46:37Z
+
+Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 78.77%, with 5 invalid traces and 2 at the token limit. The ranks generated 9,469,782 tokens. Mean update time was 16.81 seconds. Highest policy allocation was 33.16 GiB. Status COMPLETED. [Details](TASK-027_details.md).
