@@ -663,3 +663,16 @@ The ranges below are in units of 0.001 per update. They treat logged scores as e
 | Diagnosis fallback | — | 0 | 0 | 0 | — | — | — |
 
 Sixteen tests included 960 view-level checks with synthetic logits and the original loss. An independent NumPy reduction verified 1,881 fields across these tables. Source revision bdb0fc51e0fc1d05d208412b207a39487a814e63 under scripts/score_sensitivity. Source digest a1aedeb1497abb80d8251f31a1cb3afc979b0f5ee8151f4b55e12f4d62a8c785. Rank receipts ce715047ef743e9f56c92e2b722b049415b6708a990ce6fbb4d193596b124a3c. Training audit 7b2bbaf226feb0a386cb2261cf7ccf7acd863a9372d1b0e6f8086ab6d6407dba. Aggregate 7081edda95f138d7dc68a008952098f47431604dd996316a3ca07cda864a8ae4.
+
+## Bind six MedGemma-4B adapters to the fixed development contexts · 2026-12-25T01:49:51Z
+
+The archived prompts and both donor texts remain fixed. The six adapters agree with the previously bound training comparison. Binding 82533690e705084995d48f6badaf53e37edb52bad0912d4fd0db008dead0f1a8.
+
+| Condition | Step | Adapter SHA-256 |
+| --- | ---: | ---: |
+| Warmup | 150 | 84fa08bb4027987bf9e2c953d2accd98f9de2daa10cc5f965134dfd1758e121b |
+| TASK-027 endpoint | 600 | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde |
+| mg4_anchor_hybrid_g020 | 600 | e5f6a8b659b8325bc11683ad38ab10ed2cb992e1d8b39e44afb1f1f7d455cac8 |
+| mg4_anchor_hybrid_g040 | 600 | 6c6b4b3bba19f37dfef39fa7b170d4c92d80375c28e4110fba722f78bd2c8fe5 |
+| Outcome-GRPO | 600 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 |
+| CausalDDx-GRPO-only (ontology) | 600 | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 |

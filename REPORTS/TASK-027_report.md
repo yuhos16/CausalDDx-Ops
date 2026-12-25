@@ -297,3 +297,7 @@ A negative local credit can coexist with a positive combined advantage. The chec
 ## Verify score sensitivity by route and polarity for mg4_ddx_anchor_p125_g025 · 2026-12-25T01:49:25Z
 
 In mg4_ddx_anchor_p125_g025 over updates 151–600, the label probability reached 0.999 in 5,364/10,110 active cited edits for sampled diagnoses and 20,672/26,174 for binary findings. The sampled diagnoses made up 22.30% of these two routes' eligible pairs and accounted for 44.33–47.74% of their combined absolute sensitivity to the cited view's output logits, conditional on the recorded scores. These training diagnostics are descriptive and do not measure clinical performance. [Details](TASK-027_details.md).
+
+## Bind six MedGemma-4B adapters to the fixed development contexts · 2026-12-25T01:49:51Z
+
+The archived prompts and both donor texts remain fixed. The six adapters agree with the previously bound training comparison. Binding 82533690e705084995d48f6badaf53e37edb52bad0912d4fd0db008dead0f1a8. [Details](TASK-027_details.md).
