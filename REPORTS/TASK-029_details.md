@@ -169,3 +169,11 @@ The effective coefficient at update 151 was 0.025. The first 150 updates had zer
 | Derm7pt | 62 |
 | SkinCon | 45 |
 | IU-Xray | 16 |
+
+## Verify the first active CausalDDx-CFBind-only optimizer update for MedGemma-4B · 2026-12-25T10:51:41Z
+
+We checked the first update that used binding against the two adjacent ZeRO-2 checkpoints. The new update included 123 assigned pairs. On MedGemma-4B, 59,590,147 of 59,604,992 FP32 master values changed. The relative L2 discrepancy between the observed change and an independent double-precision AdamW calculation was 0.04096%.
+
+We recovered the combined gradient from the change in first moments on all four ranks, using decay 0.90. Its norm was 0.12606574 compared with 0.12606573 from the logged norm and clipping rule. The second moment recurrence with decay 0.95 had a relative L1 discrepancy of 2.32e-08. These checks cover the combined GRPO and binding update. They cannot isolate a binding gradient or establish a clinical benefit.
+
+The 13 synthetic AdamW checks passed. The same CPU arithmetic reproduced both previously recorded CausalDDx updates. Two passes agreed for the current policy. Arithmetic revision 55ed94774e39c3adc7c92adccb15a8b1ce60c3d2. Program set 7f5205505d197ea47e3f191ad507dab567eefd31efe7f769c1a6a3cb948f82dc. Training prefix ef78ceb661495f6057b324fd8a17794ee5890c82d99d46fcf8ff0cc896a60261. Checkpoint pair 9f6c54fc86bdff9909ed40bda2d5163a6fae50209ce44ed9c9da18d69d836470.
