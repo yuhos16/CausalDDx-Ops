@@ -260,3 +260,7 @@ Verified 502 optimizer updates and 128,512 sampled responses. Mean training accu
 ## mg4_ddx_anchor_p125_g025 step=600 elapsed=2.868h · 2026-12-25T01:46:37Z
 
 Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 78.77%, with 5 invalid traces and 2 at the token limit. The ranks generated 9,469,782 tokens. Mean update time was 16.81 seconds. Highest policy allocation was 33.16 GiB. Status COMPLETED. [Details](TASK-027_details.md).
+
+## Start mg4_ddx_anchor_p125_g025 clinical evaluation · 2026-12-25T01:47:06Z
+
+Seven physical GPUs are processing eight logical evaluation shards for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes. [Details](TASK-027_details.md).
