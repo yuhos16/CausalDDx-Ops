@@ -198,3 +198,7 @@ Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy w
 ## q9_ddx_cfbind_only_g045 step=102 elapsed=0.554h · 2026-12-25T14:00:28Z
 
 Verified 102 optimizer updates and 26,112 sampled responses. Mean training accuracy was 79.78%, with 1 invalid traces and 0 at the token limit. The ranks generated 1,544,952 tokens. Mean update time was 17.37 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-029_details.md).
+
+## q9_ddx_cfbind_only_g045 step=200 elapsed=1.017h · 2026-12-25T14:28:17Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 81.28%, with 2 invalid traces and 0 at the token limit. The ranks generated 3,015,088 tokens. Mean update time was 17.19 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-029_details.md).
