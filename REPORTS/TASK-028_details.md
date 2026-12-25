@@ -26,3 +26,11 @@ The [staging record](TASK-028_staging.md) and [CPU preflight](TASK-028_preflight
 The dispatch check adds an audited automatic binding to the preflight at 7461e8317665bbcbfba92ba18bb923607499046d. The two offline suites each passed 46 tests. All prompts, inputs, generation and scoring code retain their preflight identities.
 
 Directive 84fff69222feb462b0e4d8fb3ba4d8bd23a05695f5e22f23104726e5ea15cd17. Release aab619eeb48f349f8a531e78579df9be334cc146d87e043e5b1e85cd2dc007e5. Source 93534136b6ed5c57b7c7315874ad41611fca8633. Policy identities a15fbe85ff5c5c8d815110dc811d9cb59b892179087aba26201357fd54b92c01. Existing leaderboard 9929a26744b67af9460778f9d46dcb1b0fadc32e110cfde9b44314cd71e657ed.
+
+## Seal the seven-device evaluation protocol · 2026-12-25T06:31:25Z
+
+Both CPU passes verified 14 policies, 43,279 prompt and style pairs per policy, four local model layouts, the seven-way partition and all source digests. Of 605,906 first responses, 53,752 are frozen PathVQA controls. The remaining 552,154 must be generated. The 19,880 C2a likelihoods must follow a complete first-response seal.
+
+The GPU workers receive only the public prompts, image data and locked identities. The scoring process cannot join the reference archive before the response and risk seals have both been accepted. Any invalid first answer is retained. A restart verifies every committed batch before it can continue.
+
+Protocol 78a8dbb97464827df5066366258aee4319d20f915247ba434c3a2d2e11c9f1bc. Release aab619eeb48f349f8a531e78579df9be334cc146d87e043e5b1e85cd2dc007e5. Public inputs 20e85a007df9778326b42e4a1f17adb2d36106b2ed099309cb8804d375494fdf. Worker sources fa024de8eb227134e1a8609f9fd97777e6bdc9e0b33dee62254724f3283a72ec.
