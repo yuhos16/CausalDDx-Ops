@@ -31,3 +31,7 @@ Committed 548,771 of 552,154 new first responses in 4,694 atomic files. The seve
 ## Seal all 605,906 first responses · 2026-12-25T08:59:09Z
 
 The archive now contains 552,154 new first responses. The eight reusable PathVQA controls supply another 53,752 byte-verified first responses. Two CPU passes verified model identities, native prompt tokens and complete question order before risk extraction. [Methods and verification](TASK-028_details.md).
+
+## Seal all diagnostic likelihoods before reference joining · 2026-12-25T09:14:07Z
+
+All 19,880 structured likelihood records were verified twice against the original response archive. The complete commitment 61e9e5357f8c79e423ba61a19288bb714a1005802c541757018220a92d878716 covers both sets of outputs. Reference joining is now permitted in the CPU scorer. [Methods and verification](TASK-028_details.md).

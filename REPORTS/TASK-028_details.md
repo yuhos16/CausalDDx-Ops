@@ -76,3 +76,9 @@ Qwen3.5-9B 232,798 · MedGemma-4B 232,798 · HuatuoGPT-Vision-7B 43,279 · Lings
 The archive now contains 552,154 new first responses. The eight reusable PathVQA controls supply another 53,752 byte-verified first responses. Two CPU passes verified model identities, native prompt tokens and complete question order before risk extraction.
 
 The responses phase produced 4,746 immutable files. Phase commitment 677ddb95e0a6ca38c0ae796601b70527d9fc777b18359ff0d6df6d28c2ba30cb. File inventory 6affe43fbc670f16ede251add2b4ec1ec0e9566f2ef26e9e3b3f6d4895a85273. Guard 67412231d52500dcae73df8ec134ba845ae241240c3ec421237fcf8893663c62.
+
+## Seal all diagnostic likelihoods before reference joining · 2026-12-25T09:14:07Z
+
+All 19,880 structured likelihood records were verified twice against the original response archive. The complete commitment 61e9e5357f8c79e423ba61a19288bb714a1005802c541757018220a92d878716 covers both sets of outputs. Reference joining is now permitted in the CPU scorer.
+
+The risk phase produced 5,712 immutable files. Phase commitment 870c68bfca378e5881567ff4e25308777cf1d253903fa18cb369419c2cf80853. File inventory ac9991758b190899855f6dfbcbb5b7ac28237ed484aa895049e1c41ddc102da8. Guard d4484c58f987554f88ddb0beb661312ed23a1810b1ca891ed5ee9c9f278bdac6.
