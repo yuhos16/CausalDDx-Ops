@@ -17,7 +17,7 @@ CausalDDx-GRPO-only (full outcome + finding-mediated process RL without counterf
 | CausalDDx-GRPO-only (original) (0.25, 0) | 57.14 | 50.50 | 63.09 | 60.82 | 58.45 | 45.83 | 78.07 | 70.60 | 44.17 |
 | CausalDDx T026 anchored hybrid (0.25, 0.020) | 55.20 | 49.50 | 64.20 | 54.39 | 56.39 | 35.42 | 75.40 | 63.93 | 44.03 |
 | CausalDDx T026 anchored hybrid (0.25, 0.040) | 50.77 | 51.49 | 63.98 | 54.97 | 56.39 | 35.42 | 76.00 | 64.93 | 44.58 |
-| CausalDDx T027 first diagnosis (0.125, 0.025) | — | — | — | — | — | — | — | — | — |
+| CausalDDx T027 first diagnosis (0.125, 0.025) | 55.87 | 57.43 | 64.57 | 59.65 | 58.04 | 43.75 | 76.10 | 66.80 | 43.89 |
 
 | Policy (λ_proc, λ_cf) | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ CausalDDx-GRPO-only (full outcome + finding-mediated process RL without counterf
 | CausalDDx-GRPO-only (original) (0.25, 0) | 47.74 | 94.63 | 57.38 | 92.91 | 64.06 | 93.37 | 15.56 | 91.25 | 83.87 | 99.46 |
 | CausalDDx T026 anchored hybrid (0.25, 0.020) | 48.33 | 94.34 | 54.48 | 91.78 | 63.25 | 92.99 | 11.70 | 87.39 | 82.98 | 99.28 |
 | CausalDDx T026 anchored hybrid (0.25, 0.040) | 52.15 | 92.26 | 51.67 | 90.60 | 63.16 | 92.97 | 9.52 | 82.06 | 83.87 | 99.46 |
-| CausalDDx T027 first diagnosis (0.125, 0.025) | — | — | — | — | — | — | — | — | — | — |
+| CausalDDx T027 first diagnosis (0.125, 0.025) | 48.65 | 94.53 | 55.87 | 92.30 | 62.84 | 92.85 | 14.03 | 90.31 | 84.78 | 99.64 |
 
 | Policy (λ_proc, λ_cf) | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -49,25 +49,25 @@ CausalDDx-GRPO-only (full outcome + finding-mediated process RL without counterf
 
 | Endpoint | T027 − CausalDDx-GRPO-only (ontology) | T027 − Outcome-GRPO | T027 − CausalDDx-GRPO-only (original) |
 | --- | --- | --- | --- |
-| Derm7pt BAcc | — | — | — |
-| Derm7pt Mal. Sens. | — | — | — |
-| DDI BAcc | — | — | — |
-| DDI Mal. Sens. | — | — | — |
-| DDI V–VI BAcc | — | — | — |
-| DDI V–VI Mal. Sens. | — | — | — |
-| Fitzpatrick17k BAcc | — | — | — |
-| Fitzpatrick17k Mal. Sens. | — | — | — |
-| Checklist Pos. F1 | — | — | — |
-| Checklist Neg. Spec. | — | — | — |
-| SkinCon all Pos. F1 | — | — | — |
-| SkinCon all Neg. Spec. | — | — | — |
-| SkinCon seen Pos. F1 | — | — | — |
-| SkinCon seen Neg. Spec. | — | — | — |
-| SkinCon unseen Pos. F1 | — | — | — |
-| SkinCon unseen Neg. Spec. | — | — | — |
-| IU-Xray Pos. F1 | — | — | — |
-| IU-Xray Neg. Spec. | — | — | — |
-| MedThinkVQA Acc | — | — | — |
+| Derm7pt BAcc | -2.18 | +0.25 | -1.27 |
+| Derm7pt Mal. Sens. | +2.97 | +4.95 | +6.93 |
+| DDI BAcc | +3.37 | +2.60 | +1.48 |
+| DDI Mal. Sens. | +4.68 | +6.43 | -1.17 |
+| DDI V–VI BAcc | +3.85 | +3.12 | -0.41 |
+| DDI V–VI Mal. Sens. | +8.33 | +6.25 | -2.08 |
+| Fitzpatrick17k BAcc | -0.57 | -0.67 | -1.97 |
+| Fitzpatrick17k Mal. Sens. | -0.80 | +0.33 | -3.80 |
+| Checklist Pos. F1 | -4.88 | -5.61 | +0.90 |
+| Checklist Neg. Spec. | +1.89 | +3.34 | -0.10 |
+| SkinCon all Pos. F1 | +6.05 | -4.11 | -1.52 |
+| SkinCon all Neg. Spec. | +2.46 | -1.25 | -0.61 |
+| SkinCon seen Pos. F1 | -0.45 | -0.08 | -1.22 |
+| SkinCon seen Neg. Spec. | -0.27 | +0.15 | -0.52 |
+| SkinCon unseen Pos. F1 | +5.31 | -11.82 | -1.53 |
+| SkinCon unseen Neg. Spec. | +12.34 | -6.33 | -0.94 |
+| IU-Xray Pos. F1 | +0.91 | +1.45 | +0.91 |
+| IU-Xray Neg. Spec. | +0.18 | +0.54 | +0.18 |
+| MedThinkVQA Acc | -0.42 | -0.42 | -0.28 |
 | FActScore All | — | — | — |
 | FActScore Absent | — | — | — |
 | FActScore Present | — | — | — |
@@ -317,3 +317,7 @@ MedGemma-4B with CausalDDx-DDxSpan-p125-g025-s2027 produced 78,302 responses to 
 ## Start q9_ddx_anchor_p250_g045 · 2026-12-25T02:15:22Z
 
 The 70-hour guard registered q9_ddx_anchor_p250_g045 at 2026-12-25T02:15:17.794991+00:00 with registered training source 2ace519e3baafec10ae1b9ead65ab99f0780e970. The launch revision is 2ace519e3baafec10ae1b9ead65ab99f0780e970. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and a binding coefficient of zero through 200, then 0.045 from 201 through 600. The intact NLL weight inside binding is 0.50. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f. [Details](TASK-027_details.md).
+
+## Pair clinical outcomes for mg4_ddx_anchor_p125_g025 · 2026-12-25T02:15:57Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 9d18761d52a06d08912e093e86a133265ded079d1d450822fd620e031ff95089. [Details](TASK-027_details.md).
