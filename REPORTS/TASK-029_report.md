@@ -362,3 +362,7 @@ Across seven GPUs from 2026-12-25T10:01:21.000Z through the end of clinical infe
 ## Verify clinical outcomes and paired contrasts for the four registered policies · 2026-12-25T16:51:09Z
 
 Each diagnosis, finding or question is scored from the structured first answer. Invalid responses count as errors. The two backbones each contribute 19 endpoints under four registered policies. Tables show percentages or paired differences in percentage points with 95% percentile intervals. All four policies share every cluster draw within each endpoint. Each draw preserves the evaluation unit for that panel and the original class counts for Derm7pt diagnosis. The intervals use 10,000 draws at seed 2027, conditional on one training seed, without a multiplicity correction. [Details](TASK-029_details.md).
+
+## Replay the saved first-mention training queues · 2026-12-25T16:51:53Z
+
+The queues after MedGemma updates 3, 150, 151, 200 and 400 and Qwen updates 3, 200, 201 and 400 provided the following updates. All 96 prompt occurrences in the three common snapshots matched the signed historical digest. The replay checked the sampled diagnosis against a decode-only tokenizer and independently located its token boundaries by exact prefix equality. It verified the prefix digest, length, assigned citation and signed claim records on the selected responses. Findings and diagnosis fallbacks use jointly encoded direct answers. Each Derm1M claim retained unit information weight and no Derm1M response supplied a counterfactual pair. [Details](TASK-029_details.md).

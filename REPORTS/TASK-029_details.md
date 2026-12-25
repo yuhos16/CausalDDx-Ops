@@ -2097,3 +2097,14 @@ Process denotes CausalDDx-GRPO-only. Binding denotes CausalDDx-CFBind-only. Full
 | Qwen | IU-Xray | 607 | 338 | 83289c47469b040dfffe3ce3e4d7fa3a7a728e5fddd3430f7679692770e0855e |
 
 A fresh computation matched all 152 policy intervals and 266 contrast intervals byte for byte. Protocol 2045e4b2a5482122ba3678d7a85bc578dd97d18efee67a178a06f76e08b57f9e. Results 591b77d3e49ed5594fa4d728f96e2956dbcce872f4c6a90fef1e04fff70fb006. The paired contrasts share their point estimates and underlying prediction files with the separate two-policy analyses.
+
+## Replay the saved first-mention training queues · 2026-12-25T16:51:53Z
+
+The queues after MedGemma updates 3, 150, 151, 200 and 400 and Qwen updates 3, 200, 201 and 400 provided the following updates. All 96 prompt occurrences in the three common snapshots matched the signed historical digest. The replay checked the sampled diagnosis against a decode-only tokenizer and independently located its token boundaries by exact prefix equality. It verified the prefix digest, length, assigned citation and signed claim records on the selected responses. Findings and diagnosis fallbacks use jointly encoded direct answers. Each Derm1M claim retained unit information weight and no Derm1M response supplied a counterfactual pair.
+
+| Policy | Responses | Eligible | First diagnosis | Fallback | Binary direct | Derm1M claims |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_ddx_cfbind_only_g025 | 1280 | 449 | 98 | 0 | 351 | 1169 |
+| q9_ddx_cfbind_only_g045 | 1024 | 359 | 88 | 0 | 271 | 856 |
+
+The diagnostic counts repeated training draws and does not select a policy. Queue verifier SHA-256 480716120e45f255baa1d08237900f308e8d697315ee612c84c11463e1d8f1bc.
