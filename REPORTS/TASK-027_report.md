@@ -533,3 +533,7 @@ The new policy, CausalDDx-GRPO-only (ontology) and Outcome-GRPO share identical 
 ## Replay the saved first-mention training queues · 2026-12-25T05:35:37Z
 
 The queues after MedGemma updates 3, 150, 151, 200 and 400 and Qwen updates 3, 200, 201 and 400 provided the following updates. All 96 prompt occurrences in the three common snapshots matched the signed historical digest. The replay checked the sampled diagnosis against a decode-only tokenizer and independently located its token boundaries by exact prefix equality. It verified the prefix digest, length, assigned citation and signed claim records on the selected responses. Findings and diagnosis fallbacks use jointly encoded direct answers. Each Derm1M claim retained unit information weight and no Derm1M response supplied a counterfactual pair. [Details](TASK-027_details.md).
+
+## Verify training utilization for 2 matched runs · 2026-12-25T05:35:57Z
+
+We isolated 2 training windows on seven devices. Logged wall-clock throughput ranged from 15.20 to 15.45 sampled responses per second across these runs. Clinical and signature inference, compilation before the first update, and preemptible checks outside training are excluded from these windows. [Details](TASK-027_details.md).

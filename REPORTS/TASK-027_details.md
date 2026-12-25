@@ -3102,3 +3102,40 @@ The queues after MedGemma updates 3, 150, 151, 200 and 400 and Qwen updates 3, 2
 | q9_ddx_anchor_p250_g045 | 1024 | 357 | 86 | 0 | 271 | 872 |
 
 The diagnostic counts repeated training draws and does not select a policy. Queue verifier SHA-256 b866e4816fd316b57f66c9b7b6f4913fcf678419fd7bf4c2dc0d8cf3457f757f.
+
+## Verify training utilization for 2 matched runs · 2026-12-25T05:35:57Z
+
+We isolated 2 training windows on seven devices. Logged wall-clock throughput ranged from 15.20 to 15.45 sampled responses per second across these runs. Clinical and signature inference, compilation before the first update, and preemptible checks outside training are excluded from these windows.
+
+The windows run from the first completed update to the indicated checkpoint. Times are from the UTC training log with one-second resolution. They include checkpoint overhead between updates. Mean step time and the wait fraction use the finer monotonic step timers. The post-update interval includes CPU handling and distributed synchronization and cannot isolate queue latency by itself. Generation and policy computations overlap. The number of sampled responses per second divides the number of updates in each window times 256 by wall-clock seconds.
+
+| Run | Updates | Mean step s | Mean post-update ms | P95 ms | Max ms | Post-update share | Responses/s | Min rollout free GiB | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_ddx_anchor_p125_g025 | 599 | 16.798 | 2609.80 | 10726.33 | 12489.16 | 15.5359% | 15.198 | 8.61 | 33.16 |
+| q9_ddx_anchor_p250_g045 | 599 | 16.545 | 3800.32 | 11425.56 | 12767.63 | 22.9698% | 15.452 | 3.37 | 42.60 |
+
+| Run | First completion | End | Wall s | Least observed s per card | Gaps over 30 s across cards | Mean GPU % |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| mg4_ddx_anchor_p125_g025 | 2026-12-24T22:57:43.000Z | 2026-12-25T01:45:53.000Z | 10090.0 | 10089.23 | 0 | 69.58 |
+| q9_ddx_anchor_p250_g045 | 2026-12-25T02:19:36.000Z | 2026-12-25T05:05:00.000Z | 9924.0 | 9923.44 | 0 | 75.69 |
+
+Utilization and memory means are time weighted. A second 10-second sampler fills only intervals above three seconds in the one-second series. Intervals still longer than thirty seconds are excluded. The independent 10-second mean is also shown. GPU 2 serves two logical queues sequentially with a single resident engine. These observations describe this seven-device execution. They cannot establish identical throughput or numerical trajectories on eight devices.
+
+| Run | GPU | Assignment | GPU % | 10 s series % | Memory % | Peak memory % | Largest gap s | Extra samples |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_ddx_anchor_p125_g025 | 0 | Rollout 0 | 33.43 | 33.728 | 80.784 | 80.7957 | 1.283 | 0 |
+| mg4_ddx_anchor_p125_g025 | 1 | Rollout 1 | 34.917 | 34.102 | 80.772 | 80.7957 | 1.206 | 0 |
+| mg4_ddx_anchor_p125_g025 | 2 | Rollout 2 and 3 | 69.862 | 69.873 | 80.657 | 80.6573 | 1.205 | 0 |
+| mg4_ddx_anchor_p125_g025 | 3 | Policy 0 | 89.94 | 90.0 | 71.216 | 72.6984 | 1.195 | 0 |
+| mg4_ddx_anchor_p125_g025 | 4 | Policy 1 | 90.466 | 90.563 | 70.811 | 71.9048 | 1.194 | 0 |
+| mg4_ddx_anchor_p125_g025 | 5 | Policy 2 | 83.195 | 83.131 | 70.876 | 71.9862 | 1.247 | 0 |
+| mg4_ddx_anchor_p125_g025 | 6 | Policy 3 | 85.245 | 84.619 | 71.664 | 73.0444 | 1.27 | 0 |
+| q9_ddx_anchor_p250_g045 | 0 | Rollout 0 | 43.871 | 43.4 | 91.704 | 91.7074 | 1.372 | 0 |
+| q9_ddx_anchor_p250_g045 | 1 | Rollout 1 | 44.628 | 43.723 | 91.658 | 91.6585 | 1.301 | 0 |
+| q9_ddx_anchor_p250_g045 | 2 | Rollout 2 and 3 | 90.356 | 90.71 | 91.65 | 91.6545 | 1.301 | 0 |
+| q9_ddx_anchor_p250_g045 | 3 | Policy 0 | 92.209 | 92.117 | 92.574 | 93.2641 | 1.27 | 0 |
+| q9_ddx_anchor_p250_g045 | 4 | Policy 1 | 92.516 | 92.824 | 91.971 | 92.4705 | 1.271 | 0 |
+| q9_ddx_anchor_p250_g045 | 5 | Policy 2 | 80.426 | 80.38 | 91.785 | 92.5926 | 1.288 | 0 |
+| q9_ddx_anchor_p250_g045 | 6 | Policy 3 | 85.792 | 85.14 | 91.769 | 91.8193 | 1.288 | 0 |
+
+Summary 2a2857c808449ff73d5ff022c0f6a918c1ad8fb3ac7945bf8af72652536cff81. Source-window digests for the one-second and ten-second logs are 0fda10839bbca59a71663205bd44c5682b30089df4d307124b5afd929ddab79a and 25e0ca25afa4d797eb5457d3414480985b2031852bf88f0bd211fce9d3a4e9cd. A second guarded computation independently reread both streams and matched the summary byte for byte.
