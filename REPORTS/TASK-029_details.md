@@ -1437,3 +1437,169 @@ The independent replay checked 87 point estimates using scikit-learn 1.6.1. It s
 | MedThinkVQA | c58f059f8d6f49c9868eebe07373cf5e5e6b321e0a5aa50e830363061a4755a4 | 6d49b88bbf16f56bb79c00cb6fa4afd7ac662f5cb3f9998134620791e4d7ed5a | 8cc3dbc9f1cd1e8d6ad831a7ea4ad9d079a366ba896c1e07f5b9638b4b5f46f9 | ab34fd900b411b5ee25f6472b0b45453a589645a65b2e4532e10fa2550f254c4 |
 | DDI | 092069a7bb16a23435b924ccd4e7ae33f14ef0b2c86da3374a09e99a40d88948 | d80dde9d3a7a9b6f2c7a4b2b7be9c793a9c798e5a952b2bab83ddff67dbbc5f8 | 55b28eeef6b1b70899e3abe780918c5bacb6d5a58863ced0566ffcdec852cac5 | 2c54cb02b1c7079462d663e3731a126a355752c2234c101d5663061ffa298aa9 |
 | Fitzpatrick17k | 0b08c724f5835dd310d5e5c6aed42dc83f55335812d9046d4b6f71cf290c2bba | 182aa59ed5edd47bb3fcde8a2542b6f55bff86567b5bf3e41c14ac549317aff7 | d7ee108799c7309f90251658a0495206c9fe4b6b76435f0361f3ecd052b5876c | 8f611e37db15eb739ae11766b7e04a2e1e495d3e07eb386f35a69ccf304f582c |
+
+## Compare matched training interventions and validation likelihoods at fixed text prefixes · 2026-12-25T16:48:05Z
+
+The fixed-input comparison covers 317 historical training traces in total and 573 screened development cases per backbone. The three controls reuse earlier scores. Two CPU implementations agreed on 490 development estimates and intervals across both backbones, with a maximum absolute discrepancy of 7.1e-15 across the comparisons. The results are exploratory and excluded from endpoint selection.
+
+The training rows compare identical target tokens, prefixes and feature edits. We first average within a training question and then over questions. The intact score is the negative log probability of the complete reference span, in nats. The edit contrast is the probability of that span under a placebo edit minus its probability under the cited finding edit, in percentage points. The leave-one-out range drops one question at a time. It is a sensitivity check on ten or eleven questions. These traces were selected for correct responses and assigned interventions under earlier policies. A later mention can inherit the answer from earlier text.
+
+On development data we use intact images and a fixed prefix. Direct scoring follows the answer tag. In Derm7pt the two donors also supply the text preceding the first diagnosis name in the differential. The donor mean gives each context equal weight. For each answer we report the complete span NLL and its components in nats. The within-option NLL renormalizes over allowed answers. The mass NLL is the negative log probability assigned to the entire allowed answer set. Closed-option accuracy chooses the answer with the highest span probability. It can differ from free generation accuracy.
+
+Each paired contrast subtracts the indicated control from CausalDDx-CFBind-only. The 95% intervals use 10,000 stratified case draws at seed 2027. All policies and contexts share draws. The intervals are marginal with no adjustment for multiple comparisons. Lower NLL favors the new adapter. The comparison conditions on existing text and cannot establish how often each policy would generate that text.
+
+### MedGemma-4B on the fixed training projection
+
+141 traces from 10 distinct questions.
+
+| Position | Policy | Intact NLL | Edit contrast (pp) | Leave-one-out range (pp) | Questions with positive contrast |
+| --- | --- | ---: | ---: | ---: | ---: |
+| First reference mention | Outcome-GRPO | 0.00374 | +0.0241 | [-0.1385, +0.2002] | 7/10 |
+| First reference mention | CausalDDx-GRPO-only | 0.00938 | +0.2755 | [-0.3784, +0.7188] | 8/10 |
+| First reference mention | CausalDDx | 0.43269 | +6.3256 | [+3.3132, +7.2682] | 5/10 |
+| First reference mention | CausalDDx-CFBind-only | 0.00031 | +0.1958 | [-0.4693, +0.7403] | 5/10 |
+| Final answer | Outcome-GRPO | 0.00000 | +0.0000 | [-0.0000, +0.0000] | 4/10 |
+| Final answer | CausalDDx-GRPO-only | 0.00000 | +0.0000 | [-0.0000, +0.0001] | 4/10 |
+| Final answer | CausalDDx | 0.00000 | -0.0000 | [-0.0000, -0.0000] | 3/10 |
+| Final answer | CausalDDx-CFBind-only | 0.00001 | +0.0002 | [-0.0000, +0.0003] | 4/10 |
+
+| Position | Control | Δ intact NLL | Δ edit contrast (pp) | Leave-one-out range of Δ (pp) |
+| --- | --- | ---: | ---: | ---: |
+| First reference mention | Outcome-GRPO | -0.00344 | +0.1717 | [-0.4884, +0.7030] |
+| First reference mention | CausalDDx-GRPO-only | -0.00907 | -0.0797 | [-0.6717, +0.5594] |
+| First reference mention | CausalDDx | -0.43238 | -6.1298 | [-7.0432, -3.0957] |
+| Final answer | Outcome-GRPO | +0.00001 | +0.0002 | [-0.0000, +0.0002] |
+| Final answer | CausalDDx-GRPO-only | +0.00001 | +0.0002 | [+0.0000, +0.0002] |
+| Final answer | CausalDDx | +0.00001 | +0.0003 | [-0.0000, +0.0003] |
+
+### MedGemma-4B on screened development cases
+
+| Panel | Context | Policy | Cases | Span NLL | Within-option NLL | Mass NLL | Closed-option accuracy |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Direct | Outcome-GRPO | 181 | 4.1240 | 3.8227 | 0.3012 | 53.04% |
+| Derm7pt | Direct | CausalDDx-GRPO-only | 181 | 6.5235 | 6.4403 | 0.0832 | 41.44% |
+| Derm7pt | Direct | CausalDDx | 181 | 5.4623 | 5.3130 | 0.1493 | 45.30% |
+| Derm7pt | Direct | CausalDDx-CFBind-only | 181 | 4.3852 | 4.0950 | 0.2903 | 49.17% |
+| Derm7pt | Outcome-GRPO prefix | Outcome-GRPO | 181 | 3.0692 | 3.0689 | 0.0003 | 68.51% |
+| Derm7pt | Outcome-GRPO prefix | CausalDDx-GRPO-only | 181 | 3.0053 | 3.0045 | 0.0008 | 68.51% |
+| Derm7pt | Outcome-GRPO prefix | CausalDDx | 181 | 3.6764 | 3.6554 | 0.0210 | 69.06% |
+| Derm7pt | Outcome-GRPO prefix | CausalDDx-CFBind-only | 181 | 3.5616 | 3.5615 | 0.0001 | 69.61% |
+| Derm7pt | CausalDDx-GRPO-only prefix | Outcome-GRPO | 181 | 3.1262 | 3.1259 | 0.0002 | 66.30% |
+| Derm7pt | CausalDDx-GRPO-only prefix | CausalDDx-GRPO-only | 181 | 2.9266 | 2.9263 | 0.0003 | 70.72% |
+| Derm7pt | CausalDDx-GRPO-only prefix | CausalDDx | 181 | 3.6217 | 3.6005 | 0.0212 | 69.61% |
+| Derm7pt | CausalDDx-GRPO-only prefix | CausalDDx-CFBind-only | 181 | 3.5097 | 3.5097 | 0.0000 | 70.17% |
+| Derm7pt | Mean of two prefixes | Outcome-GRPO | 181 | 3.0977 | 3.0974 | 0.0003 | 67.40% |
+| Derm7pt | Mean of two prefixes | CausalDDx-GRPO-only | 181 | 2.9659 | 2.9654 | 0.0005 | 69.61% |
+| Derm7pt | Mean of two prefixes | CausalDDx | 181 | 3.6490 | 3.6279 | 0.0211 | 69.34% |
+| Derm7pt | Mean of two prefixes | CausalDDx-CFBind-only | 181 | 3.5356 | 3.5356 | 0.0000 | 69.89% |
+| SkinCon seen | Direct | Outcome-GRPO | 301 | 1.2792 | 1.2791 | 0.0001 | 89.70% |
+| SkinCon seen | Direct | CausalDDx-GRPO-only | 301 | 1.6020 | 1.6019 | 0.0000 | 89.70% |
+| SkinCon seen | Direct | CausalDDx | 301 | 0.8367 | 0.8367 | 0.0000 | 88.37% |
+| SkinCon seen | Direct | CausalDDx-CFBind-only | 301 | 0.5355 | 0.5354 | 0.0001 | 88.04% |
+| IU-Xray | Direct | Outcome-GRPO | 91 | 0.7005 | 0.7005 | 0.0000 | 96.70% |
+| IU-Xray | Direct | CausalDDx-GRPO-only | 91 | 0.8324 | 0.8324 | 0.0000 | 96.70% |
+| IU-Xray | Direct | CausalDDx | 91 | 0.5414 | 0.5414 | 0.0000 | 96.70% |
+| IU-Xray | Direct | CausalDDx-CFBind-only | 91 | 0.3475 | 0.3475 | 0.0000 | 96.70% |
+
+| Panel | Context | Control | Δ span NLL | Δ within-option NLL | Δ mass NLL | Δ closed-option accuracy (pp) |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Derm7pt | Direct | Outcome-GRPO | +0.2613 [+0.0638, +0.4564] | +0.2722 [+0.0706, +0.4716] | -0.0110 [-0.0535, +0.0286] | -3.8674 [-8.2873, +0.0000] |
+| Derm7pt | Direct | CausalDDx-GRPO-only | -2.1383 [-2.5287, -1.7675] | -2.3454 [-2.7424, -1.9660] | +0.2071 [+0.1280, +0.2954] | +7.7348 [+2.7624, +13.2597] |
+| Derm7pt | Direct | CausalDDx | -1.0771 [-1.4047, -0.7613] | -1.2181 [-1.5482, -0.8996] | +0.1409 [+0.0707, +0.2148] | +3.8674 [-1.1050, +8.8398] |
+| Derm7pt | Outcome-GRPO prefix | Outcome-GRPO | +0.4923 [+0.2144, +0.7899] | +0.4926 [+0.2147, +0.7900] | -0.0003 [-0.0008, +0.0000] | +1.1050 [-2.7624, +4.9724] |
+| Derm7pt | Outcome-GRPO prefix | CausalDDx-GRPO-only | +0.5563 [+0.2590, +0.8711] | +0.5570 [+0.2598, +0.8729] | -0.0007 [-0.0021, +0.0000] | +1.1050 [-2.2099, +4.4199] |
+| Derm7pt | Outcome-GRPO prefix | CausalDDx | -0.1148 [-0.3601, +0.1413] | -0.0939 [-0.3391, +0.1608] | -0.0209 [-0.0552, -0.0001] | +0.5525 [-2.7624, +3.8674] |
+| Derm7pt | CausalDDx-GRPO-only prefix | Outcome-GRPO | +0.3836 [+0.1014, +0.6824] | +0.3838 [+0.1016, +0.6826] | -0.0002 [-0.0006, +0.0000] | +3.8674 [-0.5525, +8.2873] |
+| Derm7pt | CausalDDx-GRPO-only prefix | CausalDDx-GRPO-only | +0.5832 [+0.2743, +0.9092] | +0.5834 [+0.2744, +0.9092] | -0.0002 [-0.0006, +0.0000] | -0.5525 [-3.8674, +2.7624] |
+| Derm7pt | CausalDDx-GRPO-only prefix | CausalDDx | -0.1119 [-0.3489, +0.1353] | -0.0908 [-0.3329, +0.1587] | -0.0212 [-0.0607, -0.0001] | +0.5525 [-2.7624, +3.8674] |
+| Derm7pt | Mean of two prefixes | Outcome-GRPO | +0.4379 [+0.1632, +0.7299] | +0.4382 [+0.1636, +0.7302] | -0.0002 [-0.0007, +0.0000] | +2.4862 [-1.1050, +6.3536] |
+| Derm7pt | Mean of two prefixes | CausalDDx-GRPO-only | +0.5697 [+0.2685, +0.8859] | +0.5702 [+0.2687, +0.8865] | -0.0005 [-0.0014, +0.0000] | +0.2762 [-2.7624, +3.3149] |
+| Derm7pt | Mean of two prefixes | CausalDDx | -0.1134 [-0.3496, +0.1312] | -0.0923 [-0.3294, +0.1532] | -0.0210 [-0.0579, -0.0001] | +0.5525 [-2.4862, +3.5912] |
+| Derm7pt | Prefix mean minus direct | Outcome-GRPO | +0.1767 [-0.1183, +0.4790] | +0.1659 [-0.1301, +0.4706] | +0.0108 [-0.0288, +0.0531] | +6.3536 [+0.8287, +11.8785] |
+| Derm7pt | Prefix mean minus direct | CausalDDx-GRPO-only | +2.7080 [+2.2806, +3.1580] | +2.9155 [+2.4828, +3.3668] | -0.2076 [-0.2958, -0.1284] | -7.4586 [-13.8122, -1.1050] |
+| Derm7pt | Prefix mean minus direct | CausalDDx | +0.9637 [+0.6603, +1.2855] | +1.1257 [+0.8252, +1.4440] | -0.1620 [-0.2278, -0.1041] | -3.3149 [-8.8398, +2.2099] |
+| SkinCon seen | Direct | Outcome-GRPO | -0.7436 [-1.0743, -0.4341] | -0.7437 [-1.0744, -0.4342] | +0.0000 [-0.0001, +0.0001] | -1.6611 [-3.6545, +0.3322] |
+| SkinCon seen | Direct | CausalDDx-GRPO-only | -1.0664 [-1.5084, -0.6594] | -1.0665 [-1.5084, -0.6594] | +0.0001 [+0.0000, +0.0001] | -1.6611 [-3.6545, +0.3322] |
+| SkinCon seen | Direct | CausalDDx | -0.3012 [-0.4398, -0.1814] | -0.3013 [-0.4398, -0.1815] | +0.0001 [+0.0001, +0.0001] | -0.3322 [-1.9934, +0.9967] |
+| IU-Xray | Direct | Outcome-GRPO | -0.3530 [-0.8764, +0.0339] | -0.3530 [-0.8764, +0.0339] | +0.0000 [+0.0000, +0.0000] | +0.0000 [-3.2967, +3.2967] |
+| IU-Xray | Direct | CausalDDx-GRPO-only | -0.4849 [-1.1436, +0.0339] | -0.4849 [-1.1436, +0.0339] | +0.0000 [+0.0000, +0.0000] | +0.0000 [-3.2967, +3.2967] |
+| IU-Xray | Direct | CausalDDx | -0.1939 [-0.5008, +0.0024] | -0.1939 [-0.5008, +0.0024] | +0.0000 [+0.0000, +0.0000] | +0.0000 [+0.0000, +0.0000] |
+
+### Qwen3.5-9B on the fixed training projection
+
+176 traces from 11 distinct questions.
+
+| Position | Policy | Intact NLL | Edit contrast (pp) | Leave-one-out range (pp) | Questions with positive contrast |
+| --- | --- | ---: | ---: | ---: | ---: |
+| First reference mention | Outcome-GRPO | 0.00199 | +3.3420 | [+0.0577, +3.6774] | 8/11 |
+| First reference mention | CausalDDx-GRPO-only | 0.00367 | +1.5965 | [+0.2332, +1.8542] | 7/11 |
+| First reference mention | CausalDDx | 0.00122 | +22.2052 | [+16.3062, +24.4256] | 11/11 |
+| First reference mention | CausalDDx-CFBind-only | 0.00013 | +0.9060 | [+0.6232, +0.9969] | 10/11 |
+| Final answer | Outcome-GRPO | 0.00002 | +0.0000 | [-0.0002, +0.0002] | 4/11 |
+| Final answer | CausalDDx-GRPO-only | 0.00002 | +0.0000 | [-0.0001, +0.0001] | 7/11 |
+| Final answer | CausalDDx | 0.00002 | +0.0010 | [+0.0004, +0.0012] | 10/11 |
+| Final answer | CausalDDx-CFBind-only | 0.00002 | +0.0010 | [+0.0007, +0.0012] | 8/11 |
+
+| Position | Control | Δ intact NLL | Δ edit contrast (pp) | Leave-one-out range of Δ (pp) |
+| --- | --- | ---: | ---: | ---: |
+| First reference mention | Outcome-GRPO | -0.00186 | -2.4360 | [-3.0054, +0.6299] |
+| First reference mention | CausalDDx-GRPO-only | -0.00354 | -0.6905 | [-1.1109, +0.4543] |
+| First reference mention | CausalDDx | -0.00110 | -21.2992 | [-23.4832, -15.3093] |
+| Final answer | Outcome-GRPO | +0.00000 | +0.0010 | [+0.0009, +0.0011] |
+| Final answer | CausalDDx-GRPO-only | +0.00000 | +0.0010 | [+0.0008, +0.0011] |
+| Final answer | CausalDDx | -0.00000 | +0.0001 | [-0.0001, +0.0003] |
+
+### Qwen3.5-9B on screened development cases
+
+| Panel | Context | Policy | Cases | Span NLL | Within-option NLL | Mass NLL | Closed-option accuracy |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Direct | Outcome-GRPO | 181 | 1.3687 | 1.3605 | 0.0082 | 70.17% |
+| Derm7pt | Direct | CausalDDx-GRPO-only | 181 | 1.3989 | 1.3896 | 0.0093 | 66.85% |
+| Derm7pt | Direct | CausalDDx | 181 | 1.6745 | 1.6687 | 0.0058 | 69.61% |
+| Derm7pt | Direct | CausalDDx-CFBind-only | 181 | 1.6900 | 1.6834 | 0.0066 | 69.61% |
+| Derm7pt | Outcome-GRPO prefix | Outcome-GRPO | 181 | 1.6478 | 1.6457 | 0.0021 | 71.27% |
+| Derm7pt | Outcome-GRPO prefix | CausalDDx-GRPO-only | 181 | 1.4441 | 1.4410 | 0.0030 | 70.72% |
+| Derm7pt | Outcome-GRPO prefix | CausalDDx | 181 | 2.0135 | 2.0127 | 0.0008 | 70.17% |
+| Derm7pt | Outcome-GRPO prefix | CausalDDx-CFBind-only | 181 | 1.9825 | 1.9814 | 0.0011 | 70.17% |
+| Derm7pt | CausalDDx-GRPO-only prefix | Outcome-GRPO | 181 | 1.7123 | 1.7103 | 0.0020 | 71.27% |
+| Derm7pt | CausalDDx-GRPO-only prefix | CausalDDx-GRPO-only | 181 | 1.5157 | 1.5134 | 0.0023 | 69.61% |
+| Derm7pt | CausalDDx-GRPO-only prefix | CausalDDx | 181 | 2.1136 | 2.1128 | 0.0008 | 69.61% |
+| Derm7pt | CausalDDx-GRPO-only prefix | CausalDDx-CFBind-only | 181 | 2.0492 | 2.0480 | 0.0012 | 69.06% |
+| Derm7pt | Mean of two prefixes | Outcome-GRPO | 181 | 1.6800 | 1.6780 | 0.0020 | 71.27% |
+| Derm7pt | Mean of two prefixes | CausalDDx-GRPO-only | 181 | 1.4799 | 1.4772 | 0.0027 | 70.17% |
+| Derm7pt | Mean of two prefixes | CausalDDx | 181 | 2.0635 | 2.0627 | 0.0008 | 69.89% |
+| Derm7pt | Mean of two prefixes | CausalDDx-CFBind-only | 181 | 2.0159 | 2.0147 | 0.0012 | 69.61% |
+| SkinCon seen | Direct | Outcome-GRPO | 301 | 0.4672 | 0.4670 | 0.0002 | 89.04% |
+| SkinCon seen | Direct | CausalDDx-GRPO-only | 301 | 0.4936 | 0.4934 | 0.0002 | 89.04% |
+| SkinCon seen | Direct | CausalDDx | 301 | 0.7509 | 0.7508 | 0.0001 | 89.37% |
+| SkinCon seen | Direct | CausalDDx-CFBind-only | 301 | 0.7109 | 0.7109 | 0.0001 | 89.37% |
+| IU-Xray | Direct | Outcome-GRPO | 91 | 0.1468 | 0.1468 | 0.0000 | 97.80% |
+| IU-Xray | Direct | CausalDDx-GRPO-only | 91 | 0.1436 | 0.1435 | 0.0000 | 97.80% |
+| IU-Xray | Direct | CausalDDx | 91 | 0.1451 | 0.1451 | 0.0000 | 98.90% |
+| IU-Xray | Direct | CausalDDx-CFBind-only | 91 | 0.1614 | 0.1614 | 0.0000 | 98.90% |
+
+| Panel | Context | Control | Δ span NLL | Δ within-option NLL | Δ mass NLL | Δ closed-option accuracy (pp) |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Derm7pt | Direct | Outcome-GRPO | +0.3213 [+0.1917, +0.4581] | +0.3229 [+0.1934, +0.4598] | -0.0016 [-0.0022, -0.0010] | -0.5525 [-4.4199, +3.3149] |
+| Derm7pt | Direct | CausalDDx-GRPO-only | +0.2911 [+0.1088, +0.4796] | +0.2938 [+0.1113, +0.4826] | -0.0026 [-0.0042, -0.0013] | +2.7624 [-2.2099, +7.7348] |
+| Derm7pt | Direct | CausalDDx | +0.0155 [-0.0929, +0.1321] | +0.0147 [-0.0939, +0.1317] | +0.0008 [-0.0003, +0.0018] | +0.0000 [-3.3149, +3.3149] |
+| Derm7pt | Outcome-GRPO prefix | Outcome-GRPO | +0.3347 [+0.2033, +0.4718] | +0.3357 [+0.2044, +0.4728] | -0.0009 [-0.0020, -0.0003] | -1.1050 [-3.8674, +1.1050] |
+| Derm7pt | Outcome-GRPO prefix | CausalDDx-GRPO-only | +0.5385 [+0.3409, +0.7393] | +0.5404 [+0.3425, +0.7412] | -0.0019 [-0.0038, -0.0007] | -0.5525 [-4.4199, +3.3149] |
+| Derm7pt | Outcome-GRPO prefix | CausalDDx | -0.0309 [-0.1680, +0.1073] | -0.0313 [-0.1684, +0.1072] | +0.0003 [+0.0001, +0.0007] | +0.0000 [-3.3149, +3.3149] |
+| Derm7pt | CausalDDx-GRPO-only prefix | Outcome-GRPO | +0.3369 [+0.2077, +0.4721] | +0.3377 [+0.2084, +0.4727] | -0.0008 [-0.0015, -0.0002] | -2.2099 [-4.9724, +0.0000] |
+| Derm7pt | CausalDDx-GRPO-only prefix | CausalDDx-GRPO-only | +0.5335 [+0.3294, +0.7419] | +0.5346 [+0.3305, +0.7432] | -0.0012 [-0.0021, -0.0005] | -0.5525 [-4.4199, +3.3149] |
+| Derm7pt | CausalDDx-GRPO-only prefix | CausalDDx | -0.0644 [-0.2075, +0.0806] | -0.0648 [-0.2080, +0.0801] | +0.0004 [+0.0001, +0.0008] | -0.5525 [-4.4199, +3.3149] |
+| Derm7pt | Mean of two prefixes | Outcome-GRPO | +0.3358 [+0.2071, +0.4709] | +0.3367 [+0.2078, +0.4719] | -0.0009 [-0.0018, -0.0003] | -1.6575 [-4.1436, +0.5525] |
+| Derm7pt | Mean of two prefixes | CausalDDx-GRPO-only | +0.5360 [+0.3344, +0.7385] | +0.5375 [+0.3363, +0.7399] | -0.0015 [-0.0029, -0.0006] | -0.5525 [-4.1436, +3.0387] |
+| Derm7pt | Mean of two prefixes | CausalDDx | -0.0477 [-0.1844, +0.0901] | -0.0480 [-0.1849, +0.0897] | +0.0004 [+0.0001, +0.0008] | -0.2762 [-3.5912, +3.0387] |
+| Derm7pt | Prefix mean minus direct | Outcome-GRPO | +0.0145 [-0.0518, +0.0837] | +0.0138 [-0.0529, +0.0831] | +0.0007 [-0.0003, +0.0016] | -1.1050 [-5.2486, +3.0387] |
+| Derm7pt | Prefix mean minus direct | CausalDDx-GRPO-only | +0.2448 [+0.1341, +0.3583] | +0.2437 [+0.1324, +0.3576] | +0.0011 [-0.0006, +0.0029] | -3.3149 [-9.1160, +2.2099] |
+| Derm7pt | Prefix mean minus direct | CausalDDx | -0.0632 [-0.1521, +0.0223] | -0.0627 [-0.1519, +0.0232] | -0.0005 [-0.0015, +0.0007] | -0.2762 [-4.6961, +4.1436] |
+| SkinCon seen | Direct | Outcome-GRPO | +0.2437 [+0.1162, +0.3893] | +0.2439 [+0.1163, +0.3894] | -0.0001 [-0.0002, -0.0001] | +0.3322 [-0.9967, +1.6611] |
+| SkinCon seen | Direct | CausalDDx-GRPO-only | +0.2174 [+0.0780, +0.3720] | +0.2175 [+0.0781, +0.3721] | -0.0001 [-0.0002, -0.0001] | +0.3322 [-1.9934, +2.6578] |
+| SkinCon seen | Direct | CausalDDx | -0.0399 [-0.0832, -0.0007] | -0.0399 [-0.0832, -0.0007] | +0.0000 [-0.0000, +0.0000] | +0.0000 [+0.0000, +0.0000] |
+| IU-Xray | Direct | Outcome-GRPO | +0.0146 [-0.0792, +0.1261] | +0.0146 [-0.0792, +0.1261] | -0.0000 [-0.0000, -0.0000] | +1.0989 [+0.0000, +3.2967] |
+| IU-Xray | Direct | CausalDDx-GRPO-only | +0.0178 [-0.0869, +0.1429] | +0.0179 [-0.0869, +0.1429] | -0.0000 [-0.0000, -0.0000] | +1.0989 [+0.0000, +3.2967] |
+| IU-Xray | Direct | CausalDDx | +0.0163 [+0.0000, +0.0439] | +0.0163 [+0.0000, +0.0439] | -0.0000 [-0.0000, +0.0000] | +0.0000 [+0.0000, +0.0000] |
+
+All controls kept their original step-600 adapters and output digests. Readback seal dc4e72b5b2ceeb8b15860fda8ee6588237f20e12109ce3f200162f1d9d15f257. Aggregate digest a18084f2f6604f29722b7596d201871c3552934d77a56e29aa1ee357d8d0fcbb.
