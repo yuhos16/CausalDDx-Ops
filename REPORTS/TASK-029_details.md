@@ -1344,3 +1344,7 @@ Each contrast subtracts the original paired views. The image count, prompt and a
 | IU-Xray | Repeat second view | 91 | 0 | 2 | 1 | 1 | +0.00 [-14.18, 14.18] | +0.00 [0.00, 0.00] |
 
 No clinical or held-out comparisons entered this analysis. The development response seal is 3570bf0905cd05643221ad26aed3baeb45a510e36ee3264b8f63a9fa3bfc2024. The score digest is 3b0a8894d60ee715726028547608f621ef09747d5365c9900d29949be971742e.
+
+## Verify fixed training traces and validation likelihood coverage · 2026-12-25T16:46:06Z
+
+Two CPU passes verified the identity and coverage of 317 training traces and 6,998 validation option scores across the twelve workers. The three earlier arms were reused with no further inference. The seal dc4e72b5b2ceeb8b15860fda8ee6588237f20e12109ce3f200162f1d9d15f257 precedes joining validation targets.

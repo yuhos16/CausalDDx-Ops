@@ -274,3 +274,7 @@ We verified 12,674 first structured responses across 52 shards on the two fixed 
 ## Compare screened development answers and changes under paired view perturbations · 2026-12-25T16:42:18Z
 
 The two fixed CausalDDx-CFBind-only endpoints answered the screened development questions. We recomputed all three archived controls and verified 252 estimates and paired differences across both backbones. The maximum absolute discrepancy between the two CPU implementations was 1.1e-16. The development comparisons have no role in model or checkpoint selection. [Details](TASK-029_details.md).
+
+## Verify fixed training traces and validation likelihood coverage · 2026-12-25T16:46:06Z
+
+Two CPU passes verified the identity and coverage of 317 training traces and 6,998 validation option scores across the twelve workers. The three earlier arms were reused with no further inference. The seal dc4e72b5b2ceeb8b15860fda8ee6588237f20e12109ce3f200162f1d9d15f257 precedes joining validation targets. [Details](TASK-029_details.md).
