@@ -214,3 +214,7 @@ We checked the first update that used binding against the two adjacent ZeRO-2 ch
 ## q9_ddx_cfbind_only_g045 step=301 elapsed=1.497h · 2026-12-25T14:57:06Z
 
 Verified 301 optimizer updates and 77,056 sampled responses. Mean training accuracy was 81.76%, with 4 invalid traces and 0 at the token limit. The ranks generated 4,536,248 tokens. Mean update time was 17.15 seconds. Highest policy allocation was 42.60 GiB. Status RUNNING. [Details](TASK-029_details.md).
+
+## q9_ddx_cfbind_only_g045 step=400 elapsed=1.965h · 2026-12-25T15:25:13Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 82.40%, with 5 invalid traces and 0 at the token limit. The ranks generated 6,032,644 tokens. Mean update time was 17.11 seconds. Highest policy allocation was 42.60 GiB. Status RUNNING. [Details](TASK-029_details.md).
