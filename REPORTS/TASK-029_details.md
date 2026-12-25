@@ -376,3 +376,9 @@ The effective coefficient at update 600 was 0.025. The first 150 updates had zer
 | Derm7pt | 23443 |
 | SkinCon | 20564 |
 | IU-Xray | 7068 |
+
+## Start mg4_ddx_cfbind_only_g025 clinical evaluation · 2026-12-25T12:57:51Z
+
+Seven physical GPUs are processing eight logical evaluation shards for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_mg4_ddx_cfbind_only_g025. Adapter SHA-256 is caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4.
