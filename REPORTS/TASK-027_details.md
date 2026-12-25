@@ -2761,3 +2761,19 @@ The first two rows compare archived direct scores with grouped separate roots on
 | Grouped → shared root | 5610 | 20994 | 3.2414e-06 | 0 | 0 | 0 | 3 | 0 |
 
 Independent checks covered 1,320 estimates including both limits and 24 numerical comparisons. The maximum absolute discrepancy in estimates and limits was 5.755e-13. The 10,000 paired draws stratify by target. Intervals are pointwise and conditional on these adapters. Re-encoded fixed text can change context and is separate from the sampled training spans. The findings do not select a checkpoint, change archived results or isolate one training factor. Seal 90890937cc4ba25bf6f675439d5dbbef7cc2f6bace856ffd2a1d40f396e537ea. Estimates e11c2a3eaab54a5b3e21bc18758f67392837487c3d5a969de08ec87c4c8041b8. Audit 47085b41eda8ea2f33518930c216423c849d87422107860ebf19c3d7efd18f9c.
+
+## Audit seven GPU timelines through clinical inference · 2026-12-25T05:33:34Z
+
+Across seven GPUs from 2026-12-24T22:52:01.000Z through the end of clinical inference at 2026-12-25T05:31:25.879Z, the wall-time weighted utilization was 69.21%. The two completed training windows averaged 71.01%. The overall figure includes keepalive periods and time outside the identified jobs.
+
+| Window | Wall hours | Mean utilization % | Observed % | Zero readings by time % | Utilization integral in GPU-hours |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Training | 5.7063 | 71.006 | 100.000 | 21.877 | 28.3628 |
+| Clinical | 0.8742 | 61.028 | 100.000 | 28.158 | 3.7345 |
+| Keepalive | 0.0360 | 59.044 | 100.000 | 13.403 | 0.1487 |
+| Other | 0.0405 | 1.053 | 100.000 | 98.283 | 0.0030 |
+| All | 6.6569 | 69.206 | 100.000 | 23.121 | 32.2490 |
+
+Each guarded window includes initialization and shutdown. Overlapping auxiliary work contributes to measured utilization within that window. Guard times do not isolate kernels by process. Keepalive uses recorded worker launch and release times, including startup. Other covers transitions and computation outside these windows. The utilization integral sums the observed fractions across devices and time. It does not measure useful FLOPs. A zero reading refers to that sampling interval.
+
+The one-second GPU series is supplemented from the ten-second series only for gaps above three seconds. Gaps over 30 seconds after merging contribute no measured time. The source files retain 0 out-of-range readings, excluded before aggregation. The second pass matched the complete receipt. SHA-256 d8cd93fd189ea3d0c195799287858323e04f5140f77e3192ebdb0576e46292ca. Raw one-second input 301143cbf866159bedf21d285fefd5ae72633fc0664e1aa2bc6d2f22542418d5. Raw ten-second input f70b56aa6c5e3b41c27e4dc0a5dd38bfc8f33a903c5e43b716b8a1a8734ed21f. Keepalive log 82b502289a24fc137abfada8a1150a6bac0ecb281b4b7efceeb5e01ea3e8be96.
