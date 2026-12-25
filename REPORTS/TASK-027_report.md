@@ -1049,3 +1049,16 @@ Across 28,357 MedGemma policy and image combinations, the top option differed fr
 ## Audit GPU utilization across the recorded windows · 2026-12-25T06:23:57Z
 
 From 2026-12-24T22:52:01.827Z through 2026-12-25T06:23:58.297Z the seven devices averaged 41.29–80.78% utilization per card. The supervisor, sampler and preemptible guard have PIDs 759550, 1903 and 3131. Guard mode at the last poll was keepalive. No optimizer step is inferred from telemetry. [Details](TASK-027_details.md).
+
+## Verify 48 clinical rows and both 14-policy signature suites · 2026-12-25T06:24:25Z
+
+The two first-mention policies completed 1,200 updates and 307,200 sampled training responses on a fixed seed-2027 order. They used 99,268 paired interventions and zero Derm1M edits. The signed route tables separate aligned diagnoses, diagnosis fallbacks and binary findings. They also report both cap exceedances with pair-weighted denominators.
+
+The clinical record covers 156,604 first answers in 112 shards, 48 new rows and seven paired comparisons. The visual crossover includes 14 cells, 5,530 slots and 112 shards. The sealed signature analysis covers 75,208 leading questions and 56,714 risk records across fourteen policies. The independent calculation checked 3,900 estimates. All 204 control-panel estimates and interval sets agreed with the earlier archive. Of 672 signature files, 576 came from the sealed archive. The additional MedGemma arithmetic checks cover 28,357 requests per mode across 336 files, of which 288 were reused. BF16 remains primary. No API calls were made.
+
+Each step-600 snapshot passed a second CPU check against the previously registered digest. We retain the four FP32 optimizer partitions, BF16 adapter and four rank RNG states. All 2,304 responses in the nine sampled training queues passed replay. The estimation intervals condition on the fitted weights. Repeated evaluation does not make these benchmarks prospective. The report includes every assigned policy and makes no test-based selection.
+
+| Policy | Pairs | Derm1M pairs | Adapter SHA-256 | Step-600 snapshot SHA-256 |
+| --- | ---: | ---: | ---: | ---: |
+| mg4_ddx_anchor_p125_g025 | 51002 | 0 | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 904d0e1c6b23fc3ed8864da2ae42aa5421d5c4232df8250f5db32d210cab5a40 |
+| q9_ddx_anchor_p250_g045 | 48266 | 0 | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 2190e94e0da269c4bbae5095843f5b1d57b1e8ff9bebce7f99c10744032b2c63 |
