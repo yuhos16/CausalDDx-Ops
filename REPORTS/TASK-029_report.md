@@ -1,0 +1,96 @@
+# TASK-029 · First-diagnosis counterfactual binding and process rewards
+
+## Unified Canonical Scorecard
+
+All four policies use the same structured first-answer convention. Invalid responses count as errors. Clinical results, mapped claim precision (FActScore) and text CoT Flip Rate are percentages. Visual ΔP is the reciprocal fixed-input decoder contrast against Outcome-GRPO in percentage points. A dash denotes an unavailable or inapplicable estimate. The external audit remains closed.
+
+Process denotes CausalDDx-GRPO-only. Binding denotes CausalDDx-CFBind-only. Full denotes CausalDDx. The binding-only cell uses exact outcome and format rewards, with the signed reader retained for pair nomination. Derm7pt malignant sensitivity measures melanoma recall. DDI V–VI is a subset of DDI.
+
+### MedGemma-4B
+
+Rows use (λ_proc, λ_cf) in order (0, 0), (0.25, 0), (0, 0.025), (0.125, 0.025).
+
+| Policy | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Outcome-GRPO | 55.62 | 52.48 | 61.97 | 53.22 | 54.91 | 37.50 | 76.77 | 66.47 | 44.31 |
+| CausalDDx-GRPO-only | 58.05 | 54.46 | 61.20 | 54.97 | 54.19 | 35.42 | 76.67 | 67.60 | 44.31 |
+| CausalDDx-CFBind-only | — | — | — | — | — | — | — | — | — |
+| CausalDDx | 55.87 | 57.43 | 64.57 | 59.65 | 58.04 | 43.75 | 76.10 | 66.80 | 43.89 |
+
+| Policy | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Outcome-GRPO | 54.26 | 91.19 | 59.97 | 93.55 | 62.92 | 92.70 | 25.85 | 96.64 | 83.33 | 99.10 |
+| CausalDDx-GRPO-only | 53.53 | 92.64 | 49.82 | 89.84 | 63.30 | 93.12 | 8.72 | 77.97 | 83.87 | 99.46 |
+| CausalDDx-CFBind-only | — | — | — | — | — | — | — | — | — | — |
+| CausalDDx | 48.65 | 94.53 | 55.87 | 92.30 | 62.84 | 92.85 | 14.03 | 90.31 | 84.78 | 99.64 |
+
+| Policy | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Outcome-GRPO | 79.83 | 85.17 | 56.56 | 47.59 | 55.79 | 7.46 | — | — | — | — | — |
+| CausalDDx-GRPO-only | 84.89 | 88.82 | 64.58 | 35.70 | 36.08 | 14.29 | -1.92 | -1.83 | -0.27 | — | — |
+| CausalDDx-CFBind-only | — | — | — | — | — | — | — | — | — | — | — |
+| CausalDDx | 83.97 | 87.19 | 63.58 | 35.19 | 35.38 | 20.00 | 1.97 | 2.17 | -0.27 | — | — |
+
+### Qwen3.5-9B
+
+Rows use (λ_proc, λ_cf) in order (0, 0), (0.25, 0), (0, 0.045), (0.25, 0.045).
+
+| Policy | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Outcome-GRPO | 57.20 | 60.40 | 64.85 | 71.35 | 59.04 | 58.33 | 77.67 | 70.20 | 43.33 |
+| CausalDDx-GRPO-only | 61.58 | 67.33 | 64.13 | 74.85 | 61.01 | 66.67 | 78.87 | 74.53 | 43.19 |
+| CausalDDx-CFBind-only | — | — | — | — | — | — | — | — | — |
+| CausalDDx | 55.70 | 62.38 | 65.17 | 67.25 | 60.83 | 56.25 | 77.50 | 68.93 | 43.61 |
+
+| Policy | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Outcome-GRPO | 61.98 | 89.21 | 62.85 | 94.42 | 65.59 | 93.58 | 28.28 | 97.44 | 86.02 | 99.64 |
+| CausalDDx-GRPO-only | 58.00 | 93.90 | 64.52 | 95.30 | 67.13 | 94.50 | 28.57 | 98.17 | 86.02 | 99.64 |
+| CausalDDx-CFBind-only | — | — | — | — | — | — | — | — | — | — |
+| CausalDDx | 59.97 | 91.00 | 62.33 | 94.02 | 65.13 | 93.26 | 31.01 | 96.77 | 88.42 | 99.64 |
+
+| Policy | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Outcome-GRPO | 78.82 | 82.50 | 68.94 | 17.97 | 22.02 | 12.99 | — | — | — | — | — |
+| CausalDDx-GRPO-only | 80.47 | 81.45 | 76.42 | 49.87 | 63.64 | 13.76 | -1.28 | -1.56 | -0.73 | — | — |
+| CausalDDx-CFBind-only | — | — | — | — | — | — | — | — | — | — | — |
+| CausalDDx | 79.24 | 81.13 | 73.12 | 29.87 | 40.08 | 10.87 | -0.98 | 2.90 | -6.55 | — | — |
+
+The last clinical contrast equals (full − binding) − (process − outcome). Qwen uses process weight 0.25 in both process-enabled cells. MedGemma uses 0.25 without binding and 0.125 with binding. Its four-policy contrast combines the change in process weight with any interaction. The process intervention also changes clinical shaping, repeat credit and gating. Differences describe these registered training recipes at seed 2027.
+
+Brackets show marginal 95% percentile intervals from 10,000 paired cluster resamples at seed 2027. All four clinical cells share each draw. The unit is the lesion, image content group, study or question as appropriate. Derm7pt diagnosis preserves the class counts. Intervals condition on the fitted policies and omit training-seed uncertainty and multiplicity correction.
+
+Visual comparisons use jointly eligible, jointly correct diagnoses on the same 395 Derm7pt cases. Both source signs must agree for a polarity slice. Mixed signs remain in All. The eligible subsets can differ between comparisons. The registered checkpoints and schedules were fixed before these runs. Earlier benchmark results were available to the controller. No checkpoint, policy or threshold is chosen from these results.
+
+### C1 and C2
+
+Pending sealed inference.
+
+[Paired intervals, full signature panels, training checks and receipt hashes](TASK-029_details.md)
+
+### What changes in each comparison
+
+| Backbone | Policy | λ proc | Unmapped | FN cost | Gate | Damping | Repeat reward | λ cf | First active update |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma-4B | Outcome-GRPO | 0.0 | — | 0 | off | 0 | off | 0.0 | — |
+| MedGemma-4B | CausalDDx-GRPO-only | 0.25 | 0.25 | 0.5 | mean | 0.25 | -0.5 | 0.0 | — |
+| MedGemma-4B | CausalDDx-CFBind-only | 0.0 | 1.0 | 0.0 | off | 0.0 | off | 0.025 | 151 |
+| MedGemma-4B | CausalDDx | 0.125 | 1.0 | 0.5 | mean | 0.25 | -0.5 | 0.025 | 151 |
+| Qwen3.5-9B | Outcome-GRPO | 0.0 | — | 0 | off | 0 | off | 0.0 | — |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 0.25 | 0.25 | 0.5 | mean | 0.25 | -0.5 | 0.0 | — |
+| Qwen3.5-9B | CausalDDx-CFBind-only | 0.0 | 0.25 | 0.0 | off | 0.0 | off | 0.045 | 201 |
+| Qwen3.5-9B | CausalDDx | 0.25 | 0.25 | 0.5 | mean | 0.25 | -0.5 | 0.045 | 201 |
+
+The unmapped weight is the information weight used when the reader has no in-domain prior. It can affect which finding is selected. A mean gate uses the unweighted mean. CausalDDx-CFBind-only still excludes repeats during pair nomination. Its outcome and format advantages have no repeat penalty. Both binding policies score the first aligned diagnosis or a direct binary answer. The flip reward coefficient is zero throughout.
+
+The process comparison changes a bundle of local rewards, risk adjustments and gating. MedGemma also changes the unmapped weight from 0.25 to 1 and the process coefficient from 0.25 to 0.125 across its process-enabled rows. We interpret the MedGemma results as four configurations. The Qwen interaction concerns the prescribed bundles at seed 2027. Neither comparison identifies the effect of the local step advantage alone.
+
+## Engineering log and audit appendix
+
+## Register the two CausalDDx-CFBind-only policies · 2026-12-25T10:01:21Z
+
+The controller fixed both configurations before these runs. We preserve the 56,351-row training corpus, 19,200 ordered prompts, groups of eight, 600 updates, seed 2027, learning rate 0.000005 and KL coefficient 0.02. The reward is exact correctness plus 0.1 for format compliance. The finding reader nominates counterfactual pairs. Process bonuses, repeat penalties in the reward, risk shaping, the faithfulness gate and the flip bonus are disabled.
+
+MedGemma starts binding at update 151 with weight 0.025. Qwen starts at update 201 with weight 0.045. The first aligned diagnostic mention is the target. Unaligned diagnoses and binary findings use direct answers. The live intact penalty has weight 0.50 and cap 2.0. The contrast uses margin 0.30, Smooth-L1 transition 0.25 and cap 1.0. Only the placebo target is detached. Derm1M contributes no counterfactual pairs.
+
+Both policies are evaluated against Outcome-GRPO, CausalDDx-GRPO-only and CausalDDx on the registered panels. All four clinical predictions share each of 10,000 cluster draws. MedGemma changes the process weight between its two process-enabled cells. Its difference of differences includes this dose change. We reuse the 14 sealed C1 and C2 reference policies and generate only the two new policies. Earlier benchmark results were available to the controller. No adapter, checkpoint, threshold or dose selection is performed here.
