@@ -40,3 +40,9 @@ Source 775aeca5eaf04ebf111687712d5e8c293ed67d5b. Source digest 18423fa6ceab70461
 Committed 115,582 of 129,837 new first responses in 949 atomic files. The seven devices averaged 58.77% utilization from 2026-12-25T09:19:18Z. The phase is open and no new scores have been released.
 
 Qwen3.5-9B 43,279 · MedGemma-4B 72,303. 92 of 126 policy, panel and rank combinations are complete. Progress uses the committed filenames and signed batch sizes. The phase seal will verify every record. Guarded launch PID 1003160, sampler PID 1903, preemptible guard PID 3131 in dormant mode. Hardware counters include startup. Inventory of file names and byte counts 51068a0d05b4f8cbfdaf7cccef51a6ab3af984a98511399417e298dccd7f1846.
+
+## Seal all historical first responses · 2026-12-25T09:50:47Z
+
+The three historical adapters supplied 129,837 first answers on the primary inputs. Two passes verified every batch and its input order. The risk pass will reuse the frozen observation prefixes, retaining empty prefixes.
+
+Phase commitment 8300938996eaa48be78b9de220a3ae236eecca033b57d50bf681718f757d4aca. Guard 2925e2c43d34614afd25b83c5f5c9b2b0b46a2781a9488c36c2782fa6654eb38.
