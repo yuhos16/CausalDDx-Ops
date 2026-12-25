@@ -545,3 +545,7 @@ This exploratory comparison uses only 181 screened Derm7pt development cases. It
 ## Separate clinical and concurrent work on the seven devices · 2026-12-25T05:37:03Z
 
 The seven cards averaged 61.03% utilization over the two clinical windows and 73.85% during the clinical child processes themselves. The six devices outside each final shard supplied 2.56218 GPU-hours after their initial ranks exited. Named auxiliary jobs held those devices for 1.85157 GPU-hours, or 72.27% of the available time. Those jobs are reported separately below. [Details](TASK-027_details.md).
+
+## Check literal diagnosis order on sampled training paths including errors · 2026-12-25T05:37:48Z
+
+Common uses identical diagnosis prompt occurrences after updates 3, 200 and 400. All includes each policy's own transition queues. Comparable requires one ordered differential and answer with a recognizable first and final class. Repeated wrong counts wrong final answers already named first. A rescue changes an incorrect first class to the correct final class. A loss changes the correct first class to an incorrect final class. Other switches move between incorrect classes. [Details](TASK-027_details.md).

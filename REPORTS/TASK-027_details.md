@@ -3212,3 +3212,85 @@ One-second hardware counters are integrated by duration. The independent ten-sec
 | --- | --- | --- | --- | --- |
 | mg4_ddx_anchor_p125_g025 | 6e07ae67c11e5b4e02717fa516e8c903e9a907a41403631a99333805cdf46c77 | a8355bb26731419727d5e817910a32689e0ba2da519ee694850bf31e5c7e4766 | 2eb119e857c1231ed6d9c217de19d7493f166a5b21fb6187a3be78700e7959b9 | a7d0188e36b7b210e5de8033c2f2a2501bb3db8246b088029ae2af10fd68aa96 |
 | q9_ddx_anchor_p250_g045 | 059c62f7eb889dc1f19bdb7a6ff509ff5e5d03ce5fdeeddd2a192954dbfdf5ff | 177c3e7a28c5efb3d5d8ea27e4d7a0a74255cceca7b85c1cf74e5e712a762480 | 66721c8c31c3f75fa3e022b5836d263a784c1164b085b244159e3fa5e0e366ad | 4fd5c48ea6e025d9f84e8f0eaf006df0effebb408e8c564cca78251465f8e80e |
+
+## Check literal diagnosis order on sampled training paths including errors · 2026-12-25T05:37:48Z
+
+Common uses identical diagnosis prompt occurrences after updates 3, 200 and 400. All includes each policy's own transition queues. Comparable requires one ordered differential and answer with a recognizable first and final class. Repeated wrong counts wrong final answers already named first. A rescue changes an incorrect first class to the correct final class. A loss changes the correct first class to an incorrect final class. Other switches move between incorrect classes.
+
+| Run | Queues | Prompts | Draws | Comparable | Same | Repeated wrong | Switches | Rescues | Losses |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | common | 12 | 96 | 96 | 96 | 24 | 0 | 0 | 0 |
+| mg4_anchor_hybrid_g020 | all | 20 | 160 | 160 | 160 | 42 | 0 | 0 | 0 |
+| mg4_anchor_hybrid_g040 | common | 12 | 96 | 96 | 96 | 20 | 0 | 0 | 0 |
+| mg4_anchor_hybrid_g040 | all | 20 | 160 | 160 | 160 | 37 | 0 | 0 | 0 |
+| q9_anchor_direct_g045 | common | 12 | 96 | 96 | 96 | 15 | 0 | 0 | 0 |
+| q9_anchor_direct_g045 | all | 20 | 160 | 160 | 160 | 15 | 0 | 0 | 0 |
+| q9_anchor_hybrid_g045 | common | 12 | 96 | 96 | 96 | 15 | 0 | 0 | 0 |
+| q9_anchor_hybrid_g045 | all | 20 | 160 | 160 | 160 | 15 | 0 | 0 | 0 |
+| mg4_ddx_anchor_p125_g025 | common | 12 | 96 | 96 | 96 | 25 | 0 | 0 | 0 |
+| mg4_ddx_anchor_p125_g025 | all | 20 | 160 | 160 | 160 | 44 | 0 | 0 | 0 |
+| q9_ddx_anchor_p250_g045 | common | 12 | 96 | 96 | 96 | 16 | 0 | 0 | 0 |
+| q9_ddx_anchor_p250_g045 | all | 16 | 128 | 128 | 128 | 17 | 0 | 0 | 0 |
+
+### Observed intervention positions
+
+Span counts assigned responses with sampled label tokens. Gold first counts these spans when they start at the first diagnosis name inside an ordered differential. Earlier counts any literal diagnosis before the scored span, including the observations. Multiple classes refers to all draws that name distinct classes inside the differential. The final column uses a different denominator from earlier.
+
+| Run | Queue | Draws | Correct | Assigned | Fallback | Span | Gold first | Earlier | Multiple classes |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_ddx_anchor_p125_g025 | all | 160 | 116 | 93 | 0 | 93 | 93 | 0 | 0 |
+| mg4_ddx_anchor_p125_g025 | queue_3 | 32 | 23 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mg4_ddx_anchor_p125_g025 | queue_150 | 32 | 31 | 31 | 0 | 31 | 31 | 0 | 0 |
+| mg4_ddx_anchor_p125_g025 | queue_151 | 32 | 14 | 14 | 0 | 14 | 14 | 0 | 0 |
+| mg4_ddx_anchor_p125_g025 | queue_200 | 32 | 24 | 24 | 0 | 24 | 24 | 0 | 0 |
+| mg4_ddx_anchor_p125_g025 | queue_400 | 32 | 24 | 24 | 0 | 24 | 24 | 0 | 0 |
+| q9_ddx_anchor_p250_g045 | all | 128 | 111 | 86 | 0 | 86 | 86 | 0 | 0 |
+| q9_ddx_anchor_p250_g045 | queue_3 | 32 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| q9_ddx_anchor_p250_g045 | queue_200 | 32 | 31 | 31 | 0 | 31 | 31 | 0 | 0 |
+| q9_ddx_anchor_p250_g045 | queue_201 | 32 | 31 | 31 | 0 | 31 | 31 | 0 | 0 |
+| q9_ddx_anchor_p250_g045 | queue_400 | 32 | 24 | 24 | 0 | 24 | 24 | 0 | 0 |
+
+### Paired label scores and tokenization
+
+Spacing, case, length and identical IDs refer to aligned pairs. Differences in spacing count the whitespace included in the exact token cut. NLL in nats uses the paired subset of valid, aligned repetitions with no earlier class in the observations. The specific subset excludes a first class of other and draws without a first class. First and final are the two complete label spans on the sampling policy at temperature 0.8. Reference uses the frozen SFT scores on the same labels. Delta is first minus final. The final column first averages deltas for each prompt.
+
+| Run | Subset | Aligned | Spacing | Case | Length | Same IDs | Paired | Paired prompts | First | Final | Reference first | Reference final | Delta | Equal prompt delta |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_anchor_hybrid_g020 | common | 96 | 96 | 0 | 15 | 0 | 96 | 12 | 0.134884 | 1.22935e-07 | 0.639769 | 1.86265e-08 | 0.134884 | 0.134884 |
+| mg4_anchor_hybrid_g020 | all | 160 | 160 | 0 | 48 | 0 | 160 | 20 | 0.177561 | 7.52508e-08 | 1.12238 | 1.19209e-08 | 0.177561 | 0.177561 |
+| mg4_anchor_hybrid_g020 | wrong | 42 | 42 | 0 | 24 | 0 | 42 | 8 | 0.452338 | 1.70299e-07 | 2.36715 | 2.27065e-08 | 0.452338 | 1.72891 |
+| mg4_anchor_hybrid_g020 | assigned | 70 | 70 | 0 | 16 | 0 | 70 | 10 | 0.10492 | 6.98226e-08 | 0.747653 | 0 | 0.10492 | 0.383171 |
+| mg4_anchor_hybrid_g020 | specific | 157 | 157 | 0 | 48 | 0 | 157 | 20 | 0.124226 | 7.66888e-08 | 1.11125 | 1.21487e-08 | 0.124226 | 0.12554 |
+| mg4_anchor_hybrid_g020 | same_tokens | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | — | — | — | — | — |
+| mg4_anchor_hybrid_g040 | common | 96 | 96 | 0 | 12 | 0 | 96 | 12 | 0.0653049 | 1.51355e-05 | 0.45264 | 1.49012e-08 | 0.0652898 | 0.0652898 |
+| mg4_anchor_hybrid_g040 | all | 160 | 160 | 0 | 45 | 0 | 160 | 20 | 0.079685 | 9.08129e-06 | 0.950667 | 1.2666e-08 | 0.079676 | 0.079676 |
+| mg4_anchor_hybrid_g040 | wrong | 37 | 37 | 0 | 21 | 0 | 37 | 6 | 0.171303 | 1.28033e-05 | 1.85356 | 2.89969e-08 | 0.17129 | 0.548131 |
+| mg4_anchor_hybrid_g040 | assigned | 71 | 71 | 0 | 16 | 0 | 71 | 9 | 0.0412078 | 1.37927e-05 | 0.750789 | 0 | 0.041194 | 0.0444184 |
+| mg4_anchor_hybrid_g040 | specific | 156 | 156 | 0 | 45 | 0 | 156 | 20 | 0.0653311 | 9.31414e-06 | 0.958265 | 1.29908e-08 | 0.0653218 | 0.0793771 |
+| mg4_anchor_hybrid_g040 | same_tokens | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | — | — | — | — | — |
+| q9_anchor_direct_g045 | common | 96 | 96 | 0 | 9 | 0 | 96 | 12 | 0.0687428 | 1.84526e-06 | 0.129578 | 2.43634e-06 | 0.068741 | 0.068741 |
+| q9_anchor_direct_g045 | all | 160 | 160 | 0 | 25 | 0 | 160 | 20 | 0.0413874 | 1.58176e-06 | 0.312931 | 2.07498e-06 | 0.0413858 | 0.0413858 |
+| q9_anchor_direct_g045 | wrong | 15 | 15 | 0 | 1 | 0 | 15 | 2 | 0.187993 | 2.14576e-06 | 0.195856 | 3.00407e-06 | 0.187991 | 0.201417 |
+| q9_anchor_direct_g045 | assigned | 88 | 88 | 0 | 16 | 0 | 88 | 11 | 0.000257734 | 1.0485e-06 | 0.427966 | 1.78407e-06 | 0.000256685 | 0.000256685 |
+| q9_anchor_direct_g045 | specific | 144 | 144 | 0 | 25 | 0 | 144 | 18 | 0.0455978 | 1.75751e-06 | 0.200466 | 2.30554e-06 | 0.045596 | 0.045596 |
+| q9_anchor_direct_g045 | same_tokens | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | — | — | — | — | — |
+| q9_anchor_hybrid_g045 | common | 96 | 96 | 0 | 8 | 0 | 96 | 12 | 0.0513556 | 2.08492e-06 | 0.11201 | 2.44006e-06 | 0.0513535 | 0.0513535 |
+| q9_anchor_hybrid_g045 | all | 160 | 160 | 0 | 24 | 0 | 160 | 20 | 0.0310565 | 1.75014e-06 | 0.301749 | 2.08392e-06 | 0.0310548 | 0.0310548 |
+| q9_anchor_hybrid_g045 | wrong | 15 | 15 | 0 | 0 | 0 | 15 | 2 | 0.0690826 | 2.72592e-06 | 0.0681723 | 2.98023e-06 | 0.0690799 | 0.0740139 |
+| q9_anchor_hybrid_g045 | assigned | 88 | 88 | 0 | 16 | 0 | 88 | 11 | 0.000442221 | 1.1948e-06 | 0.426763 | 1.79085e-06 | 0.000441026 | 0.000441026 |
+| q9_anchor_hybrid_g045 | specific | 144 | 144 | 0 | 24 | 0 | 144 | 18 | 0.0343644 | 1.9446e-06 | 0.186662 | 2.31547e-06 | 0.0343625 | 0.0343625 |
+| q9_anchor_hybrid_g045 | same_tokens | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | — | — | — | — | — |
+| mg4_ddx_anchor_p125_g025 | common | 96 | 96 | 0 | 15 | 0 | 96 | 12 | 0.143049 | 1.11759e-08 | 0.585409 | 1.98682e-08 | 0.143049 | 0.143049 |
+| mg4_ddx_anchor_p125_g025 | all | 160 | 160 | 0 | 40 | 0 | 160 | 20 | 0.184281 | 6.70552e-09 | 0.669979 | 1.71363e-08 | 0.184281 | 0.184281 |
+| mg4_ddx_anchor_p125_g025 | wrong | 44 | 44 | 0 | 24 | 0 | 44 | 10 | 0.445936 | 0 | 1.68793 | 4.06395e-08 | 0.445936 | 1.60741 |
+| mg4_ddx_anchor_p125_g025 | assigned | 93 | 93 | 0 | 16 | 0 | 93 | 13 | 0.10445 | 1.15364e-08 | 0.352519 | 1.02546e-08 | 0.10445 | 0.286574 |
+| mg4_ddx_anchor_p125_g025 | specific | 150 | 150 | 0 | 40 | 0 | 150 | 20 | 0.156931 | 7.15256e-09 | 0.635073 | 1.82788e-08 | 0.156931 | 0.298636 |
+| mg4_ddx_anchor_p125_g025 | same_tokens | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | — | — | — | — | — |
+| q9_ddx_anchor_p250_g045 | common | 96 | 96 | 0 | 9 | 0 | 96 | 12 | 0.117419 | 2.34693e-06 | 0.183866 | 2.45248e-06 | 0.117417 | 0.117417 |
+| q9_ddx_anchor_p250_g045 | all | 128 | 128 | 0 | 25 | 0 | 128 | 16 | 0.109119 | 2.08336e-06 | 0.165537 | 2.23331e-06 | 0.109117 | 0.109117 |
+| q9_ddx_anchor_p250_g045 | wrong | 17 | 17 | 0 | 2 | 0 | 17 | 4 | 0.541846 | 3.01529e-06 | 0.597355 | 3.00828e-06 | 0.541843 | 1.71178 |
+| q9_ddx_anchor_p250_g045 | assigned | 86 | 86 | 0 | 23 | 0 | 86 | 11 | 0.0122653 | 1.57606e-06 | 0.0837281 | 1.79091e-06 | 0.0122638 | 0.0136428 |
+| q9_ddx_anchor_p250_g045 | specific | 119 | 119 | 0 | 25 | 0 | 119 | 15 | 0.0776884 | 2.24093e-06 | 0.0924482 | 2.40221e-06 | 0.0776862 | 0.0771427 |
+| q9_ddx_anchor_p250_g045 | same_tokens | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | — | — | — | — | — |
+
+Each queue contains eight draws per prompt. Fewer prompts can be available after filtering, especially for the wrong or assigned subsets. This training diagnostic is conditional on the saved rollouts. It does not establish why a label was repeated, quantify the effect of one training choice or estimate independent patient performance. SQL verified 3,293 aggregate fields. Results 777b741aeab41d901ed32c9be18b3f7a26487feac3966385e191111cef584950.
