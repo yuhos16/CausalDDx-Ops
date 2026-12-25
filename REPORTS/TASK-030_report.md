@@ -1,0 +1,74 @@
+# TASK-030 · Matched process control, fixed binding doses and held-out mechanisms
+
+## Unified Canonical Scorecard
+
+The registered comparison uses 600 updates at seed 2027. Policy labels show (λ_proc, λ_cf). Each row identifies the adapter by its complete SHA-256. Structured first responses are primary. Invalid outputs count as errors. Estimates enter the tables only after paired verification. A dash marks a pending or inapplicable value.
+
+The MedGemma comparison holds the process weight and unmapped floor fixed between the two process-enabled policies. The process factor includes clinical risk shaping, repeat penalties and gating. The Qwen series fixes process weight 0.25 and varies the binding dose. All four doses remain in the analysis. Procedures were registered after earlier benchmark results were available. Intervals condition on one fitted seed and omit multiplicity correction.
+
+### MedGemma-4B
+
+Registered order is Outcome-GRPO (0.000, 0.000) → MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) → CausalDDx-CFBind-only (0.000, 0.025) → MedGemma CausalDDx (0.125, 0.025).
+
+#### Diagnosis and question answering (%)
+
+| Policy | Adapter SHA-256 | Derm7pt BAcc | Derm7pt Melanoma Recall | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 55.62 | 52.48 | 61.97 | 53.22 | 54.91 | 37.50 | 76.77 | 66.47 | 44.31 |
+| MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 52.60 | 55.45 | 62.50 | 49.12 | 57.74 | 37.50 | 75.47 | 61.47 | 43.89 |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 55.87 | 57.43 | 64.57 | 59.65 | 58.04 | 43.75 | 76.10 | 66.80 | 43.89 |
+
+#### Binary findings (%)
+
+| Policy | Adapter SHA-256 | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 54.26 | 91.19 | 59.97 | 93.55 | 62.92 | 92.70 | 25.85 | 96.64 | 83.33 | 99.10 |
+| MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 45.08 | 95.74 | 58.57 | 93.15 | 62.38 | 92.56 | 21.33 | 95.29 | 84.21 | 99.28 |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 48.65 | 94.53 | 55.87 | 92.30 | 62.84 | 92.85 | 14.03 | 90.31 | 84.78 | 99.64 |
+
+#### Mapped claims, CoT Flip Rate and reciprocal Visual ΔP
+
+Visual ΔP uses common-correct Derm7pt lesions against Outcome-GRPO. The fixed-text position and autonomous generation experiments are separate endpoints. Each triple gives all, absent injection and present erasure, in that order.
+
+| Policy | Adapter SHA-256 | FActScore (%) | CoT Flip Rate (%) | Visual ΔP (pp) |
+| --- | --- | --- | --- | --- |
+| MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 79.83 / 85.17 / 56.56 | 47.59 / 55.79 / 7.46 | — / — / — |
+| MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 80.00 / 82.28 / 60.48 | 53.42 / 55.41 / 6.25 | 3.15 / 3.93 / 0.32 |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | — / — / — | — / — / — | — / — / — |
+
+### Qwen3.5-9B
+
+Registered order is CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) → Qwen CausalDDx (0.250, 0.015) → Qwen CausalDDx (0.250, 0.025) → Qwen CausalDDx (0.250, 0.045).
+
+#### Diagnosis and question answering (%)
+
+| Policy | Adapter SHA-256 | Derm7pt BAcc | Derm7pt Melanoma Recall | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 61.58 | 67.33 | 64.13 | 74.85 | 61.01 | 66.67 | 78.87 | 74.53 | 43.19 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 55.70 | 62.38 | 65.17 | 67.25 | 60.83 | 56.25 | 77.50 | 68.93 | 43.61 |
+
+#### Binary findings (%)
+
+| Policy | Adapter SHA-256 | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 58.00 | 93.90 | 64.52 | 95.30 | 67.13 | 94.50 | 28.57 | 98.17 | 86.02 | 99.64 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 59.97 | 91.00 | 62.33 | 94.02 | 65.13 | 93.26 | 31.01 | 96.77 | 88.42 | 99.64 |
+
+#### Mapped claims, CoT Flip Rate and reciprocal Visual ΔP
+
+Visual ΔP uses common-correct Derm7pt lesions against Outcome-GRPO. The fixed-text position and autonomous generation experiments are separate endpoints. Each triple gives all, absent injection and present erasure, in that order.
+
+| Policy | Adapter SHA-256 | FActScore (%) | CoT Flip Rate (%) | Visual ΔP (pp) |
+| --- | --- | --- | --- | --- |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | — / — / — | — / — / — | — / — / — |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | — / — / — | — / — / — | — / — / — |
+
+DDI V–VI is a subset of DDI. Derm7pt Melanoma Recall uses melanoma as the positive diagnosis. DDI and Fitzpatrick17k use malignant sensitivity. All intervals use 10,000 paired cluster draws at seed 2027. Earlier policies remain versioned in the appendix. No paid queries or test-based model selection are permitted.
+
+[Versioned results, paired intervals and implementation checks](TASK-030_details.md)
+
+## Engineering log and audit appendix
+
+## Registration · 2026-12-25T17:40:32Z
+
+Training and clinical revision dfdaacdd19b53fc59d9dced512bc31db5565a539. [Fixed design](TASK-030_details.md).
