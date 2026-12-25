@@ -250,3 +250,7 @@ Across the first 600 optimizer updates of q9_ddx_cfbind_only_g045, 11,903 eligib
 ## Bind the fixed Qwen3.5-9B endpoint to the screened development prompts · 2026-12-25T16:23:34Z
 
 Two CPU checks linked the step-600 Qwen3.5-9B CausalDDx-CFBind-only adapter to the original development questions and the three registered view permutations. No responses or targets enter this binding. Its SHA-256 is 3673dd8cf43f3bf48d2e29a4625c46e50bf8b58837926b253a8a685fd3544261. The archived controls need no further inference. [Details](TASK-029_details.md).
+
+## Distinguish citation selection from diagnostic span fallback · 2026-12-25T16:23:50Z
+
+The reader selects the cited finding even when the process coefficient is zero. A calibrated score above zero can influence this selection. No observation earned a positive process reward, and no generated answer was attenuated by a faithfulness gate. We report nonpositive citation candidates and direct diagnostic fallbacks separately. The scores describe training coverage and provide no ground truth about a claim. [Details](TASK-029_details.md).

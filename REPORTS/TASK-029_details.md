@@ -1046,3 +1046,50 @@ The pre-binding updates contain no pairs. The two CPU passes verified rank diges
 ## Bind the fixed Qwen3.5-9B endpoint to the screened development prompts · 2026-12-25T16:23:34Z
 
 Two CPU checks linked the step-600 Qwen3.5-9B CausalDDx-CFBind-only adapter to the original development questions and the three registered view permutations. No responses or targets enter this binding. Its SHA-256 is 3673dd8cf43f3bf48d2e29a4625c46e50bf8b58837926b253a8a685fd3544261. The archived controls need no further inference.
+
+## Distinguish citation selection from diagnostic span fallback · 2026-12-25T16:23:50Z
+
+The reader selects the cited finding even when the process coefficient is zero. A calibrated score above zero can influence this selection. No observation earned a positive process reward, and no generated answer was attenuated by a faithfulness gate. We report nonpositive citation candidates and direct diagnostic fallbacks separately. The scores describe training coverage and provide no ground truth about a claim.
+
+We checked all 4,800 rank receipts over 307,200 sampled answers against the signed training digests. For every assignment we reconstructed the nonduplicate candidates, tested whether any calibrated score exceeded zero and checked the selected maximum by information weight and then score. The original rule permits either assertion polarity. We retained every assigned pair. The denominator for selecting a citation includes direct binary questions. The denominator for diagnostic span fallback includes only eligible diagnostic pairs.
+
+| Backbone | Parsed observations | Scored observations | Bound pairs | Positive candidate | None positive | None positive % | Diagnosis pairs | Direct diagnostic fallback |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma-4B | 253145 | 253144 | 51075 | 41418 | 9657 | 18.91 | 11485 | 0 |
+| Qwen3.5-9B | 244226 | 244225 | 48380 | 43835 | 4545 | 9.39 | 11903 | 0 |
+
+Percentages below use the indicated route and the sign of the cited assertion. The sign describes presence or absence. It does not describe the calibrated score.
+
+| Backbone | Route | Cited sign | Pairs | None positive | None positive % |
+| --- | --- | --- | ---: | ---: | ---: |
+| MedGemma-4B | First diagnosis | absent | 9043 | 518 | 5.73 |
+| MedGemma-4B | First diagnosis | present | 2442 | 992 | 40.62 |
+| MedGemma-4B | Direct binary | absent | 30292 | 6050 | 19.97 |
+| MedGemma-4B | Direct binary | present | 9298 | 2097 | 22.55 |
+| Qwen3.5-9B | First diagnosis | absent | 8476 | 155 | 1.83 |
+| Qwen3.5-9B | First diagnosis | present | 3427 | 240 | 7.00 |
+| Qwen3.5-9B | Direct binary | absent | 27238 | 2287 | 8.40 |
+| Qwen3.5-9B | Direct binary | present | 9239 | 1863 | 20.16 |
+
+Derm1M nominations have no placebo and contribute zero bound pairs. Their counts stay separate.
+
+| Backbone | Training source | Nominations | None positive | Bound pairs |
+| --- | --- | ---: | ---: | ---: |
+| MedGemma-4B | Derm1M | 40898 | 14352 | 0 |
+| MedGemma-4B | Derm7pt | 23443 | 6689 | 23443 |
+| MedGemma-4B | IU-Xray | 7068 | 500 | 7068 |
+| MedGemma-4B | SkinCon | 20564 | 2468 | 20564 |
+| Qwen3.5-9B | Derm1M | 37722 | 9576 | 0 |
+| Qwen3.5-9B | Derm7pt | 23452 | 2804 | 23452 |
+| Qwen3.5-9B | IU-Xray | 6352 | 232 | 6352 |
+| Qwen3.5-9B | SkinCon | 18576 | 1509 | 18576 |
+
+The gap columns count signed observations parsed without a scored evidence record. We retain all discrepancies. Saved receipts cannot identify the unique cause of a missing score.
+
+
+| Backbone | Updates with gaps | Observations without scores | Malformed answers on affected updates | Length cap hits on affected updates | Bound pairs on affected updates |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MedGemma-4B | 1 | 1 | 0 | 0 | 0 |
+| Qwen3.5-9B | 1 | 1 | 0 | 0 | 123 |
+
+The nonpositive-candidate check follows the [December 25 review](../AUDITS/EXTERNAL_AUDIT_REPORT_1225.md). It uses only training outputs. No model, run, threshold or metric was selected. Implementation follows the training parser in causalddx/rl/interventions.py, weighting in causalddx/rl/reader.py and independent receipts in scripts/audit_reader_training.py. Two CPU replays matched the same aggregate digest 581f18c7d6dd9c99db9b6a3ef922ce5e925bf05d66499e5295269725743391b4. Replay program a803b06ad184967302bd883f68341fa51eab19a2ce2e1ad27be2ea4a3245c257.
