@@ -44,3 +44,39 @@ The preregistered matrix has digest 3bc9119bba90cfbd8804606206dd2eabfd4633b1f340
 | q9_ddx_cfbind_only_g045 | 200 | 0 | 0.045 | 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f |
 
 Training revision 6e9c87a894f8f9031ec15badc5e4a9ceac8e9aaf. Previous inference seal b3b6baa0ccde6e583e5709ee16ff8ff024fd0fd09a0b62695c2f32a6cf94376b. Task f6b98d96fdb9fa96a35341ddea4cebb569276c209d3cb72ceee08fbb074dc6d1. Controller release 84fff69222feb462b0e4d8fb3ba4d8bd23a05695f5e22f23104726e5ea15cd17.
+
+## Verify sampled diagnosis spans and both training transitions · 2026-12-25T10:01:54Z
+
+The registered seed-2027 schedule preserves all prompt positions across the two backbones. The 54 editor directions at both polarities yielded 108 eligible probes in the three in-domain sources and zero of 108 in Derm1M per policy. The direct and observation answer encoders reproduced the reference token spans on both tokenizers across 225,404 checks on the 56,351 training rows. These encoder checks cover legacy paths. We audited sampled diagnosis spans separately.
+
+We replayed archived TASK-025 training responses from saved queues at 3, 200 and 400. The sampled-label implementation used a decode-only tokenizer wrapper on every aligned first-mention path. An independent exhaustive search checked both boundaries against the decoded string. Per-token gradients under synthetic score offsets were zero off the label. We report response counts with multiplicity. Eligibility here requires a correct diagnosis and parsed evidence, before placebo assignment.
+
+| Archived training source | Responses | Diagnosis | Correct with evidence | Aligned | Fallback | Max gradient error | Span SHA-256 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_hybrid_g025 | 768 | 96 | 68 | 68 | 0 | 3.47e-18 | 7d4c5412a52f1580877b58eaf3b35268ade8689f7aa021c8660d6d9dd8715332 |
+| q9_v2_direct_g045 | 768 | 96 | 81 | 81 | 0 | 0 | 50759b6ad2ef322869fc684141aef2593ccdaa300cd8fa96fa2d91c6df747c7f |
+
+Four CPU ranks replayed the actual assignment, loss, collation, advantage and receipt paths with fixed image features and a scalar decoder. The same step-200 training queues appeared on both sides of each warmup transition. No changes to the sampled advantages occurred during the live score pass. The check includes unequal workloads, accumulation, zero-weight padding and response multiplicity. The analytic and automatic derivatives also agreed on 4,106 scalars including both cap boundaries. Maximum discrepancies for loss, intact, cited and placebo were [0.0, 0.0, 0.0, 0.0]. Only the placebo target was detached. These measurements test implementation. They cannot estimate clinical or faithfulness benefits.
+
+| Policy | Responses | Last warmup | First active | Pairs at 4 | Last warmup pairs | First active pairs | Pairs at 401 | DDx span | Fallback | Binary direct | Padded passes | Max gradient error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_ddx_cfbind_only_g025 | 1024 | 150 | 151 | 0 | 0 | 103 | 109 | 45 | 0 | 167 | 15 | 5.37e-10 |
+| q9_ddx_cfbind_only_g045 | 1024 | 200 | 201 | 0 | 0 | 118 | 113 | 56 | 0 | 175 | 20 | 1.46e-09 |
+
+The 0.30 hinge margin and Smooth-L1 term with transition 0.25 share a 1.00 cap. The extra intact NLL uses a 2.00 cap and coefficient 0.50. Each microbatch contains at most two triplets. We will audit strict exceedance of both caps by scoring route and polarity. Each run pauses at sampled KL above 50, more than 150 malformed responses through step 200, or more than 150 since binding began. The last warmup and first active updates have full additional snapshots. The two runs share the same clinical scoring protocol.
+
+The reader nominates cited and placebo findings. Only the exact outcome and format rewards enter the GRPO advantage. We verified the per-token advantage, including repeated claims, against outcome-only normalization. The joint analysis uses the same 10,000 cluster draws for all four policies. C1 and C2 reuse 672 sealed files and add 96 new files for the two binding-only policies.
+
+Design aaaee5ceaa488c08c48a3c70514794de07463441736ba5b694f6ec6f276d9238. Span replay 1aede5e7fec7aa03cc8c63ed0ca90e358d7412afa6bb2d518cad73d7540eac2a. Distributed replay f0952b5f3efc98d6e2c0d6e9f49d23e60b22a0a9bd1ace0a6055c44235e71a8a. Historical verifier 443e98979a9c8bddb95a5b5df2ba4b64731c3512f4d0054a154710e33a32dfb2. Revision 6e9c87a894f8f9031ec15badc5e4a9ceac8e9aaf. Inference 8f79dc2c4659db147f6a59544b23afb5cabec5f0273a6fa3e497d2380cc17238. Analysis 7b74b20b19578e5d68364a28aedd4700cc2c44324280a5b0eae69c2bc8130cf7. Four-cell analysis 2045e4b2a5482122ba3678d7a85bc578dd97d18efee67a178a06f76e08b57f9e. Reciprocal interventions 4d32c519c3d83210a3ed748a5e62abdd4ffbb44d93a4a8b81dcb8a6ea56a79a8.
+
+| Policy | Warmup | First active | Process weight | Binding weight | Unmapped | Reader | Cache |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_ddx_cfbind_only_g025 | 150 | 151 | 0.0 | 0.025 | 1.0 | b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d | a4f4c6e92d4cd85249c4e7d20df69829cc3ccb4220b3db102dfc6ee90f52b604 |
+| q9_ddx_cfbind_only_g045 | 200 | 201 | 0.0 | 0.045 | 0.25 | 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f | f76a9d65ed16e63b353f1d8cbac839c42d7e40b87f0d0c9b3a1cf3b014e91f4f |
+
+| Cohort | Passed | Expected skips | Log SHA-256 |
+| --- | ---: | ---: | ---: |
+| derm7pt_acl_v1 | 2213 | 0 | d3f376c3c96dd25c6493ffe9d9e2b74086772935af008083b836dcd67f7a87ba |
+| derm7pt_v1 | 2212 | 1 | ba3fea352a811a3ad4e9967810f57387b20937ffe7e8f309dbcb1ce62582a4d7 |
+| train_filtered_v1 | 2212 | 1 | 39ab0c4330ca9d96ddf25d92929e7daab2fd0aab7184c5c13b22b23323ac47d3 |
+| original | 2212 | 1 | 6b26ef2153d3591d3331a7ce1e7a13357e113069cf8c46cf14e949c3a7d74744 |
