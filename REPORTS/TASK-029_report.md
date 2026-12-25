@@ -366,3 +366,7 @@ Each diagnosis, finding or question is scored from the structured first answer. 
 ## Replay the saved first-mention training queues · 2026-12-25T16:51:53Z
 
 The queues after MedGemma updates 3, 150, 151, 200 and 400 and Qwen updates 3, 200, 201 and 400 provided the following updates. All 96 prompt occurrences in the three common snapshots matched the signed historical digest. The replay checked the sampled diagnosis against a decode-only tokenizer and independently located its token boundaries by exact prefix equality. It verified the prefix digest, length, assigned citation and signed claim records on the selected responses. Findings and diagnosis fallbacks use jointly encoded direct answers. Each Derm1M claim retained unit information weight and no Derm1M response supplied a counterfactual pair. [Details](TASK-029_details.md).
+
+## Separate clinical and concurrent work on the seven devices · 2026-12-25T16:52:10Z
+
+The seven cards averaged 54.38% utilization over the two clinical windows and 72.77% during the clinical child processes themselves. The six devices outside each final shard supplied 2.59362 GPU-hours after their initial ranks exited. Named auxiliary jobs held those devices for 1.43376 GPU-hours, or 55.28% of the available time. Those jobs are reported separately below. [Details](TASK-029_details.md).

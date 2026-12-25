@@ -2108,3 +2108,33 @@ The queues after MedGemma updates 3, 150, 151, 200 and 400 and Qwen updates 3, 2
 | q9_ddx_cfbind_only_g045 | 1024 | 359 | 88 | 0 | 271 | 856 |
 
 The diagnostic counts repeated training draws and does not select a policy. Queue verifier SHA-256 480716120e45f255baa1d08237900f308e8d697315ee612c84c11463e1d8f1bc.
+
+## Separate clinical and concurrent work on the seven devices · 2026-12-25T16:52:10Z
+
+The seven cards averaged 54.38% utilization over the two clinical windows and 72.77% during the clinical child processes themselves. The six devices outside each final shard supplied 2.59362 GPU-hours after their initial ranks exited. Named auxiliary jobs held those devices for 1.43376 GPU-hours, or 55.28% of the available time. Those jobs are reported separately below.
+
+| Backbone | Final device | Elapsed min | Released GPU-h | Reassigned GPU-h | Assigned % | Auxiliary jobs | Maximum overrun s | Window utilization % |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma-4B | 4 | 27.75 | 1.35971 | 0.64923 | 47.75 | 24 | 0.000 | 47.38 |
+| Qwen3.5-9B | 0 | 24.98 | 1.23391 | 0.78453 | 63.58 | 24 | 0.000 | 62.15 |
+
+| Activity | Allocated GPU-h | Observed GPU-h | Coverage % | Utilization integral GPU-h | Utilization % | Time at zero % | Mean memory % |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Fixed training and validation contexts | 0.27826 | 0.27826 | 100.00 | 0.15105 | 54.28 | 27.56 | 23.13 |
+| Teacher-forced option order checks | 0.19044 | 0.19044 | 100.00 | 0.09968 | 52.34 | 25.84 | 23.03 |
+| Final projection precision audit | 0.18883 | 0.18883 | 100.00 | 0.09899 | 52.42 | 27.05 | 26.78 |
+| Development predictions and view checks | 0.77623 | 0.77623 | 100.00 | 0.40377 | 52.02 | 40.93 | 62.05 |
+| Initial clinical ranks | 3.12071 | 3.12071 | 100.00 | 2.26829 | 72.68 | 15.98 | 82.34 |
+| Last clinical rank | 0.43728 | 0.43728 | 100.00 | 0.32089 | 73.38 | 15.64 | 83.96 |
+| Released outside named work | 1.15986 | 1.15986 | 100.00 | 0.00248 | 0.21 | 99.70 | 0.11 |
+| Startup and transitions | 0.00056 | 0.00056 | 100.00 | 0.00010 | 18.77 | 81.23 | 0.00 |
+| Entire clinical windows | 6.15217 | 6.15217 | 100.00 | 3.34525 | 54.38 | 36.06 | 58.16 |
+
+We monitored each clinical process through its Linux process descriptor. The first MedGemma-4B observer used an interpreter without pidfd_open. The system interpreter attached before any rank exited, and kernel timestamps recover every start. Process start times use kernel birth ticks and exit times use descriptor readiness. The process windows include startup and shutdown. For the six devices outside the final rank, released time begins at the exit of each initial process and ends when the clinical guard closes. The auxiliary guards identify a single device each. Their windows are clipped to the clinical guard for this accounting. A positive overrun denotes work continuing past that boundary. Intervals outside named work can include dispatch latency. Every card interval is counted once.
+
+One-second hardware counters are integrated by duration. The independent ten-second series supplements gaps longer than three seconds. After merging, gaps over thirty seconds are excluded. The time integral of observed utilization does not identify kernels, energy or useful operations. We verified each profile by byte replay. All figures concern scheduling only.
+
+| Backbone | Clinical process timings | Window accounting | One-second samples | Ten-second samples |
+| --- | --- | --- | --- | --- |
+| MedGemma-4B | 2b56d66618f0f56a786aba12d61589e2a9fddb0ea1d5e9a48224a40063a0d6b3 | 05b8a2282e9dbd3e9afce5ebd89761a774c7fc490ac1371d642f44d8d69cb97a | 3cb792c330e46f9bd2c8bbea9aae0f35b1f52c22506277acd081eb42e53c91e2 | bbb05f96f6c10f50f656ff91229a2cb4344b4fa58bb249f7cdb88a23127bf585 |
+| Qwen3.5-9B | 7b209685f8ac699b31e9a87deab1879c3c6de6a2587e710788eedd145a845caa | 73b2942058c6e3e8bb6375cc1a9aeefbd09eb5f9c891aa23135664bb8abedb18 | 16238d9ba94eb2d632f8a12ee413410ac7e7c93d76272918dcdb1079269710cf | b063933ea93c5347ec0474ed758e1e1b29cc4e63685c7a660303c52f26a906ab |
