@@ -234,3 +234,7 @@ Verified 501 optimizer updates and 128,256 sampled responses. Mean training accu
 ## Queue the matched process control, fixed Qwen doses and held-out checks · 2026-12-25T16:00:02Z
 
 FEEDBACK-039 leaves the active run, its clinical evaluation and all TASK-029 mechanism and signature checks in place. TASK-030 is queued for execution after their verification. The only preparation during the current run is isolated implementation and CPU validation. We will preserve the controller’s dashboard edits. [Details](TASK-029_details.md).
+
+## q9_ddx_cfbind_only_g045 step=600 elapsed=2.907h · 2026-12-25T16:21:44Z
+
+Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 83.15%, with 5 invalid traces and 0 at the token limit. The ranks generated 9,035,703 tokens. Mean update time was 17.05 seconds. Highest policy allocation was 42.60 GiB. Status COMPLETED. [Details](TASK-029_details.md).

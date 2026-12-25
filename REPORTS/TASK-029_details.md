@@ -978,3 +978,31 @@ FEEDBACK-039 leaves the active run, its clinical evaluation and all TASK-029 mec
 All three new fits are fixed at seed 2027 and step 600. The MedGemma-4B process comparison holds the process coefficient at 0.125 and unmapped weight at 1.0. We will distinguish the entire process and risk bundle from an isolated step reward. The Qwen3.5-9B binding doses 0.015 and 0.025 are both included. The request followed analyses of earlier endpoints on reused panels. We will report the whole curve and avoid using any test result to rank, select, retune or stop a model. The held-out comparisons will register eligibility, masks, decoding and failed-output handling before any new inference. The specialty append uses the original manifests. No paid calls are authorized.
 
 The 70-hour session boundary from the recorded takeover is 2026-12-26 06:44:51 UTC. If work reaches that boundary, we preserve the current durable step or shard and resume position. Dispatch d465d95f99527d668f6500910a8acdf3798fee5870866d809c7dc15914fe640b. Task fd4d157a5cbaf20795a07cf0cc470fc5b2653282b0d6691c86b07dffdf9828fd. External audit 76b3105561724194e4960115ec8ccca26e7ee74a5ab42ef7d928aaf8506807d7. Dashboard on receipt ad5a837bdb869bf084dc310cb9af50780ab312e81da3a4800a3bcb7c9cc48539.
+
+## q9_ddx_cfbind_only_g045 step=600 elapsed=2.907h · 2026-12-25T16:21:44Z
+
+Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 83.15%, with 5 invalid traces and 0 at the token limit. The ranks generated 9,035,703 tokens. Mean update time was 17.05 seconds. Highest policy allocation was 42.60 GiB. Status COMPLETED.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 0 pending queues reconciled. Order 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Adapter 2648b343b4799f9215e2134a59558f3ddf659e97ffa4038f4a47cc21d037fbc4. Snapshot d766433b5d2a900f3ed106478d1bb3d6cf9db1d3f6cc78647d566a00bcba14d8 across 13 files. Audit f5966601e174f64ad18698a79ce35c678bba93ee4717b5dc52403f7691f1c43a. Signed rank receipts 7e78d1709e27b62fb6e638036d9d561efd88ce82d00e99ed4009f5b81114a038.
+
+The independent receipt calculation verified 244,225 directed observations, 38 repeated observations, 0 attenuated responses and 48,380 cited and placebo comparisons. Positive unscaled contrasts occurred on 43,248 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.086242, mean placebo minus cited log probability 3.863527, active fraction 0.219689, and mean squared placebo drift 0.237196. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 11,903 first-mention pairs, 0 diagnostic fallbacks and 36,477 direct binary pairs. The first-mention path keeps sampled token IDs. Direct answers use joint encoding. The peak sampled KL was 0.022931. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 600 was 0.045. The first 200 updates had zero interventions. The active phase has 400 updates and 3 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Active phase | Steps | Effective λ | Intact NLL | Capped NLL | Contrast | Binding loss | Placebo MSE | Over NLL cap % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_ddx_cfbind_only_g045 | 400 | 0.045 | 0.018829 | 0.018423 | 0.120151 | 0.129363 | 0.355794 | 0.055 |
+
+| Update | Effective λ | Pairs | Intact NLL | Binding loss | Placebo MSE | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 200 | 0.0 | 0 | 0.00000 | 0.00000 | 0.00000 | 42.22865 |
+| 201 | 0.045 | 119 | 0.02186 | 0.27781 | 0.03119 | 42.22865 |
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 23452 |
+| SkinCon | 18576 |
+| IU-Xray | 6352 |
