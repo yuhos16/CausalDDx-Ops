@@ -421,3 +421,11 @@ The pre-binding updates contain no pairs. The two CPU passes verified rank diges
 ## Check the fixed training and development inputs for MedGemma-4B · 2026-12-25T12:59:39Z
 
 Both CPU passes confirm the step-600 MedGemma-4B CausalDDx-CFBind-only adapter matches the one bound for screened development. The archived training and validation controls have matching step-600 weights, with their original cases and prompts intact. Binding 67b6423398950359dae9b4c5dad2f7a22e5a079014c12fb4d2780fae783b6b65.
+
+## Predefine a multiplicity check for the 266 clinical contrasts · 2026-12-25T13:05:07Z
+
+Before either new clinical scorecard was available, we fixed a secondary check on all 266 registered clinical contrasts. The original 95% paired percentile intervals remain the primary estimates. The additional analysis uses the same four registered policies, first answers, endpoints and case draws. It does not choose a policy or a checkpoint.
+
+Each of ten panels forms a family. In each panel the two backbones, all metrics and seven contrasts share the same resampled cases in the same order. For each nonconstant contrast we divide the absolute deviation from its observed value by its bootstrap standard deviation. We take the maximum within the family on each of 10,000 draws at seed 2027. The critical value is the 9,951st smallest maximum. This allocates 0.005 per panel by Bonferroni, allowing dependence between panels. The band extends on each side by that critical value times the bootstrap standard deviation. A standard deviation no greater than 1e−12 receives no directional call. These are approximate simultaneous bootstrap bands. They do not correct for earlier design choices or quantify variation across training seeds. The check covers only the registered clinical family.
+
+The implementation checks ordered resampling units and verifies the original 418 marginal intervals before reporting the additional bands. A second implementation uses explicit differences, scalar sums and sorted maxima. The 44 tests and a synthetic null comparison over all 266 columns passed. Analysis revision 7101bf6ee41a6958ec42dbb9242a78d2209d0dd6. Plan 7876c176f5c1d2c00ba30ef4dc42be67733a2deb22b2e3096b512044d23d91b0.

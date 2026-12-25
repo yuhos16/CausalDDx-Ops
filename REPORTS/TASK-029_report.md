@@ -174,3 +174,7 @@ Across the first 600 optimizer updates of mg4_ddx_cfbind_only_g025, 11,485 eligi
 ## Check the fixed training and development inputs for MedGemma-4B · 2026-12-25T12:59:39Z
 
 Both CPU passes confirm the step-600 MedGemma-4B CausalDDx-CFBind-only adapter matches the one bound for screened development. The archived training and validation controls have matching step-600 weights, with their original cases and prompts intact. Binding 67b6423398950359dae9b4c5dad2f7a22e5a079014c12fb4d2780fae783b6b65. [Details](TASK-029_details.md).
+
+## Predefine a multiplicity check for the 266 clinical contrasts · 2026-12-25T13:05:07Z
+
+Before either new clinical scorecard was available, we fixed a secondary check on all 266 registered clinical contrasts. The original 95% paired percentile intervals remain the primary estimates. The additional analysis uses the same four registered policies, first answers, endpoints and case draws. It does not choose a policy or a checkpoint. [Details](TASK-029_details.md).
