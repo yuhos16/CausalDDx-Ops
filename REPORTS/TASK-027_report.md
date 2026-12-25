@@ -236,3 +236,7 @@ Verified 200 optimizer updates and 51,200 sampled responses. Mean training accur
 ## Measure utilization by GPU role through step 200 · 2026-12-24T23:54:53Z
 
 During MedGemma training, the two dedicated rollout engines averaged 34.97% across the two cards. The shared engine averaged 72.86%, and the four policy ranks averaged 77.84%. Rank 0 spent 45.7675% of logged step time in the post-update interval, which includes waiting for the queued rollout, verifying it and reducing the metrics. [Details](TASK-027_details.md).
+
+## Check saturation on the first 50 active training steps · 2026-12-25T00:03:46Z
+
+In mg4_ddx_anchor_p125_g025 over updates 151–200, the label probability reached 0.999 in 8/960 active cited edits for sampled diagnoses and 2,273/3,209 for binary findings. The sampled diagnoses made up 19.89% of these two routes' eligible pairs and accounted for 60.86–64.47% of their combined absolute sensitivity to the cited view's output logits, conditional on the recorded scores. These training diagnostics are descriptive and do not measure clinical performance. [Details](TASK-027_details.md).
