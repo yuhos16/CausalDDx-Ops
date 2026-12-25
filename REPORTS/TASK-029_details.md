@@ -1190,3 +1190,7 @@ Pointwise 95% descriptive intervals resample the same training lesions in each p
 | Qwen3.5-9B | Absent · unknown | 0.00 | 0.01 | +0.01 [+0.00, +0.03] |
 
 Independent checks used 25 synthetic tests, two reference passes and two complete passes. Code c797f6cc478d4435a341790573f01d8d6b2c777f. Training labels 8b412c48d0d274d8258e9dc4e712af1ffb03e457f5dba0e3ebb4fd8f00025a39. Earlier training traces 07eb2ab5c7bc72c9f43028fee3a7e8c173b0325b5433e8da3797e7aac4bead95. Combined aggregate 65e726e465fd7c9db690a5bd6831df83c9f8efab9b8f7b3197180f8459dfa0c9.
+
+## Check the fixed training and development inputs for Qwen3.5-9B · 2026-12-25T16:24:45Z
+
+Both CPU passes confirm the step-600 Qwen3.5-9B CausalDDx-CFBind-only adapter matches the one bound for screened development. The archived training and validation controls have matching step-600 weights, with their original cases and prompts intact. Binding a195e9c0b09cb9d42616cb26f5a1663c66c789a1876d68cd22dc83e01a00c187.

@@ -262,3 +262,7 @@ All eight runs used the same ordered 19,200 prompt occurrences with eight respon
 ## Check selected diagnosis citations against the seven training annotations · 2026-12-25T16:24:23Z
 
 We reconstructed the single selected finding in each bound Derm7pt diagnosis response. We checked the repeat flag, priority for a score above zero, information weight, score tie and seeded tie break before consulting seven explicit training annotations per lesion. A positive reader score and an assertion that a finding is present have different meanings. A score can be positive for an assertion of absence. A nonpositive selected score means that no nonduplicate candidate scored above zero. [Details](TASK-029_details.md).
+
+## Check the fixed training and development inputs for Qwen3.5-9B · 2026-12-25T16:24:45Z
+
+Both CPU passes confirm the step-600 Qwen3.5-9B CausalDDx-CFBind-only adapter matches the one bound for screened development. The archived training and validation controls have matching step-600 weights, with their original cases and prompts intact. Binding a195e9c0b09cb9d42616cb26f5a1663c66c789a1876d68cd22dc83e01a00c187. [Details](TASK-029_details.md).
