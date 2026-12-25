@@ -56,3 +56,20 @@ The four doses use the same 176 correct historical training draws from 11 prompt
 The stored image features, original token sequence, intervention, placebo, reader and editor are identical across doses. The response is 100 × (placebo probability − cited probability) for the complete first aligned gold diagnosis inside the differential. The secondary position is the repeated final answer. We report separate sign slices and omit-one-prompt ranges. These ranges describe sensitivity to individual prompts. Selection of correct earlier outputs and repeated prompts preclude a population interpretation.
 
 No parameter changes, model selection or held-out data enter this computation. The frozen bridge was reconstructed in full twice in the active study. The implementation passed 18 tests including independent adapter and base revision checks. Source e76d419ef3df0244815f2afdb10248325a5864f9. Preflight a8415a8bbebf72d2391019207139130577c6e184f24b702666174685f9c54258. Plan b2d37c02fa706cf3122e31541effa649debf7e8545a20a0a4fe83c8d4c925ac1.
+
+## mg4_grpo_only_p125_u100 step=3 elapsed=0.053h · 2026-12-25T17:45:38Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.30%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,643 tokens. Mean update time was 19.21 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter c544694f9ca159418e666abe13a3333ba63e1420c6c19c42de58586513f6b5b8. Snapshot 9cecc6c781cc2bb789919a279ad89c3b87dd930baaa3737ff111ddacd8216e05 across 17 files. Audit deda2d16a25b5f8d724801f11150cea15b8dceffaee32b05a946a312627ef106. Signed rank receipts 8bebf0bbc7fb6a6caf5e2002b1cdfe737c00f5448b477a463f2df5d647640e2d.
+
+The independent receipt calculation verified 1,294 directed observations, 2 repeated observations, 68 attenuated responses and 0 cited and placebo comparisons. Positive unscaled contrasts occurred on 0 responses. Training accessed no validation loader.
+
+The matched process control retained the mean faithfulness gate, risk shaping and duplicate penalty. Binding contributed no pairs, loss or updates. Peak sampled KL was 5.42376e-05.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 0 |
+| SkinCon | 0 |
+| IU-Xray | 0 |

@@ -84,3 +84,7 @@ The 70-hour guard registered mg4_grpo_only_p125_u100 at 2026-12-25T17:41:28.6434
 ## Lock the Qwen train-only projection before evaluating either gentle dose · 2026-12-25T17:42:38Z
 
 The four doses use the same 176 correct historical training draws from 11 prompts. We fixed all six paired contrasts before looking at either new adapter. Each prompt contributes 16 draws. We average across draws within prompt and then across prompts. All four endpoints remain in the report. [Details](TASK-030_details.md).
+
+## mg4_grpo_only_p125_u100 step=3 elapsed=0.053h · 2026-12-25T17:45:38Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.30%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,643 tokens. Mean update time was 19.21 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING. [Details](TASK-030_details.md).
