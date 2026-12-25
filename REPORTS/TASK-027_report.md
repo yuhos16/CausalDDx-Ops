@@ -1037,3 +1037,7 @@ The deterministic replay matched the statistical file byte for byte. A separate 
 ## Audit seven GPU timelines through analysis · 2026-12-25T06:20:54Z
 
 Across seven GPUs from 2026-12-24T22:52:01.000Z through the end of analysis at 2026-12-25T06:19:50.841Z, the wall-time weighted utilization was 66.43%. The two completed training windows averaged 71.01%. The overall figure includes keepalive periods and time outside the identified jobs. [Details](TASK-027_details.md).
+
+## Seal both secondary decoder replays before the clinical join · 2026-12-25T06:21:32Z
+
+Verified 336 shard files and their metadata, covering 28,357 intact scores and 1,055 candidate edits per mode. The visual projections matched across policies and precisions. Each replay matched the primary answer tokens, observations and any edited tensors. Clinical eligibility will be checked in the separate reference join. [Details](TASK-027_details.md).

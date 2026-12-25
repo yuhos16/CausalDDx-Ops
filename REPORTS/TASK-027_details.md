@@ -4744,3 +4744,16 @@ Across seven GPUs from 2026-12-24T22:52:01.000Z through the end of analysis at 2
 Each guarded window includes initialization and shutdown. Overlapping auxiliary work contributes to measured utilization within that window. Guard times do not isolate kernels by process. Keepalive uses recorded worker launch and release times, including startup. Other covers transitions and computation outside these windows. The utilization integral sums the observed fractions across devices and time. It does not measure useful FLOPs. A zero reading refers to that sampling interval.
 
 The one-second GPU series is supplemented from the ten-second series only for gaps above three seconds. Gaps over 30 seconds after merging contribute no measured time. The source files retain 0 out-of-range readings, excluded before aggregation. The second pass matched the complete receipt. SHA-256 1da57e7d2b208bd72b40b5ffe2dad6ec543c2fe31803e59057c707eb9686d8aa. Raw one-second input a40901fc1c0c8b767c164987967f77ba68e321f9b9961e534f233ae090fa1f53. Raw ten-second input 35dfac6a089e4315dd7bcfe897fb165d2ed61831cf358e37fa496c7400accea5. Keepalive log c8074d1b040a5109ae64ee63d3589daf7a54663087647535b5a76704144d23e5.
+
+## Seal both secondary decoder replays before the clinical join · 2026-12-25T06:21:32Z
+
+Verified 336 shard files and their metadata, covering 28,357 intact scores and 1,055 candidate edits per mode. The visual projections matched across policies and precisions. Each replay matched the primary answer tokens, observations and any edited tensors. Clinical eligibility will be checked in the separate reference join.
+
+The independent teacher-forced check used the first request in logical rank zero for each dataset, policy and precision. Maximum gaps compare the cached path and the teacher-forced path within each arithmetic mode. They do not measure discrimination.
+
+| Decoder | Checks | Largest absolute log probability gap | Largest option probability gap (pp) |
+| --- | --- | --- | --- |
+| bf16 | 21 | 2 | 1.94913 |
+| fp32 | 21 | 0.000457764 | 0.000753685 |
+
+Projection commitment 281a1b544b75231d2cab484810dec974843875e985236dd998909602a8b36274. Joint arithmetic seal 7c39540fca58877f942b649940d5134c3542c1e4d5e1cfdfb8f81eaf146a7f7c.
