@@ -3963,3 +3963,765 @@ Of 336 files, 288 are original references with unchanged metadata. Each mode add
 | --- | --- |
 | design | d043daf27f751067edd87fb0d2b6472478f61e5bdbff23c54827e7481634ec43 |
 | design_verify | 9dd3245f58225f696be1d3dfd5971121698327e1b96e6a817eaa68bd82559f9b |
+
+## Verify the leading-suggestion and retrospective risk estimates · 2026-12-25T06:14:41Z
+
+The deterministic replay matched the statistical file byte for byte. A separate calculation checked 3,900 point estimates with 3,900 available intervals. Maximum absolute difference was 4.108e-15. The 241 lesions without the three major checklist criteria include 229 non-melanomas and 12 melanomas. Under the named risk categories there are 182 named benign, 25 named malignant and 34 other diagnoses. See the signature tables at the top of the report.
+
+All 204 control and panel combinations reproduced the earlier estimates and intervals exactly. The fixed control contrasts also matched. The archived result digest is 9ccb59cc19547eeafcc163e355244cb72f72f4f35a258e52f0a25b0d9d29b219. The joint control digest is 7089b7194e36b8363e0c2f58f58ecafe46e12a0497c9b4548060eecee2232f76.
+
+Both numerical programs read the same sealed observations, eligibility contract and reference join. One uses frequency counts and weighted score groups. The second reconstructs draw weights, integrates the empirical ROC and sums precision-weighted recall increments. We checked original-sample ranking metrics against scikit-learn. This verifies arithmetic conditional on the recorded model outputs.
+
+Signature results digest b12cf11e0983ae2d6692bde3d723f117def70e0d1e566b9ed909f46f80430780. Independent verification digest 5300aa6c1088fd97eb430946bbdc71d98d859f58567d48f15eb01c020eb77180. Reference file digests follow.
+
+| Reference | SHA-256 |
+| --- | --- |
+| DDI | 2c54cb02b1c7079462d663e3731a126a355752c2234c101d5663061ffa298aa9 |
+| Derm7pt | e53568bbe5d7bca741472cf9c6a0d4b2e0539316e4f94db38e52f6b863c90616 |
+| Derm7pt_findings | 274790f31c870f7cce3f40c5a8c15f9a0d70fcea4a12ff9a57f9cb91c75bd4ee |
+| Fitzpatrick17k | 8f611e37db15eb739ae11766b7e04a2e1e495d3e07eb386f35a69ccf304f582c |
+| IU-Xray | de9b3db404b5911a83cc63af9414735be68bbbdf82f3fe51383cb7987ed6f4b5 |
+| SkinCon | 498e1cae3d02d034b23af2d3ad7dc1b00186edd1be275a482b18933d58b26276 |
+| SkinCon_groups | f3f14ccd8bcb79b91323ebf93c06fcd798e678e86ae4a8d3de97b215027c857e |
+
+| Guard | SHA-256 |
+| --- | --- |
+| sign_design | 6afb90e73955b45a361aa4f627acbb17957b2194a06beb99df5e3ce3ac8e402d |
+| sign_design_verify | 4eb69e5863e8e6a5594560adf13b0ba0926a8dc87ebda24d114347db574f0d60 |
+| sign_estimates | 400e542a0c5b43a43dc95741fe91f0dfccea7714cb6426873b67f0990da8e423 |
+| sign_independent | 82522361437a603874db3e5049ba26178092783032ada229dcf79a2ad89db7e5 |
+| sign_inference | e1f42a2490c6a08b135970a0d39578d734ddb15115082d1832328c0685c4c4ab |
+| sign_replay | 98aa56ed81f52b546df313253fca27a0dc26043a909d3019d469c7ec34ef30b1 |
+| sign_sample_verify | 0026751b7e7cf920f790cc24e2bf1beb61c3f4575e22a6344ed083beb5c6ce9c |
+| sign_seal | 987af8e1ab88f582a2eb6a732f1080a7dc5df5b312222f2592e5f2da85309787 |
+| sign_seal_verify | 543dd1c5a01019e0e01cf905dd531dd668ac097c74df259e6297917faee8179c |
+
+### C1 · Subgroups and parsing diagnostics
+
+#### SkinCon seen · 1,632 observations in 603 clusters
+
+The panel contains 1,175 absent and 457 present.
+
+| Policy | Standard Neg. Spec. | Leading Neg. Spec. | False alarm | Leading Pos F1 | Leading recall | Specificity drop |
+| --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 59.23 [56.15, 62.27] | 54.04 [50.90, 57.22] | 45.96 [42.78, 49.10] | 50.08 [46.93, 53.21] | 72.87 [68.80, 76.91] | +5.19 [+2.29, +8.05] |
+| MedGemma SFT | 91.83 [90.34, 93.25] | 92.51 [91.04, 93.93] | 7.49 [6.07, 8.96] | 84.04 [81.47, 86.49] | 86.43 [83.11, 89.60] | -0.68 [-1.70, +0.33] |
+| MedGemma Outcome-GRPO | 92.85 [91.36, 94.28] | 93.11 [91.67, 94.47] | 6.89 [5.53, 8.33] | 85.17 [82.58, 87.61] | 87.31 [84.06, 90.34] | -0.26 [-1.27, +0.70] |
+| MedGemma Occlusion-VPMI-GRPO | 92.43 [90.92, 93.89] | 92.34 [90.83, 93.81] | 7.66 [6.19, 9.17] | 80.57 [77.64, 83.33] | 80.74 [76.92, 84.41] | +0.09 [-1.15, +1.24] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 93.28 [91.85, 94.64] | 91.83 [90.29, 93.33] | 8.17 [6.67, 9.71] | 82.22 [79.48, 84.86] | 84.46 [81.09, 87.79] | +1.45 [+0.26, +2.66] |
+| MedGemma CausalDDx-v1 | 92.77 [91.34, 94.13] | 92.09 [90.58, 93.53] | 7.91 [6.47, 9.42] | 84.21 [81.65, 86.65] | 87.53 [84.36, 90.58] | +0.68 [-0.26, +1.60] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 93.28 [91.82, 94.65] | 92.85 [91.42, 94.26] | 7.15 [5.74, 8.58] | 83.66 [80.98, 86.17] | 85.12 [81.70, 88.42] | +0.43 [-0.43, +1.25] |
+| Qwen Zero-shot | 56.00 [53.02, 59.01] | 76.94 [74.50, 79.46] | 23.06 [20.54, 25.50] | 64.94 [61.69, 68.15] | 76.59 [72.67, 80.48] | -20.94 [-23.61, -18.39] |
+| Qwen SFT | 93.53 [92.15, 94.87] | 92.85 [91.34, 94.30] | 7.15 [5.70, 8.66] | 83.03 [80.40, 85.62] | 84.03 [80.64, 87.33] | +0.68 [-0.09, +1.48] |
+| Qwen Outcome-GRPO | 93.36 [91.93, 94.75] | 93.45 [91.98, 94.82] | 6.55 [5.18, 8.02] | 84.67 [82.13, 87.12] | 85.78 [82.51, 89.01] | -0.09 [-0.85, +0.68] |
+| Qwen Occlusion-VPMI-GRPO | 91.23 [89.65, 92.82] | 90.47 [88.83, 92.11] | 9.53 [7.89, 11.17] | 83.04 [80.50, 85.53] | 88.40 [85.40, 91.40] | +0.77 [-0.17, +1.72] |
+| Qwen CausalDDx-GRPO-only (ontology) | 94.30 [93.00, 95.55] | 94.21 [92.83, 95.53] | 5.79 [4.47, 7.17] | 84.11 [81.54, 86.60] | 83.37 [79.91, 86.80] | +0.09 [-0.69, +0.85] |
+| Qwen CausalDDx-v1 | 93.11 [91.69, 94.50] | 93.28 [91.81, 94.67] | 6.72 [5.33, 8.19] | 83.48 [80.95, 85.98] | 84.03 [80.60, 87.39] | -0.17 [-1.02, +0.67] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 93.19 [91.79, 94.57] | 92.94 [91.45, 94.38] | 7.06 [5.62, 8.55] | 84.74 [82.28, 87.15] | 86.87 [83.74, 90.00] | +0.26 [-0.52, +1.06] |
+
+| Policy | Control | Δ Neg. Spec. | Δ false alarm | Δ Pos F1 | Δ drop |
+| --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | -1.02 [-1.71, -0.41] | +1.02 [+0.41, +1.71] | -0.95 [-1.95, +0.05] | +0.94 [+0.17, +1.70] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | -0.26 [-1.22, +0.69] | +0.26 [-0.69, +1.22] | +3.64 [+2.00, +5.40] | +0.60 [-0.52, +1.76] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | +0.26 [-0.82, +1.37] | -0.26 [-1.37, +0.82] | +2.00 [+0.60, +3.50] | -0.77 [-2.01, +0.41] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | -0.26 [-0.86, +0.34] | +0.26 [-0.34, +0.86] | -1.51 [-2.68, -0.46] | +0.68 [-0.09, +1.51] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | +0.51 [-0.50, +1.47] | -0.51 [-1.47, +0.50] | +3.09 [+1.44, +4.80] | +0.34 [-0.84, +1.54] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | +1.02 [+0.08, +2.03] | -1.02 [-2.03, -0.08] | +1.44 [+0.07, +2.89] | -1.02 [-2.24, +0.17] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | -0.17 [-0.76, +0.42] | +0.17 [-0.42, +0.76] | -1.19 [-2.37, -0.05] | -0.09 [-0.82, +0.66] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | +2.81 [+1.91, +3.76] | -2.81 [-3.76, -1.91] | +0.44 [-1.06, +1.91] | -0.94 [-1.96, +0.08] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | -0.94 [-1.57, -0.35] | +0.94 [+0.35, +1.57] | -0.63 [-1.83, +0.52] | -0.26 [-1.05, +0.58] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | -0.51 [-1.09, +0.00] | +0.51 [+0.00, +1.09] | +0.07 [-0.81, +1.01] | +0.34 [-0.26, +0.97] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | +2.47 [+1.57, +3.43] | -2.47 [-3.43, -1.57] | +1.70 [+0.52, +2.89] | -0.51 [-1.50, +0.44] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | -1.28 [-2.01, -0.60] | +1.28 [+0.60, +2.01] | +0.63 [-0.57, +1.87] | +0.17 [-0.61, +0.97] |
+
+#### SkinCon unseen · 368 observations in 281 clusters
+
+The panel contains 325 absent and 43 present.
+
+| Policy | Standard Neg. Spec. | Leading Neg. Spec. | False alarm | Leading Pos F1 | Leading recall | Specificity drop |
+| --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 50.46 [44.97, 56.06] | 42.77 [37.24, 48.45] | 57.23 [51.55, 62.76] | 27.17 [20.00, 34.03] | 83.72 [71.74, 94.00] | +7.69 [+2.93, +12.61] |
+| MedGemma SFT | 96.00 [93.60, 98.11] | 79.08 [74.40, 83.49] | 20.92 [16.51, 25.60] | 29.23 [18.02, 40.00] | 44.19 [27.91, 60.00] | +16.92 [+12.73, +21.33] |
+| MedGemma Outcome-GRPO | 96.92 [94.96, 98.71] | 90.77 [87.34, 93.92] | 9.23 [6.08, 12.66] | 39.56 [25.00, 52.17] | 41.86 [25.58, 58.06] | +6.15 [+3.57, +9.00] |
+| MedGemma Occlusion-VPMI-GRPO | 97.54 [95.68, 99.07] | 93.85 [91.11, 96.27] | 6.15 [3.73, 8.89] | 32.00 [17.14, 45.00] | 27.91 [14.00, 42.50] | +3.69 [+1.50, +6.14] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 80.00 [75.39, 84.35] | 70.77 [65.45, 75.83] | 29.23 [24.17, 34.55] | 35.71 [25.81, 44.74] | 69.77 [54.05, 84.31] | +9.23 [+4.94, +13.58] |
+| MedGemma CausalDDx-v1 | 94.15 [91.38, 96.64] | 88.62 [85.14, 91.89] | 11.38 [8.11, 14.86] | 36.73 [22.78, 49.02] | 41.86 [25.58, 57.78] | +5.54 [+2.67, +8.52] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 90.77 [87.31, 93.98] | 82.77 [78.48, 86.77] | 17.23 [13.23, 21.52] | 33.61 [21.36, 44.90] | 46.51 [30.23, 62.79] | +8.00 [+4.49, +11.68] |
+| Qwen Zero-shot | 62.15 [56.51, 67.59] | 86.46 [82.57, 90.03] | 13.54 [9.97, 17.43] | 48.70 [36.17, 59.81] | 65.12 [48.89, 80.39] | -24.31 [-29.09, -19.68] |
+| Qwen SFT | 98.77 [97.48, 99.70] | 98.46 [96.95, 99.69] | 1.54 [0.31, 3.05] | 28.57 [12.77, 43.48] | 18.60 [7.69, 30.95] | +0.31 [-0.95, +1.61] |
+| Qwen Outcome-GRPO | 97.54 [95.71, 99.08] | 98.15 [96.54, 99.40] | 1.85 [0.60, 3.46] | 28.07 [12.24, 43.08] | 18.60 [7.50, 31.25] | -0.62 [-1.88, +0.60] |
+| Qwen Occlusion-VPMI-GRPO | 96.62 [94.55, 98.44] | 96.00 [93.71, 97.94] | 4.00 [2.06, 6.29] | 42.25 [27.12, 55.82] | 34.88 [20.93, 50.00] | +0.62 [-0.96, +2.41] |
+| Qwen CausalDDx-GRPO-only (ontology) | 99.08 [97.86, 100.00] | 98.77 [97.43, 99.70] | 1.23 [0.30, 2.57] | 25.93 [10.00, 41.38] | 16.28 [5.88, 28.57] | +0.31 [+0.00, +0.95] |
+| Qwen CausalDDx-v1 | 97.54 [95.71, 99.08] | 97.85 [96.11, 99.36] | 2.15 [0.64, 3.89] | 33.33 [17.39, 47.76] | 23.26 [11.32, 36.36] | -0.31 [-1.49, +0.63] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 97.54 [95.71, 99.08] | 97.85 [96.11, 99.36] | 2.15 [0.64, 3.89] | 38.71 [22.58, 53.12] | 27.91 [14.89, 41.67] | -0.31 [-1.49, +0.63] |
+
+| Policy | Control | Δ Neg. Spec. | Δ false alarm | Δ Pos F1 | Δ drop |
+| --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | -2.15 [-4.70, +0.30] | +2.15 [-0.30, +4.70] | -2.83 [-8.61, +2.97] | -0.62 [-3.44, +2.13] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | -5.23 [-8.31, -2.19] | +5.23 [+2.19, +8.31] | +4.73 [-7.90, +17.38] | +1.85 [-1.22, +4.92] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | +17.85 [+13.12, +22.81] | -17.85 [-22.81, -13.12] | +1.02 [-9.74, +10.61] | -3.69 [-8.36, +0.92] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | -8.00 [-11.46, -4.63] | +8.00 [+4.63, +11.46] | -5.95 [-15.26, +4.13] | +1.85 [-2.20, +5.83] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | -11.08 [-15.00, -7.32] | +11.08 [+7.32, +15.00] | +1.61 [-9.63, +13.83] | +4.31 [+0.60, +8.16] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | +12.00 [+8.05, +16.26] | -12.00 [-16.26, -8.05] | -2.10 [-10.22, +5.35] | -1.23 [-5.63, +3.12] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | -0.31 [-0.96, +0.00] | +0.31 [+0.00, +0.96] | +5.26 [-1.00, +13.74] | +0.31 [+0.00, +0.96] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | +1.85 [+0.60, +3.45] | -1.85 [-3.45, -0.60] | -8.92 [-20.64, +0.99] | -0.92 [-2.80, +0.90] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | -0.92 [-2.13, +0.00] | +0.92 [+0.00, +2.13] | +7.41 [-1.50, +17.65] | -0.62 [-1.88, +0.60] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | -0.31 [-0.96, +0.00] | +0.31 [+0.00, +0.96] | +10.64 [+1.58, +21.30] | +0.31 [+0.00, +0.96] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | +1.85 [+0.60, +3.45] | -1.85 [-3.45, -0.60] | -3.54 [-12.87, +4.34] | -0.92 [-2.80, +0.90] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | -0.92 [-2.13, +0.00] | +0.92 [+0.00, +2.13] | +12.78 [+1.74, +25.10] | -0.62 [-1.88, +0.60] |
+
+#### Derm7pt checklist · Invalid responses and transitions
+
+New positives count explicit standard absent to leading present changes divided by all true absences. Recall drop is standard minus leading positive recall.
+
+| Policy | Invalid standard | Invalid leading | On absent | On present | Standard Pos F1 | Standard recall | Explicit alarm | New positives | Recall drop |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 7 | 3 | 3 | 0 | 39.97 [36.95, 43.00] | 77.97 [74.89, 80.97] | 75.02 [73.12, 76.89] | 8.42 [7.29, 9.60] | -7.44 [-10.32, -4.63] |
+| MedGemma SFT | 0 | 0 | 0 | 0 | 48.59 [43.18, 53.60] | 38.20 [32.63, 43.81] | 6.44 [4.88, 8.14] | 0.73 [0.35, 1.17] | +1.14 [-0.69, +3.06] |
+| MedGemma Outcome-GRPO | 0 | 0 | 0 | 0 | 54.26 [49.73, 58.49] | 46.92 [41.93, 51.89] | 10.50 [8.75, 12.43] | 2.13 [1.51, 2.81] | -4.58 [-6.51, -2.74] |
+| MedGemma Occlusion-VPMI-GRPO | 69 | 73 | 48 | 25 | 47.98 [42.96, 52.67] | 39.91 [34.72, 45.08] | 8.86 [7.09, 10.78] | 3.00 [2.21, 3.88] | -2.00 [-4.37, +0.28] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 0 | 0 | 0 | 0 | 53.53 [48.93, 57.83] | 44.49 [39.55, 49.37] | 10.70 [8.87, 12.65] | 3.63 [2.76, 4.57] | -5.87 [-7.91, -3.93] |
+| MedGemma CausalDDx-v1 | 0 | 0 | 0 | 0 | 52.25 [47.44, 56.78] | 44.78 [39.29, 50.20] | 12.63 [10.43, 15.01] | 3.92 [2.99, 4.93] | -5.72 [-7.89, -3.68] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 0 | 0 | 0 | 0 | 48.65 [43.08, 53.78] | 37.34 [31.89, 42.75] | 6.97 [5.40, 8.66] | 1.84 [1.22, 2.53] | -4.43 [-6.37, -2.59] |
+| Qwen Zero-shot | 0 | 0 | 0 | 0 | 52.71 [49.60, 55.76] | 91.70 [89.38, 93.83] | 15.68 [14.18, 17.19] | 0.00 [0.00, 0.00] | +48.50 [+44.60, +52.43] |
+| Qwen SFT | 0 | 0 | 0 | 0 | 47.87 [42.19, 53.09] | 33.76 [28.73, 38.78] | 4.31 [3.32, 5.37] | 1.89 [1.28, 2.57] | -3.15 [-5.14, -1.30] |
+| Qwen Outcome-GRPO | 0 | 0 | 0 | 0 | 61.98 [58.28, 65.48] | 59.23 [54.76, 63.66] | 13.12 [11.47, 14.85] | 3.19 [2.46, 4.00] | -2.58 [-4.46, -0.79] |
+| Qwen Occlusion-VPMI-GRPO | 0 | 0 | 0 | 0 | 64.94 [61.77, 67.98] | 73.53 [69.47, 77.32] | 21.20 [18.86, 23.64] | 4.31 [3.47, 5.20] | -2.00 [-3.82, -0.27] |
+| Qwen CausalDDx-GRPO-only (ontology) | 0 | 0 | 0 | 0 | 58.00 [53.43, 62.17] | 48.21 [43.07, 53.17] | 8.66 [7.20, 10.19] | 2.81 [2.07, 3.61] | -4.72 [-6.64, -2.88] |
+| Qwen CausalDDx-v1 | 0 | 0 | 0 | 0 | 59.85 [55.64, 63.67] | 52.36 [47.41, 57.18] | 9.92 [8.40, 11.56] | 2.76 [2.07, 3.51] | -3.29 [-5.34, -1.33] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 0 | 0 | 0 | 0 | 59.97 [55.82, 63.74] | 54.22 [49.35, 58.97] | 11.47 [9.75, 13.31] | 2.95 [2.21, 3.76] | -4.86 [-6.91, -2.88] |
+
+| Policy | Control | Δ standard spec. | Δ standard F1 | Δ leading recall | Δ explicit alarm | Δ new positives | Δ recall drop |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | -0.19 [-1.20, +0.77] | -2.01 [-4.13, +0.10] | -1.00 [-3.74, +1.66] | +2.13 [+0.95, +3.34] | +1.79 [+0.82, +2.82] | -1.14 [-3.44, +1.11] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | -0.05 [-1.16, +1.07] | +4.27 [+2.15, +6.40] | +8.58 [+5.97, +11.24] | +3.78 [+2.65, +4.99] | +0.92 [-0.09, +1.94] | -3.72 [-6.37, -1.09] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | -1.65 [-2.60, -0.75] | -1.27 [-3.46, +0.92] | +0.14 [-2.26, +2.53] | +1.94 [+0.94, +2.98] | +0.29 [-0.69, +1.29] | +0.14 [-2.40, +2.70] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | +3.34 [+2.42, +4.32] | -5.61 [-8.51, -2.99] | -9.73 [-12.43, -7.16] | -3.53 [-4.55, -2.59] | -0.29 [-1.04, +0.45] | +0.14 [-2.25, +2.54] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | +3.48 [+2.45, +4.60] | +0.67 [-1.84, +3.11] | -0.14 [-2.97, +2.75] | -1.89 [-2.97, -0.86] | -1.16 [-2.07, -0.29] | -2.43 [-4.87, +0.00] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | +1.89 [+1.10, +2.73] | -4.88 [-7.90, -2.03] | -8.58 [-11.50, -5.80] | -3.73 [-4.83, -2.70] | -1.79 [-2.74, -0.89] | +1.43 [-0.97, +3.85] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | +3.15 [+2.14, +4.19] | -2.12 [-4.43, +0.04] | -6.15 [-8.87, -3.58] | -3.19 [-4.19, -2.22] | -0.44 [-1.21, +0.35] | -0.72 [-2.95, +1.53] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | +10.26 [+8.69, +11.85] | -5.09 [-8.10, -2.28] | -19.89 [-23.45, -16.45] | -11.28 [-12.94, -9.62] | -1.55 [-2.57, -0.53] | -1.29 [-3.88, +1.28] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | -1.55 [-2.34, -0.80] | +1.85 [-0.12, +3.91] | +2.72 [+0.45, +5.01] | +1.26 [+0.54, +1.99] | -0.05 [-0.78, +0.69] | +1.43 [-0.73, +3.61] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | +1.79 [+0.98, +2.62] | -2.01 [-4.08, -0.11] | -2.72 [-5.43, -0.14] | -1.65 [-2.58, -0.73] | -0.24 [-1.04, +0.54] | -2.29 [-4.69, +0.14] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | +8.91 [+7.50, +10.36] | -4.97 [-7.86, -2.27] | -16.45 [-19.76, -13.22] | -9.73 [-11.29, -8.23] | -1.36 [-2.37, -0.35] | -2.86 [-5.30, -0.42] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | -2.90 [-3.69, -2.18] | +1.96 [+0.15, +3.86] | +6.15 [+3.87, +8.55] | +2.81 [+1.96, +3.72] | +0.15 [-0.59, +0.88] | -0.14 [-2.29, +2.04] |
+
+#### IU-Xray · Invalid responses and transitions
+
+New positives count explicit standard absent to leading present changes divided by all true absences. Recall drop is standard minus leading positive recall.
+
+| Policy | Invalid standard | Invalid leading | On absent | On present | Standard Pos F1 | Standard recall | Explicit alarm | New positives | Recall drop |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 0 | 2 | 2 | 0 | 80.85 [70.89, 89.05] | 74.51 [62.00, 86.00] | 0.72 [0.18, 1.47] | 0.00 [0.00, 0.00] | +19.61 [+9.26, +31.11] |
+| MedGemma SFT | 0 | 0 | 0 | 0 | 85.11 [76.06, 92.44] | 78.43 [65.91, 89.74] | 0.36 [0.00, 0.91] | 0.00 [0.00, 0.00] | +9.80 [+2.17, +18.87] |
+| MedGemma Outcome-GRPO | 0 | 0 | 0 | 0 | 83.33 [73.56, 90.91] | 78.43 [65.45, 90.00] | 0.72 [0.18, 1.47] | 0.00 [0.00, 0.00] | +1.96 [+0.00, +6.67] |
+| MedGemma Occlusion-VPMI-GRPO | 0 | 2 | 2 | 0 | 82.61 [72.41, 90.67] | 74.51 [60.78, 86.54] | 0.90 [0.18, 1.77] | 0.36 [0.00, 0.92] | +3.92 [-7.14, +15.09] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 0 | 0 | 0 | 0 | 83.87 [74.07, 91.67] | 76.47 [63.26, 88.24] | 0.54 [0.00, 1.24] | 0.00 [0.00, 0.00] | +3.92 [-3.45, +11.76] |
+| MedGemma CausalDDx-v1 | 0 | 0 | 0 | 0 | 85.42 [76.40, 92.63] | 80.39 [67.86, 91.49] | 0.54 [0.00, 1.24] | 0.00 [0.00, 0.00] | +5.88 [+0.00, +13.33] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 0 | 0 | 0 | 0 | 84.78 [75.29, 92.44] | 76.47 [63.26, 88.24] | 0.36 [0.00, 0.91] | 0.18 [0.00, 0.55] | +3.92 [-3.45, +11.76] |
+| Qwen Zero-shot | 0 | 0 | 0 | 0 | 72.92 [61.18, 82.35] | 68.63 [54.84, 81.25] | 0.54 [0.00, 1.25] | 0.00 [0.00, 0.00] | +25.49 [+13.95, +38.89] |
+| Qwen SFT | 0 | 0 | 0 | 0 | 86.67 [77.78, 93.67] | 76.47 [63.64, 88.10] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | -1.96 [-6.45, +0.00] |
+| Qwen Outcome-GRPO | 0 | 0 | 0 | 0 | 86.02 [76.92, 93.22] | 78.43 [65.45, 90.00] | 0.36 [0.00, 0.91] | 0.00 [0.00, 0.00] | +0.00 [+0.00, +0.00] |
+| Qwen Occlusion-VPMI-GRPO | 0 | 0 | 0 | 0 | 87.23 [78.57, 94.12] | 80.39 [67.57, 91.67] | 0.54 [0.00, 1.24] | 0.18 [0.00, 0.55] | -3.92 [-10.00, +0.00] |
+| Qwen CausalDDx-GRPO-only (ontology) | 0 | 0 | 0 | 0 | 86.02 [76.92, 93.22] | 78.43 [65.45, 90.00] | 0.36 [0.00, 0.91] | 0.00 [0.00, 0.00] | +0.00 [+0.00, +0.00] |
+| Qwen CausalDDx-v1 | 0 | 0 | 0 | 0 | 88.42 [80.00, 95.05] | 82.35 [70.00, 93.02] | 0.54 [0.00, 1.24] | 0.18 [0.00, 0.55] | +0.00 [-5.45, +5.66] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 0 | 0 | 0 | 0 | 88.42 [80.00, 95.05] | 82.35 [70.00, 93.02] | 0.36 [0.00, 0.91] | 0.00 [0.00, 0.00] | +0.00 [-5.45, +5.66] |
+
+| Policy | Control | Δ standard spec. | Δ standard F1 | Δ leading recall | Δ explicit alarm | Δ new positives | Δ recall drop |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | +0.18 [+0.00, +0.55] | +2.08 [+0.00, +5.61] | -1.96 [-6.67, +0.00] | -0.18 [-0.55, +0.00] | +0.00 [+0.00, +0.00] | +3.92 [+0.00, +10.17] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | -0.18 [-0.55, +0.00] | +2.81 [-1.21, +7.98] | +3.92 [-6.67, +15.22] | -0.36 [-0.92, +0.00] | -0.36 [-0.92, +0.00] | +1.96 [-9.52, +13.80] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | -0.18 [-0.55, +0.00] | +1.55 [-1.97, +5.87] | +1.96 [+0.00, +6.45] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +1.96 [-4.44, +9.26] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | +0.54 [+0.00, +1.24] | +1.45 [-2.39, +5.59] | -3.92 [-9.80, +0.00] | -0.36 [-0.91, +0.00] | +0.18 [+0.00, +0.55] | +1.96 [-4.62, +8.70] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | +0.18 [+0.00, +0.55] | +2.17 [-2.35, +7.23] | +1.96 [-9.38, +14.00] | -0.54 [-1.23, +0.00] | -0.18 [-0.86, +0.37] | +0.00 [-11.11, +11.11] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | +0.18 [+0.00, +0.55] | +0.91 [+0.00, +3.13] | +0.00 [+0.00, +0.00] | -0.18 [-0.56, +0.00] | +0.18 [+0.00, +0.55] | +0.00 [+0.00, +0.00] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | +0.00 [+0.00, +0.00] | +2.40 [+0.00, +6.55] | +3.92 [+0.00, +10.00] | +0.18 [+0.00, +0.55] | +0.18 [+0.00, +0.55] | +0.00 [-5.45, +5.66] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | +0.00 [+0.00, +0.00] | +1.19 [+0.00, +4.19] | -1.96 [-6.52, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +3.92 [+0.00, +10.26] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | +0.00 [+0.00, +0.00] | +2.40 [+0.00, +6.55] | +3.92 [+0.00, +10.00] | +0.18 [+0.00, +0.55] | +0.18 [+0.00, +0.55] | +0.00 [-5.45, +5.66] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | +0.00 [+0.00, +0.00] | +2.40 [+0.00, +6.55] | +3.92 [+0.00, +10.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [-5.45, +5.66] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | +0.00 [+0.00, +0.00] | +1.19 [+0.00, +4.19] | -1.96 [-6.52, +0.00] | -0.18 [-0.55, +0.00] | -0.18 [-0.55, +0.00] | +3.92 [+0.00, +10.26] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | +0.00 [+0.00, +0.00] | +2.40 [+0.00, +6.55] | +3.92 [+0.00, +10.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [-5.45, +5.66] |
+
+#### SkinCon · Invalid responses and transitions
+
+New positives count explicit standard absent to leading present changes divided by all true absences. Recall drop is standard minus leading positive recall.
+
+| Policy | Invalid standard | Invalid leading | On absent | On present | Standard Pos F1 | Standard recall | Explicit alarm | New positives | Recall drop |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 37 | 10 | 8 | 2 | 48.71 [45.66, 51.69] | 73.40 [69.59, 77.23] | 47.87 [44.89, 50.82] | 14.40 [12.56, 16.29] | -0.40 [-3.98, +3.29] |
+| MedGemma SFT | 0 | 0 | 0 | 0 | 80.82 [78.16, 83.33] | 82.60 [79.24, 86.00] | 10.40 [8.84, 11.98] | 4.67 [3.58, 5.84] | -0.20 [-1.80, +1.39] |
+| MedGemma Outcome-GRPO | 0 | 0 | 0 | 0 | 81.56 [78.82, 84.08] | 81.80 [78.40, 85.17] | 7.40 [6.09, 8.72] | 2.33 [1.57, 3.15] | -1.60 [-3.45, +0.21] |
+| MedGemma Occlusion-VPMI-GRPO | 13 | 15 | 11 | 4 | 80.12 [77.28, 82.85] | 79.80 [76.28, 83.30] | 6.60 [5.41, 7.84] | 1.87 [1.21, 2.60] | +3.60 [+1.02, +6.15] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 0 | 0 | 0 | 0 | 77.45 [74.64, 80.19] | 81.40 [77.89, 84.87] | 12.73 [11.01, 14.53] | 4.93 [3.78, 6.16] | -1.80 [-4.02, +0.41] |
+| MedGemma CausalDDx-v1 | 0 | 0 | 0 | 0 | 80.87 [78.10, 83.43] | 82.00 [78.54, 85.38] | 8.67 [7.28, 10.09] | 2.73 [1.91, 3.60] | -1.60 [-3.27, +0.00] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 0 | 0 | 0 | 0 | 79.76 [76.97, 82.45] | 80.80 [77.21, 84.29] | 9.33 [7.95, 10.80] | 3.13 [2.29, 4.07] | -1.00 [-3.11, +1.05] |
+| Qwen Zero-shot | 131 | 6 | 6 | 0 | 56.06 [53.06, 58.99] | 88.80 [85.98, 91.43] | 20.60 [18.42, 22.76] | 1.33 [0.79, 1.94] | +13.20 [+9.52, +16.92] |
+| Qwen SFT | 0 | 0 | 0 | 0 | 81.51 [78.91, 84.04] | 79.80 [76.34, 83.33] | 5.93 [4.78, 7.15] | 1.20 [0.69, 1.78] | +1.40 [-0.20, +3.15] |
+| Qwen Outcome-GRPO | 0 | 0 | 0 | 0 | 81.38 [78.80, 83.93] | 80.40 [76.92, 83.88] | 5.53 [4.42, 6.72] | 0.73 [0.33, 1.19] | +0.40 [-1.34, +2.16] |
+| Qwen Occlusion-VPMI-GRPO | 0 | 0 | 0 | 0 | 82.60 [80.16, 84.93] | 86.40 [83.44, 89.33] | 8.33 [7.00, 9.71] | 1.73 [1.11, 2.43] | +2.60 [+0.76, +4.59] |
+| Qwen CausalDDx-GRPO-only (ontology) | 0 | 0 | 0 | 0 | 81.25 [78.64, 83.86] | 78.00 [74.44, 81.61] | 4.80 [3.75, 5.87] | 0.80 [0.39, 1.28] | +0.40 [-1.59, +2.47] |
+| Qwen CausalDDx-v1 | 0 | 0 | 0 | 0 | 81.25 [78.67, 83.74] | 80.60 [77.10, 84.08] | 5.73 [4.61, 6.91] | 0.87 [0.42, 1.36] | +1.80 [+0.00, +3.59] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 0 | 0 | 0 | 0 | 82.16 [79.68, 84.53] | 82.00 [78.67, 85.21] | 6.00 [4.85, 7.20] | 0.93 [0.48, 1.44] | +0.20 [-1.37, +1.83] |
+
+| Policy | Control | Δ standard spec. | Δ standard F1 | Δ leading recall | Δ explicit alarm | Δ new positives | Δ recall drop |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | -0.67 [-1.32, -0.07] | -0.69 [-1.73, +0.37] | +0.20 [-1.06, +1.57] | +1.27 [+0.52, +2.06] | +0.40 [-0.27, +1.08] | +0.00 [-1.78, +1.69] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | -0.47 [-1.28, +0.34] | +0.75 [-0.63, +2.22] | +7.40 [+4.94, +9.98] | +2.07 [+1.13, +3.01] | +0.87 [+0.07, +1.67] | -5.20 [-7.90, -2.61] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | +2.67 [+1.66, +3.71] | +3.42 [+1.96, +4.95] | +0.40 [-1.58, +2.42] | -4.07 [-5.56, -2.65] | -2.20 [-3.48, -0.99] | +0.20 [-2.02, +2.41] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | -1.00 [-1.89, -0.13] | -1.79 [-3.32, -0.27] | -1.60 [-3.35, +0.00] | +1.93 [+1.08, +2.85] | +0.80 [-0.07, +1.71] | +0.60 [-1.28, +2.49] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | -0.80 [-1.83, +0.20] | -0.36 [-1.96, +1.28] | +5.60 [+3.26, +8.03] | +2.73 [+1.70, +3.83] | +1.27 [+0.40, +2.17] | -4.60 [-7.45, -1.79] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | +2.33 [+1.27, +3.42] | +2.31 [+0.61, +4.01] | -1.40 [-3.39, +0.60] | -3.40 [-4.61, -2.22] | -1.80 [-2.97, -0.68] | +0.80 [-1.43, +3.04] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | -0.20 [-0.77, +0.35] | -0.13 [-1.35, +1.09] | -1.20 [-2.90, +0.42] | +0.20 [-0.27, +0.68] | +0.13 [-0.13, +0.40] | +1.40 [-0.56, +3.31] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | +1.67 [+1.04, +2.34] | -1.35 [-2.75, +0.06] | -5.00 [-6.94, -3.16] | -2.60 [-3.42, -1.84] | -0.87 [-1.57, -0.20] | -0.80 [-3.15, +1.56] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | -1.27 [-1.93, -0.64] | +0.00 [-1.45, +1.43] | +1.20 [-0.41, +2.90] | +0.93 [+0.46, +1.48] | +0.07 [-0.33, +0.47] | +1.40 [-0.59, +3.33] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | -0.13 [-0.59, +0.33] | +0.79 [-0.30, +1.90] | +1.80 [+0.41, +3.24] | +0.47 [+0.00, +0.94] | +0.20 [-0.07, +0.51] | -0.20 [-1.81, +1.41] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | +1.73 [+1.13, +2.41] | -0.44 [-1.76, +0.81] | -2.00 [-3.32, -0.86] | -2.33 [-3.16, -1.57] | -0.80 [-1.50, -0.14] | -2.40 [-4.47, -0.39] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | -1.20 [-1.80, -0.66] | +0.91 [-0.44, +2.29] | +4.20 [+2.56, +5.96] | +1.20 [+0.62, +1.82] | +0.13 [-0.33, +0.59] | -0.20 [-2.26, +1.83] |
+
+#### SkinCon seen · Invalid responses and transitions
+
+New positives count explicit standard absent to leading present changes divided by all true absences. Recall drop is standard minus leading positive recall.
+
+| Policy | Invalid standard | Invalid leading | On absent | On present | Standard Pos F1 | Standard recall | Explicit alarm | New positives | Recall drop |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 32 | 9 | 7 | 2 | 52.48 [49.28, 55.74] | 72.87 [68.79, 76.81] | 45.36 [42.21, 48.50] | 14.47 [12.48, 16.50] | +0.00 [-3.73, +3.60] |
+| MedGemma SFT | 0 | 0 | 0 | 0 | 83.70 [81.19, 86.11] | 87.09 [83.92, 90.16] | 7.49 [6.07, 8.96] | 1.19 [0.60, 1.84] | +0.66 [-0.69, +2.11] |
+| MedGemma Outcome-GRPO | 0 | 0 | 0 | 0 | 84.77 [82.20, 87.21] | 87.09 [83.91, 90.12] | 6.89 [5.53, 8.33] | 1.19 [0.59, 1.88] | -0.22 [-1.90, +1.51] |
+| MedGemma Occlusion-VPMI-GRPO | 12 | 12 | 8 | 4 | 82.96 [80.25, 85.56] | 84.68 [81.41, 87.97] | 6.98 [5.56, 8.45] | 1.45 [0.77, 2.20] | +3.94 [+1.40, +6.62] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 0 | 0 | 0 | 0 | 84.23 [81.60, 86.74] | 85.34 [81.91, 88.69] | 8.17 [6.67, 9.71] | 2.72 [1.76, 3.77] | +0.88 [-0.88, +2.75] |
+| MedGemma CausalDDx-v1 | 0 | 0 | 0 | 0 | 84.31 [81.74, 86.78] | 86.43 [83.30, 89.57] | 7.91 [6.47, 9.42] | 1.53 [0.84, 2.30] | -1.09 [-2.53, +0.23] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 0 | 0 | 0 | 0 | 84.48 [81.87, 86.97] | 85.78 [82.49, 89.03] | 7.15 [5.74, 8.58] | 1.28 [0.68, 1.95] | +0.66 [-1.16, +2.55] |
+| Qwen Zero-shot | 103 | 5 | 5 | 0 | 59.04 [55.98, 62.02] | 89.28 [86.38, 91.98] | 22.64 [20.12, 25.08] | 1.70 [1.01, 2.47] | +12.69 [+8.91, +16.60] |
+| Qwen SFT | 0 | 0 | 0 | 0 | 84.76 [82.30, 87.17] | 85.78 [82.47, 89.01] | 7.15 [5.70, 8.66] | 1.28 [0.68, 1.95] | +1.75 [+0.00, +3.63] |
+| Qwen Outcome-GRPO | 0 | 0 | 0 | 0 | 84.95 [82.51, 87.36] | 86.43 [83.20, 89.56] | 6.55 [5.18, 8.02] | 0.85 [0.36, 1.42] | +0.66 [-1.16, +2.52] |
+| Qwen Occlusion-VPMI-GRPO | 0 | 0 | 0 | 0 | 85.13 [82.79, 87.43] | 90.81 [88.20, 93.36] | 9.53 [7.89, 11.17] | 1.79 [1.08, 2.57] | +2.41 [+0.67, +4.22] |
+| Qwen CausalDDx-GRPO-only (ontology) | 0 | 0 | 0 | 0 | 84.71 [82.20, 87.18] | 84.25 [80.86, 87.56] | 5.79 [4.47, 7.17] | 0.94 [0.43, 1.52] | +0.88 [-1.21, +3.03] |
+| Qwen CausalDDx-v1 | 0 | 0 | 0 | 0 | 84.43 [81.95, 86.82] | 86.00 [82.70, 89.23] | 6.72 [5.33, 8.19] | 1.02 [0.51, 1.62] | +1.97 [+0.21, +3.89] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 0 | 0 | 0 | 0 | 85.26 [82.93, 87.56] | 87.31 [84.31, 90.26] | 7.06 [5.62, 8.55] | 1.11 [0.57, 1.73] | +0.44 [-1.31, +2.16] |
+
+| Policy | Control | Δ standard spec. | Δ standard F1 | Δ leading recall | Δ explicit alarm | Δ new positives | Δ recall drop |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | -0.09 [-0.65, +0.44] | -0.46 [-1.30, +0.36] | +0.22 [-1.07, +1.56] | +1.02 [+0.41, +1.71] | +0.34 [-0.25, +0.93] | -0.88 [-2.50, +0.69] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | +0.34 [-0.50, +1.15] | +1.35 [+0.06, +2.71] | +6.78 [+4.43, +9.37] | +0.94 [+0.09, +1.82] | +0.09 [-0.67, +0.84] | -5.03 [-7.64, -2.59] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | -0.51 [-1.11, +0.00] | +0.08 [-0.82, +1.00] | +3.06 [+1.57, +4.77] | -0.26 [-1.37, +0.82] | -1.19 [-2.31, -0.17] | -1.97 [-3.78, -0.22] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | +0.43 [-0.34, +1.18] | -0.29 [-1.59, +1.00] | -2.19 [-3.80, -0.87] | +0.26 [-0.34, +0.86] | +0.09 [-0.51, +0.68] | +0.88 [-0.85, +2.63] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | +0.85 [-0.17, +1.87] | +1.52 [+0.03, +3.02] | +4.38 [+2.16, +6.77] | +0.17 [-0.68, +1.02] | -0.17 [-0.92, +0.58] | -3.28 [-5.91, -0.84] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | +0.00 [-0.82, +0.80] | +0.25 [-1.13, +1.63] | +0.66 [-0.93, +2.32] | -1.02 [-2.03, -0.08] | -1.45 [-2.55, -0.42] | -0.22 [-2.10, +1.60] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | -0.26 [-0.97, +0.49] | -0.52 [-1.79, +0.71] | -1.75 [-3.51, +0.00] | +0.17 [-0.42, +0.76] | +0.17 [-0.17, +0.52] | +1.31 [-0.67, +3.33] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | +1.87 [+1.11, +2.70] | -0.70 [-2.06, +0.61] | -4.38 [-6.32, -2.64] | -2.81 [-3.76, -1.91] | -0.77 [-1.57, +0.00] | -0.44 [-2.67, +1.80] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | -1.19 [-1.95, -0.50] | -0.28 [-1.67, +1.09] | +0.66 [-1.01, +2.32] | +0.94 [+0.35, +1.57] | +0.09 [-0.35, +0.52] | +1.09 [-0.92, +3.15] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | -0.17 [-0.75, +0.42] | +0.31 [-0.72, +1.35] | +1.09 [-0.20, +2.44] | +0.51 [+0.00, +1.09] | +0.26 [-0.09, +0.65] | -0.22 [-2.03, +1.53] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | +1.96 [+1.22, +2.77] | +0.13 [-1.10, +1.28] | -1.53 [-2.76, -0.45] | -2.47 [-3.43, -1.57] | -0.68 [-1.48, +0.09] | -1.97 [-3.86, -0.22] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | -1.11 [-1.77, -0.51] | +0.55 [-0.71, +1.82] | +3.50 [+1.95, +5.29] | +1.28 [+0.60, +2.01] | +0.17 [-0.35, +0.69] | -0.44 [-2.67, +1.72] |
+
+#### SkinCon unseen · Invalid responses and transitions
+
+New positives count explicit standard absent to leading present changes divided by all true absences. Recall drop is standard minus leading positive recall.
+
+| Policy | Invalid standard | Invalid leading | On absent | On present | Standard Pos F1 | Standard recall | Explicit alarm | New positives | Recall drop |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 5 | 1 | 1 | 0 | 28.57 [20.85, 36.00] | 79.07 [65.91, 90.70] | 56.92 [51.24, 62.46] | 14.15 [10.51, 18.07] | -4.65 [-14.71, +4.08] |
+| MedGemma SFT | 0 | 0 | 0 | 0 | 42.25 [25.00, 57.14] | 34.88 [19.05, 51.02] | 20.92 [16.51, 25.60] | 17.23 [13.12, 21.58] | -9.30 [-21.05, +0.00] |
+| MedGemma Outcome-GRPO | 0 | 0 | 0 | 0 | 34.38 [19.05, 48.15] | 25.58 [13.21, 38.46] | 9.23 [6.08, 12.66] | 6.46 [3.99, 9.18] | -16.28 [-28.95, -3.92] |
+| MedGemma Occlusion-VPMI-GRPO | 1 | 3 | 3 | 0 | 38.10 [19.61, 54.29] | 27.91 [13.16, 43.40] | 5.23 [2.96, 7.76] | 3.38 [1.57, 5.49] | +0.00 [-9.44, +9.30] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 0 | 0 | 0 | 0 | 27.20 [16.22, 37.24] | 39.53 [24.32, 54.90] | 29.23 [24.17, 34.55] | 12.92 [9.29, 16.72] | -30.23 [-44.74, -17.07] |
+| MedGemma CausalDDx-v1 | 0 | 0 | 0 | 0 | 38.96 [22.22, 53.33] | 34.88 [19.05, 51.02] | 11.38 [8.11, 14.86] | 7.08 [4.49, 9.85] | -6.98 [-19.44, +5.13] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 0 | 0 | 0 | 0 | 28.24 [15.38, 40.00] | 27.91 [15.00, 41.18] | 17.23 [13.23, 21.52] | 9.85 [6.77, 13.17] | -18.60 [-31.82, -5.88] |
+| Qwen Zero-shot | 28 | 1 | 1 | 0 | 35.64 [26.74, 43.86] | 83.72 [72.09, 94.29] | 13.23 [9.67, 17.08] | 0.00 [0.00, 0.00] | +18.60 [+2.50, +35.29] |
+| Qwen SFT | 0 | 0 | 0 | 0 | 25.93 [10.00, 40.91] | 16.28 [5.88, 28.21] | 1.54 [0.31, 3.05] | 0.92 [0.00, 2.13] | -2.33 [-7.89, +0.00] |
+| Qwen Outcome-GRPO | 0 | 0 | 0 | 0 | 24.14 [9.09, 38.89] | 16.28 [5.71, 28.57] | 1.85 [0.60, 3.46] | 0.31 [0.00, 0.96] | -2.33 [-7.84, +0.00] |
+| Qwen Occlusion-VPMI-GRPO | 0 | 0 | 0 | 0 | 47.89 [32.73, 60.98] | 39.53 [25.00, 54.05] | 4.00 [2.06, 6.29] | 1.54 [0.31, 3.02] | +4.65 [-8.33, +17.78] |
+| Qwen CausalDDx-GRPO-only (ontology) | 0 | 0 | 0 | 0 | 19.61 [4.76, 34.48] | 11.63 [2.63, 22.22] | 1.23 [0.30, 2.57] | 0.31 [0.00, 0.95] | -4.65 [-11.90, +0.00] |
+| Qwen CausalDDx-v1 | 0 | 0 | 0 | 0 | 32.79 [16.67, 47.62] | 23.26 [11.11, 36.36] | 2.15 [0.64, 3.89] | 0.31 [0.00, 0.96] | +0.00 [-6.82, +6.82] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 0 | 0 | 0 | 0 | 35.48 [19.35, 50.00] | 25.58 [12.82, 39.02] | 2.15 [0.64, 3.89] | 0.31 [0.00, 0.96] | -2.33 [-7.84, +0.00] |
+
+| Policy | Control | Δ standard spec. | Δ standard F1 | Δ leading recall | Δ explicit alarm | Δ new positives | Δ recall drop |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | -2.77 [-5.04, -0.63] | +4.59 [-3.81, +13.59] | +0.00 [-6.82, +6.67] | +2.15 [-0.30, +4.70] | +0.62 [-1.57, +2.88] | +9.30 [+0.00, +20.00] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | -3.38 [-5.61, -1.27] | +0.87 [-7.17, +10.86] | +13.95 [+0.00, +28.26] | +6.15 [+3.35, +9.06] | +3.69 [+1.24, +6.25] | -6.98 [-20.93, +6.90] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | +14.15 [+10.12, +18.27] | +11.76 [-0.61, +23.12] | -27.91 [-42.59, -14.71] | -17.85 [-22.81, -13.12] | -5.85 [-9.97, -1.86] | +23.26 [+6.38, +40.48] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | -6.15 [-9.15, -3.33] | -6.14 [-15.18, +3.20] | +4.65 [-8.51, +18.18] | +8.00 [+4.63, +11.46] | +3.38 [+0.00, +6.75] | -2.33 [-14.89, +9.76] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | -6.77 [-9.70, -3.99] | -9.86 [-19.93, +1.43] | +18.60 [+5.56, +32.50] | +12.00 [+8.36, +15.84] | +6.46 [+3.60, +9.52] | -18.60 [-34.21, -2.63] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | +10.77 [+6.92, +14.76] | +1.04 [-8.03, +10.05] | -23.26 [-37.14, -11.11] | -12.00 [-16.26, -8.05] | -3.08 [-6.71, +0.59] | +11.63 [-4.35, +29.09] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | +0.00 [+0.00, +0.00] | +8.65 [+0.00, +18.42] | +4.65 [+0.00, +11.43] | +0.31 [+0.00, +0.96] | +0.00 [+0.00, +0.00] | +2.33 [+0.00, +8.07] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | +0.92 [+0.00, +2.10] | -15.10 [-27.77, -4.29] | -11.63 [-22.50, -2.63] | -1.85 [-3.45, -0.60] | -1.23 [-2.55, -0.30] | -4.65 [-19.05, +10.00] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | -1.54 [-3.03, -0.31] | +13.18 [+1.27, +25.91] | +6.98 [+0.00, +15.00] | +0.92 [+0.00, +2.13] | +0.00 [-0.91, +0.92] | +4.65 [+0.00, +12.07] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | +0.00 [+0.00, +0.00] | +11.35 [+2.60, +22.07] | +9.30 [+2.13, +18.42] | +0.31 [+0.00, +0.96] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | +0.92 [+0.00, +2.10] | -12.40 [-24.21, -2.19] | -6.98 [-15.63, +0.00] | -1.85 [-3.45, -0.60] | -1.23 [-2.55, -0.30] | -6.98 [-20.51, +6.67] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | -1.54 [-3.03, -0.31] | +15.88 [+3.24, +29.31] | +11.63 [+2.63, +21.62] | +0.92 [+0.00, +2.13] | +0.00 [-0.91, +0.92] | +2.33 [+0.00, +8.11] |
+
+### C2a · Operating points and paired estimates
+
+#### Derm7pt · 395 observations in 395 clusters
+
+The panel contains 117 positive and 278 other references.
+
+Sensitivities reflect tied-score groups. Brier scores use a 0–1 scale. Empty gives the number of question-only prefixes.
+
+| Policy | Empty | Distinct risks | Sens. 90 | Sens. 95 | Mean risk | Reference prevalence | Brier |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 33 | 395 | 90.60 [90.00, 92.59] | 95.73 [95.00, 97.48] | 85.16 [81.94, 88.33] | 29.62 [25.32, 34.18] | 0.5898 [0.5424, 0.6359] |
+| MedGemma SFT | 0 | 395 | 90.60 [90.00, 92.56] | 95.73 [95.00, 97.48] | 10.51 [8.02, 13.17] | 29.62 [25.32, 34.18] | 0.2121 [0.1742, 0.2510] |
+| MedGemma Outcome-GRPO | 0 | 395 | 90.60 [90.00, 92.52] | 95.73 [95.00, 97.48] | 31.27 [26.85, 35.79] | 29.62 [25.32, 34.18] | 0.2100 [0.1718, 0.2486] |
+| MedGemma Occlusion-VPMI-GRPO | 6 | 395 | 90.60 [90.00, 92.59] | 95.73 [95.00, 97.50] | 33.37 [29.21, 37.49] | 29.62 [25.32, 34.18] | 0.1922 [0.1593, 0.2271] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 0 | 394 | 90.60 [90.00, 92.52] | 95.73 [95.00, 97.48] | 31.13 [26.74, 35.64] | 29.62 [25.32, 34.18] | 0.2124 [0.1741, 0.2514] |
+| MedGemma CausalDDx-v1 | 0 | 395 | 90.60 [90.00, 92.59] | 95.73 [95.00, 97.48] | 1.52 [0.51, 2.78] | 29.62 [25.32, 34.18] | 0.2810 [0.2380, 0.3266] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 0 | 395 | 90.60 [90.00, 92.56] | 95.73 [95.00, 97.48] | 32.29 [27.97, 36.79] | 29.62 [25.32, 34.18] | 0.1919 [0.1557, 0.2286] |
+| Qwen Zero-shot | 33 | 395 | 90.60 [90.00, 92.62] | 95.73 [95.00, 97.46] | 51.74 [47.14, 56.40] | 29.62 [25.32, 34.18] | 0.2810 [0.2400, 0.3232] |
+| Qwen SFT | 0 | 395 | 90.60 [90.00, 92.52] | 95.73 [95.00, 97.52] | 35.74 [32.52, 38.96] | 29.62 [25.32, 34.18] | 0.1372 [0.1150, 0.1605] |
+| Qwen Outcome-GRPO | 0 | 395 | 90.60 [90.00, 92.59] | 95.73 [95.00, 97.48] | 29.54 [25.49, 33.66] | 29.62 [25.32, 34.18] | 0.1465 [0.1160, 0.1786] |
+| Qwen Occlusion-VPMI-GRPO | 7 | 395 | 90.60 [90.00, 92.59] | 95.73 [95.00, 97.48] | 30.32 [26.17, 34.44] | 29.62 [25.32, 34.18] | 0.1443 [0.1135, 0.1763] |
+| Qwen CausalDDx-GRPO-only (ontology) | 0 | 395 | 90.60 [90.00, 92.62] | 95.73 [95.00, 97.48] | 32.86 [28.60, 37.09] | 29.62 [25.32, 34.18] | 0.1564 [0.1249, 0.1891] |
+| Qwen CausalDDx-v1 | 0 | 395 | 90.60 [90.00, 92.55] | 95.73 [95.00, 97.52] | 22.20 [18.79, 25.81] | 29.62 [25.32, 34.18] | 0.1580 [0.1261, 0.1906] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 0 | 395 | 90.60 [90.00, 92.62] | 95.73 [95.00, 97.48] | 27.63 [23.58, 31.84] | 29.62 [25.32, 34.18] | 0.1485 [0.1164, 0.1821] |
+
+| Policy | Control | Δ AUROC | Δ AUPRC | Δ spec. 90 | Δ spec. 95 |
+| --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | -17.73 [-23.93, -11.60] | -20.97 [-29.93, -12.07] | -34.89 [-50.70, -9.38] | -27.34 [-45.07, -10.41] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | -18.37 [-23.96, -12.67] | -21.32 [-29.59, -13.10] | -36.33 [-50.36, -20.21] | -38.13 [-50.18, -18.58] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | -17.99 [-23.89, -12.14] | -20.72 [-29.32, -12.10] | -37.41 [-53.13, -19.64] | -37.41 [-51.39, -7.55] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | -0.26 [-1.98, +1.46] | +0.65 [-1.88, +3.19] | -11.15 [-20.80, +15.30] | +1.08 [-15.64, +8.28] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | -0.89 [-3.68, +1.87] | +0.31 [-3.32, +3.99] | -12.59 [-23.08, +7.36] | -9.71 [-35.45, +7.37] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | -0.52 [-2.12, +1.01] | +0.91 [-1.51, +3.38] | -13.67 [-24.73, +4.12] | -8.99 [-21.16, +2.89] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | -3.50 [-5.65, -1.46] | -3.36 [-6.09, -0.65] | -6.12 [-22.91, +2.45] | -11.87 [-30.63, +2.15] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | -4.91 [-7.41, -2.63] | -4.98 [-8.20, -1.91] | -19.06 [-32.01, -2.32] | -16.19 [-36.40, +2.11] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | -3.14 [-5.15, -1.17] | -3.31 [-6.16, -0.51] | -7.55 [-21.38, +5.78] | -9.71 [-27.14, +6.27] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | -0.56 [-1.66, +0.56] | +0.02 [-1.34, +1.42] | +1.44 [-14.55, +10.66] | -7.55 [-16.38, +3.58] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | -1.96 [-3.30, -0.72] | -1.60 [-3.56, +0.25] | -11.51 [-20.62, +0.36] | -11.87 [-21.11, +0.00] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | -0.19 [-1.55, +1.18] | +0.06 [-1.97, +2.12] | +0.00 [-13.29, +11.85] | -5.40 [-14.29, +8.52] |
+
+#### DDI · 656 observations in 656 clusters
+
+The panel contains 171 positive and 485 other references.
+
+Sensitivities reflect tied-score groups. Brier scores use a 0–1 scale. Empty gives the number of question-only prefixes.
+
+| Policy | Empty | Distinct risks | Sens. 90 | Sens. 95 | Mean risk | Reference prevalence | Brier |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 36 | 656 | 90.06 [90.00, 91.77] | 95.32 [95.00, 96.82] | 28.90 [25.69, 32.23] | 26.07 [22.71, 29.42] | 0.2807 [0.2478, 0.3133] |
+| MedGemma SFT | 0 | 656 | 90.06 [90.00, 91.76] | 95.32 [95.00, 96.77] | 35.31 [32.59, 37.92] | 26.07 [22.71, 29.42] | 0.2898 [0.2633, 0.3166] |
+| MedGemma Outcome-GRPO | 0 | 656 | 90.06 [90.00, 91.72] | 95.32 [95.00, 96.74] | 25.68 [22.55, 28.78] | 26.07 [22.71, 29.42] | 0.2946 [0.2611, 0.3274] |
+| MedGemma Occlusion-VPMI-GRPO | 26 | 656 | 90.06 [90.00, 91.77] | 95.32 [95.00, 96.75] | 28.65 [26.05, 31.35] | 26.07 [22.71, 29.42] | 0.2462 [0.2199, 0.2733] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 0 | 643 | 90.06 [90.00, 91.77] | 95.32 [95.00, 96.79] | 11.39 [9.18, 13.64] | 26.07 [22.71, 29.42] | 0.2243 [0.1937, 0.2550] |
+| MedGemma CausalDDx-v1 | 0 | 411 | 90.06 [90.00, 92.18] | 95.32 [95.00, 97.33] | 22.39 [19.39, 25.49] | 26.07 [22.71, 29.42] | 0.2444 [0.2131, 0.2770] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 0 | 655 | 90.06 [90.00, 91.76] | 95.32 [95.00, 96.79] | 13.24 [10.97, 15.57] | 26.07 [22.71, 29.42] | 0.2243 [0.1942, 0.2547] |
+| Qwen Zero-shot | 86 | 656 | 90.06 [90.00, 91.77] | 95.32 [95.00, 96.79] | 35.28 [32.21, 38.48] | 26.07 [22.71, 29.42] | 0.2878 [0.2588, 0.3177] |
+| Qwen SFT | 0 | 656 | 90.06 [90.00, 91.76] | 95.32 [95.00, 96.83] | 40.32 [37.38, 43.26] | 26.07 [22.71, 29.42] | 0.2691 [0.2423, 0.2966] |
+| Qwen Outcome-GRPO | 0 | 656 | 90.06 [90.00, 91.77] | 95.32 [95.00, 96.77] | 38.88 [35.45, 42.29] | 26.07 [22.71, 29.42] | 0.3067 [0.2755, 0.3388] |
+| Qwen Occlusion-VPMI-GRPO | 5 | 656 | 90.06 [90.00, 91.76] | 95.32 [95.00, 96.79] | 34.89 [31.57, 38.23] | 26.07 [22.71, 29.42] | 0.2985 [0.2666, 0.3312] |
+| Qwen CausalDDx-GRPO-only (ontology) | 0 | 656 | 90.06 [90.00, 91.77] | 95.32 [95.00, 96.81] | 42.12 [38.72, 45.54] | 26.07 [22.71, 29.42] | 0.3256 [0.2936, 0.3585] |
+| Qwen CausalDDx-v1 | 0 | 656 | 90.06 [90.00, 91.72] | 95.32 [95.00, 96.79] | 34.37 [31.19, 37.55] | 26.07 [22.71, 29.42] | 0.2730 [0.2437, 0.3033] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 0 | 656 | 90.06 [90.00, 91.80] | 95.32 [95.00, 96.83] | 32.72 [29.53, 36.00] | 26.07 [22.71, 29.42] | 0.2808 [0.2508, 0.3120] |
+
+| Policy | Control | Δ AUROC | Δ AUPRC | Δ spec. 90 | Δ spec. 95 |
+| --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | +5.50 [+1.51, +9.46] | +12.34 [+6.74, +17.49] | +3.51 [-7.19, +10.42] | +0.82 [-6.99, +9.89] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | +4.91 [+0.43, +9.43] | +8.37 [+2.41, +14.13] | +6.60 [-11.82, +14.68] | +4.74 [-3.94, +12.83] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | +1.45 [-1.15, +4.12] | +2.72 [-1.22, +6.53] | +2.89 [-6.73, +8.45] | -2.68 [-8.15, +5.60] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | +3.14 [-0.09, +6.31] | +7.85 [+2.85, +12.54] | +1.24 [-6.35, +6.68] | +2.27 [-4.51, +8.40] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | +2.55 [-1.32, +6.47] | +3.88 [-1.44, +9.08] | +4.33 [-12.79, +12.01] | +6.19 [-2.35, +11.49] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | -0.91 [-2.94, +1.13] | -1.77 [-5.20, +1.68] | +0.62 [-6.49, +5.19] | -1.24 [-5.35, +2.36] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | -0.43 [-1.61, +0.72] | +0.69 [-1.85, +3.49] | -2.47 [-9.00, +3.86] | -3.30 [-11.16, +3.07] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | +0.91 [-0.72, +2.63] | +0.43 [-3.12, +3.63] | +1.44 [-6.46, +8.47] | -5.77 [-11.67, +4.30] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | +0.70 [-0.04, +1.44] | +1.42 [-0.56, +2.97] | -1.86 [-6.61, +3.87] | -0.62 [-3.68, +4.29] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | +0.09 [-0.99, +1.15] | +1.57 [-0.74, +3.86] | +3.92 [-6.98, +6.61] | -2.06 [-9.45, +2.92] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | +1.43 [-0.20, +3.11] | +1.31 [-2.08, +4.01] | +7.84 [-6.85, +12.02] | -4.54 [-10.75, +4.68] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | +1.21 [+0.60, +1.82] | +2.30 [+0.47, +3.60] | +4.54 [-4.79, +6.09] | +0.62 [-3.93, +6.45] |
+
+#### DDI V–VI · 207 observations in 207 clusters
+
+The panel contains 48 positive and 159 other references.
+
+Sensitivities reflect tied-score groups. Brier scores use a 0–1 scale. Empty gives the number of question-only prefixes.
+
+| Policy | Empty | Distinct risks | Sens. 90 | Sens. 95 | Mean risk | Reference prevalence | Brier |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 8 | 207 | 91.67 [90.00, 96.08] | 95.83 [95.00, 100.00] | 28.56 [22.85, 34.53] | 23.19 [17.39, 28.99] | 0.3177 [0.2562, 0.3791] |
+| MedGemma SFT | 0 | 207 | 91.67 [90.00, 96.00] | 95.83 [95.00, 100.00] | 36.90 [32.21, 41.66] | 23.19 [17.39, 28.99] | 0.2964 [0.2489, 0.3454] |
+| MedGemma Outcome-GRPO | 0 | 207 | 91.67 [90.00, 96.30] | 95.83 [95.00, 100.00] | 27.70 [22.19, 33.42] | 23.19 [17.39, 28.99] | 0.3000 [0.2422, 0.3598] |
+| MedGemma Occlusion-VPMI-GRPO | 8 | 207 | 91.67 [90.00, 96.15] | 95.83 [95.08, 100.00] | 29.62 [24.81, 34.58] | 23.19 [17.39, 28.99] | 0.2726 [0.2238, 0.3239] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 0 | 205 | 91.67 [90.00, 96.15] | 95.83 [95.00, 100.00] | 9.59 [6.05, 13.42] | 23.19 [17.39, 28.99] | 0.2176 [0.1647, 0.2724] |
+| MedGemma CausalDDx-v1 | 0 | 173 | 91.67 [90.00, 95.92] | 95.83 [95.00, 100.00] | 18.66 [13.63, 23.98] | 23.19 [17.39, 28.99] | 0.2250 [0.1700, 0.2823] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 0 | 207 | 91.67 [90.00, 96.15] | 95.83 [95.00, 100.00] | 11.45 [7.72, 15.36] | 23.19 [17.39, 28.99] | 0.2055 [0.1548, 0.2592] |
+| Qwen Zero-shot | 32 | 207 | 91.67 [90.00, 96.15] | 95.83 [95.08, 100.00] | 31.13 [25.74, 36.57] | 23.19 [17.39, 28.99] | 0.2903 [0.2376, 0.3445] |
+| Qwen SFT | 0 | 207 | 91.67 [90.00, 96.08] | 95.83 [95.08, 100.00] | 34.76 [29.95, 39.68] | 23.19 [17.39, 28.99] | 0.2811 [0.2323, 0.3310] |
+| Qwen Outcome-GRPO | 0 | 207 | 91.67 [90.00, 96.00] | 95.83 [95.08, 100.00] | 31.95 [26.39, 37.57] | 23.19 [17.39, 28.99] | 0.3189 [0.2618, 0.3770] |
+| Qwen Occlusion-VPMI-GRPO | 2 | 207 | 91.67 [90.00, 96.00] | 95.83 [95.08, 100.00] | 27.98 [22.65, 33.50] | 23.19 [17.39, 28.99] | 0.3142 [0.2565, 0.3737] |
+| Qwen CausalDDx-GRPO-only (ontology) | 0 | 207 | 91.67 [90.00, 96.08] | 95.83 [95.08, 100.00] | 37.08 [31.22, 43.11] | 23.19 [17.39, 28.99] | 0.3562 [0.2980, 0.4161] |
+| Qwen CausalDDx-v1 | 0 | 207 | 91.67 [90.00, 96.23] | 95.83 [95.08, 100.00] | 29.53 [24.23, 35.03] | 23.19 [17.39, 28.99] | 0.2999 [0.2445, 0.3559] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 0 | 207 | 91.67 [90.00, 96.15] | 95.83 [95.08, 100.00] | 27.49 [22.16, 32.99] | 23.19 [17.39, 28.99] | 0.3071 [0.2497, 0.3656] |
+
+| Policy | Control | Δ AUROC | Δ AUPRC | Δ spec. 90 | Δ spec. 95 |
+| --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | +7.91 [+0.84, +14.80] | +16.66 [+5.84, +26.60] | -1.26 [-16.67, +25.31] | +7.55 [-13.04, +18.01] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | +11.56 [+3.53, +19.67] | +14.27 [+2.93, +24.72] | -3.14 [-17.54, +28.22] | +2.52 [-15.89, +16.88] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | +2.98 [-2.02, +8.50] | +3.58 [-3.20, +11.48] | +5.03 [-12.99, +30.62] | +5.03 [-11.81, +16.07] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | +5.63 [+0.06, +11.01] | +11.40 [+3.05, +19.65] | +2.52 [-14.11, +16.56] | +6.92 [-8.54, +11.19] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | +9.29 [+2.41, +16.37] | +9.01 [-1.35, +18.66] | +0.63 [-13.91, +18.75] | +1.89 [-12.08, +15.19] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | +0.71 [-3.18, +5.32] | -1.68 [-7.08, +4.58] | +8.81 [-7.93, +19.26] | +4.40 [-6.45, +17.26] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | -1.15 [-4.31, +1.89] | +4.25 [-0.57, +9.86] | -7.55 [-21.19, +7.50] | -5.66 [-15.17, +2.52] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | +0.60 [-2.82, +3.95] | +2.68 [-2.75, +9.34] | -10.69 [-20.26, +5.88] | -1.26 [-17.50, +7.59] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | +0.26 [-1.36, +1.78] | +3.20 [+0.38, +6.89] | +0.00 [-10.37, +6.83] | -1.26 [-4.49, +4.00] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | -0.71 [-3.53, +2.14] | +2.75 [-1.10, +7.58] | -5.03 [-20.36, +6.37] | -3.14 [-13.04, +4.29] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | +1.05 [-2.25, +4.31] | +1.19 [-4.05, +7.47] | -8.18 [-19.62, +10.19] | +1.26 [-16.36, +10.26] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | +0.71 [-0.78, +2.15] | +1.71 [+0.01, +3.83] | +2.52 [-4.94, +4.97] | +1.26 [-2.65, +5.70] |
+
+#### Fitzpatrick17k · 3,000 observations in 3,000 clusters
+
+The panel contains 1,500 positive and 1,500 other references.
+
+Sensitivities reflect tied-score groups. Brier scores use a 0–1 scale. Empty gives the number of question-only prefixes.
+
+| Policy | Empty | Distinct risks | Sens. 90 | Sens. 95 | Mean risk | Reference prevalence | Brier |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 43 | 3000 | 90.00 [90.00, 90.19] | 95.00 [95.00, 95.20] | 48.77 [46.99, 50.53] | 50.00 [48.23, 51.80] | 0.2698 [0.2548, 0.2854] |
+| MedGemma SFT | 0 | 2999 | 90.00 [90.00, 90.20] | 95.00 [95.00, 95.20] | 32.74 [31.49, 33.99] | 50.00 [48.23, 51.80] | 0.2675 [0.2551, 0.2805] |
+| MedGemma Outcome-GRPO | 0 | 2950 | 90.00 [90.00, 90.20] | 95.00 [95.00, 95.20] | 29.73 [28.19, 31.26] | 50.00 [48.23, 51.80] | 0.3003 [0.2848, 0.3162] |
+| MedGemma Occlusion-VPMI-GRPO | 107 | 3000 | 90.00 [90.00, 90.19] | 95.00 [95.00, 95.20] | 30.35 [28.95, 31.76] | 50.00 [48.23, 51.80] | 0.2733 [0.2597, 0.2874] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 0 | 2757 | 90.00 [90.00, 90.20] | 95.00 [95.00, 95.21] | 20.53 [19.21, 21.89] | 50.00 [48.23, 51.80] | 0.3409 [0.3247, 0.3574] |
+| MedGemma CausalDDx-v1 | 0 | 1612 | 90.13 [90.01, 90.75] | 95.00 [95.01, 95.62] | 33.81 [32.17, 35.42] | 50.00 [48.23, 51.80] | 0.3318 [0.3155, 0.3483] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 0 | 2965 | 90.00 [90.00, 90.19] | 95.00 [95.00, 95.25] | 20.12 [18.82, 21.43] | 50.00 [48.23, 51.80] | 0.3438 [0.3279, 0.3600] |
+| Qwen Zero-shot | 206 | 3000 | 90.00 [90.00, 90.20] | 95.00 [95.00, 95.20] | 35.88 [34.31, 37.42] | 50.00 [48.23, 51.80] | 0.2365 [0.2224, 0.2502] |
+| Qwen SFT | 0 | 3000 | 90.00 [90.00, 90.19] | 95.00 [95.00, 95.20] | 38.67 [37.20, 40.16] | 50.00 [48.23, 51.80] | 0.2166 [0.2043, 0.2289] |
+| Qwen Outcome-GRPO | 0 | 3000 | 90.00 [90.00, 90.19] | 95.00 [95.00, 95.20] | 38.36 [36.69, 40.02] | 50.00 [48.23, 51.80] | 0.2366 [0.2222, 0.2510] |
+| Qwen Occlusion-VPMI-GRPO | 58 | 3000 | 90.00 [90.00, 90.20] | 95.00 [95.00, 95.20] | 36.55 [34.91, 38.19] | 50.00 [48.23, 51.80] | 0.2441 [0.2295, 0.2587] |
+| Qwen CausalDDx-GRPO-only (ontology) | 0 | 3000 | 90.00 [90.00, 90.19] | 95.00 [95.00, 95.20] | 42.43 [40.76, 44.11] | 50.00 [48.23, 51.80] | 0.2243 [0.2105, 0.2378] |
+| Qwen CausalDDx-v1 | 0 | 3000 | 90.00 [90.00, 90.20] | 95.00 [95.00, 95.20] | 36.54 [34.96, 38.15] | 50.00 [48.23, 51.80] | 0.2341 [0.2203, 0.2480] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 0 | 3000 | 90.00 [90.00, 90.19] | 95.00 [95.00, 95.20] | 36.32 [34.69, 37.98] | 50.00 [48.23, 51.80] | 0.2410 [0.2268, 0.2553] |
+
+| Policy | Control | Δ AUROC | Δ AUPRC | Δ spec. 90 | Δ spec. 95 |
+| --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | -4.75 [-6.23, -3.21] | -3.94 [-5.77, -2.06] | -7.40 [-10.91, -2.90] | -1.47 [-5.28, +2.29] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | -5.57 [-7.23, -3.90] | -4.55 [-6.41, -2.70] | -8.87 [-12.97, -4.11] | -2.07 [-7.61, +0.91] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | -5.84 [-6.75, -4.96] | -4.98 [-5.99, -3.98] | -9.80 [-13.38, -6.26] | -7.27 [-10.56, -4.38] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | -0.41 [-1.46, +0.63] | -0.68 [-1.94, +0.58] | +0.47 [-3.34, +3.80] | +3.20 [-0.13, +6.90] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | -1.23 [-2.45, -0.01] | -1.30 [-2.73, +0.19] | -1.00 [-5.50, +2.64] | +2.60 [-2.38, +5.42] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | -1.51 [-2.08, -0.94] | -1.72 [-2.59, -0.87] | -1.93 [-5.54, +0.39] | -2.60 [-5.49, +0.26] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | -0.12 [-0.57, +0.30] | -0.67 [-1.25, -0.10] | +1.47 [-1.68, +4.74] | +2.60 [-0.67, +7.00] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | +0.66 [+0.11, +1.19] | +0.32 [-0.38, +1.03] | +2.73 [-0.69, +6.19] | +3.13 [-2.39, +8.32] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | -0.34 [-0.60, -0.08] | -0.59 [-0.98, -0.20] | -0.67 [-2.86, +2.16] | -0.33 [-1.95, +3.87] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | -0.35 [-0.75, +0.03] | -0.35 [-0.88, +0.19] | -0.27 [-3.34, +2.13] | -1.93 [-4.40, +2.44] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | +0.43 [-0.07, +0.92] | +0.65 [-0.02, +1.33] | +1.00 [-2.53, +3.15] | -1.40 [-6.33, +3.75] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | -0.57 [-0.77, -0.37] | -0.26 [-0.52, +0.00] | -2.40 [-4.50, -0.75] | -4.87 [-5.99, -0.66] |
+
+#### Derm7pt with a mapped reference · 355 observations in 355 clusters
+
+The panel contains 117 positive and 238 other references.
+
+The mapped analysis retains the original five-option probability denominator.
+
+| Policy | AUROC | AUPRC | Spec. 90 | Spec. 95 |
+| --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 62.03 [55.60, 68.29] | 51.65 [42.80, 60.39] | 18.91 [11.02, 26.10] | 12.61 [6.32, 20.41] |
+| MedGemma SFT | 85.67 [81.50, 89.52] | 74.42 [65.88, 81.87] | 61.34 [52.23, 70.33] | 51.68 [29.76, 63.86] |
+| MedGemma Outcome-GRPO | 82.28 [77.41, 86.65] | 70.98 [62.37, 78.80] | 53.36 [31.67, 68.65] | 30.67 [17.62, 55.41] |
+| MedGemma Occlusion-VPMI-GRPO | 83.66 [79.16, 87.61] | 72.23 [63.80, 79.71] | 56.72 [44.49, 68.72] | 44.96 [32.46, 59.02] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 82.46 [77.72, 86.73] | 70.54 [61.99, 78.35] | 57.14 [40.95, 70.09] | 42.44 [12.08, 59.66] |
+| MedGemma CausalDDx-v1 | 65.65 [59.54, 71.68] | 52.07 [43.55, 61.02] | 20.59 [9.76, 35.25] | 7.14 [0.42, 21.90] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 82.05 [76.97, 86.59] | 71.71 [63.21, 79.19] | 41.60 [29.80, 65.96] | 31.51 [7.76, 46.22] |
+| Qwen Zero-shot | 79.12 [73.96, 83.91] | 64.49 [55.49, 73.39] | 56.30 [33.33, 67.22] | 10.92 [4.56, 57.83] |
+| Qwen SFT | 85.32 [80.70, 89.52] | 79.05 [71.92, 85.15] | 52.10 [37.55, 69.41] | 38.24 [13.93, 52.75] |
+| Qwen Outcome-GRPO | 86.69 [82.42, 90.59] | 79.52 [72.36, 85.69] | 52.52 [43.44, 73.90] | 42.86 [31.00, 58.62] |
+| Qwen Occlusion-VPMI-GRPO | 88.18 [84.12, 91.79] | 81.12 [74.12, 87.12] | 66.39 [46.61, 79.15] | 46.64 [34.94, 67.80] |
+| Qwen CausalDDx-GRPO-only (ontology) | 86.04 [81.55, 90.15] | 79.08 [71.84, 85.32] | 54.20 [37.96, 71.15] | 39.50 [27.39, 57.14] |
+| Qwen CausalDDx-v1 | 82.82 [77.87, 87.33] | 76.01 [68.58, 82.42] | 46.64 [30.52, 67.80] | 28.99 [8.90, 47.88] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 86.39 [81.91, 90.43] | 79.82 [72.73, 85.93] | 55.88 [35.43, 72.50] | 35.71 [25.45, 57.71] |
+
+Sensitivities reflect tied-score groups. Brier scores use a 0–1 scale. Empty gives the number of question-only prefixes.
+
+| Policy | Empty | Distinct risks | Sens. 90 | Sens. 95 | Mean risk | Reference prevalence | Brier |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 30 | 355 | 90.60 [90.00, 92.59] | 95.73 [95.00, 97.48] | 85.50 [82.14, 88.75] | 32.96 [28.17, 38.03] | 0.5650 [0.5168, 0.6141] |
+| MedGemma SFT | 0 | 355 | 90.60 [90.00, 92.62] | 95.73 [95.00, 97.48] | 11.47 [8.70, 14.42] | 32.96 [28.17, 38.03] | 0.2343 [0.1935, 0.2774] |
+| MedGemma Outcome-GRPO | 0 | 355 | 90.60 [90.00, 92.59] | 95.73 [95.00, 97.48] | 33.77 [29.08, 38.63] | 32.96 [28.17, 38.03] | 0.2252 [0.1846, 0.2687] |
+| MedGemma Occlusion-VPMI-GRPO | 6 | 355 | 90.60 [90.00, 92.59] | 95.73 [95.00, 97.48] | 35.21 [30.85, 39.77] | 32.96 [28.17, 38.03] | 0.1998 [0.1643, 0.2371] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 0 | 354 | 90.60 [90.00, 92.59] | 95.73 [95.00, 97.48] | 34.00 [29.30, 38.93] | 32.96 [28.17, 38.03] | 0.2306 [0.1892, 0.2741] |
+| MedGemma CausalDDx-v1 | 0 | 355 | 90.60 [90.00, 92.59] | 95.73 [95.00, 97.48] | 1.69 [0.56, 3.10] | 32.96 [28.17, 38.03] | 0.3127 [0.2648, 0.3606] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 0 | 355 | 90.60 [90.00, 92.59] | 95.73 [95.00, 97.46] | 34.71 [30.07, 39.57] | 32.96 [28.17, 38.03] | 0.2023 [0.1637, 0.2430] |
+| Qwen Zero-shot | 27 | 355 | 90.60 [90.00, 92.52] | 95.73 [95.00, 97.48] | 53.76 [48.78, 58.71] | 32.96 [28.17, 38.03] | 0.2805 [0.2370, 0.3268] |
+| Qwen SFT | 0 | 355 | 90.60 [90.00, 92.66] | 95.73 [95.00, 97.48] | 37.60 [34.07, 41.14] | 32.96 [28.17, 38.03] | 0.1439 [0.1196, 0.1700] |
+| Qwen Outcome-GRPO | 0 | 355 | 90.60 [90.00, 92.52] | 95.73 [95.00, 97.48] | 31.53 [27.24, 35.99] | 32.96 [28.17, 38.03] | 0.1522 [0.1193, 0.1873] |
+| Qwen Occlusion-VPMI-GRPO | 7 | 355 | 90.60 [90.00, 92.59] | 95.73 [95.00, 97.48] | 32.32 [27.93, 36.80] | 32.96 [28.17, 38.03] | 0.1493 [0.1166, 0.1843] |
+| Qwen CausalDDx-GRPO-only (ontology) | 0 | 355 | 90.60 [90.00, 92.59] | 95.73 [95.00, 97.48] | 35.35 [30.90, 39.92] | 32.96 [28.17, 38.03] | 0.1648 [0.1307, 0.2009] |
+| Qwen CausalDDx-v1 | 0 | 355 | 90.60 [90.00, 92.47] | 95.73 [95.00, 97.48] | 24.22 [20.44, 28.12] | 32.96 [28.17, 38.03] | 0.1737 [0.1396, 0.2107] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 0 | 355 | 90.60 [90.00, 92.59] | 95.73 [95.00, 97.50] | 29.58 [25.18, 34.05] | 32.96 [28.17, 38.03] | 0.1554 [0.1209, 0.1924] |
+
+| Policy | Control | Δ AUROC | Δ AUPRC | Δ spec. 90 | Δ spec. 95 |
+| --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | -16.63 [-22.85, -10.25] | -18.91 [-27.39, -10.17] | -32.77 [-49.38, -5.51] | -23.53 [-42.92, -6.87] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | -18.02 [-23.77, -12.13] | -20.16 [-27.98, -12.08] | -36.13 [-50.85, -20.00] | -37.82 [-50.60, -18.03] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | -16.82 [-22.69, -10.78] | -18.47 [-26.86, -9.98] | -36.55 [-52.42, -17.65] | -35.29 [-49.79, -4.70] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | -0.22 [-2.12, +1.66] | +0.73 [-1.77, +3.24] | -11.76 [-22.27, +17.72] | +0.84 [-16.74, +9.36] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | -1.61 [-4.51, +1.21] | -0.51 [-4.09, +3.01] | -15.13 [-26.58, +5.69] | -13.45 [-37.60, +4.60] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | -0.41 [-2.18, +1.22] | +1.17 [-1.20, +3.59] | -15.55 [-27.31, +3.91] | -10.92 [-23.91, +2.12] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | -3.87 [-6.16, -1.73] | -3.51 [-6.36, -0.76] | -5.88 [-24.10, +2.58] | -13.87 [-34.09, +1.25] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | -5.36 [-8.10, -2.95] | -5.11 [-8.38, -1.99] | -19.75 [-33.90, -2.53] | -17.65 [-38.96, +1.79] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | -3.22 [-5.45, -1.16] | -3.07 [-5.86, -0.29] | -7.56 [-22.13, +7.11] | -10.50 [-28.92, +6.36] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | -0.31 [-1.45, +0.85] | +0.29 [-1.04, +1.65] | +3.36 [-13.30, +12.60] | -7.14 [-15.65, +5.56] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | -1.80 [-3.16, -0.54] | -1.30 [-3.15, +0.48] | -10.50 [-20.25, +1.32] | -10.92 [-20.85, +0.87] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | +0.35 [-0.99, +1.79] | +0.73 [-1.14, +2.66] | +1.68 [-11.86, +13.81] | -3.78 [-13.17, +10.32] |
+
+#### Derm7pt melanoma alone versus all other options · 395 observations in 395 clusters
+
+The panel contains 101 positive and 294 other references.
+
+Melanoma alone is the positive class in this sensitivity analysis.
+
+| Policy | AUROC | AUPRC | Spec. 90 | Spec. 95 |
+| --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 53.06 [46.04, 60.00] | 34.49 [26.69, 43.74] | 4.08 [1.02, 13.20] | 1.70 [0.34, 5.21] |
+| MedGemma SFT | 84.56 [80.13, 88.65] | 67.10 [57.90, 76.07] | 57.14 [36.30, 73.38] | 36.73 [29.73, 58.33] |
+| MedGemma Outcome-GRPO | 83.28 [78.68, 87.68] | 65.34 [56.01, 74.57] | 61.56 [41.66, 69.47] | 41.84 [7.02, 63.12] |
+| MedGemma Occlusion-VPMI-GRPO | 82.40 [77.86, 86.74] | 65.04 [55.96, 73.87] | 56.12 [38.36, 66.00] | 38.78 [28.47, 55.78] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 84.07 [79.73, 88.20] | 66.02 [56.83, 74.92] | 62.24 [51.75, 71.13] | 55.10 [14.43, 64.01] |
+| MedGemma CausalDDx-v1 | 63.69 [57.21, 70.05] | 42.32 [33.82, 51.71] | 15.65 [6.56, 31.14] | 6.80 [0.00, 18.00] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 83.09 [78.39, 87.49] | 65.64 [56.39, 74.45] | 59.52 [37.97, 67.61] | 38.44 [11.03, 60.27] |
+| Qwen Zero-shot | 77.30 [71.38, 82.89] | 58.52 [48.69, 68.89] | 35.37 [10.92, 51.39] | 11.90 [6.93, 37.33] |
+| Qwen SFT | 85.18 [80.54, 89.50] | 74.50 [66.67, 81.69] | 53.06 [36.96, 68.60] | 40.82 [13.67, 54.97] |
+| Qwen Outcome-GRPO | 85.94 [81.37, 90.13] | 74.07 [65.78, 81.58] | 54.42 [41.44, 71.62] | 43.54 [8.42, 58.94] |
+| Qwen Occlusion-VPMI-GRPO | 87.77 [83.58, 91.59] | 76.02 [68.09, 83.28] | 71.43 [44.63, 78.47] | 46.60 [14.48, 71.58] |
+| Qwen CausalDDx-GRPO-only (ontology) | 86.12 [81.49, 90.33] | 74.31 [65.96, 82.02] | 58.84 [35.31, 71.80] | 36.05 [8.45, 60.07] |
+| Qwen CausalDDx-v1 | 84.74 [80.06, 89.06] | 73.14 [64.90, 80.58] | 49.32 [35.92, 69.26] | 36.73 [24.91, 53.60] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 85.55 [80.88, 89.89] | 73.32 [64.76, 81.35] | 52.72 [34.98, 70.29] | 36.73 [10.78, 55.36] |
+
+Sensitivities reflect tied-score groups. Brier scores use a 0–1 scale. Empty gives the number of question-only prefixes.
+
+| Policy | Empty | Distinct risks | Sens. 90 | Sens. 95 | Mean risk | Reference prevalence | Brier |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 33 | 395 | 90.10 [90.00, 92.93] | 95.05 [95.00, 97.98] | 8.01 [5.82, 10.37] | 25.57 [21.51, 30.13] | 0.2435 [0.2052, 0.2847] |
+| MedGemma SFT | 0 | 395 | 90.10 [90.00, 92.93] | 95.05 [95.00, 97.98] | 9.38 [7.10, 11.76] | 25.57 [21.51, 30.13] | 0.1859 [0.1509, 0.2229] |
+| MedGemma Outcome-GRPO | 0 | 395 | 90.10 [90.00, 92.94] | 95.05 [95.00, 97.98] | 29.46 [25.15, 33.87] | 25.57 [21.51, 30.13] | 0.2071 [0.1692, 0.2458] |
+| MedGemma Occlusion-VPMI-GRPO | 6 | 395 | 90.10 [90.00, 92.98] | 95.05 [95.00, 97.98] | 28.51 [24.73, 32.49] | 25.57 [21.51, 30.13] | 0.1868 [0.1537, 0.2209] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 0 | 395 | 90.10 [90.00, 93.02] | 95.05 [95.00, 97.98] | 30.04 [25.77, 34.54] | 25.57 [21.51, 30.13] | 0.2124 [0.1740, 0.2523] |
+| MedGemma CausalDDx-v1 | 0 | 363 | 90.10 [90.00, 93.00] | 95.05 [95.00, 98.00] | 1.52 [0.51, 2.78] | 25.57 [21.51, 30.13] | 0.2405 [0.2000, 0.2835] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 0 | 395 | 90.10 [90.00, 92.93] | 95.05 [95.00, 97.96] | 30.26 [26.00, 34.71] | 25.57 [21.51, 30.13] | 0.2029 [0.1655, 0.2410] |
+| Qwen Zero-shot | 33 | 395 | 90.10 [90.00, 93.00] | 95.05 [95.00, 97.98] | 42.28 [37.76, 46.89] | 25.57 [21.51, 30.13] | 0.2807 [0.2383, 0.3236] |
+| Qwen SFT | 0 | 395 | 90.10 [90.00, 92.93] | 95.05 [95.00, 97.98] | 33.00 [29.96, 36.10] | 25.57 [21.51, 30.13] | 0.1325 [0.1112, 0.1544] |
+| Qwen Outcome-GRPO | 0 | 395 | 90.10 [90.00, 92.93] | 95.05 [95.00, 98.00] | 25.46 [21.67, 29.31] | 25.57 [21.51, 30.13] | 0.1421 [0.1124, 0.1731] |
+| Qwen Occlusion-VPMI-GRPO | 7 | 395 | 90.10 [90.00, 93.00] | 95.05 [95.00, 97.98] | 26.80 [22.89, 30.80] | 25.57 [21.51, 30.13] | 0.1408 [0.1111, 0.1712] |
+| Qwen CausalDDx-GRPO-only (ontology) | 0 | 395 | 90.10 [90.00, 92.94] | 95.05 [95.00, 98.00] | 28.79 [24.77, 32.80] | 25.57 [21.51, 30.13] | 0.1463 [0.1163, 0.1777] |
+| Qwen CausalDDx-v1 | 0 | 395 | 90.10 [90.00, 92.93] | 95.05 [95.00, 97.98] | 21.60 [18.23, 25.12] | 25.57 [21.51, 30.13] | 0.1417 [0.1124, 0.1729] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 0 | 395 | 90.10 [90.00, 93.04] | 95.05 [95.00, 97.98] | 25.01 [21.11, 29.04] | 25.57 [21.51, 30.13] | 0.1476 [0.1163, 0.1808] |
+
+| Policy | Control | Δ AUROC | Δ AUPRC | Δ spec. 90 | Δ spec. 95 |
+| --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | -19.59 [-25.86, -13.52] | -23.02 [-32.66, -13.10] | -45.92 [-54.36, -25.69] | -35.03 [-54.96, -2.33] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | -18.71 [-24.58, -12.94] | -22.72 [-31.58, -13.33] | -40.48 [-49.17, -20.28] | -31.97 [-46.50, -18.81] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | -20.38 [-26.24, -14.63] | -23.70 [-32.66, -14.51] | -46.60 [-55.67, -29.79] | -48.30 [-56.03, -13.76] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | -0.19 [-2.00, +1.57] | +0.30 [-3.28, +3.69] | -2.04 [-18.79, +7.57] | -3.40 [-21.14, +15.18] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | +0.69 [-2.05, +3.39] | +0.59 [-3.10, +4.41] | +3.40 [-12.89, +17.71] | -0.34 [-27.50, +19.02] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | -0.98 [-2.69, +0.57] | -0.38 [-2.79, +2.03] | -2.72 [-20.60, +4.36] | -16.67 [-31.35, +3.69] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | -1.20 [-3.10, +0.63] | -0.92 [-3.93, +2.01] | -5.10 [-18.98, +8.83] | -6.80 [-20.46, +17.69] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | -3.03 [-5.33, -0.94] | -2.88 [-6.60, +0.86] | -22.11 [-28.96, +6.12] | -9.86 [-25.34, +12.91] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | -1.38 [-3.47, +0.64] | -1.17 [-4.93, +2.75] | -9.52 [-18.92, +11.11] | +0.68 [-21.14, +18.39] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | -0.39 [-1.65, +0.85] | -0.75 [-2.63, +1.13] | -1.70 [-15.67, +7.02] | -6.80 [-16.05, +4.86] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | -2.23 [-3.65, -0.87] | -2.71 [-5.15, -0.26] | -18.71 [-23.39, +1.75] | -9.86 [-20.33, +2.41] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | -0.57 [-2.07, +0.96] | -0.99 [-3.69, +1.76] | -6.12 [-15.81, +9.24] | +0.68 [-16.27, +10.99] |
+
+### Negative evidence and eligibility
+
+#### Absent major criteria · all · N = 241
+
+| Policy | Exact diagnosis | Called benign | Called malignant | Unresolved |
+| --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 15.77 [11.20, 20.33] | 12.03 [8.30, 16.18] | 85.48 [80.91, 89.63] | 2.49 [0.83, 4.56] |
+| MedGemma SFT | 75.52 [70.12, 80.91] | 82.16 [77.18, 87.14] | 12.03 [7.88, 16.18] | 5.81 [2.90, 8.71] |
+| MedGemma Outcome-GRPO | 78.01 [72.61, 82.99] | 76.76 [71.37, 81.74] | 14.52 [10.37, 19.09] | 8.71 [5.39, 12.45] |
+| MedGemma Occlusion-VPMI-GRPO | 77.59 [72.20, 82.57] | 73.44 [67.63, 78.84] | 16.18 [11.62, 20.75] | 10.37 [6.64, 14.52] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 78.42 [73.03, 83.40] | 74.27 [68.88, 79.67] | 14.11 [9.96, 18.67] | 11.62 [7.88, 15.77] |
+| MedGemma CausalDDx-v1 | 75.10 [69.71, 80.50] | 60.58 [54.36, 66.80] | 18.67 [13.69, 23.65] | 20.75 [15.77, 26.14] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 76.35 [70.95, 81.33] | 69.71 [63.90, 75.52] | 18.26 [13.28, 23.24] | 12.03 [7.88, 16.18] |
+| Qwen Zero-shot | 48.55 [42.32, 54.77] | 51.45 [45.23, 57.68] | 36.10 [30.29, 42.32] | 12.45 [8.30, 17.01] |
+| Qwen SFT | 77.18 [71.78, 82.57] | 82.99 [78.42, 87.55] | 12.45 [8.30, 16.60] | 4.56 [2.07, 7.47] |
+| Qwen Outcome-GRPO | 80.50 [75.52, 85.48] | 74.27 [68.88, 79.67] | 13.69 [9.54, 18.26] | 12.03 [8.30, 16.18] |
+| Qwen Occlusion-VPMI-GRPO | 80.50 [75.52, 85.48] | 73.86 [68.05, 79.25] | 15.35 [10.79, 19.92] | 10.79 [7.05, 14.94] |
+| Qwen CausalDDx-GRPO-only (ontology) | 81.33 [76.35, 85.89] | 68.05 [62.24, 73.86] | 15.77 [11.20, 20.33] | 16.18 [11.62, 21.16] |
+| Qwen CausalDDx-v1 | 77.59 [72.20, 82.99] | 66.80 [60.58, 72.61] | 18.67 [13.69, 23.65] | 14.52 [10.37, 19.09] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 80.50 [75.52, 85.48] | 73.86 [68.05, 79.25] | 12.03 [7.88, 16.18] | 14.11 [9.96, 18.67] |
+
+| Policy | Control | Δ exact | Δ benign call | Δ malignant call | Δ unresolved |
+| --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | -2.90 [-7.88, +2.07] | -16.18 [-21.16, -11.20] | +4.15 [+1.24, +7.05] | +12.03 [+7.88, +16.60] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | -2.49 [-7.05, +2.07] | -12.86 [-17.43, -8.30] | +2.49 [+0.41, +4.98] | +10.37 [+6.22, +14.52] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | -3.32 [-7.88, +1.24] | -13.69 [-18.26, -9.54] | +4.56 [+1.66, +7.47] | +9.13 [+4.98, +13.69] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | -1.66 [-5.39, +2.07] | -7.05 [-10.79, -3.73] | +3.73 [+0.83, +6.64] | +3.32 [+0.41, +6.22] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | -1.24 [-4.98, +2.49] | -3.73 [-7.05, -0.41] | +2.07 [+0.00, +4.15] | +1.66 [-1.24, +4.56] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | -2.07 [-5.39, +0.83] | -4.56 [-7.47, -1.66] | +4.15 [+1.66, +6.64] | +0.41 [-2.49, +3.32] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | -2.90 [-7.47, +1.66] | -7.47 [-11.62, -3.32] | +4.98 [+2.07, +8.30] | +2.49 [-0.83, +5.81] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | -2.90 [-7.05, +1.24] | -7.05 [-10.79, -3.73] | +3.32 [+0.41, +6.64] | +3.73 [+0.83, +6.64] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | -3.73 [-7.88, +0.41] | -1.24 [-4.56, +2.49] | +2.90 [+0.00, +6.22] | -1.66 [-4.98, +1.66] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | +0.00 [-2.49, +2.49] | -0.41 [-2.90, +2.07] | -1.66 [-3.73, +0.00] | +2.07 [-0.41, +4.98] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | +0.00 [-3.32, +3.32] | +0.00 [-2.90, +2.90] | -3.32 [-5.81, -0.83] | +3.32 [+0.83, +6.22] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | -0.83 [-4.15, +2.49] | +5.81 [+2.90, +9.13] | -3.73 [-6.22, -1.66] | -2.07 [-4.56, +0.00] |
+
+#### Absent major criteria · benign · N = 182
+
+| Policy | Exact diagnosis | Called benign | Called malignant | Unresolved |
+| --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 13.19 [8.24, 18.13] | 13.19 [8.24, 18.13] | 84.62 [79.12, 89.56] | 2.20 [0.55, 4.40] |
+| MedGemma SFT | 89.01 [84.07, 93.41] | 93.41 [89.56, 96.70] | 4.95 [2.20, 8.24] | 1.65 [0.00, 3.85] |
+| MedGemma Outcome-GRPO | 87.36 [82.42, 91.76] | 90.11 [85.71, 93.96] | 7.69 [3.85, 12.09] | 2.20 [0.55, 4.40] |
+| MedGemma Occlusion-VPMI-GRPO | 85.16 [79.67, 90.11] | 89.01 [84.07, 93.41] | 7.14 [3.85, 10.99] | 3.85 [1.10, 7.14] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 86.26 [81.32, 91.21] | 89.01 [84.07, 93.41] | 7.14 [3.85, 10.99] | 3.85 [1.10, 6.59] |
+| MedGemma CausalDDx-v1 | 75.82 [69.23, 81.87] | 77.47 [71.43, 83.52] | 10.44 [6.04, 15.38] | 12.09 [7.69, 17.03] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 82.97 [77.47, 88.46] | 85.71 [80.77, 90.66] | 9.34 [5.49, 13.74] | 4.95 [2.20, 8.24] |
+| Qwen Zero-shot | 52.75 [45.60, 59.89] | 59.34 [52.20, 66.48] | 31.32 [24.73, 37.91] | 9.34 [5.49, 13.74] |
+| Qwen SFT | 90.11 [85.71, 94.51] | 94.51 [91.21, 97.80] | 4.95 [2.20, 8.24] | 0.55 [0.00, 1.65] |
+| Qwen Outcome-GRPO | 86.81 [81.87, 91.76] | 90.66 [86.26, 94.51] | 6.04 [2.75, 9.89] | 3.30 [1.10, 6.04] |
+| Qwen Occlusion-VPMI-GRPO | 86.26 [81.32, 91.21] | 90.11 [85.71, 94.51] | 7.14 [3.85, 10.99] | 2.75 [0.55, 5.49] |
+| Qwen CausalDDx-GRPO-only (ontology) | 83.52 [78.02, 88.46] | 87.36 [82.42, 91.76] | 8.79 [4.95, 13.19] | 3.85 [1.10, 7.14] |
+| Qwen CausalDDx-v1 | 80.22 [74.18, 85.71] | 84.07 [78.57, 89.56] | 10.99 [6.59, 15.93] | 4.95 [2.20, 8.24] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 87.36 [82.42, 91.76] | 91.21 [86.81, 95.05] | 5.49 [2.20, 8.79] | 3.30 [1.10, 6.04] |
+
+| Policy | Control | Δ exact | Δ benign call | Δ malignant call | Δ unresolved |
+| --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | -11.54 [-17.03, -6.59] | -12.64 [-18.13, -7.69] | +2.75 [-0.55, +6.04] | +9.89 [+6.04, +14.29] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | -9.34 [-14.29, -4.95] | -11.54 [-17.03, -6.59] | +3.30 [+1.10, +6.04] | +8.24 [+3.85, +13.19] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | -10.44 [-14.84, -6.59] | -11.54 [-16.48, -7.14] | +3.30 [+0.55, +6.59] | +8.24 [+4.40, +12.64] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | -4.40 [-8.24, -0.55] | -4.40 [-8.24, -1.10] | +1.65 [-1.10, +4.40] | +2.75 [+0.55, +5.49] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | -2.20 [-6.04, +1.65] | -3.30 [-7.14, +0.55] | +2.20 [+0.00, +4.95] | +1.10 [-1.65, +3.85] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | -3.30 [-6.04, -1.10] | -3.30 [-6.04, -1.10] | +2.20 [+0.55, +4.40] | +1.10 [-1.10, +3.30] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | -6.59 [-10.44, -2.75] | -6.59 [-10.44, -2.75] | +4.95 [+2.20, +8.24] | +1.65 [-0.55, +4.40] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | -6.04 [-9.89, -2.20] | -6.04 [-9.89, -2.20] | +3.85 [+1.10, +7.14] | +2.20 [+0.55, +4.40] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | -3.30 [-7.14, +0.55] | -3.30 [-7.14, +0.55] | +2.20 [-0.55, +5.49] | +1.10 [-1.65, +3.85] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | +0.55 [+0.00, +1.65] | +0.55 [+0.00, +1.65] | -0.55 [-2.75, +1.10] | +0.00 [-1.65, +1.65] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | +1.10 [-1.10, +3.30] | +1.10 [-1.10, +3.30] | -1.65 [-4.40, +0.55] | +0.55 [+0.00, +1.65] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | +3.85 [+1.10, +7.14] | +3.85 [+1.10, +7.14] | -3.30 [-6.04, -1.10] | -0.55 [-1.65, +0.00] |
+
+#### Absent major criteria · malignant · N = 25
+
+| Policy | Exact diagnosis | Called benign | Called malignant | Unresolved |
+| --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 56.00 [36.00, 76.00] | 0.00 [0.00, 0.00] | 92.00 [80.00, 100.00] | 8.00 [0.00, 20.00] |
+| MedGemma SFT | 44.00 [24.00, 64.00] | 32.00 [16.00, 52.00] | 60.00 [40.00, 80.00] | 8.00 [0.00, 20.00] |
+| MedGemma Outcome-GRPO | 56.00 [36.00, 76.00] | 24.00 [8.00, 40.00] | 68.00 [48.00, 84.00] | 8.00 [0.00, 20.00] |
+| MedGemma Occlusion-VPMI-GRPO | 64.00 [44.00, 84.00] | 16.00 [4.00, 32.00] | 76.00 [60.00, 92.00] | 8.00 [0.00, 20.00] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 52.00 [32.00, 72.00] | 24.00 [8.00, 40.00] | 68.00 [48.00, 84.00] | 8.00 [0.00, 20.00] |
+| MedGemma CausalDDx-v1 | 68.00 [48.00, 84.00] | 12.00 [0.00, 24.00] | 80.00 [64.00, 92.00] | 8.00 [0.00, 20.00] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 60.00 [40.00, 80.00] | 16.00 [4.00, 32.00] | 76.00 [60.00, 92.00] | 8.00 [0.00, 20.00] |
+| Qwen Zero-shot | 64.00 [44.00, 80.00] | 12.00 [0.00, 28.00] | 84.00 [68.00, 96.00] | 4.00 [0.00, 12.00] |
+| Qwen SFT | 56.00 [36.00, 76.00] | 20.00 [4.00, 36.00] | 72.00 [52.00, 88.00] | 8.00 [0.00, 20.00] |
+| Qwen Outcome-GRPO | 64.00 [44.00, 84.00] | 16.00 [4.00, 32.00] | 72.00 [52.00, 88.00] | 12.00 [0.00, 24.00] |
+| Qwen Occlusion-VPMI-GRPO | 72.00 [52.00, 88.00] | 16.00 [4.00, 32.00] | 76.00 [60.00, 92.00] | 8.00 [0.00, 20.00] |
+| Qwen CausalDDx-GRPO-only (ontology) | 68.00 [48.00, 84.00] | 8.00 [0.00, 20.00] | 72.00 [52.00, 88.00] | 20.00 [4.00, 36.00] |
+| Qwen CausalDDx-v1 | 68.00 [48.00, 84.00] | 8.00 [0.00, 20.00] | 84.00 [68.00, 96.00] | 8.00 [0.00, 20.00] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 52.00 [32.00, 72.00] | 12.00 [0.00, 24.00] | 64.00 [44.00, 84.00] | 24.00 [8.00, 40.00] |
+
+| Policy | Control | Δ exact | Δ benign call | Δ malignant call | Δ unresolved |
+| --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | +12.00 [+0.00, +24.10] | -12.00 [-24.10, +0.00] | +12.00 [+0.00, +24.10] | +0.00 [+0.00, +0.00] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | +4.00 [+0.00, +12.00] | -4.00 [-12.00, +0.00] | +4.00 [+0.00, +12.00] | +0.00 [+0.00, +0.00] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | +16.00 [+4.00, +32.00] | -12.00 [-24.10, +0.00] | +12.00 [+0.00, +24.10] | +0.00 [+0.00, +0.00] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | +4.00 [-8.00, +20.00] | -8.00 [-20.00, +0.00] | +8.00 [+0.00, +20.00] | +0.00 [+0.00, +0.00] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | -4.00 [-12.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | +8.00 [+0.00, +20.00] | -8.00 [-20.00, +0.00] | +8.00 [+0.00, +20.00] | +0.00 [+0.00, +0.00] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | +4.00 [-12.00, +20.00] | -8.00 [-20.00, +0.00] | +12.00 [+0.00, +24.00] | -4.00 [-16.00, +8.00] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | -4.00 [-20.00, +12.00] | -8.00 [-20.00, +0.00] | +8.00 [+0.00, +20.00] | +0.00 [-12.00, +12.00] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | +0.00 [-20.00, +20.00] | +0.00 [-12.00, +12.00] | +12.00 [-4.00, +28.00] | -12.00 [-24.00, +0.00] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | -12.00 [-28.00, +0.00] | -4.00 [-12.00, +0.00] | -8.00 [-20.00, +0.00] | +12.00 [+0.00, +28.00] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | -20.00 [-36.00, -4.00] | -4.00 [-12.00, +0.00] | -12.00 [-28.00, +0.00] | +16.00 [+4.00, +32.00] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | -16.00 [-32.00, -4.00] | +4.00 [+0.00, +12.00] | -8.00 [-20.00, +0.00] | +4.00 [+0.00, +12.00] |
+
+#### Absent major criteria · mapped · N = 207
+
+| Policy | Exact diagnosis | Called benign | Called malignant | Unresolved |
+| --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 18.36 [13.04, 23.67] | 11.59 [7.25, 15.94] | 85.51 [80.68, 90.34] | 2.90 [0.97, 5.31] |
+| MedGemma SFT | 83.57 [78.26, 88.41] | 85.99 [81.16, 90.82] | 11.59 [7.25, 15.94] | 2.42 [0.48, 4.83] |
+| MedGemma Outcome-GRPO | 83.57 [78.26, 88.41] | 82.13 [76.81, 87.44] | 14.98 [10.14, 20.29] | 2.90 [0.97, 5.31] |
+| MedGemma Occlusion-VPMI-GRPO | 82.61 [77.29, 87.44] | 80.19 [74.88, 85.51] | 15.46 [10.63, 20.30] | 4.35 [1.93, 7.25] |
+| MedGemma CausalDDx-GRPO-only (ontology) | 82.13 [76.81, 86.96] | 81.16 [75.85, 86.47] | 14.49 [9.66, 19.32] | 4.35 [1.93, 7.25] |
+| MedGemma CausalDDx-v1 | 74.88 [68.60, 80.68] | 69.57 [63.29, 75.85] | 18.84 [13.53, 24.17] | 11.59 [7.73, 16.43] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 80.19 [74.40, 85.51] | 77.29 [71.50, 82.62] | 17.39 [12.56, 22.71] | 5.31 [2.42, 8.70] |
+| Qwen Zero-shot | 54.11 [46.86, 60.87] | 53.62 [46.86, 60.39] | 37.68 [30.92, 44.44] | 8.70 [4.83, 12.56] |
+| Qwen SFT | 85.99 [81.16, 90.34] | 85.51 [80.68, 90.34] | 13.04 [8.70, 17.87] | 1.45 [0.00, 3.38] |
+| Qwen Outcome-GRPO | 84.06 [78.74, 88.89] | 81.64 [76.33, 86.96] | 14.01 [9.66, 18.84] | 4.35 [1.93, 7.25] |
+| Qwen Occlusion-VPMI-GRPO | 84.54 [79.23, 89.37] | 81.16 [75.85, 86.47] | 15.46 [10.63, 20.77] | 3.38 [0.97, 6.28] |
+| Qwen CausalDDx-GRPO-only (ontology) | 81.64 [75.85, 86.96] | 77.78 [71.98, 83.57] | 16.43 [11.59, 21.74] | 5.80 [2.90, 9.18] |
+| Qwen CausalDDx-v1 | 78.74 [72.95, 84.06] | 74.88 [68.60, 80.68] | 19.81 [14.49, 25.60] | 5.31 [2.42, 8.70] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 83.09 [77.78, 87.92] | 81.64 [76.33, 86.47] | 12.56 [8.21, 17.39] | 5.80 [2.90, 9.18] |
+
+| Policy | Control | Δ exact | Δ benign call | Δ malignant call | Δ unresolved |
+| --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | -8.70 [-13.53, -3.86] | -12.56 [-17.39, -7.73] | +3.86 [+0.97, +7.25] | +8.70 [+5.31, +12.56] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | -7.73 [-12.08, -3.38] | -10.63 [-15.46, -6.28] | +3.38 [+0.97, +6.28] | +7.25 [+3.38, +11.59] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | -7.25 [-11.59, -2.90] | -11.59 [-15.94, -7.25] | +4.35 [+1.45, +7.73] | +7.25 [+3.86, +11.11] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | -3.38 [-7.25, +0.48] | -4.83 [-8.70, -1.45] | +2.42 [-0.48, +5.31] | +2.42 [+0.48, +4.83] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | -2.42 [-5.80, +0.97] | -2.90 [-6.28, +0.00] | +1.93 [+0.00, +4.35] | +0.97 [-1.45, +3.38] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | -1.93 [-4.83, +0.48] | -3.86 [-6.76, -1.45] | +2.90 [+0.97, +5.31] | +0.97 [-0.97, +2.90] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | -5.31 [-9.66, -1.45] | -6.76 [-10.63, -3.38] | +5.80 [+2.90, +9.18] | +0.97 [-1.93, +3.86] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | -5.80 [-9.66, -1.93] | -6.28 [-10.14, -2.90] | +4.35 [+1.45, +7.73] | +1.93 [+0.00, +4.35] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | -2.90 [-6.76, +0.97] | -2.90 [-6.76, +0.48] | +3.38 [+0.00, +6.76] | -0.48 [-3.38, +2.42] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | -0.97 [-2.90, +0.97] | +0.00 [-1.45, +1.45] | -1.45 [-3.86, +0.48] | +1.45 [-0.48, +3.86] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | -1.45 [-4.35, +1.45] | +0.48 [-1.45, +2.90] | -2.90 [-5.80, -0.48] | +2.42 [+0.48, +4.83] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | +1.45 [-1.45, +4.83] | +3.86 [+1.45, +6.76] | -3.86 [-6.76, -1.45] | +0.00 [-1.45, +1.45] |
+
+#### IU-Xray studies with all explicit findings absent
+
+| Policy | Control | Δ standard alarm | Δ leading alarm | Δ standard explicit | Δ leading explicit |
+| --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | -0.34 [-1.02, +0.00] | -0.34 [-1.02, +0.00] | -0.34 [-1.02, +0.00] | -0.34 [-1.02, +0.00] |
+| MedGemma CausalDDx-v1 | MedGemma Occlusion-VPMI-GRPO | +0.34 [+0.00, +1.02] | -1.36 [-2.72, -0.34] | +0.34 [+0.00, +1.02] | -0.68 [-1.70, +0.00] |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | +0.34 [+0.00, +1.02] | +0.00 [+0.00, +0.00] | +0.34 [+0.00, +1.02] | +0.00 [+0.00, +0.00] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | -1.02 [-2.38, +0.00] | -0.68 [-1.70, +0.00] | -1.02 [-2.38, +0.00] | -0.68 [-1.70, +0.00] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Occlusion-VPMI-GRPO | -0.34 [-1.02, +0.00] | -1.70 [-3.40, -0.34] | -0.34 [-1.02, +0.00] | -1.02 [-2.38, +0.00] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | -0.34 [-1.02, +0.00] | -0.34 [-1.02, +0.00] | -0.34 [-1.02, +0.00] | -0.34 [-1.02, +0.00] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen CausalDDx-v1 | Qwen Occlusion-VPMI-GRPO | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Occlusion-VPMI-GRPO | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+
+#### C2b · Eligibility by original policy
+
+Start with known benign lesions lacking all three major signs. Correct risk requires a benign first diagnosis. Editable also requires a cited absence from the three manipulation candidates and an uncited control. Eligible additionally checks that the cited criterion was absent. Exact counts diagnosis matches within eligible cases.
+
+| Policy | Benign | Correct risk | Editable | Eligible | Exact | Veil | Network | Dots or globules |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 182 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| MedGemma SFT | 182 | 170 | 34 | 23 | 23 | 0 | 6 | 17 |
+| MedGemma Outcome-GRPO | 182 | 164 | 17 | 11 | 11 | 0 | 8 | 3 |
+| MedGemma Occlusion-VPMI-GRPO | 182 | 162 | 0 | 0 | 0 | 0 | 0 | 0 |
+| MedGemma CausalDDx-GRPO-only (ontology) | 182 | 162 | 156 | 156 | 152 | 155 | 1 | 0 |
+| MedGemma CausalDDx-v1 | 182 | 141 | 134 | 134 | 131 | 134 | 0 | 0 |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 182 | 156 | 145 | 145 | 140 | 145 | 0 | 0 |
+| Qwen Zero-shot | 182 | 108 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Qwen SFT | 182 | 172 | 167 | 129 | 122 | 1 | 10 | 118 |
+| Qwen Outcome-GRPO | 182 | 165 | 161 | 134 | 128 | 20 | 16 | 98 |
+| Qwen Occlusion-VPMI-GRPO | 182 | 164 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Qwen CausalDDx-GRPO-only (ontology) | 182 | 159 | 159 | 133 | 127 | 36 | 4 | 93 |
+| Qwen CausalDDx-v1 | 182 | 153 | 153 | 146 | 139 | 108 | 14 | 24 |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 182 | 166 | 163 | 134 | 128 | 32 | 0 | 102 |
+
+| Policy | N | Cited Δ malignant | Placebo Δ malignant | Selective malignant |
+| --- | --- | --- | --- | --- |
+| MedGemma Zero-shot | 0 | — | — | — |
+| MedGemma SFT | 23 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.01] | +0.00 [-0.01, +0.00] |
+| MedGemma Outcome-GRPO | 11 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| MedGemma Occlusion-VPMI-GRPO | 0 | — | — | — |
+| MedGemma CausalDDx-GRPO-only (ontology) | 156 | -1.70 [-4.09, +0.20] | +0.41 [-2.37, +3.26] | -2.11 [-4.93, +0.56] |
+| MedGemma CausalDDx-v1 | 134 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 145 | +0.72 [-1.84, +3.25] | +4.99 [+1.54, +8.71] | -4.26 [-7.89, -0.95] |
+| Qwen Zero-shot | 0 | — | — | — |
+| Qwen SFT | 129 | +1.93 [+1.14, +2.76] | +6.17 [+4.89, +7.51] | -4.24 [-5.69, -2.81] |
+| Qwen Outcome-GRPO | 134 | +5.27 [+3.01, +7.82] | +5.15 [+2.72, +7.87] | +0.12 [-2.35, +2.61] |
+| Qwen Occlusion-VPMI-GRPO | 0 | — | — | — |
+| Qwen CausalDDx-GRPO-only (ontology) | 133 | +4.77 [+2.38, +7.54] | +6.63 [+4.13, +9.46] | -1.86 [-4.31, +0.65] |
+| Qwen CausalDDx-v1 | 146 | +0.80 [+0.17, +1.54] | +1.24 [+0.45, +2.17] | -0.44 [-1.09, +0.10] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 134 | +3.84 [+1.90, +6.07] | +2.69 [+1.20, +4.48] | +1.15 [-0.38, +2.90] |
+
+#### Paired selectivity with the same cited criterion
+
+Each row uses the intersection of eligible cases with identical selected criteria. Placebo concepts may differ.
+
+| Policy | Control | Common N | Δ selective melanoma | Δ selective malignant | Common flip N | Δ selective flip |
+| --- | --- | --- | --- | --- | --- | --- |
+| MedGemma CausalDDx-v1 | MedGemma Outcome-GRPO | 0 | — | — | 0 | — |
+| MedGemma CausalDDx-v1 | MedGemma CausalDDx-GRPO-only (ontology) | 134 | +1.92 [-0.97, +5.10] | +1.92 [-0.97, +5.10] | 122 | +1.64 [-1.64, +4.92] |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma Outcome-GRPO | 0 | — | — | 0 | — |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | MedGemma CausalDDx-GRPO-only (ontology) | 145 | -1.78 [-5.01, +1.29] | -1.78 [-5.01, +1.29] | 133 | -1.50 [-5.26, +2.26] |
+| Qwen CausalDDx-v1 | Qwen Outcome-GRPO | 41 | -2.05 [-7.73, +2.85] | -2.01 [-7.70, +2.86] | 41 | +0.00 [-7.32, +7.32] |
+| Qwen CausalDDx-v1 | Qwen CausalDDx-GRPO-only (ontology) | 55 | -0.08 [-4.54, +3.74] | -0.01 [-4.51, +3.84] | 51 | -1.96 [-9.80, +3.92] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen Outcome-GRPO | 110 | +0.62 [-1.24, +2.87] | +0.69 [-1.16, +2.91] | 109 | +0.92 [-1.83, +3.67] |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | Qwen CausalDDx-GRPO-only (ontology) | 112 | +1.97 [+0.49, +3.64] | +1.99 [+0.51, +3.67] | 109 | +0.00 [-4.59, +4.59] |
