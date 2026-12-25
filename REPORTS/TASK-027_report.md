@@ -521,3 +521,7 @@ Across seven GPUs from 2026-12-24T22:52:01.000Z through the end of clinical infe
 ## Pair clinical outcomes for q9_ddx_anchor_p250_g045 · 2026-12-25T05:33:41Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 f9e07b98b6fd257e23c1111ec13615a64e1197371a079675e2f19b8d64567661. [Details](TASK-027_details.md).
+
+## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-25T05:34:29Z
+
+Compare each of the two first-mention policies with Outcome-GRPO and CausalDDx-GRPO-only (ontology). Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. Historical CausalDDx-GRPO-only and Outcome-GRPO measurements retain their original file hashes. We retain the same 395 cases for both backbones. There is no model selection. [Details](TASK-027_details.md).
