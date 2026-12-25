@@ -2045,3 +2045,44 @@ All changes are in percentage points except intact NLL in nats. The intervals us
 | Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | seborrheic keratosis | 13 | All three probabilities ≥0.999 | -4.267 | -3.234 |
 
 The archived per-step receipts, final adapters and training orders matched the signed records. Two arithmetic implementations agreed on every lesion sum, and the largest error over paired draws and intervals was 2.98e-13. Program revision a40f647c8ae990c2f1155e230f4371aa6127d917. Plan ee8dae3ee223accf728f5614dbd47070df4a01aef854d67b23db77b8de3e43fb. Aggregate result 6848e8bd8169ee78443425052280013f252a540bab1642b568b2d7c4e957e6e5.
+
+## Distinguish citation selection from diagnostic span fallback · 2026-12-25T05:22:10Z
+
+The first diagnostic mention was aligned in every eligible diagnostic pair. At the separate step of choosing a cited finding, MedGemma used 8,720 of 51,002 pairs and Qwen used 4,335 of 48,266 pairs with no positive calibrated candidate. These counts describe training coverage. A nonpositive candidate score gives no ground truth about the assertion.
+
+We checked all 4,800 rank receipts over 307,200 sampled answers against the signed training digests. For every assignment we reconstructed the nonduplicate candidates, tested whether any calibrated score exceeded zero and checked the selected maximum by information weight and then score. The original rule permits either assertion polarity. We retained every assigned pair. The denominator for selecting a citation includes direct binary questions. The denominator for diagnostic span fallback includes only eligible diagnostic pairs.
+
+| Backbone | Parsed observations | Scored observations | Bound pairs | Positive candidate | None positive | None positive % | Diagnosis pairs | Direct diagnostic fallback |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma-4B | 260883 | 260883 | 51002 | 42282 | 8720 | 17.10 | 11374 | 0 |
+| Qwen3.5-9B | 247804 | 247801 | 48266 | 43931 | 4335 | 8.98 | 11824 | 0 |
+
+Percentages below use the indicated route and the sign of the cited assertion. The sign describes presence or absence. It does not describe the calibrated score.
+
+| Backbone | Route | Cited sign | Pairs | None positive | None positive % |
+| --- | --- | --- | ---: | ---: | ---: |
+| MedGemma-4B | First diagnosis | absent | 9127 | 63 | 0.69 |
+| MedGemma-4B | First diagnosis | present | 2247 | 505 | 22.47 |
+| MedGemma-4B | Direct binary | absent | 30074 | 5829 | 19.38 |
+| MedGemma-4B | Direct binary | present | 9554 | 2323 | 24.31 |
+| Qwen3.5-9B | First diagnosis | absent | 8346 | 109 | 1.31 |
+| Qwen3.5-9B | First diagnosis | present | 3478 | 130 | 3.74 |
+| Qwen3.5-9B | Direct binary | absent | 27393 | 2422 | 8.84 |
+| Qwen3.5-9B | Direct binary | present | 9049 | 1674 | 18.50 |
+
+Derm1M nominations have no placebo and contribute zero bound pairs. Their counts stay separate.
+
+| Backbone | Training source | Nominations | None positive | Bound pairs |
+| --- | --- | ---: | ---: | ---: |
+| MedGemma-4B | Derm1M | 40726 | 6531 | 0 |
+| MedGemma-4B | Derm7pt | 23362 | 5749 | 23362 |
+| MedGemma-4B | IU-Xray | 7074 | 506 | 7074 |
+| MedGemma-4B | SkinCon | 20566 | 2465 | 20566 |
+| Qwen3.5-9B | Derm1M | 37567 | 3739 | 0 |
+| Qwen3.5-9B | Derm7pt | 23312 | 2573 | 23312 |
+| Qwen3.5-9B | IU-Xray | 6352 | 232 | 6352 |
+| Qwen3.5-9B | SkinCon | 18602 | 1530 | 18602 |
+
+Only Qwen update 250 has a gap between parsed observations and scored evidence, with 396 versus 393. All 256 answers at this update met format requirements, none hit the length cap and all 121 binding records reconciled. The parser and reader can filter spans or excluded concepts. The saved receipts contain the scored evidence and cannot identify a unique cause for the three unscored observations. We retain the discrepancy without imputing scores.
+
+The nonpositive-candidate check follows the [December 25 review](../AUDITS/EXTERNAL_AUDIT_REPORT_1225.md). It uses only training outputs. No model, run, threshold or metric was selected. Implementation follows the training parser in causalddx/rl/interventions.py, weighting in causalddx/rl/reader.py and independent receipts in scripts/audit_reader_training.py. Two CPU replays matched the same aggregate digest 6d14bb05cedff3d7c5b05e08e83e8247f22e726641d2a0f088821083dd7925a6. Replay program a803b06ad184967302bd883f68341fa51eab19a2ce2e1ad27be2ea4a3245c257.

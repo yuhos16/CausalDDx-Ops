@@ -485,3 +485,7 @@ The archived prompts and both donor texts remain fixed. The six adapters agree w
 ## Compare scheduled training responses with equal lesion weights · 2026-12-25T05:09:19Z
 
 On the same 341 training lesions, Qwen3.5-9B First mention 0.045 minus Direct 0.045 changed training correctness by +0.161 [-0.580, +0.845] percentage points and the fraction of responses with an assigned pair at or below the intact cap by +0.402 [-0.354, +1.130] points, with equal lesion weights. These exploratory comparisons describe one training trajectory per policy. They cannot establish clinical efficacy or isolate the contribution of any single change. [Details](TASK-027_details.md).
+
+## Distinguish citation selection from diagnostic span fallback · 2026-12-25T05:22:10Z
+
+The first diagnostic mention was aligned in every eligible diagnostic pair. At the separate step of choosing a cited finding, MedGemma used 8,720 of 51,002 pairs and Qwen used 4,335 of 48,266 pairs with no positive calibrated candidate. These counts describe training coverage. A nonpositive candidate score gives no ground truth about the assertion. [Details](TASK-027_details.md).
