@@ -4308,3 +4308,21 @@ Each row uses the intersection of eligible cases with identical selected criteri
 | Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | 109 | +2.15 [+0.33, +4.35] | +2.27 [+0.42, +4.50] | 108 | +3.70 [+0.93, +7.41] |
 | Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | 100 | +3.70 [+1.64, +6.02] | +3.79 [+1.72, +6.14] | 96 | +4.17 [+0.00, +9.38] |
 | Qwen CausalDDx-CFBind-only | Qwen CausalDDx | 109 | +0.86 [-0.57, +2.45] | +0.93 [-0.49, +2.53] | 109 | +3.67 [+0.00, +8.26] |
+
+## Audit GPU utilization across the recorded windows · 2026-12-25T17:37:57Z
+
+From 2026-12-25T10:01:21.498Z through 2026-12-25T17:37:58.202Z the seven devices averaged 40.80–80.13% utilization per card. The supervisor, sampler and preemptible guard have PIDs 1216115, 1903 and 3131. Guard mode at the last poll was keepalive. No optimizer step is inferred from telemetry.
+
+One-second telemetry is time weighted. We use the independent ten-second series only inside gaps above three seconds and omit intervals above thirty seconds. Hardware counters include startup, transitions, separate training-input parity checks and any idle numerical checks. They do not measure training throughput.
+
+| Window | GPU | Mean % | 10 s stream % | Observed s | Longest below 70% in s | Gaps over 30 s | Memory % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Current node | 0 | 40.906 | 40.678 | 27396.7 | 372.37 | 0 | 74.841 |
+| Current node | 1 | 40.798 | 40.431 | 27396.7 | 381.39 | 0 | 73.86 |
+| Current node | 2 | 70.647 | 70.924 | 27396.7 | 404.52 | 0 | 73.114 |
+| Current node | 3 | 77.881 | 77.86 | 27396.7 | 411.51 | 0 | 69.943 |
+| Current node | 4 | 80.133 | 80.998 | 27396.7 | 379.39 | 0 | 71.326 |
+| Current node | 5 | 72.359 | 72.752 | 27396.7 | 380.48 | 0 | 69.846 |
+| Current node | 6 | 73.837 | 74.233 | 27396.7 | 381.39 | 0 | 70.426 |
+
+Summary SHA-256 3b0a92bc1d2d579509f44049c89bda418964de31e2eea7f73c909d2f83c260cb.

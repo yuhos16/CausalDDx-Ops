@@ -659,3 +659,7 @@ Across seven GPUs from 2026-12-25T10:01:21.000Z through the end of analysis at 2
 ## Verify the leading-suggestion and retrospective risk estimates · 2026-12-25T17:36:37Z
 
 The deterministic replay matched the statistical file byte for byte. A separate calculation checked 5,508 point estimates with 5,454 available intervals. Maximum absolute difference was 6.661e-15. The 241 lesions without the three major checklist criteria include 229 non-melanomas and 12 melanomas. Under the named risk categories there are 182 named benign, 25 named malignant and 34 other diagnoses. The scorecard summarizes these estimates. The tables below include all registered comparisons. [Details](TASK-029_details.md).
+
+## Audit GPU utilization across the recorded windows · 2026-12-25T17:37:57Z
+
+From 2026-12-25T10:01:21.498Z through 2026-12-25T17:37:58.202Z the seven devices averaged 40.80–80.13% utilization per card. The supervisor, sampler and preemptible guard have PIDs 1216115, 1903 and 3131. Guard mode at the last poll was keepalive. No optimizer step is inferred from telemetry. [Details](TASK-029_details.md).
