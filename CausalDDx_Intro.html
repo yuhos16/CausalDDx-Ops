@@ -956,7 +956,7 @@
           <div class="text-sm font-black uppercase tracking-widest text-neutral-500">Project Dashboard · Milestone Log</div>
           <h2 class="text-3xl sm:text-4xl font-black text-black">阶段里程碑更新日志</h2>
         </div>
-        <div id="dashboard-updated" class="text-sm font-bold text-neutral-600 tabular-nums">最后更新：2026-12-26 00:08 CST</div>
+        <div id="dashboard-updated" class="text-sm font-bold text-neutral-600 tabular-nums">最后更新：2026-12-26 01:39 CST</div>
       </div>
 
       <div class="card p-6 sm:p-8">
@@ -971,6 +971,12 @@
               </tr>
             </thead>
             <tbody id="changelog-body">
+              <tr>
+                <td class="whitespace-nowrap">2026-12-26</td>
+                <td class="whitespace-nowrap">双底座仅绑定对照评测完成</td>
+                <td>表 3 补齐 CausalDDx-CFBind-only。相对 Outcome-GRPO，Qwen3.5-9B 与 MedGemma-4B 的 Visual ΔP 分别为 −0.32 和 +3.15 个百分点。</td>
+                <td class="text-right whitespace-nowrap">已完成</td>
+              </tr>
               <tr class="row-highlight">
                 <td class="whitespace-nowrap">2026-12-25</td>
                 <td class="whitespace-nowrap">五科室独立评测完成</td>
@@ -1072,15 +1078,15 @@
         ["Outcome-GRPO (0, 0)", "57.20%", "78.8%", "18.0%", "Reference", ""],
         ["Occlusion-GRPO", "58.30%", "73.6%", "8.8%", "—", ""],
         ["CausalDDx-GRPO-only (0.25, 0)", "<span class='best'>61.58%</span>", "<span class='best'>80.5%</span>", "<span class='best'>49.9%</span>", "−1.28", ""],
-        ["CausalDDx-CFBind-only (0, 0.045)", "55.91%", "78.7%", "20.5%", "<span class='best'>+1.62</span>", ""],
+        ["CausalDDx-CFBind-only (0, 0.045)", "61.06%", "78.7%", "22.0%", "<span class='best'>−0.32</span>", ""],
         ["CausalDDx (0.25, 0.045)", "55.70%", "79.2%", "29.9%", "−0.98", "row-highlight"],
       ],
       mg4: [
         ["Outcome-GRPO (0, 0)", "55.62%", "79.8%", "47.6%", "Reference", ""],
         ["Occlusion-GRPO", "54.32%", "59.3%", "23.7%", "—", ""],
         ["CausalDDx-GRPO-only (0.25, 0)", "<span class='best'>58.05%</span>", "<span class='best'>84.9%</span>", "35.7%", "−1.92", ""],
-        ["CausalDDx-CFBind-only (0, 0.015)", "53.82%", "76.6%", "<span class='best'>72.7%</span>", "+0.27", ""],
-        ["CausalDDx (0.125, 0.025)", "55.87%", "84.0%", "35.2%", "<span class='best'>+1.97</span>", "row-highlight"],
+        ["CausalDDx-CFBind-only (0, 0.025)", "52.60%", "80.0%", "<span class='best'>53.4%</span>", "<span class='best'>+3.15</span>", ""],
+        ["CausalDDx (0.125, 0.025)", "55.87%", "84.0%", "35.2%", "+1.97", "row-highlight"],
       ]
     };
     function setT3A(f) {
