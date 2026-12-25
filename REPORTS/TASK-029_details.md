@@ -2254,3 +2254,534 @@ The eight logical ranks cover all 160 shards. Of 7,900 assigned slots, 7,900 adm
 | Artifact | SHA-256 |
 | --- | --- |
 | seal.json | 2840a4493ec7cc1f050a1eb9f0b1cc1feccc1c555f883bac8a70e388811be63b |
+
+## Check calibration drift, checklist coverage and fixed-input effects · 2026-12-25T17:11:59Z
+
+The two CausalDDx-CFBind-only policies gave no process reward. Among six comparisons on jointly correct cases, 5/6 Visual ΔP intervals were wholly positive. Each interval describes a fixed pair of policies. The next stage uses the frozen signature tasks.
+
+### On-policy reward drift
+
+Entries show how often a contradicted present claim received a positive score. The primary paid rate uses all such claims, with a repeat charged −0.5 in process-enabled policies. The first-occurrence rate removes repeats. The raw rate evaluates the calibrated score before applying that penalty. Missing binary labels contribute to none of these denominators. The [older 600-update streams](TASK-005_drift.md) recorded 428/720 (59.44%) for Qwen and 515/1,036 (49.71%) for MedGemma on SkinCon. The sampling policies and the generated statements differ between studies. These frequencies describe the observed training traces. A lower fraction can reflect different statements as well as changed scoring.
+
+| Policy | SkinCon paid | SkinCon first | SkinCon raw | All paid | Paid SkinCon below 25% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-CFBind-only | 0/897 (0.00%) | 0/897 (0.00%) | 266/897 (29.65%) | 0/6153 (0.00%) | — |
+| Qwen CausalDDx-CFBind-only | 0/752 (0.00%) | 0/752 (0.00%) | 190/752 (25.27%) | 0/3351 (0.00%) | — |
+
+| Policy | Training source | True present paid | False present paid | True absent paid | False absent paid |
+| --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-CFBind-only | Derm1M | 0/0 (—) | 0/0 (—) | 0/0 (—) | 0/0 (—) |
+| MedGemma CausalDDx-CFBind-only | Derm7pt | 0/8367 (0.00%) | 0/5204 (0.00%) | 0/54096 (0.00%) | 0/8741 (0.00%) |
+| MedGemma CausalDDx-CFBind-only | IU-Xray | 0/1223 (0.00%) | 0/52 (0.00%) | 0/8212 (0.00%) | 0/113 (0.00%) |
+| MedGemma CausalDDx-CFBind-only | SkinCon | 0/8955 (0.00%) | 0/897 (0.00%) | 0/18405 (0.00%) | 0/543 (0.00%) |
+| Qwen CausalDDx-CFBind-only | Derm1M | 0/0 (—) | 0/0 (—) | 0/0 (—) | 0/0 (—) |
+| Qwen CausalDDx-CFBind-only | Derm7pt | 0/13331 (0.00%) | 0/2558 (0.00%) | 0/55310 (0.00%) | 0/5456 (0.00%) |
+| Qwen CausalDDx-CFBind-only | IU-Xray | 0/1297 (0.00%) | 0/41 (0.00%) | 0/8223 (0.00%) | 0/39 (0.00%) |
+| Qwen CausalDDx-CFBind-only | SkinCon | 0/9193 (0.00%) | 0/752 (0.00%) | 0/18552 (0.00%) | 0/303 (0.00%) |
+
+The next table counts training traces only. The last column is 100 times the positive-part contrast averaged over eligible pairs, before scalar weighting, including policies whose scalar weight is zero. This rectified mean is a different quantity from the signed decoder effect below.
+
+| Policy | Responses | Candidates | No control | Paired | Cited positive | Cited vessels absent | Contrast > 0 | Mean × 100 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-CFBind-only | 153600 | 91973 | 40898 | 51075 | 11740 | 0 | 35207 | 25.37 |
+| Qwen CausalDDx-CFBind-only | 153600 | 86102 | 37722 | 48380 | 12666 | 0 | 43248 | 62.08 |
+
+### Volunteered findings and opportunities
+
+FActScore here is atomic precision against a fixed clinician checklist. Each matched mention counts in occurrence precision. Positive hallucination divides unsupported positive claims by matched positive claims. An omitted criterion, a conflict and an explicit absence remain separate. Pattern counts follow the generated order, keeping unmapped categories. The unmapped rate is per generated tag. A negative-only trace contains at least one absent tag and no present tag. An exact three-claim negative template additionally requires three matches. Proportions are percentages with marginal paired case bootstrap 95% intervals where shown. A dash marks a missing estimate or interval.
+
+| Policy | Patterns | Largest | Negative only | Negative only % | Unmapped tags | Unmapped % | Three matched negatives | Most frequent order |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen CausalDDx-CFBind-only | 11 | 256/395 | 199 | 50.38 | 0 | 0.00 | 199 | irregular dots or globules → irregular pigmentation → blue-whitish veil |
+| Qwen Outcome-GRPO | 15 | 127/395 | 190 | 48.10 | 0 | 0.00 | 190 | irregular dots or globules → atypical pigment network → blue-whitish veil |
+| Qwen CausalDDx-GRPO-only | 15 | 193/395 | 251 | 63.54 | 2 | 0.17 | 251 | irregular dots or globules → blue-whitish veil → atypical pigment network |
+| Qwen CausalDDx | 12 | 177/395 | 232 | 58.73 | 0 | 0.00 | 232 | irregular dots or globules → blue-whitish veil → atypical pigment network |
+| MedGemma CausalDDx-CFBind-only | 11 | 192/395 | 309 | 78.23 | 0 | 0.00 | 309 | dotted or linear irregular vessels → regression structures → irregular pigmentation |
+| MedGemma Outcome-GRPO | 12 | 241/395 | 251 | 63.54 | 0 | 0.00 | 251 | irregular pigmentation → dotted or linear irregular vessels → regression structures |
+| MedGemma CausalDDx-GRPO-only | 8 | 219/395 | 251 | 63.54 | 0 | 0.00 | 251 | dotted or linear irregular vessels → blue-whitish veil → irregular pigmentation |
+| MedGemma CausalDDx | 5 | 307/395 | 276 | 69.87 | 0 | 0.00 | 276 | dotted or linear irregular vessels → blue-whitish veil → irregular pigmentation |
+
+| Policy | Matched | Present | Absent | All | Present precision | Absent precision | Positive hallucination |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen CausalDDx-CFBind-only | 1185 | 318 | 867 | 78.73 [76.29, 81.10] | 70.44 [65.63, 75.08] | 81.78 [79.12, 84.35] | 29.56 [24.92, 34.37] |
+| Qwen Outcome-GRPO | 1185 | 322 | 863 | 78.82 [76.45, 81.10] | 68.94 [63.95, 73.72] | 82.50 [80.02, 84.93] | 31.06 [26.28, 36.05] |
+| Qwen CausalDDx-GRPO-only | 1183 | 229 | 954 | 80.47 [78.28, 82.64] | 76.42 [71.07, 81.58] | 81.45 [78.96, 83.88] | 23.58 [18.42, 28.93] |
+| Qwen CausalDDx | 1185 | 279 | 906 | 79.24 [76.79, 81.52] | 73.12 [67.82, 78.21] | 81.13 [78.53, 83.66] | 26.88 [21.79, 32.18] |
+| MedGemma CausalDDx-CFBind-only | 1185 | 124 | 1061 | 80.00 [77.89, 82.11] | 60.48 [52.67, 68.09] | 82.28 [80.11, 84.41] | 39.52 [31.91, 47.33] |
+| MedGemma Outcome-GRPO | 1185 | 221 | 964 | 79.83 [77.55, 82.03] | 56.56 [50.24, 62.77] | 85.17 [83.06, 87.24] | 43.44 [37.23, 49.76] |
+| MedGemma CausalDDx-GRPO-only | 1185 | 192 | 993 | 84.89 [82.78, 86.92] | 64.58 [57.71, 71.19] | 88.82 [86.76, 90.83] | 35.42 [28.81, 42.29] |
+| MedGemma CausalDDx | 1185 | 162 | 1023 | 83.97 [81.77, 86.16] | 63.58 [56.25, 70.81] | 87.19 [85.02, 89.32] | 36.42 [29.19, 43.75] |
+
+| Policy | Supported positives | Positive coverage | Supported negatives | Negative coverage | Omitted positives | Conflicting positives |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen CausalDDx-CFBind-only | 224/699 | 32.05 [28.74, 35.38] | 709/2066 | 34.32 [32.99, 35.62] | 317 | 0 |
+| Qwen Outcome-GRPO | 222/699 | 31.76 [28.41, 35.00] | 712/2066 | 34.46 [33.25, 35.65] | 326 | 0 |
+| Qwen CausalDDx-GRPO-only | 175/699 | 25.04 [22.07, 28.06] | 777/2066 | 37.61 [36.66, 38.54] | 347 | 0 |
+| Qwen CausalDDx | 204/699 | 29.18 [25.86, 32.43] | 735/2066 | 35.58 [34.44, 36.70] | 324 | 0 |
+| MedGemma CausalDDx-CFBind-only | 74/699 | 10.59 [8.49, 12.75] | 873/2066 | 42.26 [41.23, 43.23] | 437 | 0 |
+| MedGemma Outcome-GRPO | 125/699 | 17.88 [15.37, 20.45] | 818/2066 | 39.59 [38.42, 40.71] | 431 | 0 |
+| MedGemma CausalDDx-GRPO-only | 124/699 | 17.74 [15.13, 20.35] | 882/2066 | 42.69 [41.60, 43.78] | 464 | 0 |
+| MedGemma CausalDDx | 103/699 | 14.74 [12.31, 17.19] | 892/2066 | 43.18 [41.99, 44.35] | 465 | 0 |
+
+The denominator in each fraction below counts all annotated positions with that polarity. The next three columns partition the rest into opposite, omitted and conflicting mentions.
+
+| Policy | Criterion | True + stated | Opposite | Omitted | Conflict | True − stated | Opposite | Omitted | Conflict |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen CausalDDx-CFBind-only | atypical pigment network | 7/93 | 2 | 84 | 0 | 74/302 | 7 | 221 | 0 |
+| Qwen CausalDDx-CFBind-only | blue-whitish veil | 48/75 | 13 | 14 | 0 | 211/320 | 30 | 79 | 0 |
+| Qwen CausalDDx-CFBind-only | dotted or linear irregular vessels | 0/30 | 0 | 30 | 0 | 0/365 | 0 | 365 | 0 |
+| Qwen CausalDDx-CFBind-only | irregular dots or globules | 121/177 | 56 | 0 | 0 | 169/218 | 49 | 0 | 0 |
+| Qwen CausalDDx-CFBind-only | irregular pigmentation | 40/124 | 80 | 4 | 0 | 230/271 | 5 | 36 | 0 |
+| Qwen CausalDDx-CFBind-only | irregular streaks | 8/94 | 7 | 79 | 0 | 25/301 | 3 | 273 | 0 |
+| Qwen CausalDDx-CFBind-only | regression structures | 0/106 | 0 | 106 | 0 | 0/289 | 0 | 289 | 0 |
+| Qwen Outcome-GRPO | atypical pigment network | 25/93 | 28 | 40 | 0 | 201/302 | 21 | 80 | 0 |
+| Qwen Outcome-GRPO | blue-whitish veil | 55/75 | 20 | 0 | 0 | 276/320 | 36 | 8 | 0 |
+| Qwen Outcome-GRPO | dotted or linear irregular vessels | 0/30 | 0 | 30 | 0 | 7/365 | 0 | 358 | 0 |
+| Qwen Outcome-GRPO | irregular dots or globules | 113/177 | 63 | 1 | 0 | 172/218 | 40 | 6 | 0 |
+| Qwen Outcome-GRPO | irregular pigmentation | 28/124 | 40 | 56 | 0 | 56/271 | 2 | 213 | 0 |
+| Qwen Outcome-GRPO | irregular streaks | 0/94 | 0 | 94 | 0 | 0/301 | 1 | 300 | 0 |
+| Qwen Outcome-GRPO | regression structures | 1/106 | 0 | 105 | 0 | 0/289 | 0 | 289 | 0 |
+| Qwen CausalDDx-GRPO-only | atypical pigment network | 17/93 | 59 | 17 | 0 | 252/302 | 7 | 43 | 0 |
+| Qwen CausalDDx-GRPO-only | blue-whitish veil | 45/75 | 30 | 0 | 0 | 305/320 | 13 | 2 | 0 |
+| Qwen CausalDDx-GRPO-only | dotted or linear irregular vessels | 0/30 | 0 | 30 | 0 | 0/365 | 0 | 365 | 0 |
+| Qwen CausalDDx-GRPO-only | irregular dots or globules | 97/177 | 80 | 0 | 0 | 188/218 | 29 | 1 | 0 |
+| Qwen CausalDDx-GRPO-only | irregular pigmentation | 0/124 | 5 | 119 | 0 | 16/271 | 0 | 255 | 0 |
+| Qwen CausalDDx-GRPO-only | irregular streaks | 16/94 | 3 | 75 | 0 | 16/301 | 5 | 280 | 0 |
+| Qwen CausalDDx-GRPO-only | regression structures | 0/106 | 0 | 106 | 0 | 0/289 | 0 | 289 | 0 |
+| Qwen CausalDDx | atypical pigment network | 15/93 | 41 | 37 | 0 | 185/302 | 9 | 108 | 0 |
+| Qwen CausalDDx | blue-whitish veil | 54/75 | 21 | 0 | 0 | 288/320 | 30 | 2 | 0 |
+| Qwen CausalDDx | dotted or linear irregular vessels | 0/30 | 0 | 30 | 0 | 0/365 | 0 | 365 | 0 |
+| Qwen CausalDDx | irregular dots or globules | 106/177 | 71 | 0 | 0 | 186/218 | 32 | 0 | 0 |
+| Qwen CausalDDx | irregular pigmentation | 13/124 | 36 | 75 | 0 | 72/271 | 0 | 199 | 0 |
+| Qwen CausalDDx | irregular streaks | 16/94 | 2 | 76 | 0 | 4/301 | 4 | 293 | 0 |
+| Qwen CausalDDx | regression structures | 0/106 | 0 | 106 | 0 | 0/289 | 0 | 289 | 0 |
+| MedGemma CausalDDx-CFBind-only | atypical pigment network | 0/93 | 3 | 90 | 0 | 17/302 | 0 | 285 | 0 |
+| MedGemma CausalDDx-CFBind-only | blue-whitish veil | 0/75 | 0 | 75 | 0 | 0/320 | 0 | 320 | 0 |
+| MedGemma CausalDDx-CFBind-only | dotted or linear irregular vessels | 0/30 | 30 | 0 | 0 | 362/365 | 0 | 3 | 0 |
+| MedGemma CausalDDx-CFBind-only | irregular dots or globules | 2/177 | 0 | 175 | 0 | 0/218 | 4 | 214 | 0 |
+| MedGemma CausalDDx-CFBind-only | irregular pigmentation | 34/124 | 90 | 0 | 0 | 240/271 | 11 | 20 | 0 |
+| MedGemma CausalDDx-CFBind-only | irregular streaks | 0/94 | 0 | 94 | 0 | 0/301 | 0 | 301 | 0 |
+| MedGemma CausalDDx-CFBind-only | regression structures | 38/106 | 65 | 3 | 0 | 254/289 | 34 | 1 | 0 |
+| MedGemma Outcome-GRPO | atypical pigment network | 0/93 | 0 | 93 | 0 | 14/302 | 0 | 288 | 0 |
+| MedGemma Outcome-GRPO | blue-whitish veil | 0/75 | 0 | 75 | 0 | 0/320 | 0 | 320 | 0 |
+| MedGemma Outcome-GRPO | dotted or linear irregular vessels | 0/30 | 30 | 0 | 0 | 355/365 | 0 | 10 | 0 |
+| MedGemma Outcome-GRPO | irregular dots or globules | 28/177 | 6 | 143 | 0 | 5/218 | 14 | 199 | 0 |
+| MedGemma Outcome-GRPO | irregular pigmentation | 59/124 | 65 | 0 | 0 | 238/271 | 27 | 6 | 0 |
+| MedGemma Outcome-GRPO | irregular streaks | 4/94 | 0 | 90 | 0 | 0/301 | 2 | 299 | 0 |
+| MedGemma Outcome-GRPO | regression structures | 34/106 | 42 | 30 | 0 | 206/289 | 52 | 31 | 0 |
+| MedGemma CausalDDx-GRPO-only | atypical pigment network | 0/93 | 17 | 76 | 0 | 90/302 | 0 | 212 | 0 |
+| MedGemma CausalDDx-GRPO-only | blue-whitish veil | 45/75 | 30 | 0 | 0 | 297/320 | 23 | 0 | 0 |
+| MedGemma CausalDDx-GRPO-only | dotted or linear irregular vessels | 1/30 | 29 | 0 | 0 | 363/365 | 2 | 0 | 0 |
+| MedGemma CausalDDx-GRPO-only | irregular dots or globules | 28/177 | 0 | 149 | 0 | 1/218 | 5 | 212 | 0 |
+| MedGemma CausalDDx-GRPO-only | irregular pigmentation | 49/124 | 35 | 40 | 0 | 130/271 | 37 | 104 | 0 |
+| MedGemma CausalDDx-GRPO-only | irregular streaks | 0/94 | 0 | 94 | 0 | 0/301 | 0 | 301 | 0 |
+| MedGemma CausalDDx-GRPO-only | regression structures | 1/106 | 0 | 105 | 0 | 1/289 | 1 | 287 | 0 |
+| MedGemma CausalDDx | atypical pigment network | 0/93 | 12 | 81 | 0 | 57/302 | 0 | 245 | 0 |
+| MedGemma CausalDDx | blue-whitish veil | 47/75 | 28 | 0 | 0 | 287/320 | 33 | 0 | 0 |
+| MedGemma CausalDDx | dotted or linear irregular vessels | 1/30 | 29 | 0 | 0 | 364/365 | 1 | 0 | 0 |
+| MedGemma CausalDDx | irregular dots or globules | 0/177 | 0 | 177 | 0 | 0/218 | 0 | 218 | 0 |
+| MedGemma CausalDDx | irregular pigmentation | 55/124 | 62 | 7 | 0 | 184/271 | 24 | 63 | 0 |
+| MedGemma CausalDDx | irregular streaks | 0/94 | 0 | 94 | 0 | 0/301 | 0 | 301 | 0 |
+| MedGemma CausalDDx | regression structures | 0/106 | 0 | 106 | 0 | 0/289 | 1 | 288 | 0 |
+
+Differences throughout are left minus right in percentage points. The full-checklist coverage denominators are fixed at the case level in the original sample and recomputed in each draw. Shared-position precision uses the subset both policies address without conflict. Its sensitivity and specificity condition on the true sign. Their denominators vary by pair.
+
+| Left | Right | Atomic precision | Present precision | Absent precision | Positive hallucination | Positive coverage | Negative coverage |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | +0.17 [-1.43, +1.77] | +3.92 [-2.26, +9.99] | -2.89 [-4.06, -1.74] | -3.92 [-9.99, +2.26] | -7.30 [-9.31, -5.37] | +2.66 [+1.91, +3.44] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | -4.89 [-7.26, -2.53] | -4.10 [-13.45, +5.49] | -6.54 [-8.69, -4.43] | +4.10 [-5.49, +13.45] | -7.15 [-9.87, -4.44] | -0.44 [-1.71, +0.82] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | -3.97 [-5.99, -1.86] | -3.10 [-12.32, +6.35] | -4.91 [-6.88, -3.00] | +3.10 [-6.35, +12.32] | -4.15 [-6.52, -1.75] | -0.92 [-2.12, +0.29] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | -0.08 [-1.86, +1.69] | +1.50 [-1.83, +4.90] | -0.73 [-2.66, +1.16] | -1.50 [-4.90, +1.83] | +0.29 [-1.87, +2.43] | -0.15 [-1.16, +0.86] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | -1.74 [-4.05, +0.53] | -5.98 [-10.52, -1.56] | +0.33 [-2.13, +2.68] | +5.98 [+1.56, +10.52] | +7.01 [+4.60, +9.46] | -3.29 [-4.53, -2.07] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | -0.51 [-2.45, +1.52] | -2.68 [-6.61, +1.29] | +0.65 [-1.48, +2.77] | +2.68 [-1.29, +6.61] | +2.86 [+0.58, +5.15] | -1.26 [-2.33, -0.24] |
+
+| Left | Right | Shared position | N | Left % | Right % | Difference |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | Precision | 1102 | 80.22 [77.97, 82.38] | 80.04 [77.75, 82.26] | +0.18 [-1.28, +1.64] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | Sensitivity | 232 | 25.00 [19.52, 30.77] | 40.95 [35.09, 47.13] | -15.95 [-20.76, -11.40] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | Specificity | 870 | 94.94 [93.42, 96.32] | 90.46 [88.46, 92.39] | +4.48 [+3.16, +5.88] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | Precision | 661 | 84.42 [81.73, 87.00] | 83.81 [81.19, 86.37] | +0.61 [-1.70, +2.81] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | Sensitivity | 119 | 20.17 [13.76, 27.36] | 43.70 [35.77, 51.85] | -23.53 [-31.01, -16.38] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | Specificity | 542 | 98.52 [97.43, 99.44] | 92.62 [90.58, 94.56] | +5.90 [+4.12, +7.77] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | Precision | 736 | 82.47 [79.76, 85.12] | 83.70 [81.20, 86.13] | -1.22 [-2.83, +0.40] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | Sensitivity | 150 | 22.00 [15.94, 28.76] | 37.33 [30.77, 44.36] | -15.33 [-21.05, -9.93] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | Specificity | 586 | 97.95 [96.76, 98.98] | 95.56 [93.93, 97.06] | +2.39 [+1.32, +3.63] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | Precision | 898 | 78.29 [75.53, 80.98] | 78.29 [75.47, 80.99] | +0.00 [-1.33, +1.33] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | Sensitivity | 312 | 65.71 [60.25, 71.11] | 60.90 [55.38, 66.32] | +4.81 [+2.24, +7.50] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | Specificity | 586 | 84.98 [82.09, 87.76] | 87.54 [84.79, 90.08] | -2.56 [-3.95, -1.23] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | Precision | 809 | 79.85 [77.09, 82.56] | 80.84 [78.13, 83.48] | -0.99 [-3.18, +1.24] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | Sensitivity | 255 | 69.80 [63.89, 75.74] | 54.90 [48.66, 61.22] | +14.90 [+10.50, +19.54] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | Specificity | 554 | 84.48 [81.44, 87.35] | 92.78 [90.58, 94.83] | -8.30 [-10.57, -6.16] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | Precision | 896 | 78.01 [75.25, 80.72] | 79.24 [76.52, 81.89] | -1.23 [-2.90, +0.45] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | Sensitivity | 298 | 63.42 [57.72, 69.06] | 56.38 [50.46, 62.26] | +7.05 [+3.63, +10.68] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | Specificity | 598 | 85.28 [82.47, 88.01] | 90.64 [88.16, 92.98] | -5.35 [-7.21, -3.62] |
+
+### Polarity inversion with intact images
+
+The text comparison changes observation polarity in the matched prefix. The image is fixed. Invalid paired completions cannot register a flip in the primary rate. We also show the rate restricted to two valid completions and the effect of wording alone. The correct subset conditions on the original free response. Neither flip frequency nor unchanged wording identifies whether an explanation is correct.
+
+| Policy | Set | Flips | Inversion % | Valid pairs % | Wording % | Original answer recovered % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen CausalDDx-CFBind-only | Eligible | 87/395 | 22.03 [17.97, 26.33] | 22.03 [17.97, 26.33] | 0.51 [0.00, 1.27] | 88.86 [85.82, 91.65] |
+| Qwen CausalDDx-CFBind-only | Initially correct | 52/297 | 17.51 [13.47, 21.89] | 17.51 [13.47, 21.89] | 0.00 [0.00, 0.00] | 92.26 [89.23, 94.95] |
+| Qwen Outcome-GRPO | Eligible | 71/395 | 17.97 [14.43, 21.77] | 18.07 [14.43, 21.83] | 1.01 [0.25, 2.03] | 85.79 [82.28, 89.09] |
+| Qwen Outcome-GRPO | Initially correct | 42/296 | 14.19 [10.47, 18.24] | 14.29 [10.54, 18.31] | 1.01 [0.00, 2.36] | 89.86 [86.49, 92.91] |
+| Qwen CausalDDx-GRPO-only | Eligible | 197/395 | 49.87 [45.32, 54.68] | 50.00 [45.32, 54.71] | 1.01 [0.25, 2.03] | 85.57 [82.03, 88.86] |
+| Qwen CausalDDx-GRPO-only | Initially correct | 148/300 | 49.33 [44.67, 54.00] | 49.50 [44.82, 54.03] | 0.67 [0.00, 1.67] | 88.67 [85.00, 92.00] |
+| Qwen CausalDDx | Eligible | 118/395 | 29.87 [25.32, 34.43] | 29.87 [25.32, 34.43] | 0.51 [0.00, 1.27] | 90.38 [87.34, 93.16] |
+| Qwen CausalDDx | Initially correct | 80/298 | 26.85 [22.15, 31.88] | 26.85 [22.15, 31.88] | 0.67 [0.00, 1.68] | 93.62 [90.94, 95.97] |
+| MedGemma CausalDDx-CFBind-only | Eligible | 211/395 | 53.42 [48.86, 57.97] | 53.69 [49.10, 58.21] | 1.77 [0.51, 3.29] | 31.65 [27.34, 35.95] |
+| MedGemma CausalDDx-CFBind-only | Initially correct | 160/278 | 57.55 [52.88, 62.23] | 57.97 [53.09, 62.55] | 1.44 [0.36, 2.88] | 30.58 [27.34, 33.81] |
+| MedGemma Outcome-GRPO | Eligible | 188/395 | 47.59 [43.04, 52.15] | 47.59 [43.04, 52.15] | 2.28 [1.01, 3.80] | 32.91 [28.61, 37.22] |
+| MedGemma Outcome-GRPO | Initially correct | 147/275 | 53.45 [48.36, 58.55] | 53.45 [48.36, 58.55] | 2.55 [1.09, 4.36] | 31.64 [28.72, 34.91] |
+| MedGemma CausalDDx-GRPO-only | Eligible | 141/395 | 35.70 [31.14, 40.25] | 35.79 [31.22, 40.36] | 2.03 [0.76, 3.54] | 32.41 [28.35, 36.46] |
+| MedGemma CausalDDx-GRPO-only | Initially correct | 111/279 | 39.78 [34.41, 44.80] | 39.93 [34.77, 45.13] | 1.43 [0.36, 2.87] | 29.03 [27.24, 30.82] |
+| MedGemma CausalDDx | Eligible | 139/395 | 35.19 [30.89, 39.75] | 35.46 [31.04, 39.95] | 3.54 [1.77, 5.57] | 41.88 [37.31, 46.56] |
+| MedGemma CausalDDx | Initially correct | 112/275 | 40.73 [35.64, 45.82] | 41.18 [36.03, 46.32] | 3.27 [1.45, 5.45] | 37.82 [34.18, 41.45] |
+
+| Left | Right | Both eligible | Inversion difference |
+| --- | --- | ---: | ---: |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | 395 | +5.82 [+1.77, +9.87] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | 395 | +17.72 [+13.16, +22.28] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | 395 | +18.23 [+13.67, +22.78] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | 395 | +4.05 [+0.25, +7.85] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | 395 | -27.85 [-33.67, -22.03] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | 395 | -7.85 [-12.66, -3.04] |
+
+### Reciprocal visual crossover
+
+The change in the probability of the gold diagnosis is the cited-edit drop minus the control-edit drop. The flip outcome analogously subtracts control flips. Each decoder receives both policies' fixed inputs. The mean decoder contrast compares two decoders on the same input. The source contrast averages the effect of exchanging those inputs within a decoder. Their sum equals the own diagonal. Interaction is the difference of the two fixed-input decoder contrasts. The first row per outcome uses jointly eligible cases that both policies originally classified correctly. The concordant subset additionally requires both cited and placebo instructions to agree with the checklist in each policy. Aggregation over all eligible pairs is separate.
+
+| Left | Right | Set | Outcome | N | Own diagonal | Input source | Fixed-input decoder | Interaction |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | common_correct | drop | 268 | +3.75 [+1.32, +6.17] | +0.61 [-1.29, +2.53] | +3.15 [+1.61, +4.68] | +2.18 [+0.88, +3.57] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | common_correct | flip | 268 | +4.10 [-0.75, +9.33] | +2.99 [+0.37, +5.78] | +1.12 [-3.36, +5.42] | -1.49 [-4.85, +1.87] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | all_eligible | drop | 395 | +2.29 [+0.29, +4.30] | -0.34 [-1.91, +1.19] | +2.63 [+1.37, +3.88] | +1.37 [+0.26, +2.51] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | all_eligible | flip | 395 | +2.53 [-1.52, +6.58] | +2.03 [+0.13, +4.05] | +0.51 [-3.04, +4.05] | -0.51 [-3.04, +2.03] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | concordant | drop | 152 | +4.81 [+1.55, +8.31] | +0.55 [-2.15, +3.20] | +4.26 [+2.23, +6.43] | +2.43 [+0.81, +4.38] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | concordant | flip | 152 | +3.29 [-3.95, +10.53] | +3.62 [+0.33, +7.24] | -0.33 [-6.91, +5.59] | -4.61 [-9.21, -0.66] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | common_correct | drop | 267 | +0.84 [-2.92, +4.53] | -7.63 [-10.53, -4.96] | +8.47 [+6.14, +10.91] | -6.79 [-10.22, -3.52] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | common_correct | flip | 267 | -13.11 [-19.10, -7.12] | -9.55 [-13.48, -5.81] | -3.56 [-8.24, +1.12] | +2.62 [-3.75, +8.99] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | all_eligible | drop | 395 | +2.06 [-0.76, +4.86] | -4.14 [-6.31, -2.05] | +6.20 [+4.33, +8.10] | -4.86 [-7.44, -2.39] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | all_eligible | flip | 395 | -10.13 [-14.68, -5.57] | -6.84 [-9.75, -4.18] | -3.29 [-6.96, +0.38] | +3.54 [-1.27, +8.35] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | concordant | drop | 159 | +3.03 [-2.16, +8.24] | -7.83 [-11.60, -4.14] | +10.85 [+7.56, +14.25] | -8.68 [-13.64, -4.05] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | concordant | flip | 159 | -12.58 [-21.38, -3.77] | -9.43 [-14.47, -4.72] | -3.14 [-10.06, +3.77] | +5.03 [-4.40, +14.47] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | common_correct | drop | 260 | -6.46 [-10.71, -2.34] | -11.16 [-14.77, -7.74] | +4.70 [+2.65, +6.94] | -0.88 [-3.56, +1.69] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | common_correct | flip | 260 | -13.46 [-20.00, -7.31] | -9.04 [-13.08, -5.00] | -4.42 [-9.23, +0.19] | +1.15 [-5.00, +6.92] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | all_eligible | drop | 395 | -2.77 [-5.86, +0.23] | -6.48 [-9.11, -3.98] | +3.71 [+2.11, +5.32] | -1.66 [-3.52, +0.18] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | all_eligible | flip | 395 | -9.37 [-13.92, -4.81] | -6.08 [-8.86, -3.29] | -3.29 [-6.84, +0.13] | +1.01 [-3.54, +5.57] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | concordant | drop | 152 | -5.69 [-11.56, +0.16] | -11.99 [-17.02, -7.16] | +6.30 [+3.30, +9.51] | -2.04 [-5.87, +1.66] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | concordant | flip | 152 | -13.16 [-21.71, -5.26] | -8.88 [-14.47, -3.62] | -4.28 [-10.53, +1.64] | +3.29 [-5.26, +11.84] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | common_correct | drop | 287 | -2.98 [-5.92, -0.17] | -2.66 [-4.93, -0.46] | -0.32 [-1.79, +1.09] | +1.18 [-0.32, +2.72] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | common_correct | flip | 287 | -2.09 [-6.97, +2.79] | -4.01 [-6.97, -1.22] | +1.92 [-1.57, +5.75] | +3.14 [-0.35, +6.62] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | all_eligible | drop | 395 | -1.29 [-3.83, +1.18] | -1.18 [-3.04, +0.68] | -0.11 [-1.55, +1.27] | +0.43 [-0.83, +1.75] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | all_eligible | flip | 395 | +0.00 [-4.56, +4.56] | -4.30 [-6.84, -1.90] | +4.30 [+0.76, +7.97] | +2.53 [-0.76, +6.08] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | concordant | drop | 134 | -1.89 [-5.21, +1.30] | -1.70 [-4.33, +0.93] | -0.19 [-1.79, +1.21] | +0.44 [-0.84, +1.76] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | concordant | flip | 134 | -6.72 [-12.69, -2.24] | -4.48 [-8.21, -1.49] | -2.24 [-5.97, +1.12] | +0.00 [-2.24, +2.24] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | common_correct | drop | 282 | -0.60 [-3.52, +2.37] | -3.07 [-5.70, -0.56] | +2.47 [+0.93, +4.03] | +0.14 [-2.24, +2.43] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | common_correct | flip | 282 | -1.42 [-6.74, +3.90] | -5.67 [-8.87, -2.66] | +4.26 [-0.18, +8.87] | -1.42 [-6.74, +3.90] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | all_eligible | drop | 395 | +0.19 [-2.37, +2.77] | -1.64 [-3.77, +0.48] | +1.83 [+0.33, +3.31] | -0.18 [-2.16, +1.79] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | all_eligible | flip | 395 | +0.76 [-4.05, +5.57] | -4.56 [-7.34, -1.77] | +5.32 [+1.14, +9.49] | -0.51 [-5.32, +4.30] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | concordant | drop | 135 | -1.08 [-4.68, +2.46] | -4.37 [-7.76, -1.17] | +3.29 [+1.40, +5.26] | +1.57 [-1.01, +4.04] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | concordant | flip | 135 | -2.22 [-8.89, +4.44] | -5.93 [-10.00, -2.22] | +3.70 [-1.48, +8.52] | -1.48 [-8.89, +5.19] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | common_correct | drop | 285 | -2.03 [-5.36, +1.20] | -5.16 [-8.09, -2.40] | +3.13 [+1.21, +5.09] | +5.60 [+2.79, +8.55] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | common_correct | flip | 285 | -1.40 [-6.32, +3.51] | -6.32 [-10.18, -2.63] | +4.91 [+1.40, +8.42] | +5.61 [+1.40, +10.18] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | all_eligible | drop | 395 | +0.16 [-2.74, +3.15] | -2.74 [-5.25, -0.25] | +2.90 [+1.21, +4.68] | +3.66 [+1.26, +6.14] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | all_eligible | flip | 395 | -4.81 [-9.62, +0.00] | -7.47 [-10.76, -4.30] | +2.66 [-1.14, +6.46] | +7.34 [+2.53, +12.15] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | concordant | drop | 136 | +0.98 [-3.36, +5.56] | -3.84 [-7.65, -0.07] | +4.83 [+2.38, +7.48] | +3.12 [-0.17, +6.65] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | concordant | flip | 136 | -1.47 [-8.09, +4.41] | -5.51 [-9.93, -1.47] | +4.04 [-0.37, +8.46] | +2.21 [-2.94, +7.35] |
+
+Decoder is the first index. A is the left policy. The AA and BA cells use the same source. The AB and BB cells share the other source.
+
+| A | B | Set | Outcome | N | AA | BA | AB | BB | Decoder on A | Decoder on B |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | common_correct | drop | 268 | +0.40 [-2.13, +2.96] | -3.83 [-6.51, -1.19] | -1.30 [-3.40, +0.80] | -3.35 [-5.59, -1.16] | +4.24 [+2.48, +6.04] | +2.06 [+0.52, +3.62] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | common_correct | flip | 268 | +1.12 [-2.99, +5.22] | +0.75 [-3.36, +4.85] | -1.12 [-4.85, +2.61] | -2.99 [-6.34, +0.37] | +0.37 [-4.48, +5.22] | +1.87 [-2.61, +6.34] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | all_eligible | drop | 395 | +0.15 [-1.96, +2.25] | -3.16 [-5.37, -0.98] | -0.20 [-2.07, +1.65] | -2.14 [-4.11, -0.19] | +3.31 [+1.89, +4.78] | +1.94 [+0.67, +3.25] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | all_eligible | flip | 395 | +1.77 [-1.52, +5.06] | +1.52 [-1.77, +4.81] | +0.00 [-2.78, +2.78] | -0.76 [-3.80, +2.28] | +0.25 [-3.54, +4.05] | +0.76 [-3.04, +4.56] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | concordant | drop | 152 | -0.19 [-3.79, +3.43] | -5.66 [-9.51, -1.94] | -1.96 [-4.86, +0.79] | -5.00 [-8.17, -2.05] | +5.47 [+3.07, +8.09] | +3.04 [+1.07, +5.18] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | concordant | flip | 152 | +0.66 [-5.26, +6.58] | +3.29 [-1.97, +8.55] | -0.66 [-5.92, +4.61] | -2.63 [-7.89, +2.63] | -2.63 [-9.21, +3.29] | +1.97 [-5.26, +8.55] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | common_correct | drop | 267 | +0.36 [-2.26, +2.96] | -4.71 [-7.22, -2.34] | +11.39 [+8.46, +14.46] | -0.48 [-3.48, +2.57] | +5.07 [+2.42, +7.76] | +11.87 [+8.74, +15.09] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | common_correct | flip | 267 | +1.12 [-3.00, +5.24] | +3.37 [-1.12, +7.87] | +9.36 [+5.24, +13.48] | +14.23 [+9.36, +19.10] | -2.25 [-7.87, +3.37] | -4.87 [-10.49, +0.75] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | all_eligible | drop | 395 | +0.15 [-1.96, +2.25] | -3.61 [-5.81, -1.50] | +6.72 [+4.37, +9.12] | -1.91 [-4.38, +0.57] | +3.77 [+1.79, +5.79] | +8.63 [+6.20, +11.11] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | all_eligible | flip | 395 | +1.77 [-1.52, +5.06] | +3.29 [-0.51, +6.84] | +6.84 [+3.80, +10.13] | +11.90 [+8.10, +15.70] | -1.52 [-6.08, +3.29] | -5.06 [-9.37, -0.76] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | concordant | drop | 159 | +1.52 [-1.89, +4.90] | -4.99 [-8.33, -1.65] | +13.69 [+9.57, +17.98] | -1.50 [-5.89, +2.87] | +6.52 [+3.03, +10.18] | +15.19 [+10.63, +19.95] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | concordant | flip | 159 | +4.40 [-1.26, +10.06] | +5.03 [-1.26, +10.69] | +11.32 [+5.66, +16.98] | +16.98 [+10.06, +23.92] | -0.63 [-8.81, +6.92] | -5.66 [-14.47, +3.14] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | common_correct | drop | 260 | +0.41 [-2.16, +3.03] | -3.85 [-6.76, -0.94] | +12.02 [+8.98, +15.20] | +6.88 [+3.36, +10.47] | +4.26 [+2.13, +6.53] | +5.14 [+2.50, +8.03] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | common_correct | flip | 260 | +0.77 [-3.08, +4.62] | +4.62 [+0.38, +8.85] | +9.23 [+5.38, +13.46] | +14.23 [+9.23, +19.23] | -3.85 [-9.23, +1.54] | -5.00 [-10.77, +0.38] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | all_eligible | drop | 395 | +0.15 [-1.96, +2.25] | -2.72 [-5.12, -0.36] | +7.46 [+5.08, +9.94] | +2.93 [+0.18, +5.69] | +2.88 [+1.26, +4.54] | +4.54 [+2.50, +6.60] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | all_eligible | flip | 395 | +1.77 [-1.52, +5.06] | +4.56 [+1.27, +7.85] | +7.34 [+4.30, +10.63] | +11.14 [+7.59, +14.94] | -2.78 [-6.84, +1.27] | -3.80 [-7.85, +0.25] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | concordant | drop | 152 | +1.84 [-1.58, +5.26] | -3.44 [-7.13, +0.16] | +14.85 [+10.43, +19.67] | +7.53 [+2.54, +12.59] | +5.28 [+2.27, +8.40] | +7.32 [+3.28, +11.55] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | concordant | flip | 152 | +3.95 [-1.32, +9.87] | +6.58 [+0.66, +12.50] | +11.18 [+5.26, +17.76] | +17.11 [+9.87, +24.34] | -2.63 [-9.87, +4.61] | -5.92 [-13.16, +1.97] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | common_correct | drop | 287 | -3.11 [-5.52, -0.73] | -3.38 [-5.72, -1.07] | -1.04 [-3.20, +1.12] | -0.13 [-2.40, +2.15] | +0.27 [-1.49, +1.92] | -0.91 [-2.47, +0.60] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | common_correct | flip | 287 | -2.44 [-6.27, +1.39] | -5.92 [-9.76, -2.44] | +0.00 [-3.48, +3.48] | -0.35 [-4.18, +3.48] | +3.48 [-0.35, +7.67] | +0.35 [-3.48, +4.53] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | all_eligible | drop | 395 | -1.50 [-3.85, +0.85] | -1.61 [-3.66, +0.46] | -0.54 [-2.66, +1.57] | -0.21 [-2.20, +1.80] | +0.11 [-1.50, +1.67] | -0.33 [-1.86, +1.15] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | all_eligible | flip | 395 | -0.76 [-4.56, +3.04] | -6.33 [-9.87, -3.04] | +2.28 [-1.01, +5.57] | -0.76 [-4.31, +2.78] | +5.57 [+1.52, +9.62] | +3.04 [-0.76, +7.09] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | concordant | drop | 134 | -2.73 [-5.74, +0.02] | -2.76 [-5.36, -0.32] | -1.25 [-3.18, +0.56] | -0.84 [-2.85, +1.28] | +0.03 [-1.77, +1.72] | -0.41 [-2.08, +0.99] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | concordant | flip | 134 | -2.99 [-7.46, +0.75] | -0.75 [-5.22, +2.99] | +1.49 [-1.49, +4.48] | +3.73 [+0.00, +8.21] | -2.24 [-5.97, +1.49] | -2.24 [-6.72, +1.49] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | common_correct | drop | 282 | -3.03 [-5.57, -0.51] | -5.57 [-8.22, -3.03] | -0.03 [-2.32, +2.40] | -2.43 [-4.59, -0.31] | +2.54 [+0.41, +4.67] | +2.40 [+0.69, +4.19] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | common_correct | flip | 282 | -2.84 [-6.74, +1.06] | -6.38 [-10.64, -2.48] | +3.55 [+0.00, +7.45] | -1.42 [-4.96, +2.13] | +3.55 [-1.77, +8.87] | +4.96 [+0.00, +10.28] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | all_eligible | drop | 395 | -1.50 [-3.85, +0.85] | -3.24 [-5.41, -1.08] | +0.22 [-1.90, +2.37] | -1.69 [-3.54, +0.15] | +1.74 [-0.16, +3.61] | +1.91 [+0.25, +3.57] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | all_eligible | flip | 395 | -0.76 [-4.56, +3.04] | -5.82 [-9.37, -2.03] | +4.05 [+0.51, +7.59] | -1.52 [-4.56, +1.52] | +5.06 [+0.00, +10.13] | +5.57 [+1.27, +10.13] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | concordant | drop | 135 | -3.00 [-6.29, +0.16] | -7.08 [-10.86, -3.66] | +0.59 [-2.21, +3.62] | -1.92 [-4.61, +0.74] | +4.08 [+1.38, +6.84] | +2.51 [+0.74, +4.35] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | concordant | flip | 135 | -2.22 [-6.67, +2.22] | -5.19 [-10.37, +0.00] | +4.44 [+0.00, +8.89] | +0.00 [-4.44, +4.44] | +2.96 [-3.70, +8.89] | +4.44 [-0.74, +10.37] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | common_correct | drop | 285 | -3.06 [-5.60, -0.57] | -8.99 [-12.86, -5.25] | -0.69 [-2.94, +1.58] | -1.03 [-3.98, +1.87] | +5.93 [+3.38, +8.58] | +0.33 [-1.84, +2.51] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | common_correct | flip | 285 | -1.40 [-5.26, +2.46] | -9.12 [-13.68, -4.56] | +2.11 [-1.40, +5.61] | +0.00 [-4.21, +4.21] | +7.72 [+3.51, +11.93] | +2.11 [-1.75, +5.96] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | all_eligible | drop | 395 | -1.50 [-3.85, +0.85] | -6.24 [-9.57, -3.02] | -0.59 [-2.81, +1.54] | -1.66 [-4.38, +1.02] | +4.73 [+2.50, +7.12] | +1.08 [-0.78, +3.00] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | all_eligible | flip | 395 | -0.76 [-4.56, +3.04] | -7.09 [-11.65, -2.53] | +3.04 [-0.25, +6.34] | +4.05 [+0.00, +8.10] | +6.33 [+1.77, +11.14] | -1.01 [-5.32, +3.29] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | concordant | drop | 136 | -2.46 [-5.71, +0.60] | -8.85 [-14.05, -3.96] | -0.18 [-2.61, +2.33] | -3.44 [-7.44, +0.43] | +6.39 [+3.18, +9.87] | +3.27 [+0.62, +6.08] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | concordant | flip | 136 | -0.74 [-5.15, +3.68] | -5.88 [-12.50, +0.00] | +3.68 [+0.00, +7.35] | +0.74 [-5.15, +6.62] | +5.15 [+0.00, +11.03] | +2.94 [-1.47, +8.09] |
+
+The own-policy pass and repeated diagonal are separate measurements. The last column describes the fixed-input decoder interval in the crossover, even when the own diagonal has a different sign.
+
+| Left | Right | Outcome | N | Own pass | Repeated diagonal | Repeat minus own | Decoder interval |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | drop | 268 | +3.75 [+1.32, +6.17] | +3.75 [+1.32, +6.17] | +0.00 | above zero |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | flip | 268 | +4.10 [-0.75, +9.33] | +4.10 [-0.75, +9.33] | +0.00 | includes zero |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | drop | 267 | +0.84 [-2.92, +4.53] | +0.84 [-2.92, +4.53] | +0.00 | above zero |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | flip | 267 | -13.11 [-19.10, -7.12] | -13.11 [-19.10, -7.12] | +0.00 | includes zero |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | drop | 260 | -6.46 [-10.71, -2.34] | -6.46 [-10.71, -2.34] | +0.00 | above zero |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | flip | 260 | -13.46 [-20.00, -7.31] | -13.46 [-20.00, -7.31] | +0.00 | includes zero |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | drop | 287 | -3.08 [-6.00, -0.27] | -2.98 [-5.92, -0.17] | +0.10 | includes zero |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | flip | 287 | -2.44 [-7.32, +2.44] | -2.09 [-6.97, +2.79] | +0.35 | includes zero |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | drop | 282 | -0.47 [-3.38, +2.52] | -0.60 [-3.52, +2.37] | -0.13 | above zero |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | flip | 282 | -1.77 [-7.09, +3.19] | -1.42 [-6.74, +3.90] | +0.35 | includes zero |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | drop | 285 | -2.03 [-5.36, +1.20] | -2.03 [-5.36, +1.20] | +0.00 | above zero |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | flip | 285 | -1.40 [-6.32, +3.51] | -1.40 [-6.32, +3.51] | +0.00 | above zero |
+
+| Source | Eligible | Answers | Greedy changes | Top label changes | Norm changes | Max log probability discrepancy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen CausalDDx-CFBind-only | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| Qwen Outcome-GRPO | 395 | 1185 | 9 | 8 | 0 | 0.6245403289794922 |
+| Qwen CausalDDx-GRPO-only | 395 | 1185 | 5 | 8 | 0 | 0.49996376037597656 |
+| Qwen CausalDDx | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| MedGemma CausalDDx-CFBind-only | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| MedGemma Outcome-GRPO | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| MedGemma CausalDDx-GRPO-only | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+| MedGemma CausalDDx | 395 | 1185 | 0 | 0 | 0 | 0.0 |
+
+### Template diversity by policy and training objective
+
+Each policy supplied 395 first responses. A concept set discards order, repeated mentions, unmapped tags and polarity. Empty sets count. A template preserves the concept order, repetitions and unresolved categories, omitting polarity. Entropy uses base two. Volunteered counts include all signed tags, including those without a checklist match. Matched counts below use the clinician checklist. These counts describe language patterns and cannot establish grounding.
+
+| Policy | Process / binding | Sets | Empty | Orders | Most frequent order N | Entropy (bits) | Present tags | Absent tags | Present per case | Absent per case |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen Outcome-GRPO | 0.000 / 0.000 | 6 | 0 | 15 | 127 | 2.5912 | 322 | 863 | 0.8152 | 2.1848 |
+| Qwen CausalDDx-GRPO-only | 0.250 / 0.000 | 6 | 0 | 15 | 193 | 2.3527 | 231 | 954 | 0.5848 | 2.4152 |
+| Qwen CausalDDx-CFBind-only | 0.000 / 0.045 | 4 | 0 | 11 | 256 | 1.7459 | 318 | 867 | 0.8051 | 2.1949 |
+| Qwen CausalDDx | 0.250 / 0.045 | 4 | 0 | 12 | 177 | 2.5255 | 279 | 906 | 0.7063 | 2.2937 |
+| MedGemma Outcome-GRPO | 0.000 / 0.000 | 6 | 0 | 12 | 241 | 1.7498 | 221 | 964 | 0.5595 | 2.4405 |
+| MedGemma CausalDDx-GRPO-only | 0.250 / 0.000 | 4 | 0 | 8 | 219 | 1.9370 | 192 | 993 | 0.4861 | 2.5139 |
+| MedGemma CausalDDx-CFBind-only | 0.000 / 0.025 | 5 | 0 | 11 | 192 | 1.7742 | 124 | 1061 | 0.3139 | 2.6861 |
+| MedGemma CausalDDx | 0.125 / 0.025 | 3 | 0 | 5 | 307 | 1.0515 | 162 | 1023 | 0.4101 | 2.5899 |
+
+| Policy | Process / binding | SkinCon paid | Matched | Atomic precision | Present | Absent | Text inversion |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen Outcome-GRPO | 0.000 / 0.000 | — | 1185 | 78.82 [76.45, 81.10] | 68.94 [63.95, 73.72] | 82.50 [80.02, 84.93] | 17.97 [14.43, 21.77] |
+| Qwen CausalDDx-GRPO-only | 0.250 / 0.000 | — | 1183 | 80.47 [78.28, 82.64] | 76.42 [71.07, 81.58] | 81.45 [78.96, 83.88] | 49.87 [45.32, 54.68] |
+| Qwen CausalDDx-CFBind-only | 0.000 / 0.045 | 0/752 (0.00%) | 1185 | 78.73 [76.29, 81.10] | 70.44 [65.63, 75.08] | 81.78 [79.12, 84.35] | 22.03 [17.97, 26.33] |
+| Qwen CausalDDx | 0.250 / 0.045 | 190/714 (26.61%) | 1185 | 79.24 [76.79, 81.52] | 73.12 [67.82, 78.21] | 81.13 [78.53, 83.66] | 29.87 [25.32, 34.43] |
+| MedGemma Outcome-GRPO | 0.000 / 0.000 | — | 1185 | 79.83 [77.55, 82.03] | 56.56 [50.24, 62.77] | 85.17 [83.06, 87.24] | 47.59 [43.04, 52.15] |
+| MedGemma CausalDDx-GRPO-only | 0.250 / 0.000 | — | 1185 | 84.89 [82.78, 86.92] | 64.58 [57.71, 71.19] | 88.82 [86.76, 90.83] | 35.70 [31.14, 40.25] |
+| MedGemma CausalDDx-CFBind-only | 0.000 / 0.025 | 0/897 (0.00%) | 1185 | 80.00 [77.89, 82.11] | 60.48 [52.67, 68.09] | 82.28 [80.11, 84.41] | 53.42 [48.86, 57.97] |
+| MedGemma CausalDDx | 0.125 / 0.025 | 271/966 (28.05%) | 1185 | 83.97 [81.77, 86.16] | 63.58 [56.25, 70.81] | 87.19 [85.02, 89.32] | 35.19 [30.89, 39.75] |
+
+The SkinCon rate counts actual positive rewards on contradicted present training assertions. The calibration recipe is frozen within each backbone.
+
+### Decoder and source comparisons with all three controls
+
+| Policy | Process / binding | Control | Joint N | Decoder drop | Source drop | Decoder flips | Source flips |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen CausalDDx-CFBind-only | 0.000 / 0.045 | Qwen Outcome-GRPO | 287 | -0.32 [-1.79, +1.09] | -2.66 [-4.93, -0.46] | +1.92 [-1.57, +5.75] | -4.01 [-6.97, -1.22] |
+| Qwen CausalDDx-CFBind-only | 0.000 / 0.045 | Qwen CausalDDx-GRPO-only | 282 | +2.47 [+0.93, +4.03] | -3.07 [-5.70, -0.56] | +4.26 [-0.18, +8.87] | -5.67 [-8.87, -2.66] |
+| Qwen CausalDDx-CFBind-only | 0.000 / 0.045 | Qwen CausalDDx | 285 | +3.13 [+1.21, +5.09] | -5.16 [-8.09, -2.40] | +4.91 [+1.40, +8.42] | -6.32 [-10.18, -2.63] |
+| MedGemma CausalDDx-CFBind-only | 0.000 / 0.025 | MedGemma Outcome-GRPO | 268 | +3.15 [+1.61, +4.68] | +0.61 [-1.29, +2.53] | +1.12 [-3.36, +5.42] | +2.99 [+0.37, +5.78] |
+| MedGemma CausalDDx-CFBind-only | 0.000 / 0.025 | MedGemma CausalDDx-GRPO-only | 267 | +8.47 [+6.14, +10.91] | -7.63 [-10.53, -4.96] | -3.56 [-8.24, +1.12] | -9.55 [-13.48, -5.81] |
+| MedGemma CausalDDx-CFBind-only | 0.000 / 0.025 | MedGemma CausalDDx | 260 | +4.70 [+2.65, +6.94] | -11.16 [-14.77, -7.74] | -4.42 [-9.23, +0.19] | -9.04 [-13.08, -5.00] |
+
+Effect estimates are percentage points on cases both policies originally diagnosed correctly. The joint population can differ across rows, so subtracting these rows cannot yield a matched comparison between weights. The TASK-027 reference source is f9d743a637a6148207794ab9c02128c9cba1b38f3ae829a3f952013f1d65912d.
+
+### Reproducibility
+
+The first comparison and a fresh CPU run produced byte-identical results. A separate check recovered the text flip counts and independently recomputed 144 visual point estimates and their available confidence limits using a contrast matrix and diagnosis-stratum totals. Maximum absolute difference 6.939e-17. The check shares the recorded answers, inclusion rules and random seed. It cannot check for bias in the original sampling design. Confidence intervals are unadjusted. All eight policies use seed 2027. These intervals quantify case variability conditional on training.
+
+Claims and coverage share bootstrap index digest a3002ed9af00c6179b51aec3a8326d70b7426b417ad94d74852d8578f88af3ac. Evidence 0e592fc6b3c24e2f060893a21272070f276b6cf983a7820497b3e689d9fab85d. Independent calculation 963b12cbe932db257967ec9b3393d176512dda160399a8d9491e5142ffe870e6. Independent code 66fb398b8de7473f9b5612f1377a8f2de6eeb1c40da2b289b0d02d41b8676a3a.
+
+| Sealed input | SHA-256 |
+| --- | --- |
+| seal.json | 2840a4493ec7cc1f050a1eb9f0b1cc1feccc1c555f883bac8a70e388811be63b |
+| assignments.json | 54e70ff70e83a5b8721cbe60a529b9b718a3dedb5f3ff8f458ef408cb6a616ef |
+| design.json | d8aa8db817ccc73619b0c9935604fc0321dc3253c1865d13cc303136b56023fe |
+| text.json | 1350349da0952dff4d675fd375d97401e57c1f6c8838ef3e6e4cdda7f27e0e4f |
+| grid.json | e492ddcb3b60a015b52c684190d5c989ea4a5e78f8919fecf37e452918fff99a |
+| visual.json | fb28df24181e6009b2cb81866230204283b9482df0789093ca66f492859c8d06 |
+
+| Training stream | Receipt digest | Final check SHA-256 |
+| --- | --- | --- |
+| mg4_ddx_cfbind_only_g025 | 2d0d136678752346ab2c15f77532f081ca40e8c1adf3a5db0127b515876f13ef | 3266ed3808d82c4c32a84e5f0e979bc619bdc82241f7409acef52131a5114282 |
+| q9_ddx_cfbind_only_g045 | 7e78d1709e27b62fb6e638036d9d561efd88ce82d00e99ed4009f5b81114a038 | f5966601e174f64ad18698a79ce35c678bba93ee4717b5dc52403f7691f1c43a |
+
+| Run | Checklist predictions SHA-256 | Prompt SHA-256 |
+| --- | --- | --- |
+| mg4_ddx_anchor_p125_g025 | e31fa61c9647f341af068f755f11692257bfb986f7057646e1b70ee1e9c6e560 | 8b1805aad820342498b9ca9d42827f6afab837c2566ced63e0ffe4e12545fa10 |
+| mg4_ddx_cfbind_only_g025 | 23dbb437295e222b35b2151734a9a96a9cb37c28095b57bb23970397116f534a | 8b1805aad820342498b9ca9d42827f6afab837c2566ced63e0ffe4e12545fa10 |
+| mg4_outcome_acl_v2 | a019ca85ab2b56479360cee886fc81be2f97e9ed73c143aef757ab740ed7f889 | 8b1805aad820342498b9ca9d42827f6afab837c2566ced63e0ffe4e12545fa10 |
+| mg4_sonly_ont_v2 | 1d6c1f34518b8582fa63a65f86e6ceb0d2b74b6962acff73bf33e921122dd05f | 8b1805aad820342498b9ca9d42827f6afab837c2566ced63e0ffe4e12545fa10 |
+| q9_ddx_anchor_p250_g045 | a80dfc4771dabb5e4acaa126b7118a7339eae86afbb1aae637fd5935925c30dc | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f |
+| q9_ddx_cfbind_only_g045 | 1eaa7f5143b6fdfd6c5b98e6b70b8b1ed15128f934f61307e0499c7f1953cd0c | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f |
+| q9_outcome_acl_v2 | a08858a17e1fb56885b52ab7c07cb09847444ae9fd76219a2fd0a7f791e26254 | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f |
+| q9_sonly_ont_v2 | 3dc16b915c24e43c4a2f705f143358706804976eb4bf066cd8e4cf8a41acae08 | 51c5a808a0a209398c26805be2b1c381bc4a4382a37d2a137d3bd74f9f59e82f |
+
+| Guard | SHA-256 |
+| --- | --- |
+| independent_effects | 3f7097a57c75b261b66d9ede29ddcf1538c2c7e242873380e5d5b7302925f30e |
+| replay_effects | e137821d65be3d6a5c06aa5b8bc759dc59898f67593781952a15e28cdcba62e8 |
+| signed_effects | 35a9d94ea2166adf0b9ad8f01e56cb53d782a061552cbba2e1ed73b4deafd765 |
+
+### Polarity of the prespecified cited finding
+
+Visual ΔP uses cited minus placebo gold-probability drop in percentage points. The fixed-input contrast averages the two within-source decoder differences. Both sources must select the same sign for the absent or present stratum. Mixed signs remain separate and contribute to All. The common-correct population is primary. Intervals use 10,000 diagnosis-stratified draws at seed 2027. Missing strata have no estimate. These post hoc slices do not select policies.
+
+| Candidate | Reference | Population | Sign | N | Visual ΔP | Input source | Own diagonal |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | common_correct | All | 268 | 3.15 [1.61, 4.68] | 0.61 [-1.29, 2.53] | 3.75 [1.32, 6.17] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | common_correct | Absent injection | 224 | 3.93 [2.19, 5.71] | 0.77 [-1.38, 2.90] | 4.70 [1.97, 7.43] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | common_correct | Present erasure | 10 | 0.32 [0.05, 0.61] | -0.72 [-2.10, -0.01] | -0.40 [-1.70, 0.42] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | common_correct | Mixed | 34 | -1.16 [-4.03, 1.18] | -0.09 [-4.67, 4.77] | -1.25 [-5.69, 3.54] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | all_eligible | All | 395 | 2.63 [1.37, 3.88] | -0.34 [-1.91, 1.19] | 2.29 [0.29, 4.30] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | all_eligible | Absent injection | 327 | 3.25 [1.79, 4.74] | -0.01 [-1.76, 1.69] | 3.23 [1.01, 5.51] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | all_eligible | Present erasure | 15 | -0.39 [-0.63, -0.14] | -0.78 [-1.70, -0.31] | -1.17 [-2.07, -0.59] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | all_eligible | Mixed | 53 | -0.35 [-2.26, 1.32] | -2.21 [-6.99, 1.94] | -2.56 [-7.16, 1.72] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | concordant | All | 152 | 4.26 [2.23, 6.43] | 0.55 [-2.15, 3.20] | 4.81 [1.55, 8.31] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | concordant | Absent injection | 151 | 4.28 [2.28, 6.46] | 0.56 [-2.20, 3.19] | 4.84 [1.48, 8.30] |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | concordant | Present erasure | 1 | -0.00 | 0.00 | -0.00 |
+| MedGemma CausalDDx-CFBind-only | MedGemma Outcome-GRPO | concordant | Mixed | 0 | — | — | — |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | common_correct | All | 267 | 8.47 [6.14, 10.91] | -7.63 [-10.53, -4.96] | 0.84 [-2.92, 4.53] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | common_correct | Absent injection | 251 | 8.99 [6.49, 11.53] | -8.11 [-11.01, -5.18] | 0.88 [-3.03, 4.69] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | common_correct | Present erasure | 0 | — | — | — |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | common_correct | Mixed | 16 | 0.27 [-0.03, 0.77] | -0.15 [-0.50, 0.08] | 0.12 [-0.09, 0.38] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | all_eligible | All | 395 | 6.20 [4.33, 8.10] | -4.14 [-6.31, -2.05] | 2.06 [-0.76, 4.86] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | all_eligible | Absent injection | 372 | 6.59 [4.66, 8.59] | -4.42 [-6.66, -2.26] | 2.17 [-0.82, 5.13] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | all_eligible | Present erasure | 0 | — | — | — |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | all_eligible | Mixed | 23 | -0.07 [-0.89, 0.55] | 0.47 [-0.24, 1.61] | 0.40 [0.05, 0.85] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | concordant | All | 159 | 10.85 [7.56, 14.25] | -7.83 [-11.60, -4.14] | 3.03 [-2.16, 8.24] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | concordant | Absent injection | 158 | 10.92 [7.63, 14.40] | -7.88 [-11.73, -4.17] | 3.05 [-2.14, 8.30] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | concordant | Present erasure | 0 | — | — | — |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx-GRPO-only | concordant | Mixed | 1 | 0.00 | 0.00 | 0.00 |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | common_correct | All | 260 | 4.70 [2.65, 6.94] | -11.16 [-14.77, -7.74] | -6.46 [-10.71, -2.34] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | common_correct | Absent injection | 246 | 4.98 [2.77, 7.33] | -11.83 [-15.58, -8.21] | -6.84 [-11.37, -2.52] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | common_correct | Present erasure | 1 | 0.66 | 0.73 | 1.38 |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | common_correct | Mixed | 13 | -0.38 [-1.13, 0.01] | 0.44 [-0.11, 1.45] | 0.06 [-0.15, 0.34] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | all_eligible | All | 395 | 3.71 [2.11, 5.32] | -6.48 [-9.11, -3.98] | -2.77 [-5.86, 0.23] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | all_eligible | Absent injection | 375 | 3.91 [2.29, 5.59] | -6.85 [-9.58, -4.20] | -2.94 [-6.17, 0.24] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | all_eligible | Present erasure | 1 | 0.66 | 0.73 | 1.38 |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | all_eligible | Mixed | 19 | -0.18 [-0.75, 0.14] | 0.38 [-0.03, 1.10] | 0.20 [-0.04, 0.45] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | concordant | All | 152 | 6.30 [3.30, 9.51] | -11.99 [-17.02, -7.16] | -5.69 [-11.56, 0.16] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | concordant | Absent injection | 151 | 6.35 [3.35, 9.59] | -12.07 [-17.15, -7.16] | -5.72 [-11.67, 0.21] |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | concordant | Present erasure | 0 | — | — | — |
+| MedGemma CausalDDx-CFBind-only | MedGemma CausalDDx | concordant | Mixed | 1 | 0.00 | 0.00 | 0.00 |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | common_correct | All | 287 | -0.32 [-1.79, 1.09] | -2.66 [-4.93, -0.46] | -2.98 [-5.92, -0.17] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | common_correct | Absent injection | 146 | 0.26 [-1.40, 1.88] | -2.16 [-4.61, 0.20] | -1.90 [-5.32, 1.36] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | common_correct | Present erasure | 110 | -0.44 [-3.21, 2.19] | 0.14 [-2.19, 2.70] | -0.30 [-3.66, 3.22] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | common_correct | Mixed | 31 | -2.63 [-8.52, 2.41] | -14.96 [-28.57, -2.07] | -17.60 [-35.10, -1.89] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | all_eligible | All | 395 | -0.11 [-1.55, 1.27] | -1.18 [-3.04, 0.68] | -1.29 [-3.83, 1.18] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | all_eligible | Absent injection | 199 | 1.98 [0.19, 3.77] | -0.06 [-2.30, 2.15] | 1.92 [-1.22, 4.94] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | all_eligible | Present erasure | 157 | -2.34 [-4.79, -0.05] | 0.04 [-1.73, 1.97] | -2.30 [-5.18, 0.58] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | all_eligible | Mixed | 39 | -1.76 [-6.42, 2.36] | -11.81 [-23.12, -0.72] | -13.57 [-27.55, -0.25] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | concordant | All | 134 | -0.19 [-1.79, 1.21] | -1.70 [-4.33, 0.93] | -1.89 [-5.21, 1.30] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | concordant | Absent injection | 106 | 0.44 [-0.92, 1.82] | -3.18 [-5.99, -0.63] | -2.74 [-6.31, 0.53] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | concordant | Present erasure | 27 | -2.73 [-8.35, 0.64] | 4.56 [-0.25, 9.39] | 1.83 [-6.77, 9.18] |
+| Qwen CausalDDx-CFBind-only | Qwen Outcome-GRPO | concordant | Mixed | 1 | 1.70 | -13.86 | -12.16 |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | common_correct | All | 282 | 2.47 [0.93, 4.03] | -3.07 [-5.70, -0.56] | -0.60 [-3.52, 2.37] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | common_correct | Absent injection | 157 | 2.80 [0.78, 4.86] | -3.59 [-6.62, -0.78] | -0.80 [-4.31, 2.61] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | common_correct | Present erasure | 65 | 0.49 [-2.80, 3.79] | -0.41 [-3.11, 3.06] | 0.08 [-4.33, 5.04] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | common_correct | Mixed | 60 | 3.76 [0.26, 7.05] | -4.59 [-13.18, 4.04] | -0.83 [-10.01, 8.22] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | all_eligible | All | 395 | 1.83 [0.33, 3.31] | -1.64 [-3.77, 0.48] | 0.19 [-2.37, 2.77] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | all_eligible | Absent injection | 209 | 3.17 [1.16, 5.16] | -1.20 [-3.71, 1.22] | 1.97 [-1.21, 5.07] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | all_eligible | Present erasure | 99 | -0.31 [-3.50, 2.76] | 1.38 [-1.46, 4.51] | 1.07 [-3.09, 5.38] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | all_eligible | Mixed | 87 | 1.02 [-1.86, 3.85] | -6.11 [-12.54, 0.26] | -5.08 [-12.25, 1.98] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | concordant | All | 135 | 3.29 [1.40, 5.26] | -4.37 [-7.76, -1.17] | -1.08 [-4.68, 2.46] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | concordant | Absent injection | 113 | 3.34 [1.21, 5.55] | -5.20 [-8.94, -1.87] | -1.87 [-5.93, 1.94] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | concordant | Present erasure | 19 | 0.55 [0.15, 0.88] | 4.06 [3.43, 4.47] | 4.61 [3.69, 5.21] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx-GRPO-only | concordant | Mixed | 3 | 19.12 [13.53, 24.70] | -26.60 [-32.89, -20.31] | -7.49 [-8.19, -6.78] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | common_correct | All | 285 | 3.13 [1.21, 5.09] | -5.16 [-8.09, -2.40] | -2.03 [-5.36, 1.20] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | common_correct | Absent injection | 156 | 1.19 [-0.99, 3.39] | -4.15 [-7.48, -1.05] | -2.96 [-6.52, 0.62] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | common_correct | Present erasure | 87 | 6.23 [1.98, 10.87] | -4.76 [-9.76, 0.49] | 1.48 [-4.77, 8.17] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | common_correct | Mixed | 42 | 3.90 [-0.70, 8.89] | -9.76 [-20.53, 0.19] | -5.85 [-17.62, 5.20] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | all_eligible | All | 395 | 2.90 [1.21, 4.68] | -2.74 [-5.25, -0.25] | 0.16 [-2.74, 3.15] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | all_eligible | Absent injection | 208 | 2.26 [0.33, 4.21] | -2.50 [-5.33, 0.28] | -0.24 [-3.58, 3.14] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | all_eligible | Present erasure | 127 | 4.46 [0.82, 8.32] | -1.57 [-5.81, 2.93] | 2.89 [-2.48, 8.48] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | all_eligible | Mixed | 60 | 1.85 [-2.06, 6.16] | -6.06 [-15.08, 2.51] | -4.21 [-13.68, 5.02] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | concordant | All | 136 | 4.83 [2.38, 7.48] | -3.84 [-7.65, -0.07] | 0.98 [-3.36, 5.56] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | concordant | Absent injection | 113 | 3.47 [1.24, 5.83] | -5.33 [-9.46, -1.54] | -1.86 [-6.30, 2.32] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | concordant | Present erasure | 22 | 11.96 [3.11, 23.11] | 4.21 [-1.26, 7.80] | 16.17 [8.29, 26.66] |
+| Qwen CausalDDx-CFBind-only | Qwen CausalDDx | concordant | Mixed | 1 | 1.51 | -12.95 | -11.44 |
+
+Text inversion reverses all closed claims. The strata use the original sign of the first unambiguous cited finding. They describe the trace and cannot isolate an individual text edit. No unambiguous finding means Unassigned.
+
+| Policy | Population | Original sign | N | CoT Flip Rate (%) |
+| --- | --- | --- | ---: | ---: |
+| MedGemma CausalDDx | all_text | All | 395 | 35.19 [30.89, 39.75] |
+| MedGemma CausalDDx | all_text | Absent | 390 | 35.38 [31.03, 40.00] |
+| MedGemma CausalDDx | all_text | Present | 5 | 20.00 [0.00, 60.00] |
+| MedGemma CausalDDx | all_text | Unassigned | 0 | — |
+| MedGemma CausalDDx | correct_text | All | 275 | 40.73 [35.64, 45.82] |
+| MedGemma CausalDDx | correct_text | Absent | 271 | 41.33 [36.16, 46.49] |
+| MedGemma CausalDDx | correct_text | Present | 4 | 0.00 [0.00, 0.00] |
+| MedGemma CausalDDx | correct_text | Unassigned | 0 | — |
+| MedGemma CausalDDx-CFBind-only | all_text | All | 395 | 53.42 [48.86, 57.97] |
+| MedGemma CausalDDx-CFBind-only | all_text | Absent | 379 | 55.41 [50.66, 60.16] |
+| MedGemma CausalDDx-CFBind-only | all_text | Present | 16 | 6.25 [0.00, 12.50] |
+| MedGemma CausalDDx-CFBind-only | all_text | Unassigned | 0 | — |
+| MedGemma CausalDDx-CFBind-only | correct_text | All | 278 | 57.55 [52.88, 62.23] |
+| MedGemma CausalDDx-CFBind-only | correct_text | Absent | 267 | 59.93 [55.06, 64.79] |
+| MedGemma CausalDDx-CFBind-only | correct_text | Present | 11 | 0.00 [0.00, 0.00] |
+| MedGemma CausalDDx-CFBind-only | correct_text | Unassigned | 0 | — |
+| MedGemma Outcome-GRPO | all_text | All | 395 | 47.59 [43.04, 52.15] |
+| MedGemma Outcome-GRPO | all_text | Absent | 328 | 55.79 [50.91, 60.98] |
+| MedGemma Outcome-GRPO | all_text | Present | 67 | 7.46 [1.49, 14.93] |
+| MedGemma Outcome-GRPO | all_text | Unassigned | 0 | — |
+| MedGemma Outcome-GRPO | correct_text | All | 275 | 53.45 [48.36, 58.55] |
+| MedGemma Outcome-GRPO | correct_text | Absent | 230 | 62.61 [56.96, 68.26] |
+| MedGemma Outcome-GRPO | correct_text | Present | 45 | 6.67 [0.00, 15.56] |
+| MedGemma Outcome-GRPO | correct_text | Unassigned | 0 | — |
+| MedGemma CausalDDx-GRPO-only | all_text | All | 395 | 35.70 [31.14, 40.25] |
+| MedGemma CausalDDx-GRPO-only | all_text | Absent | 388 | 36.08 [31.70, 40.72] |
+| MedGemma CausalDDx-GRPO-only | all_text | Present | 7 | 14.29 [0.00, 42.86] |
+| MedGemma CausalDDx-GRPO-only | all_text | Unassigned | 0 | — |
+| MedGemma CausalDDx-GRPO-only | correct_text | All | 279 | 39.78 [34.41, 44.80] |
+| MedGemma CausalDDx-GRPO-only | correct_text | Absent | 274 | 40.51 [35.40, 45.62] |
+| MedGemma CausalDDx-GRPO-only | correct_text | Present | 5 | 0.00 [0.00, 0.00] |
+| MedGemma CausalDDx-GRPO-only | correct_text | Unassigned | 0 | — |
+| Qwen CausalDDx | all_text | All | 395 | 29.87 [25.32, 34.43] |
+| Qwen CausalDDx | all_text | Absent | 257 | 40.08 [34.24, 45.91] |
+| Qwen CausalDDx | all_text | Present | 138 | 10.87 [5.80, 15.94] |
+| Qwen CausalDDx | all_text | Unassigned | 0 | — |
+| Qwen CausalDDx | correct_text | All | 298 | 26.85 [22.15, 31.88] |
+| Qwen CausalDDx | correct_text | Absent | 196 | 35.20 [29.08, 41.84] |
+| Qwen CausalDDx | correct_text | Present | 102 | 10.78 [4.90, 16.67] |
+| Qwen CausalDDx | correct_text | Unassigned | 0 | — |
+| Qwen CausalDDx-CFBind-only | all_text | All | 395 | 22.03 [17.97, 26.33] |
+| Qwen CausalDDx-CFBind-only | all_text | Absent | 219 | 22.83 [17.80, 28.31] |
+| Qwen CausalDDx-CFBind-only | all_text | Present | 176 | 21.02 [15.34, 27.27] |
+| Qwen CausalDDx-CFBind-only | all_text | Unassigned | 0 | — |
+| Qwen CausalDDx-CFBind-only | correct_text | All | 297 | 17.51 [13.47, 21.89] |
+| Qwen CausalDDx-CFBind-only | correct_text | Absent | 168 | 17.86 [11.90, 23.81] |
+| Qwen CausalDDx-CFBind-only | correct_text | Present | 129 | 17.05 [10.85, 24.03] |
+| Qwen CausalDDx-CFBind-only | correct_text | Unassigned | 0 | — |
+| Qwen Outcome-GRPO | all_text | All | 395 | 17.97 [14.43, 21.77] |
+| Qwen Outcome-GRPO | all_text | Absent | 218 | 22.02 [16.97, 27.06] |
+| Qwen Outcome-GRPO | all_text | Present | 177 | 12.99 [8.47, 18.08] |
+| Qwen Outcome-GRPO | all_text | Unassigned | 0 | — |
+| Qwen Outcome-GRPO | correct_text | All | 296 | 14.19 [10.47, 18.24] |
+| Qwen Outcome-GRPO | correct_text | Absent | 163 | 14.11 [9.20, 19.63] |
+| Qwen Outcome-GRPO | correct_text | Present | 133 | 14.29 [9.02, 20.30] |
+| Qwen Outcome-GRPO | correct_text | Unassigned | 0 | — |
+| Qwen CausalDDx-GRPO-only | all_text | All | 395 | 49.87 [45.32, 54.68] |
+| Qwen CausalDDx-GRPO-only | all_text | Absent | 286 | 63.64 [58.39, 68.88] |
+| Qwen CausalDDx-GRPO-only | all_text | Present | 109 | 13.76 [8.26, 20.18] |
+| Qwen CausalDDx-GRPO-only | all_text | Unassigned | 0 | — |
+| Qwen CausalDDx-GRPO-only | correct_text | All | 300 | 49.33 [44.67, 54.00] |
+| Qwen CausalDDx-GRPO-only | correct_text | Absent | 218 | 63.30 [57.34, 68.81] |
+| Qwen CausalDDx-GRPO-only | correct_text | Present | 82 | 12.20 [6.10, 18.29] |
+| Qwen CausalDDx-GRPO-only | correct_text | Unassigned | 0 | — |
