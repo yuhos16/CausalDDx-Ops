@@ -52,3 +52,9 @@ The 22 new cases passed. With the existing extraction and retry suites, 48 tests
 Committed 172,288 of 552,154 new first responses in 1,278 atomic files. The seven devices averaged 83.58% utilization from 2026-12-25T06:31:52Z. The phase is open and no new scores have been released.
 
 Qwen3.5-9B 172,288. 147 of 532 policy, panel and rank combinations are complete. Progress uses the committed filenames and signed batch sizes. The phase seal will verify every record. Guarded launch PID 967563, sampler PID 1903, preemptible guard PID 3131 in dormant mode. Hardware counters include startup. Inventory of file names and byte counts d98acf39a7db3dce8abf365b509990708a6a512588d232673dfdb39fca098b1e.
+
+## Part B1 responses progress · 2026-12-25T07:59:14Z
+
+Committed 309,136 of 552,154 new first responses in 2,406 atomic files. The seven devices averaged 77.56% utilization from 2026-12-25T06:31:52Z. The phase is open and no new scores have been released.
+
+Qwen3.5-9B 232,798 · MedGemma-4B 76,338. 299 of 532 policy, panel and rank combinations are complete. Progress uses the committed filenames and signed batch sizes. The phase seal will verify every record. Guarded launch PID 967563, sampler PID 1903, preemptible guard PID 3131 in dormant mode. Hardware counters include startup. Inventory of file names and byte counts 1551edae10ab3e65868e0a9bef20f89bd85529399d12061e7b37f80a65d823cc.
