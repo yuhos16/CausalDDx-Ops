@@ -1198,3 +1198,149 @@ Both CPU passes confirm the step-600 Qwen3.5-9B CausalDDx-CFBind-only adapter ma
 ## Seal development responses before joining targets · 2026-12-25T16:41:09Z
 
 We verified 12,674 first structured responses across 52 shards on the two fixed endpoints. Each generated 1,840 original answers and 4,497 answers with a within-case image change. All twelve workers completed under the guard. Two CPU passes verified the prompt hashes, the original token counts and the archived controls. Response seal 3570bf0905cd05643221ad26aed3baeb45a510e36ee3264b8f63a9fa3bfc2024.
+
+## Compare screened development answers and changes under paired view perturbations · 2026-12-25T16:42:18Z
+
+The two fixed CausalDDx-CFBind-only endpoints answered the screened development questions. We recomputed all three archived controls and verified 252 estimates and paired differences across both backbones. The maximum absolute discrepancy between the two CPU implementations was 1.1e-16. The development comparisons have no role in model or checkpoint selection.
+
+The diagnosis columns give BAcc and melanoma sensitivity. The finding columns give positive F1 and negative specificity. Scores are percentages. Differences are percentage points. Brackets give marginal 95% intervals from 10,000 paired stratified case bootstrap draws at seed 2027, with seven checklist items kept together for each lesion. The same 176 lesions appear in both paired-view Derm7pt subsets. The full set contains five more lesions with repeated views. The fold has 301 SkinCon questions on seen concepts and 91 IU-Xray questions, including only 13 positive findings. The intervals have no multiplicity correction.
+
+The original comparisons use the first structured answer. Invalid answers count as errors. The view checks use the same 1,499 distinct-view questions within each new adapter. A gain is a previously wrong answer becoming correct. A loss is the reverse. Changed counts include switches between two wrong answers. Repetition alters the evidence and the input distribution. The checks cannot distinguish these effects or attribute a view response to a training term.
+
+### MedGemma-4B on original development prompts
+
+| Panel | Policy | Questions | Invalid | BAcc or Pos F1 | Melanoma sens. or Neg. Spec. |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Derm7pt | Outcome-GRPO | 181 | 0 | 60.58 [54.12, 67.92] | 51.79 [39.29, 64.29] |
+| Derm7pt | CausalDDx-GRPO-only | 181 | 0 | 61.92 [53.08, 70.36] | 62.50 [50.00, 75.00] |
+| Derm7pt | CausalDDx | 181 | 1 | 56.01 [46.14, 66.07] | 66.07 [53.57, 78.57] |
+| Derm7pt | CausalDDx-CFBind-only | 181 | 0 | 55.97 [46.27, 65.65] | 60.71 [48.21, 73.21] |
+| Derm7pt findings | Outcome-GRPO | 1,267 | 0 | 52.56 [47.35, 57.40] | 88.37 [85.62, 90.93] |
+| Derm7pt findings | CausalDDx-GRPO-only | 1,267 | 0 | 50.77 [45.05, 56.15] | 89.56 [86.88, 92.00] |
+| Derm7pt findings | CausalDDx | 1,267 | 0 | 44.24 [38.40, 49.57] | 91.28 [88.75, 93.57] |
+| Derm7pt findings | CausalDDx-CFBind-only | 1,267 | 0 | 43.60 [38.00, 48.79] | 94.29 [92.45, 95.97] |
+| SkinCon seen | Outcome-GRPO | 301 | 0 | 87.36 [83.33, 91.24] | 88.96 [84.05, 93.25] |
+| SkinCon seen | CausalDDx-GRPO-only | 301 | 0 | 88.00 [83.94, 91.81] | 90.18 [85.28, 94.48] |
+| SkinCon seen | CausalDDx | 301 | 0 | 86.64 [82.44, 90.58] | 88.34 [83.44, 93.25] |
+| SkinCon seen | CausalDDx-CFBind-only | 301 | 0 | 87.27 [83.09, 91.11] | 89.57 [84.66, 93.87] |
+| IU-Xray | Outcome-GRPO | 91 | 0 | 88.00 [72.73, 100.00] | 98.72 [96.15, 100.00] |
+| IU-Xray | CausalDDx-GRPO-only | 91 | 0 | 88.00 [72.73, 100.00] | 98.72 [96.15, 100.00] |
+| IU-Xray | CausalDDx | 91 | 0 | 88.00 [72.73, 100.00] | 98.72 [96.15, 100.00] |
+| IU-Xray | CausalDDx-CFBind-only | 91 | 0 | 88.00 [72.73, 100.00] | 98.72 [96.15, 100.00] |
+| Derm7pt, paired views | Outcome-GRPO | 176 | 0 | 62.69 [56.12, 70.02] | 53.70 [40.74, 66.67] |
+| Derm7pt, paired views | CausalDDx-GRPO-only | 176 | 0 | 64.53 [55.83, 72.89] | 64.81 [51.85, 77.78] |
+| Derm7pt, paired views | CausalDDx | 176 | 1 | 58.51 [48.57, 68.48] | 68.52 [55.56, 81.48] |
+| Derm7pt, paired views | CausalDDx-CFBind-only | 176 | 0 | 58.00 [48.11, 67.59] | 62.96 [50.00, 75.93] |
+| Derm7pt findings, paired views | Outcome-GRPO | 1,232 | 0 | 53.31 [48.06, 58.11] | 88.79 [86.02, 91.39] |
+| Derm7pt findings, paired views | CausalDDx-GRPO-only | 1,232 | 0 | 51.67 [45.89, 57.05] | 89.90 [87.24, 92.35] |
+| Derm7pt findings, paired views | CausalDDx | 1,232 | 0 | 44.87 [38.89, 50.18] | 91.45 [88.91, 93.81] |
+| Derm7pt findings, paired views | CausalDDx-CFBind-only | 1,232 | 0 | 44.17 [38.46, 49.28] | 94.45 [92.60, 96.16] |
+
+### MedGemma-4B paired changes for CausalDDx-CFBind-only minus each control
+
+| Panel | Control | Changed | Gained | Lost | Δ BAcc or Pos F1 | Δ melanoma sens. or Neg. Spec. |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Outcome-GRPO | 20 | 10 | 7 | -4.61 [-12.89, 2.40] | +8.93 [0.00, 17.86] |
+| Derm7pt | CausalDDx-GRPO-only | 15 | 5 | 7 | -5.94 [-12.99, -0.55] | -1.79 [-7.14, 3.57] |
+| Derm7pt | CausalDDx | 16 | 6 | 7 | -0.03 [-6.04, 7.08] | -5.36 [-12.50, 0.00] |
+| Derm7pt findings | Outcome-GRPO | 107 | 56 | 51 | -8.96 [-12.61, -5.37] | +5.92 [4.21, 7.78] |
+| Derm7pt findings | CausalDDx-GRPO-only | 111 | 58 | 53 | -7.17 [-11.28, -3.23] | +4.74 [2.85, 6.77] |
+| Derm7pt findings | CausalDDx | 68 | 43 | 25 | -0.64 [-3.90, 2.69] | +3.01 [1.54, 4.69] |
+| SkinCon seen | Outcome-GRPO | 4 | 2 | 2 | -0.09 [-1.68, 1.44] | +0.61 [0.00, 1.84] |
+| SkinCon seen | CausalDDx-GRPO-only | 6 | 2 | 4 | -0.73 [-2.59, 1.04] | -0.61 [-2.47, 1.23] |
+| SkinCon seen | CausalDDx | 2 | 2 | 0 | +0.63 [0.00, 1.60] | +1.23 [0.00, 3.07] |
+| IU-Xray | Outcome-GRPO | 0 | 0 | 0 | +0.00 [0.00, 0.00] | +0.00 [0.00, 0.00] |
+| IU-Xray | CausalDDx-GRPO-only | 0 | 0 | 0 | +0.00 [0.00, 0.00] | +0.00 [0.00, 0.00] |
+| IU-Xray | CausalDDx | 0 | 0 | 0 | +0.00 [0.00, 0.00] | +0.00 [0.00, 0.00] |
+| Derm7pt, paired views | Outcome-GRPO | 19 | 10 | 7 | -4.69 [-12.90, 2.53] | +9.26 [0.00, 18.52] |
+| Derm7pt, paired views | CausalDDx-GRPO-only | 14 | 5 | 7 | -6.53 [-13.74, -0.80] | -1.85 [-7.41, 3.70] |
+| Derm7pt, paired views | CausalDDx | 15 | 6 | 7 | -0.50 [-6.97, 6.80] | -5.56 [-12.96, 0.00] |
+| Derm7pt findings, paired views | Outcome-GRPO | 102 | 52 | 50 | -9.14 [-12.91, -5.52] | +5.66 [3.99, 7.57] |
+| Derm7pt findings, paired views | CausalDDx-GRPO-only | 108 | 55 | 53 | -7.50 [-11.74, -3.49] | +4.55 [2.67, 6.58] |
+| Derm7pt findings, paired views | CausalDDx | 67 | 42 | 25 | -0.70 [-4.07, 2.77] | +3.00 [1.53, 4.74] |
+
+### MedGemma-4B within-case changes for CausalDDx-CFBind-only
+
+Each contrast subtracts the original paired views. The image count, prompt and adapter stay fixed.
+
+| Panel | Input change | Questions | Invalid after change | Changed | Gained | Lost | Δ BAcc or Pos F1 | Δ melanoma sens. or Neg. Spec. |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt, paired views | Reverse order | 176 | 0 | 25 | 8 | 13 | -0.44 [-10.12, 9.89] | -20.37 [-31.48, -9.26] |
+| Derm7pt, paired views | Repeat first view | 176 | 0 | 51 | 11 | 30 | -12.08 [-22.02, -1.30] | -44.44 [-57.41, -31.48] |
+| Derm7pt, paired views | Repeat second view | 176 | 0 | 24 | 4 | 17 | -9.65 [-18.89, -1.51] | -1.85 [-9.26, 5.56] |
+| Derm7pt findings, paired views | Reverse order | 1,232 | 0 | 67 | 26 | 41 | -11.46 [-15.80, -7.27] | +2.55 [1.30, 4.01] |
+| Derm7pt findings, paired views | Repeat first view | 1,232 | 0 | 137 | 42 | 95 | -35.74 [-41.68, -29.57] | +4.44 [2.85, 6.15] |
+| Derm7pt findings, paired views | Repeat second view | 1,232 | 0 | 32 | 14 | 18 | +0.09 [-1.98, 2.23] | -0.67 [-1.72, 0.34] |
+| IU-Xray | Reverse order | 91 | 0 | 1 | 1 | 0 | +3.67 [0.00, 10.29] | +1.28 [0.00, 3.85] |
+| IU-Xray | Repeat first view | 91 | 0 | 2 | 1 | 1 | +0.00 [-10.03, 10.19] | +0.00 [-3.85, 3.85] |
+| IU-Xray | Repeat second view | 91 | 0 | 0 | 0 | 0 | +0.00 [0.00, 0.00] | +0.00 [0.00, 0.00] |
+
+### Qwen3.5-9B on original development prompts
+
+| Panel | Policy | Questions | Invalid | BAcc or Pos F1 | Melanoma sens. or Neg. Spec. |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Derm7pt | Outcome-GRPO | 181 | 0 | 61.30 [51.40, 71.33] | 57.14 [44.64, 69.64] |
+| Derm7pt | CausalDDx-GRPO-only | 181 | 0 | 56.79 [47.89, 65.29] | 60.71 [48.21, 73.21] |
+| Derm7pt | CausalDDx | 181 | 0 | 62.08 [51.17, 72.95] | 57.14 [44.64, 69.64] |
+| Derm7pt | CausalDDx-CFBind-only | 181 | 0 | 62.73 [52.73, 72.76] | 51.79 [39.29, 64.29] |
+| Derm7pt findings | Outcome-GRPO | 1,267 | 0 | 64.15 [59.74, 68.39] | 88.05 [85.64, 90.33] |
+| Derm7pt findings | CausalDDx-GRPO-only | 1,267 | 0 | 58.64 [53.36, 63.60] | 92.79 [90.80, 94.66] |
+| Derm7pt findings | CausalDDx | 1,267 | 0 | 62.06 [57.19, 66.56] | 90.20 [88.12, 92.19] |
+| Derm7pt findings | CausalDDx-CFBind-only | 1,267 | 0 | 62.83 [58.33, 67.13] | 88.91 [86.60, 91.07] |
+| SkinCon seen | Outcome-GRPO | 301 | 0 | 88.57 [84.67, 92.20] | 88.96 [84.05, 93.25] |
+| SkinCon seen | CausalDDx-GRPO-only | 301 | 0 | 89.05 [85.19, 92.70] | 91.41 [87.12, 95.71] |
+| SkinCon seen | CausalDDx | 301 | 0 | 89.68 [86.02, 93.14] | 89.57 [84.66, 93.87] |
+| SkinCon seen | CausalDDx-CFBind-only | 301 | 0 | 89.36 [85.71, 92.86] | 88.96 [84.05, 93.25] |
+| IU-Xray | Outcome-GRPO | 91 | 0 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] |
+| IU-Xray | CausalDDx-GRPO-only | 91 | 0 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] |
+| IU-Xray | CausalDDx | 91 | 0 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] |
+| IU-Xray | CausalDDx-CFBind-only | 91 | 0 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] |
+| Derm7pt, paired views | Outcome-GRPO | 176 | 0 | 62.87 [52.79, 72.62] | 59.26 [46.30, 72.22] |
+| Derm7pt, paired views | CausalDDx-GRPO-only | 176 | 0 | 58.67 [49.71, 67.30] | 62.96 [50.00, 75.93] |
+| Derm7pt, paired views | CausalDDx | 176 | 0 | 62.12 [50.89, 72.88] | 59.26 [46.30, 72.22] |
+| Derm7pt, paired views | CausalDDx-CFBind-only | 176 | 0 | 63.64 [53.36, 73.43] | 53.70 [40.74, 66.67] |
+| Derm7pt findings, paired views | Outcome-GRPO | 1,232 | 0 | 64.71 [60.26, 68.81] | 88.24 [85.71, 90.54] |
+| Derm7pt findings, paired views | CausalDDx-GRPO-only | 1,232 | 0 | 59.18 [53.86, 64.07] | 92.90 [90.83, 94.73] |
+| Derm7pt findings, paired views | CausalDDx | 1,232 | 0 | 62.60 [57.64, 67.09] | 90.46 [88.23, 92.47] |
+| Derm7pt findings, paired views | CausalDDx-CFBind-only | 1,232 | 0 | 63.38 [58.88, 67.57] | 89.12 [86.70, 91.39] |
+
+### Qwen3.5-9B paired changes for CausalDDx-CFBind-only minus each control
+
+| Panel | Control | Changed | Gained | Lost | Δ BAcc or Pos F1 | Δ melanoma sens. or Neg. Spec. |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Outcome-GRPO | 14 | 5 | 6 | +1.43 [-1.66, 4.87] | -5.36 [-12.50, 0.00] |
+| Derm7pt | CausalDDx-GRPO-only | 21 | 11 | 5 | +5.94 [0.00, 13.08] | -8.93 [-17.86, -1.79] |
+| Derm7pt | CausalDDx | 15 | 3 | 7 | +0.65 [-4.71, 7.37] | -5.36 [-12.50, 0.00] |
+| Derm7pt findings | Outcome-GRPO | 42 | 20 | 22 | -1.31 [-3.57, 0.88] | +0.86 [-0.11, 1.86] |
+| Derm7pt findings | CausalDDx-GRPO-only | 86 | 42 | 44 | +4.19 [1.08, 7.39] | -3.88 [-5.36, -2.49] |
+| Derm7pt findings | CausalDDx | 51 | 24 | 27 | +0.77 [-1.65, 3.32] | -1.29 [-2.38, -0.32] |
+| SkinCon seen | Outcome-GRPO | 4 | 3 | 1 | +0.79 [-0.53, 2.29] | +0.00 [-1.84, 1.84] |
+| SkinCon seen | CausalDDx-GRPO-only | 8 | 4 | 4 | +0.31 [-1.60, 2.33] | -2.45 [-4.91, -0.61] |
+| SkinCon seen | CausalDDx | 1 | 0 | 1 | -0.32 [-0.98, 0.00] | -0.61 [-1.84, 0.00] |
+| IU-Xray | Outcome-GRPO | 0 | 0 | 0 | +0.00 [0.00, 0.00] | +0.00 [0.00, 0.00] |
+| IU-Xray | CausalDDx-GRPO-only | 0 | 0 | 0 | +0.00 [0.00, 0.00] | +0.00 [0.00, 0.00] |
+| IU-Xray | CausalDDx | 0 | 0 | 0 | +0.00 [0.00, 0.00] | +0.00 [0.00, 0.00] |
+| Derm7pt, paired views | Outcome-GRPO | 13 | 4 | 6 | +0.77 [-2.08, 4.15] | -5.56 [-12.96, 0.00] |
+| Derm7pt, paired views | CausalDDx-GRPO-only | 20 | 10 | 5 | +4.97 [-0.67, 11.84] | -9.26 [-16.67, -1.85] |
+| Derm7pt, paired views | CausalDDx | 14 | 3 | 6 | +1.52 [-3.90, 8.21] | -5.56 [-12.96, 0.00] |
+| Derm7pt findings, paired views | Outcome-GRPO | 40 | 19 | 21 | -1.33 [-3.66, 0.89] | +0.89 [0.00, 1.87] |
+| Derm7pt findings, paired views | CausalDDx-GRPO-only | 83 | 41 | 42 | +4.20 [1.08, 7.53] | -3.77 [-5.29, -2.37] |
+| Derm7pt findings, paired views | CausalDDx | 51 | 24 | 27 | +0.77 [-1.64, 3.43] | -1.33 [-2.42, -0.33] |
+
+### Qwen3.5-9B within-case changes for CausalDDx-CFBind-only
+
+Each contrast subtracts the original paired views. The image count, prompt and adapter stay fixed.
+
+| Panel | Input change | Questions | Invalid after change | Changed | Gained | Lost | Δ BAcc or Pos F1 | Δ melanoma sens. or Neg. Spec. |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt, paired views | Reverse order | 176 | 0 | 41 | 12 | 21 | -2.34 [-12.93, 8.04] | -27.78 [-42.59, -12.96] |
+| Derm7pt, paired views | Repeat first view | 176 | 0 | 71 | 13 | 43 | -19.61 [-32.73, -5.43] | -50.00 [-62.96, -37.04] |
+| Derm7pt, paired views | Repeat second view | 176 | 0 | 19 | 4 | 13 | -3.77 [-12.20, 4.81] | -5.56 [-14.81, 3.70] |
+| Derm7pt findings, paired views | Reverse order | 1,232 | 0 | 126 | 57 | 69 | -6.59 [-11.08, -2.19] | +3.11 [1.42, 4.84] |
+| Derm7pt findings, paired views | Repeat first view | 1,232 | 0 | 238 | 88 | 150 | -29.14 [-35.96, -22.55] | +6.77 [4.63, 9.01] |
+| Derm7pt findings, paired views | Repeat second view | 1,232 | 0 | 62 | 32 | 30 | -0.51 [-3.20, 2.18] | +0.89 [-0.33, 2.10] |
+| IU-Xray | Reverse order | 91 | 0 | 0 | 0 | 0 | +0.00 [0.00, 0.00] | +0.00 [0.00, 0.00] |
+| IU-Xray | Repeat first view | 91 | 0 | 0 | 0 | 0 | +0.00 [0.00, 0.00] | +0.00 [0.00, 0.00] |
+| IU-Xray | Repeat second view | 91 | 0 | 2 | 1 | 1 | +0.00 [-14.18, 14.18] | +0.00 [0.00, 0.00] |
+
+No clinical or held-out comparisons entered this analysis. The development response seal is 3570bf0905cd05643221ad26aed3baeb45a510e36ee3264b8f63a9fa3bfc2024. The score digest is 3b0a8894d60ee715726028547608f621ef09747d5365c9900d29949be971742e.

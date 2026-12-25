@@ -270,3 +270,7 @@ Both CPU passes confirm the step-600 Qwen3.5-9B CausalDDx-CFBind-only adapter ma
 ## Seal development responses before joining targets · 2026-12-25T16:41:09Z
 
 We verified 12,674 first structured responses across 52 shards on the two fixed endpoints. Each generated 1,840 original answers and 4,497 answers with a within-case image change. All twelve workers completed under the guard. Two CPU passes verified the prompt hashes, the original token counts and the archived controls. Response seal 3570bf0905cd05643221ad26aed3baeb45a510e36ee3264b8f63a9fa3bfc2024. [Details](TASK-029_details.md).
+
+## Compare screened development answers and changes under paired view perturbations · 2026-12-25T16:42:18Z
+
+The two fixed CausalDDx-CFBind-only endpoints answered the screened development questions. We recomputed all three archived controls and verified 252 estimates and paired differences across both backbones. The maximum absolute discrepancy between the two CPU implementations was 1.1e-16. The development comparisons have no role in model or checkpoint selection. [Details](TASK-029_details.md).
