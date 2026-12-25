@@ -333,3 +333,7 @@ This follow-up is exploratory. We saw the MedGemma aggregate development result 
 ## Account for MedGemma-4B development log loss by paired choice · 2026-12-25T02:25:20Z
 
 This exploratory comparison uses only 181 screened Derm7pt development cases. It counts 362 paired decisions because each case has two fixed donor texts. All scores condition on the five listed options. The first choice is the first maximum in fixed option order. The two percentage columns measure correct first choices and ties at the maximum. [Details](TASK-027_details.md).
+
+## q9_ddx_anchor_p250_g045 step=102 elapsed=0.551h · 2026-12-25T02:49:09Z
+
+Verified 102 optimizer updates and 26,112 sampled responses. Mean training accuracy was 79.81%, with 0 invalid traces and 0 at the token limit. The ranks generated 1,550,945 tokens. Mean update time was 17.33 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-027_details.md).
