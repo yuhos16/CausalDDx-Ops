@@ -948,3 +948,9 @@ The effective coefficient at update 600 was 0.015. The first 200 updates had zer
 | Derm7pt | 23294 |
 | SkinCon | 18599 |
 | IU-Xray | 6347 |
+
+## Start q9_ddx_anchor_p250_g015 clinical evaluation · 2026-12-25T23:40:03Z
+
+Seven physical GPUs are processing eight logical evaluation shards for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
+
+The 70-hour guard is d7_clinical_q9_ddx_anchor_p250_g015. Adapter SHA-256 is 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b.
