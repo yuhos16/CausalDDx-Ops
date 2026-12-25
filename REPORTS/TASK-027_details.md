@@ -1535,3 +1535,15 @@ The effective coefficient at update 600 was 0.045. The first 200 updates had zer
 Seven physical GPUs are processing eight logical evaluation shards for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_q9_ddx_anchor_p250_g045. Adapter SHA-256 is 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7.
+
+## Pin five Qwen development adapters · 2026-12-25T05:06:47Z
+
+Five step-600 adapters are committed under e170de43968604b90cb916e82a0bb15304b3a961891bc700738ee54f6a51fc34. Four supply sealed answers to the same 1,840 screened development questions, verified byte for byte. One will run new inference. The roster was fixed in advance.
+
+| Policy | Adapter SHA-256 |
+| --- | ---: |
+| Qwen Outcome-GRPO | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e |
+| Qwen Occlusion-VPMI-GRPO | 37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3 |
+| Qwen CausalDDx-GRPO-only (ontology) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 |
+| Qwen CausalDDx-v1 | b8c662b519700bce04561979bb49468d97b9b262bd7328f9d51dd7a4b4fbfe95 |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 |
