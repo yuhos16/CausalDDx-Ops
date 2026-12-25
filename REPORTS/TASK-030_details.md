@@ -141,3 +141,20 @@ The matched process control retained the mean faithfulness gate, risk shaping an
 | Derm7pt | 0 |
 | SkinCon | 0 |
 | IU-Xray | 0 |
+
+## mg4_grpo_only_p125_u100 step=308 elapsed=1.428h · 2026-12-25T19:08:03Z
+
+Verified 308 optimizer updates and 78,848 sampled responses. Mean training accuracy was 77.39%, with 6 invalid traces and 1 at the token limit. The ranks generated 4,857,451 tokens. Mean update time was 16.18 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order a1ab2ca89d78dba57ec35911f113f3fd062a87f153c8822508f57dd5c80b7415. Adapter dffbb96dc62640ac8edc55702cd020668ef34e4874aacff61b87db5aa8f2a595. Snapshot f25943daa90710217590d8365d9e446abb0b6703a8f7e4a9d4a4d2333d2da3ed across 17 files. Audit 3de4d7dc4c6d3eef2839cf95f83d0ba2b82ed8c38e80c56a6b10f6f8b71627c3. Signed rank receipts 61df5f9ecacf56b0a64970857686fb9d6eeeec4dfba4e3b0d0055d64d785c59b.
+
+The independent receipt calculation verified 134,579 directed observations, 54 repeated observations, 4,482 attenuated responses and 0 cited and placebo comparisons. Positive unscaled contrasts occurred on 0 responses. Training accessed no validation loader.
+
+The matched process control retained the mean faithfulness gate, risk shaping and duplicate penalty. Binding contributed no pairs, loss or updates. Peak sampled KL was 0.0669103.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 0 |
+| SkinCon | 0 |
+| IU-Xray | 0 |
