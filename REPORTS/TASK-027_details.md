@@ -3294,3 +3294,16 @@ Spacing, case, length and identical IDs refer to aligned pairs. Differences in s
 | q9_ddx_anchor_p250_g045 | same_tokens | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | — | — | — | — | — |
 
 Each queue contains eight draws per prompt. Fewer prompts can be available after filtering, especially for the wrong or assigned subsets. This training diagnostic is conditional on the saved rollouts. It does not establish why a label was repeated, quantify the effect of one training choice or estimate independent patient performance. SQL verified 3,293 aggregate fields. Results 777b741aeab41d901ed32c9be18b3f7a26487feac3966385e191111cef584950.
+
+## Seal the pure text inversion measurements · 2026-12-25T05:39:51Z
+
+The two new policies returned 790 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers.
+
+| Policy | Eligible | Ineligible |
+| --- | ---: | ---: |
+| mg4_ddx_anchor_p125_g025 | 395 | 0 |
+| q9_ddx_anchor_p250_g045 | 395 | 0 |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| text.json | c5fa56458bff879c7911c37ad526033071c65d8035a3821c704d8a0532438e1e |

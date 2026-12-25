@@ -549,3 +549,7 @@ The seven cards averaged 61.03% utilization over the two clinical windows and 73
 ## Check literal diagnosis order on sampled training paths including errors · 2026-12-25T05:37:48Z
 
 Common uses identical diagnosis prompt occurrences after updates 3, 200 and 400. All includes each policy's own transition queues. Comparable requires one ordered differential and answer with a recognizable first and final class. Repeated wrong counts wrong final answers already named first. A rescue changes an incorrect first class to the correct final class. A loss changes the correct first class to an incorrect final class. Other switches move between incorrect classes. [Details](TASK-027_details.md).
+
+## Seal the pure text inversion measurements · 2026-12-25T05:39:51Z
+
+The two new policies returned 790 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-027_details.md).
