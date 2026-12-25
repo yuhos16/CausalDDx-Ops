@@ -84,3 +84,22 @@ Design aaaee5ceaa488c08c48a3c70514794de07463441736ba5b694f6ec6f276d9238. Span re
 ## Start mg4_ddx_cfbind_only_g025 · 2026-12-25T10:02:18Z
 
 The 70-hour guard registered mg4_ddx_cfbind_only_g025 at 2026-12-25T10:02:14.809868+00:00 with registered training source 6e9c87a894f8f9031ec15badc5e4a9ceac8e9aaf. The launch revision is 6e9c87a894f8f9031ec15badc5e4a9ceac8e9aaf. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.0, flip coefficient 0.0 and a binding coefficient of zero through 150, then 0.025 from 151 through 600. The intact NLL weight inside binding is 0.50. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d.
+
+## mg4_ddx_cfbind_only_g025 step=3 elapsed=0.075h · 2026-12-25T10:07:41Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 79.17%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,589 tokens. Mean update time was 19.31 seconds. Highest policy allocation was 29.43 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter 410826d55b8099f64d01ba18b8c077f1c60bb786c93b1abaa57ad007b466b5d6. Snapshot 8ef9b4ec3aa51de399fe371ff0ffe6aa1352013c4474c7cc4013ee85d971d3f6 across 17 files. Audit a396e91e7bf459745d6a1d987ca8fb4cadfd4480c0bdf7b8640b12c3ef57856d. Signed rank receipts 15fdbf7fe52b7c1c5961a8f332969c2e06f67c02a6a1ead6bf07c4a09fdfe09b.
+
+The independent receipt calculation verified 1,292 directed observations, 2 repeated observations, 0 attenuated responses and 0 cited and placebo comparisons. Positive unscaled contrasts occurred on 0 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.000000, mean placebo minus cited log probability 0.000000, active fraction 0.000000, and mean squared placebo drift 0.000000. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 0 first-mention pairs, 0 diagnostic fallbacks and 0 direct binary pairs. The first-mention path keeps sampled token IDs. Direct answers use joint encoding. The peak sampled KL was 5.38047e-05. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 3 was 0.000. The first 3 updates had zero interventions. The active phase has 0 updates and 0 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 0 |
+| SkinCon | 0 |
+| IU-Xray | 0 |
