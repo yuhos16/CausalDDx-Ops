@@ -248,3 +248,7 @@ Verified 301 optimizer updates and 77,056 sampled responses. Mean training accur
 ## mg4_ddx_anchor_p125_g025 step=400 elapsed=1.937h · 2026-12-25T00:50:49Z
 
 Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 78.16%, with 4 invalid traces and 2 at the token limit. The ranks generated 6,320,869 tokens. Mean update time was 16.85 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-027_details.md).
+
+## Verify the first-mention and fallback counts for mg4_ddx_anchor_p125_g025 at 400 · 2026-12-25T00:51:52Z
+
+Across the first 400 optimizer updates of mg4_ddx_anchor_p125_g025, 6,159 eligible pairs scored a sampled first diagnosis, 0 used the diagnostic fallback and 22,118 used a direct binary answer. The sampled diagnosis mean intact NLL was 0.0607372 nats. The strict 2-nat ceiling was exceeded on 11/6159 (0.18%). Both terms exceeded their caps on 5/6159 (0.08%). Derm1M contributed 98,442 aligned claims with unit global weight and zero visual pairs. [Details](TASK-027_details.md).
