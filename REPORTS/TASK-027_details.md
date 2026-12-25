@@ -1745,3 +1745,303 @@ The archived prompts and both donor texts remain fixed. The six adapters agree w
 | q9_anchor_hybrid_g045 | 600 | e85718a41c425ffe535874444a59f0a282e9dfae39cb73385ce54ce953ba8be5 |
 | Outcome-GRPO | 600 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e |
 | CausalDDx-GRPO-only (ontology) | 600 | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 |
+
+## Compare scheduled training responses with equal lesion weights · 2026-12-25T05:09:19Z
+
+On the same 341 training lesions, Qwen3.5-9B First mention 0.045 minus Direct 0.045 changed training correctness by +0.161 [-0.580, +0.845] percentage points and the fraction of responses with an assigned pair at or below the intact cap by +0.402 [-0.354, +1.130] points, with equal lesion weights. These exploratory comparisons describe one training trajectory per policy. They cannot establish clinical efficacy or isolate the contribution of any single change.
+
+For each policy, steps 251–600 cover 11,200 responses to 1,400 Derm7pt diagnosis prompts. Keep all responses for the first five comparisons. The remaining six comparisons use only lesions with at least one assigned pair for each policy. Denominators on those lesions vary because responses and eligibility can differ. Within each comparison the pooled estimate weights each response or pair equally. The second estimate averages within-lesion fractions or means. "Mixed signs" requires distinct first occurrences of concepts with both signs. A repeated concept never counts as a new first occurrence.
+
+Citation fallback means that no first claim had positive calibrated credit. It is separate from a missing sampled diagnosis span. The two upper limits are 2 nats for intact NLL and 1 for the contrast loss, with strict exceedance. A value within a limit does not guarantee a useful update. The derivatives can vanish for other reasons. Raw NLL depends on tokenization and sequence length.
+
+All changes are in percentage points except intact NLL in nats. The intervals use 10,000 paired lesion draws within diagnosis strata, seed 2027. They are marginal 95% percentile intervals for the observed traces. They omit between-seed uncertainty. Each lesion retains its scheduled occurrences across updates. Class rows show point differences only. NA denotes no shared support.
+
+| Backbone | Policy | Correct | Pairs | Lesions with pairs | Intact above cap | Both above cap | High on all views | Mixed signs | Any duplicate | Invalid format |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma-4B | Hybrid 0.020 | 8253 | 8253 | 309 | 6279 | 4203 | 1782 | 3458 | 3 | 23 |
+| MedGemma-4B | Hybrid 0.040 | 7888 | 7888 | 312 | 2604 | 1834 | 4250 | 3594 | 1 | 0 |
+| MedGemma-4B | First mention 0.025 | 9069 | 9069 | 301 | 8 | 6 | 4797 | 4587 | 23 | 0 |
+| Qwen3.5-9B | Direct 0.045 | 10336 | 10336 | 327 | 25 | 24 | 3763 | 3640 | 1 | 0 |
+| Qwen3.5-9B | Hybrid 0.045 | 10219 | 10219 | 325 | 20 | 15 | 3086 | 3684 | 2 | 0 |
+| Qwen3.5-9B | First mention 0.045 | 10381 | 10381 | 326 | 8 | 6 | 3143 | 3715 | 4 | 0 |
+
+| Backbone | Candidate minus reference | Both | Candidate only | Reference only | Neither | Candidate pairs on both | Reference pairs on both |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | 296 | 5 | 13 | 27 | 9026 | 8103 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | 297 | 4 | 15 | 25 | 8947 | 7806 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | 326 | 0 | 1 | 14 | 10381 | 10335 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | 324 | 2 | 1 | 14 | 10339 | 10218 |
+
+| Backbone | Candidate minus reference | Base | Observation | Pooled difference [95%] | Equal-lesion difference [95%] |
+| --- | --- | --- | --- | --- | --- |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | All responses | Correct | +7.286 [+4.971, +9.558] | +8.200 [+6.178, +10.284] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | All responses | Assigned pairs | +7.286 [+4.971, +9.558] | +8.200 [+6.178, +10.284] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | All responses | Pairs at or below the intact cap | +63.277 [+59.215, +67.201] | +71.329 [+67.997, +74.564] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | All responses | Any repeated concept | +0.179 [+0.090, +0.277] | +0.159 [+0.080, +0.250] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | All responses | Both first-claim polarities | +10.080 [+8.062, +12.170] | +9.820 [+7.849, +11.783] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | Common lesions, assigned pairs | Absent citation | +1.084 [-0.369, +2.770] | -0.093 [-1.102, +0.984] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | Common lesions, assigned pairs | Citation fallback | -1.805 [-3.317, -0.432] | -0.956 [-1.997, -0.002] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | Common lesions, assigned pairs | Intact NLL (nats) | -133.906 [-138.401, -129.406] | -154.035 [-158.388, -149.761] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | Common lesions, assigned pairs | Intact above cap | -77.164 [-79.462, -74.814] | -84.807 [-86.612, -82.928] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | Common lesions, assigned pairs | Both above cap | -51.628 [-53.597, -49.690] | -57.076 [-59.178, -54.946] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | Common lesions, assigned pairs | All three probabilities ≥0.999 | +32.644 [+27.915, +37.380] | +42.951 [+38.660, +47.182] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | All responses | Correct | +10.545 [+7.870, +13.128] | +7.756 [+5.804, +9.735] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | All responses | Assigned pairs | +10.545 [+7.870, +13.128] | +7.756 [+5.804, +9.735] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | All responses | Pairs at or below the intact cap | +33.723 [+30.318, +37.027] | +35.163 [+32.298, +38.011] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | All responses | Any repeated concept | +0.196 [+0.107, +0.297] | +0.175 [+0.091, +0.266] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | All responses | Both first-claim polarities | +8.866 [+7.056, +10.717] | +8.738 [+7.042, +10.429] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | Common lesions, assigned pairs | Absent citation | +1.695 [+0.030, +3.481] | -0.589 [-1.522, +0.332] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | Common lesions, assigned pairs | Citation fallback | -1.000 [-2.336, +0.230] | -0.338 [-1.279, +0.503] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | Common lesions, assigned pairs | Intact NLL (nats) | -23.980 [-25.834, -22.172] | -27.240 [-29.538, -25.029] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | Common lesions, assigned pairs | Intact above cap | -33.089 [-35.392, -30.784] | -36.037 [-38.850, -33.090] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | Common lesions, assigned pairs | Both above cap | -23.285 [-25.255, -21.347] | -24.305 [-26.687, -21.841] |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | Common lesions, assigned pairs | All three probabilities ≥0.999 | -0.368 [-4.517, +3.896] | +5.284 [+0.924, +9.575] |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | All responses | Correct | +0.402 [-0.232, +0.995] | +0.161 [-0.580, +0.845] |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | All responses | Assigned pairs | +0.402 [-0.232, +0.995] | +0.161 [-0.580, +0.845] |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | All responses | Pairs at or below the intact cap | +0.554 [-0.082, +1.157] | +0.402 [-0.354, +1.130] |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | All responses | Any repeated concept | +0.027 [+0.000, +0.062] | +0.024 [+0.000, +0.058] |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | All responses | Both first-claim polarities | +0.670 [-0.090, +1.554] | +0.631 [-0.107, +1.392] |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | Common lesions, assigned pairs | Absent citation | -0.110 [-0.530, +0.317] | -0.487 [-1.071, +0.046] |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | Common lesions, assigned pairs | Citation fallback | -0.087 [-0.294, +0.126] | -0.112 [-0.328, +0.096] |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | Common lesions, assigned pairs | Intact NLL (nats) | -0.015 [-0.024, -0.008] | -0.045 [-0.087, -0.010] |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | Common lesions, assigned pairs | Intact above cap | -0.155 [-0.403, +0.019] | -0.760 [-1.714, -0.060] |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | Common lesions, assigned pairs | Both above cap | -0.165 [-0.413, +0.009] | -0.663 [-1.666, +0.137] |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | Common lesions, assigned pairs | All three probabilities ≥0.999 | -6.134 [-8.492, -3.714] | -4.777 [-6.699, -2.890] |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | All responses | Correct | +1.446 [+0.454, +2.612] | +0.813 [-0.060, +1.776] |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | All responses | Assigned pairs | +1.446 [+0.454, +2.612] | +0.813 [-0.060, +1.776] |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | All responses | Pairs at or below the intact cap | +1.554 [+0.550, +2.737] | +0.973 [+0.057, +1.985] |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | All responses | Any repeated concept | +0.018 [-0.018, +0.054] | +0.015 [-0.018, +0.052] |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | All responses | Both first-claim polarities | +0.277 [-0.468, +1.145] | +0.475 [-0.258, +1.282] |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | Common lesions, assigned pairs | Absent citation | +0.089 [-0.356, +0.558] | -0.464 [-0.984, -0.011] |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | Common lesions, assigned pairs | Citation fallback | -0.016 [-0.268, +0.301] | -0.107 [-0.257, +0.039] |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | Common lesions, assigned pairs | Intact NLL (nats) | -0.013 [-0.019, -0.007] | -0.041 [-0.079, -0.012] |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | Common lesions, assigned pairs | Intact above cap | -0.109 [-0.247, -0.010] | -0.769 [-1.796, -0.032] |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | Common lesions, assigned pairs | Both above cap | -0.079 [-0.217, +0.028] | -0.405 [-1.531, +0.581] |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | Common lesions, assigned pairs | All three probabilities ≥0.999 | +0.198 [-1.677, +2.095] | +0.380 [-1.062, +1.810] |
+
+### Training points by diagnosis
+
+| Backbone | Candidate minus reference | Class | Lesions | Observation | Pooled change | Equal-lesion change |
+| --- | --- | --- | --- | --- | --- | --- |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | basal cell carcinoma | 19 | Correct | +3.528 | +3.854 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | basal cell carcinoma | 19 | Assigned pairs | +3.528 | +3.854 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | basal cell carcinoma | 19 | Pairs at or below the intact cap | +84.893 | +85.524 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | basal cell carcinoma | 19 | Any repeated concept | +0.230 | +0.247 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | basal cell carcinoma | 19 | Both first-claim polarities | +4.064 | +3.921 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | melanoma | 80 | Correct | +8.074 | +8.247 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | melanoma | 80 | Assigned pairs | +8.074 | +8.247 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | melanoma | 80 | Pairs at or below the intact cap | +54.320 | +54.023 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | melanoma | 80 | Any repeated concept | +0.142 | +0.133 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | melanoma | 80 | Both first-claim polarities | +23.229 | +23.377 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | nevus | 199 | Correct | +8.594 | +9.354 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | nevus | 199 | Assigned pairs | +8.594 | +9.354 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | nevus | 199 | Pairs at or below the intact cap | +87.960 | +88.437 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | nevus | 199 | Any repeated concept | +0.138 | +0.147 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | nevus | 199 | Both first-claim polarities | +6.549 | +6.020 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | other | 29 | Correct | -5.374 | -4.668 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | other | 29 | Assigned pairs | -5.374 | -4.668 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | other | 29 | Pairs at or below the intact cap | -5.374 | -4.668 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | other | 29 | Any repeated concept | +0.302 | +0.257 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | other | 29 | Both first-claim polarities | +2.053 | +2.580 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | seborrheic keratosis | 14 | Correct | +24.154 | +24.076 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | seborrheic keratosis | 14 | Assigned pairs | +24.154 | +24.076 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | seborrheic keratosis | 14 | Pairs at or below the intact cap | +66.447 | +65.203 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | seborrheic keratosis | 14 | Any repeated concept | +0.188 | +0.170 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | seborrheic keratosis | 14 | Both first-claim polarities | +9.492 | +9.378 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | basal cell carcinoma | 18 | Absent citation | +1.817 | +2.634 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | basal cell carcinoma | 18 | Citation fallback | +0.311 | +0.334 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | basal cell carcinoma | 18 | Intact NLL (nats) | -137.290 | -135.834 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | basal cell carcinoma | 18 | Intact above cap | -93.894 | -94.578 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | basal cell carcinoma | 18 | Both above cap | -62.035 | -62.760 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | basal cell carcinoma | 18 | All three probabilities ≥0.999 | +34.593 | +33.446 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | melanoma | 65 | Absent citation | -0.991 | -4.054 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | melanoma | 65 | Citation fallback | -7.790 | -5.940 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | melanoma | 65 | Intact NLL (nats) | -110.264 | -111.449 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | melanoma | 65 | Intact above cap | -67.416 | -67.728 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | melanoma | 65 | Both above cap | -49.901 | -51.811 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | melanoma | 65 | All three probabilities ≥0.999 | +42.458 | +40.141 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | nevus | 181 | Absent citation | -0.071 | +0.700 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | nevus | 181 | Citation fallback | +0.485 | +0.453 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | nevus | 181 | Intact NLL (nats) | -188.352 | -188.734 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | nevus | 181 | Intact above cap | -99.974 | -99.448 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | nevus | 181 | Both above cap | -66.221 | -65.646 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | nevus | 181 | All three probabilities ≥0.999 | +61.703 | +59.201 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | other | 21 | Absent citation | +5.037 | +2.787 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | other | 21 | Citation fallback | -0.422 | +0.654 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | other | 21 | Intact NLL (nats) | +0.011 | +0.014 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | other | 21 | Intact above cap | +0.000 | +0.000 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | other | 21 | Both above cap | +0.000 | +0.000 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | other | 21 | All three probabilities ≥0.999 | -69.419 | -70.633 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | seborrheic keratosis | 11 | Absent citation | +0.092 | +0.304 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | seborrheic keratosis | 11 | Citation fallback | +0.141 | +0.130 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | seborrheic keratosis | 11 | Intact NLL (nats) | -152.029 | -158.611 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | seborrheic keratosis | 11 | Intact above cap | -99.577 | -90.744 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | seborrheic keratosis | 11 | Both above cap | -53.045 | -46.844 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.020 | seborrheic keratosis | 11 | All three probabilities ≥0.999 | +28.169 | +24.558 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | basal cell carcinoma | 19 | Correct | -0.383 | -0.234 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | basal cell carcinoma | 19 | Assigned pairs | -0.383 | -0.234 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | basal cell carcinoma | 19 | Pairs at or below the intact cap | +34.509 | +34.742 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | basal cell carcinoma | 19 | Any repeated concept | +0.230 | +0.247 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | basal cell carcinoma | 19 | Both first-claim polarities | +4.525 | +4.337 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | melanoma | 80 | Correct | +5.382 | +5.430 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | melanoma | 80 | Assigned pairs | +5.382 | +5.430 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | melanoma | 80 | Pairs at or below the intact cap | +15.970 | +15.969 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | melanoma | 80 | Any repeated concept | +0.177 | +0.172 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | melanoma | 80 | Both first-claim polarities | +17.068 | +16.897 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | nevus | 199 | Correct | +4.986 | +5.125 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | nevus | 199 | Assigned pairs | +4.986 | +5.125 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | nevus | 199 | Pairs at or below the intact cap | +42.004 | +42.939 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | nevus | 199 | Any repeated concept | +0.138 | +0.147 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | nevus | 199 | Both first-claim polarities | +6.549 | +6.428 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | other | 29 | Correct | +17.572 | +17.569 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | other | 29 | Assigned pairs | +17.572 | +17.569 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | other | 29 | Pairs at or below the intact cap | +20.592 | +20.529 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | other | 29 | Any repeated concept | +0.362 | +0.329 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | other | 29 | Both first-claim polarities | +3.804 | +4.491 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | seborrheic keratosis | 14 | Correct | +49.436 | +48.977 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | seborrheic keratosis | 14 | Assigned pairs | +49.436 | +48.977 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | seborrheic keratosis | 14 | Pairs at or below the intact cap | +66.447 | +65.203 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | seborrheic keratosis | 14 | Any repeated concept | +0.188 | +0.170 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | seborrheic keratosis | 14 | Both first-claim polarities | +9.774 | +9.716 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | basal cell carcinoma | 18 | Absent citation | +2.482 | +1.523 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | basal cell carcinoma | 18 | Citation fallback | +1.810 | +1.309 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | basal cell carcinoma | 18 | Intact NLL (nats) | -23.049 | -22.985 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | basal cell carcinoma | 18 | Intact above cap | -38.527 | -38.481 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | basal cell carcinoma | 18 | Both above cap | -30.144 | -30.328 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | basal cell carcinoma | 18 | All three probabilities ≥0.999 | -8.479 | -9.948 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | melanoma | 67 | Absent citation | -2.772 | -4.830 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | melanoma | 67 | Citation fallback | -4.441 | -3.006 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | melanoma | 67 | Intact NLL (nats) | -10.689 | -10.129 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | melanoma | 67 | Intact above cap | -14.783 | -14.727 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | melanoma | 67 | Both above cap | -12.640 | -13.709 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | melanoma | 67 | All three probabilities ≥0.999 | -4.266 | -7.131 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | nevus | 182 | Absent citation | +0.272 | +0.643 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | nevus | 182 | Citation fallback | +0.434 | +0.374 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | nevus | 182 | Intact NLL (nats) | -35.994 | -35.744 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | nevus | 182 | Intact above cap | -44.740 | -44.569 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | nevus | 182 | Both above cap | -29.714 | -29.348 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | nevus | 182 | All three probabilities ≥0.999 | +18.851 | +17.275 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | other | 21 | Absent citation | +3.115 | +0.273 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | other | 21 | Citation fallback | +0.109 | +0.376 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | other | 21 | Intact NLL (nats) | -0.586 | -0.536 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | other | 21 | Intact above cap | -5.640 | -5.418 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | other | 21 | Both above cap | -3.760 | -3.581 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | other | 21 | All three probabilities ≥0.999 | -51.440 | -54.382 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | seborrheic keratosis | 9 | Absent citation | -0.168 | -0.159 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | seborrheic keratosis | 9 | Citation fallback | +0.168 | +0.159 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | seborrheic keratosis | 9 | Intact NLL (nats) | -49.746 | -53.471 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | seborrheic keratosis | 9 | Intact above cap | -99.497 | -88.687 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | seborrheic keratosis | 9 | Both above cap | -61.793 | -37.517 |
+| MedGemma-4B | First mention 0.025 minus Hybrid 0.040 | seborrheic keratosis | 9 | All three probabilities ≥0.999 | +29.481 | +24.911 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | basal cell carcinoma | 19 | Correct | +0.077 | +0.073 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | basal cell carcinoma | 19 | Assigned pairs | +0.077 | +0.073 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | basal cell carcinoma | 19 | Pairs at or below the intact cap | +0.077 | +0.073 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | basal cell carcinoma | 19 | Any repeated concept | +0.000 | +0.000 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | basal cell carcinoma | 19 | Both first-claim polarities | +2.914 | +2.401 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | melanoma | 80 | Correct | +0.496 | +0.531 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | melanoma | 80 | Assigned pairs | +0.496 | +0.531 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | melanoma | 80 | Pairs at or below the intact cap | +0.637 | +0.687 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | melanoma | 80 | Any repeated concept | +0.035 | +0.031 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | melanoma | 80 | Both first-claim polarities | +0.071 | -0.098 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | nevus | 199 | Correct | -0.391 | -0.314 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | nevus | 199 | Assigned pairs | -0.391 | -0.314 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | nevus | 199 | Pairs at or below the intact cap | -0.092 | +0.037 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | nevus | 199 | Any repeated concept | +0.023 | +0.021 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | nevus | 199 | Both first-claim polarities | +1.034 | +0.984 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | other | 29 | Correct | +2.657 | +2.392 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | other | 29 | Assigned pairs | +2.657 | +2.392 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | other | 29 | Pairs at or below the intact cap | +2.657 | +2.392 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | other | 29 | Any repeated concept | +0.060 | +0.054 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | other | 29 | Both first-claim polarities | +0.181 | +0.008 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | seborrheic keratosis | 14 | Correct | +0.282 | +0.298 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | seborrheic keratosis | 14 | Assigned pairs | +0.282 | +0.298 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | seborrheic keratosis | 14 | Pairs at or below the intact cap | +0.282 | +0.298 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | seborrheic keratosis | 14 | Any repeated concept | +0.000 | +0.000 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | seborrheic keratosis | 14 | Both first-claim polarities | -1.222 | -1.337 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | basal cell carcinoma | 19 | Absent citation | -1.354 | -1.061 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | basal cell carcinoma | 19 | Citation fallback | -0.386 | -0.357 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | basal cell carcinoma | 19 | Intact NLL (nats) | -0.021 | -0.021 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | basal cell carcinoma | 19 | Intact above cap | +0.000 | +0.000 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | basal cell carcinoma | 19 | Both above cap | +0.000 | +0.000 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | basal cell carcinoma | 19 | All three probabilities ≥0.999 | +16.752 | +17.180 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | melanoma | 74 | Absent citation | -0.711 | -0.799 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | melanoma | 74 | Citation fallback | -0.018 | -0.350 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | melanoma | 74 | Intact NLL (nats) | -0.011 | -0.040 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | melanoma | 74 | Intact above cap | -0.159 | -0.450 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | melanoma | 74 | Both above cap | -0.159 | -0.450 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | melanoma | 74 | All three probabilities ≥0.999 | -13.464 | -13.260 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | nevus | 194 | Absent citation | +0.235 | -0.581 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | nevus | 194 | Citation fallback | -0.090 | +0.010 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | nevus | 194 | Intact NLL (nats) | -0.022 | -0.065 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | nevus | 194 | Intact above cap | -0.289 | -1.102 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | nevus | 194 | Both above cap | -0.313 | -0.938 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | nevus | 194 | All three probabilities ≥0.999 | -0.120 | -0.653 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | other | 26 | Absent citation | +0.429 | +0.848 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | other | 26 | Citation fallback | -0.050 | -0.251 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | other | 26 | Intact NLL (nats) | -0.004 | +0.059 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | other | 26 | Intact above cap | -0.002 | -0.026 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | other | 26 | Both above cap | -0.002 | -0.026 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | other | 26 | All three probabilities ≥0.999 | -16.659 | -16.750 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | seborrheic keratosis | 13 | Absent citation | +0.719 | +0.862 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | seborrheic keratosis | 13 | Citation fallback | +0.095 | +0.070 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | seborrheic keratosis | 13 | Intact NLL (nats) | -0.003 | -0.003 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | seborrheic keratosis | 13 | Intact above cap | +0.000 | +0.000 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | seborrheic keratosis | 13 | Both above cap | +0.000 | +0.000 |
+| Qwen3.5-9B | First mention 0.045 minus Direct 0.045 | seborrheic keratosis | 13 | All three probabilities ≥0.999 | -26.901 | -26.178 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | basal cell carcinoma | 19 | Correct | -0.077 | -0.073 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | basal cell carcinoma | 19 | Assigned pairs | -0.077 | -0.073 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | basal cell carcinoma | 19 | Pairs at or below the intact cap | -0.077 | -0.073 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | basal cell carcinoma | 19 | Any repeated concept | +0.000 | +0.000 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | basal cell carcinoma | 19 | Both first-claim polarities | +0.767 | +0.175 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | melanoma | 80 | Correct | +1.239 | +1.214 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | melanoma | 80 | Assigned pairs | +1.239 | +1.214 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | melanoma | 80 | Pairs at or below the intact cap | +1.275 | +1.245 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | melanoma | 80 | Any repeated concept | +0.035 | +0.031 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | melanoma | 80 | Both first-claim polarities | -1.062 | -1.244 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | nevus | 199 | Correct | -0.597 | -0.544 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | nevus | 199 | Assigned pairs | -0.597 | -0.544 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | nevus | 199 | Pairs at or below the intact cap | -0.345 | -0.283 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | nevus | 199 | Any repeated concept | +0.000 | +0.005 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | nevus | 199 | Both first-claim polarities | +1.287 | +1.335 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | other | 29 | Correct | +7.126 | +8.131 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | other | 29 | Assigned pairs | +7.126 | +8.131 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | other | 29 | Pairs at or below the intact cap | +7.126 | +8.131 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | other | 29 | Any repeated concept | +0.060 | +0.054 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | other | 29 | Both first-claim polarities | -0.181 | -0.146 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | seborrheic keratosis | 14 | Correct | +3.383 | +3.867 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | seborrheic keratosis | 14 | Assigned pairs | +3.383 | +3.867 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | seborrheic keratosis | 14 | Pairs at or below the intact cap | +3.383 | +3.867 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | seborrheic keratosis | 14 | Any repeated concept | +0.000 | +0.000 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | seborrheic keratosis | 14 | Both first-claim polarities | -0.188 | -0.241 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | basal cell carcinoma | 19 | Absent citation | +0.123 | +0.429 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | basal cell carcinoma | 19 | Citation fallback | +0.002 | -0.000 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | basal cell carcinoma | 19 | Intact NLL (nats) | -0.023 | -0.022 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | basal cell carcinoma | 19 | Intact above cap | +0.000 | +0.000 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | basal cell carcinoma | 19 | Both above cap | +0.000 | +0.000 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | basal cell carcinoma | 19 | All three probabilities ≥0.999 | +18.067 | +18.622 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | melanoma | 74 | Absent citation | +0.534 | -0.270 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | melanoma | 74 | Citation fallback | -0.005 | -0.269 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | melanoma | 74 | Intact NLL (nats) | -0.003 | +0.005 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | melanoma | 74 | Intact above cap | -0.041 | +0.000 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | melanoma | 74 | Both above cap | -0.041 | +0.000 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | melanoma | 74 | All three probabilities ≥0.999 | -1.480 | -1.286 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | nevus | 194 | Absent citation | -0.121 | -0.649 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | nevus | 194 | Citation fallback | -0.183 | -0.049 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | nevus | 194 | Intact NLL (nats) | -0.021 | -0.067 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | nevus | 194 | Intact above cap | -0.240 | -1.263 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | nevus | 194 | Both above cap | -0.192 | -0.694 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | nevus | 194 | All three probabilities ≥0.999 | +1.434 | +0.937 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | other | 24 | Absent citation | -0.548 | -0.555 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | other | 24 | Citation fallback | +0.660 | -0.098 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | other | 24 | Intact NLL (nats) | +0.002 | -0.013 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | other | 24 | Intact above cap | -0.004 | -0.182 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | other | 24 | Both above cap | +0.071 | +0.139 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | other | 24 | All three probabilities ≥0.999 | -12.884 | -11.477 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | seborrheic keratosis | 13 | Absent citation | +0.050 | +0.043 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | seborrheic keratosis | 13 | Citation fallback | -0.301 | -0.223 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | seborrheic keratosis | 13 | Intact NLL (nats) | -0.006 | -0.008 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | seborrheic keratosis | 13 | Intact above cap | +0.000 | +0.000 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | seborrheic keratosis | 13 | Both above cap | +0.000 | +0.000 |
+| Qwen3.5-9B | First mention 0.045 minus Hybrid 0.045 | seborrheic keratosis | 13 | All three probabilities ≥0.999 | -4.267 | -3.234 |
+
+The archived per-step receipts, final adapters and training orders matched the signed records. Two arithmetic implementations agreed on every lesion sum, and the largest error over paired draws and intervals was 2.98e-13. Program revision a40f647c8ae990c2f1155e230f4371aa6127d917. Plan ee8dae3ee223accf728f5614dbd47070df4a01aef854d67b23db77b8de3e43fb. Aggregate result 6848e8bd8169ee78443425052280013f252a540bab1642b568b2d7c4e957e6e5.

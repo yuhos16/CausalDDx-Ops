@@ -481,3 +481,7 @@ In q9_ddx_anchor_p250_g045 over updates 201–600, the label probability reached
 ## Bind six Qwen3.5-9B adapters to the fixed development contexts · 2026-12-25T05:08:54Z
 
 The archived prompts and both donor texts remain fixed. The six adapters agree with the previously bound training comparison. Binding e3c2a9f7717577978ae12aab6075c57a036ebb9e71420d3fbf0090ede22c1650. [Details](TASK-027_details.md).
+
+## Compare scheduled training responses with equal lesion weights · 2026-12-25T05:09:19Z
+
+On the same 341 training lesions, Qwen3.5-9B First mention 0.045 minus Direct 0.045 changed training correctness by +0.161 [-0.580, +0.845] percentage points and the fraction of responses with an assigned pair at or below the intact cap by +0.402 [-0.354, +1.130] points, with equal lesion weights. These exploratory comparisons describe one training trajectory per policy. They cannot establish clinical efficacy or isolate the contribution of any single change. [Details](TASK-027_details.md).
