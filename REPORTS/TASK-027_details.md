@@ -3139,3 +3139,47 @@ Utilization and memory means are time weighted. A second 10-second sampler fills
 | q9_ddx_anchor_p250_g045 | 6 | Policy 3 | 85.792 | 85.14 | 91.769 | 91.8193 | 1.288 | 0 |
 
 Summary 2a2857c808449ff73d5ff022c0f6a918c1ad8fb3ac7945bf8af72652536cff81. Source-window digests for the one-second and ten-second logs are 0fda10839bbca59a71663205bd44c5682b30089df4d307124b5afd929ddab79a and 25e0ca25afa4d797eb5457d3414480985b2031852bf88f0bd211fce9d3a4e9cd. A second guarded computation independently reread both streams and matched the summary byte for byte.
+
+## Account for Qwen3.5-9B development log loss by paired choice · 2026-12-25T05:36:50Z
+
+This exploratory comparison uses only 181 screened Derm7pt development cases. It counts 362 paired decisions because each case has two fixed donor texts. All scores condition on the five listed options. The first choice is the first maximum in fixed option order. The two percentage columns measure correct first choices and ties at the maximum.
+
+| Adapter | Option NLL | Target gap | Top NLL | Brier | Accuracy % | Ties % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| TASK-027 endpoint | 2.0627 | 2.0079 | 0.0548 | 0.5436 | 69.8895 | 0.0000 |
+| CausalDDx-GRPO-only (ontology) | 1.4772 | 1.3926 | 0.0846 | 0.5153 | 70.1657 | 0.2762 |
+| Outcome-GRPO | 1.6780 | 1.5810 | 0.0970 | 0.5187 | 71.2707 | 0.0000 |
+
+### Paired contributions
+
+Each row gives the endpoint minus control contribution to the overall difference. It uses all 362 decisions as the denominator. Contributions sum to the total before rounding. A positive target gap change means that the correct option fell further behind the top option on balance. A lower top NLL means more probability on the model’s first choice, even when it is wrong. Brier sums squared errors across classes and ranges from 0 to 2. Lower option NLL and lower Brier are better.
+
+| Control | Decision | Count | Option NLL [95% CI] | Target gap | Top NLL | Brier | Acc pp |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| CausalDDx-GRPO-only (ontology) | Both correct | 243 | -0.0108 [-0.0214, -0.0007] | +0.0000 | -0.0108 | -0.0041 | +0.0000 |
+| CausalDDx-GRPO-only (ontology) | Same wrong choice | 88 | +0.5066 [+0.3231, +0.6977] | +0.5132 | -0.0066 | +0.0126 | +0.0000 |
+| CausalDDx-GRPO-only (ontology) | Different wrong choices | 10 | +0.0389 [+0.0046, +0.0819] | +0.0409 | -0.0021 | +0.0044 | +0.0000 |
+| CausalDDx-GRPO-only (ontology) | Only endpoint correct | 10 | -0.0464 [-0.0897, -0.0118] | -0.0404 | -0.0060 | -0.0314 | +2.7624 |
+| CausalDDx-GRPO-only (ontology) | Only control correct | 11 | +0.0972 [+0.0274, +0.1790] | +0.1015 | -0.0043 | +0.0467 | -3.0387 |
+| CausalDDx-GRPO-only (ontology) | Total | 362 | +0.5855 [+0.3804, +0.7974] | +0.6152 | -0.0297 | +0.0283 | -0.2762 |
+| Outcome-GRPO | Both correct | 247 | -0.0126 [-0.0238, -0.0025] | +0.0000 | -0.0126 | -0.0069 | +0.0000 |
+| Outcome-GRPO | Same wrong choice | 96 | +0.3757 [+0.2356, +0.5182] | +0.3894 | -0.0137 | +0.0191 | +0.0000 |
+| Outcome-GRPO | Different wrong choices | 2 | -0.0015 [-0.0045, +0.0000] | -0.0008 | -0.0007 | +0.0002 | +0.0000 |
+| Outcome-GRPO | Only endpoint correct | 6 | -0.0351 [-0.0854, +0.0000] | -0.0307 | -0.0044 | -0.0203 | +1.6575 |
+| Outcome-GRPO | Only control correct | 11 | +0.0581 [+0.0106, +0.1258] | +0.0691 | -0.0109 | +0.0326 | -3.0387 |
+| Outcome-GRPO | Total | 362 | +0.3847 [+0.2273, +0.5462] | +0.4269 | -0.0422 | +0.0249 | -1.3812 |
+
+### Differences by context
+
+| Control | Context | Option NLL [95% CI] | Target gap [95% CI] | Top NLL [95% CI] | Brier [95% CI] |
+| --- | --- | ---: | ---: | ---: | ---: |
+| CausalDDx-GRPO-only (ontology) | Donor mean | +0.5855 [+0.3804, +0.7974] | +0.6152 [+0.4049, +0.8348] | -0.0297 [-0.0517, -0.0089] | +0.0283 [-0.0229, +0.0821] |
+| Outcome-GRPO | Donor mean | +0.3847 [+0.2273, +0.5462] | +0.4269 [+0.2636, +0.5938] | -0.0422 [-0.0645, -0.0214] | +0.0249 [-0.0191, +0.0688] |
+| CausalDDx-GRPO-only (ontology) | Outcome text | +0.5716 [+0.3727, +0.7797] | +0.6032 [+0.3989, +0.8188] | -0.0316 [-0.0543, -0.0098] | +0.0348 [-0.0204, +0.0935] |
+| Outcome-GRPO | Outcome text | +0.3669 [+0.2123, +0.5263] | +0.4076 [+0.2460, +0.5719] | -0.0406 [-0.0640, -0.0189] | +0.0268 [-0.0169, +0.0711] |
+| CausalDDx-GRPO-only (ontology) | Process text | +0.5994 [+0.3845, +0.8229] | +0.6273 [+0.4073, +0.8562] | -0.0279 [-0.0512, -0.0056] | +0.0218 [-0.0280, +0.0738] |
+| Outcome-GRPO | Process text | +0.4025 [+0.2378, +0.5707] | +0.4462 [+0.2739, +0.6216] | -0.0438 [-0.0669, -0.0223] | +0.0230 [-0.0241, +0.0684] |
+| CausalDDx-GRPO-only (ontology) | Direct | +0.2791 [+0.0743, +0.4823] | +0.3383 [+0.1250, +0.5516] | -0.0592 [-0.0907, -0.0291] | +0.0016 [-0.0592, +0.0601] |
+| Outcome-GRPO | Direct | +0.3083 [+0.1458, +0.4727] | +0.3424 [+0.1753, +0.5131] | -0.0342 [-0.0582, -0.0108] | +0.0181 [-0.0280, +0.0619] |
+
+Intervals use 10,000 paired case resamples stratified by target. Both donor texts stay together. Intervals are pointwise and exclude variation across training runs. Subgroups depend on predictions, so these contributions describe the observed difference and do not identify causal effects. They do not establish calibration, select a policy or modify any fixed scores. The same analysis was specified after the MedGemma aggregate and before Qwen readback. Independent scalar calculations, an alternate resampling implementation and reconciliation with the sealed summaries verified 1,296 values and limits. Maximum discrepancy 1.42e-14. SHA-256 c3a37e43e50e0dd4c5d44f0e7dd72e5eb3320fcfc36654e3677b3238183abd2f.

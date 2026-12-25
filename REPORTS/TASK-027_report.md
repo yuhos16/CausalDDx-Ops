@@ -537,3 +537,7 @@ The queues after MedGemma updates 3, 150, 151, 200 and 400 and Qwen updates 3, 2
 ## Verify training utilization for 2 matched runs · 2026-12-25T05:35:57Z
 
 We isolated 2 training windows on seven devices. Logged wall-clock throughput ranged from 15.20 to 15.45 sampled responses per second across these runs. Clinical and signature inference, compilation before the first update, and preemptible checks outside training are excluded from these windows. [Details](TASK-027_details.md).
+
+## Account for Qwen3.5-9B development log loss by paired choice · 2026-12-25T05:36:50Z
+
+This exploratory comparison uses only 181 screened Derm7pt development cases. It counts 362 paired decisions because each case has two fixed donor texts. All scores condition on the five listed options. The first choice is the first maximum in fixed option order. The two percentage columns measure correct first choices and ties at the maximum. [Details](TASK-027_details.md).
