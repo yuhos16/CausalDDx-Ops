@@ -313,3 +313,7 @@ In 181 screened Derm7pt development cases, the primary contrasts compare conditi
 ## Verify first answers for mg4_ddx_anchor_p125_g025 · 2026-12-25T02:14:54Z
 
 MedGemma-4B with CausalDDx-DDxSpan-p125-g025-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 906 invalid responses and the structured prompt yielded 1. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-027_details.md).
+
+## Start q9_ddx_anchor_p250_g045 · 2026-12-25T02:15:22Z
+
+The 70-hour guard registered q9_ddx_anchor_p250_g045 at 2026-12-25T02:15:17.794991+00:00 with registered training source 2ace519e3baafec10ae1b9ead65ab99f0780e970. The launch revision is 2ace519e3baafec10ae1b9ead65ab99f0780e970. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.25, flip coefficient 0.0 and a binding coefficient of zero through 200, then 0.045 from 201 through 600. The intact NLL weight inside binding is 0.50. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f. [Details](TASK-027_details.md).
