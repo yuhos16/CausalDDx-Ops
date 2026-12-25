@@ -2138,3 +2138,11 @@ One-second hardware counters are integrated by duration. The independent ten-sec
 | --- | --- | --- | --- | --- |
 | MedGemma-4B | 2b56d66618f0f56a786aba12d61589e2a9fddb0ea1d5e9a48224a40063a0d6b3 | 05b8a2282e9dbd3e9afce5ebd89761a774c7fc490ac1371d642f44d8d69cb97a | 3cb792c330e46f9bd2c8bbea9aae0f35b1f52c22506277acd081eb42e53c91e2 | bbb05f96f6c10f50f656ff91229a2cb4344b4fa58bb249f7cdb88a23127bf585 |
 | Qwen3.5-9B | 7b209685f8ac699b31e9a87deab1879c3c6de6a2587e710788eedd145a845caa | 73b2942058c6e3e8bb6375cc1a9aeefbd09eb5f9c891aa23135664bb8abedb18 | 16238d9ba94eb2d632f8a12ee413410ac7e7c93d76272918dcdb1079269710cf | b063933ea93c5347ec0474ed758e1e1b29cc4e63685c7a660303c52f26a906ab |
+
+## Reproduce the four-policy clinical intervals by direct cluster sampling · 2026-12-25T16:53:07Z
+
+A second CPU implementation reproduced 152 policy intervals and 266 paired contrast intervals. Across all 1,254 estimates and interval limits the largest absolute difference was 3.33e-16 in probability units. Both passes matched the original cluster-index digests for all ten panels and subsets on each backbone.
+
+The programs shared the sealed first-answer reader, identities and sampling contract. The check formed separate success and error counts, gathered sampled clusters by index, formed contrasts by direct subtraction and interpolated the two percentiles from sorted samples. It used the same 10,000 draws at seed 2027. The Derm7pt diagnosis bootstrap preserved all five class sizes. These intervals condition on the observed training runs. This numerical check cannot remove the difference in process settings across the MedGemma configurations.
+
+The verification code passed 29 synthetic tests and rejected an unsigned study before reading clinical answers. Its preclinical simulation exercised all 418 intervals twice. No estimate was used for selection. Verification code be8b12d9e4b29b778d39cb77af6da9d341365aee. Signed primary 591b77d3e49ed5594fa4d728f96e2956dbcce872f4c6a90fef1e04fff70fb006. Replay 6c2288d80df93b38a0d5c702fa5600f2c7938c8f89e18f2885b567a50475c900.

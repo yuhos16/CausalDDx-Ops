@@ -370,3 +370,7 @@ The queues after MedGemma updates 3, 150, 151, 200 and 400 and Qwen updates 3, 2
 ## Separate clinical and concurrent work on the seven devices · 2026-12-25T16:52:10Z
 
 The seven cards averaged 54.38% utilization over the two clinical windows and 72.77% during the clinical child processes themselves. The six devices outside each final shard supplied 2.59362 GPU-hours after their initial ranks exited. Named auxiliary jobs held those devices for 1.43376 GPU-hours, or 55.28% of the available time. Those jobs are reported separately below. [Details](TASK-029_details.md).
+
+## Reproduce the four-policy clinical intervals by direct cluster sampling · 2026-12-25T16:53:07Z
+
+A second CPU implementation reproduced 152 policy intervals and 266 paired contrast intervals. Across all 1,254 estimates and interval limits the largest absolute difference was 3.33e-16 in probability units. Both passes matched the original cluster-index digests for all ten panels and subsets on each backbone. [Details](TASK-029_details.md).
