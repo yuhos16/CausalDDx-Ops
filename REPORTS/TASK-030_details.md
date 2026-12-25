@@ -5,3 +5,42 @@
 The three fixed training endpoints follow TASK-029. The first is the matched MedGemma process control (0.125, 0, unmapped floor 1). Qwen runs (0.25, 0.015) followed by (0.25, 0.025), both at floor 0.25. Each preserves the corresponding TASK-027 settings except the run name and binding coefficient. Training uses 19,200 prompts in their registered order with eight rollouts per prompt. No Derm1M training pair is eligible. Zero dose suppresses all pair assignment on MedGemma. Both Qwen policies use a 200-update warmup. No performance signal changes the order, endpoint or dose.
 
 The four MedGemma policies share paired draws. The process factor includes the mean faithfulness gate, clinical shaping and duplicate handling. The Qwen analysis includes all six pairwise contrasts among four fixed binding doses. Historical MedGemma process variants are shown separately. The fixed-text and autonomous regeneration endpoints are distinct from the standard reciprocal test, leading questions and risk analysis. Specialty evaluation reuses the sealed TASK-028 inputs. No external API or test-based choice is authorized.
+
+## Verify sampled diagnosis spans and all three training recipes · 2026-12-25T17:41:06Z
+
+The registered seed-2027 schedule preserves all prompt positions across the two backbones. The 54 editor directions at both polarities yielded 108 eligible probes in the three in-domain sources and zero of 108 in Derm1M per policy. The direct and observation answer encoders reproduced the reference token spans on both tokenizers across 338,106 checks including the second Qwen dose on the 56,351 training rows. These encoder checks cover legacy paths. We audited sampled diagnosis spans separately.
+
+We replayed archived TASK-025 training responses from saved queues at 3, 200 and 400. The sampled-label implementation used a decode-only tokenizer wrapper on every aligned first-mention path. An independent exhaustive search checked both boundaries against the decoded string. Per-token gradients under synthetic score offsets were zero off the label. We report response counts with multiplicity. Eligibility here requires a correct diagnosis and parsed evidence, before placebo assignment.
+
+| Archived training source | Responses | Diagnosis | Correct with evidence | Aligned | Fallback | Max gradient error | Span SHA-256 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_v2_hybrid_g025 | 768 | 96 | 68 | 68 | 0 | 0 | 7d4c5412a52f1580877b58eaf3b35268ade8689f7aa021c8660d6d9dd8715332 |
+| q9_v2_direct_g045 | 768 | 96 | 81 | 81 | 0 | 0 | 50759b6ad2ef322869fc684141aef2593ccdaa300cd8fa96fa2d91c6df747c7f |
+| q9_v2_direct_g045 | 768 | 96 | 81 | 81 | 0 | 3.47e-18 | 50759b6ad2ef322869fc684141aef2593ccdaa300cd8fa96fa2d91c6df747c7f |
+
+Four CPU ranks replayed the actual assignment, loss, collation, advantage and receipt paths with fixed image features and a scalar decoder. The same step-200 training queues appeared on both sides of each warmup transition. No changes to the sampled advantages occurred during the live score pass. The check includes unequal workloads, accumulation, zero-weight padding and response multiplicity. The analytic and automatic derivatives also agreed on 4,106 scalars including both cap boundaries. Maximum discrepancies for loss, intact, cited and placebo were [0.0, 0.0, 0.0, 0.0]. Only the placebo target was detached. These measurements test implementation. They cannot estimate clinical or faithfulness benefits.
+
+| Policy | Responses | Last warmup | Post-boundary step | Pairs at 4 | Last warmup pairs | Post-boundary pairs | Pairs at 401 | DDx span | Fallback | Binary direct | Padded passes | Max gradient error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_grpo_only_p125_u100 | 1024 | 150 | 151 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| q9_ddx_anchor_p250_g015 | 1024 | 200 | 201 | 0 | 0 | 118 | 113 | 56 | 0 | 175 | 20 | 9.39e-10 |
+| q9_ddx_anchor_p250_g025 | 1024 | 200 | 201 | 0 | 0 | 118 | 113 | 56 | 0 | 175 | 20 | 4.67e-10 |
+
+The 0.30 hinge margin and Smooth-L1 term with transition 0.25 share a 1.00 cap. The extra intact NLL uses a 2.00 cap and coefficient 0.50. Each microbatch contains at most two triplets. We will audit strict exceedance of both caps by scoring route and polarity. Each run pauses at sampled KL above 50, more than 150 malformed responses through step 200, or more than 150 after the registered warmup boundary. The last warmup and first active updates have full additional snapshots. All three runs share the same clinical scoring protocol.
+
+The matched process control retains clinical risk shaping, mean faithfulness gating, repeat penalties and process credit at 0.125 with no binding updates. Its two boundary snapshots test that the pair count stays at zero. Both Qwen runs retain those rewards at process weight 0.25. The clinical panels share 10,000 draws within each endpoint and backbone. C1 and C2 reuse 672 sealed files and add 144 for the three policies. Preflight checks refer to source and reader hashes because the adapters do not exist yet.
+
+Design 3a94045195277a6f3ba93442774539936c7f7658cab6108cf6ba25f1a0305d9b. Span replay 767a42a497cc8c4dacf60f59366884df6aae848be9560100f34fc823d98d7cf6. Distributed replay 628229ce90ebba2b694d070877e1930e1d2b042341d045a8332097d52bf9c5ed. Historical verifier 30a5f57c3481eacd269770c1f25118558633e407cf3e0e2ea2d9bbf5bc8f7bbc. Revision dfdaacdd19b53fc59d9dced512bc31db5565a539. Inference 75d671ed73676ec0b5d8e165d8a38530946cccbc0752b9443953dcfb72c42c7e. Analysis 1e4feb01a70dac6cefa9ac724034d5fc032d4646ce0fff9b95c9e12430a3b544. Four-cell analysis 6a3591cb1430f0c2c4de609fae7c1f3a73b8787f7b8608123c4773db2826419f. Reciprocal interventions 179f67f68070a983dd65311541307edc42719e9668feae88c2b4dff826c7e2b9.
+
+| Policy | Warmup | First active | Process weight | Binding weight | Unmapped | Reader | Cache |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_grpo_only_p125_u100 | 150 | none | 0.125 | 0.0 | 1.0 | b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d | a4f4c6e92d4cd85249c4e7d20df69829cc3ccb4220b3db102dfc6ee90f52b604 |
+| q9_ddx_anchor_p250_g015 | 200 | 201 | 0.25 | 0.015 | 0.25 | 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f | f76a9d65ed16e63b353f1d8cbac839c42d7e40b87f0d0c9b3a1cf3b014e91f4f |
+| q9_ddx_anchor_p250_g025 | 200 | 201 | 0.25 | 0.025 | 0.25 | 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f | f76a9d65ed16e63b353f1d8cbac839c42d7e40b87f0d0c9b3a1cf3b014e91f4f |
+
+| Cohort | Passed | Expected skips | Log SHA-256 |
+| --- | ---: | ---: | ---: |
+| derm7pt_acl_v1 | 2216 | 0 | 18b2547b29a8d8fd4ed90cc61a4d1d30e48c507db2127b7526d18a27712951d8 |
+| derm7pt_v1 | 2215 | 1 | e2cb55c779a17289b2892e5b2e04f335bf5b035351b87ff82e9d9dbba04f1f47 |
+| train_filtered_v1 | 2215 | 1 | caa914b089bc2e962c42f1fe6744c0f75db48102e2a483091f9d6511765f11fd |
+| original | 2215 | 1 | 7255993aeffb1e39653dbb140b0a627722a16d1b84061cce6540c4491286365c |

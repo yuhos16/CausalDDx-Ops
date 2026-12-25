@@ -72,3 +72,7 @@ DDI V–VI is a subset of DDI. Derm7pt Melanoma Recall uses melanoma as the posi
 ## Registration · 2026-12-25T17:40:32Z
 
 Training and clinical revision dfdaacdd19b53fc59d9dced512bc31db5565a539. [Fixed design](TASK-030_details.md).
+
+## Verify sampled diagnosis spans and all three training recipes · 2026-12-25T17:41:06Z
+
+The registered seed-2027 schedule preserves all prompt positions across the two backbones. The 54 editor directions at both polarities yielded 108 eligible probes in the three in-domain sources and zero of 108 in Derm1M per policy. The direct and observation answer encoders reproduced the reference token spans on both tokenizers across 338,106 checks including the second Qwen dose on the 56,351 training rows. These encoder checks cover legacy paths. We audited sampled diagnosis spans separately. [Details](TASK-030_details.md).
