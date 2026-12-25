@@ -3091,3 +3091,14 @@ The new policy, CausalDDx-GRPO-only (ontology) and Outcome-GRPO share identical 
 | --- | --- |
 | assignments.json | 65527a521349aa2fe86f65894c95ac7dd90985f9f6da66a58bbdfcf35607813f |
 | design.json | a70006cd0cd6a1e73ef455fd88b781e4b951819da8a830b59858c69e64cbc451 |
+
+## Replay the saved first-mention training queues · 2026-12-25T05:35:37Z
+
+The queues after MedGemma updates 3, 150, 151, 200 and 400 and Qwen updates 3, 200, 201 and 400 provided the following updates. All 96 prompt occurrences in the three common snapshots matched the signed historical digest. The replay checked the sampled diagnosis against a decode-only tokenizer and independently located its token boundaries by exact prefix equality. It verified the prefix digest, length, assigned citation and signed claim records on the selected responses. Findings and diagnosis fallbacks use jointly encoded direct answers. Each Derm1M claim retained unit information weight and no Derm1M response supplied a counterfactual pair.
+
+| Policy | Responses | Eligible | First diagnosis | Fallback | Binary direct | Derm1M claims |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_ddx_anchor_p125_g025 | 1280 | 451 | 93 | 0 | 358 | 1225 |
+| q9_ddx_anchor_p250_g045 | 1024 | 357 | 86 | 0 | 271 | 872 |
+
+The diagnostic counts repeated training draws and does not select a policy. Queue verifier SHA-256 b866e4816fd316b57f66c9b7b6f4913fcf678419fd7bf4c2dc0d8cf3457f757f.
