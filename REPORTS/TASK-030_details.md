@@ -836,3 +836,31 @@ The effective coefficient at update 305 was 0.015. The first 200 updates had zer
 | Derm7pt | 6006 |
 | SkinCon | 4854 |
 | IU-Xray | 1680 |
+
+## q9_ddx_anchor_p250_g015 step=400 elapsed=1.896h · 2026-12-25T22:45:14Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 82.26%, with 6 invalid traces and 0 at the token limit. The ranks generated 6,137,488 tokens. Mean update time was 16.65 seconds. Highest policy allocation was 42.59 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 4d96b541ee241168cb683e6b531965918312038dd68f391100d547fcae5162f7. Adapter 7e7a833e8249a187e09078e7f33dcb00dc333311895540975af89772f39499ad. Snapshot b3a3c94c57451445424d079cd993403935755a0410051c196100a741595dafc8 across 17 files. Audit b00a519387152ff5bdde529f1abfd90c6927a333cb89e50ca27a155de0e48e47. Signed rank receipts 86f5f27608669f22bbf6550c8d1b14471f053484e0a91f71f0b1dee6a9d48d60.
+
+The independent receipt calculation verified 166,045 directed observations, 26 repeated observations, 2,890 attenuated responses and 23,951 cited and placebo comparisons. Positive unscaled contrasts occurred on 21,149 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.070888, mean placebo minus cited log probability 1.954729, active fraction 0.184708, and mean squared placebo drift 0.119813. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 5,855 first-mention pairs, 0 diagnostic fallbacks and 18,096 direct binary pairs. The first-mention path keeps sampled token IDs. Direct answers use joint encoding. The peak sampled KL was 0.042906. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 400 was 0.015. The first 200 updates had zero interventions. The active phase has 200 updates and 5 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Active phase | Steps | Effective λ | Intact NLL | Capped NLL | Contrast | Binding loss | Placebo MSE | Over NLL cap % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_ddx_anchor_p250_g015 | 200 | 0.015 | 0.019959 | 0.019417 | 0.132067 | 0.141776 | 0.239627 | 0.072 |
+
+| Update | Effective λ | Pairs | Intact NLL | Binding loss | Placebo MSE | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 200 | 0.0 | 0 | 0.00000 | 0.00000 | 0.00000 | 42.22916 |
+| 201 | 0.015 | 117 | 0.01622 | 0.28594 | 0.03673 | 42.22916 |
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 11525 |
+| SkinCon | 9235 |
+| IU-Xray | 3191 |
