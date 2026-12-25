@@ -150,3 +150,7 @@ Verified 501 optimizer updates and 128,256 sampled responses. Mean training accu
 ## Lock the screened development comparison and paired view checks · 2026-12-25T12:40:06Z
 
 The supplementary development comparison fixes both CausalDDx-CFBind-only adapters at step 600. We reuse the screened validation fold and the first responses of Outcome-GRPO, CausalDDx-GRPO-only (ontology reward) and CausalDDx. All checkpoints and training settings were fixed before this check. No result affects policy selection or the clinical leaderboard. [Details](TASK-029_details.md).
+
+## Fix the training intervention pairs and development text contexts · 2026-12-25T12:48:26Z
+
+The supplementary diagnostic asks whether the four endpoints differ when the input text is identical. It reuses three archived policies. The only new inference is on the two step-600 CausalDDx-CFBind-only adapters. The contexts belong to the earlier study. We fixed the comparisons before reading either new endpoint's clinical predictions. No configuration or checkpoint depends on these results. [Details](TASK-029_details.md).
