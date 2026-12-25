@@ -329,3 +329,7 @@ Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy w
 ## Distinguish changes in first choice from changes in option log loss on development cases · 2026-12-25T02:23:59Z
 
 This follow-up is exploratory. We saw the MedGemma aggregate development result before asking why conditional log loss increased with little change in first choice. We fixed the same analysis for Qwen before its development readback. There is no fitting, checkpoint selection or update. [Details](TASK-027_details.md).
+
+## Account for MedGemma-4B development log loss by paired choice · 2026-12-25T02:25:20Z
+
+This exploratory comparison uses only 181 screened Derm7pt development cases. It counts 362 paired decisions because each case has two fixed donor texts. All scores condition on the five listed options. The first choice is the first maximum in fixed option order. The two percentage columns measure correct first choices and ties at the maximum. [Details](TASK-027_details.md).
