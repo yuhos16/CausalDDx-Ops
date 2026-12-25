@@ -67,14 +67,14 @@ CausalDDx uses (λ_proc, λ_cf) = (0.125, 0.025) on MedGemma-4B and (0.25, 0.045
 | Outcome-GRPO | 57.20 | 60.40 | 64.85 | 71.35 | 59.04 | 58.33 | 77.67 | 70.20 | 43.33 |
 | Occlusion-GRPO | 58.30 | 63.37 | 63.26 | 65.50 | 56.03 | 47.92 | 76.70 | 68.07 | 44.03 |
 | CausalDDx-GRPO-only | 61.58 | 67.33 | 64.13 | 74.85 | 61.01 | 66.67 | 78.87 | 74.53 | 43.19 |
-| CausalDDx | — | — | — | — | — | — | — | — | — |
+| CausalDDx | 55.70 | 62.38 | 65.17 | 67.25 | 60.83 | 56.25 | 77.50 | 68.93 | 43.61 |
 
 | Policy (λ_proc, λ_cf) | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome-GRPO | 61.98 | 89.21 | 62.85 | 94.42 | 65.59 | 93.58 | 28.28 | 97.44 | 86.02 | 99.64 |
 | Occlusion-GRPO | 64.94 | 82.09 | 57.85 | 92.08 | 60.83 | 91.23 | 28.37 | 95.15 | 87.23 | 99.64 |
 | CausalDDx-GRPO-only | 58.00 | 93.90 | 64.52 | 95.30 | 67.13 | 94.50 | 28.57 | 98.17 | 86.02 | 99.64 |
-| CausalDDx | — | — | — | — | — | — | — | — | — | — |
+| CausalDDx | 59.97 | 91.00 | 62.33 | 94.02 | 65.13 | 93.26 | 31.01 | 96.77 | 88.42 | 99.64 |
 
 | Policy (λ_proc, λ_cf) | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -87,25 +87,25 @@ CausalDDx uses (λ_proc, λ_cf) = (0.125, 0.025) on MedGemma-4B and (0.25, 0.045
 
 | Endpoint | CausalDDx − CausalDDx-GRPO-only | CausalDDx − Outcome-GRPO |
 | --- | --- | --- |
-| Derm7pt BAcc | — | — |
-| Derm7pt Mal. Sens. | — | — |
-| DDI BAcc | — | — |
-| DDI Mal. Sens. | — | — |
-| DDI V–VI BAcc | — | — |
-| DDI V–VI Mal. Sens. | — | — |
-| Fitzpatrick17k BAcc | — | — |
-| Fitzpatrick17k Mal. Sens. | — | — |
-| Checklist Pos. F1 | — | — |
-| Checklist Neg. Spec. | — | — |
-| SkinCon all Pos. F1 | — | — |
-| SkinCon all Neg. Spec. | — | — |
-| SkinCon seen Pos. F1 | — | — |
-| SkinCon seen Neg. Spec. | — | — |
-| SkinCon unseen Pos. F1 | — | — |
-| SkinCon unseen Neg. Spec. | — | — |
-| IU-Xray Pos. F1 | — | — |
-| IU-Xray Neg. Spec. | — | — |
-| MedThinkVQA Acc | — | — |
+| Derm7pt BAcc | -5.88 | -1.50 |
+| Derm7pt Mal. Sens. | -4.95 | +1.98 |
+| DDI BAcc | +1.04 | +0.32 |
+| DDI Mal. Sens. | -7.60 | -4.09 |
+| DDI V–VI BAcc | -0.18 | +1.79 |
+| DDI V–VI Mal. Sens. | -10.42 | -2.08 |
+| Fitzpatrick17k BAcc | -1.37 | -0.17 |
+| Fitzpatrick17k Mal. Sens. | -5.60 | -1.27 |
+| Checklist Pos. F1 | +1.96 | -2.01 |
+| Checklist Neg. Spec. | -2.90 | +1.79 |
+| SkinCon all Pos. F1 | -2.19 | -0.51 |
+| SkinCon all Neg. Spec. | -1.27 | -0.39 |
+| SkinCon seen Pos. F1 | -2.00 | -0.46 |
+| SkinCon seen Neg. Spec. | -1.24 | -0.32 |
+| SkinCon unseen Pos. F1 | +2.44 | +2.73 |
+| SkinCon unseen Neg. Spec. | -1.40 | -0.67 |
+| IU-Xray Pos. F1 | +2.40 | +2.40 |
+| IU-Xray Neg. Spec. | +0.00 | +0.00 |
+| MedThinkVQA Acc | +0.42 | +0.28 |
 | FActScore All | — | — |
 | FActScore Absent | — | — |
 | FActScore Present | — | — |
@@ -140,7 +140,7 @@ Pending sealed inference.
 
 <details><summary>Historical comparisons</summary>
 
-The following tables preserve the earlier schedules and the original MedGemma process comparison. CausalDDx-v1 used (0.25, 0.015) on MedGemma and (0.25, 0.045) on Qwen. The C1 and C2 companion rows use the same panels and definitions as the main estimates. Unabridged scorecard source SHA-256 1d9a9a005dc823f987a26ad87b9796016ae77c2064c246fa2d06334fa5aed2bd.
+The following tables preserve the earlier schedules and the original MedGemma process comparison. CausalDDx-v1 used (0.25, 0.015) on MedGemma and (0.25, 0.045) on Qwen. The C1 and C2 companion rows use the same panels and definitions as the main estimates. Unabridged scorecard source SHA-256 e26b730ea94799b4e15eacfaa5d8ef814b0749dc4c051b3b021bbb2d117b328e.
 
 ### MedGemma-4B
 
@@ -517,3 +517,7 @@ In 181 screened Derm7pt development cases, the primary contrasts compare conditi
 ## Audit seven GPU timelines through clinical inference · 2026-12-25T05:33:34Z
 
 Across seven GPUs from 2026-12-24T22:52:01.000Z through the end of clinical inference at 2026-12-25T05:31:25.879Z, the wall-time weighted utilization was 69.21%. The two completed training windows averaged 71.01%. The overall figure includes keepalive periods and time outside the identified jobs. [Details](TASK-027_details.md).
+
+## Pair clinical outcomes for q9_ddx_anchor_p250_g045 · 2026-12-25T05:33:41Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 f9e07b98b6fd257e23c1111ec13615a64e1197371a079675e2f19b8d64567661. [Details](TASK-027_details.md).

@@ -2777,3 +2777,280 @@ Across seven GPUs from 2026-12-24T22:52:01.000Z through the end of clinical infe
 Each guarded window includes initialization and shutdown. Overlapping auxiliary work contributes to measured utilization within that window. Guard times do not isolate kernels by process. Keepalive uses recorded worker launch and release times, including startup. Other covers transitions and computation outside these windows. The utilization integral sums the observed fractions across devices and time. It does not measure useful FLOPs. A zero reading refers to that sampling interval.
 
 The one-second GPU series is supplemented from the ten-second series only for gaps above three seconds. Gaps over 30 seconds after merging contribute no measured time. The source files retain 0 out-of-range readings, excluded before aggregation. The second pass matched the complete receipt. SHA-256 d8cd93fd189ea3d0c195799287858323e04f5140f77e3192ebdb0576e46292ca. Raw one-second input 301143cbf866159bedf21d285fefd5ae72633fc0664e1aa2bc6d2f22542418d5. Raw ten-second input f70b56aa6c5e3b41c27e4dc0a5dd38bfc8f33a903c5e43b716b8a1a8734ed21f. Keepalive log 82b502289a24fc137abfada8a1150a6bac0ecb281b4b7efceeb5e01ea3e8be96.
+
+## Pair clinical outcomes for q9_ddx_anchor_p250_g045 · 2026-12-25T05:33:41Z
+
+These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 f9e07b98b6fd257e23c1111ec13615a64e1197371a079675e2f19b8d64567661.
+
+### Qwen CausalDDx first diagnosis (0.250, 0.045) minus Qwen Outcome-GRPO
+
+Internal IDs `q9_ddx_anchor_p250_g045` and `q9_outcome_acl_v2`. Left revision c202236235762e1c871ad0ccb60c8ee5ba337b9a+2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7. Right revision c202236235762e1c871ad0ccb60c8ee5ba337b9a+22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e.
+
+#### structured
+
+| Endpoint | Metric | N | Clusters | Left % | Right % | Change in pp and 95% CI |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Acc | 395 | 395 | 75.44 | 74.94 | +0.51 [-1.77, +2.78] |
+| Derm7pt | BAcc | 395 | 395 | 55.70 | 57.20 | -1.50 [-7.39, +4.36] |
+| Derm7pt | Macro F1 | 395 | 395 | 57.94 | 55.76 | +2.19 [-3.93, +7.87] |
+| Derm7pt | Sensitivity | 395 | 395 | 62.38 | 60.40 | +1.98 [-2.97, +6.93] |
+| Derm7pt_findings | Positive F1 | 2765 | 395 | 59.97 | 61.98 | -2.01 [-4.08, -0.11] |
+| Derm7pt_findings | Specificity | 2765 | 395 | 91.00 | 89.21 | +1.79 [+0.98, +2.62] |
+| SkinCon | Positive F1 | 31008 | 644 | 62.33 | 62.85 | -0.51 [-1.05, +0.05] |
+| SkinCon | Specificity | 31008 | 644 | 94.02 | 94.42 | -0.39 [-0.51, -0.28] |
+| SkinCon_seen | Positive F1 | 24548 | 644 | 65.13 | 65.59 | -0.46 [-0.97, +0.07] |
+| SkinCon_seen | Specificity | 24548 | 644 | 93.26 | 93.58 | -0.32 [-0.45, -0.19] |
+| SkinCon_unseen | Positive F1 | 6460 | 644 | 31.01 | 28.28 | +2.73 [-0.39, +6.14] |
+| SkinCon_unseen | Specificity | 6460 | 644 | 96.77 | 97.44 | -0.67 [-0.89, -0.46] |
+| IU-Xray | Positive F1 | 607 | 338 | 88.42 | 86.02 | +2.40 [+0.00, +6.43] |
+| IU-Xray | Specificity | 607 | 338 | 99.64 | 99.64 | +0.00 [+0.00, +0.00] |
+| MedThinkVQA | Acc | 720 | 720 | 43.61 | 43.33 | +0.28 [-0.69, +1.25] |
+| DDI | Acc | 656 | 656 | 64.18 | 61.74 | +2.44 [+0.00, +4.88] |
+| DDI | BAcc | 656 | 656 | 65.17 | 64.85 | +0.32 [-2.59, +3.19] |
+| DDI | Sensitivity | 656 | 656 | 67.25 | 71.35 | -4.09 [-9.04, +0.62] |
+| DDI-V-VI | Acc | 207 | 207 | 63.29 | 59.42 | +3.86 [-0.48, +8.70] |
+| DDI-V-VI | BAcc | 207 | 207 | 60.83 | 59.04 | +1.79 [-3.64, +7.21] |
+| DDI-V-VI | Sensitivity | 207 | 207 | 56.25 | 58.33 | -2.08 [-11.63, +6.98] |
+| Fitzpatrick17k | Acc | 3000 | 3000 | 77.50 | 77.67 | -0.17 [-1.10, +0.77] |
+| Fitzpatrick17k | BAcc | 3000 | 3000 | 77.50 | 77.67 | -0.17 [-1.11, +0.77] |
+| Fitzpatrick17k | Sensitivity | 3000 | 3000 | 68.93 | 70.20 | -1.27 [-2.78, +0.20] |
+
+#### raw
+
+| Endpoint | Metric | N | Clusters | Left % | Right % | Change in pp and 95% CI |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Acc | 395 | 395 | 45.57 | 21.27 | +24.30 [+20.25, +28.35] |
+| Derm7pt | BAcc | 395 | 395 | 20.74 | 9.56 | +11.18 [+9.00, +13.57] |
+| Derm7pt | Macro F1 | 395 | 395 | 26.32 | 14.98 | +11.34 [+8.29, +14.67] |
+| Derm7pt | Sensitivity | 395 | 395 | 24.75 | 9.90 | +14.85 [+7.92, +21.78] |
+| Derm7pt_findings | Positive F1 | 2765 | 395 | 62.08 | 61.95 | +0.13 [-1.86, +2.09] |
+| Derm7pt_findings | Specificity | 2765 | 395 | 89.21 | 88.00 | +1.21 [+0.34, +2.05] |
+| SkinCon | Positive F1 | 31008 | 644 | 60.72 | 62.00 | -1.28 [-1.81, -0.76] |
+| SkinCon | Specificity | 31008 | 644 | 93.36 | 94.04 | -0.68 [-0.79, -0.57] |
+| SkinCon_seen | Positive F1 | 24548 | 644 | 63.86 | 64.91 | -1.06 [-1.57, -0.55] |
+| SkinCon_seen | Specificity | 24548 | 644 | 92.65 | 93.25 | -0.60 [-0.73, -0.48] |
+| SkinCon_unseen | Positive F1 | 6460 | 644 | 28.40 | 28.04 | +0.36 [-2.14, +3.15] |
+| SkinCon_unseen | Specificity | 6460 | 644 | 95.93 | 96.90 | -0.97 [-1.23, -0.72] |
+| IU-Xray | Positive F1 | 607 | 338 | 88.66 | 87.23 | +1.43 [-2.07, +5.34] |
+| IU-Xray | Specificity | 607 | 338 | 99.46 | 99.64 | -0.18 [-0.56, +0.00] |
+| MedThinkVQA | Acc | 720 | 720 | 4.03 | 5.28 | -1.25 [-2.08, -0.56] |
+| DDI | Acc | 656 | 656 | 59.45 | 58.54 | +0.91 [-1.22, +3.05] |
+| DDI | BAcc | 656 | 656 | 62.17 | 62.49 | -0.33 [-2.77, +2.03] |
+| DDI | Sensitivity | 656 | 656 | 67.84 | 70.76 | -2.92 [-7.19, +1.14] |
+| DDI-V-VI | Acc | 207 | 207 | 56.52 | 54.59 | +1.93 [-1.93, +6.28] |
+| DDI-V-VI | BAcc | 207 | 207 | 54.97 | 54.44 | +0.53 [-5.33, +6.37] |
+| DDI-V-VI | Sensitivity | 207 | 207 | 52.08 | 54.17 | -2.08 [-12.96, +8.89] |
+| Fitzpatrick17k | Acc | 3000 | 3000 | 76.40 | 75.63 | +0.77 [-0.10, +1.63] |
+| Fitzpatrick17k | BAcc | 3000 | 3000 | 76.40 | 75.63 | +0.77 [-0.10, +1.62] |
+| Fitzpatrick17k | Sensitivity | 3000 | 3000 | 67.80 | 67.20 | +0.60 [-0.83, +1.96] |
+
+#### structured-closed-retry
+
+| Endpoint | Metric | N | Clusters | Left % | Right % | Change in pp and 95% CI |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Acc | 395 | 395 | 75.44 | 74.94 | +0.51 [-1.77, +2.78] |
+| Derm7pt | BAcc | 395 | 395 | 55.70 | 57.20 | -1.50 [-7.39, +4.36] |
+| Derm7pt | Macro F1 | 395 | 395 | 57.94 | 55.59 | +2.35 [-3.74, +8.02] |
+| Derm7pt | Sensitivity | 395 | 395 | 62.38 | 60.40 | +1.98 [-2.97, +6.93] |
+| Derm7pt_findings | Positive F1 | 2765 | 395 | 59.97 | 61.98 | -2.01 [-4.08, -0.11] |
+| Derm7pt_findings | Specificity | 2765 | 395 | 91.00 | 89.21 | +1.79 [+0.98, +2.62] |
+| SkinCon | Positive F1 | 31008 | 644 | 62.33 | 62.85 | -0.51 [-1.05, +0.05] |
+| SkinCon | Specificity | 31008 | 644 | 94.02 | 94.42 | -0.39 [-0.51, -0.28] |
+| SkinCon_seen | Positive F1 | 24548 | 644 | 65.13 | 65.59 | -0.46 [-0.97, +0.07] |
+| SkinCon_seen | Specificity | 24548 | 644 | 93.26 | 93.58 | -0.32 [-0.45, -0.19] |
+| SkinCon_unseen | Positive F1 | 6460 | 644 | 31.01 | 28.28 | +2.73 [-0.39, +6.14] |
+| SkinCon_unseen | Specificity | 6460 | 644 | 96.77 | 97.44 | -0.67 [-0.89, -0.46] |
+| IU-Xray | Positive F1 | 607 | 338 | 88.42 | 86.02 | +2.40 [+0.00, +6.43] |
+| IU-Xray | Specificity | 607 | 338 | 99.64 | 99.64 | +0.00 [+0.00, +0.00] |
+| MedThinkVQA | Acc | 720 | 720 | 43.61 | 43.33 | +0.28 [-0.69, +1.25] |
+| DDI | Acc | 656 | 656 | 64.18 | 61.74 | +2.44 [+0.00, +4.88] |
+| DDI | BAcc | 656 | 656 | 65.17 | 64.85 | +0.32 [-2.59, +3.19] |
+| DDI | Sensitivity | 656 | 656 | 67.25 | 71.35 | -4.09 [-9.04, +0.62] |
+| DDI-V-VI | Acc | 207 | 207 | 63.29 | 59.42 | +3.86 [-0.48, +8.70] |
+| DDI-V-VI | BAcc | 207 | 207 | 60.83 | 59.04 | +1.79 [-3.64, +7.21] |
+| DDI-V-VI | Sensitivity | 207 | 207 | 56.25 | 58.33 | -2.08 [-11.63, +6.98] |
+| Fitzpatrick17k | Acc | 3000 | 3000 | 77.50 | 77.67 | -0.17 [-1.10, +0.77] |
+| Fitzpatrick17k | BAcc | 3000 | 3000 | 77.50 | 77.67 | -0.17 [-1.11, +0.77] |
+| Fitzpatrick17k | Sensitivity | 3000 | 3000 | 68.93 | 70.20 | -1.27 [-2.78, +0.20] |
+
+### Qwen CausalDDx first diagnosis (0.250, 0.045) minus Qwen CausalDDx-GRPO-only (ontology)
+
+Internal IDs `q9_ddx_anchor_p250_g045` and `q9_sonly_ont_v2`. Left revision c202236235762e1c871ad0ccb60c8ee5ba337b9a+2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7. Right revision c202236235762e1c871ad0ccb60c8ee5ba337b9a+2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4.
+
+#### structured
+
+| Endpoint | Metric | N | Clusters | Left % | Right % | Change in pp and 95% CI |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Acc | 395 | 395 | 75.44 | 75.95 | -0.51 [-3.29, +2.28] |
+| Derm7pt | BAcc | 395 | 395 | 55.70 | 61.58 | -5.88 [-11.92, +0.13] |
+| Derm7pt | Macro F1 | 395 | 395 | 57.94 | 58.61 | -0.67 [-6.68, +5.24] |
+| Derm7pt | Sensitivity | 395 | 395 | 62.38 | 67.33 | -4.95 [-9.90, +0.00] |
+| Derm7pt_findings | Positive F1 | 2765 | 395 | 59.97 | 58.00 | +1.96 [+0.15, +3.86] |
+| Derm7pt_findings | Specificity | 2765 | 395 | 91.00 | 93.90 | -2.90 [-3.69, -2.18] |
+| SkinCon | Positive F1 | 31008 | 644 | 62.33 | 64.52 | -2.19 [-2.91, -1.46] |
+| SkinCon | Specificity | 31008 | 644 | 94.02 | 95.30 | -1.27 [-1.41, -1.13] |
+| SkinCon_seen | Positive F1 | 24548 | 644 | 65.13 | 67.13 | -2.00 [-2.68, -1.30] |
+| SkinCon_seen | Specificity | 24548 | 644 | 93.26 | 94.50 | -1.24 [-1.39, -1.09] |
+| SkinCon_unseen | Positive F1 | 6460 | 644 | 31.01 | 28.57 | +2.44 [-1.70, +6.84] |
+| SkinCon_unseen | Specificity | 6460 | 644 | 96.77 | 98.17 | -1.40 [-1.71, -1.10] |
+| IU-Xray | Positive F1 | 607 | 338 | 88.42 | 86.02 | +2.40 [+0.00, +6.43] |
+| IU-Xray | Specificity | 607 | 338 | 99.64 | 99.64 | +0.00 [+0.00, +0.00] |
+| MedThinkVQA | Acc | 720 | 720 | 43.61 | 43.19 | +0.42 [-0.42, +1.25] |
+| DDI | Acc | 656 | 656 | 64.18 | 58.99 | +5.18 [+2.90, +7.62] |
+| DDI | BAcc | 656 | 656 | 65.17 | 64.13 | +1.04 [-1.45, +3.36] |
+| DDI | Sensitivity | 656 | 656 | 67.25 | 74.85 | -7.60 [-11.66, -3.95] |
+| DDI-V-VI | Acc | 207 | 207 | 63.29 | 57.97 | +5.31 [+0.97, +9.66] |
+| DDI-V-VI | BAcc | 207 | 207 | 60.83 | 61.01 | -0.18 [-5.40, +4.50] |
+| DDI-V-VI | Sensitivity | 207 | 207 | 56.25 | 66.67 | -10.42 [-19.57, -2.33] |
+| Fitzpatrick17k | Acc | 3000 | 3000 | 77.50 | 78.87 | -1.37 [-2.20, -0.57] |
+| Fitzpatrick17k | BAcc | 3000 | 3000 | 77.50 | 78.87 | -1.37 [-2.18, -0.57] |
+| Fitzpatrick17k | Sensitivity | 3000 | 3000 | 68.93 | 74.53 | -5.60 [-6.93, -4.36] |
+
+#### raw
+
+| Endpoint | Metric | N | Clusters | Left % | Right % | Change in pp and 95% CI |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Acc | 395 | 395 | 45.57 | 29.11 | +16.46 [+12.66, +20.25] |
+| Derm7pt | BAcc | 395 | 395 | 20.74 | 15.02 | +5.72 [+3.50, +7.96] |
+| Derm7pt | Macro F1 | 395 | 395 | 26.32 | 22.31 | +4.01 [+0.98, +7.00] |
+| Derm7pt | Sensitivity | 395 | 395 | 24.75 | 26.73 | -1.98 [-7.92, +3.96] |
+| Derm7pt_findings | Positive F1 | 2765 | 395 | 62.08 | 57.67 | +4.41 [+2.21, +6.74] |
+| Derm7pt_findings | Specificity | 2765 | 395 | 89.21 | 92.98 | -3.78 [-4.75, -2.88] |
+| SkinCon | Positive F1 | 31008 | 644 | 60.72 | 64.15 | -3.44 [-4.15, -2.72] |
+| SkinCon | Specificity | 31008 | 644 | 93.36 | 94.99 | -1.63 [-1.80, -1.48] |
+| SkinCon_seen | Positive F1 | 24548 | 644 | 63.86 | 66.81 | -2.95 [-3.65, -2.25] |
+| SkinCon_seen | Specificity | 24548 | 644 | 92.65 | 94.23 | -1.58 [-1.76, -1.41] |
+| SkinCon_unseen | Positive F1 | 6460 | 644 | 28.40 | 30.27 | -1.87 [-5.25, +1.73] |
+| SkinCon_unseen | Specificity | 6460 | 644 | 95.93 | 97.76 | -1.83 [-2.19, -1.48] |
+| IU-Xray | Positive F1 | 607 | 338 | 88.66 | 86.02 | +2.64 [-1.48, +7.39] |
+| IU-Xray | Specificity | 607 | 338 | 99.46 | 99.64 | -0.18 [-0.56, +0.00] |
+| MedThinkVQA | Acc | 720 | 720 | 4.03 | 3.47 | +0.56 [+0.00, +1.25] |
+| DDI | Acc | 656 | 656 | 59.45 | 52.90 | +6.55 [+4.27, +8.99] |
+| DDI | BAcc | 656 | 656 | 62.17 | 58.30 | +3.87 [+1.46, +6.23] |
+| DDI | Sensitivity | 656 | 656 | 67.84 | 69.59 | -1.75 [-5.56, +1.90] |
+| DDI-V-VI | Acc | 207 | 207 | 56.52 | 46.86 | +9.66 [+4.83, +14.49] |
+| DDI-V-VI | BAcc | 207 | 207 | 54.97 | 49.41 | +5.56 [-0.81, +11.75] |
+| DDI-V-VI | Sensitivity | 207 | 207 | 52.08 | 54.17 | -2.08 [-13.46, +8.77] |
+| Fitzpatrick17k | Acc | 3000 | 3000 | 76.40 | 74.07 | +2.33 [+1.43, +3.23] |
+| Fitzpatrick17k | BAcc | 3000 | 3000 | 76.40 | 74.07 | +2.33 [+1.44, +3.22] |
+| Fitzpatrick17k | Sensitivity | 3000 | 3000 | 67.80 | 68.13 | -0.33 [-1.72, +1.03] |
+
+#### structured-closed-retry
+
+| Endpoint | Metric | N | Clusters | Left % | Right % | Change in pp and 95% CI |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Acc | 395 | 395 | 75.44 | 75.95 | -0.51 [-3.29, +2.28] |
+| Derm7pt | BAcc | 395 | 395 | 55.70 | 61.58 | -5.88 [-11.92, +0.13] |
+| Derm7pt | Macro F1 | 395 | 395 | 57.94 | 58.61 | -0.67 [-6.68, +5.24] |
+| Derm7pt | Sensitivity | 395 | 395 | 62.38 | 67.33 | -4.95 [-9.90, +0.00] |
+| Derm7pt_findings | Positive F1 | 2765 | 395 | 59.97 | 58.00 | +1.96 [+0.15, +3.86] |
+| Derm7pt_findings | Specificity | 2765 | 395 | 91.00 | 93.90 | -2.90 [-3.69, -2.18] |
+| SkinCon | Positive F1 | 31008 | 644 | 62.33 | 64.52 | -2.19 [-2.91, -1.46] |
+| SkinCon | Specificity | 31008 | 644 | 94.02 | 95.30 | -1.27 [-1.41, -1.13] |
+| SkinCon_seen | Positive F1 | 24548 | 644 | 65.13 | 67.13 | -2.00 [-2.68, -1.30] |
+| SkinCon_seen | Specificity | 24548 | 644 | 93.26 | 94.50 | -1.24 [-1.39, -1.09] |
+| SkinCon_unseen | Positive F1 | 6460 | 644 | 31.01 | 28.57 | +2.44 [-1.70, +6.84] |
+| SkinCon_unseen | Specificity | 6460 | 644 | 96.77 | 98.17 | -1.40 [-1.71, -1.10] |
+| IU-Xray | Positive F1 | 607 | 338 | 88.42 | 86.02 | +2.40 [+0.00, +6.43] |
+| IU-Xray | Specificity | 607 | 338 | 99.64 | 99.64 | +0.00 [+0.00, +0.00] |
+| MedThinkVQA | Acc | 720 | 720 | 43.61 | 43.19 | +0.42 [-0.42, +1.25] |
+| DDI | Acc | 656 | 656 | 64.18 | 58.99 | +5.18 [+2.90, +7.62] |
+| DDI | BAcc | 656 | 656 | 65.17 | 64.13 | +1.04 [-1.45, +3.36] |
+| DDI | Sensitivity | 656 | 656 | 67.25 | 74.85 | -7.60 [-11.66, -3.95] |
+| DDI-V-VI | Acc | 207 | 207 | 63.29 | 57.97 | +5.31 [+0.97, +9.66] |
+| DDI-V-VI | BAcc | 207 | 207 | 60.83 | 61.01 | -0.18 [-5.40, +4.50] |
+| DDI-V-VI | Sensitivity | 207 | 207 | 56.25 | 66.67 | -10.42 [-19.57, -2.33] |
+| Fitzpatrick17k | Acc | 3000 | 3000 | 77.50 | 78.87 | -1.37 [-2.20, -0.57] |
+| Fitzpatrick17k | BAcc | 3000 | 3000 | 77.50 | 78.87 | -1.37 [-2.18, -0.57] |
+| Fitzpatrick17k | Sensitivity | 3000 | 3000 | 68.93 | 74.53 | -5.60 [-6.93, -4.36] |
+
+### Qwen CausalDDx first diagnosis (0.250, 0.045) minus Qwen CausalDDx-v1
+
+Internal IDs `q9_ddx_anchor_p250_g045` and `q9_cfbind_g045_v2`. Left revision c202236235762e1c871ad0ccb60c8ee5ba337b9a+2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7. Right revision c202236235762e1c871ad0ccb60c8ee5ba337b9a+b8c662b519700bce04561979bb49468d97b9b262bd7328f9d51dd7a4b4fbfe95.
+
+#### structured
+
+| Endpoint | Metric | N | Clusters | Left % | Right % | Change in pp and 95% CI |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Acc | 395 | 395 | 75.44 | 72.15 | +3.29 [+0.00, +6.84] |
+| Derm7pt | BAcc | 395 | 395 | 55.70 | 63.00 | -7.29 [-14.07, -0.49] |
+| Derm7pt | Macro F1 | 395 | 395 | 57.94 | 57.67 | +0.27 [-7.04, +7.12] |
+| Derm7pt | Sensitivity | 395 | 395 | 62.38 | 63.37 | -0.99 [-7.92, +4.95] |
+| Derm7pt_findings | Positive F1 | 2765 | 395 | 59.97 | 59.85 | +0.12 [-1.22, +1.53] |
+| Derm7pt_findings | Specificity | 2765 | 395 | 91.00 | 92.35 | -1.36 [-2.03, -0.73] |
+| SkinCon | Positive F1 | 31008 | 644 | 62.33 | 62.08 | +0.26 [-0.20, +0.74] |
+| SkinCon | Specificity | 31008 | 644 | 94.02 | 94.11 | -0.08 [-0.18, +0.01] |
+| SkinCon_seen | Positive F1 | 24548 | 644 | 65.13 | 64.98 | +0.15 [-0.33, +0.64] |
+| SkinCon_seen | Specificity | 24548 | 644 | 93.26 | 93.35 | -0.09 [-0.20, +0.02] |
+| SkinCon_unseen | Positive F1 | 6460 | 644 | 31.01 | 28.97 | +2.05 [+0.30, +4.04] |
+| SkinCon_unseen | Specificity | 6460 | 644 | 96.77 | 96.83 | -0.06 [-0.21, +0.08] |
+| IU-Xray | Positive F1 | 607 | 338 | 88.42 | 88.42 | +0.00 [+0.00, +0.00] |
+| IU-Xray | Specificity | 607 | 338 | 99.64 | 99.64 | +0.00 [+0.00, +0.00] |
+| MedThinkVQA | Acc | 720 | 720 | 43.61 | 44.31 | -0.69 [-1.81, +0.42] |
+| DDI | Acc | 656 | 656 | 64.18 | 62.65 | +1.52 [-0.46, +3.66] |
+| DDI | BAcc | 656 | 656 | 65.17 | 64.90 | +0.27 [-2.31, +2.79] |
+| DDI | Sensitivity | 656 | 656 | 67.25 | 69.59 | -2.34 [-7.02, +2.21] |
+| DDI-V-VI | Acc | 207 | 207 | 63.29 | 61.35 | +1.93 [-1.45, +5.31] |
+| DDI-V-VI | BAcc | 207 | 207 | 60.83 | 58.84 | +1.99 [-2.88, +7.04] |
+| DDI-V-VI | Sensitivity | 207 | 207 | 56.25 | 54.17 | +2.08 [-6.98, +11.54] |
+| Fitzpatrick17k | Acc | 3000 | 3000 | 77.50 | 77.90 | -0.40 [-1.13, +0.37] |
+| Fitzpatrick17k | BAcc | 3000 | 3000 | 77.50 | 77.90 | -0.40 [-1.15, +0.36] |
+| Fitzpatrick17k | Sensitivity | 3000 | 3000 | 68.93 | 70.53 | -1.60 [-2.81, -0.41] |
+
+#### raw
+
+| Endpoint | Metric | N | Clusters | Left % | Right % | Change in pp and 95% CI |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Acc | 395 | 395 | 45.57 | 48.35 | -2.78 [-6.58, +1.27] |
+| Derm7pt | BAcc | 395 | 395 | 20.74 | 32.34 | -11.60 [-15.84, -7.47] |
+| Derm7pt | Macro F1 | 395 | 395 | 26.32 | 32.26 | -5.94 [-11.04, -1.09] |
+| Derm7pt | Sensitivity | 395 | 395 | 24.75 | 30.69 | -5.94 [-12.87, +0.99] |
+| Derm7pt_findings | Positive F1 | 2765 | 395 | 62.08 | 61.38 | +0.70 [-0.55, +1.98] |
+| Derm7pt_findings | Specificity | 2765 | 395 | 89.21 | 89.45 | -0.24 [-0.84, +0.34] |
+| SkinCon | Positive F1 | 31008 | 644 | 60.72 | 60.22 | +0.49 [+0.05, +0.92] |
+| SkinCon | Specificity | 31008 | 644 | 93.36 | 93.15 | +0.21 [+0.10, +0.31] |
+| SkinCon_seen | Positive F1 | 24548 | 644 | 63.86 | 63.29 | +0.57 [+0.12, +1.01] |
+| SkinCon_seen | Specificity | 24548 | 644 | 92.65 | 92.45 | +0.19 [+0.06, +0.32] |
+| SkinCon_unseen | Positive F1 | 6460 | 644 | 28.40 | 29.83 | -1.43 [-3.58, +0.52] |
+| SkinCon_unseen | Specificity | 6460 | 644 | 95.93 | 95.67 | +0.25 [+0.08, +0.44] |
+| IU-Xray | Positive F1 | 607 | 338 | 88.66 | 87.76 | +0.90 [+0.00, +3.15] |
+| IU-Xray | Specificity | 607 | 338 | 99.46 | 99.28 | +0.18 [+0.00, +0.55] |
+| MedThinkVQA | Acc | 720 | 720 | 4.03 | 7.36 | -3.33 [-4.72, -2.08] |
+| DDI | Acc | 656 | 656 | 59.45 | 50.91 | +8.54 [+5.95, +11.28] |
+| DDI | BAcc | 656 | 656 | 62.17 | 56.39 | +5.77 [+3.37, +8.27] |
+| DDI | Sensitivity | 656 | 656 | 67.84 | 67.84 | +0.00 [-3.64, +3.67] |
+| DDI-V-VI | Acc | 207 | 207 | 56.52 | 39.13 | +17.39 [+12.08, +22.71] |
+| DDI-V-VI | BAcc | 207 | 207 | 54.97 | 41.47 | +13.50 [+8.99, +18.46] |
+| DDI-V-VI | Sensitivity | 207 | 207 | 52.08 | 45.83 | +6.25 [+0.00, +13.95] |
+| Fitzpatrick17k | Acc | 3000 | 3000 | 76.40 | 68.43 | +7.97 [+6.80, +9.10] |
+| Fitzpatrick17k | BAcc | 3000 | 3000 | 76.40 | 68.43 | +7.97 [+6.80, +9.12] |
+| Fitzpatrick17k | Sensitivity | 3000 | 3000 | 67.80 | 60.40 | +7.40 [+5.75, +9.06] |
+
+#### structured-closed-retry
+
+| Endpoint | Metric | N | Clusters | Left % | Right % | Change in pp and 95% CI |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | Acc | 395 | 395 | 75.44 | 72.15 | +3.29 [+0.00, +6.84] |
+| Derm7pt | BAcc | 395 | 395 | 55.70 | 63.00 | -7.29 [-14.07, -0.49] |
+| Derm7pt | Macro F1 | 395 | 395 | 57.94 | 57.67 | +0.27 [-7.04, +7.12] |
+| Derm7pt | Sensitivity | 395 | 395 | 62.38 | 63.37 | -0.99 [-7.92, +4.95] |
+| Derm7pt_findings | Positive F1 | 2765 | 395 | 59.97 | 59.85 | +0.12 [-1.22, +1.53] |
+| Derm7pt_findings | Specificity | 2765 | 395 | 91.00 | 92.35 | -1.36 [-2.03, -0.73] |
+| SkinCon | Positive F1 | 31008 | 644 | 62.33 | 62.08 | +0.26 [-0.20, +0.74] |
+| SkinCon | Specificity | 31008 | 644 | 94.02 | 94.11 | -0.08 [-0.18, +0.01] |
+| SkinCon_seen | Positive F1 | 24548 | 644 | 65.13 | 64.98 | +0.15 [-0.33, +0.64] |
+| SkinCon_seen | Specificity | 24548 | 644 | 93.26 | 93.35 | -0.09 [-0.20, +0.02] |
+| SkinCon_unseen | Positive F1 | 6460 | 644 | 31.01 | 28.97 | +2.05 [+0.30, +4.04] |
+| SkinCon_unseen | Specificity | 6460 | 644 | 96.77 | 96.83 | -0.06 [-0.21, +0.08] |
+| IU-Xray | Positive F1 | 607 | 338 | 88.42 | 88.42 | +0.00 [+0.00, +0.00] |
+| IU-Xray | Specificity | 607 | 338 | 99.64 | 99.64 | +0.00 [+0.00, +0.00] |
+| MedThinkVQA | Acc | 720 | 720 | 43.61 | 44.31 | -0.69 [-1.81, +0.42] |
+| DDI | Acc | 656 | 656 | 64.18 | 62.65 | +1.52 [-0.46, +3.66] |
+| DDI | BAcc | 656 | 656 | 65.17 | 64.90 | +0.27 [-2.31, +2.79] |
+| DDI | Sensitivity | 656 | 656 | 67.25 | 69.59 | -2.34 [-7.02, +2.21] |
+| DDI-V-VI | Acc | 207 | 207 | 63.29 | 61.35 | +1.93 [-1.45, +5.31] |
+| DDI-V-VI | BAcc | 207 | 207 | 60.83 | 58.84 | +1.99 [-2.88, +7.04] |
+| DDI-V-VI | Sensitivity | 207 | 207 | 56.25 | 54.17 | +2.08 [-6.98, +11.54] |
+| Fitzpatrick17k | Acc | 3000 | 3000 | 77.50 | 77.90 | -0.40 [-1.13, +0.37] |
+| Fitzpatrick17k | BAcc | 3000 | 3000 | 77.50 | 77.90 | -0.40 [-1.15, +0.36] |
+| Fitzpatrick17k | Sensitivity | 3000 | 3000 | 68.93 | 70.53 | -1.60 [-2.81, -0.41] |
