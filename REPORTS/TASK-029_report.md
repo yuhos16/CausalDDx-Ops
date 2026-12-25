@@ -294,3 +294,7 @@ The fixed-input comparison covers 317 historical training traces in total and 57
 ## Pair clinical outcomes for Qwen CausalDDx-CFBind-only · 2026-12-25T16:48:42Z
 
 These estimates compare the same prompts on the same clinical cases. The effect is left minus right in percentage points. Each 95% percentile interval uses 10,000 paired bootstrap draws at seed 2027. Clusters and stratification follow the [registered clinical protocol](TASK-013_clinical_protocol.md). The structured first response is primary. The two other protocols are sensitivity checks. No selection is made between protocols. Contrasts and complete rank commitments have SHA-256 f7a8719b23469c4a88c1b5fd303610d5d62964aba9a9a0873ade08930ef780c9. [Details](TASK-029_details.md).
+
+## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-25T16:49:15Z
+
+Compare CausalDDx-CFBind-only with Outcome-GRPO, CausalDDx-GRPO-only and CausalDDx within each backbone. Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. The three reference measurements per backbone retain their original file hashes. We retain the same 395 cases for both backbones. There is no model selection. [Details](TASK-029_details.md).
