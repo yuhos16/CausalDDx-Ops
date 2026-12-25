@@ -2812,3 +2812,189 @@ SkinCon ab6f6bdee4d2ae9f54b32ffe69b181e95cc7edab4443d0b22496af2928c3bd1b. TASK-0
 | Qwen CausalDDx-v1 | 600 | b8c662b519700bce04561979bb49468d97b9b262bd7328f9d51dd7a4b4fbfe95 | 9abe58fcf3bad5730674271ef9baceb0c38567b377e5d44a282c20207101578b |
 | Qwen CausalDDx | 600 | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 69178040769d3748afed506bc21f0ad6fe85b865b1887b1647b833424799fba6 |
 | Qwen CausalDDx-CFBind-only | 600 | 2648b343b4799f9215e2134a59558f3ddf659e97ffa4038f4a47cc21d037fbc4 | 68f7f31cd798c6b031cf183608c5e62101aca1f70c5e094e01a5c388257bbf2a |
+
+## Link structured first answers to volunteered checklist coverage · 2026-12-25T17:14:22Z
+
+These retrospective counts compare each binding-only endpoint with the three registered policies. Gains and losses count the same fixed cases and preserve the original first answer. The MedGemma policy contrasts include changes in process and unmapped weights.
+
+### Counts behind the clinical estimates
+
+All rows use the original structured first answer. Invalid positives count as misses and invalid negatives as false alarms. The two invalid columns are subsets of FN and FP. DDI V–VI is nested within DDI. SkinCon seen and unseen partition the questions and share image groups. The positive class is malignancy for DDI and Fitzpatrick17k and presence for finding questions. The separate paired tables give the registered 95% intervals. The counts below do not introduce any new endpoint or threshold.
+
+| Panel | Questions | Positive | Negative | Groups |
+| --- | ---: | ---: | ---: | ---: |
+| Derm7pt checklist | 2765 | 699 | 2066 | 395 |
+| SkinCon all | 31008 | 2006 | 29002 | 644 |
+| SkinCon seen | 24548 | 1833 | 22715 | 644 |
+| SkinCon unseen | 6460 | 173 | 6287 | 644 |
+| IU-Xray | 607 | 51 | 556 | 338 |
+| DDI | 656 | 171 | 485 | 656 |
+| DDI V–VI | 207 | 48 | 159 | 207 |
+| Fitzpatrick17k | 3000 | 1500 | 1500 | 3000 |
+
+| Backbone | Panel | Policy | TP | FP | FN | TN | Invalid positive | Invalid negative |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Derm7pt checklist | Outcome-GRPO | 328 | 182 | 371 | 1884 | 0 | 0 |
+| MedGemma-4B | Derm7pt checklist | CausalDDx-GRPO-only | 311 | 152 | 388 | 1914 | 0 | 0 |
+| MedGemma-4B | Derm7pt checklist | CausalDDx-CFBind-only | 229 | 88 | 470 | 1978 | 0 | 0 |
+| MedGemma-4B | Derm7pt checklist | CausalDDx | 261 | 113 | 438 | 1953 | 0 | 0 |
+| MedGemma-4B | SkinCon all | Outcome-GRPO | 1660 | 1870 | 346 | 27132 | 0 | 0 |
+| MedGemma-4B | SkinCon all | CausalDDx-GRPO-only | 1643 | 2947 | 363 | 26055 | 0 | 0 |
+| MedGemma-4B | SkinCon all | CausalDDx-CFBind-only | 1653 | 1986 | 353 | 27016 | 0 | 0 |
+| MedGemma-4B | SkinCon all | CausalDDx | 1643 | 2233 | 363 | 26769 | 0 | 0 |
+| MedGemma-4B | SkinCon seen | Outcome-GRPO | 1603 | 1659 | 230 | 21056 | 0 | 0 |
+| MedGemma-4B | SkinCon seen | CausalDDx-GRPO-only | 1572 | 1562 | 261 | 21153 | 0 | 0 |
+| MedGemma-4B | SkinCon seen | CausalDDx-CFBind-only | 1597 | 1690 | 236 | 21025 | 0 | 0 |
+| MedGemma-4B | SkinCon seen | CausalDDx | 1584 | 1624 | 249 | 21091 | 0 | 0 |
+| MedGemma-4B | SkinCon unseen | Outcome-GRPO | 57 | 211 | 116 | 6076 | 0 | 0 |
+| MedGemma-4B | SkinCon unseen | CausalDDx-GRPO-only | 71 | 1385 | 102 | 4902 | 0 | 0 |
+| MedGemma-4B | SkinCon unseen | CausalDDx-CFBind-only | 56 | 296 | 117 | 5991 | 0 | 0 |
+| MedGemma-4B | SkinCon unseen | CausalDDx | 59 | 609 | 114 | 5678 | 0 | 0 |
+| MedGemma-4B | IU-Xray | Outcome-GRPO | 40 | 5 | 11 | 551 | 0 | 0 |
+| MedGemma-4B | IU-Xray | CausalDDx-GRPO-only | 39 | 3 | 12 | 553 | 0 | 0 |
+| MedGemma-4B | IU-Xray | CausalDDx-CFBind-only | 40 | 4 | 11 | 552 | 0 | 0 |
+| MedGemma-4B | IU-Xray | CausalDDx | 39 | 2 | 12 | 554 | 0 | 0 |
+| MedGemma-4B | DDI | Outcome-GRPO | 91 | 142 | 80 | 343 | 0 | 0 |
+| MedGemma-4B | DDI | CausalDDx-GRPO-only | 94 | 158 | 77 | 327 | 0 | 0 |
+| MedGemma-4B | DDI | CausalDDx-CFBind-only | 84 | 117 | 87 | 368 | 0 | 0 |
+| MedGemma-4B | DDI | CausalDDx | 102 | 148 | 69 | 337 | 0 | 0 |
+| MedGemma-4B | DDI V–VI | Outcome-GRPO | 18 | 44 | 30 | 115 | 0 | 0 |
+| MedGemma-4B | DDI V–VI | CausalDDx-GRPO-only | 17 | 43 | 31 | 116 | 0 | 0 |
+| MedGemma-4B | DDI V–VI | CausalDDx-CFBind-only | 18 | 35 | 30 | 124 | 0 | 0 |
+| MedGemma-4B | DDI V–VI | CausalDDx | 21 | 44 | 27 | 115 | 0 | 0 |
+| MedGemma-4B | Fitzpatrick17k | Outcome-GRPO | 997 | 194 | 503 | 1306 | 0 | 0 |
+| MedGemma-4B | Fitzpatrick17k | CausalDDx-GRPO-only | 1014 | 214 | 486 | 1286 | 0 | 0 |
+| MedGemma-4B | Fitzpatrick17k | CausalDDx-CFBind-only | 922 | 158 | 578 | 1342 | 0 | 0 |
+| MedGemma-4B | Fitzpatrick17k | CausalDDx | 1002 | 219 | 498 | 1281 | 0 | 0 |
+| Qwen3.5-9B | Derm7pt checklist | Outcome-GRPO | 414 | 223 | 285 | 1843 | 0 | 0 |
+| Qwen3.5-9B | Derm7pt checklist | CausalDDx-GRPO-only | 337 | 126 | 362 | 1940 | 0 | 0 |
+| Qwen3.5-9B | Derm7pt checklist | CausalDDx-CFBind-only | 408 | 226 | 291 | 1840 | 0 | 0 |
+| Qwen3.5-9B | Derm7pt checklist | CausalDDx | 379 | 186 | 320 | 1880 | 0 | 0 |
+| Qwen3.5-9B | SkinCon all | Outcome-GRPO | 1661 | 1619 | 345 | 27383 | 0 | 0 |
+| Qwen3.5-9B | SkinCon all | CausalDDx-GRPO-only | 1605 | 1364 | 401 | 27638 | 0 | 0 |
+| Qwen3.5-9B | SkinCon all | CausalDDx-CFBind-only | 1698 | 1810 | 308 | 27192 | 0 | 0 |
+| Qwen3.5-9B | SkinCon all | CausalDDx | 1693 | 1733 | 313 | 27269 | 0 | 0 |
+| Qwen3.5-9B | SkinCon seen | Outcome-GRPO | 1606 | 1458 | 227 | 21257 | 0 | 0 |
+| Qwen3.5-9B | SkinCon seen | CausalDDx-GRPO-only | 1557 | 1249 | 276 | 21466 | 0 | 0 |
+| Qwen3.5-9B | SkinCon seen | CausalDDx-CFBind-only | 1630 | 1581 | 203 | 21134 | 0 | 0 |
+| Qwen3.5-9B | SkinCon seen | CausalDDx | 1624 | 1530 | 209 | 21185 | 0 | 0 |
+| Qwen3.5-9B | SkinCon unseen | Outcome-GRPO | 55 | 161 | 118 | 6126 | 0 | 0 |
+| Qwen3.5-9B | SkinCon unseen | CausalDDx-GRPO-only | 48 | 115 | 125 | 6172 | 0 | 0 |
+| Qwen3.5-9B | SkinCon unseen | CausalDDx-CFBind-only | 68 | 229 | 105 | 6058 | 0 | 0 |
+| Qwen3.5-9B | SkinCon unseen | CausalDDx | 69 | 203 | 104 | 6084 | 0 | 0 |
+| Qwen3.5-9B | IU-Xray | Outcome-GRPO | 40 | 2 | 11 | 554 | 0 | 0 |
+| Qwen3.5-9B | IU-Xray | CausalDDx-GRPO-only | 40 | 2 | 11 | 554 | 0 | 0 |
+| Qwen3.5-9B | IU-Xray | CausalDDx-CFBind-only | 42 | 2 | 9 | 554 | 0 | 0 |
+| Qwen3.5-9B | IU-Xray | CausalDDx | 42 | 2 | 9 | 554 | 0 | 0 |
+| Qwen3.5-9B | DDI | Outcome-GRPO | 122 | 202 | 49 | 283 | 0 | 0 |
+| Qwen3.5-9B | DDI | CausalDDx-GRPO-only | 128 | 226 | 43 | 259 | 0 | 0 |
+| Qwen3.5-9B | DDI | CausalDDx-CFBind-only | 123 | 207 | 48 | 278 | 0 | 0 |
+| Qwen3.5-9B | DDI | CausalDDx | 115 | 179 | 56 | 306 | 0 | 0 |
+| Qwen3.5-9B | DDI V–VI | Outcome-GRPO | 28 | 64 | 20 | 95 | 0 | 0 |
+| Qwen3.5-9B | DDI V–VI | CausalDDx-GRPO-only | 32 | 71 | 16 | 88 | 0 | 0 |
+| Qwen3.5-9B | DDI V–VI | CausalDDx-CFBind-only | 28 | 65 | 20 | 94 | 0 | 0 |
+| Qwen3.5-9B | DDI V–VI | CausalDDx | 27 | 55 | 21 | 104 | 0 | 0 |
+| Qwen3.5-9B | Fitzpatrick17k | Outcome-GRPO | 1053 | 223 | 447 | 1277 | 0 | 0 |
+| Qwen3.5-9B | Fitzpatrick17k | CausalDDx-GRPO-only | 1118 | 252 | 382 | 1248 | 0 | 0 |
+| Qwen3.5-9B | Fitzpatrick17k | CausalDDx-CFBind-only | 1072 | 234 | 428 | 1266 | 0 | 0 |
+| Qwen3.5-9B | Fitzpatrick17k | CausalDDx | 1034 | 209 | 466 | 1291 | 0 | 0 |
+
+### Paired changes by true polarity
+
+Each change compares CausalDDx-CFBind-only with the named control. Gained means correct only under CausalDDx-CFBind-only. Lost means correct only under the control. Counts refer to questions for finding panels and cases for diagnosis.
+
+| Backbone | Panel | Control | Gained positives | Lost positives | Gained negatives | Lost negatives |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Derm7pt checklist | Outcome-GRPO | 0 | 99 | 94 | 0 |
+| MedGemma-4B | Derm7pt checklist | CausalDDx-GRPO-only | 7 | 89 | 72 | 8 |
+| MedGemma-4B | Derm7pt checklist | CausalDDx | 14 | 46 | 38 | 13 |
+| MedGemma-4B | SkinCon all | Outcome-GRPO | 25 | 32 | 160 | 276 |
+| MedGemma-4B | SkinCon all | CausalDDx-GRPO-only | 52 | 42 | 1250 | 289 |
+| MedGemma-4B | SkinCon all | CausalDDx | 26 | 16 | 446 | 199 |
+| MedGemma-4B | SkinCon seen | Outcome-GRPO | 23 | 29 | 140 | 171 |
+| MedGemma-4B | SkinCon seen | CausalDDx-GRPO-only | 51 | 26 | 123 | 251 |
+| MedGemma-4B | SkinCon seen | CausalDDx | 24 | 11 | 93 | 159 |
+| MedGemma-4B | SkinCon unseen | Outcome-GRPO | 2 | 3 | 20 | 105 |
+| MedGemma-4B | SkinCon unseen | CausalDDx-GRPO-only | 1 | 16 | 1127 | 38 |
+| MedGemma-4B | SkinCon unseen | CausalDDx | 2 | 5 | 353 | 40 |
+| MedGemma-4B | IU-Xray | Outcome-GRPO | 0 | 0 | 1 | 0 |
+| MedGemma-4B | IU-Xray | CausalDDx-GRPO-only | 1 | 0 | 0 | 1 |
+| MedGemma-4B | IU-Xray | CausalDDx | 1 | 0 | 0 | 2 |
+| MedGemma-4B | DDI | Outcome-GRPO | 1 | 8 | 32 | 7 |
+| MedGemma-4B | DDI | CausalDDx-GRPO-only | 4 | 14 | 52 | 11 |
+| MedGemma-4B | DDI | CausalDDx | 4 | 22 | 46 | 15 |
+| MedGemma-4B | DDI V–VI | Outcome-GRPO | 0 | 0 | 10 | 1 |
+| MedGemma-4B | DDI V–VI | CausalDDx-GRPO-only | 3 | 2 | 12 | 4 |
+| MedGemma-4B | DDI V–VI | CausalDDx | 3 | 6 | 14 | 5 |
+| MedGemma-4B | Fitzpatrick17k | Outcome-GRPO | 24 | 99 | 44 | 8 |
+| MedGemma-4B | Fitzpatrick17k | CausalDDx-GRPO-only | 57 | 149 | 79 | 23 |
+| MedGemma-4B | Fitzpatrick17k | CausalDDx | 48 | 128 | 83 | 22 |
+| Qwen3.5-9B | Derm7pt checklist | Outcome-GRPO | 16 | 22 | 28 | 31 |
+| Qwen3.5-9B | Derm7pt checklist | CausalDDx-GRPO-only | 76 | 5 | 5 | 105 |
+| Qwen3.5-9B | Derm7pt checklist | CausalDDx | 43 | 14 | 12 | 52 |
+| Qwen3.5-9B | SkinCon all | Outcome-GRPO | 49 | 12 | 58 | 249 |
+| Qwen3.5-9B | SkinCon all | CausalDDx-GRPO-only | 96 | 3 | 9 | 455 |
+| Qwen3.5-9B | SkinCon all | CausalDDx | 15 | 10 | 50 | 127 |
+| Qwen3.5-9B | SkinCon seen | Outcome-GRPO | 36 | 12 | 58 | 181 |
+| Qwen3.5-9B | SkinCon seen | CausalDDx-GRPO-only | 76 | 3 | 9 | 341 |
+| Qwen3.5-9B | SkinCon seen | CausalDDx | 14 | 8 | 47 | 98 |
+| Qwen3.5-9B | SkinCon unseen | Outcome-GRPO | 13 | 0 | 0 | 68 |
+| Qwen3.5-9B | SkinCon unseen | CausalDDx-GRPO-only | 20 | 0 | 0 | 114 |
+| Qwen3.5-9B | SkinCon unseen | CausalDDx | 1 | 2 | 3 | 29 |
+| Qwen3.5-9B | IU-Xray | Outcome-GRPO | 2 | 0 | 0 | 0 |
+| Qwen3.5-9B | IU-Xray | CausalDDx-GRPO-only | 2 | 0 | 0 | 0 |
+| Qwen3.5-9B | IU-Xray | CausalDDx | 0 | 0 | 0 | 0 |
+| Qwen3.5-9B | DDI | Outcome-GRPO | 6 | 5 | 7 | 12 |
+| Qwen3.5-9B | DDI | CausalDDx-GRPO-only | 7 | 12 | 40 | 21 |
+| Qwen3.5-9B | DDI | CausalDDx | 15 | 7 | 14 | 42 |
+| Qwen3.5-9B | DDI V–VI | Outcome-GRPO | 2 | 2 | 3 | 4 |
+| Qwen3.5-9B | DDI V–VI | CausalDDx-GRPO-only | 2 | 6 | 12 | 6 |
+| Qwen3.5-9B | DDI V–VI | CausalDDx | 4 | 3 | 4 | 14 |
+| Qwen3.5-9B | Fitzpatrick17k | Outcome-GRPO | 39 | 20 | 15 | 26 |
+| Qwen3.5-9B | Fitzpatrick17k | CausalDDx-GRPO-only | 45 | 91 | 56 | 38 |
+| Qwen3.5-9B | Fitzpatrick17k | CausalDDx | 87 | 49 | 29 | 54 |
+
+Derm7pt uses a five-class diagnosis. Its sensitivity endpoint counts correct melanoma decisions among the 101 melanoma cases.
+
+| Backbone | Control | Control hits | CausalDDx-CFBind-only hits | Gained | Lost |
+| --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Outcome-GRPO | 53 | 56 | 3 | 0 |
+| MedGemma-4B | CausalDDx-GRPO-only | 55 | 56 | 4 | 3 |
+| MedGemma-4B | CausalDDx | 58 | 56 | 2 | 4 |
+| Qwen3.5-9B | Outcome-GRPO | 61 | 56 | 2 | 7 |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 68 | 56 | 0 | 12 |
+| Qwen3.5-9B | CausalDDx | 63 | 56 | 2 | 9 |
+
+### Spontaneous claims and direct questions
+
+FActScore is the percentage of matched mentions supported by the seven-item checklist. Repeats count in this column. Coverage counts each correctly stated position once and excludes conflicting signs. Omitted and conflicting positions remain separate out of 2,765. Disagreement counts opposite signs among positions with one distinct volunteered sign and a valid direct answer. Negative-only traces have at least one negative tag and no positive tag. The 395 cases are shared across all columns.
+
+| Backbone | Policy | Supported mentions | FActScore % | Positive coverage | Negative coverage | Omitted | Conflict | Disagreement | Negative-only traces | Direct TP | Direct FP |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Outcome-GRPO | 946/1185 | 79.83 | 125/699 | 818/2066 | 1584 | 0 | 59/1181 | 251 | 328 | 182 |
+| MedGemma-4B | CausalDDx-GRPO-only | 1006/1185 | 84.89 | 124/699 | 882/2066 | 1580 | 0 | 69/1185 | 251 | 311 | 152 |
+| MedGemma-4B | CausalDDx-CFBind-only | 948/1185 | 80.00 | 74/699 | 873/2066 | 1581 | 0 | 73/1184 | 309 | 229 | 88 |
+| MedGemma-4B | CausalDDx | 995/1185 | 83.97 | 103/699 | 892/2066 | 1580 | 0 | 40/1185 | 276 | 261 | 113 |
+| Qwen3.5-9B | Outcome-GRPO | 934/1185 | 78.82 | 222/699 | 712/2066 | 1580 | 0 | 76/1185 | 190 | 414 | 223 |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 952/1183 | 80.47 | 175/699 | 777/2066 | 1582 | 0 | 43/1183 | 251 | 337 | 126 |
+| Qwen3.5-9B | CausalDDx-CFBind-only | 933/1185 | 78.73 | 224/699 | 709/2066 | 1580 | 0 | 85/1185 | 199 | 408 | 226 |
+| Qwen3.5-9B | CausalDDx | 939/1185 | 79.24 | 204/699 | 735/2066 | 1580 | 0 | 64/1185 | 232 | 379 | 186 |
+
+### Reproduction record
+
+| Backbone | Policy | Run ID | Adapter SHA-256 |
+| --- | --- | --- | ---: |
+| MedGemma-4B | Outcome-GRPO | mg4_outcome_acl_v2 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 |
+| MedGemma-4B | CausalDDx-GRPO-only | mg4_sonly_ont_v2 | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 |
+| MedGemma-4B | CausalDDx-CFBind-only | mg4_ddx_cfbind_only_g025 | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 |
+| MedGemma-4B | CausalDDx | mg4_ddx_anchor_p125_g025 | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde |
+| Qwen3.5-9B | Outcome-GRPO | q9_outcome_acl_v2 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e |
+| Qwen3.5-9B | CausalDDx-GRPO-only | q9_sonly_ont_v2 | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 |
+| Qwen3.5-9B | CausalDDx-CFBind-only | q9_ddx_cfbind_only_g045 | 2648b343b4799f9215e2134a59558f3ddf659e97ffa4038f4a47cc21d037fbc4 |
+| Qwen3.5-9B | CausalDDx | q9_ddx_anchor_p250_g045 | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 |
+
+These counts address [the December 25 audit](../AUDITS/EXTERNAL_AUDIT_REPORT_1225.md). We checked prompt and input digests, adapter identity and prediction archives. The reconstructed differences matched all relevant paired point estimates to 1e-12. All available signed 3 × 3 transition tables matched exactly. The coverage check independently reduced the sealed 2 × 4 × 3 table of truth, volunteered sign and direct answer. No inference, threshold adjustment or model selection was performed.
+
+Analysis commit 8de66211cb8ef12b6711cf897afe2d4fa0e4ffcc. Protocol commit 6e9c87a894f8f9031ec15badc5e4a9ceac8e9aaf. Run scripts/verify_structured_counts.py from the analysis commit with Python -P, the protocol checkout as the working directory and its scripts directory and root on PYTHONPATH. Set CAUSALDDX_COHORT=derm7pt_acl_v1 and CAUSALDDX_STUDY=029. Supply --ops and a fresh aggregate path with --out. Add --join-coverage after the intervention report is sealed. Repeat with --verify to compare bytes. Both modes reproduced exactly.
+
+Clinical digest e1ed88de40318507cd000c23007c49d1fabb93bac158762e3a0e91fda77ce7d4. Joined digest 2fdbe4188fd6d63304eeeba48cca1c8cc2f117bb0142375775e71580d77f5ec7. Forensic inputs 0e592fc6b3c24e2f060893a21272070f276b6cf983a7820497b3e689d9fab85d. MedGemma comparison inputs 5cce0218a4ba7d845d7dfcb0bc724f16a4a716485412bc6a68a6ef49ae48e2c7. Qwen comparison inputs f7a8719b23469c4a88c1b5fd303610d5d62964aba9a9a0873ade08930ef780c9.

@@ -562,3 +562,7 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 ## Bind the in-domain adapters and fourteen sealed reference policies · 2026-12-25T17:13:50Z
 
 The two new adapters add 10,744 leading questions and 8,102 intact risk records. Fourteen prior policies contribute 672 files containing 131,922 responses. Each reused file and its original metadata must match the archived seal byte for byte. Both inference suites use the same original questions, option strings, protected input order and visual editors. Only new adapters can enter the inference pool. [Details](TASK-029_details.md).
+
+## Link structured first answers to volunteered checklist coverage · 2026-12-25T17:14:22Z
+
+These retrospective counts compare each binding-only endpoint with the three registered policies. Gains and losses count the same fixed cases and preserve the original first answer. The MedGemma policy contrasts include changes in process and unmapped weights. [Details](TASK-029_details.md).
