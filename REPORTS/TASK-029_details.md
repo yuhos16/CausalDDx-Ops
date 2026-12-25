@@ -3004,3 +3004,21 @@ Clinical digest e1ed88de40318507cd000c23007c49d1fabb93bac158762e3a0e91fda77ce7d4
 All 768 logical files and their metadata passed independent source and prompt reconstruction. The 96 new files and 672 sealed references contain 85,952 first responses and 64,816 risk records. The worker measured 3,168 candidate intervention pairs before any correctness filter. 0 edited tensors equaled their originals. Counts after clinical eligibility may be much smaller.
 
 The 48 single-case no-cache teacher-forced checks have maximum absolute log probability discrepancy 2 and maximum option probability discrepancy 0.0865064. Both paths evaluate the same strings. Differences are retained as numerical diagnostics. No response or score was replaced. The joint seal is 6706dbafe51515f299abd35782e3f03ebcea1c7db00885f3234a9c6c7aee4765. Only now may the statistical program read references.
+
+## Audit seven GPU timelines through analysis · 2026-12-25T17:34:41Z
+
+Across seven GPUs from 2026-12-25T10:01:21.000Z through the end of analysis at 2026-12-25T17:28:44.244Z, the wall-time weighted utilization was 65.89%. The two completed training windows averaged 71.14%. The overall figure includes keepalive periods and time outside the identified jobs.
+
+| Window | Wall hours | Mean utilization % | Observed % | Zero readings by time % | Utilization integral in GPU-hours |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Training | 5.8202 | 71.142 | 100.000 | 21.781 | 28.9842 |
+| Clinical | 0.8789 | 54.375 | 100.000 | 36.063 | 3.3453 |
+| Interventions | 0.2932 | 36.617 | 100.000 | 49.019 | 0.7515 |
+| Signatures | 0.2423 | 40.929 | 100.000 | 47.931 | 0.6941 |
+| Keepalive | 0.1406 | 62.007 | 100.000 | 6.300 | 0.6101 |
+| Other | 0.0814 | 0.759 | 100.000 | 98.807 | 0.0043 |
+| All | 7.4565 | 65.886 | 100.000 | 25.934 | 34.3895 |
+
+Each guarded window includes initialization and shutdown. Overlapping auxiliary work contributes to measured utilization within that window. Guard times do not isolate kernels by process. Keepalive uses recorded worker launch and release times, including startup. Other covers transitions and computation outside these windows. The utilization integral sums the observed fractions across devices and time. It does not measure useful FLOPs. A zero reading refers to that sampling interval.
+
+The one-second GPU series is supplemented from the ten-second series only for gaps above three seconds. Gaps over 30 seconds after merging contribute no measured time. The source files retain 0 out-of-range readings, excluded before aggregation. The second pass matched the complete receipt. SHA-256 e3750b1dfda9d5c7bd565b2e1be392e9be488561cf43dbed83bf7e5b224bac75. Raw one-second input 51653710b3100c91ca05cfec5c10f67b24e321bddc427853fc6a9357ac8dbdd0. Raw ten-second input 2ba76e0c7558be2306d3e21d3c56fd44bf3dfb625ad430ca357b32b6492e386b. Keepalive log c68ecf9e878f2f007d1122c54149660b73f094b3518e94a6a0509b2fd91ba403.

@@ -570,3 +570,7 @@ These retrospective counts compare each binding-only endpoint with the three reg
 ## Seal both signature suites before reference joins · 2026-12-25T17:33:59Z
 
 All 768 logical files and their metadata passed independent source and prompt reconstruction. The 96 new files and 672 sealed references contain 85,952 first responses and 64,816 risk records. The worker measured 3,168 candidate intervention pairs before any correctness filter. 0 edited tensors equaled their originals. Counts after clinical eligibility may be much smaller. [Details](TASK-029_details.md).
+
+## Audit seven GPU timelines through analysis · 2026-12-25T17:34:41Z
+
+Across seven GPUs from 2026-12-25T10:01:21.000Z through the end of analysis at 2026-12-25T17:28:44.244Z, the wall-time weighted utilization was 65.89%. The two completed training windows averaged 71.14%. The overall figure includes keepalive periods and time outside the identified jobs. [Details](TASK-029_details.md).
