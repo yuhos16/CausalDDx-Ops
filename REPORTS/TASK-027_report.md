@@ -681,3 +681,7 @@ These are retrospective counts at the fixed endpoints. With the ontology CausalD
 ## Bind the in-domain adapters and twelve sealed reference policies · 2026-12-25T05:55:25Z
 
 The two new adapters add 10,744 leading questions and 8,102 intact risk records. Twelve prior policies contribute 576 files containing 113,076 responses. Each reused file and its original metadata must match the archived seal byte for byte. Both inference suites use the same original questions, option strings, protected input order and visual editors. Only new adapters can enter the inference pool. [Details](TASK-027_details.md).
+
+## Seal both signature suites before reference joins · 2026-12-25T06:12:46Z
+
+All 672 logical files and their metadata passed independent source and prompt reconstruction. The 96 new files and 576 sealed references contain 75,208 first responses and 56,714 risk records. The worker measured 2,844 candidate intervention pairs before any correctness filter. 0 edited tensors equaled their originals. Counts after clinical eligibility may be much smaller. [Details](TASK-027_details.md).
