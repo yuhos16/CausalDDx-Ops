@@ -298,3 +298,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-25T16:49:15Z
 
 Compare CausalDDx-CFBind-only with Outcome-GRPO, CausalDDx-GRPO-only and CausalDDx within each backbone. Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. The three reference measurements per backbone retain their original file hashes. We retain the same 395 cases for both backbones. There is no model selection. [Details](TASK-029_details.md).
+
+## Bind eight policies to the first structured diagnosis responses · 2026-12-25T16:50:12Z
+
+The four policies share identical questions within each family. The frozen extraction covers 3,160 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-029_details.md).
