@@ -282,3 +282,7 @@ Two CPU passes verified the identity and coverage of 317 training traces and 6,9
 ## Check option order and output precision on fixed validation inputs · 2026-12-25T16:46:34Z
 
 This exploratory numerical audit uses the step-600 CausalDDx-CFBind-only adapters and the fixed validation inputs. We did not use target labels or alter scores, weights or predictions. Each of the 181 Derm7pt questions occurs in all three text conditions. The 573 direct questions also include 301 SkinCon and 91 IU-Xray. Do not pool the conditions as distinct cases. [Details](TASK-029_details.md).
+
+## Verify first answers for Qwen3.5-9B CausalDDx-CFBind-only · 2026-12-25T16:47:39Z
+
+Qwen3.5-9B with CausalDDx-CFBind-only-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 953 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-029_details.md).
