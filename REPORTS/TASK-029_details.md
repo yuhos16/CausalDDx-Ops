@@ -233,3 +233,13 @@ The effective coefficient at update 301 was 0.025. The first 150 updates had zer
 | Derm7pt | 7585 |
 | SkinCon | 6902 |
 | IU-Xray | 2372 |
+
+## Check the stored second moments around MedGemma-4B step 208 · 2026-12-25T11:33:38Z
+
+For MedGemma-4B CausalDDx-CFBind-only, the largest logged global gradient norm in updates 201 through 301 was 6.4653 at step 208. There were 1 updates above one. The sampled KL at the peak was 0.0090257. The separate policy ratio clip fraction was 0.041065%.
+
+We summed the uncorrected AdamW second moments over four signed ZeRO-2 partitions at steps 200 and 301. The sum at 301 was 0.0361525505. Starting from the earlier snapshot, decay 0.95 and the configured norm clipping rule predicted 0.0361525513, a relative discrepancy of 2.01e-08. Substituting the unscaled peak while keeping the remaining logged norms and clipping fixed would give 0.0534477725. The preceding window from 151 to 200 had no norm above one and reproduced the stored sum with relative error 5.14e-09.
+
+Holding the other logged updates to the configured clipping rule, the peak contribution implies an input norm of 0.999999 with tolerance range 0.999572 to 1.000425. This is a numerical check with a relative tolerance of 1e-5 on the second moment sum. Using only nonnegative contributions after the first snapshot gives a weaker upper bound of 9.2194. That bound alone does not exclude the raw peak. The stronger check relies on the other logged norms. These aggregate checks cannot recover individual parameter directions or determine the cause of the peak.
+
+Both CPU passes matched. The synthetic tests covered 17 known windows. Training prefix 83fb779c4fac2f89edb7f6ee750b2a01a66607e0e1d2c80c38eadf98e3fa413e. Arithmetic 7c6e527c562dd637ca83ecedfae57b4f1b918c6c45a019a19c4ea7c1ee0e3100. Audit 2d53adb748ef7eb1a4fa371134380a437c6774f952bec0d9cc2e535f4e8e601b.
