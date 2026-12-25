@@ -215,3 +215,48 @@ The matched process control retained the mean faithfulness gate, risk shaping an
 Seven physical GPUs are processing eight logical evaluation shards for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_mg4_grpo_only_p125_u100. Adapter SHA-256 is e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d.
+
+## Verify first answers for MedGemma-4B CausalDDx-GRPO-only · 2026-12-25T20:50:15Z
+
+MedGemma-4B with CausalDDx-GRPO-only produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,116 invalid responses and the structured prompt yielded 1. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation.
+
+Percentages below use the same adapters. Melanoma recall is the sensitivity endpoint on Derm7pt. The 207 DDI V–VI cases are already counted in the full sample. Macro F1 on finding questions averages per-finding positive F1.
+
+| Adapter SHA-256 | Recipe | Panel | Protocol | N | Invalid | Acc | BAcc | Macro F1 | Sensitivity | Neg. Spec. | Pos. F1 |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | Derm7pt | raw | 395 | 346 | 7.85 | 8.31 | 12.66 | 21.78 | — | — |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | Derm7pt | structured | 395 | 1 | 69.62 | 51.64 | 51.02 | 57.43 | — | — |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | Derm7pt | structured-closed-retry | 395 | 0 | 69.62 | 51.64 | 50.89 | 57.43 | — | — |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | Derm7pt checklist | raw | 2765 | 0 | 79.75 | — | 48.59 | — | 89.98 | 55.27 |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | Derm7pt checklist | structured | 2765 | 0 | 79.93 | — | 46.76 | — | 90.66 | 54.84 |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | Derm7pt checklist | structured-closed-retry | 2765 | 0 | 79.93 | — | 46.76 | — | 90.66 | 54.84 |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | SkinCon | raw | 31008 | 4 | 92.76 | — | 28.57 | — | 93.47 | 59.57 |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | SkinCon | structured | 31008 | 0 | 91.55 | — | 24.72 | — | 92.24 | 55.55 |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | SkinCon | structured-closed-retry | 31008 | 0 | 91.55 | — | 24.72 | — | 92.24 | 55.55 |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | IU-Xray | raw | 607 | 0 | 97.36 | — | 54.19 | — | 99.10 | 83.33 |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | IU-Xray | structured | 607 | 0 | 97.53 | — | 54.35 | — | 99.46 | 83.87 |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | IU-Xray | structured-closed-retry | 607 | 0 | 97.53 | — | 54.35 | — | 99.46 | 83.87 |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | MedThinkVQA | raw | 720 | 275 | 26.39 | — | — | — | — | — |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | MedThinkVQA | structured | 720 | 0 | 43.47 | — | — | — | — | — |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | MedThinkVQA | structured-closed-retry | 720 | 0 | 43.47 | — | — | — | — | — |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | DDI | raw | 656 | 109 | 65.24 | 50.56 | 55.25 | 19.88 | — | — |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | DDI V–VI | raw | 207 | 47 | 59.90 | 44.81 | 50.72 | 16.67 | — | — |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | DDI | structured | 656 | 0 | 66.01 | 64.71 | 61.65 | 61.99 | — | — |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | DDI V–VI | structured | 207 | 0 | 65.22 | 58.45 | 56.88 | 45.83 | — | — |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | DDI | structured-closed-retry | 656 | 0 | 66.01 | 64.71 | 61.65 | 61.99 | — | — |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | DDI V–VI | structured-closed-retry | 207 | 0 | 65.22 | 58.45 | 56.88 | 45.83 | — | — |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | Fitzpatrick17k | raw | 3000 | 382 | 55.90 | 55.90 | 55.30 | 26.67 | — | — |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | Fitzpatrick17k | structured | 3000 | 0 | 76.30 | 76.30 | 76.14 | 68.07 | — | — |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | Fitzpatrick17k | structured-closed-retry | 3000 | 0 | 76.30 | 76.30 | 76.14 | 68.07 | — | — |
+
+The independent replay checked 87 point estimates using scikit-learn 1.6.1. It shared the answer extractor. The largest absolute discrepancy was 1.11e-16 before rounding. Adapter e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d. Prediction set 1d895bdc128dc4fbb86fb3ddaebcb8c3d7c7e898b734d6628c0ff36d50d5f3e6. Clinical replay db111bdad5d7f4941b66493301f5cd3dd0e4cd189728ccc097fc2a0280590181.
+
+| Adapter SHA-256 | Panel | Input SHA-256 | Prediction SHA-256 | Prompt map SHA-256 | Label SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | Derm7pt | a4287bb8f62ad35e26e7fc2b05720ab3de5ff8c9b655b3d702cf66a90e6bb263 | a1b4ebd7b5d4a7b493b2e74b9f1715837c23c13f32b686455c5d5e6e4d9a2ae7 | 8b50b9e7cb0c6b58370c4173da22cca361559c06b8f939e8d71a467f3fecc7ef | e53568bbe5d7bca741472cf9c6a0d4b2e0539316e4f94db38e52f6b863c90616 |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | Derm7pt_findings | f8fd8930b2a0af83608c5e8950850d99919e231688001aa696564d6c401096b6 | 26d9fff7b368642f1bdb8a34e67b21d9406b3622c49b5c4e0651b79e8e6d1d19 | 8b1805aad820342498b9ca9d42827f6afab837c2566ced63e0ffe4e12545fa10 | 274790f31c870f7cce3f40c5a8c15f9a0d70fcea4a12ff9a57f9cb91c75bd4ee |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | SkinCon | f77494d057816799f96bf3dc36d1f7bec7bf8551fe37dc25b2f800a6c74f5340 | 1c8f0704e8a010e307bce60b1d60bc5087ed019ee762afd2dfc76ab6f720aaf0 | 5dcff870dd361fc33c8ffab10cbd1bb3585ffdf1fb98814c5e3c71541670b121 | 498e1cae3d02d034b23af2d3ad7dc1b00186edd1be275a482b18933d58b26276 |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | IU-Xray | ccd054dd99b8550ce1644f9d3716ea4833abbefd4b08688f1917b52c5a6fdb4a | 754ee6e4c52b5d8cd8407d0e220d04beb94732a9eaf3320da1182bd2d003db91 | 533b378f84de1aaa0042e26837ee04bd341ddfe112ce9b0dc3c87cb309957d02 | de9b3db404b5911a83cc63af9414735be68bbbdf82f3fe51383cb7987ed6f4b5 |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | MedThinkVQA | c58f059f8d6f49c9868eebe07373cf5e5e6b321e0a5aa50e830363061a4755a4 | bc802a7a2c454b8e65f527aa94f1d71fac930197d85562cf070fca172ee20b24 | 23322b1563f623eb648a1f0288b51cfa3add784cdf76b7605dfec7b4798a9f16 | ab34fd900b411b5ee25f6472b0b45453a589645a65b2e4532e10fa2550f254c4 |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | DDI | 092069a7bb16a23435b924ccd4e7ae33f14ef0b2c86da3374a09e99a40d88948 | 8fd7a2d4b13aa7a65d8986e36f9d5291e28a0e044afa735925daa34e87e31394 | 75152bdc3713deb0e700998648627b56c201eb6354eb41daba30686d6d39871a | 2c54cb02b1c7079462d663e3731a126a355752c2234c101d5663061ffa298aa9 |
+| e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | Fitzpatrick17k | 0b08c724f5835dd310d5e5c6aed42dc83f55335812d9046d4b6f71cf290c2bba | 09bba867f0e492288fc286b8eefbd9a82a1569a669cd0c17ad38d0063ce2fe4d | fbbff3f7df62dd698b8c72f1a5e888c526b8d914acb82d6696df6acadca319b0 | 8f611e37db15eb739ae11766b7e04a2e1e495d3e07eb386f35a69ccf304f582c |
