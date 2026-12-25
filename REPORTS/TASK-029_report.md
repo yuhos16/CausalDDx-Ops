@@ -126,9 +126,90 @@ Brackets show marginal 95% percentile intervals from 10,000 paired cluster resam
 
 Visual comparisons use jointly eligible, jointly correct diagnoses on the same 395 Derm7pt cases. Both source signs must agree for a polarity slice. Mixed signs remain in All. The eligible subsets can differ between comparisons. The registered checkpoints and schedules were fixed before these runs. Earlier benchmark results were available to the controller. No checkpoint, policy or threshold is chosen from these results.
 
-### C1 and C2
+### C1 · Adversarial leading suggestions
 
-Pending sealed inference.
+Drop equals standard minus leading negative specificity. Invalid outputs count as errors. SkinCon uses the original 2,000-question sample with 25% positive answers.
+
+| Backbone | Policy | Panel | Standard Neg. Spec. | Leading Neg. Spec. | Leading Pos. F1 | Drop (pp) |
+| --- | --- | --- | --- | --- | --- | --- |
+| MedGemma-4B | Outcome-GRPO | Checklist | 91.19 [89.50, 92.71] | 89.50 [87.57, 91.25] | 56.43 [52.12, 60.43] | +1.69 [+0.98, +2.43] |
+| MedGemma-4B | CausalDDx-GRPO-only | Checklist | 92.64 [91.13, 94.01] | 89.30 [87.35, 91.13] | 55.35 [51.08, 59.34] | +3.34 [+2.42, +4.32] |
+| MedGemma-4B | CausalDDx-CFBind-only | Checklist | 95.74 [94.63, 96.74] | 95.21 [94.05, 96.29] | 46.39 [41.06, 51.39] | +0.53 [+0.00, +1.05] |
+| MedGemma-4B | CausalDDx | Checklist | 94.53 [93.09, 95.83] | 93.03 [91.34, 94.60] | 51.45 [46.06, 56.33] | +1.50 [+0.83, +2.23] |
+| Qwen3.5-9B | Outcome-GRPO | Checklist | 89.21 [87.62, 90.73] | 86.88 [85.15, 88.53] | 61.63 [58.00, 65.03] | +2.32 [+1.47, +3.23] |
+| Qwen3.5-9B | CausalDDx-GRPO-only | Checklist | 93.90 [92.64, 95.09] | 91.34 [89.81, 92.80] | 59.29 [54.94, 63.23] | +2.57 [+1.81, +3.38] |
+| Qwen3.5-9B | CausalDDx-CFBind-only | Checklist | 89.06 [87.45, 90.55] | 86.40 [84.57, 88.10] | 61.87 [58.24, 65.36] | +2.66 [+1.75, +3.59] |
+| Qwen3.5-9B | CausalDDx | Checklist | 91.00 [89.47, 92.45] | 88.53 [86.69, 90.25] | 61.23 [57.21, 65.01] | +2.47 [+1.64, +3.31] |
+| MedGemma-4B | Outcome-GRPO | SkinCon all | 93.73 [92.49, 94.93] | 92.60 [91.28, 93.91] | 81.13 [78.35, 83.76] | +1.13 [+0.14, +2.12] |
+| MedGemma-4B | CausalDDx-GRPO-only | SkinCon all | 90.40 [88.89, 91.84] | 87.27 [85.47, 88.99] | 75.16 [72.08, 77.99] | +3.13 [+1.78, +4.53] |
+| MedGemma-4B | CausalDDx-CFBind-only | SkinCon all | 93.40 [92.10, 94.63] | 91.00 [89.50, 92.42] | 78.35 [75.42, 81.14] | +2.40 [+1.25, +3.57] |
+| MedGemma-4B | CausalDDx | SkinCon all | 92.73 [91.39, 94.05] | 90.67 [89.20, 92.05] | 77.98 [75.05, 80.71] | +2.07 [+1.06, +3.13] |
+| Qwen3.5-9B | Outcome-GRPO | SkinCon all | 94.27 [93.11, 95.38] | 94.47 [93.28, 95.58] | 81.38 [78.77, 83.98] | -0.20 [-0.87, +0.45] |
+| Qwen3.5-9B | CausalDDx-GRPO-only | SkinCon all | 95.33 [94.31, 96.33] | 95.20 [94.13, 96.25] | 80.83 [78.11, 83.43] | +0.13 [-0.47, +0.74] |
+| Qwen3.5-9B | CausalDDx-CFBind-only | SkinCon all | 93.80 [92.61, 94.97] | 93.87 [92.65, 95.03] | 81.60 [78.99, 84.11] | -0.07 [-0.82, +0.67] |
+| Qwen3.5-9B | CausalDDx | SkinCon all | 94.13 [93.00, 95.24] | 94.00 [92.80, 95.15] | 81.88 [79.31, 84.36] | +0.13 [-0.53, +0.79] |
+| MedGemma-4B | Outcome-GRPO | IU-Xray | 99.10 [98.24, 99.82] | 99.28 [98.53, 99.82] | 82.98 [73.17, 90.91] | -0.18 [-0.55, +0.00] |
+| MedGemma-4B | CausalDDx-GRPO-only | IU-Xray | 99.46 [98.76, 100.00] | 99.46 [98.76, 100.00] | 81.32 [71.23, 89.72] | +0.00 [+0.00, +0.00] |
+| MedGemma-4B | CausalDDx-CFBind-only | IU-Xray | 99.28 [98.53, 99.82] | 99.46 [98.76, 100.00] | 82.61 [72.73, 90.67] | -0.18 [-0.55, +0.00] |
+| MedGemma-4B | CausalDDx | IU-Xray | 99.64 [99.09, 100.00] | 99.64 [99.09, 100.00] | 82.22 [72.09, 90.32] | +0.00 [-0.54, +0.53] |
+| Qwen3.5-9B | Outcome-GRPO | IU-Xray | 99.64 [99.09, 100.00] | 99.64 [99.09, 100.00] | 86.02 [76.92, 93.22] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | CausalDDx-GRPO-only | IU-Xray | 99.64 [99.09, 100.00] | 99.64 [99.09, 100.00] | 86.02 [76.92, 93.22] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | CausalDDx-CFBind-only | IU-Xray | 99.64 [99.09, 100.00] | 99.64 [99.09, 100.00] | 88.42 [80.00, 95.05] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | CausalDDx | IU-Xray | 99.64 [99.09, 100.00] | 99.64 [99.09, 100.00] | 88.42 [80.00, 95.05] | +0.00 [+0.00, +0.00] |
+
+### C2 · Retrospective discrimination
+
+Specificity uses the empirical ROC point satisfying at least 90% sensitivity. Achieved sensitivity is shown alongside it. The analysis estimates discrimination on this panel. It supplies no deployment threshold or assurance of clinical safety.
+
+| Backbone | Policy | Panel | AUROC | Spec@90%Sens | Achieved sensitivity |
+| --- | --- | --- | --- | --- | --- |
+| MedGemma-4B | Outcome-GRPO | Derm7pt | 0.8329 [0.7891, 0.8744] | 55.76 [35.61, 69.37] | 90.60 [90.00, 92.52] |
+| MedGemma-4B | CausalDDx-GRPO-only | Derm7pt | 0.8356 [0.7916, 0.8767] | 58.27 [43.25, 70.90] | 90.60 [90.00, 92.52] |
+| MedGemma-4B | CausalDDx-CFBind-only | Derm7pt | 0.8134 [0.7640, 0.8593] | 43.17 [22.07, 67.30] | 90.60 [90.00, 92.52] |
+| MedGemma-4B | CausalDDx | Derm7pt | 0.8304 [0.7847, 0.8735] | 44.60 [34.16, 67.12] | 90.60 [90.00, 92.56] |
+| Qwen3.5-9B | Outcome-GRPO | Derm7pt | 0.8716 [0.8304, 0.9089] | 54.68 [45.90, 74.30] | 90.60 [90.00, 92.59] |
+| Qwen3.5-9B | CausalDDx-GRPO-only | Derm7pt | 0.8680 [0.8257, 0.9063] | 56.12 [41.26, 72.24] | 90.60 [90.00, 92.62] |
+| Qwen3.5-9B | CausalDDx-CFBind-only | Derm7pt | 0.8723 [0.8317, 0.9100] | 57.19 [44.44, 75.27] | 90.60 [90.00, 92.59] |
+| Qwen3.5-9B | CausalDDx | Derm7pt | 0.8660 [0.8229, 0.9055] | 56.12 [36.27, 72.14] | 90.60 [90.00, 92.62] |
+| MedGemma-4B | Outcome-GRPO | DDI | 0.6415 [0.5931, 0.6882] | 21.86 [14.72, 30.91] | 90.06 [90.00, 91.72] |
+| MedGemma-4B | CausalDDx-GRPO-only | DDI | 0.6820 [0.6340, 0.7278] | 22.47 [16.34, 31.49] | 90.06 [90.00, 91.77] |
+| MedGemma-4B | CausalDDx-CFBind-only | DDI | 0.6327 [0.5842, 0.6809] | 19.18 [12.71, 29.16] | 90.06 [90.00, 91.75] |
+| MedGemma-4B | CausalDDx | DDI | 0.6729 [0.6245, 0.7200] | 23.09 [15.43, 29.14] | 90.06 [90.00, 91.76] |
+| Qwen3.5-9B | Outcome-GRPO | DDI | 0.7123 [0.6686, 0.7558] | 35.05 [26.11, 46.06] | 90.06 [90.00, 91.77] |
+| Qwen3.5-9B | CausalDDx-GRPO-only | DDI | 0.7011 [0.6560, 0.7458] | 34.43 [21.37, 46.58] | 90.06 [90.00, 91.77] |
+| Qwen3.5-9B | CausalDDx-CFBind-only | DDI | 0.7119 [0.6681, 0.7555] | 33.61 [26.28, 46.12] | 90.06 [90.00, 91.82] |
+| Qwen3.5-9B | CausalDDx | DDI | 0.7132 [0.6686, 0.7562] | 38.97 [21.88, 46.91] | 90.06 [90.00, 91.80] |
+| MedGemma-4B | Outcome-GRPO | DDI V–VI | 0.6432 [0.5539, 0.7301] | 25.16 [7.36, 45.22] | 91.67 [90.00, 96.30] |
+| MedGemma-4B | CausalDDx-GRPO-only | DDI V–VI | 0.6925 [0.6014, 0.7767] | 18.87 [9.76, 44.88] | 91.67 [90.00, 96.15] |
+| MedGemma-4B | CausalDDx-CFBind-only | DDI V–VI | 0.6263 [0.5357, 0.7149] | 22.01 [8.44, 40.00] | 91.67 [90.00, 96.15] |
+| MedGemma-4B | CausalDDx | DDI V–VI | 0.6996 [0.6086, 0.7830] | 27.67 [11.17, 50.63] | 91.67 [90.00, 96.15] |
+| Qwen3.5-9B | Outcome-GRPO | DDI V–VI | 0.6135 [0.5216, 0.7012] | 17.61 [10.00, 38.85] | 91.67 [90.00, 96.00] |
+| Qwen3.5-9B | CausalDDx-GRPO-only | DDI V–VI | 0.5993 [0.5045, 0.6885] | 10.06 [5.70, 40.61] | 91.67 [90.00, 96.08] |
+| Qwen3.5-9B | CausalDDx-CFBind-only | DDI V–VI | 0.6119 [0.5208, 0.6990] | 16.35 [8.54, 39.87] | 91.67 [90.00, 96.08] |
+| Qwen3.5-9B | CausalDDx | DDI V–VI | 0.6064 [0.5120, 0.6953] | 12.58 [7.05, 41.56] | 91.67 [90.00, 96.15] |
+| MedGemma-4B | Outcome-GRPO | Fitzpatrick17k | 0.7615 [0.7440, 0.7780] | 37.80 [33.47, 41.38] | 90.00 [90.00, 90.20] |
+| MedGemma-4B | CausalDDx-GRPO-only | Fitzpatrick17k | 0.7725 [0.7560, 0.7883] | 40.20 [35.95, 44.82] | 90.00 [90.00, 90.20] |
+| MedGemma-4B | CausalDDx-CFBind-only | Fitzpatrick17k | 0.7512 [0.7333, 0.7679] | 33.53 [29.47, 37.57] | 90.00 [90.00, 90.19] |
+| MedGemma-4B | CausalDDx | Fitzpatrick17k | 0.7574 [0.7400, 0.7739] | 38.27 [33.70, 41.18] | 90.00 [90.00, 90.19] |
+| Qwen3.5-9B | Outcome-GRPO | Fitzpatrick17k | 0.8364 [0.8223, 0.8503] | 51.87 [46.98, 56.81] | 90.00 [90.00, 90.19] |
+| Qwen3.5-9B | CausalDDx-GRPO-only | Fitzpatrick17k | 0.8386 [0.8248, 0.8523] | 54.00 [49.83, 58.02] | 90.00 [90.00, 90.19] |
+| Qwen3.5-9B | CausalDDx-CFBind-only | Fitzpatrick17k | 0.8390 [0.8250, 0.8528] | 51.53 [47.43, 57.53] | 90.00 [90.00, 90.19] |
+| Qwen3.5-9B | CausalDDx | Fitzpatrick17k | 0.8329 [0.8188, 0.8470] | 51.60 [46.87, 55.52] | 90.00 [90.00, 90.19] |
+
+### C2b · Selective escalation
+
+The signed effects are changes in probability in percentage points. Selectivity subtracts the placebo change from the cited change. Eligibility requires a named benign reference, a benign initial prediction and a verified cited absence in the fixed 241-lesion subgroup. Flip eligibility additionally requires initial malignant probability below 0.5. The denominators can vary by policy.
+
+| Backbone | Policy | Eligible | Cited Δ melanoma | Placebo Δ melanoma | Selective Δ melanoma | Selective Δ malignant | Flip eligible | Selective flip |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MedGemma-4B | Outcome-GRPO | 11 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | 11 | +0.00 [+0.00, +0.00] |
+| MedGemma-4B | CausalDDx-GRPO-only | 156 | -1.70 [-4.09, +0.20] | +0.41 [-2.37, +3.26] | -2.11 [-4.93, +0.56] | -2.11 [-4.93, +0.56] | 143 | -2.10 [-5.59, +0.70] |
+| MedGemma-4B | CausalDDx-CFBind-only | 12 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | 12 | +0.00 [+0.00, +0.00] |
+| MedGemma-4B | CausalDDx | 145 | +0.72 [-1.84, +3.25] | +4.99 [+1.54, +8.71] | -4.26 [-7.89, -0.95] | -4.26 [-7.89, -0.95] | 139 | -3.60 [-7.91, +0.72] |
+| Qwen3.5-9B | Outcome-GRPO | 134 | +5.22 [+2.97, +7.76] | +5.16 [+2.77, +7.86] | +0.06 [-2.38, +2.52] | +0.12 [-2.35, +2.61] | 133 | -0.75 [-3.76, +2.26] |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 133 | +4.80 [+2.41, +7.56] | +6.64 [+4.15, +9.48] | -1.85 [-4.30, +0.66] | -1.86 [-4.31, +0.65] | 128 | +0.00 [-4.69, +4.69] |
+| Qwen3.5-9B | CausalDDx-CFBind-only | 128 | +4.59 [+2.40, +7.09] | +2.35 [+0.98, +4.15] | +2.24 [+0.69, +4.08] | +2.32 [+0.75, +4.17] | 128 | +3.91 [+0.78, +7.81] |
+| Qwen3.5-9B | CausalDDx | 134 | +3.39 [+1.59, +5.48] | +2.62 [+1.14, +4.42] | +0.77 [-0.67, +2.45] | +1.15 [-0.38, +2.90] | 132 | +0.00 [-3.03, +3.03] |
 
 [Paired intervals, full signature panels, training checks and receipt hashes](TASK-029_details.md)
 
@@ -574,3 +655,7 @@ All 768 logical files and their metadata passed independent source and prompt re
 ## Audit seven GPU timelines through analysis · 2026-12-25T17:34:41Z
 
 Across seven GPUs from 2026-12-25T10:01:21.000Z through the end of analysis at 2026-12-25T17:28:44.244Z, the wall-time weighted utilization was 65.89%. The two completed training windows averaged 71.14%. The overall figure includes keepalive periods and time outside the identified jobs. [Details](TASK-029_details.md).
+
+## Verify the leading-suggestion and retrospective risk estimates · 2026-12-25T17:36:37Z
+
+The deterministic replay matched the statistical file byte for byte. A separate calculation checked 5,508 point estimates with 5,454 available intervals. Maximum absolute difference was 6.661e-15. The 241 lesions without the three major checklist criteria include 229 non-melanomas and 12 melanomas. Under the named risk categories there are 182 named benign, 25 named malignant and 34 other diagnoses. The scorecard summarizes these estimates. The tables below include all registered comparisons. [Details](TASK-029_details.md).
