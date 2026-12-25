@@ -509,3 +509,7 @@ Qwen3.5-9B with CausalDDx-DDxSpan-p250-g045-s2027 produced 78,302 responses to 3
 ## Verify paired development differences across fixed policies · 2026-12-25T05:32:19Z
 
 The 12 fixed step-600 policies share the same 573 screened development cases. We verified 192 point estimates and 384 paired differences in two implementations. The analysis uses development responses only. It does not rank policies, change parameters or add clinical leaderboard rows. [Details](TASK-027_details.md).
+
+## Compare Qwen3.5-9B diagnosis likelihood under fixed development contexts · 2026-12-25T05:32:53Z
+
+In 181 screened Derm7pt development cases, the primary contrasts compare conditional option NLL averaged over the two fixed donor texts within case. A negative difference favors the endpoint. Label NLL equals conditional option NLL plus the negative log of the listed probability mass. All three are in nats. The last two columns show percentages for levels and percentage points for differences. Forced choice uses the option with the lowest NLL. It does not measure generated first answers. [Details](TASK-027_details.md).
