@@ -1041,3 +1041,7 @@ Across seven GPUs from 2026-12-24T22:52:01.000Z through the end of analysis at 2
 ## Seal both secondary decoder replays before the clinical join · 2026-12-25T06:21:32Z
 
 Verified 336 shard files and their metadata, covering 28,357 intact scores and 1,055 candidate edits per mode. The visual projections matched across policies and precisions. Each replay matched the primary answer tokens, observations and any edited tensors. Clinical eligibility will be checked in the separate reference join. [Details](TASK-027_details.md).
+
+## Verify the within-policy MedGemma precision comparisons · 2026-12-25T06:23:37Z
+
+Across 28,357 MedGemma policy and image combinations, the top option differed from the original BF16 run on 0 BF16 repeats and 158 upcast runs. Mean absolute risk differences were 0 and 0.4941 percentage points, respectively. Every primary BF16 curve and all eligible BF16 escalation estimates matched the main tables. All comparisons reuse the same cases within each policy. The original BF16 analysis remains primary. [Details](TASK-027_details.md).
