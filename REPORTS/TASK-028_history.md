@@ -34,3 +34,9 @@ Source 775aeca5eaf04ebf111687712d5e8c293ed67d5b. Source digest 18423fa6ceab70461
 | history_suite_replay | f9a51624d59b82379d10f8828bc776ade91dcc0797145dd7376b030da038d3d6 |
 | history_transport | 210876ac2e1f35e67e3213bf5b3674d6b5e812a4677c6093556783a5e9c0f487 |
 | history_transport_replay | edfc24a45cc5f6515331833f1a6dcd5877b65796a7812c13f8abcf188964d563 |
+
+## Part B2 responses progress · 2026-12-25T09:46:02Z
+
+Committed 115,582 of 129,837 new first responses in 949 atomic files. The seven devices averaged 58.77% utilization from 2026-12-25T09:19:18Z. The phase is open and no new scores have been released.
+
+Qwen3.5-9B 43,279 · MedGemma-4B 72,303. 92 of 126 policy, panel and rank combinations are complete. Progress uses the committed filenames and signed batch sizes. The phase seal will verify every record. Guarded launch PID 1003160, sampler PID 1903, preemptible guard PID 3131 in dormant mode. Hardware counters include startup. Inventory of file names and byte counts 51068a0d05b4f8cbfdaf7cccef51a6ab3af984a98511399417e298dccd7f1846.
