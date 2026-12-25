@@ -1042,3 +1042,7 @@ Rows weight each selected response equally, including repeated draws of the same
 | Binary direct · present | 1190 | 9239 | 0.0380102 | 9/9239 (0.10%) | 244/9239 (2.64%) | 2/9239 (0.02%) | 2/9239 (0.02%) | 1657/9239 (17.93%) | 668/9239 (7.23%) | 5.92762 | 0.371629 |
 
 The pre-binding updates contain no pairs. The two CPU passes verified rank digests, route totals and the original update statistics. The diagnostic is conditional on sampled correct responses with an assigned placebo. No aggregate estimates performance on unselected responses. Training snapshot audit f5966601e174f64ad18698a79ce35c678bba93ee4717b5dc52403f7691f1c43a. Rank receipts 7e78d1709e27b62fb6e638036d9d561efd88ce82d00e99ed4009f5b81114a038. Diagnostic 78b795481392e70ca0cd823fc75b24751a901d10ff61c6366eac55e7e1019b4d. Program bd80782dde1a18796de2a135ef4cdddda64c3e81f3921f18013822e519867882.
+
+## Bind the fixed Qwen3.5-9B endpoint to the screened development prompts · 2026-12-25T16:23:34Z
+
+Two CPU checks linked the step-600 Qwen3.5-9B CausalDDx-CFBind-only adapter to the original development questions and the three registered view permutations. No responses or targets enter this binding. Its SHA-256 is 3673dd8cf43f3bf48d2e29a4625c46e50bf8b58837926b253a8a685fd3544261. The archived controls need no further inference.

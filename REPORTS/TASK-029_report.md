@@ -246,3 +246,7 @@ Seven physical GPUs are processing eight logical evaluation shards for qwen3_5_9
 ## Verify the first-mention and fallback counts for q9_ddx_cfbind_only_g045 at 600 · 2026-12-25T16:23:11Z
 
 Across the first 600 optimizer updates of q9_ddx_cfbind_only_g045, 11,903 eligible pairs scored a sampled first diagnosis, 0 used the diagnostic fallback and 36,477 used a direct binary answer. The sampled diagnosis mean intact NLL was 0.0142793 nats. The strict 2-nat ceiling was exceeded on 6/11903 (0.05%). Both terms exceeded their caps on 5/11903 (0.04%). Derm1M contributed 129,036 aligned claims with unit global weight and zero visual pairs. [Details](TASK-029_details.md).
+
+## Bind the fixed Qwen3.5-9B endpoint to the screened development prompts · 2026-12-25T16:23:34Z
+
+Two CPU checks linked the step-600 Qwen3.5-9B CausalDDx-CFBind-only adapter to the original development questions and the three registered view permutations. No responses or targets enter this binding. Its SHA-256 is 3673dd8cf43f3bf48d2e29a4625c46e50bf8b58837926b253a8a685fd3544261. The archived controls need no further inference. [Details](TASK-029_details.md).
