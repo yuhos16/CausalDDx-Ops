@@ -258,3 +258,7 @@ The reader selects the cited finding even when the process coefficient is zero. 
 ## How closely do the sampled training responses match? · 2026-12-25T16:23:57Z
 
 All eight runs used the same ordered 19,200 prompt occurrences with eight responses each. Within each backbone, the initial supervised adapter, sampling temperature, seed and prompt order matched. This checks the inputs. Repeated sampling can yield different token sequences before the first binding update. The training logs cannot identify the source of a given discrepancy. [Details](TASK-029_details.md).
+
+## Check selected diagnosis citations against the seven training annotations · 2026-12-25T16:24:23Z
+
+We reconstructed the single selected finding in each bound Derm7pt diagnosis response. We checked the repeat flag, priority for a score above zero, information weight, score tie and seeded tie break before consulting seven explicit training annotations per lesion. A positive reader score and an assertion that a finding is present have different meanings. A score can be positive for an assertion of absence. A nonpositive selected score means that no nonduplicate candidate scored above zero. [Details](TASK-029_details.md).

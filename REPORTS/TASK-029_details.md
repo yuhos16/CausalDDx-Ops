@@ -1127,3 +1127,66 @@ Each saved queue contains the responses for the next update. We compared exact g
 For the rows with the process reward enabled, MedGemma changes its process weight and unmapped information weight as well. No difference here estimates an isolated loss effect. The paired clinical intervals capture resampling of evaluation clusters for the trained policies. They do not quantify variation across independent training seeds.
 
 This exploratory audit used signed training traces only. We verified all 96 pending shards against prompt order, generated token count, length caps and distinct sequence counts. Historical queue fingerprints were recorded for this review. Two CPU passes agreed on both the reference set and the complete audit. Source c472160b00053bee61291dc4088beaf6d3afbbe4. Reference 7efed26437ab84e0160355134623bfbd125df2e694a25a05936cb654ca81f923. Complete d2d73c60bfec78f7ede31a68e22bbc0c0b5af3d17ed434380cc723aa804a0d9e.
+
+## Check selected diagnosis citations against the seven training annotations · 2026-12-25T16:24:23Z
+
+We reconstructed the single selected finding in each bound Derm7pt diagnosis response. We checked the repeat flag, priority for a score above zero, information weight, score tie and seeded tie break before consulting seven explicit training annotations per lesion. A positive reader score and an assertion that a finding is present have different meanings. A score can be positive for an assertion of absence. A nonpositive selected score means that no nonduplicate candidate scored above zero.
+
+This exploratory training analysis followed inspection of the early MedGemma logs. The two policies in each comparison use the same warmup, binding coefficient, starting adapter, prompt order and unmapped weight. The full policy adds a bundle of process supervision, risk adjustments and gating. Both policies learned from the same training set. No held-out targets, model choices or threshold changes enter this check.
+
+| Backbone | Policy | First active step | Responses | Correct | Bound | First diagnosis | No positive score | Conflicting repeat |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma-4B | CausalDDx-CFBind-only | 151 | 14400 | 11485 | 11485 | 11485 | 1510 | 0 |
+| MedGemma-4B | CausalDDx | 151 | 14400 | 11374 | 11374 | 11374 | 568 | 0 |
+| Qwen3.5-9B | CausalDDx-CFBind-only | 201 | 12800 | 11903 | 11903 | 11903 | 395 | 0 |
+| Qwen3.5-9B | CausalDDx | 201 | 12800 | 11824 | 11824 | 11824 | 239 | 1 |
+
+Counts below weight each bound response once. Support requires the selected sign to agree with a recorded training label. An unlisted concept stays unknown. Conflicting repeats remain in the counts under the selected first sign. These tables concern selected diagnostic citations only. Direct binary answers, other volunteered mentions and unassigned responses are outside this particular denominator.
+
+| Backbone | Policy | Selected sign | Reader score | Bound | Supported | Contradicted | Unknown |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma-4B | CausalDDx-CFBind-only | present | > 0 | 1450 | 1123 | 325 | 2 |
+| MedGemma-4B | CausalDDx-CFBind-only | present | ≤ 0 | 992 | 445 | 547 | 0 |
+| MedGemma-4B | CausalDDx-CFBind-only | absent | > 0 | 8525 | 8172 | 291 | 62 |
+| MedGemma-4B | CausalDDx-CFBind-only | absent | ≤ 0 | 518 | 337 | 151 | 30 |
+| MedGemma-4B | CausalDDx | present | > 0 | 1742 | 1405 | 319 | 18 |
+| MedGemma-4B | CausalDDx | present | ≤ 0 | 505 | 230 | 274 | 1 |
+| MedGemma-4B | CausalDDx | absent | > 0 | 9064 | 8576 | 348 | 140 |
+| MedGemma-4B | CausalDDx | absent | ≤ 0 | 63 | 53 | 7 | 3 |
+| Qwen3.5-9B | CausalDDx-CFBind-only | present | > 0 | 3187 | 3026 | 160 | 1 |
+| Qwen3.5-9B | CausalDDx-CFBind-only | present | ≤ 0 | 240 | 175 | 65 | 0 |
+| Qwen3.5-9B | CausalDDx-CFBind-only | absent | > 0 | 8321 | 8047 | 274 | 0 |
+| Qwen3.5-9B | CausalDDx-CFBind-only | absent | ≤ 0 | 155 | 99 | 56 | 0 |
+| Qwen3.5-9B | CausalDDx | present | > 0 | 3348 | 3167 | 178 | 3 |
+| Qwen3.5-9B | CausalDDx | present | ≤ 0 | 130 | 111 | 19 | 0 |
+| Qwen3.5-9B | CausalDDx | absent | > 0 | 8237 | 7871 | 365 | 1 |
+| Qwen3.5-9B | CausalDDx | absent | ≤ 0 | 109 | 68 | 41 | 0 |
+
+The next table uses all scheduled training diagnosis responses after warmup. Each of 341 lesions receives equal weight after averaging over its repeated appearances and eight samples per appearance. An incorrect or unassigned response contributes zero to every selected-finding column. The six sign and annotation rows partition the bound responses. No positive score and conflicting repeat can overlap those rows.
+
+Pointwise 95% descriptive intervals resample the same training lesions in each policy, stratified by the five diagnosis classes, with 10,000 draws at seed 2027. Direct resampling and frequency weighting agreed on every draw. Training trajectories share optimizer history across cases. These summaries describe variation within the training traces and do not estimate clinical performance, generalization to new lesions or variability across training runs.
+
+| Backbone | Training event | CausalDDx-CFBind-only % | CausalDDx % | Full minus binding only in pp |
+| --- | --- | ---: | ---: | ---: |
+| MedGemma-4B | Diagnosis correct | 82.81 | 81.63 | -1.18 [-2.85, +0.46] |
+| MedGemma-4B | Bound diagnosis | 82.81 | 81.63 | -1.18 [-2.85, +0.46] |
+| MedGemma-4B | No positive score | 10.19 | 3.31 | -6.88 [-8.20, -5.61] |
+| MedGemma-4B | Opposite sign in a repeat | 0.00 | 0.00 | +0.00 [+0.00, +0.00] |
+| MedGemma-4B | Present · supported | 10.39 | 9.71 | -0.68 [-2.07, +0.71] |
+| MedGemma-4B | Present · contradicted | 5.36 | 3.34 | -2.02 [-3.10, -0.92] |
+| MedGemma-4B | Present · unknown | 0.02 | 0.14 | +0.13 [+0.06, +0.21] |
+| MedGemma-4B | Absent · supported | 62.67 | 64.29 | +1.63 [-0.42, +3.64] |
+| MedGemma-4B | Absent · contradicted | 3.66 | 3.04 | -0.62 [-1.76, +0.54] |
+| MedGemma-4B | Absent · unknown | 0.72 | 1.10 | +0.39 [+0.15, +0.63] |
+| Qwen3.5-9B | Diagnosis correct | 93.27 | 92.87 | -0.40 [-1.51, +0.61] |
+| Qwen3.5-9B | Bound diagnosis | 93.27 | 92.87 | -0.40 [-1.51, +0.61] |
+| Qwen3.5-9B | No positive score | 2.93 | 1.85 | -1.08 [-1.57, -0.62] |
+| Qwen3.5-9B | Opposite sign in a repeat | 0.00 | 0.01 | +0.01 [+0.00, +0.02] |
+| Qwen3.5-9B | Present · supported | 23.66 | 23.52 | -0.14 [-1.11, +0.77] |
+| Qwen3.5-9B | Present · contradicted | 1.45 | 1.23 | -0.22 [-0.58, +0.17] |
+| Qwen3.5-9B | Present · unknown | 0.01 | 0.02 | +0.01 [+0.00, +0.03] |
+| Qwen3.5-9B | Absent · supported | 65.19 | 64.23 | -0.96 [-2.18, +0.29] |
+| Qwen3.5-9B | Absent · contradicted | 2.97 | 3.87 | +0.90 [+0.17, +1.70] |
+| Qwen3.5-9B | Absent · unknown | 0.00 | 0.01 | +0.01 [+0.00, +0.03] |
+
+Independent checks used 25 synthetic tests, two reference passes and two complete passes. Code c797f6cc478d4435a341790573f01d8d6b2c777f. Training labels 8b412c48d0d274d8258e9dc4e712af1ffb03e457f5dba0e3ebb4fd8f00025a39. Earlier training traces 07eb2ab5c7bc72c9f43028fee3a7e8c173b0325b5433e8da3797e7aac4bead95. Combined aggregate 65e726e465fd7c9db690a5bd6831df83c9f8efab9b8f7b3197180f8459dfa0c9.
