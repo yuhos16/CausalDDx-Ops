@@ -289,3 +289,7 @@ Across the first 600 optimizer updates of mg4_ddx_anchor_p125_g025, 11,374 eligi
 | mg4_ddx_anchor_p125_g025 | 600 | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde |
 | mg4_outcome_acl_v2 | 600 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 |
 | mg4_sonly_ont_v2 | 600 | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | [Details](TASK-027_details.md).
+
+## Replay both process weights on the same training mentions (mg4) · 2026-12-25T01:49:10Z
+
+A negative local credit can coexist with a positive combined advantage. The check below isolates the arithmetic of the two registered process weights on fixed training responses. It keeps the original terminal gate and uses no evaluation scores. It cannot predict how sampling, gradients or accuracy will change under retraining. [Details](TASK-027_details.md).
