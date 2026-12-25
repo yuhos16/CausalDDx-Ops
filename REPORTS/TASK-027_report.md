@@ -244,3 +244,7 @@ In mg4_ddx_anchor_p125_g025 over updates 151–200, the label probability reache
 ## mg4_ddx_anchor_p125_g025 step=301 elapsed=1.471h · 2026-12-25T00:22:48Z
 
 Verified 301 optimizer updates and 77,056 sampled responses. Mean training accuracy was 77.44%, with 3 invalid traces and 1 at the token limit. The ranks generated 4,752,754 tokens. Mean update time was 16.85 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-027_details.md).
+
+## mg4_ddx_anchor_p125_g025 step=400 elapsed=1.937h · 2026-12-25T00:50:49Z
+
+Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 78.16%, with 4 invalid traces and 2 at the token limit. The ranks generated 6,320,869 tokens. Mean update time was 16.85 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-027_details.md).
