@@ -417,3 +417,7 @@ Rows weight each selected response equally, including repeated draws of the same
 | Binary direct · present | 1222 | 9298 | 0.0482465 | 33/9298 (0.35%) | 178/9298 (1.91%) | 11/9298 (0.12%) | 11/9298 (0.12%) | 7710/9298 (82.92%) | 5122/9298 (55.09%) | 0.86774 | 0.520744 |
 
 The pre-binding updates contain no pairs. The two CPU passes verified rank digests, route totals and the original update statistics. The diagnostic is conditional on sampled correct responses with an assigned placebo. No aggregate estimates performance on unselected responses. Training snapshot audit 3266ed3808d82c4c32a84e5f0e979bc619bdc82241f7409acef52131a5114282. Rank receipts 2d0d136678752346ab2c15f77532f081ca40e8c1adf3a5db0127b515876f13ef. Diagnostic fcfd2ded7ae38f00b080fd0609de7a3157dd8432c6e9e0caaecab36a227e885f. Program bd80782dde1a18796de2a135ef4cdddda64c3e81f3921f18013822e519867882.
+
+## Check the fixed training and development inputs for MedGemma-4B · 2026-12-25T12:59:39Z
+
+Both CPU passes confirm the step-600 MedGemma-4B CausalDDx-CFBind-only adapter matches the one bound for screened development. The archived training and validation controls have matching step-600 weights, with their original cases and prompts intact. Binding 67b6423398950359dae9b4c5dad2f7a22e5a079014c12fb4d2780fae783b6b65.

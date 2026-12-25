@@ -170,3 +170,7 @@ Two CPU checks linked the step-600 MedGemma-4B CausalDDx-CFBind-only adapter to 
 ## Verify the first-mention and fallback counts for mg4_ddx_cfbind_only_g025 at 600 · 2026-12-25T12:58:40Z
 
 Across the first 600 optimizer updates of mg4_ddx_cfbind_only_g025, 11,485 eligible pairs scored a sampled first diagnosis, 0 used the diagnostic fallback and 39,590 used a direct binary answer. The sampled diagnosis mean intact NLL was 0.0400806 nats. The strict 2-nat ceiling was exceeded on 20/11485 (0.17%). Both terms exceeded their caps on 7/11485 (0.06%). Derm1M contributed 137,947 aligned claims with unit global weight and zero visual pairs. [Details](TASK-029_details.md).
+
+## Check the fixed training and development inputs for MedGemma-4B · 2026-12-25T12:59:39Z
+
+Both CPU passes confirm the step-600 MedGemma-4B CausalDDx-CFBind-only adapter matches the one bound for screened development. The archived training and validation controls have matching step-600 weights, with their original cases and prompts intact. Binding 67b6423398950359dae9b4c5dad2f7a22e5a079014c12fb4d2780fae783b6b65. [Details](TASK-029_details.md).
