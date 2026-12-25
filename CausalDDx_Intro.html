@@ -937,7 +937,7 @@
           <div class="text-sm font-black uppercase tracking-widest text-neutral-500">Project Dashboard · Milestone Log</div>
           <h2 class="text-3xl sm:text-4xl font-black text-black">阶段里程碑更新日志</h2>
         </div>
-        <div id="dashboard-updated" class="text-sm font-bold text-neutral-600 tabular-nums">最后更新：2026-12-25 12:25 CST</div>
+        <div id="dashboard-updated" class="text-sm font-bold text-neutral-600 tabular-nums">最后更新：2026-12-25 14:24 CST</div>
       </div>
 
       <div class="card p-6 sm:p-8">
@@ -952,6 +952,12 @@
               </tr>
             </thead>
             <tbody id="changelog-body">
+              <tr>
+                <td class="whitespace-nowrap">2026-12-25</td>
+                <td class="whitespace-nowrap">双底座 CausalDDx 评测完成</td>
+                <td>Qwen3.5-9B 与 MedGemma-4B 的 Derm7pt BAcc 分别为 55.70% 和 55.87%。相对 Outcome-GRPO 的 Visual ΔP 分别为 −0.98 和 +1.97 个百分点。</td>
+                <td class="text-right whitespace-nowrap">已完成</td>
+              </tr>
               <tr class="row-highlight">
                 <td class="whitespace-nowrap">2026-12-25</td>
                 <td class="whitespace-nowrap">MedGemma-4B On-Policy 诊断绑定突破</td>
@@ -1052,16 +1058,16 @@
       q9: [
         ["Outcome-GRPO (0, 0)", "57.20%", "78.8%", "18.0%", "Reference", ""],
         ["Occlusion-GRPO", "58.30%", "73.6%", "8.8%", "—", ""],
-        ["CausalDDx-GRPO-only (0.25, 0)", "61.58%", "<span class='best'>80.5%</span>", "<span class='best'>49.9%</span>", "−1.28", ""],
-        ["CausalDDx-CFBind-only (0, 0.045)", "55.91%", "78.7%", "20.5%", "+1.62", ""],
-        ["CausalDDx (0.25, 0.045)", "<span class='best'>63.00%</span>", "80.0%", "36.0%", "<span class='best'>+14.28</span>", "row-highlight"],
+        ["CausalDDx-GRPO-only (0.25, 0)", "<span class='best'>61.58%</span>", "<span class='best'>80.5%</span>", "<span class='best'>49.9%</span>", "−1.28", ""],
+        ["CausalDDx-CFBind-only (0, 0.045)", "55.91%", "78.7%", "20.5%", "<span class='best'>+1.62</span>", ""],
+        ["CausalDDx (0.25, 0.045)", "55.70%", "79.2%", "29.9%", "−0.98", "row-highlight"],
       ],
       mg4: [
         ["Outcome-GRPO (0, 0)", "55.62%", "79.8%", "47.6%", "Reference", ""],
         ["Occlusion-GRPO", "54.32%", "59.3%", "23.7%", "—", ""],
         ["CausalDDx-GRPO-only (0.25, 0)", "<span class='best'>58.05%</span>", "<span class='best'>84.9%</span>", "35.7%", "−1.92", ""],
-        ["CausalDDx-CFBind-only (0, 0.015)", "53.82%", "76.6%", "<span class='best'>72.7%</span>", "<span class='best'>+0.27</span>", ""],
-        ["CausalDDx (0.25, 0.015)", "54.42%", "82.9%", "23.3%", "+0.07", "row-highlight"],
+        ["CausalDDx-CFBind-only (0, 0.015)", "53.82%", "76.6%", "<span class='best'>72.7%</span>", "+0.27", ""],
+        ["CausalDDx (0.125, 0.025)", "55.87%", "84.0%", "35.2%", "<span class='best'>+1.97</span>", "row-highlight"],
       ]
     };
     function setT3A(f) {
@@ -1087,23 +1093,23 @@
         ["deepseek-flash (商用前沿零样本)", "37.2 / 58.4", "48.5 / 35.4", "76.6", "49.9 / 68.1", "25.3 / 76.5", "48.8 / 92.5", "<span class='best'>53.3</span>", "row-subtle"],
         ["HuatuoGPT-Vision-7B (开源医学)", "25.5 / 90.1", "50.5 / 89.6", "65.2", "44.0 / 16.3", "15.0 / 24.9", "15.9 / 15.6", "35.3", "row-subtle"],
         ["Lingshu-7B (开源医学)", "43.8 / 32.7", "63.3 / 56.3", "74.1", "49.8 / 67.1", "24.1 / 69.1", "19.4 / 80.8", "37.2", "row-subtle"],
-        ["SFT-Only (同起点监督微调)", "44.3 / 53.5", "55.2 / 70.8", "74.8", "47.9 / 97.5", "62.3 / 94.4", "86.7 / 100.0", "42.6", ""],
+        ["SFT-Only (同起点监督微调)", "44.3 / 53.5", "55.2 / <span class='best'>70.8</span>", "74.8", "47.9 / <span class='best'>97.5</span>", "62.3 / 94.4", "86.7 / <span class='best'>100.0</span>", "42.6", ""],
         ["Outcome-GRPO (仅结果奖励)", "57.2 / 60.4", "59.0 / 58.3", "77.7", "62.0 / 89.2", "62.9 / 94.4", "86.0 / 99.6", "43.3", ""],
         ["Occlusion-GRPO (遮图法)", "58.3 / 63.4", "56.0 / 47.9", "76.7", "<span class='best'>64.9</span> / 82.1", "57.9 / 92.1", "87.2 / 99.6", "44.0", ""],
         ["<a href='https://arxiv.org/pdf/2512.16201.pdf' target='_blank' rel='noopener noreferrer' class='underline underline-offset-4 decoration-neutral-400 hover:decoration-black font-semibold'>VALOR</a> (外部专家 DermLIP)", "<span class='best'>63.8</span> / 63.4", "53.3 / 43.8", "76.1", "62.8 / 90.8", "62.9 / 94.4", "86.0 / 99.6", "<span class='best'>44.3</span>", ""],
         ["Step-Label-GRPO (人工步骤标签)", "58.8 / 63.4", "52.6 / 47.9", "77.5", "60.2 / 89.1", "63.2 / 94.5", "87.2 / 99.6", "43.3", ""],
-        ["CausalDDx-GRPO-only", "61.6 / <span class='best'>67.3</span>", "<span class='best'>61.0</span> / <span class='best'>66.7</span>", "<span class='best'>78.9</span>", "58.0 / <span class='best'>93.9</span>", "<span class='best'>64.5</span> / <span class='best'>95.3</span>", "86.0 / 99.6", "43.2", "row-subtle"],
-        ["CausalDDx (0.25, 0.045)", "63.0 / 63.4", "58.8 / 54.2", "77.9", "59.9 / 92.4", "62.1 / 94.1", "<span class='best'>88.4</span> / <span class='best'>99.6</span>", "<span class='best'>44.3</span>", "row-highlight"],
+        ["CausalDDx-GRPO-only", "61.6 / <span class='best'>67.3</span>", "<span class='best'>61.0</span> / 66.7", "<span class='best'>78.9</span>", "58.0 / 93.9", "<span class='best'>64.5</span> / <span class='best'>95.3</span>", "86.0 / 99.6", "43.2", "row-subtle"],
+        ["CausalDDx (0.25, 0.045)", "55.7 / 62.4", "60.8 / 56.2", "77.5", "60.0 / 91.0", "62.3 / 94.0", "<span class='best'>88.4</span> / 99.6", "43.6", "row-highlight"],
       ],
       mg4: [
         ["deepseek-flash (商用前沿零样本)", "37.2 / 58.4", "48.5 / 35.4", "76.6", "49.9 / 68.1", "25.3 / 76.5", "48.8 / 92.5", "<span class='best'>53.3</span>", "row-subtle"],
-        ["SFT-Only (同起点监督微调)", "44.0 / 22.8", "57.9 / 54.2", "72.4", "48.6 / 93.6", "56.6 / 92.3", "85.1 / 99.5", "44.2", ""],
+        ["SFT-Only (同起点监督微调)", "44.0 / 22.8", "57.9 / <span class='best'>54.2</span>", "72.4", "48.6 / 93.6", "56.6 / 92.3", "85.1 / 99.5", "44.2", ""],
         ["Outcome-GRPO (仅结果奖励)", "55.6 / 52.5", "54.9 / 37.5", "76.8", "<span class='best'>54.3</span> / 91.2", "60.0 / 93.6", "83.3 / 99.1", "<span class='best'>44.3</span>", ""],
         ["Occlusion-GRPO (遮图法)", "54.3 / 50.5", "<span class='best'>58.8</span> / 33.3", "72.9", "48.0 / 91.1", "57.1 / 92.9", "82.6 / 99.5", "43.9", ""],
         ["<a href='https://arxiv.org/pdf/2512.16201.pdf' target='_blank' rel='noopener noreferrer' class='underline underline-offset-4 decoration-neutral-400 hover:decoration-black font-semibold'>VALOR</a> (外部专家 DermLIP)", "58.7 / <span class='best'>61.4</span>", "<span class='best'>58.8</span> / 39.6", "74.7", "50.5 / 93.8", "59.7 / 93.3", "<span class='best'>85.4</span> / 99.3", "44.0", ""],
         ["Step-Label-GRPO (人工步骤标签)", "<span class='best'>61.7</span> / 44.6", "56.7 / 41.7", "75.8", "46.1 / <span class='best'>94.7</span>", "<span class='best'>61.1</span> / <span class='best'>94.0</span>", "84.2 / 99.3", "43.8", ""],
-        ["CausalDDx-GRPO-only", "57.1 / 50.5", "58.5 / <span class='best'>45.8</span>", "<span class='best'>78.1</span>", "47.7 / 94.6", "57.4 / 92.9", "83.9 / 99.5", "44.2", "row-subtle"],
-        ["CausalDDx (0.125, 0.025)", "55.9 / 57.4", "58.0 / 43.8", "76.1", "48.7 / 94.5", "55.9 / 92.3", "84.8 / <span class='best'>99.6</span>", "43.9", "row-highlight"],
+        ["CausalDDx-GRPO-only", "57.1 / 50.5", "58.5 / 45.8", "<span class='best'>78.1</span>", "47.7 / 94.6", "57.4 / 92.9", "83.9 / 99.5", "44.2", "row-subtle"],
+        ["CausalDDx (0.125, 0.025)", "55.9 / 57.4", "58.0 / 43.8", "76.1", "48.6 / 94.5", "55.9 / 92.3", "84.8 / <span class='best'>99.6</span>", "43.9", "row-highlight"],
       ]
     };
     function setT4(bb) {
