@@ -452,3 +452,20 @@ Five step-600 adapters are committed under e170de43968604b90cb916e82a0bb15304b3a
 ## Verify the first-mention and fallback counts for q9_ddx_anchor_p250_g045 at 600 · 2026-12-25T05:07:10Z
 
 Across the first 600 optimizer updates of q9_ddx_anchor_p250_g045, 11,824 eligible pairs scored a sampled first diagnosis, 0 used the diagnostic fallback and 36,442 used a direct binary answer. The sampled diagnosis mean intact NLL was 0.0143604 nats. The strict 2-nat ceiling was exceeded on 10/11824 (0.08%). Both terms exceeded their caps on 7/11824 (0.06%). Derm1M contributed 132,608 aligned claims with unit global weight and zero visual pairs. [Details](TASK-027_details.md).
+
+## Verify frozen adapter identities for the paired q9 training comparison · 2026-12-25T05:07:35Z
+
+| Policy | Step | Adapter SHA-256 |
+| --- | ---: | ---: |
+| q9_anchor_direct_g045 | 250 | be8509c407a17151205807ccccbdfdbbf8dcce3dc97b0096b5ba3f34a84a637d |
+| q9_anchor_direct_g045 | 251 | dfbbb2614870c3a52a85e8b3eec1cab1f55db70d00df1c7c081f3a3177bb2000 |
+| q9_anchor_direct_g045 | 400 | dd5ced713b49998545aec7efb75310d6564d02cd2acebba99149bba1ea964c39 |
+| q9_anchor_direct_g045 | 600 | 279abcfe4821d08b5616c2c1730b2065a471b11ea203602c530920adb222ca63 |
+| q9_anchor_hybrid_g045 | 250 | ddd944fbe5e916b33f9315ad3fa5e1f8abfa8cf9c0cbf98e3da271b677596f94 |
+| q9_anchor_hybrid_g045 | 251 | 88802536f1b4c9b1a27eb2ee14a5cca604f28888c126829416bebb8eccbb4ee1 |
+| q9_anchor_hybrid_g045 | 400 | b0f951f4527749dde8c10468fd760490452ca1a5465c88597827c441bb7674c0 |
+| q9_anchor_hybrid_g045 | 600 | e85718a41c425ffe535874444a59f0a282e9dfae39cb73385ce54ce953ba8be5 |
+| q9_ddx_anchor_p250_g045 | 200 | def8fd02ee796e8eda9e8dcdedc2129e71d302c4eed98d635cb5bc81e75f3b14 |
+| q9_ddx_anchor_p250_g045 | 600 | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 |
+| q9_outcome_acl_v2 | 600 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e |
+| q9_sonly_ont_v2 | 600 | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | [Details](TASK-027_details.md).
