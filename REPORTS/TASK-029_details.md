@@ -970,3 +970,11 @@ The effective coefficient at update 501 was 0.045. The first 200 updates had zer
 | Derm7pt | 17586 |
 | SkinCon | 13944 |
 | IU-Xray | 4792 |
+
+## Queue the matched process control, fixed Qwen doses and held-out checks · 2026-12-25T16:00:02Z
+
+FEEDBACK-039 leaves the active run, its clinical evaluation and all TASK-029 mechanism and signature checks in place. TASK-030 is queued for execution after their verification. The only preparation during the current run is isolated implementation and CPU validation. We will preserve the controller’s dashboard edits.
+
+All three new fits are fixed at seed 2027 and step 600. The MedGemma-4B process comparison holds the process coefficient at 0.125 and unmapped weight at 1.0. We will distinguish the entire process and risk bundle from an isolated step reward. The Qwen3.5-9B binding doses 0.015 and 0.025 are both included. The request followed analyses of earlier endpoints on reused panels. We will report the whole curve and avoid using any test result to rank, select, retune or stop a model. The held-out comparisons will register eligibility, masks, decoding and failed-output handling before any new inference. The specialty append uses the original manifests. No paid calls are authorized.
+
+The 70-hour session boundary from the recorded takeover is 2026-12-26 06:44:51 UTC. If work reaches that boundary, we preserve the current durable step or shard and resume position. Dispatch d465d95f99527d668f6500910a8acdf3798fee5870866d809c7dc15914fe640b. Task fd4d157a5cbaf20795a07cf0cc470fc5b2653282b0d6691c86b07dffdf9828fd. External audit 76b3105561724194e4960115ec8ccca26e7ee74a5ab42ef7d928aaf8506807d7. Dashboard on receipt ad5a837bdb869bf084dc310cb9af50780ab312e81da3a4800a3bcb7c9cc48539.

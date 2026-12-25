@@ -230,3 +230,7 @@ For Qwen3.5-9B CausalDDx-CFBind-only, the largest logged global gradient norm in
 ## q9_ddx_cfbind_only_g045 step=501 elapsed=2.442h · 2026-12-25T15:53:50Z
 
 Verified 501 optimizer updates and 128,256 sampled responses. Mean training accuracy was 82.79%, with 5 invalid traces and 0 at the token limit. The ranks generated 7,550,783 tokens. Mean update time was 17.08 seconds. Highest policy allocation was 42.60 GiB. Status RUNNING. [Details](TASK-029_details.md).
+
+## Queue the matched process control, fixed Qwen doses and held-out checks · 2026-12-25T16:00:02Z
+
+FEEDBACK-039 leaves the active run, its clinical evaluation and all TASK-029 mechanism and signature checks in place. TASK-030 is queued for execution after their verification. The only preparation during the current run is isolated implementation and CPU validation. We will preserve the controller’s dashboard edits. [Details](TASK-029_details.md).
