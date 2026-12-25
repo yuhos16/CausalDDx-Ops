@@ -4873,3 +4873,21 @@ All six archived within-policy results matched the earlier table. Aggregate cont
 | run | 47d6d9f305f65e5d013865d3b6e5c961526258b827e73c469bafca952746e662 |
 | seal | 62f2db2d20aa76fa1a2da0a3bb039363894c4baae614fb6db8a650d023b3a87b |
 | seal_verify | 494e0446df00a620d87c346bb3eae69e07fded2ff50635c97d8d28e5e96b35cd |
+
+## Audit GPU utilization across the recorded windows · 2026-12-25T06:23:57Z
+
+From 2026-12-24T22:52:01.827Z through 2026-12-25T06:23:58.297Z the seven devices averaged 41.29–80.78% utilization per card. The supervisor, sampler and preemptible guard have PIDs 759550, 1903 and 3131. Guard mode at the last poll was keepalive. No optimizer step is inferred from telemetry.
+
+One-second telemetry is time weighted. We use the independent ten-second series only inside gaps above three seconds and omit intervals above thirty seconds. Hardware counters include startup, transitions, separate training-input parity checks and any idle numerical checks. They do not measure training throughput.
+
+| Window | GPU | Mean % | 10 s stream % | Observed s | Longest below 70% in s | Gaps over 30 s | Memory % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Current node | 0 | 41.287 | 41.233 | 27116.47 | 293.17 | 0 | 72.98 |
+| Current node | 1 | 41.611 | 41.121 | 27116.47 | 289.16 | 0 | 72.919 |
+| Current node | 2 | 71.157 | 71.267 | 27116.47 | 293.17 | 0 | 72.556 |
+| Current node | 3 | 80.583 | 80.564 | 27116.47 | 212.15 | 0 | 70.11 |
+| Current node | 4 | 80.783 | 80.748 | 27116.47 | 298.18 | 0 | 70.432 |
+| Current node | 5 | 73.533 | 73.466 | 27116.47 | 300.18 | 0 | 71.365 |
+| Current node | 6 | 75.262 | 74.876 | 27116.47 | 292.17 | 0 | 69.271 |
+
+Summary SHA-256 802c33693487e6f97777241a941d5e46c545b256e799f57860ae5f22be0f8a9a.
