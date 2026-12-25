@@ -489,3 +489,7 @@ On the same 341 training lesions, Qwen3.5-9B First mention 0.045 minus Direct 0.
 ## Distinguish citation selection from diagnostic span fallback · 2026-12-25T05:22:10Z
 
 The first diagnostic mention was aligned in every eligible diagnostic pair. At the separate step of choosing a cited finding, MedGemma used 8,720 of 51,002 pairs and Qwen used 4,335 of 48,266 pairs with no positive calibrated candidate. These counts describe training coverage. A nonpositive candidate score gives no ground truth about the assertion. [Details](TASK-027_details.md).
+
+## Check matched first and final training mentions for q9 · 2026-12-25T05:27:46Z
+
+All six readbacks used only training data. The projection retained 176 of 176 assigned responses across 11 distinct training prompts. Each row averages the responses within a prompt, then gives all prompts equal weight. TASK-026 rows use the corresponding source arm on each draw. Each delta compares the same input and edits. ΔP is placebo minus cited probability in percentage points. NLL is in nats. The cap columns give percentage points for differences. The omit-one range shows sensitivity to individual prompts. [Details](TASK-027_details.md).

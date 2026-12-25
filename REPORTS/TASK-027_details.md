@@ -2086,3 +2086,76 @@ Derm1M nominations have no placebo and contribute zero bound pairs. Their counts
 Only Qwen update 250 has a gap between parsed observations and scored evidence, with 396 versus 393. All 256 answers at this update met format requirements, none hit the length cap and all 121 binding records reconciled. The parser and reader can filter spans or excluded concepts. The saved receipts contain the scored evidence and cannot identify a unique cause for the three unscored observations. We retain the discrepancy without imputing scores.
 
 The nonpositive-candidate check follows the [December 25 review](../AUDITS/EXTERNAL_AUDIT_REPORT_1225.md). It uses only training outputs. No model, run, threshold or metric was selected. Implementation follows the training parser in causalddx/rl/interventions.py, weighting in causalddx/rl/reader.py and independent receipts in scripts/audit_reader_training.py. Two CPU replays matched the same aggregate digest 6d14bb05cedff3d7c5b05e08e83e8247f22e726641d2a0f088821083dd7925a6. Replay program a803b06ad184967302bd883f68341fa51eab19a2ce2e1ad27be2ea4a3245c257.
+
+## Check matched first and final training mentions for q9 · 2026-12-25T05:27:46Z
+
+All six readbacks used only training data. The projection retained 176 of 176 assigned responses across 11 distinct training prompts. Each row averages the responses within a prompt, then gives all prompts equal weight. TASK-026 rows use the corresponding source arm on each draw. Each delta compares the same input and edits. ΔP is placebo minus cited probability in percentage points. NLL is in nats. The cap columns give percentage points for differences. The omit-one range shows sensitivity to individual prompts.
+
+| Condition | Prompts | Draws | First NLL | First ΔP | Omit-one range | Final ΔP | Intact above cap (%) | Both above (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| TASK-026 at 250 | 11 | 176 | 0.00172 | +1.771 | [+0.122, +1.956] | -0.000 | 0.00 | 0.00 |
+| TASK-026 at 600 | 11 | 176 | 0.00082 | +14.427 | [+11.304, +15.869] | +0.000 | 0.00 | 0.00 |
+| TASK-027 at 200 | 11 | 176 | 0.01258 | +3.819 | [+0.158, +4.216] | -0.000 | 0.00 | 0.00 |
+| TASK-027 at 600 | 11 | 176 | 0.00122 | +22.205 | [+16.306, +24.426] | +0.001 | 0.00 | 0.00 |
+| Outcome-GRPO | 11 | 176 | 0.00199 | +3.342 | [+0.058, +3.677] | +0.000 | 0.00 | 0.00 |
+| CausalDDx-GRPO-only (ontology) | 11 | 176 | 0.00367 | +1.597 | [+0.233, +1.854] | +0.000 | 0.00 | 0.00 |
+| TASK-027 at 600 minus TASK-027 at 200 | 11 | 176 | -0.01136 | +18.386 | [+12.211, +20.223] | +0.001 | 0.00 | 0.00 |
+| TASK-026 at 600 minus TASK-026 at 250 | 11 | 176 | -0.00089 | +12.656 | [+9.642, +13.919] | +0.000 | 0.00 | 0.00 |
+| TASK-027 at 600 minus Outcome-GRPO | 11 | 176 | -0.00077 | +18.863 | [+12.632, +20.749] | +0.001 | 0.00 | 0.00 |
+| TASK-027 at 600 minus CausalDDx-GRPO-only (ontology) | 11 | 176 | -0.00244 | +20.609 | [+14.558, +22.668] | +0.001 | 0.00 | 0.00 |
+| TASK-027 at 600 minus TASK-026 at 600 | 11 | 176 | 0.00040 | +7.778 | [+4.737, +9.158] | +0.001 | 0.00 | 0.00 |
+
+| Slice | Condition | Prompts | Draws | First ΔP | Draw-weighted ΔP | Initial token ΔP | Reordered ΔP |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| all | TASK-027 at 600 | 11 | 176 | +22.205 | +22.205 | +22.205 | +22.205 |
+| all | TASK-027 at 600 minus TASK-027 at 200 | 11 | 176 | +18.386 | +18.386 | +18.386 | +18.386 |
+| all | TASK-027 at 600 minus Outcome-GRPO | 11 | 176 | +18.863 | +18.863 | +18.863 | +18.863 |
+| all | TASK-027 at 600 minus CausalDDx-GRPO-only (ontology) | 11 | 176 | +20.609 | +20.609 | +20.609 | +20.609 |
+| negative | TASK-027 at 600 | 10 | 144 | +20.553 | +18.069 | +20.552 | +20.553 |
+| negative | TASK-027 at 600 minus TASK-027 at 200 | 10 | 144 | +16.458 | +13.537 | +16.458 | +16.458 |
+| negative | TASK-027 at 600 minus Outcome-GRPO | 10 | 144 | +16.791 | +13.965 | +16.791 | +16.791 |
+| negative | TASK-027 at 600 minus CausalDDx-GRPO-only (ontology) | 10 | 144 | +19.356 | +16.390 | +19.357 | +19.356 |
+| positive | TASK-027 at 600 | 3 | 32 | +27.361 | +40.819 | +27.361 | +27.361 |
+| positive | TASK-027 at 600 minus TASK-027 at 200 | 3 | 32 | +26.897 | +40.207 | +26.897 | +26.897 |
+| positive | TASK-027 at 600 minus Outcome-GRPO | 3 | 32 | +27.481 | +40.904 | +27.481 | +27.481 |
+| positive | TASK-027 at 600 minus CausalDDx-GRPO-only (ontology) | 3 | 32 | +25.747 | +39.590 | +25.747 | +25.747 |
+| specific | TASK-027 at 600 | 10 | 160 | +17.245 | +17.245 | +17.245 | +17.245 |
+| specific | TASK-027 at 600 minus TASK-027 at 200 | 10 | 160 | +17.088 | +17.088 | +17.088 | +17.088 |
+| specific | TASK-027 at 600 minus Outcome-GRPO | 10 | 160 | +17.188 | +17.188 | +17.188 | +17.188 |
+| specific | TASK-027 at 600 minus CausalDDx-GRPO-only (ontology) | 10 | 160 | +17.012 | +17.012 | +17.013 | +17.012 |
+
+### Responses from q9_anchor_direct_g045
+
+| Condition | Prompts | Draws | First NLL | First ΔP | Omit-one range | Final ΔP | Intact above cap (%) | Both above (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| TASK-026 at 250 | 11 | 88 | 0.00138 | +1.181 | [+0.115, +1.309] | -0.000 | 0.00 | 0.00 |
+| TASK-026 at 600 | 11 | 88 | 0.00051 | +18.535 | [+13.053, +20.390] | +0.000 | 0.00 | 0.00 |
+| TASK-027 at 200 | 11 | 88 | 0.01254 | +3.798 | [+0.134, +4.201] | -0.000 | 0.00 | 0.00 |
+| TASK-027 at 600 | 11 | 88 | 0.00122 | +22.151 | [+16.871, +24.366] | +0.001 | 0.00 | 0.00 |
+| Outcome-GRPO | 11 | 88 | 0.00199 | +3.340 | [+0.056, +3.676] | +0.000 | 0.00 | 0.00 |
+| CausalDDx-GRPO-only (ontology) | 11 | 88 | 0.00351 | +1.552 | [+0.184, +1.880] | +0.000 | 0.00 | 0.00 |
+| TASK-027 at 600 minus TASK-027 at 200 | 11 | 88 | -0.01132 | +18.354 | [+12.778, +20.188] | +0.001 | 0.00 | 0.00 |
+| TASK-026 at 600 minus TASK-026 at 250 | 11 | 88 | -0.00087 | +17.354 | [+12.938, +19.091] | +0.000 | 0.00 | 0.00 |
+| TASK-027 at 600 minus Outcome-GRPO | 11 | 88 | -0.00077 | +18.811 | [+13.198, +20.691] | +0.001 | 0.00 | 0.00 |
+| TASK-027 at 600 minus CausalDDx-GRPO-only (ontology) | 11 | 88 | -0.00229 | +20.599 | [+15.170, +22.658] | +0.001 | 0.00 | 0.00 |
+| TASK-027 at 600 minus TASK-026 at 600 | 11 | 88 | 0.00071 | +3.616 | [-3.507, +5.211] | +0.001 | 0.00 | 0.00 |
+
+### Responses from q9_anchor_hybrid_g045
+
+| Condition | Prompts | Draws | First NLL | First ΔP | Omit-one range | Final ΔP | Intact above cap (%) | Both above (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| TASK-026 at 250 | 11 | 88 | 0.00205 | +2.361 | [+0.129, +2.603] | -0.000 | 0.00 | 0.00 |
+| TASK-026 at 600 | 11 | 88 | 0.00113 | +10.318 | [+2.759, +11.350] | +0.000 | 0.00 | 0.00 |
+| TASK-027 at 200 | 11 | 88 | 0.01262 | +3.841 | [+0.181, +4.231] | -0.000 | 0.00 | 0.00 |
+| TASK-027 at 600 | 11 | 88 | 0.00122 | +22.259 | [+15.741, +24.485] | +0.001 | 0.00 | 0.00 |
+| Outcome-GRPO | 11 | 88 | 0.00199 | +3.344 | [+0.060, +3.679] | -0.000 | 0.00 | 0.00 |
+| CausalDDx-GRPO-only (ontology) | 11 | 88 | 0.00382 | +1.641 | [+0.282, +1.828] | -0.000 | 0.00 | 0.00 |
+| TASK-027 at 600 minus TASK-027 at 200 | 11 | 88 | -0.01139 | +18.418 | [+11.644, +20.259] | +0.001 | 0.00 | 0.00 |
+| TASK-026 at 600 minus TASK-026 at 250 | 11 | 88 | -0.00092 | +7.957 | [+0.194, +9.426] | +0.001 | 0.00 | 0.00 |
+| TASK-027 at 600 minus Outcome-GRPO | 11 | 88 | -0.00077 | +18.915 | [+12.066, +20.806] | +0.001 | 0.00 | 0.00 |
+| TASK-027 at 600 minus CausalDDx-GRPO-only (ontology) | 11 | 88 | -0.00260 | +20.618 | [+13.945, +22.678] | +0.001 | 0.00 | 0.00 |
+| TASK-027 at 600 minus TASK-026 at 600 | 11 | 88 | 0.00009 | +11.940 | [+7.749, +13.466] | +0.000 | 0.00 | 0.00 |
+
+Negative and positive refer to the cited finding. The specific subset excludes the other diagnosis class. The matching-token subset has identical label tokens at both positions. The initial-token column keeps just the first label token. The reordered column swaps the two edited blocks and restores their order for scoring.
+
+The maximum difference from the earlier readback was 0 nats. Reversing the edited blocks and recomputing the label sum gave a maximum difference of 3.4978e-07 nats. SQL independently checked 1,584 reductions. These few prompts document conditional training behavior. Conditioning on correct earlier responses precludes estimating generalization. No held-out prompt, model selection or update was involved. Results 834f9f144aa9c3decf5ed0b3fe2caebf3b8398c5ff0612370ea7cfbd3aa8868e.
