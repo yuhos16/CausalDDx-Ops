@@ -345,3 +345,7 @@ Verified 200 optimizer updates and 51,200 sampled responses. Mean training accur
 ## q9_ddx_anchor_p250_g045 step=201 elapsed=1.008h · 2026-12-25T03:16:52Z
 
 Verified 201 optimizer updates and 51,456 sampled responses. Mean training accuracy was 81.25%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,061,538 tokens. Mean update time was 16.96 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-027_details.md).
+
+## Check AdamW across the first active update for q9_ddx_anchor_p250_g045 · 2026-12-25T03:17:56Z
+
+The saved AdamW states on all four ranks agree with the first active update of q9_ddx_anchor_p250_g045 at step 201. Of 58,195,968 FP32 master values, 58,185,410 changed. The relative L2 difference between the observed change and the double-precision AdamW reference was 0.03387%. [Details](TASK-027_details.md).
