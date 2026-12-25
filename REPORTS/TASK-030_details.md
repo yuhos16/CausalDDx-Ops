@@ -864,3 +864,31 @@ The effective coefficient at update 400 was 0.015. The first 200 updates had zer
 | Derm7pt | 11525 |
 | SkinCon | 9235 |
 | IU-Xray | 3191 |
+
+## Verify the first-mention and fallback counts for q9_ddx_anchor_p250_g015 at 400 · 2026-12-25T22:45:54Z
+
+Across the first 400 optimizer updates of q9_ddx_anchor_p250_g015, 5,855 eligible pairs scored a sampled first diagnosis, 0 used the diagnostic fallback and 18,096 used a direct binary answer. The sampled diagnosis mean intact NLL was 0.0196609 nats. The strict 2-nat ceiling was exceeded on 3/5855 (0.05%). Both terms exceeded their caps on 3/5855 (0.05%). Derm1M contributed 89,253 aligned claims with unit global weight and zero visual pairs.
+
+Rows weight each selected response equally, including repeated draws of the same question. The second column counts distinct training question IDs. The effective hinge counts positive hinge terms with a contrast objective at or below its cap. The zero column counts triples whose three score partials are all zero, including cases with a closed hinge and equal placebo and intact scores when the intact term is clipped. It does not measure the model parameter gradient. Saturation means all three label probabilities are at least 0.999. The margin is placebo minus cited log probability. The last column is mean squared placebo minus intact log probability. Early and late refer to active updates through 400 and after 400. Direction rows describe the chosen citation relative to the editor vocabulary.
+
+| Training group | Questions | Pairs | NLL | Intact > 2 | Contrast > 1 | Both | Zero | Effective hinge | Saturated | Margin | MSE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All eligible pairs | 2636 | 23951 | 0.0194789 | 16/23951 (0.07%) | 516/23951 (2.15%) | 9/23951 (0.04%) | 9/23951 (0.04%) | 8555/23951 (35.72%) | 2830/23951 (11.82%) | 3.90522 | 0.239864 |
+| First diagnosis | 318 | 5855 | 0.0196609 | 3/5855 (0.05%) | 274/5855 (4.68%) | 3/5855 (0.05%) | 3/5855 (0.05%) | 4699/5855 (80.26%) | 1532/5855 (26.17%) | 0.188717 | 0.251261 |
+| Diagnosis fallback | 0 | 0 | — | — | — | — | — | — | — | — | — |
+| Binary direct | 2318 | 18096 | 0.0194201 | 13/18096 (0.07%) | 242/18096 (1.34%) | 6/18096 (0.03%) | 6/18096 (0.03%) | 3856/18096 (21.31%) | 1298/18096 (7.17%) | 5.1077 | 0.236176 |
+| Derm7pt · disease | 318 | 5855 | 0.0196609 | 3/5855 (0.05%) | 274/5855 (4.68%) | 3/5855 (0.05%) | 3/5855 (0.05%) | 4699/5855 (80.26%) | 1532/5855 (26.17%) | 0.188717 | 0.251261 |
+| Derm7pt · finding | 749 | 5670 | 0.040824 | 11/5670 (0.19%) | 62/5670 (1.09%) | 5/5670 (0.09%) | 5/5670 (0.09%) | 1121/5670 (19.77%) | 32/5670 (0.56%) | 4.07767 | 0.0544049 |
+| IU-Xray · finding | 399 | 3191 | 0.00121457 | 0/3191 (0.00%) | 32/3191 (1.00%) | 0/3191 (0.00%) | 0/3191 (0.00%) | 522/3191 (16.36%) | 324/3191 (10.15%) | 7.48432 | 0.665901 |
+| SkinCon · finding | 1170 | 9235 | 0.0125693 | 2/9235 (0.02%) | 148/9235 (1.60%) | 1/9235 (0.01%) | 1/9235 (0.01%) | 2213/9235 (23.96%) | 942/9235 (10.20%) | 4.91891 | 0.199294 |
+| First diagnosis · absent | 274 | 4144 | 0.0156182 | 1/4144 (0.02%) | 185/4144 (4.46%) | 1/4144 (0.02%) | 1/4144 (0.02%) | 3211/4144 (77.49%) | 1135/4144 (27.39%) | 0.250762 | 0.265667 |
+| First diagnosis · early | 318 | 5855 | 0.0196609 | 3/5855 (0.05%) | 274/5855 (4.68%) | 3/5855 (0.05%) | 3/5855 (0.05%) | 4699/5855 (80.26%) | 1532/5855 (26.17%) | 0.188717 | 0.251261 |
+| First diagnosis · present | 121 | 1711 | 0.0294521 | 2/1711 (0.12%) | 89/1711 (5.20%) | 2/1711 (0.12%) | 2/1711 (0.12%) | 1488/1711 (86.97%) | 397/1711 (23.20%) | 0.038447 | 0.216368 |
+| direction · local | 2599 | 23653 | 0.0197231 | 16/23653 (0.07%) | 514/23653 (2.17%) | 9/23653 (0.04%) | 9/23653 (0.04%) | 8259/23653 (34.92%) | 2572/23653 (10.87%) | 3.95456 | 0.242668 |
+| direction · other_projected | 2 | 2 | 0.00662604 | 0/2 (0.00%) | 1/2 (50.00%) | 0/2 (0.00%) | 0/2 (0.00%) | 1/2 (50.00%) | 0/2 (0.00%) | -1.08903 | 2.25851 |
+| direction · prevalence_only | 37 | 296 | 5.4037e-05 | 0/296 (0.00%) | 1/296 (0.34%) | 0/296 (0.00%) | 0/296 (0.00%) | 295/296 (99.66%) | 258/296 (87.16%) | -0.003488 | 0.00210849 |
+| Binary direct · absent | 1720 | 13575 | 0.0108124 | 3/13575 (0.02%) | 116/13575 (0.85%) | 1/13575 (0.01%) | 1/13575 (0.01%) | 2705/13575 (19.93%) | 926/13575 (6.82%) | 5.34974 | 0.197882 |
+| Binary direct · early | 2318 | 18096 | 0.0194201 | 13/18096 (0.07%) | 242/18096 (1.34%) | 6/18096 (0.03%) | 6/18096 (0.03%) | 3856/18096 (21.31%) | 1298/18096 (7.17%) | 5.1077 | 0.236176 |
+| Binary direct · present | 598 | 4521 | 0.045266 | 10/4521 (0.22%) | 126/4521 (2.79%) | 5/4521 (0.11%) | 5/4521 (0.11%) | 1151/4521 (25.46%) | 372/4521 (8.23%) | 4.38096 | 0.351159 |
+
+The pre-binding updates contain no pairs. The two CPU passes verified rank digests, route totals and the original update statistics. The diagnostic is conditional on sampled correct responses with an assigned placebo. No aggregate estimates performance on unselected responses. Training snapshot audit b00a519387152ff5bdde529f1abfd90c6927a333cb89e50ca27a155de0e48e47. Rank receipts 86f5f27608669f22bbf6550c8d1b14471f053484e0a91f71f0b1dee6a9d48d60. Diagnostic 7ca55aac06451ff9dba9abdbe32c678637923076b27851ea9e7d2d277f3266c9. Program bd80782dde1a18796de2a135ef4cdddda64c3e81f3921f18013822e519867882.
