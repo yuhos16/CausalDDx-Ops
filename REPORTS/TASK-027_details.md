@@ -1399,3 +1399,13 @@ The effective coefficient at update 304 was 0.045. The first 200 updates had zer
 | Derm7pt | 5964 |
 | SkinCon | 4804 |
 | IU-Xray | 1664 |
+
+## Acknowledge the five specialty release and queue two CausalDDx-CFBind-only fits · 2026-12-25T04:08:38Z
+
+FEEDBACK-037 keeps TASK-027 training, clinical evaluation and all remaining analyses first. The next fixed evaluation will use both TASK-027 endpoints on RFMiD, BUSI and PathVQA. The Qwen3.5-9B adapter was specified by run and step before completion. We will bind it by verifying the signed step 600 checkpoint, without reading evaluation scores. No specialty inference started during this check.
+
+Both CPU passes verified all 12 controls, the completed MedGemma endpoint and the three historical companion adapters. The original lookup for historical policies omitted the two earlier studies. We reconciled them with the signed curve and observation runs and local weight files. The separate historical evaluation follows the seal and scoring of all 14 primary policies. It will reuse the primary controls. The primary cohort, prompts, generation and scoring stay fixed. The release check must accept the exact step and run named in the directive in place of a future digest.
+
+TASK-029 is queued behind both specialty stages. Its two seed 2027 policies use the same first diagnosis span and intact anchor with zero process weight. The four requested cells use process weight 0.25 for the ontology control on both models. The full MedGemma policy uses 0.125. This difference precludes interpreting its four-cell contrast as an interaction at a single process dose. The Qwen process doses match. No further training is launched from this receipt.
+
+Dispatch 84fff69222feb462b0e4d8fb3ba4d8bd23a05695f5e22f23104726e5ea15cd17. Task f6b98d96fdb9fa96a35341ddea4cebb569276c209d3cb72ceee08fbb074dc6d1. Control identities 699bb0aa5b657c43b6f0e40190aed0767108f57f6621ecc9e139b4390496029f. Four endpoint identities ce2ba7518e2d5be10fc091932442b1a4167bdad4b177479a9e08e3ef9b9c8b24. TASK-018 remains closed with no new expenditure. TASK-024 remains superseded.

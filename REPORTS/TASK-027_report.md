@@ -353,3 +353,7 @@ The saved AdamW states on all four ranks agree with the first active update of q
 ## q9_ddx_anchor_p250_g045 step=304 elapsed=1.481h · 2026-12-25T03:44:57Z
 
 Verified 304 optimizer updates and 77,824 sampled responses. Mean training accuracy was 81.69%, with 4 invalid traces and 0 at the token limit. The ranks generated 4,648,935 tokens. Mean update time was 16.81 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-027_details.md).
+
+## Acknowledge the five specialty release and queue two CausalDDx-CFBind-only fits · 2026-12-25T04:08:38Z
+
+FEEDBACK-037 keeps TASK-027 training, clinical evaluation and all remaining analyses first. The next fixed evaluation will use both TASK-027 endpoints on RFMiD, BUSI and PathVQA. The Qwen3.5-9B adapter was specified by run and step before completion. We will bind it by verifying the signed step 600 checkpoint, without reading evaluation scores. No specialty inference started during this check. [Details](TASK-027_details.md).
