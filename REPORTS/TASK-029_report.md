@@ -166,3 +166,7 @@ Seven physical GPUs are processing eight logical evaluation shards for medgemma_
 ## Bind the fixed MedGemma-4B endpoint to the screened development prompts · 2026-12-25T12:58:17Z
 
 Two CPU checks linked the step-600 MedGemma-4B CausalDDx-CFBind-only adapter to the original development questions and the three registered view permutations. No responses or targets enter this binding. Its SHA-256 is ca896f62175556273797c57ac806cd22933a534c3fd0528b4ace96f252b236db. The archived controls need no further inference. [Details](TASK-029_details.md).
+
+## Verify the first-mention and fallback counts for mg4_ddx_cfbind_only_g025 at 600 · 2026-12-25T12:58:40Z
+
+Across the first 600 optimizer updates of mg4_ddx_cfbind_only_g025, 11,485 eligible pairs scored a sampled first diagnosis, 0 used the diagnostic fallback and 39,590 used a direct binary answer. The sampled diagnosis mean intact NLL was 0.0400806 nats. The strict 2-nat ceiling was exceeded on 20/11485 (0.17%). Both terms exceeded their caps on 7/11485 (0.06%). Derm1M contributed 137,947 aligned claims with unit global weight and zero visual pairs. [Details](TASK-029_details.md).
