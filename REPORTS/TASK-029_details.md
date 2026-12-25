@@ -1348,3 +1348,47 @@ No clinical or held-out comparisons entered this analysis. The development respo
 ## Verify fixed training traces and validation likelihood coverage · 2026-12-25T16:46:06Z
 
 Two CPU passes verified the identity and coverage of 317 training traces and 6,998 validation option scores across the twelve workers. The three earlier arms were reused with no further inference. The seal dc4e72b5b2ceeb8b15860fda8ee6588237f20e12109ce3f200162f1d9d15f257 precedes joining validation targets.
+
+## Check option order and output precision on fixed validation inputs · 2026-12-25T16:46:34Z
+
+This exploratory numerical audit uses the step-600 CausalDDx-CFBind-only adapters and the fixed validation inputs. We did not use target labels or alter scores, weights or predictions. Each of the 181 Derm7pt questions occurs in all three text conditions. The 573 direct questions also include 301 SkinCon and 91 IU-Xray. Do not pool the conditions as distinct cases.
+
+Reversing the candidate rows changes the batch order while keeping the text and image input fixed. We restore the original columns and use the first minimum to resolve ties. In a separate pass we first require exact reproduction of native scores. We then recompute only the output matrix product and optional bias in FP32, from the same BF16 hidden states with TF32 off. This measures sensitivity to that product. It cannot establish a gain or loss in accuracy.
+
+### Shared first-token distribution
+
+| Backbone | Change | Text source | Sets | Options | Sets with any score change | Initial ties | Top changes | Stable by bound | Mean abs. change | Maximum | Largest original gap among changes |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Reverse rows | Direct | 573 | 1689 | 0 | 1 | 0 | 573 | 0 | 0 | — |
+| MedGemma-4B | Reverse rows | Outcome-GRPO | 181 | 905 | 0 | 3 | 0 | 181 | 0 | 0 | — |
+| MedGemma-4B | Reverse rows | CausalDDx-GRPO-only | 181 | 905 | 0 | 4 | 0 | 181 | 0 | 0 | — |
+| MedGemma-4B | FP32 head | Direct | 573 | 1689 | 573 | 1 | 0 | 570 | 0.0609601 | 0.488701 | — |
+| MedGemma-4B | FP32 head | Outcome-GRPO | 181 | 905 | 181 | 3 | 3 | 177 | 0.087057 | 0.442238 | 4.88757e-06 |
+| MedGemma-4B | FP32 head | CausalDDx-GRPO-only | 181 | 905 | 181 | 4 | 0 | 176 | 0.0904819 | 0.429079 | — |
+| Qwen3.5-9B | Reverse rows | Direct | 573 | 1689 | 0 | 0 | 0 | 573 | 0 | 0 | — |
+| Qwen3.5-9B | Reverse rows | Outcome-GRPO | 181 | 905 | 0 | 0 | 0 | 181 | 0 | 0 | — |
+| Qwen3.5-9B | Reverse rows | CausalDDx-GRPO-only | 181 | 905 | 0 | 0 | 0 | 181 | 0 | 0 | — |
+| Qwen3.5-9B | FP32 head | Direct | 573 | 1689 | 573 | 0 | 0 | 569 | 0.0358464 | 0.179824 | — |
+| Qwen3.5-9B | FP32 head | Outcome-GRPO | 181 | 905 | 181 | 0 | 0 | 181 | 0.034946 | 0.147165 | — |
+| Qwen3.5-9B | FP32 head | CausalDDx-GRPO-only | 181 | 905 | 181 | 0 | 0 | 180 | 0.0339686 | 0.166896 | — |
+
+### Per-sequence first-token distribution
+
+| Backbone | Change | Text source | Sets | Options | Sets with any score change | Initial ties | Top changes | Stable by bound | Mean abs. change | Maximum | Largest original gap among changes |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Reverse rows | Direct | 573 | 1689 | 0 | 1 | 0 | 573 | 0 | 0 | — |
+| MedGemma-4B | Reverse rows | Outcome-GRPO | 181 | 905 | 0 | 3 | 0 | 181 | 0 | 0 | — |
+| MedGemma-4B | Reverse rows | CausalDDx-GRPO-only | 181 | 905 | 0 | 4 | 0 | 181 | 0 | 0 | — |
+| MedGemma-4B | FP32 head | Direct | 573 | 1689 | 573 | 1 | 0 | 570 | 0.0609601 | 0.488701 | — |
+| MedGemma-4B | FP32 head | Outcome-GRPO | 181 | 905 | 181 | 3 | 3 | 177 | 0.087057 | 0.442238 | 4.88758e-06 |
+| MedGemma-4B | FP32 head | CausalDDx-GRPO-only | 181 | 905 | 181 | 4 | 0 | 176 | 0.0904819 | 0.429079 | — |
+| Qwen3.5-9B | Reverse rows | Direct | 573 | 1689 | 0 | 0 | 0 | 573 | 0 | 0 | — |
+| Qwen3.5-9B | Reverse rows | Outcome-GRPO | 181 | 905 | 0 | 0 | 0 | 181 | 0 | 0 | — |
+| Qwen3.5-9B | Reverse rows | CausalDDx-GRPO-only | 181 | 905 | 0 | 0 | 0 | 181 | 0 | 0 | — |
+| Qwen3.5-9B | FP32 head | Direct | 573 | 1689 | 573 | 0 | 0 | 569 | 0.0358464 | 0.179825 | — |
+| Qwen3.5-9B | FP32 head | Outcome-GRPO | 181 | 905 | 181 | 0 | 0 | 181 | 0.034946 | 0.147165 | — |
+| Qwen3.5-9B | FP32 head | CausalDDx-GRPO-only | 181 | 905 | 181 | 0 | 0 | 180 | 0.0339686 | 0.166896 | — |
+
+Absolute changes in sequence negative log-likelihood are in nats and averaged over options. Gap means the difference between the two smallest native losses within a candidate set. If this gap exceeds the lesser of twice the largest change and the sum of absolute changes in the set, with a 1e-12 tolerance, the measured perturbation cannot change the winner. Identical scores also preserve deterministic ties. The remaining sets may still keep the same winner.
+
+Two CPU paths independently checked all lane receipts and agreed on all 144 summary fields. The second path also checked the gap bound for every set. The numerical analysis branch 92fc8d6ad0a88ce3ee2cd61505cc607436a18314 includes the executed worker code, independent checker and synthetic tests. The combined suite passed 74 tests. Archive digests are in STATE.json.

@@ -278,3 +278,7 @@ The two fixed CausalDDx-CFBind-only endpoints answered the screened development 
 ## Verify fixed training traces and validation likelihood coverage · 2026-12-25T16:46:06Z
 
 Two CPU passes verified the identity and coverage of 317 training traces and 6,998 validation option scores across the twelve workers. The three earlier arms were reused with no further inference. The seal dc4e72b5b2ceeb8b15860fda8ee6588237f20e12109ce3f200162f1d9d15f257 precedes joining validation targets. [Details](TASK-029_details.md).
+
+## Check option order and output precision on fixed validation inputs · 2026-12-25T16:46:34Z
+
+This exploratory numerical audit uses the step-600 CausalDDx-CFBind-only adapters and the fixed validation inputs. We did not use target labels or alter scores, weights or predictions. Each of the 181 Derm7pt questions occurs in all three text conditions. The 573 direct questions also include 301 SkinCon and 91 IU-Xray. Do not pool the conditions as distinct cases. [Details](TASK-029_details.md).
