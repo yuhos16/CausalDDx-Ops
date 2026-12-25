@@ -226,3 +226,7 @@ Across the first 400 optimizer updates of q9_ddx_cfbind_only_g045, 5,899 eligibl
 ## Check the stored second moments around Qwen3.5-9B step 363 · 2026-12-25T15:26:27Z
 
 For Qwen3.5-9B CausalDDx-CFBind-only, the largest logged global gradient norm in updates 302 through 400 was 1.09809 at step 363. There were 1 updates above one. The sampled KL at the peak was 0.0033152. The separate policy ratio clip fraction was 0%. [Details](TASK-029_details.md).
+
+## q9_ddx_cfbind_only_g045 step=501 elapsed=2.442h · 2026-12-25T15:53:50Z
+
+Verified 501 optimizer updates and 128,256 sampled responses. Mean training accuracy was 82.79%, with 5 invalid traces and 0 at the token limit. The ranks generated 7,550,783 tokens. Mean update time was 17.08 seconds. Highest policy allocation was 42.60 GiB. Status RUNNING. [Details](TASK-029_details.md).
