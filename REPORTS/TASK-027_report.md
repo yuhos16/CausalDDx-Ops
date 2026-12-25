@@ -361,3 +361,7 @@ FEEDBACK-037 keeps TASK-027 training, clinical evaluation and all remaining anal
 ## q9_ddx_anchor_p250_g045 step=400 elapsed=1.921h · 2026-12-25T04:11:18Z
 
 Verified 400 optimizer updates and 102,400 sampled responses. Mean training accuracy was 82.26%, with 6 invalid traces and 0 at the token limit. The ranks generated 6,127,736 tokens. Mean update time was 16.72 seconds. Highest policy allocation was 42.59 GiB. Status RUNNING. [Details](TASK-027_details.md).
+
+## Verify the first-mention and fallback counts for q9_ddx_anchor_p250_g045 at 400 · 2026-12-25T04:12:07Z
+
+Across the first 400 optimizer updates of q9_ddx_anchor_p250_g045, 5,870 eligible pairs scored a sampled first diagnosis, 0 used the diagnostic fallback and 18,115 used a direct binary answer. The sampled diagnosis mean intact NLL was 0.0189024 nats. The strict 2-nat ceiling was exceeded on 5/5870 (0.09%). Both terms exceeded their caps on 3/5870 (0.05%). Derm1M contributed 88,973 aligned claims with unit global weight and zero visual pairs. [Details](TASK-027_details.md).
