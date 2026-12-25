@@ -374,3 +374,7 @@ The seven cards averaged 54.38% utilization over the two clinical windows and 72
 ## Reproduce the four-policy clinical intervals by direct cluster sampling · 2026-12-25T16:53:07Z
 
 A second CPU implementation reproduced 152 policy intervals and 266 paired contrast intervals. Across all 1,254 estimates and interval limits the largest absolute difference was 3.33e-16 in probability units. Both passes matched the original cluster-index digests for all ten panels and subsets on each backbone. [Details](TASK-029_details.md).
+
+## Check the clinical contrasts against simultaneous bootstrap bands · 2026-12-25T16:54:05Z
+
+Of the 266 registered contrasts, 124 marginal percentile intervals exclude zero. The secondary simultaneous bands exclude zero for 83 contrasts, with 34 positive and 49 negative. Another 172 bands include zero and 11 bootstrap distributions have negligible dispersion. This check covers the clinical family only. It does not address prior model development or variation across training seeds. [Details](TASK-029_details.md).

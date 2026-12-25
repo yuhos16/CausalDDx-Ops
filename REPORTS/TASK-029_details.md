@@ -2146,3 +2146,76 @@ A second CPU implementation reproduced 152 policy intervals and 266 paired contr
 The programs shared the sealed first-answer reader, identities and sampling contract. The check formed separate success and error counts, gathered sampled clusters by index, formed contrasts by direct subtraction and interpolated the two percentiles from sorted samples. It used the same 10,000 draws at seed 2027. The Derm7pt diagnosis bootstrap preserved all five class sizes. These intervals condition on the observed training runs. This numerical check cannot remove the difference in process settings across the MedGemma configurations.
 
 The verification code passed 29 synthetic tests and rejected an unsigned study before reading clinical answers. Its preclinical simulation exercised all 418 intervals twice. No estimate was used for selection. Verification code be8b12d9e4b29b778d39cb77af6da9d341365aee. Signed primary 591b77d3e49ed5594fa4d728f96e2956dbcce872f4c6a90fef1e04fff70fb006. Replay 6c2288d80df93b38a0d5c702fa5600f2c7938c8f89e18f2885b567a50475c900.
+
+## Check the clinical contrasts against simultaneous bootstrap bands · 2026-12-25T16:54:05Z
+
+Of the 266 registered contrasts, 124 marginal percentile intervals exclude zero. The secondary simultaneous bands exclude zero for 83 contrasts, with 34 positive and 49 negative. Another 172 bands include zero and 11 bootstrap distributions have negligible dispersion. This check covers the clinical family only. It does not address prior model development or variation across training seeds.
+
+A denotes Outcome-GRPO, B denotes CausalDDx-GRPO-only, C denotes CausalDDx-CFBind-only and D denotes CausalDDx. Cells show differences in percentage points with approximate simultaneous bands in brackets. Bold indicates a band excluding zero before rounding. A dash marks a bootstrap standard deviation at or below 1e−12. The final column is a descriptive difference of differences. The MedGemma-4B process weights differ between B and D. Even at the same nominal process weight, the comparison changes the reward bundle, so this column cannot isolate an interaction between individual reward terms.
+
+The archive passed the ordered cluster and shared draw checks for each panel. Within each draw we took the maximum absolute standardized deviation over both backbones, all endpoints and all contrasts in that panel. We used the 9,951st of 10,000 ordered maxima with a 0.005 allocation per panel and no assumption of independence between panels. The two implementations agreed to a maximum absolute difference of 5.55e-14. The primary marginal intervals remain available in the four-policy scorecard.
+
+### MedGemma-4B simultaneous sensitivity bands
+
+| Panel | Metric | B − A | C − A | D − A | C − B | D − B | D − C | D − C − B + A |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | BAcc | +2.42 [-8.04, 12.89] | -3.03 [-14.33, 8.28] | +0.25 [-12.44, 12.93] | -5.45 [-15.34, 4.43] | -2.18 [-12.04, 7.68] | +3.27 [-8.75, 15.29] | +0.85 [-14.00, 15.69] |
+| Derm7pt | Mal. Sens. | +1.98 [-7.78, 11.74] | +2.97 [-3.68, 9.62] | +4.95 [-3.67, 13.57] | +0.99 [-9.58, 11.56] | +2.97 [-5.78, 11.72] | +1.98 [-7.63, 11.59] | +0.00 [-11.06, 11.06] |
+| DDI | BAcc | -0.77 [-6.58, 5.04] | +0.53 [-3.48, 4.54] | +2.60 [-3.80, 9.00] | +1.30 [-4.17, 6.77] | +3.37 [-1.59, 8.33] | +2.07 [-4.11, 8.25] | +2.84 [-3.62, 9.30] |
+| DDI | Mal. Sens. | +1.75 [-8.30, 11.81] | -4.09 [-10.59, 2.40] | +6.43 [-4.82, 17.69] | -5.85 [-15.03, 3.33] | +4.68 [-3.98, 13.34] | +10.53 [-0.25, 21.30] | +8.77 [-2.33, 19.88] |
+| DDI V–VI | BAcc | -0.73 [-10.72, 9.26] | +2.83 [-0.94, 6.60] | +3.12 [-9.67, 15.92] | +3.56 [-6.32, 13.44] | +3.85 [-7.81, 15.51] | +0.29 [-12.31, 12.90] | +1.02 [-11.13, 13.17] |
+| DDI V–VI | Mal. Sens. | -2.08 [-19.51, 15.35] | +0.00 [—] | +6.25 [-16.80, 29.30] | +2.08 [-15.35, 19.51] | +8.33 [-13.22, 29.89] | +6.25 [-16.80, 29.30] | +8.33 [-13.22, 29.89] |
+| Fitzpatrick17k | BAcc | -0.10 [-2.20, 2.00] | -1.30 [-2.91, 0.31] | -0.67 [-2.74, 1.41] | -1.20 [-3.34, 0.94] | -0.57 [-2.11, 0.98] | +0.63 [-1.42, 2.69] | +0.73 [-1.45, 2.91] |
+| Fitzpatrick17k | Mal. Sens. | +1.13 [-2.28, 4.54] | **-5.00 [-7.71, -2.29]** | +0.33 [-2.97, 3.64] | **-6.13 [-9.64, -2.62]** | -0.80 [-3.15, 1.55] | **+5.33 [2.07, 8.60]** | **+4.20 [0.74, 7.66]** |
+| MedThinkVQA | Acc | +0.00 [-3.79, 3.79] | -0.42 [-2.58, 1.75] | -0.42 [-3.97, 3.14] | -0.42 [-4.39, 3.56] | -0.42 [-3.47, 2.64] | +0.00 [-3.54, 3.54] | +0.00 [-3.54, 3.54] |
+| Derm7pt findings | Pos F1 | -0.73 [-4.12, 2.66] | **-9.18 [-14.39, -3.97]** | **-5.61 [-10.93, -0.29]** | **-8.45 [-14.02, -2.88]** | -4.88 [-10.45, 0.69] | +3.57 [-0.46, 7.60] | +4.30 [-0.86, 9.46] |
+| Derm7pt findings | Neg. Spec. | **+1.45 [0.02, 2.89]** | **+4.55 [2.70, 6.40]** | **+3.34 [1.53, 5.15]** | **+3.10 [1.30, 4.89]** | **+1.89 [0.32, 3.45]** | -1.21 [-2.70, 0.28] | **-2.66 [-4.57, -0.75]** |
+| IU-Xray | Pos F1 | +0.54 [-7.50, 8.57] | +0.88 [-3.12, 4.87] | +1.45 [-7.58, 10.48] | +0.34 [-6.60, 7.28] | +0.91 [-3.27, 5.09] | +0.57 [-7.49, 8.64] | +0.03 [-5.73, 5.80] |
+| IU-Xray | Neg. Spec. | +0.36 [-0.76, 1.48] | +0.18 [-0.62, 0.98] | +0.54 [-0.84, 1.92] | -0.18 [-0.97, 0.61] | +0.18 [-0.63, 0.99] | +0.36 [-0.76, 1.48] | +0.00 [-1.14, 1.14] |
+| SkinCon | Pos F1 | **-10.15 [-11.67, -8.64]** | **-1.41 [-2.51, -0.30]** | **-4.11 [-5.47, -2.74]** | **+8.75 [7.13, 10.37]** | **+6.05 [4.68, 7.42]** | **-2.70 [-3.84, -1.56]** | **+7.45 [5.97, 8.94]** |
+| SkinCon | Neg. Spec. | **-3.71 [-4.26, -3.16]** | **-0.40 [-0.68, -0.12]** | **-1.25 [-1.65, -0.85]** | **+3.31 [2.76, 3.86]** | **+2.46 [2.00, 2.92]** | **-0.85 [-1.19, -0.51]** | **+2.86 [2.37, 3.35]** |
+| SkinCon seen | Pos F1 | +0.37 [-0.66, 1.41] | -0.54 [-1.63, 0.54] | -0.08 [-1.23, 1.07] | -0.91 [-2.17, 0.34] | -0.45 [-1.74, 0.84] | +0.46 [-0.46, 1.39] | +0.09 [-1.28, 1.46] |
+| SkinCon seen | Neg. Spec. | **+0.43 [0.14, 0.71]** | -0.14 [-0.43, 0.16] | +0.15 [-0.15, 0.45] | **-0.56 [-0.90, -0.23]** | -0.27 [-0.61, 0.07] | **+0.29 [0.04, 0.55]** | -0.14 [-0.52, 0.25] |
+| SkinCon unseen | Pos F1 | **-17.13 [-25.03, -9.24]** | **-4.52 [-8.48, -0.55]** | **-11.82 [-17.51, -6.13]** | **+12.62 [5.93, 19.30]** | **+5.31 [1.52, 9.10]** | **-7.30 [-11.74, -2.86]** | **+9.83 [3.91, 15.76]** |
+| SkinCon unseen | Neg. Spec. | **-18.67 [-20.83, -16.52]** | **-1.35 [-2.04, -0.67]** | **-6.33 [-7.76, -4.90]** | **+17.32 [15.25, 19.40]** | **+12.34 [10.75, 13.94]** | **-4.98 [-6.26, -3.70]** | **+13.69 [11.98, 15.41]** |
+
+### Qwen3.5-9B simultaneous sensitivity bands
+
+| Panel | Metric | B − A | C − A | D − A | C − B | D − B | D − C | D − C − B + A |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Derm7pt | BAcc | +4.38 [-1.26, 10.02] | +3.87 [-5.30, 13.03] | -1.50 [-13.22, 10.22] | -0.52 [-9.43, 8.39] | -5.88 [-18.03, 6.27] | -5.36 [-17.34, 6.61] | -9.75 [-23.53, 4.04] |
+| Derm7pt | Mal. Sens. | +6.93 [-3.11, 16.97] | -4.95 [-16.48, 6.58] | +1.98 [-7.63, 11.59] | -11.88 [-24.47, 0.71] | -4.95 [-15.26, 5.36] | +6.93 [-5.79, 19.65] | +0.00 [-15.84, 15.84] |
+| DDI | BAcc | -0.72 [-6.48, 5.04] | -0.22 [-4.28, 3.83] | +0.32 [-5.18, 5.83] | +0.50 [-5.13, 6.12] | +1.04 [-3.57, 5.66] | +0.55 [-5.28, 6.38] | +1.27 [-5.29, 7.82] |
+| DDI | Mal. Sens. | +3.51 [-6.43, 13.45] | +0.58 [-6.75, 7.92] | -4.09 [-13.68, 5.49] | -2.92 [-12.50, 6.65] | **-7.60 [-15.18, -0.02]** | -4.68 [-14.88, 5.52] | -8.19 [-19.62, 3.24] |
+| DDI V–VI | BAcc | +1.97 [-10.21, 14.14] | -0.31 [-8.85, 8.22] | +1.79 [-8.39, 11.97] | -2.28 [-14.20, 9.64] | -0.18 [-9.70, 9.34] | +2.10 [-9.43, 13.63] | +0.14 [-13.96, 14.24] |
+| DDI V–VI | Mal. Sens. | +8.33 [-13.71, 30.37] | +0.00 [-15.82, 15.82] | -2.08 [-19.82, 15.65] | -8.33 [-30.08, 13.42] | -10.42 [-26.95, 6.12] | -2.08 [-22.97, 18.80] | -10.42 [-36.07, 15.23] |
+| Fitzpatrick17k | BAcc | +1.20 [-0.72, 3.12] | +0.27 [-0.98, 1.51] | -0.17 [-2.01, 1.67] | -0.93 [-2.80, 0.94] | -1.37 [-2.91, 0.17] | -0.43 [-2.28, 1.41] | -1.63 [-3.66, 0.40] |
+| Fitzpatrick17k | Mal. Sens. | **+4.33 [1.31, 7.36]** | +1.27 [-0.63, 3.17] | -1.27 [-4.23, 1.70] | **-3.07 [-5.95, -0.18]** | **-5.60 [-8.07, -3.13]** | -2.53 [-5.46, 0.40] | **-6.87 [-10.08, -3.65]** |
+| MedThinkVQA | Acc | -0.14 [-1.79, 1.51] | -0.14 [-1.01, 0.74] | +0.28 [-1.46, 2.02] | +0.00 [-1.73, 1.73] | +0.42 [-1.09, 1.92] | +0.42 [-1.39, 2.22] | +0.56 [-1.17, 2.28] |
+| Derm7pt findings | Pos F1 | -3.97 [-8.35, 0.40] | -0.76 [-3.42, 1.90] | -2.01 [-5.78, 1.76] | +3.21 [-1.12, 7.54] | +1.96 [-1.57, 5.50] | -1.25 [-4.51, 2.02] | +2.73 [-1.33, 6.78] |
+| Derm7pt findings | Neg. Spec. | **+4.70 [2.79, 6.60]** | -0.15 [-1.49, 1.20] | **+1.79 [0.24, 3.34]** | **-4.84 [-6.79, -2.89]** | **-2.90 [-4.36, -1.45]** | **+1.94 [0.52, 3.35]** | **-2.76 [-4.58, -0.94]** |
+| IU-Xray | Pos F1 | +0.00 [—] | +2.40 [-5.34, 10.14] | +2.40 [-5.34, 10.14] | +2.40 [-5.34, 10.14] | +2.40 [-5.34, 10.14] | +0.00 [—] | +0.00 [—] |
+| IU-Xray | Neg. Spec. | +0.00 [—] | +0.00 [—] | +0.00 [—] | +0.00 [—] | +0.00 [—] | +0.00 [—] | +0.00 [—] |
+| SkinCon | Pos F1 | **+1.68 [0.56, 2.79]** | **-1.26 [-2.33, -0.19]** | -0.51 [-1.56, 0.53] | **-2.93 [-4.36, -1.51]** | **-2.19 [-3.55, -0.82]** | **+0.75 [0.02, 1.47]** | -0.93 [-2.22, 0.36] |
+| SkinCon | Neg. Spec. | **+0.88 [0.66, 1.10]** | **-0.66 [-0.89, -0.43]** | **-0.39 [-0.61, -0.17]** | **-1.54 [-1.83, -1.25]** | **-1.27 [-1.53, -1.01]** | **+0.27 [0.10, 0.43]** | **-0.61 [-0.87, -0.36]** |
+| SkinCon seen | Pos F1 | **+1.54 [0.43, 2.64]** | -0.96 [-1.95, 0.03] | -0.46 [-1.44, 0.52] | **-2.50 [-3.84, -1.15]** | **-2.00 [-3.28, -0.71]** | +0.50 [-0.24, 1.23] | -1.04 [-2.31, 0.24] |
+| SkinCon seen | Neg. Spec. | **+0.92 [0.67, 1.17]** | **-0.54 [-0.79, -0.30]** | **-0.32 [-0.56, -0.07]** | **-1.46 [-1.77, -1.15]** | **-1.24 [-1.52, -0.96]** | **+0.22 [0.03, 0.42]** | **-0.70 [-0.98, -0.41]** |
+| SkinCon unseen | Pos F1 | +0.29 [-4.90, 5.48] | +0.66 [-5.53, 6.84] | +2.73 [-3.56, 9.02] | +0.36 [-7.75, 8.48] | +2.44 [-5.81, 10.69] | +2.08 [-0.76, 4.91] | +1.78 [-4.20, 7.76] |
+| SkinCon unseen | Neg. Spec. | **+0.73 [0.30, 1.17]** | **-1.08 [-1.59, -0.57]** | **-0.67 [-1.09, -0.25]** | **-1.81 [-2.47, -1.16]** | **-1.40 [-1.98, -0.82]** | **+0.41 [0.07, 0.76]** | -0.32 [-0.86, 0.22] |
+
+### Critical values by panel
+
+| Panel | Contrasts | Critical value |
+| --- | ---: | ---: |
+| Derm7pt | 28 | 3.95862 |
+| DDI | 28 | 3.75145 |
+| DDI V–VI | 28 | 3.73669 |
+| Fitzpatrick17k | 28 | 3.73654 |
+| MedThinkVQA | 14 | 3.60143 |
+| Derm7pt findings | 28 | 3.73535 |
+| IU-Xray | 28 | 4.46319 |
+| SkinCon | 28 | 3.68194 |
+| SkinCon seen | 28 | 3.67680 |
+| SkinCon unseen | 28 | 3.75517 |
+
+Registered plan 7876c176f5c1d2c00ba30ef4dc42be67733a2deb22b2e3096b512044d23d91b0. Source 591b77d3e49ed5594fa4d728f96e2956dbcce872f4c6a90fef1e04fff70fb006. Secondary result 1988053155d07ee67f5369ba07ca7c07f278bf85d61c6fde80eec48c90574930.
