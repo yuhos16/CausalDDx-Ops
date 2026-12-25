@@ -222,3 +222,7 @@ Verified 400 optimizer updates and 102,400 sampled responses. Mean training accu
 ## Verify the first-mention and fallback counts for q9_ddx_cfbind_only_g045 at 400 · 2026-12-25T15:25:59Z
 
 Across the first 400 optimizer updates of q9_ddx_cfbind_only_g045, 5,899 eligible pairs scored a sampled first diagnosis, 0 used the diagnostic fallback and 18,151 used a direct binary answer. The sampled diagnosis mean intact NLL was 0.0217557 nats. The strict 2-nat ceiling was exceeded on 3/5899 (0.05%). Both terms exceeded their caps on 3/5899 (0.05%). Derm1M contributed 86,490 aligned claims with unit global weight and zero visual pairs. [Details](TASK-029_details.md).
+
+## Check the stored second moments around Qwen3.5-9B step 363 · 2026-12-25T15:26:27Z
+
+For Qwen3.5-9B CausalDDx-CFBind-only, the largest logged global gradient norm in updates 302 through 400 was 1.09809 at step 363. There were 1 updates above one. The sampled KL at the peak was 0.0033152. The separate policy ratio clip fraction was 0%. [Details](TASK-029_details.md).

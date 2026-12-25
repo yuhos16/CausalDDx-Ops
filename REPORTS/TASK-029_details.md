@@ -932,3 +932,13 @@ Rows weight each selected response equally, including repeated draws of the same
 | Binary direct · present | 620 | 4647 | 0.051508 | 8/4647 (0.17%) | 130/4647 (2.80%) | 1/4647 (0.02%) | 1/4647 (0.02%) | 1087/4647 (23.39%) | 360/4647 (7.75%) | 4.40571 | 0.32405 |
 
 The pre-binding updates contain no pairs. The two CPU passes verified rank digests, route totals and the original update statistics. The diagnostic is conditional on sampled correct responses with an assigned placebo. No aggregate estimates performance on unselected responses. Training snapshot audit 3bdc2412d5610d17bad8ab6836eb10168ee2d2e3805eb6cdabf6fb39acc2c9d2. Rank receipts 4ebd688bea7901ceebd0a3f19bc43c3f5be14cde3615640ee279b8d498381702. Diagnostic 9129f8f98b48966844a124d062867bc408e0dd066769d0b6688184bc53d7cdc2. Program bd80782dde1a18796de2a135ef4cdddda64c3e81f3921f18013822e519867882.
+
+## Check the stored second moments around Qwen3.5-9B step 363 · 2026-12-25T15:26:27Z
+
+For Qwen3.5-9B CausalDDx-CFBind-only, the largest logged global gradient norm in updates 302 through 400 was 1.09809 at step 363. There were 1 updates above one. The sampled KL at the peak was 0.0033152. The separate policy ratio clip fraction was 0%.
+
+We summed the uncorrected AdamW second moments over four signed ZeRO-2 partitions at steps 301 and 400. The sum at 400 was 0.0506592592. Starting from the earlier snapshot, decay 0.95 and the configured norm clipping rule predicted 0.0506592575, a relative discrepancy of 3.32e-08. Substituting the unscaled peak while keeping the remaining logged norms and clipping fixed would give 0.0522016492.
+
+Holding the other logged updates to the configured clipping rule, the peak contribution implies an input norm of 0.999999 with tolerance range 0.999965 to 1.000033. This is a numerical check with a relative tolerance of 1e-5 on the second moment sum. Using only nonnegative contributions after the first snapshot gives a weaker upper bound of 2.5873. That bound alone does not exclude the raw peak. The stronger check relies on the other logged norms. These aggregate checks cannot recover individual parameter directions or determine the cause of the peak.
+
+Both CPU passes matched. The synthetic tests covered 17 known windows. Training prefix 1c2a916cc2ea32748761577a747a83e964c36a34e13256705b44ae6ae2365c45. Arithmetic 7c6e527c562dd637ca83ecedfae57b4f1b918c6c45a019a19c4ea7c1ee0e3100. Audit 639009472361cdb784f807ee12a09badd8e14bf44173e0edebfc8bf15a4a85ec.
