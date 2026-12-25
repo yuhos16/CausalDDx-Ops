@@ -210,3 +210,7 @@ Verified 201 optimizer updates and 51,456 sampled responses. Mean training accur
 ## Verify the first active CausalDDx-CFBind-only optimizer update for Qwen3.5-9B · 2026-12-25T14:29:51Z
 
 We checked the first update that used binding against the two adjacent ZeRO-2 checkpoints. The new update included 119 assigned pairs. On Qwen3.5-9B, 58,184,099 of 58,195,968 FP32 master values changed. The relative L2 discrepancy between the observed change and an independent double-precision AdamW calculation was 0.0359%. [Details](TASK-029_details.md).
+
+## q9_ddx_cfbind_only_g045 step=301 elapsed=1.497h · 2026-12-25T14:57:06Z
+
+Verified 301 optimizer updates and 77,056 sampled responses. Mean training accuracy was 81.76%, with 4 invalid traces and 0 at the token limit. The ranks generated 4,536,248 tokens. Mean update time was 17.15 seconds. Highest policy allocation was 42.60 GiB. Status RUNNING. [Details](TASK-029_details.md).
