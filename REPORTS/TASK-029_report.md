@@ -146,3 +146,7 @@ Across the first 400 optimizer updates of mg4_ddx_cfbind_only_g025, 6,117 eligib
 ## mg4_ddx_cfbind_only_g025 step=501 elapsed=2.428h · 2026-12-25T12:29:01Z
 
 Verified 501 optimizer updates and 128,256 sampled responses. Mean training accuracy was 78.50%, with 7 invalid traces and 0 at the token limit. The ranks generated 7,684,603 tokens. Mean update time was 16.98 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-029_details.md).
+
+## Lock the screened development comparison and paired view checks · 2026-12-25T12:40:06Z
+
+The supplementary development comparison fixes both CausalDDx-CFBind-only adapters at step 600. We reuse the screened validation fold and the first responses of Outcome-GRPO, CausalDDx-GRPO-only (ontology reward) and CausalDDx. All checkpoints and training settings were fixed before this check. No result affects policy selection or the clinical leaderboard. [Details](TASK-029_details.md).

@@ -328,3 +328,13 @@ The effective coefficient at update 501 was 0.025. The first 150 updates had zer
 | Derm7pt | 18096 |
 | SkinCon | 15992 |
 | IU-Xray | 5524 |
+
+## Lock the screened development comparison and paired view checks · 2026-12-25T12:40:06Z
+
+The supplementary development comparison fixes both CausalDDx-CFBind-only adapters at step 600. We reuse the screened validation fold and the first responses of Outcome-GRPO, CausalDDx-GRPO-only (ontology reward) and CausalDDx. All checkpoints and training settings were fixed before this check. No result affects policy selection or the clinical leaderboard.
+
+Each backbone answers the original 1,840 prompts on 573 cases, comprising 181 Derm7pt diagnoses, 1,267 checklist items, 301 SkinCon questions and 91 IU-Xray questions. The eight original shard orders and batch sizes stay fixed. We compare each new policy with the three archived controls. Invalid first answers count as errors. We use 10,000 paired stratified case bootstrap draws at seed 2027, clustering the seven checklist items by lesion. Marginal 95% intervals do not adjust for multiplicity.
+
+For the 1,499 questions with distinct paired views, we reverse the two images, repeat the first image twice or repeat the second twice. The question and image count stay fixed. Each change uses the same case and the same new adapter. We track the number of answer changes and transitions in each direction of correctness. Repetition changes the input distribution. The checks describe order and view sensitivity within one policy and cannot identify a training effect. No external cases are added.
+
+Only the six released devices may run these checks while logical shard 7 retains its card. The work has a separate time limit and resumable batch files. The study reads no clinical outcomes. The label-free projection, six archived response sets and their first-answer statistics passed replay. Training and production code remain at 6e9c87a894f8f9031ec15badc5e4a9ceac8e9aaf. Supplement 7b1b1482a9b950aa878a4dd56c1cb65c4ebd8414. Plan 54760e9fef8b21eaaa7721634d2b1765c48eff7677763a8b4c3a45bb86fe010d.
