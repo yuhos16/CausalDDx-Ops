@@ -1465,3 +1465,11 @@ Rows weight each selected response equally, including repeated draws of the same
 | Binary direct · present | 603 | 4560 | 0.0421511 | 10/4560 (0.22%) | 128/4560 (2.81%) | 4/4560 (0.09%) | 4/4560 (0.09%) | 1023/4560 (22.43%) | 369/4560 (8.09%) | 4.97421 | 0.369715 |
 
 The pre-binding updates contain no pairs. The two CPU passes verified rank digests, route totals and the original update statistics. The diagnostic is conditional on sampled correct responses with an assigned placebo. No aggregate estimates performance on unselected responses. Training snapshot audit e2b1309dae80f621a7a0553c39d5361bb021155178ca52ca540c2b264feeceb4. Rank receipts 82f9f38070de0cb0b86bea8c3b170cbe3316dc2c7d466e7b15fc2d52bce856a2. Diagnostic 8f61a31dd89344eec34d59977bd83fb416fa5a6e176b16d0b3423fe9d6e95ff7. Program 511046fe49c8f7bc0887daa9d5ab00f63c30ebb5389a0d9784d33a5a9a5af6f5.
+
+## Standardize the scorecard and reserve the dashboard for completed milestones · 2026-12-25T04:28:04Z
+
+FEEDBACK-038 fixes the public method names. Each backbone has one current CausalDDx policy. Historical comparisons remain in the engineering appendix, including CausalDDx-v1. Occlusion-GRPO uses the image occlusion V-PMI reward. No clinical estimates, training schedules or release identities changed.
+
+We compared 240 table cells including pending markers in two passes and checked the label mapping on a synthetic signature panel. The release reader refused the incomplete clinical table as expected. We kept that check in place and compared the partial tables separately. The five-specialty rehearsal reproduced the same synthetic statistical digest and checked 182 ledger rows twice.
+
+The dashboard remains unchanged. The next update requires completed training, clinical and signature analyses, numerical replay and a verified report. The five-specialty update requires both the primary and historical stages. The final update follows the fixed two-policy factorial study. TASK-018 remains closed.

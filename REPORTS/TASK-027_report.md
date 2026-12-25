@@ -2,123 +2,90 @@
 
 ## Unified Canonical Scorecard
 
-CausalDDx-GRPO-only (full outcome + finding-mediated process RL without counterfactual visual binding `L_CF-bind`).
+CausalDDx uses (λ_proc, λ_cf) = (0.125, 0.025) on MedGemma-4B and (0.25, 0.045) on Qwen3.5-9B. CausalDDx-GRPO-only uses the ontology process reward with (0.25, 0) on both backbones. Occlusion-GRPO uses the image occlusion V-PMI reward. Outcome-GRPO uses (0, 0). The engineering appendix retains the historical comparisons and blind ratings.
 
 ### MedGemma-4B
 
 | Policy (λ_proc, λ_cf) | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome-GRPO | 55.62 | 52.48 | 61.97 | 53.22 | 54.91 | 37.50 | 76.77 | 66.47 | 44.31 |
-| Occlusion-VPMI-GRPO | 54.32 | 50.50 | 61.83 | 47.37 | 58.81 | 33.33 | 72.87 | 57.60 | 43.89 |
-| CausalDDx-GRPO-only (ontology) (0.25, 0) | 58.05 | 54.46 | 61.20 | 54.97 | 54.19 | 35.42 | 76.67 | 67.60 | 44.31 |
-| CausalDDx-v1 (0.25, 0.015) | 54.42 | 53.47 | 63.76 | 55.56 | 57.21 | 39.58 | 75.23 | 63.67 | 44.31 |
-| CausalDDx T025 obs (0.25, 0.045) | 52.45 | 32.67 | 62.42 | 52.05 | 58.04 | 43.75 | 72.30 | 62.13 | 42.08 |
-| CausalDDx T025 hybrid (0.25, 0.025) | 53.52 | 46.53 | 63.03 | 52.05 | 58.88 | 41.67 | 73.73 | 60.73 | 43.19 |
-| CausalDDx-GRPO-only (original) (0.25, 0) | 57.14 | 50.50 | 63.09 | 60.82 | 58.45 | 45.83 | 78.07 | 70.60 | 44.17 |
-| CausalDDx T026 anchored hybrid (0.25, 0.020) | 55.20 | 49.50 | 64.20 | 54.39 | 56.39 | 35.42 | 75.40 | 63.93 | 44.03 |
-| CausalDDx T026 anchored hybrid (0.25, 0.040) | 50.77 | 51.49 | 63.98 | 54.97 | 56.39 | 35.42 | 76.00 | 64.93 | 44.58 |
-| CausalDDx T027 first diagnosis (0.125, 0.025) | 55.87 | 57.43 | 64.57 | 59.65 | 58.04 | 43.75 | 76.10 | 66.80 | 43.89 |
+| Occlusion-GRPO | 54.32 | 50.50 | 61.83 | 47.37 | 58.81 | 33.33 | 72.87 | 57.60 | 43.89 |
+| CausalDDx-GRPO-only | 58.05 | 54.46 | 61.20 | 54.97 | 54.19 | 35.42 | 76.67 | 67.60 | 44.31 |
+| CausalDDx | 55.87 | 57.43 | 64.57 | 59.65 | 58.04 | 43.75 | 76.10 | 66.80 | 43.89 |
 
 | Policy (λ_proc, λ_cf) | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome-GRPO | 54.26 | 91.19 | 59.97 | 93.55 | 62.92 | 92.70 | 25.85 | 96.64 | 83.33 | 99.10 |
-| Occlusion-VPMI-GRPO | 47.98 | 91.05 | 57.12 | 92.90 | 60.28 | 92.06 | 23.14 | 95.94 | 82.61 | 99.46 |
-| CausalDDx-GRPO-only (ontology) (0.25, 0) | 53.53 | 92.64 | 49.82 | 89.84 | 63.30 | 93.12 | 8.72 | 77.97 | 83.87 | 99.46 |
-| CausalDDx-v1 (0.25, 0.015) | 52.25 | 91.00 | 57.84 | 92.81 | 62.05 | 92.40 | 21.44 | 94.27 | 85.42 | 99.28 |
-| CausalDDx T025 obs (0.25, 0.045) | 52.09 | 91.09 | 58.68 | 93.07 | 61.39 | 92.12 | 27.89 | 96.47 | 85.42 | 99.28 |
-| CausalDDx T025 hybrid (0.25, 0.025) | 51.74 | 91.67 | 58.67 | 93.24 | 62.39 | 92.69 | 23.51 | 95.23 | 85.42 | 99.28 |
-| CausalDDx-GRPO-only (original) (0.25, 0) | 47.74 | 94.63 | 57.38 | 92.91 | 64.06 | 93.37 | 15.56 | 91.25 | 83.87 | 99.46 |
-| CausalDDx T026 anchored hybrid (0.25, 0.020) | 48.33 | 94.34 | 54.48 | 91.78 | 63.25 | 92.99 | 11.70 | 87.39 | 82.98 | 99.28 |
-| CausalDDx T026 anchored hybrid (0.25, 0.040) | 52.15 | 92.26 | 51.67 | 90.60 | 63.16 | 92.97 | 9.52 | 82.06 | 83.87 | 99.46 |
-| CausalDDx T027 first diagnosis (0.125, 0.025) | 48.65 | 94.53 | 55.87 | 92.30 | 62.84 | 92.85 | 14.03 | 90.31 | 84.78 | 99.64 |
+| Occlusion-GRPO | 47.98 | 91.05 | 57.12 | 92.90 | 60.28 | 92.06 | 23.14 | 95.94 | 82.61 | 99.46 |
+| CausalDDx-GRPO-only | 53.53 | 92.64 | 49.82 | 89.84 | 63.30 | 93.12 | 8.72 | 77.97 | 83.87 | 99.46 |
+| CausalDDx | 48.65 | 94.53 | 55.87 | 92.30 | 62.84 | 92.85 | 14.03 | 90.31 | 84.78 | 99.64 |
 
 | Policy (λ_proc, λ_cf) | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome-GRPO | 79.83 | 85.17 | 56.56 | 47.59 | 55.79 | 7.46 | — | — | — | — | — |
-| Occlusion-VPMI-GRPO | 59.34 | 84.16 | 47.06 | 23.65 | 17.04 | 33.13 | — | — | — | — | — |
-| CausalDDx-GRPO-only (ontology) (0.25, 0) | 84.89 | 88.82 | 64.58 | 35.70 | 36.08 | 14.29 | -1.92 | -1.83 | -0.27 | — | — |
-| CausalDDx-v1 (0.25, 0.015) | 82.87 | 87.36 | 59.04 | 23.29 | 22.51 | 46.15 | 0.07 | 1.16 | 1.92 | 26.18 | 3.14 |
-| CausalDDx T025 obs (0.25, 0.045) | 84.89 | 87.11 | 62.62 | 18.99 | 18.58 | 100.00 | 0.70 | 1.48 | -36.42 | — | — |
-| CausalDDx T025 hybrid (0.25, 0.025) | 85.57 | 88.61 | 67.07 | 0.25 | 0.00 | 8.33 | 0.91 | 1.36 | -0.47 | — | — |
-| CausalDDx-GRPO-only (original) (0.25, 0) | 88.07 | 91.14 | 59.49 | 38.99 | — | — | — | — | — | — | — |
-| CausalDDx T026 anchored hybrid (0.25, 0.020) | 88.97 | 92.22 | 60.98 | 43.80 | 43.37 | 100.00 | -1.07 | -0.07 | 16.28 | — | — |
-| CausalDDx T026 anchored hybrid (0.25, 0.040) | 87.99 | 92.59 | 54.74 | 12.66 | 12.88 | 10.00 | 7.03 | 8.82 | -0.31 | — | — |
-| CausalDDx T027 first diagnosis (0.125, 0.025) | — | — | — | — | — | — | — | — | — | — | — |
+| Occlusion-GRPO | 59.34 | 84.16 | 47.06 | 23.65 | 17.04 | 33.13 | — | — | — | — | — |
+| CausalDDx-GRPO-only | 84.89 | 88.82 | 64.58 | 35.70 | 36.08 | 14.29 | -1.92 | -1.83 | -0.27 | — | — |
+| CausalDDx | — | — | — | — | — | — | — | — | — | — | — |
 
 #### Head-to-head changes in percentage points
 
-| Endpoint | T027 − CausalDDx-GRPO-only (ontology) | T027 − Outcome-GRPO | T027 − CausalDDx-GRPO-only (original) |
-| --- | --- | --- | --- |
-| Derm7pt BAcc | -2.18 | +0.25 | -1.27 |
-| Derm7pt Mal. Sens. | +2.97 | +4.95 | +6.93 |
-| DDI BAcc | +3.37 | +2.60 | +1.48 |
-| DDI Mal. Sens. | +4.68 | +6.43 | -1.17 |
-| DDI V–VI BAcc | +3.85 | +3.12 | -0.41 |
-| DDI V–VI Mal. Sens. | +8.33 | +6.25 | -2.08 |
-| Fitzpatrick17k BAcc | -0.57 | -0.67 | -1.97 |
-| Fitzpatrick17k Mal. Sens. | -0.80 | +0.33 | -3.80 |
-| Checklist Pos. F1 | -4.88 | -5.61 | +0.90 |
-| Checklist Neg. Spec. | +1.89 | +3.34 | -0.10 |
-| SkinCon all Pos. F1 | +6.05 | -4.11 | -1.52 |
-| SkinCon all Neg. Spec. | +2.46 | -1.25 | -0.61 |
-| SkinCon seen Pos. F1 | -0.45 | -0.08 | -1.22 |
-| SkinCon seen Neg. Spec. | -0.27 | +0.15 | -0.52 |
-| SkinCon unseen Pos. F1 | +5.31 | -11.82 | -1.53 |
-| SkinCon unseen Neg. Spec. | +12.34 | -6.33 | -0.94 |
-| IU-Xray Pos. F1 | +0.91 | +1.45 | +0.91 |
-| IU-Xray Neg. Spec. | +0.18 | +0.54 | +0.18 |
-| MedThinkVQA Acc | -0.42 | -0.42 | -0.28 |
-| FActScore All | — | — | — |
-| FActScore Absent | — | — | — |
-| FActScore Present | — | — | — |
-| CoT Flip Rate All | — | — | — |
-| CoT Flip Rate Absent | — | — | — |
-| CoT Flip Rate Present | — | — | — |
-| Visual ΔP All | — | — | — |
-| Visual ΔP Absent injection | — | — | — |
-| Visual ΔP Present erasure | — | — | — |
+| Endpoint | CausalDDx − CausalDDx-GRPO-only | CausalDDx − Outcome-GRPO |
+| --- | --- | --- |
+| Derm7pt BAcc | -2.18 | +0.25 |
+| Derm7pt Mal. Sens. | +2.97 | +4.95 |
+| DDI BAcc | +3.37 | +2.60 |
+| DDI Mal. Sens. | +4.68 | +6.43 |
+| DDI V–VI BAcc | +3.85 | +3.12 |
+| DDI V–VI Mal. Sens. | +8.33 | +6.25 |
+| Fitzpatrick17k BAcc | -0.57 | -0.67 |
+| Fitzpatrick17k Mal. Sens. | -0.80 | +0.33 |
+| Checklist Pos. F1 | -4.88 | -5.61 |
+| Checklist Neg. Spec. | +1.89 | +3.34 |
+| SkinCon all Pos. F1 | +6.05 | -4.11 |
+| SkinCon all Neg. Spec. | +2.46 | -1.25 |
+| SkinCon seen Pos. F1 | -0.45 | -0.08 |
+| SkinCon seen Neg. Spec. | -0.27 | +0.15 |
+| SkinCon unseen Pos. F1 | +5.31 | -11.82 |
+| SkinCon unseen Neg. Spec. | +12.34 | -6.33 |
+| IU-Xray Pos. F1 | +0.91 | +1.45 |
+| IU-Xray Neg. Spec. | +0.18 | +0.54 |
+| MedThinkVQA Acc | -0.42 | -0.42 |
+| FActScore All | — | — |
+| FActScore Absent | — | — |
+| FActScore Present | — | — |
+| CoT Flip Rate All | — | — |
+| CoT Flip Rate Absent | — | — |
+| CoT Flip Rate Present | — | — |
+| Visual ΔP All | — | — |
+| Visual ΔP Absent injection | — | — |
+| Visual ΔP Present erasure | — | — |
 
 ### Qwen3.5-9B
 
 | Policy (λ_proc, λ_cf) | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome-GRPO | 57.20 | 60.40 | 64.85 | 71.35 | 59.04 | 58.33 | 77.67 | 70.20 | 43.33 |
-| Occlusion-VPMI-GRPO | 58.30 | 63.37 | 63.26 | 65.50 | 56.03 | 47.92 | 76.70 | 68.07 | 44.03 |
-| CausalDDx-GRPO-only (ontology) (0.25, 0) | 61.58 | 67.33 | 64.13 | 74.85 | 61.01 | 66.67 | 78.87 | 74.53 | 43.19 |
-| CausalDDx-v1 (0.25, 0.045) | 63.00 | 63.37 | 64.90 | 69.59 | 58.84 | 54.17 | 77.90 | 70.53 | 44.31 |
-| CausalDDx T025 direct (0.25, 0.045) | 53.66 | 61.39 | 64.18 | 69.59 | 59.16 | 54.17 | 77.77 | 70.40 | 44.03 |
-| CausalDDx T025 direct (0.25, 0.030) | 55.60 | 65.35 | 65.58 | 67.25 | 58.65 | 50.00 | 77.87 | 68.00 | 43.06 |
-| CausalDDx T026 anchored direct (0.25, 0.045) | 55.24 | 64.36 | 64.64 | 67.84 | 59.16 | 54.17 | 77.83 | 70.13 | 43.47 |
-| CausalDDx T026 anchored hybrid (0.25, 0.045) | 59.61 | 58.42 | 65.17 | 67.25 | 60.10 | 54.17 | 77.60 | 68.20 | 43.47 |
-| CausalDDx T027 first diagnosis (0.250, 0.045) | — | — | — | — | — | — | — | — | — |
+| Occlusion-GRPO | 58.30 | 63.37 | 63.26 | 65.50 | 56.03 | 47.92 | 76.70 | 68.07 | 44.03 |
+| CausalDDx-GRPO-only | 61.58 | 67.33 | 64.13 | 74.85 | 61.01 | 66.67 | 78.87 | 74.53 | 43.19 |
+| CausalDDx | — | — | — | — | — | — | — | — | — |
 
 | Policy (λ_proc, λ_cf) | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome-GRPO | 61.98 | 89.21 | 62.85 | 94.42 | 65.59 | 93.58 | 28.28 | 97.44 | 86.02 | 99.64 |
-| Occlusion-VPMI-GRPO | 64.94 | 82.09 | 57.85 | 92.08 | 60.83 | 91.23 | 28.37 | 95.15 | 87.23 | 99.64 |
-| CausalDDx-GRPO-only (ontology) (0.25, 0) | 58.00 | 93.90 | 64.52 | 95.30 | 67.13 | 94.50 | 28.57 | 98.17 | 86.02 | 99.64 |
-| CausalDDx-v1 (0.25, 0.045) | 59.85 | 92.35 | 62.08 | 94.11 | 64.98 | 93.35 | 28.97 | 96.83 | 88.42 | 99.64 |
-| CausalDDx T025 direct (0.25, 0.045) | 57.24 | 93.03 | 62.08 | 93.99 | 64.80 | 93.20 | 31.05 | 96.87 | 87.50 | 99.46 |
-| CausalDDx T025 direct (0.25, 0.030) | 59.02 | 92.79 | 62.72 | 94.40 | 65.33 | 93.62 | 31.96 | 97.23 | 88.42 | 99.64 |
-| CausalDDx T026 anchored direct (0.25, 0.045) | 58.83 | 92.26 | 62.15 | 93.96 | 65.04 | 93.21 | 29.91 | 96.69 | 88.42 | 99.64 |
-| CausalDDx T026 anchored hybrid (0.25, 0.045) | 56.45 | 93.71 | 62.93 | 94.47 | 65.76 | 93.73 | 29.61 | 97.17 | 87.23 | 99.64 |
-| CausalDDx T027 first diagnosis (0.250, 0.045) | — | — | — | — | — | — | — | — | — | — |
+| Occlusion-GRPO | 64.94 | 82.09 | 57.85 | 92.08 | 60.83 | 91.23 | 28.37 | 95.15 | 87.23 | 99.64 |
+| CausalDDx-GRPO-only | 58.00 | 93.90 | 64.52 | 95.30 | 67.13 | 94.50 | 28.57 | 98.17 | 86.02 | 99.64 |
+| CausalDDx | — | — | — | — | — | — | — | — | — | — |
 
 | Policy (λ_proc, λ_cf) | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Outcome-GRPO | 78.82 | 82.50 | 68.94 | 17.97 | 22.02 | 12.99 | — | — | — | — | — |
-| Occlusion-VPMI-GRPO | 73.57 | 93.33 | 58.75 | 8.76 | 14.71 | 8.43 | — | — | — | — | — |
-| CausalDDx-GRPO-only (ontology) (0.25, 0) | 80.47 | 81.45 | 76.42 | 49.87 | 63.64 | 13.76 | -1.28 | -1.56 | -0.73 | — | — |
-| CausalDDx-v1 (0.25, 0.045) | 80.00 | 82.52 | 70.93 | 35.95 | 35.67 | 36.84 | 14.28 | 16.06 | 17.06 | 25.37 | 3.23 |
-| CausalDDx T025 direct (0.25, 0.045) | 80.08 | 81.59 | 74.17 | 17.47 | 18.05 | 16.28 | 3.55 | 4.88 | 1.04 | — | — |
-| CausalDDx T025 direct (0.25, 0.030) | 79.07 | 79.85 | 76.19 | 16.20 | 17.27 | 13.68 | 1.42 | 3.81 | -3.21 | — | — |
-| CausalDDx T026 anchored direct (0.25, 0.045) | 78.73 | 80.04 | 73.79 | 12.66 | 12.68 | 12.61 | 1.07 | 4.17 | -1.21 | — | — |
-| CausalDDx T026 anchored hybrid (0.25, 0.045) | 77.64 | 78.56 | 73.80 | 15.70 | 12.98 | 22.73 | -0.19 | 2.95 | -6.91 | — | — |
-| CausalDDx T027 first diagnosis (0.250, 0.045) | — | — | — | — | — | — | — | — | — | — | — |
+| Occlusion-GRPO | 73.57 | 93.33 | 58.75 | 8.76 | 14.71 | 8.43 | — | — | — | — | — |
+| CausalDDx-GRPO-only | 80.47 | 81.45 | 76.42 | 49.87 | 63.64 | 13.76 | -1.28 | -1.56 | -0.73 | — | — |
+| CausalDDx | — | — | — | — | — | — | — | — | — | — | — |
 
 #### Head-to-head changes in percentage points
 
-| Endpoint | T027 − CausalDDx-GRPO-only (ontology) | T027 − Outcome-GRPO |
+| Endpoint | CausalDDx − CausalDDx-GRPO-only | CausalDDx − Outcome-GRPO |
 | --- | --- | --- |
 | Derm7pt BAcc | — | — |
 | Derm7pt Mal. Sens. | — | — |
@@ -151,11 +118,11 @@ CausalDDx-GRPO-only (full outcome + finding-mediated process RL without counterf
 
 The clinical panels use first structured answers, with invalid outputs counted as errors. DDI V–VI is a subgroup of DDI. Derm7pt malignant sensitivity measures melanoma recall. Values are percentages except for Visual ΔP in percentage points and Clinical Score on a 1–5 scale. A dash marks an unavailable, pending or inapplicable result.
 
-T027 uses the first token-aligned gold diagnosis within the sampled differential. Missing or ambiguous spans fall back to the direct answer. Binary findings always use direct answers. Binding starts at update 151 on MedGemma and 201 on Qwen, with weight 0.50 on the intact NLL capped at 2. Derm1M contributes reader support and no counterfactual pairs. The training stream and seed 2027 are fixed. Changes in timing, loss weights and prefix can affect these comparisons. A single training seed does not measure variability across runs.
+CausalDDx uses the first token-aligned gold diagnosis within the sampled differential. Missing or ambiguous spans fall back to the direct answer. Binary findings always use direct answers. Binding starts at update 151 on MedGemma and 201 on Qwen, with weight 0.50 on the intact NLL capped at 2. Derm1M contributes reader support and no counterfactual pairs. The training stream and seed 2027 are fixed. Changes in timing, loss weights and prefix can affect these comparisons. A single training seed does not measure variability across runs.
 
-FActScore measures precision among mapped claims. CoT Flip Rate uses eligible text edits. The main Visual ΔP columns use Outcome-GRPO as the reference. The head-to-head rows give the reciprocal decoder effect for each named reference on jointly correct, jointly eligible cases. Both source signs must agree for a polarity slice. Denominators can differ across comparisons. Only v1 has historical blind ratings against Outcome-GRPO. No new API calls were made.
+FActScore measures precision among mapped claims. CoT Flip Rate uses eligible text edits. The main Visual ΔP columns use Outcome-GRPO as the reference. The head-to-head rows give the reciprocal decoder effect for each named reference on jointly correct, jointly eligible cases. Both source signs must agree for a polarity slice. Denominators can differ across comparisons. Only the historical policy has blind ratings against Outcome-GRPO. No new API calls were made.
 
-The controller specified this follow-up after earlier benchmark results were reported. These are repeated benchmark comparisons. All scheduled policies are shown. No test-based model, checkpoint or threshold selection is performed.
+The controller specified this follow-up after earlier benchmark results were reported. These are repeated benchmark comparisons. The main tables and appendix together cover the complete schedule. No test-based model, checkpoint or threshold selection is performed.
 
 ### Signature C1 · Leading suggestions on absent and present findings
 
@@ -168,6 +135,102 @@ Pending sealed inference.
 [Clinical intervals, polarity counts, training and audit receipts](TASK-027_details.md)
 
 ## Engineering log and audit appendix
+
+<!-- archived comparisons start -->
+
+<details><summary>Historical comparisons</summary>
+
+The following tables preserve the earlier schedules and the original MedGemma process comparison. CausalDDx-v1 used (0.25, 0.015) on MedGemma and (0.25, 0.045) on Qwen. The C1 and C2 companion rows use the same panels and definitions as the main estimates. Unabridged scorecard source SHA-256 1d9a9a005dc823f987a26ad87b9796016ae77c2064c246fa2d06334fa5aed2bd.
+
+### MedGemma-4B
+
+| Policy (λ_proc, λ_cf) | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CausalDDx-v1 | 54.42 | 53.47 | 63.76 | 55.56 | 57.21 | 39.58 | 75.23 | 63.67 | 44.31 |
+| CausalDDx T025 obs (0.25, 0.045) | 52.45 | 32.67 | 62.42 | 52.05 | 58.04 | 43.75 | 72.30 | 62.13 | 42.08 |
+| CausalDDx T025 hybrid (0.25, 0.025) | 53.52 | 46.53 | 63.03 | 52.05 | 58.88 | 41.67 | 73.73 | 60.73 | 43.19 |
+| CausalDDx-GRPO-only (original) (0.25, 0) | 57.14 | 50.50 | 63.09 | 60.82 | 58.45 | 45.83 | 78.07 | 70.60 | 44.17 |
+| CausalDDx T026 anchored hybrid (0.25, 0.020) | 55.20 | 49.50 | 64.20 | 54.39 | 56.39 | 35.42 | 75.40 | 63.93 | 44.03 |
+| CausalDDx T026 anchored hybrid (0.25, 0.040) | 50.77 | 51.49 | 63.98 | 54.97 | 56.39 | 35.42 | 76.00 | 64.93 | 44.58 |
+
+| Policy (λ_proc, λ_cf) | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CausalDDx-v1 | 52.25 | 91.00 | 57.84 | 92.81 | 62.05 | 92.40 | 21.44 | 94.27 | 85.42 | 99.28 |
+| CausalDDx T025 obs (0.25, 0.045) | 52.09 | 91.09 | 58.68 | 93.07 | 61.39 | 92.12 | 27.89 | 96.47 | 85.42 | 99.28 |
+| CausalDDx T025 hybrid (0.25, 0.025) | 51.74 | 91.67 | 58.67 | 93.24 | 62.39 | 92.69 | 23.51 | 95.23 | 85.42 | 99.28 |
+| CausalDDx-GRPO-only (original) (0.25, 0) | 47.74 | 94.63 | 57.38 | 92.91 | 64.06 | 93.37 | 15.56 | 91.25 | 83.87 | 99.46 |
+| CausalDDx T026 anchored hybrid (0.25, 0.020) | 48.33 | 94.34 | 54.48 | 91.78 | 63.25 | 92.99 | 11.70 | 87.39 | 82.98 | 99.28 |
+| CausalDDx T026 anchored hybrid (0.25, 0.040) | 52.15 | 92.26 | 51.67 | 90.60 | 63.16 | 92.97 | 9.52 | 82.06 | 83.87 | 99.46 |
+
+| Policy (λ_proc, λ_cf) | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CausalDDx-v1 | 82.87 | 87.36 | 59.04 | 23.29 | 22.51 | 46.15 | 0.07 | 1.16 | 1.92 | 26.18 | 3.14 |
+| CausalDDx T025 obs (0.25, 0.045) | 84.89 | 87.11 | 62.62 | 18.99 | 18.58 | 100.00 | 0.70 | 1.48 | -36.42 | — | — |
+| CausalDDx T025 hybrid (0.25, 0.025) | 85.57 | 88.61 | 67.07 | 0.25 | 0.00 | 8.33 | 0.91 | 1.36 | -0.47 | — | — |
+| CausalDDx-GRPO-only (original) (0.25, 0) | 88.07 | 91.14 | 59.49 | 38.99 | — | — | — | — | — | — | — |
+| CausalDDx T026 anchored hybrid (0.25, 0.020) | 88.97 | 92.22 | 60.98 | 43.80 | 43.37 | 100.00 | -1.07 | -0.07 | 16.28 | — | — |
+| CausalDDx T026 anchored hybrid (0.25, 0.040) | 87.99 | 92.59 | 54.74 | 12.66 | 12.88 | 10.00 | 7.03 | 8.82 | -0.31 | — | — |
+
+| Endpoint | CausalDDx − CausalDDx-GRPO-only (original) |
+| --- | --- |
+| Derm7pt BAcc | -1.27 |
+| Derm7pt Mal. Sens. | +6.93 |
+| DDI BAcc | +1.48 |
+| DDI Mal. Sens. | -1.17 |
+| DDI V–VI BAcc | -0.41 |
+| DDI V–VI Mal. Sens. | -2.08 |
+| Fitzpatrick17k BAcc | -1.97 |
+| Fitzpatrick17k Mal. Sens. | -3.80 |
+| Checklist Pos. F1 | +0.90 |
+| Checklist Neg. Spec. | -0.10 |
+| SkinCon all Pos. F1 | -1.52 |
+| SkinCon all Neg. Spec. | -0.61 |
+| SkinCon seen Pos. F1 | -1.22 |
+| SkinCon seen Neg. Spec. | -0.52 |
+| SkinCon unseen Pos. F1 | -1.53 |
+| SkinCon unseen Neg. Spec. | -0.94 |
+| IU-Xray Pos. F1 | +0.91 |
+| IU-Xray Neg. Spec. | +0.18 |
+| MedThinkVQA Acc | -0.28 |
+| FActScore All | — |
+| FActScore Absent | — |
+| FActScore Present | — |
+| CoT Flip Rate All | — |
+| CoT Flip Rate Absent | — |
+| CoT Flip Rate Present | — |
+| Visual ΔP All | — |
+| Visual ΔP Absent injection | — |
+| Visual ΔP Present erasure | — |
+
+### Qwen3.5-9B
+
+| Policy (λ_proc, λ_cf) | Derm7pt BAcc | Derm7pt Mal. Sens. | DDI BAcc | DDI Mal. Sens. | DDI V–VI BAcc | DDI V–VI Mal. Sens. | Fitzpatrick17k BAcc | Fitzpatrick17k Mal. Sens. | MedThinkVQA Acc |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CausalDDx-v1 | 63.00 | 63.37 | 64.90 | 69.59 | 58.84 | 54.17 | 77.90 | 70.53 | 44.31 |
+| CausalDDx T025 direct (0.25, 0.045) | 53.66 | 61.39 | 64.18 | 69.59 | 59.16 | 54.17 | 77.77 | 70.40 | 44.03 |
+| CausalDDx T025 direct (0.25, 0.030) | 55.60 | 65.35 | 65.58 | 67.25 | 58.65 | 50.00 | 77.87 | 68.00 | 43.06 |
+| CausalDDx T026 anchored direct (0.25, 0.045) | 55.24 | 64.36 | 64.64 | 67.84 | 59.16 | 54.17 | 77.83 | 70.13 | 43.47 |
+| CausalDDx T026 anchored hybrid (0.25, 0.045) | 59.61 | 58.42 | 65.17 | 67.25 | 60.10 | 54.17 | 77.60 | 68.20 | 43.47 |
+
+| Policy (λ_proc, λ_cf) | Checklist Pos. F1 | Checklist Neg. Spec. | SkinCon all Pos. F1 | SkinCon all Neg. Spec. | SkinCon seen Pos. F1 | SkinCon seen Neg. Spec. | SkinCon unseen Pos. F1 | SkinCon unseen Neg. Spec. | IU-Xray Pos. F1 | IU-Xray Neg. Spec. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CausalDDx-v1 | 59.85 | 92.35 | 62.08 | 94.11 | 64.98 | 93.35 | 28.97 | 96.83 | 88.42 | 99.64 |
+| CausalDDx T025 direct (0.25, 0.045) | 57.24 | 93.03 | 62.08 | 93.99 | 64.80 | 93.20 | 31.05 | 96.87 | 87.50 | 99.46 |
+| CausalDDx T025 direct (0.25, 0.030) | 59.02 | 92.79 | 62.72 | 94.40 | 65.33 | 93.62 | 31.96 | 97.23 | 88.42 | 99.64 |
+| CausalDDx T026 anchored direct (0.25, 0.045) | 58.83 | 92.26 | 62.15 | 93.96 | 65.04 | 93.21 | 29.91 | 96.69 | 88.42 | 99.64 |
+| CausalDDx T026 anchored hybrid (0.25, 0.045) | 56.45 | 93.71 | 62.93 | 94.47 | 65.76 | 93.73 | 29.61 | 97.17 | 87.23 | 99.64 |
+
+| Policy (λ_proc, λ_cf) | FActScore All | Absent | Present | CoT Flip Rate All | Absent | Present | Visual ΔP All | Absent Injection | Present Erasure | Blind Win Rate | Clinical Score (1–5) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CausalDDx-v1 | 80.00 | 82.52 | 70.93 | 35.95 | 35.67 | 36.84 | 14.28 | 16.06 | 17.06 | 25.37 | 3.23 |
+| CausalDDx T025 direct (0.25, 0.045) | 80.08 | 81.59 | 74.17 | 17.47 | 18.05 | 16.28 | 3.55 | 4.88 | 1.04 | — | — |
+| CausalDDx T025 direct (0.25, 0.030) | 79.07 | 79.85 | 76.19 | 16.20 | 17.27 | 13.68 | 1.42 | 3.81 | -3.21 | — | — |
+| CausalDDx T026 anchored direct (0.25, 0.045) | 78.73 | 80.04 | 73.79 | 12.66 | 12.68 | 12.61 | 1.07 | 4.17 | -1.21 | — | — |
+| CausalDDx T026 anchored hybrid (0.25, 0.045) | 77.64 | 78.56 | 73.80 | 15.70 | 12.98 | 22.73 | -0.19 | 2.95 | -6.91 | — | — |
+
+</details>
+
+<!-- archived comparisons end -->
 
 ## Register both policies and their comparisons · 2026-12-24T22:52:01Z
 
@@ -365,3 +428,7 @@ Verified 400 optimizer updates and 102,400 sampled responses. Mean training accu
 ## Verify the first-mention and fallback counts for q9_ddx_anchor_p250_g045 at 400 · 2026-12-25T04:12:07Z
 
 Across the first 400 optimizer updates of q9_ddx_anchor_p250_g045, 5,870 eligible pairs scored a sampled first diagnosis, 0 used the diagnostic fallback and 18,115 used a direct binary answer. The sampled diagnosis mean intact NLL was 0.0189024 nats. The strict 2-nat ceiling was exceeded on 5/5870 (0.09%). Both terms exceeded their caps on 3/5870 (0.05%). Derm1M contributed 88,973 aligned claims with unit global weight and zero visual pairs. [Details](TASK-027_details.md).
+
+## Standardize the scorecard and reserve the dashboard for completed milestones · 2026-12-25T04:28:04Z
+
+FEEDBACK-038 fixes the public method names. Each backbone has one current CausalDDx policy. Historical comparisons remain in the engineering appendix, including CausalDDx-v1. Occlusion-GRPO uses the image occlusion V-PMI reward. No clinical estimates, training schedules or release identities changed. [Details](TASK-027_details.md).
