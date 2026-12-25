@@ -2372,3 +2372,343 @@ The independent replay checked 87 point estimates using scikit-learn 1.6.1. It s
 | MedThinkVQA | c58f059f8d6f49c9868eebe07373cf5e5e6b321e0a5aa50e830363061a4755a4 | 5c5a82bdb8dbd1e60236cbde9063de114c73ebabe1a1b270139506de2cfb0da2 | 8cc3dbc9f1cd1e8d6ad831a7ea4ad9d079a366ba896c1e07f5b9638b4b5f46f9 | ab34fd900b411b5ee25f6472b0b45453a589645a65b2e4532e10fa2550f254c4 |
 | DDI | 092069a7bb16a23435b924ccd4e7ae33f14ef0b2c86da3374a09e99a40d88948 | 40311ece12c16545e6a5eb17f35719557db0b43fd515578125b687d1d1394426 | 55b28eeef6b1b70899e3abe780918c5bacb6d5a58863ced0566ffcdec852cac5 | 2c54cb02b1c7079462d663e3731a126a355752c2234c101d5663061ffa298aa9 |
 | Fitzpatrick17k | 0b08c724f5835dd310d5e5c6aed42dc83f55335812d9046d4b6f71cf290c2bba | 1d90a406a8768ff363dee508b50cdfff1cbc8a880010f94dfafba26c6614403f | d7ee108799c7309f90251658a0495206c9fe4b6b76435f0361f3ecd052b5876c | 8f611e37db15eb739ae11766b7e04a2e1e495d3e07eb386f35a69ccf304f582c |
+
+## Verify paired development differences across fixed policies · 2026-12-25T05:32:19Z
+
+The 12 fixed step-600 policies share the same 573 screened development cases. We verified 192 point estimates and 384 paired differences in two implementations. The analysis uses development responses only. It does not rank policies, change parameters or add clinical leaderboard rows.
+
+Occlusion-GRPO uses the image occlusion V-PMI reward. CausalDDx-GRPO-only includes outcome and finding-mediated process RL without counterfactual visual binding. Values are percentages. Differences are left minus right in percentage points with marginal 95% percentile intervals. Each of 10,000 draws uses the same case indices across policies. A lesion and its seven criteria travel together. Invalid answers remain in the original denominator. The exposure is the entire training configuration. Curriculum, strength and sometimes process weight change together, so a difference cannot be attributed to a single component.
+
+For diagnosis, gains count cases correct only on the left and losses count cases correct only on the right. The second pair of counts restricts the denominator to melanoma. These counts distinguish offsetting errors from identical decisions. Small class counts and the use of this fold for earlier development work limit generalization. The distinct-view panels check sensitivity to repeated files. SkinCon contains seen findings only.
+
+### Derm7pt diagnosis
+
+181 cases and 181 questions. Reference counts are basal cell carcinoma 7, melanoma 56, nevus 88, other 22, seborrheic keratosis 8.
+
+| Backbone | Policy | Acc | BAcc | Macro-F1 | Mal. Sens. | Invalid |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Outcome-GRPO | 67.96 [61.88, 74.03] | 60.58 [54.12, 67.92] | 54.85 [47.45, 63.29] | 51.79 [39.29, 64.29] | 0 |
+| MedGemma-4B | Occlusion-GRPO | 67.40 [61.33, 73.48] | 57.24 [52.08, 62.27] | 51.73 [45.96, 57.76] | 58.93 [46.43, 71.43] | 2 |
+| MedGemma-4B | CausalDDx-GRPO-only | 70.72 [64.64, 76.80] | 61.92 [53.08, 70.36] | 58.20 [49.83, 67.37] | 62.50 [50.00, 75.00] | 0 |
+| MedGemma-4B | Historical · Hybrid 0.020 | 63.54 [57.46, 70.17] | 56.59 [50.16, 63.96] | 51.63 [44.25, 59.88] | 50.00 [37.50, 62.50] | 1 |
+| MedGemma-4B | Historical · Hybrid 0.040 | 65.19 [58.56, 71.27] | 58.21 [51.72, 65.71] | 51.33 [43.08, 60.63] | 53.57 [41.07, 66.07] | 2 |
+| MedGemma-4B | CausalDDx | 70.17 [64.09, 76.24] | 56.01 [46.14, 66.07] | 56.54 [46.49, 66.30] | 66.07 [53.57, 78.57] | 1 |
+| Qwen3.5-9B | Outcome-GRPO | 70.72 [64.64, 76.80] | 61.30 [51.40, 71.33] | 57.64 [47.33, 67.20] | 57.14 [44.64, 69.64] | 0 |
+| Qwen3.5-9B | Occlusion-GRPO | 70.72 [64.64, 76.80] | 59.29 [49.80, 68.86] | 55.58 [45.94, 65.40] | 60.71 [48.21, 73.21] | 0 |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 66.85 [60.22, 72.93] | 56.79 [47.89, 65.29] | 51.85 [42.71, 61.38] | 60.71 [48.21, 73.21] | 0 |
+| Qwen3.5-9B | Historical · Direct 0.045 | 72.38 [66.85, 77.90] | 62.53 [52.69, 72.47] | 60.21 [49.32, 69.99] | 55.36 [42.86, 67.86] | 0 |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | 71.82 [65.75, 77.35] | 60.71 [51.04, 70.39] | 58.77 [48.14, 68.82] | 55.36 [42.86, 67.86] | 0 |
+| Qwen3.5-9B | CausalDDx | 72.38 [66.30, 78.45] | 62.08 [51.17, 72.95] | 62.41 [51.12, 72.55] | 57.14 [44.64, 69.64] | 0 |
+
+| Backbone | Left | Right | Acc | BAcc | Macro-F1 | Mal. Sens. |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Historical · Hybrid 0.020 | Outcome-GRPO | -4.42 [-8.84, -0.55] | -3.99 [-8.47, +0.16] | -3.21 [-8.07, +1.78] | -1.79 [-10.71, +5.36] |
+| MedGemma-4B | Historical · Hybrid 0.020 | Occlusion-GRPO | -3.87 [-8.29, +0.55] | -0.65 [-6.01, +5.84] | -0.09 [-6.02, +6.91] | -8.93 [-17.86, +0.00] |
+| MedGemma-4B | Historical · Hybrid 0.020 | CausalDDx-GRPO-only | -7.18 [-12.15, -2.76] | -5.32 [-11.49, +2.08] | -6.57 [-11.88, -0.87] | -12.50 [-21.43, -5.31] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Outcome-GRPO | -2.76 [-7.18, +1.66] | -2.37 [-6.49, +1.62] | -3.52 [-8.29, +0.94] | +1.79 [-5.36, +8.93] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Occlusion-GRPO | -2.21 [-7.18, +2.76] | +0.97 [-4.84, +7.86] | -0.40 [-8.36, +8.06] | -5.36 [-16.07, +5.36] |
+| MedGemma-4B | Historical · Hybrid 0.040 | CausalDDx-GRPO-only | -5.52 [-9.94, -1.10] | -3.70 [-9.64, +3.80] | -6.87 [-12.37, -1.02] | -8.93 [-17.86, -1.79] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Historical · Hybrid 0.020 | +1.66 [-3.31, +6.63] | +1.62 [-2.70, +6.30] | -0.31 [-5.86, +5.17] | +3.57 [-5.36, +12.50] |
+| MedGemma-4B | CausalDDx | Outcome-GRPO | +2.21 [-2.21, +6.63] | -4.58 [-13.02, +3.83] | +1.69 [-6.67, +8.79] | +14.29 [+5.36, +25.00] |
+| MedGemma-4B | CausalDDx | Occlusion-GRPO | +2.76 [-1.10, +7.18] | -1.23 [-10.62, +8.25] | +4.81 [-4.71, +13.63] | +7.14 [+1.79, +14.29] |
+| MedGemma-4B | CausalDDx | CausalDDx-GRPO-only | -0.55 [-3.87, +2.76] | -5.91 [-13.44, +0.58] | -1.66 [-8.48, +3.54] | +3.57 [+0.00, +8.93] |
+| MedGemma-4B | CausalDDx | Historical · Hybrid 0.020 | +6.63 [+2.21, +11.60] | -0.58 [-9.16, +7.66] | +4.91 [-3.40, +11.66] | +16.07 [+7.14, +26.79] |
+| MedGemma-4B | CausalDDx | Historical · Hybrid 0.040 | +4.97 [+0.55, +9.39] | -2.21 [-10.59, +5.84] | +5.21 [-2.99, +12.19] | +12.50 [+5.36, +21.43] |
+| Qwen3.5-9B | Historical · Direct 0.045 | Outcome-GRPO | +1.66 [-1.10, +4.42] | +1.23 [-0.62, +3.60] | +2.57 [-0.15, +5.50] | -1.79 [-5.36, +0.00] |
+| Qwen3.5-9B | Historical · Direct 0.045 | Occlusion-GRPO | +1.66 [-1.66, +4.97] | +3.25 [-0.97, +9.19] | +4.62 [-0.99, +11.08] | -5.36 [-12.50, +0.00] |
+| Qwen3.5-9B | Historical · Direct 0.045 | CausalDDx-GRPO-only | +5.52 [+1.10, +9.94] | +5.75 [-0.19, +12.82] | +8.36 [+0.97, +16.21] | -5.36 [-12.50, +0.00] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Outcome-GRPO | +1.10 [-1.66, +3.87] | -0.58 [-6.59, +3.96] | +1.12 [-5.89, +6.49] | -1.79 [-5.36, +0.00] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Occlusion-GRPO | +1.10 [-2.21, +4.42] | +1.43 [-1.20, +4.51] | +3.18 [-1.22, +7.60] | -5.36 [-12.50, +0.00] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | CausalDDx-GRPO-only | +4.97 [+1.10, +9.39] | +3.93 [-0.81, +10.19] | +6.92 [+0.71, +14.70] | -5.36 [-12.50, +0.00] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Historical · Direct 0.045 | -0.55 [-2.76, +1.66] | -1.82 [-7.50, +2.05] | -1.44 [-8.21, +3.54] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | CausalDDx | Outcome-GRPO | +1.66 [-2.21, +5.52] | +0.78 [-6.17, +6.27] | +4.77 [-1.37, +10.58] | +0.00 [-5.36, +5.36] |
+| Qwen3.5-9B | CausalDDx | Occlusion-GRPO | +1.66 [-2.21, +5.52] | +2.79 [-5.19, +10.55] | +6.83 [-0.73, +14.59] | -3.57 [-8.93, +0.00] |
+| Qwen3.5-9B | CausalDDx | CausalDDx-GRPO-only | +5.52 [+1.10, +9.94] | +5.29 [-3.51, +14.09] | +10.57 [+1.49, +20.01] | -3.57 [-10.71, +3.57] |
+| Qwen3.5-9B | CausalDDx | Historical · Direct 0.045 | +0.00 [-2.76, +2.76] | -0.45 [-7.08, +4.77] | +2.21 [-3.37, +7.62] | +1.79 [+0.00, +5.36] |
+| Qwen3.5-9B | CausalDDx | Historical · Hybrid 0.045 | +0.55 [-2.21, +3.31] | +1.36 [-6.07, +8.77] | +3.65 [-3.03, +11.60] | +1.79 [+0.00, +5.36] |
+
+| Backbone | Left | Right | All gains | All losses | Melanoma gains | Melanoma losses |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Historical · Hybrid 0.020 | Outcome-GRPO | 4 | 12 | 2 | 3 |
+| MedGemma-4B | Historical · Hybrid 0.020 | Occlusion-GRPO | 5 | 12 | 1 | 6 |
+| MedGemma-4B | Historical · Hybrid 0.020 | CausalDDx-GRPO-only | 4 | 17 | 0 | 7 |
+| MedGemma-4B | Historical · Hybrid 0.040 | Outcome-GRPO | 6 | 11 | 3 | 2 |
+| MedGemma-4B | Historical · Hybrid 0.040 | Occlusion-GRPO | 9 | 13 | 3 | 6 |
+| MedGemma-4B | Historical · Hybrid 0.040 | CausalDDx-GRPO-only | 4 | 14 | 0 | 5 |
+| MedGemma-4B | Historical · Hybrid 0.040 | Historical · Hybrid 0.020 | 12 | 9 | 4 | 2 |
+| MedGemma-4B | CausalDDx | Outcome-GRPO | 12 | 8 | 8 | 0 |
+| MedGemma-4B | CausalDDx | Occlusion-GRPO | 11 | 6 | 4 | 0 |
+| MedGemma-4B | CausalDDx | CausalDDx-GRPO-only | 4 | 5 | 2 | 0 |
+| MedGemma-4B | CausalDDx | Historical · Hybrid 0.020 | 17 | 5 | 9 | 0 |
+| MedGemma-4B | CausalDDx | Historical · Hybrid 0.040 | 14 | 5 | 7 | 0 |
+| Qwen3.5-9B | Historical · Direct 0.045 | Outcome-GRPO | 5 | 2 | 0 | 1 |
+| Qwen3.5-9B | Historical · Direct 0.045 | Occlusion-GRPO | 7 | 4 | 0 | 3 |
+| Qwen3.5-9B | Historical · Direct 0.045 | CausalDDx-GRPO-only | 14 | 4 | 0 | 3 |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Outcome-GRPO | 5 | 3 | 0 | 1 |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Occlusion-GRPO | 6 | 4 | 0 | 3 |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | CausalDDx-GRPO-only | 13 | 4 | 0 | 3 |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Historical · Direct 0.045 | 2 | 3 | 0 | 0 |
+| Qwen3.5-9B | CausalDDx | Outcome-GRPO | 8 | 5 | 1 | 1 |
+| Qwen3.5-9B | CausalDDx | Occlusion-GRPO | 9 | 6 | 0 | 2 |
+| Qwen3.5-9B | CausalDDx | CausalDDx-GRPO-only | 15 | 5 | 1 | 3 |
+| Qwen3.5-9B | CausalDDx | Historical · Direct 0.045 | 4 | 4 | 1 | 0 |
+| Qwen3.5-9B | CausalDDx | Historical · Hybrid 0.045 | 4 | 3 | 1 | 0 |
+
+### Derm7pt checklist
+
+181 cases and 1,267 questions. Reference counts are absent 929, present 338.
+
+| Backbone | Policy | Pos. F1 | Neg. Spec. | Invalid |
+| --- | --- | ---: | ---: | ---: |
+| MedGemma-4B | Outcome-GRPO | 52.56 [47.35, 57.40] | 88.37 [85.62, 90.93] | 0 |
+| MedGemma-4B | Occlusion-GRPO | 43.82 [37.80, 49.44] | 88.81 [85.98, 91.38] | 29 |
+| MedGemma-4B | CausalDDx-GRPO-only | 50.77 [45.05, 56.15] | 89.56 [86.88, 92.00] | 0 |
+| MedGemma-4B | Historical · Hybrid 0.020 | 45.95 [40.00, 51.39] | 92.36 [90.05, 94.38] | 0 |
+| MedGemma-4B | Historical · Hybrid 0.040 | 49.29 [43.71, 54.48] | 90.64 [88.13, 92.89] | 0 |
+| MedGemma-4B | CausalDDx | 44.24 [38.40, 49.57] | 91.28 [88.75, 93.57] | 0 |
+| Qwen3.5-9B | Outcome-GRPO | 64.15 [59.74, 68.39] | 88.05 [85.64, 90.33] | 0 |
+| Qwen3.5-9B | Occlusion-GRPO | 66.49 [62.62, 70.26] | 81.70 [78.64, 84.66] | 0 |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 58.64 [53.36, 63.60] | 92.79 [90.80, 94.66] | 0 |
+| Qwen3.5-9B | Historical · Direct 0.045 | 59.56 [54.31, 64.51] | 91.71 [89.66, 93.65] | 0 |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | 57.71 [51.89, 63.05] | 93.65 [91.76, 95.41] | 0 |
+| Qwen3.5-9B | CausalDDx | 62.06 [57.19, 66.56] | 90.20 [88.12, 92.19] | 0 |
+
+| Backbone | Left | Right | Pos. F1 | Neg. Spec. |
+| --- | --- | --- | ---: | ---: |
+| MedGemma-4B | Historical · Hybrid 0.020 | Outcome-GRPO | -6.61 [-10.85, -2.75] | +3.98 [+2.31, +5.73] |
+| MedGemma-4B | Historical · Hybrid 0.020 | Occlusion-GRPO | +2.13 [-1.44, +5.36] | +3.55 [+2.05, +5.17] |
+| MedGemma-4B | Historical · Hybrid 0.020 | CausalDDx-GRPO-only | -4.82 [-8.95, -0.91] | +2.80 [+1.30, +4.29] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Outcome-GRPO | -3.27 [-7.37, +0.69] | +2.26 [+0.83, +3.74] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Occlusion-GRPO | +5.47 [+1.48, +9.27] | +1.83 [+0.33, +3.51] |
+| MedGemma-4B | Historical · Hybrid 0.040 | CausalDDx-GRPO-only | -1.48 [-5.55, +2.55] | +1.08 [-0.33, +2.60] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Historical · Hybrid 0.020 | +3.34 [+0.38, +6.56] | -1.72 [-3.02, -0.42] |
+| MedGemma-4B | CausalDDx | Outcome-GRPO | -8.32 [-12.33, -4.69] | +2.91 [+1.69, +4.15] |
+| MedGemma-4B | CausalDDx | Occlusion-GRPO | +0.42 [-3.68, +4.31] | +2.48 [+1.09, +3.96] |
+| MedGemma-4B | CausalDDx | CausalDDx-GRPO-only | -6.53 [-10.56, -2.58] | +1.72 [+0.53, +2.94] |
+| MedGemma-4B | CausalDDx | Historical · Hybrid 0.020 | -1.71 [-4.90, +1.47] | -1.08 [-2.25, +0.00] |
+| MedGemma-4B | CausalDDx | Historical · Hybrid 0.040 | -5.05 [-8.09, -2.30] | +0.65 [-0.34, +1.63] |
+| Qwen3.5-9B | Historical · Direct 0.045 | Outcome-GRPO | -4.59 [-8.26, -1.30] | +3.66 [+2.26, +5.22] |
+| Qwen3.5-9B | Historical · Direct 0.045 | Occlusion-GRPO | -6.93 [-11.21, -2.84] | +10.01 [+7.84, +12.31] |
+| Qwen3.5-9B | Historical · Direct 0.045 | CausalDDx-GRPO-only | +0.92 [-1.56, +3.47] | -1.08 [-1.91, -0.32] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Outcome-GRPO | -6.44 [-10.52, -2.69] | +5.60 [+4.04, +7.30] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Occlusion-GRPO | -8.79 [-13.58, -4.18] | +11.95 [+9.65, +14.36] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | CausalDDx-GRPO-only | -0.93 [-3.88, +1.86] | +0.86 [+0.00, +1.72] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Historical · Direct 0.045 | -1.85 [-4.29, +0.39] | +1.94 [+1.07, +2.89] |
+| Qwen3.5-9B | CausalDDx | Outcome-GRPO | -2.09 [-5.13, +0.58] | +2.15 [+1.08, +3.29] |
+| Qwen3.5-9B | CausalDDx | Occlusion-GRPO | -4.43 [-8.09, -0.94] | +8.50 [+6.63, +10.47] |
+| Qwen3.5-9B | CausalDDx | CausalDDx-GRPO-only | +3.42 [+0.98, +5.88] | -2.58 [-3.65, -1.61] |
+| Qwen3.5-9B | CausalDDx | Historical · Direct 0.045 | +2.50 [+0.50, +4.67] | -1.51 [-2.40, -0.73] |
+| Qwen3.5-9B | CausalDDx | Historical · Hybrid 0.045 | +4.35 [+1.44, +7.48] | -3.44 [-4.64, -2.36] |
+
+### SkinCon seen findings
+
+301 cases and 301 questions. Reference counts are absent 163, present 138.
+
+| Backbone | Policy | Pos. F1 | Neg. Spec. | Invalid |
+| --- | --- | ---: | ---: | ---: |
+| MedGemma-4B | Outcome-GRPO | 87.36 [83.33, 91.24] | 88.96 [84.05, 93.25] | 0 |
+| MedGemma-4B | Occlusion-GRPO | 86.23 [81.92, 90.21] | 88.34 [83.44, 93.25] | 1 |
+| MedGemma-4B | CausalDDx-GRPO-only | 88.00 [83.94, 91.81] | 90.18 [85.28, 94.48] | 0 |
+| MedGemma-4B | Historical · Hybrid 0.020 | 86.64 [82.40, 90.53] | 88.34 [83.44, 93.25] | 0 |
+| MedGemma-4B | Historical · Hybrid 0.040 | 87.68 [83.58, 91.49] | 89.57 [84.66, 93.87] | 0 |
+| MedGemma-4B | CausalDDx | 86.64 [82.44, 90.58] | 88.34 [83.44, 93.25] | 0 |
+| Qwen3.5-9B | Outcome-GRPO | 88.57 [84.67, 92.20] | 88.96 [84.05, 93.25] | 0 |
+| Qwen3.5-9B | Occlusion-GRPO | 88.50 [84.81, 91.99] | 86.50 [80.98, 91.41] | 0 |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 89.05 [85.19, 92.70] | 91.41 [87.12, 95.71] | 0 |
+| Qwen3.5-9B | Historical · Direct 0.045 | 88.89 [85.03, 92.42] | 89.57 [84.66, 93.87] | 0 |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | 89.21 [85.41, 92.75] | 90.18 [85.28, 94.48] | 0 |
+| Qwen3.5-9B | CausalDDx | 89.68 [86.02, 93.14] | 89.57 [84.66, 93.87] | 0 |
+
+| Backbone | Left | Right | Pos. F1 | Neg. Spec. |
+| --- | --- | --- | ---: | ---: |
+| MedGemma-4B | Historical · Hybrid 0.020 | Outcome-GRPO | -0.72 [-2.38, +0.80] | -0.61 [-1.84, +0.00] |
+| MedGemma-4B | Historical · Hybrid 0.020 | Occlusion-GRPO | +0.41 [-0.96, +1.93] | +0.00 [-2.45, +2.45] |
+| MedGemma-4B | Historical · Hybrid 0.020 | CausalDDx-GRPO-only | -1.36 [-2.84, -0.31] | -1.84 [-4.29, +0.00] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Outcome-GRPO | +0.32 [-0.91, +1.65] | +0.61 [+0.00, +1.84] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Occlusion-GRPO | +1.45 [-0.32, +3.39] | +1.23 [-1.84, +4.29] |
+| MedGemma-4B | Historical · Hybrid 0.040 | CausalDDx-GRPO-only | -0.32 [-1.38, +0.65] | -0.61 [-2.47, +1.23] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Historical · Hybrid 0.020 | +1.04 [+0.00, +2.35] | +1.23 [+0.00, +3.07] |
+| MedGemma-4B | CausalDDx | Outcome-GRPO | -0.72 [-2.36, +0.81] | -0.61 [-1.84, +0.00] |
+| MedGemma-4B | CausalDDx | Occlusion-GRPO | +0.41 [-0.97, +1.93] | +0.00 [-2.45, +2.45] |
+| MedGemma-4B | CausalDDx | CausalDDx-GRPO-only | -1.36 [-3.22, +0.28] | -1.84 [-4.29, +0.00] |
+| MedGemma-4B | CausalDDx | Historical · Hybrid 0.020 | +0.00 [-1.23, +1.22] | +0.00 [+0.00, +0.00] |
+| MedGemma-4B | CausalDDx | Historical · Hybrid 0.040 | -1.04 [-2.77, +0.50] | -1.23 [-3.07, +0.00] |
+| Qwen3.5-9B | Historical · Direct 0.045 | Outcome-GRPO | +0.32 [-1.58, +2.21] | +0.61 [-1.23, +2.45] |
+| Qwen3.5-9B | Historical · Direct 0.045 | Occlusion-GRPO | +0.39 [-1.81, +2.54] | +3.07 [+0.61, +6.13] |
+| Qwen3.5-9B | Historical · Direct 0.045 | CausalDDx-GRPO-only | -0.16 [-2.48, +2.20] | -1.84 [-4.91, +0.61] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Outcome-GRPO | +0.64 [-1.34, +2.68] | +1.23 [-1.23, +3.68] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Occlusion-GRPO | +0.71 [-1.53, +2.95] | +3.68 [+1.23, +6.75] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | CausalDDx-GRPO-only | +0.16 [-2.13, +2.45] | -1.23 [-3.68, +1.23] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Historical · Direct 0.045 | +0.32 [+0.00, +0.99] | +0.61 [+0.00, +1.84] |
+| Qwen3.5-9B | CausalDDx | Outcome-GRPO | +1.11 [-0.32, +2.78] | +0.61 [-1.23, +2.45] |
+| Qwen3.5-9B | CausalDDx | Occlusion-GRPO | +1.18 [-0.72, +3.11] | +3.07 [+0.61, +6.13] |
+| Qwen3.5-9B | CausalDDx | CausalDDx-GRPO-only | +0.63 [-1.43, +2.78] | -1.84 [-4.91, +0.61] |
+| Qwen3.5-9B | CausalDDx | Historical · Direct 0.045 | +0.79 [+0.00, +2.03] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | CausalDDx | Historical · Hybrid 0.045 | +0.47 [-0.65, +1.81] | -0.61 [-1.84, +0.00] |
+
+### IU-Xray
+
+91 cases and 91 questions. Reference counts are absent 78, present 13.
+
+| Backbone | Policy | Pos. F1 | Neg. Spec. | Invalid |
+| --- | --- | ---: | ---: | ---: |
+| MedGemma-4B | Outcome-GRPO | 88.00 [72.73, 100.00] | 98.72 [96.15, 100.00] | 0 |
+| MedGemma-4B | Occlusion-GRPO | 78.26 [55.56, 96.00] | 98.72 [96.15, 100.00] | 0 |
+| MedGemma-4B | CausalDDx-GRPO-only | 88.00 [72.73, 100.00] | 98.72 [96.15, 100.00] | 0 |
+| MedGemma-4B | Historical · Hybrid 0.020 | 88.00 [72.73, 100.00] | 98.72 [96.15, 100.00] | 0 |
+| MedGemma-4B | Historical · Hybrid 0.040 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| MedGemma-4B | CausalDDx | 88.00 [72.73, 100.00] | 98.72 [96.15, 100.00] | 0 |
+| Qwen3.5-9B | Outcome-GRPO | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| Qwen3.5-9B | Occlusion-GRPO | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| Qwen3.5-9B | Historical · Direct 0.045 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+| Qwen3.5-9B | CausalDDx | 91.67 [76.19, 100.00] | 100.00 [100.00, 100.00] | 0 |
+
+| Backbone | Left | Right | Pos. F1 | Neg. Spec. |
+| --- | --- | --- | ---: | ---: |
+| MedGemma-4B | Historical · Hybrid 0.020 | Outcome-GRPO | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| MedGemma-4B | Historical · Hybrid 0.020 | Occlusion-GRPO | +9.74 [-4.19, +28.04] | +0.00 [-3.85, +3.85] |
+| MedGemma-4B | Historical · Hybrid 0.020 | CausalDDx-GRPO-only | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Outcome-GRPO | +3.67 [+0.00, +10.29] | +1.28 [+0.00, +3.85] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Occlusion-GRPO | +13.41 [+0.00, +30.77] | +1.28 [+0.00, +3.85] |
+| MedGemma-4B | Historical · Hybrid 0.040 | CausalDDx-GRPO-only | +3.67 [+0.00, +10.29] | +1.28 [+0.00, +3.85] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Historical · Hybrid 0.020 | +3.67 [+0.00, +10.29] | +1.28 [+0.00, +3.85] |
+| MedGemma-4B | CausalDDx | Outcome-GRPO | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| MedGemma-4B | CausalDDx | Occlusion-GRPO | +9.74 [-4.19, +28.04] | +0.00 [-3.85, +3.85] |
+| MedGemma-4B | CausalDDx | CausalDDx-GRPO-only | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| MedGemma-4B | CausalDDx | Historical · Hybrid 0.020 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| MedGemma-4B | CausalDDx | Historical · Hybrid 0.040 | -3.67 [-10.29, +0.00] | -1.28 [-3.85, +0.00] |
+| Qwen3.5-9B | Historical · Direct 0.045 | Outcome-GRPO | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | Historical · Direct 0.045 | Occlusion-GRPO | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | Historical · Direct 0.045 | CausalDDx-GRPO-only | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Outcome-GRPO | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Occlusion-GRPO | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | CausalDDx-GRPO-only | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Historical · Direct 0.045 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | CausalDDx | Outcome-GRPO | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | CausalDDx | Occlusion-GRPO | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | CausalDDx | CausalDDx-GRPO-only | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | CausalDDx | Historical · Direct 0.045 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | CausalDDx | Historical · Hybrid 0.045 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] |
+
+### Derm7pt diagnosis with distinct views
+
+176 cases and 176 questions. Reference counts are basal cell carcinoma 7, melanoma 54, nevus 88, other 19, seborrheic keratosis 8.
+
+| Backbone | Policy | Acc | BAcc | Macro-F1 | Mal. Sens. | Invalid |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Outcome-GRPO | 69.89 [63.64, 76.14] | 62.69 [56.12, 70.02] | 57.33 [50.06, 65.58] | 53.70 [40.74, 66.67] | 0 |
+| MedGemma-4B | Occlusion-GRPO | 69.32 [63.07, 75.57] | 59.11 [53.73, 64.37] | 54.00 [48.24, 59.91] | 61.11 [48.15, 74.07] | 2 |
+| MedGemma-4B | CausalDDx-GRPO-only | 72.73 [66.48, 78.98] | 64.53 [55.83, 72.89] | 60.26 [52.16, 69.15] | 64.81 [51.85, 77.78] | 0 |
+| MedGemma-4B | Historical · Hybrid 0.020 | 65.34 [59.09, 71.59] | 58.25 [51.59, 65.62] | 53.83 [46.47, 61.82] | 51.85 [38.89, 64.81] | 1 |
+| MedGemma-4B | Historical · Hybrid 0.040 | 67.05 [60.23, 73.30] | 60.05 [53.38, 67.44] | 53.91 [45.49, 63.12] | 55.56 [42.59, 68.52] | 2 |
+| MedGemma-4B | CausalDDx | 72.16 [65.91, 78.41] | 58.51 [48.57, 68.48] | 58.78 [48.82, 68.45] | 68.52 [55.56, 81.48] | 1 |
+| Qwen3.5-9B | Outcome-GRPO | 72.73 [67.05, 78.41] | 62.87 [52.79, 72.62] | 60.93 [50.25, 70.64] | 59.26 [46.30, 72.22] | 0 |
+| Qwen3.5-9B | Occlusion-GRPO | 72.73 [67.05, 78.41] | 60.88 [51.34, 70.11] | 58.85 [49.17, 68.52] | 62.96 [50.00, 75.93] | 0 |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 68.75 [62.50, 75.00] | 58.67 [49.71, 67.30] | 55.06 [45.68, 64.79] | 62.96 [50.00, 75.93] | 0 |
+| Qwen3.5-9B | Historical · Direct 0.045 | 74.43 [68.75, 80.11] | 64.23 [54.01, 73.98] | 63.88 [52.57, 73.53] | 57.41 [44.44, 70.37] | 0 |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | 73.30 [67.61, 78.98] | 61.51 [51.82, 70.88] | 61.28 [50.09, 71.41] | 57.41 [44.44, 70.37] | 0 |
+| Qwen3.5-9B | CausalDDx | 73.30 [67.05, 78.98] | 62.12 [50.89, 72.88] | 63.81 [52.00, 73.84] | 59.26 [46.30, 72.22] | 0 |
+
+| Backbone | Left | Right | Acc | BAcc | Macro-F1 | Mal. Sens. |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Historical · Hybrid 0.020 | Outcome-GRPO | -4.55 [-9.09, +0.00] | -4.44 [-9.33, +0.29] | -3.50 [-8.61, +1.85] | -1.85 [-11.11, +5.56] |
+| MedGemma-4B | Historical · Hybrid 0.020 | Occlusion-GRPO | -3.98 [-8.52, +0.57] | -0.86 [-6.43, +5.82] | -0.17 [-6.43, +6.88] | -9.26 [-18.52, +0.00] |
+| MedGemma-4B | Historical · Hybrid 0.020 | CausalDDx-GRPO-only | -7.39 [-11.93, -2.84] | -6.28 [-12.81, +1.40] | -6.43 [-11.92, -0.56] | -12.96 [-22.22, -5.56] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Outcome-GRPO | -2.84 [-7.39, +1.70] | -2.64 [-7.17, +1.85] | -3.41 [-8.42, +1.28] | +1.85 [-5.56, +9.26] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Occlusion-GRPO | -2.27 [-7.39, +2.84] | +0.93 [-5.09, +8.01] | -0.08 [-8.15, +8.67] | -5.56 [-16.67, +5.56] |
+| MedGemma-4B | Historical · Hybrid 0.040 | CausalDDx-GRPO-only | -5.68 [-10.23, -1.14] | -4.49 [-10.70, +2.81] | -6.34 [-11.94, -0.53] | -9.26 [-18.52, -1.85] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Historical · Hybrid 0.020 | +1.70 [-3.41, +6.82] | +1.79 [-3.39, +6.97] | +0.09 [-6.00, +5.81] | +3.70 [-5.56, +12.96] |
+| MedGemma-4B | CausalDDx | Outcome-GRPO | +2.27 [-2.27, +6.82] | -4.19 [-12.77, +4.24] | +1.45 [-6.96, +8.60] | +14.81 [+5.56, +24.07] |
+| MedGemma-4B | CausalDDx | Occlusion-GRPO | +2.84 [-1.14, +7.39] | -0.61 [-10.03, +9.00] | +4.78 [-4.70, +13.44] | +7.41 [+1.85, +14.81] |
+| MedGemma-4B | CausalDDx | CausalDDx-GRPO-only | -0.57 [-3.98, +2.84] | -6.03 [-13.69, +0.51] | -1.48 [-8.54, +3.82] | +3.70 [+0.00, +9.26] |
+| MedGemma-4B | CausalDDx | Historical · Hybrid 0.020 | +6.82 [+2.27, +11.38] | +0.25 [-8.39, +8.75] | +4.95 [-3.29, +11.95] | +16.67 [+7.41, +27.78] |
+| MedGemma-4B | CausalDDx | Historical · Hybrid 0.040 | +5.11 [+0.57, +9.66] | -1.54 [-10.13, +6.94] | +4.87 [-3.53, +12.20] | +12.96 [+5.56, +22.22] |
+| Qwen3.5-9B | Historical · Direct 0.045 | Outcome-GRPO | +1.70 [-1.14, +4.55] | +1.36 [-0.60, +4.07] | +2.96 [-0.07, +6.34] | -1.85 [-5.56, +0.00] |
+| Qwen3.5-9B | Historical · Direct 0.045 | Occlusion-GRPO | +1.70 [-1.70, +5.11] | +3.35 [-0.94, +9.26] | +5.04 [-0.71, +11.59] | -5.56 [-12.96, +0.00] |
+| Qwen3.5-9B | Historical · Direct 0.045 | CausalDDx-GRPO-only | +5.68 [+1.70, +10.23] | +5.56 [-0.38, +12.69] | +8.82 [+1.36, +16.97] | -5.56 [-12.96, +0.00] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Outcome-GRPO | +0.57 [-2.27, +3.41] | -1.36 [-7.19, +3.01] | +0.35 [-6.61, +5.26] | -1.85 [-5.56, +0.00] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Occlusion-GRPO | +0.57 [-2.84, +3.98] | +0.62 [-1.68, +3.47] | +2.43 [-1.58, +6.27] | -5.56 [-12.96, +0.00] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | CausalDDx-GRPO-only | +4.55 [+0.57, +9.09] | +2.84 [-1.71, +8.80] | +6.22 [+0.31, +13.59] | -5.56 [-12.96, +0.00] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Historical · Direct 0.045 | -1.14 [-3.41, +1.14] | -2.73 [-7.95, +0.23] | -2.61 [-8.96, +1.12] | +0.00 [+0.00, +0.00] |
+| Qwen3.5-9B | CausalDDx | Outcome-GRPO | +0.57 [-2.84, +4.55] | -0.75 [-7.43, +4.58] | +2.89 [-3.20, +8.44] | +0.00 [-5.56, +5.56] |
+| Qwen3.5-9B | CausalDDx | Occlusion-GRPO | +0.57 [-3.41, +4.55] | +1.23 [-6.45, +8.78] | +4.97 [-2.37, +12.62] | -3.70 [-9.26, +0.00] |
+| Qwen3.5-9B | CausalDDx | CausalDDx-GRPO-only | +4.55 [+0.00, +9.09] | +3.45 [-5.25, +12.14] | +8.76 [-0.21, +17.96] | -3.70 [-11.11, +3.70] |
+| Qwen3.5-9B | CausalDDx | Historical · Direct 0.045 | -1.14 [-3.98, +1.70] | -2.12 [-8.66, +2.62] | -0.07 [-5.32, +4.95] | +1.85 [+0.00, +5.56] |
+| Qwen3.5-9B | CausalDDx | Historical · Hybrid 0.045 | +0.00 [-2.84, +2.84] | +0.61 [-6.53, +7.82] | +2.54 [-4.11, +10.51] | +1.85 [+0.00, +5.56] |
+
+| Backbone | Left | Right | All gains | All losses | Melanoma gains | Melanoma losses |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Historical · Hybrid 0.020 | Outcome-GRPO | 4 | 12 | 2 | 3 |
+| MedGemma-4B | Historical · Hybrid 0.020 | Occlusion-GRPO | 5 | 12 | 1 | 6 |
+| MedGemma-4B | Historical · Hybrid 0.020 | CausalDDx-GRPO-only | 4 | 17 | 0 | 7 |
+| MedGemma-4B | Historical · Hybrid 0.040 | Outcome-GRPO | 6 | 11 | 3 | 2 |
+| MedGemma-4B | Historical · Hybrid 0.040 | Occlusion-GRPO | 9 | 13 | 3 | 6 |
+| MedGemma-4B | Historical · Hybrid 0.040 | CausalDDx-GRPO-only | 4 | 14 | 0 | 5 |
+| MedGemma-4B | Historical · Hybrid 0.040 | Historical · Hybrid 0.020 | 12 | 9 | 4 | 2 |
+| MedGemma-4B | CausalDDx | Outcome-GRPO | 12 | 8 | 8 | 0 |
+| MedGemma-4B | CausalDDx | Occlusion-GRPO | 11 | 6 | 4 | 0 |
+| MedGemma-4B | CausalDDx | CausalDDx-GRPO-only | 4 | 5 | 2 | 0 |
+| MedGemma-4B | CausalDDx | Historical · Hybrid 0.020 | 17 | 5 | 9 | 0 |
+| MedGemma-4B | CausalDDx | Historical · Hybrid 0.040 | 14 | 5 | 7 | 0 |
+| Qwen3.5-9B | Historical · Direct 0.045 | Outcome-GRPO | 5 | 2 | 0 | 1 |
+| Qwen3.5-9B | Historical · Direct 0.045 | Occlusion-GRPO | 7 | 4 | 0 | 3 |
+| Qwen3.5-9B | Historical · Direct 0.045 | CausalDDx-GRPO-only | 14 | 4 | 0 | 3 |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Outcome-GRPO | 4 | 3 | 0 | 1 |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Occlusion-GRPO | 5 | 4 | 0 | 3 |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | CausalDDx-GRPO-only | 12 | 4 | 0 | 3 |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Historical · Direct 0.045 | 1 | 3 | 0 | 0 |
+| Qwen3.5-9B | CausalDDx | Outcome-GRPO | 6 | 5 | 1 | 1 |
+| Qwen3.5-9B | CausalDDx | Occlusion-GRPO | 7 | 6 | 0 | 2 |
+| Qwen3.5-9B | CausalDDx | CausalDDx-GRPO-only | 13 | 5 | 1 | 3 |
+| Qwen3.5-9B | CausalDDx | Historical · Direct 0.045 | 2 | 4 | 1 | 0 |
+| Qwen3.5-9B | CausalDDx | Historical · Hybrid 0.045 | 3 | 3 | 1 | 0 |
+
+### Derm7pt checklist with distinct views
+
+176 cases and 1,232 questions. Reference counts are absent 901, present 331.
+
+| Backbone | Policy | Pos. F1 | Neg. Spec. | Invalid |
+| --- | --- | ---: | ---: | ---: |
+| MedGemma-4B | Outcome-GRPO | 53.31 [48.06, 58.11] | 88.79 [86.02, 91.39] | 0 |
+| MedGemma-4B | Occlusion-GRPO | 44.73 [38.65, 50.26] | 89.35 [86.59, 91.92] | 26 |
+| MedGemma-4B | CausalDDx-GRPO-only | 51.67 [45.89, 57.05] | 89.90 [87.24, 92.35] | 0 |
+| MedGemma-4B | Historical · Hybrid 0.020 | 46.54 [40.40, 52.09] | 92.45 [90.15, 94.59] | 0 |
+| MedGemma-4B | Historical · Hybrid 0.040 | 50.09 [44.53, 55.17] | 90.90 [88.43, 93.18] | 0 |
+| MedGemma-4B | CausalDDx | 44.87 [38.89, 50.18] | 91.45 [88.91, 93.81] | 0 |
+| Qwen3.5-9B | Outcome-GRPO | 64.71 [60.26, 68.81] | 88.24 [85.71, 90.54] | 0 |
+| Qwen3.5-9B | Occlusion-GRPO | 66.94 [63.03, 70.69] | 82.02 [78.88, 84.95] | 0 |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 59.18 [53.86, 64.07] | 92.90 [90.83, 94.73] | 0 |
+| Qwen3.5-9B | Historical · Direct 0.045 | 59.97 [54.61, 64.87] | 91.90 [89.78, 93.82] | 0 |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | 57.88 [52.01, 63.23] | 93.67 [91.67, 95.42] | 0 |
+| Qwen3.5-9B | CausalDDx | 62.60 [57.64, 67.09] | 90.46 [88.23, 92.47] | 0 |
+
+| Backbone | Left | Right | Pos. F1 | Neg. Spec. |
+| --- | --- | --- | ---: | ---: |
+| MedGemma-4B | Historical · Hybrid 0.020 | Outcome-GRPO | -6.77 [-11.13, -2.66] | +3.66 [+2.02, +5.38] |
+| MedGemma-4B | Historical · Hybrid 0.020 | Occlusion-GRPO | +1.81 [-1.71, +5.03] | +3.11 [+1.68, +4.66] |
+| MedGemma-4B | Historical · Hybrid 0.020 | CausalDDx-GRPO-only | -5.13 [-9.43, -1.22] | +2.55 [+1.09, +4.05] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Outcome-GRPO | -3.22 [-7.33, +0.83] | +2.11 [+0.66, +3.64] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Occlusion-GRPO | +5.36 [+1.47, +9.06] | +1.55 [+0.11, +3.15] |
+| MedGemma-4B | Historical · Hybrid 0.040 | CausalDDx-GRPO-only | -1.58 [-5.70, +2.44] | +1.00 [-0.55, +2.57] |
+| MedGemma-4B | Historical · Hybrid 0.040 | Historical · Hybrid 0.020 | +3.55 [+0.57, +6.86] | -1.55 [-2.80, -0.22] |
+| MedGemma-4B | CausalDDx | Outcome-GRPO | -8.44 [-12.53, -4.65] | +2.66 [+1.45, +3.93] |
+| MedGemma-4B | CausalDDx | Occlusion-GRPO | +0.14 [-3.91, +4.03] | +2.11 [+0.78, +3.59] |
+| MedGemma-4B | CausalDDx | CausalDDx-GRPO-only | -6.80 [-10.96, -2.85] | +1.55 [+0.33, +2.80] |
+| MedGemma-4B | CausalDDx | Historical · Hybrid 0.020 | -1.67 [-4.93, +1.59] | -1.00 [-2.18, +0.11] |
+| MedGemma-4B | CausalDDx | Historical · Hybrid 0.040 | -5.22 [-8.34, -2.46] | +0.55 [-0.46, +1.55] |
+| Qwen3.5-9B | Historical · Direct 0.045 | Outcome-GRPO | -4.74 [-8.43, -1.42] | +3.66 [+2.21, +5.25] |
+| Qwen3.5-9B | Historical · Direct 0.045 | Occlusion-GRPO | -6.97 [-11.37, -2.88] | +9.88 [+7.73, +12.17] |
+| Qwen3.5-9B | Historical · Direct 0.045 | CausalDDx-GRPO-only | +0.79 [-1.69, +3.30] | -1.00 [-1.85, -0.22] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Outcome-GRPO | -6.83 [-10.96, -3.03] | +5.44 [+3.83, +7.19] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Occlusion-GRPO | -9.06 [-13.93, -4.55] | +11.65 [+9.30, +14.08] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | CausalDDx-GRPO-only | -1.30 [-4.26, +1.43] | +0.78 [+0.00, +1.64] |
+| Qwen3.5-9B | Historical · Hybrid 0.045 | Historical · Direct 0.045 | -2.09 [-4.54, +0.20] | +1.78 [+0.89, +2.72] |
+| Qwen3.5-9B | CausalDDx | Outcome-GRPO | -2.10 [-5.14, +0.61] | +2.22 [+1.14, +3.36] |
+| Qwen3.5-9B | CausalDDx | Occlusion-GRPO | -4.33 [-8.16, -0.91] | +8.44 [+6.62, +10.40] |
+| Qwen3.5-9B | CausalDDx | CausalDDx-GRPO-only | +3.42 [+1.02, +5.92] | -2.44 [-3.54, -1.47] |
+| Qwen3.5-9B | CausalDDx | Historical · Direct 0.045 | +2.64 [+0.63, +4.80] | -1.44 [-2.33, -0.66] |
+| Qwen3.5-9B | CausalDDx | Historical · Hybrid 0.045 | +4.73 [+1.83, +7.89] | -3.22 [-4.40, -2.16] |
+
+All 576 estimates and intervals passed. The largest discrepancy on individual bootstrap draws was 4.44e-16. The largest discrepancy in summaries was 6.49e-15. We reproduced 360 existing estimate and interval records across signed archives, including the shared controls. The second implementation used confusion counts and a direct order-statistic calculation. Plan c86652c77b62fde134b93561a331926132d2fada0c4d3d24596a5182b882305c. Result f970d3b1141aa58d374f89048f9ee6268267e1a0634cc60971bb6dee03b22c78. Independent check 8d9add502002d1d2ee31847dc632a40897849332b650fa3c3db7cd0cefa10777.
