@@ -58,3 +58,9 @@ Qwen3.5-9B 172,288. 147 of 532 policy, panel and rank combinations are complete.
 Committed 309,136 of 552,154 new first responses in 2,406 atomic files. The seven devices averaged 77.56% utilization from 2026-12-25T06:31:52Z. The phase is open and no new scores have been released.
 
 Qwen3.5-9B 232,798 · MedGemma-4B 76,338. 299 of 532 policy, panel and rank combinations are complete. Progress uses the committed filenames and signed batch sizes. The phase seal will verify every record. Guarded launch PID 967563, sampler PID 1903, preemptible guard PID 3131 in dormant mode. Hardware counters include startup. Inventory of file names and byte counts 1551edae10ab3e65868e0a9bef20f89bd85529399d12061e7b37f80a65d823cc.
+
+## Part B1 responses progress · 2026-12-25T08:28:50Z
+
+Committed 475,804 of 552,154 new first responses in 3,775 atomic files. The seven devices averaged 74.02% utilization from 2026-12-25T06:31:52Z. The phase is open and no new scores have been released.
+
+Qwen3.5-9B 232,798 · MedGemma-4B 232,798 · HuatuoGPT-Vision-7B 10,208. 455 of 532 policy, panel and rank combinations are complete. Progress uses the committed filenames and signed batch sizes. The phase seal will verify every record. Guarded launch PID 967563, sampler PID 1903, preemptible guard PID 3131 in dormant mode. Hardware counters include startup. Inventory of file names and byte counts 2e80e6f939d0c7e671b2e55ae133cb6b5866f95da1c649f14c93fab9e26a8c41.
