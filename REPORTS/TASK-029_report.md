@@ -254,3 +254,7 @@ Two CPU checks linked the step-600 Qwen3.5-9B CausalDDx-CFBind-only adapter to t
 ## Distinguish citation selection from diagnostic span fallback · 2026-12-25T16:23:50Z
 
 The reader selects the cited finding even when the process coefficient is zero. A calibrated score above zero can influence this selection. No observation earned a positive process reward, and no generated answer was attenuated by a faithfulness gate. We report nonpositive citation candidates and direct diagnostic fallbacks separately. The scores describe training coverage and provide no ground truth about a claim. [Details](TASK-029_details.md).
+
+## How closely do the sampled training responses match? · 2026-12-25T16:23:57Z
+
+All eight runs used the same ordered 19,200 prompt occurrences with eight responses each. Within each backbone, the initial supervised adapter, sampling temperature, seed and prompt order matched. This checks the inputs. Repeated sampling can yield different token sequences before the first binding update. The training logs cannot identify the source of a given discrepancy. [Details](TASK-029_details.md).

@@ -1093,3 +1093,37 @@ The gap columns count signed observations parsed without a scored evidence recor
 | Qwen3.5-9B | 1 | 1 | 0 | 0 | 123 |
 
 The nonpositive-candidate check follows the [December 25 review](../AUDITS/EXTERNAL_AUDIT_REPORT_1225.md). It uses only training outputs. No model, run, threshold or metric was selected. Implementation follows the training parser in causalddx/rl/interventions.py, weighting in causalddx/rl/reader.py and independent receipts in scripts/audit_reader_training.py. Two CPU replays matched the same aggregate digest 581f18c7d6dd9c99db9b6a3ef922ce5e925bf05d66499e5295269725743391b4. Replay program a803b06ad184967302bd883f68341fa51eab19a2ce2e1ad27be2ea4a3245c257.
+
+## How closely do the sampled training responses match? · 2026-12-25T16:23:57Z
+
+All eight runs used the same ordered 19,200 prompt occurrences with eight responses each. Within each backbone, the initial supervised adapter, sampling temperature, seed and prompt order matched. This checks the inputs. Repeated sampling can yield different token sequences before the first binding update. The training logs cannot identify the source of a given discrepancy.
+
+Across the warmup, the last column sums absolute differences in the number of correct responses within each update. This is a lower bound on how many paired correctness flags differ. Equal counts can hide opposite changes.
+
+| Backbone | Training comparison | Warmup steps | Slots | Left correct | Right correct | Steps with different correct counts | Steps with different token totals | Minimum different correctness flags |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Outcome-GRPO vs CausalDDx-CFBind-only | 150 | 38400 | 29269 | 29270 | 116 | 150 | 213 |
+| MedGemma-4B | CausalDDx-GRPO-only vs CausalDDx | 150 | 38400 | 29203 | 29256 | 123 | 150 | 345 |
+| Qwen3.5-9B | Outcome-GRPO vs CausalDDx-CFBind-only | 200 | 51200 | 41569 | 41614 | 140 | 200 | 275 |
+| Qwen3.5-9B | CausalDDx-GRPO-only vs CausalDDx | 200 | 51200 | 41582 | 41600 | 148 | 198 | 242 |
+
+Each saved queue contains the responses for the next update. We compared exact generated token sequences within a prompt, first at the same position and then matching duplicates with their multiplicity while allowing the eight positions to permute. An identical group has the same eight sequences under that matching rule. These three common checkpoints give snapshots of overlap, without estimating the rate in unsaved batches. Qwen update 201 consumes responses generated from snapshot 199 before binding. The optimizer first applies the binding objective at 201.
+
+| Backbone | Training comparison | Update | Generating snapshot | Binding exposure | Same slot of 256 | Allowing reordering of 256 | Identical groups of 32 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma-4B | Outcome-GRPO vs CausalDDx-CFBind-only | 4 | 2 | before | 248 | 248 | 26 |
+| MedGemma-4B | Outcome-GRPO vs CausalDDx-CFBind-only | 201 | 199 | after | 218 | 219 | 16 |
+| MedGemma-4B | Outcome-GRPO vs CausalDDx-CFBind-only | 401 | 399 | after | 231 | 231 | 18 |
+| MedGemma-4B | CausalDDx-GRPO-only vs CausalDDx | 4 | 2 | before | 248 | 248 | 24 |
+| MedGemma-4B | CausalDDx-GRPO-only vs CausalDDx | 201 | 199 | after | 176 | 177 | 12 |
+| MedGemma-4B | CausalDDx-GRPO-only vs CausalDDx | 401 | 399 | after | 180 | 186 | 12 |
+| Qwen3.5-9B | Outcome-GRPO vs CausalDDx-CFBind-only | 4 | 2 | before | 249 | 249 | 26 |
+| Qwen3.5-9B | Outcome-GRPO vs CausalDDx-CFBind-only | 201 | 199 | before | 233 | 233 | 21 |
+| Qwen3.5-9B | Outcome-GRPO vs CausalDDx-CFBind-only | 401 | 399 | after | 227 | 228 | 18 |
+| Qwen3.5-9B | CausalDDx-GRPO-only vs CausalDDx | 4 | 2 | before | 250 | 250 | 26 |
+| Qwen3.5-9B | CausalDDx-GRPO-only vs CausalDDx | 201 | 199 | before | 236 | 237 | 20 |
+| Qwen3.5-9B | CausalDDx-GRPO-only vs CausalDDx | 401 | 399 | after | 229 | 229 | 18 |
+
+For the rows with the process reward enabled, MedGemma changes its process weight and unmapped information weight as well. No difference here estimates an isolated loss effect. The paired clinical intervals capture resampling of evaluation clusters for the trained policies. They do not quantify variation across independent training seeds.
+
+This exploratory audit used signed training traces only. We verified all 96 pending shards against prompt order, generated token count, length caps and distinct sequence counts. Historical queue fingerprints were recorded for this review. Two CPU passes agreed on both the reference set and the complete audit. Source c472160b00053bee61291dc4088beaf6d3afbbe4. Reference 7efed26437ab84e0160355134623bfbd125df2e694a25a05936cb654ca81f923. Complete d2d73c60bfec78f7ede31a68e22bbc0c0b5af3d17ed434380cc723aa804a0d9e.
