@@ -142,3 +142,7 @@ Verified 400 optimizer updates and 102,400 sampled responses. Mean training accu
 ## Verify the first-mention and fallback counts for mg4_ddx_cfbind_only_g025 at 400 · 2026-12-25T12:01:10Z
 
 Across the first 400 optimizer updates of mg4_ddx_cfbind_only_g025, 6,117 eligible pairs scored a sampled first diagnosis, 0 used the diagnostic fallback and 22,029 used a direct binary answer. The sampled diagnosis mean intact NLL was 0.0645298 nats. The strict 2-nat ceiling was exceeded on 18/6117 (0.29%). Both terms exceeded their caps on 6/6117 (0.10%). Derm1M contributed 93,333 aligned claims with unit global weight and zero visual pairs. [Details](TASK-029_details.md).
+
+## mg4_ddx_cfbind_only_g025 step=501 elapsed=2.428h · 2026-12-25T12:29:01Z
+
+Verified 501 optimizer updates and 128,256 sampled responses. Mean training accuracy was 78.50%, with 7 invalid traces and 0 at the token limit. The ranks generated 7,684,603 tokens. Mean update time was 16.98 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-029_details.md).
