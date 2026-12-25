@@ -1,0 +1,28 @@
+# TASK-028 · Methods and verification
+
+## Register the controller-approved cross-specialty policies · 2026-12-25T06:25:53Z
+
+Both in-domain studies are complete. The controller specified one CausalDDx adapter per backbone in FEEDBACK-037. The Qwen3.5-9B identity comes from the signed step 600 training audit, as authorized before that step completed. The fourteen policies below are frozen for evaluation. CausalDDx-GRPO-only uses full outcome and finding-mediated process RL without counterfactual visual binding. MedGemma-4B uses the ontology process control.
+
+The [staging record](TASK-028_staging.md) and [CPU preflight](TASK-028_preflight.md) fix the inputs, cohorts and first-response policy. There is no training, parameter tuning, model selection, paid API work or collection-based evaluation in this phase. Raw first answers are primary. Structured answers are secondary on RFMiD and BUSI. The planned comparison is CausalDDx minus each matched Outcome-GRPO, Occlusion-GRPO and CausalDDx-GRPO-only policy. Occlusion-GRPO uses the image occlusion V-PMI reward.
+
+| Model | Policy | Step | Adapter SHA-256 |
+| --- | --- | ---: | ---: |
+| Qwen3.5-9B | Zero-shot | 0 | Base model |
+| Qwen3.5-9B | SFT-Only | 2643 | 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd |
+| Qwen3.5-9B | Outcome-GRPO | 600 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e |
+| Qwen3.5-9B | Occlusion-GRPO | 600 | 37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3 |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 600 | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 |
+| Qwen3.5-9B | CausalDDx | 600 | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 |
+| MedGemma-4B | Zero-shot | 0 | Base model |
+| MedGemma-4B | SFT-Only | 2643 | 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535 |
+| MedGemma-4B | Outcome-GRPO | 600 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 |
+| MedGemma-4B | Occlusion-GRPO | 600 | f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98 |
+| MedGemma-4B | CausalDDx-GRPO-only | 600 | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 |
+| MedGemma-4B | CausalDDx | 600 | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde |
+| HuatuoGPT-Vision-7B | HuatuoGPT-Vision-7B | 0 | Base model |
+| Lingshu-7B | Lingshu-7B | 0 | Base model |
+
+The dispatch check adds an audited automatic binding to the preflight at 7461e8317665bbcbfba92ba18bb923607499046d. The two offline suites each passed 46 tests. All prompts, inputs, generation and scoring code retain their preflight identities.
+
+Directive 84fff69222feb462b0e4d8fb3ba4d8bd23a05695f5e22f23104726e5ea15cd17. Release aab619eeb48f349f8a531e78579df9be334cc146d87e043e5b1e85cd2dc007e5. Source 93534136b6ed5c57b7c7315874ad41611fca8633. Policy identities a15fbe85ff5c5c8d815110dc811d9cb59b892179087aba26201357fd54b92c01. Existing leaderboard 9929a26744b67af9460778f9d46dcb1b0fadc32e110cfde9b44314cd71e657ed.
