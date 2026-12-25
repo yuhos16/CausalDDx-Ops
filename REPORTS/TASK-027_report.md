@@ -325,3 +325,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## q9_ddx_anchor_p250_g045 step=3 elapsed=0.077h · 2026-12-25T02:20:41Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 81.25%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,371 tokens. Mean update time was 21.31 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-027_details.md).
+
+## Distinguish changes in first choice from changes in option log loss on development cases · 2026-12-25T02:23:59Z
+
+This follow-up is exploratory. We saw the MedGemma aggregate development result before asking why conditional log loss increased with little change in first choice. We fixed the same analysis for Qwen before its development readback. There is no fitting, checkpoint selection or update. [Details](TASK-027_details.md).

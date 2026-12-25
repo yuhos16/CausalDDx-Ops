@@ -1234,3 +1234,13 @@ The effective coefficient at update 3 was 0.000. The first 3 updates had zero in
 | Derm7pt | 0 |
 | SkinCon | 0 |
 | IU-Xray | 0 |
+
+## Distinguish changes in first choice from changes in option log loss on development cases · 2026-12-25T02:23:59Z
+
+This follow-up is exploratory. We saw the MedGemma aggregate development result before asking why conditional log loss increased with little change in first choice. We fixed the same analysis for Qwen before its development readback. There is no fitting, checkpoint selection or update.
+
+For each of 181 Derm7pt development cases we will compare the final adapter with both controls on the same two archived text prefixes. We will count cases where the two models are both correct, make the same error, make different errors, gain a correct choice or lose a correct choice. The calculation uses the first minimum in the fixed option order. We average over both texts within case and give each case equal weight. For each cell we will report its contribution to the overall paired difference.
+
+The target gap is the log ratio of the top option probability to the correct option probability. It is zero when the target has maximum probability. Adding the negative log probability of the top option gives the conditional option NLL. We will also report the multiclass Brier score summed across five options, bounded from 0 to 2. The audit will check the two donors separately and the direct condition. We will use 10,000 paired case resamples stratified by target at seed 2027 and individual 95% percentile intervals. The analysis uses only the sealed development readbacks.
+
+Twelve synthetic tests passed. Two independent executions produced plan 88b13c1d8bddaea268bbc3ff32d894471657cac5aa74f13ea51bfb299c987833. Code c93bf399e4ea4820025b1dae097170a8bc01fa21 on analysis/task027-development-errors.
