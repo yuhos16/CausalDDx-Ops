@@ -305,3 +305,7 @@ The archived prompts and both donor texts remain fixed. The six adapters agree w
 ## Check matched first and final training mentions for mg4 · 2026-12-25T02:09:47Z
 
 All six readbacks used only training data. The projection retained 141 of 141 assigned responses across 10 distinct training prompts. Each row averages the responses within a prompt, then gives all prompts equal weight. TASK-026 rows use the corresponding source arm on each draw. Each delta compares the same input and edits. ΔP is placebo minus cited probability in percentage points. NLL is in nats. The cap columns give percentage points for differences. The omit-one range shows sensitivity to individual prompts. [Details](TASK-027_details.md).
+
+## Compare MedGemma-4B diagnosis likelihood under fixed development contexts · 2026-12-25T02:14:19Z
+
+In 181 screened Derm7pt development cases, the primary contrasts compare conditional option NLL averaged over the two fixed donor texts within case. A negative difference favors the endpoint. Label NLL equals conditional option NLL plus the negative log of the listed probability mass. All three are in nats. The last two columns show percentages for levels and percentage points for differences. Forced choice uses the option with the lowest NLL. It does not measure generated first answers. [Details](TASK-027_details.md).

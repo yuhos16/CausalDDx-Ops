@@ -749,3 +749,52 @@ All six readbacks used only training data. The projection retained 141 of 141 as
 Negative and positive refer to the cited finding. The specific subset excludes the other diagnosis class. The matching-token subset has identical label tokens at both positions. The initial-token column keeps just the first label token. The reordered column swaps the two edited blocks and restores their order for scoring.
 
 The maximum difference from the earlier readback was 0 nats. Reversing the edited blocks and recomputing the label sum gave a maximum difference of 2.3842e-07 nats. SQL independently checked 1,452 reductions. These few prompts document conditional training behavior. Conditioning on correct earlier responses precludes estimating generalization. No held-out prompt, model selection or update was involved. Results 7a3210ad7d64f926a18dd9321d913c2cee2c24b396b204e0e15ebab8fbbad592.
+
+## Compare MedGemma-4B diagnosis likelihood under fixed development contexts · 2026-12-25T02:14:19Z
+
+In 181 screened Derm7pt development cases, the primary contrasts compare conditional option NLL averaged over the two fixed donor texts within case. A negative difference favors the endpoint. Label NLL equals conditional option NLL plus the negative log of the listed probability mass. All three are in nats. The last two columns show percentages for levels and percentage points for differences. Forced choice uses the option with the lowest NLL. It does not measure generated first answers.
+
+| Condition | Option NLL [95% CI] | Label NLL | Mass NLL | Label NLL > 2 | Forced choice |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Warmup | 1.252 [0.993, 1.537] | 1.257 | 0.005 | 22.65 | 67.68 |
+| TASK-027 endpoint | 3.628 [2.699, 4.608] | 3.649 | 0.021 | 29.83 | 69.34 |
+| mg4_anchor_hybrid_g020 | 1.852 [1.405, 2.332] | 1.864 | 0.012 | 24.03 | 68.78 |
+| mg4_anchor_hybrid_g040 | 2.821 [2.149, 3.545] | 2.831 | 0.010 | 26.80 | 67.96 |
+| Outcome-GRPO | 3.097 [2.310, 3.932] | 3.098 | 0.000 | 24.86 | 67.40 |
+| CausalDDx-GRPO-only (ontology) | 2.965 [2.182, 3.805] | 2.966 | 0.001 | 26.80 | 69.61 |
+| Endpoint − CausalDDx-GRPO-only (ontology) | 0.662 [0.363, 0.963] | 0.683 | 0.021 | 3.04 | -0.28 |
+| Endpoint − Outcome-GRPO | 0.530 [0.165, 0.896] | 0.551 | 0.021 | 4.97 | 1.93 |
+| Endpoint − Warmup | 2.376 [1.682, 3.101] | 2.392 | 0.016 | 7.18 | 1.66 |
+| Endpoint − mg4_anchor_hybrid_g020 | 1.776 [1.252, 2.325] | 1.785 | 0.009 | 5.80 | 0.55 |
+| Endpoint − mg4_anchor_hybrid_g040 | 0.807 [0.392, 1.241] | 0.818 | 0.011 | 3.04 | 1.38 |
+
+### Paired conditional option NLL differences
+
+Each contrast subtracts the indicated reference from the endpoint. Process means CausalDDx-GRPO-only (ontology). Outcome means Outcome-GRPO. The last Derm7pt context subtracts the direct contrast from the donor mean contrast. Distinct requires two different image paths. Positive slices contain only reference positives.
+
+| Development group | Context | n | vs process | vs outcome | vs warmup |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Derm7pt | Donor mean | 181 | 0.662 [0.363, 0.963] | 0.530 [0.165, 0.896] | 2.376 [1.682, 3.101] |
+| Derm7pt | Outcome text | 181 | 0.651 [0.351, 0.954] | 0.586 [0.219, 0.947] | 2.388 [1.698, 3.109] |
+| Derm7pt | Process text | 181 | 0.674 [0.372, 0.976] | 0.475 [0.095, 0.852] | 2.364 [1.666, 3.093] |
+| Derm7pt | Direct | 181 | -1.127 [-1.449, -0.820] | 1.490 [1.089, 1.895] | 2.579 [1.966, 3.216] |
+| Derm7pt | Donor mean − direct | 181 | 1.790 [1.435, 2.148] | -0.960 [-1.372, -0.556] | -0.203 [-0.743, 0.368] |
+| Derm7pt_distinct | Donor mean | 176 | 0.627 [0.343, 0.928] | 0.500 [0.134, 0.876] | 2.263 [1.577, 3.000] |
+| Derm7pt_malignant | Donor mean | 63 | 0.187 [-0.331, 0.708] | -0.679 [-1.230, -0.169] | 3.089 [1.735, 4.578] |
+| Derm7pt_melanoma | Donor mean | 56 | 0.006 [-0.538, 0.546] | -1.004 [-1.575, -0.480] | 3.254 [1.725, 4.892] |
+| SkinCon | Direct | 301 | -0.765 [-1.092, -0.461] | -0.442 [-0.687, -0.214] | 0.065 [-0.053, 0.190] |
+| SkinCon_positive | Direct | 138 | -0.481 [-0.929, -0.098] | 0.099 [-0.127, 0.310] | 0.422 [0.226, 0.653] |
+| IU-Xray | Direct | 91 | -0.291 [-0.794, 0.072] | -0.159 [-0.654, 0.190] | 0.224 [-0.055, 0.605] |
+| IU-Xray_positive | Direct | 13 | 0.097 [-0.923, 1.213] | 0.866 [0.000, 2.136] | 1.514 [-0.002, 4.141] |
+
+### Numerical consistency
+
+The first two rows compare archived direct scores with grouped separate roots on the same three archived adapters, split according to the historical batching layout. The last row compares grouped separate roots with the shared first-token calculation across all six adapters and contexts. Counts include repeated cases across adapters and donor texts. The largest absolute change is per option in nats. Net correct is the change in count. Threshold crossings use reference label NLL above 2. Ties and sums above 1 + 1e-6 refer to the second calculation.
+
+| Comparison | Cases | Options | Max change | Choice changes | Net correct | Crossings | Ties | Excess |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Archive split → grouped | 414 | 1638 | 6.75 | 0 | 0 | 0 | 0 | 0 |
+| Archive together → grouped | 1305 | 3429 | 14.125 | 0 | 0 | 1 | 2 | 0 |
+| Grouped → shared root | 5610 | 20994 | 7.6294e-06 | 0 | 0 | 0 | 24 | 0 |
+
+Independent checks covered 1,320 estimates including both limits and 24 numerical comparisons. The maximum absolute discrepancy in estimates and limits was 2.949e-13. The 10,000 paired draws stratify by target. Intervals are pointwise and conditional on these adapters. Re-encoded fixed text can change context and is separate from the sampled training spans. The findings do not select a checkpoint, change archived results or isolate one training factor. Seal 8ce921fb5bf6dc5c419aa6c7f1afb1fbd9a39422456575e181604de67ac6a887. Estimates bec004fb89780a37f2d126c71d6a9bbb1a5b4cfc7f2eb0b5659cf53cb3ecd03f. Audit 7c2fa6e361a033dd41be1caf008d34eafec1a9a4be33cceec0c1fa0aed1da33b.
