@@ -46,3 +46,9 @@ Qwen3.5-9B 43,279 · MedGemma-4B 72,303. 92 of 126 policy, panel and rank combin
 The three historical adapters supplied 129,837 first answers on the primary inputs. Two passes verified every batch and its input order. The risk pass will reuse the frozen observation prefixes, retaining empty prefixes.
 
 Phase commitment 8300938996eaa48be78b9de220a3ae236eecca033b57d50bf681718f757d4aca. Guard 2925e2c43d34614afd25b83c5f5c9b2b0b46a2781a9488c36c2782fa6654eb38.
+
+## Seal all historical risk requests · 2026-12-25T09:55:24Z
+
+The 4,260 risk estimates are bound to their original structured answers. Both response archives are now immutable. Joint commitment 80163a22c48529a5019a3ddc263f078f47adecaf2a065b2a497b0dfa7fe16c1d. The next stage joins references on CPU.
+
+Phase commitment 0344c81f3e23ad9be8d048a2b476de787191d13add3cad3f6fee53de9d38b94a. Guard a469b64382e4bd89b351b1684d0d7a9336988392929f96a85a07c239787f9006.
