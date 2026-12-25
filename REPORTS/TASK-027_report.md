@@ -497,3 +497,7 @@ All six readbacks used only training data. The projection retained 176 of 176 as
 ## Seal all 18,400 first answers on the screened development fold · 2026-12-25T05:30:18Z
 
 Verified 80 logical shards and all five adapters per backbone against the input commitments. Each stored prompt matched its independently reconstructed template. The seal is 0d37013f25733d4921a9d2ecd79231c10caa5008473f0067e7a59e3e2c5fab22. A separate CPU analysis can now join the frozen development references. [Details](TASK-027_details.md).
+
+## Verify the masked development panel and paired intervals · 2026-12-25T05:30:57Z
+
+The 10 fixed policies each returned 1,840 screened development responses. A direct replay and an independent computation verified all 192 estimates and intervals. The clinical leaderboard remains reserved for its prespecified clinical rows. This development analysis did not select a policy or alter training. [Details](TASK-027_details.md).
