@@ -7,3 +7,7 @@ Both in-domain studies are complete. The controller specified one CausalDDx adap
 ## Seal the seven-device evaluation protocol · 2026-12-25T06:31:25Z
 
 Both CPU passes verified 14 policies, 43,279 prompt and style pairs per policy, four local model layouts, the seven-way partition and all source digests. Of 605,906 first responses, 53,752 are frozen PathVQA controls. The remaining 552,154 must be generated. The 19,880 C2a likelihoods must follow a complete first-response seal. [Methods and verification](TASK-028_details.md).
+
+## Part B1 responses progress · 2026-12-25T07:00:12Z
+
+Committed 71,623 of 552,154 new first responses in 530 atomic files. The seven devices averaged 82.19% utilization from 2026-12-25T06:31:52Z. The phase is open and no new scores have been released.

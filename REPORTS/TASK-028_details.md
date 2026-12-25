@@ -34,3 +34,15 @@ Both CPU passes verified 14 policies, 43,279 prompt and style pairs per policy, 
 The GPU workers receive only the public prompts, image data and locked identities. The scoring process cannot join the reference archive before the response and risk seals have both been accepted. Any invalid first answer is retained. A restart verifies every committed batch before it can continue.
 
 Protocol 78a8dbb97464827df5066366258aee4319d20f915247ba434c3a2d2e11c9f1bc. Release aab619eeb48f349f8a531e78579df9be334cc146d87e043e5b1e85cd2dc007e5. Public inputs 20e85a007df9778326b42e4a1f17adb2d36106b2ed099309cb8804d375494fdf. Worker sources fa024de8eb227134e1a8609f9fd97777e6bdc9e0b33dee62254724f3283a72ec.
+
+## Part B1 responses progress · 2026-12-25T07:00:12Z
+
+Committed 71,623 of 552,154 new first responses in 530 atomic files. The seven devices averaged 82.19% utilization from 2026-12-25T06:31:52Z. The phase is open and no new scores have been released.
+
+Qwen3.5-9B 71,623. 61 of 532 policy, panel and rank combinations are complete. Progress uses the committed filenames and signed batch sizes. The phase seal will verify every record. Guarded launch PID 967563, sampler PID 1903, preemptible guard PID 3131 in dormant mode. Hardware counters include startup. Inventory of file names and byte counts ed2f1afd2fa3ec0f3697217b51759962afcc2890b5d64a6c4e6c679884502c29.
+
+### Synthetic first-answer tests for the in-domain scorecard
+
+Training extracts the first matched answer. In-domain structured scoring requires exactly one complete pair. Multiple complete pairs count as missing in the structured diagnostics even when the training trace passes its format check. A single nonempty unrecognized label has a separate counter. Both outcomes count as primary errors. Constrained secondary answers leave the primary score unchanged. This check addresses the distinction in external audit C3. It uses synthetic traces and leaves all training, inference and scoring code unchanged.
+
+The 22 new cases passed. With the existing extraction and retry suites, 48 tests passed independently at the current revision and the queued factorial revision. The [test module](https://github.com/yuhos16/CausalDDx/blob/9a3b0cc5b7503e0f83c099fd236e7011081e3f6b/tests/test_first_response_contracts.py) is isolated on the analysis branch. Source file SHA-256 718579dd43bdde39e22bfff1e1578a2ce5f7a22803b2010075fad63d3b23c77d. CPU test receipt 318277c3b18f5607bc52d6a6e06244eb5d19874a6faa60381edb0fe95e7c9a7b.
