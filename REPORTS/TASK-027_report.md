@@ -553,3 +553,7 @@ Common uses identical diagnosis prompt occurrences after updates 3, 200 and 400.
 ## Seal the pure text inversion measurements · 2026-12-25T05:39:51Z
 
 The two new policies returned 790 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-027_details.md).
+
+## Seal the own visual intervention measurements · 2026-12-25T05:43:15Z
+
+The two new policies returned 790 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-027_details.md).
