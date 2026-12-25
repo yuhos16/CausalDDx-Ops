@@ -341,3 +341,7 @@ Verified 102 optimizer updates and 26,112 sampled responses. Mean training accur
 ## q9_ddx_anchor_p250_g045 step=200 elapsed=1.003h · 2026-12-25T03:16:18Z
 
 Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 81.25%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,046,388 tokens. Mean update time was 16.97 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-027_details.md).
+
+## q9_ddx_anchor_p250_g045 step=201 elapsed=1.008h · 2026-12-25T03:16:52Z
+
+Verified 201 optimizer updates and 51,456 sampled responses. Mean training accuracy was 81.25%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,061,538 tokens. Mean update time was 16.96 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-027_details.md).
