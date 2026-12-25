@@ -954,3 +954,34 @@ The effective coefficient at update 600 was 0.015. The first 200 updates had zer
 Seven physical GPUs are processing eight logical evaluation shards for qwen3_5_9b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_q9_ddx_anchor_p250_g015. Adapter SHA-256 is 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b.
+
+## Verify the first-mention and fallback counts for q9_ddx_anchor_p250_g015 at 600 · 2026-12-25T23:40:37Z
+
+Across the first 600 optimizer updates of q9_ddx_anchor_p250_g015, 11,808 eligible pairs scored a sampled first diagnosis, 0 used the diagnostic fallback and 36,432 used a direct binary answer. The sampled diagnosis mean intact NLL was 0.0148507 nats. The strict 2-nat ceiling was exceeded on 9/11808 (0.08%). Both terms exceeded their caps on 8/11808 (0.07%). Derm1M contributed 132,527 aligned claims with unit global weight and zero visual pairs.
+
+Rows weight each selected response equally, including repeated draws of the same question. The second column counts distinct training question IDs. The effective hinge counts positive hinge terms with a contrast objective at or below its cap. The zero column counts triples whose three score partials are all zero, including cases with a closed hinge and equal placebo and intact scores when the intact term is clipped. It does not measure the model parameter gradient. Saturation means all three label probabilities are at least 0.999. The margin is placebo minus cited log probability. The last column is mean squared placebo minus intact log probability. Early and late refer to active updates through 400 and after 400. Direction rows describe the chosen citation relative to the editor vocabulary.
+
+| Training group | Questions | Pairs | NLL | Intact > 2 | Contrast > 1 | Both | Zero | Effective hinge | Saturated | Margin | MSE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All eligible pairs | 4756 | 48240 | 0.0164029 | 31/48240 (0.06%) | 1020/48240 (2.11%) | 18/48240 (0.04%) | 18/48240 (0.04%) | 15417/48240 (31.96%) | 6115/48240 (12.68%) | 5.21658 | 0.319048 |
+| First diagnosis | 326 | 11808 | 0.0148507 | 9/11808 (0.08%) | 486/11808 (4.12%) | 8/11808 (0.07%) | 8/11808 (0.07%) | 9537/11808 (80.77%) | 3644/11808 (30.86%) | 0.206673 | 0.230537 |
+| Diagnosis fallback | 0 | 0 | — | — | — | — | — | — | — | — | — |
+| Binary direct | 4430 | 36432 | 0.0169059 | 22/36432 (0.06%) | 534/36432 (1.47%) | 10/36432 (0.03%) | 10/36432 (0.03%) | 5880/36432 (16.14%) | 2471/36432 (6.78%) | 6.84035 | 0.347735 |
+| Derm7pt · disease | 326 | 11808 | 0.0148507 | 9/11808 (0.08%) | 486/11808 (4.12%) | 8/11808 (0.07%) | 8/11808 (0.07%) | 9537/11808 (80.77%) | 3644/11808 (30.86%) | 0.206673 | 0.230537 |
+| Derm7pt · finding | 1466 | 11486 | 0.0338186 | 17/11486 (0.15%) | 156/11486 (1.36%) | 6/11486 (0.05%) | 6/11486 (0.05%) | 1568/11486 (13.65%) | 40/11486 (0.35%) | 5.68191 | 0.0824208 |
+| IU-Xray · finding | 608 | 6347 | 0.00103823 | 0/6347 (0.00%) | 73/6347 (1.15%) | 0/6347 (0.00%) | 0/6347 (0.00%) | 849/6347 (13.38%) | 619/6347 (9.75%) | 9.80406 | 1.10674 |
+| SkinCon · finding | 2356 | 18599 | 0.0118762 | 5/18599 (0.03%) | 305/18599 (1.64%) | 4/18599 (0.02%) | 4/18599 (0.02%) | 3463/18599 (18.62%) | 1812/18599 (9.74%) | 6.54437 | 0.252568 |
+| First diagnosis · absent | 292 | 8335 | 0.0118242 | 5/8335 (0.06%) | 333/8335 (4.00%) | 4/8335 (0.05%) | 4/8335 (0.05%) | 6594/8335 (79.11%) | 2698/8335 (32.37%) | 0.241666 | 0.237364 |
+| First diagnosis · early | 318 | 5855 | 0.0196609 | 3/5855 (0.05%) | 274/5855 (4.68%) | 3/5855 (0.05%) | 3/5855 (0.05%) | 4699/5855 (80.26%) | 1532/5855 (26.17%) | 0.188717 | 0.251261 |
+| First diagnosis · late | 320 | 5953 | 0.0101198 | 6/5953 (0.10%) | 212/5953 (3.56%) | 5/5953 (0.08%) | 5/5953 (0.08%) | 4838/5953 (81.27%) | 2112/5953 (35.48%) | 0.224334 | 0.210155 |
+| First diagnosis · present | 129 | 3473 | 0.0221144 | 4/3473 (0.12%) | 153/3473 (4.41%) | 4/3473 (0.12%) | 4/3473 (0.12%) | 2943/3473 (84.74%) | 946/3473 (27.24%) | 0.122693 | 0.214153 |
+| direction · local | 4706 | 47748 | 0.0165712 | 31/47748 (0.06%) | 1017/47748 (2.13%) | 18/47748 (0.04%) | 18/47748 (0.04%) | 14928/47748 (31.26%) | 5676/47748 (11.89%) | 5.27047 | 0.321967 |
+| direction · other_projected | 3 | 3 | 0.00539543 | 0/3 (0.00%) | 1/3 (33.33%) | 0/3 (0.00%) | 0/3 (0.00%) | 2/3 (66.67%) | 0/3 (0.00%) | -0.728917 | 1.5057 |
+| direction · other_trained | 1 | 1 | 9.65591e-06 | 0/1 (0.00%) | 0/1 (0.00%) | 0/1 (0.00%) | 0/1 (0.00%) | 1/1 (100.00%) | 1/1 (100.00%) | 0.000174143 | 9.09578e-10 |
+| direction · prevalence_only | 50 | 488 | 3.35753e-05 | 0/488 (0.00%) | 2/488 (0.41%) | 0/488 (0.00%) | 0/488 (0.00%) | 486/488 (99.59%) | 438/488 (89.75%) | -0.00938834 | 0.0268169 |
+| Binary direct · absent | 3277 | 27456 | 0.0102634 | 10/27456 (0.04%) | 275/27456 (1.00%) | 4/27456 (0.01%) | 4/27456 (0.01%) | 4236/27456 (15.43%) | 1836/27456 (6.69%) | 7.17458 | 0.332438 |
+| Binary direct · early | 2318 | 18096 | 0.0194201 | 13/18096 (0.07%) | 242/18096 (1.34%) | 6/18096 (0.03%) | 6/18096 (0.03%) | 3856/18096 (21.31%) | 1298/18096 (7.17%) | 5.1077 | 0.236176 |
+| Binary direct · late | 2303 | 18336 | 0.0144247 | 9/18336 (0.05%) | 292/18336 (1.59%) | 4/18336 (0.02%) | 4/18336 (0.02%) | 2024/18336 (11.04%) | 1173/18336 (6.40%) | 8.55031 | 0.457834 |
+| Binary direct · present | 1153 | 8976 | 0.0372243 | 12/8976 (0.13%) | 259/8976 (2.89%) | 6/8976 (0.07%) | 6/8976 (0.07%) | 1644/8976 (18.32%) | 635/8976 (7.07%) | 5.818 | 0.394527 |
+
+The pre-binding updates contain no pairs. The two CPU passes verified rank digests, route totals and the original update statistics. The diagnostic is conditional on sampled correct responses with an assigned placebo. No aggregate estimates performance on unselected responses. Training snapshot audit fff5d06c3ddc0139bc4d2e5eb082ebbaf97e2a83b7bc778faf7ba288b090656b. Rank receipts 6cb6976dbe9cd2c809a6f15c367ba87e4105242f0567c504c88369f41cfff2bb. Diagnostic 93e03cffd72dbdbdd88ed48c1034273b59e093f12871d8005541bdf6c8df1da1. Program bd80782dde1a18796de2a135ef4cdddda64c3e81f3921f18013822e519867882.
