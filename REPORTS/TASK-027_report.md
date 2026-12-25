@@ -432,3 +432,7 @@ Across the first 400 optimizer updates of q9_ddx_anchor_p250_g045, 5,870 eligibl
 ## Standardize the scorecard and reserve the dashboard for completed milestones · 2026-12-25T04:28:04Z
 
 FEEDBACK-038 fixes the public method names. Each backbone has one current CausalDDx policy. Historical comparisons remain in the engineering appendix, including CausalDDx-v1. Occlusion-GRPO uses the image occlusion V-PMI reward. No clinical estimates, training schedules or release identities changed. [Details](TASK-027_details.md).
+
+## q9_ddx_anchor_p250_g045 step=505 elapsed=2.395h · 2026-12-25T04:40:20Z
+
+Verified 505 optimizer updates and 129,280 sampled responses. Mean training accuracy was 82.63%, with 6 invalid traces and 0 at the token limit. The ranks generated 7,729,518 tokens. Mean update time was 16.62 seconds. Highest policy allocation was 42.59 GiB. Status RUNNING. [Details](TASK-027_details.md).

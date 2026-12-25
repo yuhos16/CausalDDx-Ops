@@ -1473,3 +1473,31 @@ FEEDBACK-038 fixes the public method names. Each backbone has one current Causal
 We compared 240 table cells including pending markers in two passes and checked the label mapping on a synthetic signature panel. The release reader refused the incomplete clinical table as expected. We kept that check in place and compared the partial tables separately. The five-specialty rehearsal reproduced the same synthetic statistical digest and checked 182 ledger rows twice.
 
 The dashboard remains unchanged. The next update requires completed training, clinical and signature analyses, numerical replay and a verified report. The five-specialty update requires both the primary and historical stages. The final update follows the fixed two-policy factorial study. TASK-018 remains closed.
+
+## q9_ddx_anchor_p250_g045 step=505 elapsed=2.395h · 2026-12-25T04:40:20Z
+
+Verified 505 optimizer updates and 129,280 sampled responses. Mean training accuracy was 82.63%, with 6 invalid traces and 0 at the token limit. The ranks generated 7,729,518 tokens. Mean update time was 16.62 seconds. Highest policy allocation was 42.59 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order dfc8667ca3498ee7ce025107fb27d59ad5f9ff967b47ed91a2f74e3f532e2420. Adapter 13fd8c7b371c3f8f8683c5ffb42608962e4b2c9f659511e81911cd037fd59c79. Snapshot 2cf59d93b6305bd83abd283cf5fe43a47ddc2070464bc0de23683839e90fb2a0 across 17 files. Audit f3d00b3c973f83e869ac7f4417bcd07c50932bff64072fd9b2a96251210503fd. Signed rank receipts b678a46b0780e2571a0816cd70c5d5776aadafe8b3c68beb732391b336aebada.
+
+The independent receipt calculation verified 208,845 directed observations, 44 repeated observations, 3,408 attenuated responses and 36,717 cited and placebo comparisons. Positive unscaled contrasts occurred on 32,835 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.078307, mean placebo minus cited log probability 3.337001, active fraction 0.187605, and mean squared placebo drift 0.466636. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 8,975 first-mention pairs, 0 diagnostic fallbacks and 27,742 direct binary pairs. The first-mention path keeps sampled token IDs. Direct answers use joint encoding. The peak sampled KL was 0.0601864. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 505 was 0.045. The first 200 updates had zero interventions. The active phase has 305 updates and 5 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Active phase | Steps | Effective λ | Intact NLL | Capped NLL | Contrast | Binding loss | Placebo MSE | Over NLL cap % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| q9_ddx_anchor_p250_g045 | 305 | 0.045 | 0.018438 | 0.018005 | 0.120654 | 0.129656 | 0.772627 | 0.078 |
+
+| Update | Effective λ | Pairs | Intact NLL | Binding loss | Placebo MSE | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 200 | 0.0 | 0 | 0.00000 | 0.00000 | 0.00000 | 42.22983 |
+| 201 | 0.045 | 118 | 0.01659 | 0.29208 | 0.04162 | 42.22983 |
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 17706 |
+| SkinCon | 14155 |
+| IU-Xray | 4856 |
