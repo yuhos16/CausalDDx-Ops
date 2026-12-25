@@ -80,3 +80,7 @@ Design aaaee5ceaa488c08c48a3c70514794de07463441736ba5b694f6ec6f276d9238. Span re
 | derm7pt_v1 | 2212 | 1 | ba3fea352a811a3ad4e9967810f57387b20937ffe7e8f309dbcb1ce62582a4d7 |
 | train_filtered_v1 | 2212 | 1 | 39ab0c4330ca9d96ddf25d92929e7daab2fd0aab7184c5c13b22b23323ac47d3 |
 | original | 2212 | 1 | 6b26ef2153d3591d3331a7ce1e7a13357e113069cf8c46cf14e949c3a7d74744 |
+
+## Start mg4_ddx_cfbind_only_g025 · 2026-12-25T10:02:18Z
+
+The 70-hour guard registered mg4_ddx_cfbind_only_g025 at 2026-12-25T10:02:14.809868+00:00 with registered training source 6e9c87a894f8f9031ec15badc5e4a9ceac8e9aaf. The launch revision is 6e9c87a894f8f9031ec15badc5e4a9ceac8e9aaf. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.0, flip coefficient 0.0 and a binding coefficient of zero through 150, then 0.025 from 151 through 600. The intact NLL weight inside binding is 0.50. Reader support. The paired intervention flag is True. The training recipe is b4e4146540e200c69c03dc9b0810cc42edb684b46d02211bbadc7179afd8c62d.
