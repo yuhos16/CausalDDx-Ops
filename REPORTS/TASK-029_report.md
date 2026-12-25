@@ -182,3 +182,7 @@ Before either new clinical scorecard was available, we fixed a secondary check o
 ## Verify first answers for MedGemma-4B CausalDDx-CFBind-only · 2026-12-25T13:26:01Z
 
 MedGemma-4B with CausalDDx-CFBind-only-s2027 produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,439 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-029_details.md).
+
+## Start q9_ddx_cfbind_only_g045 · 2026-12-25T13:26:31Z
+
+The 70-hour guard registered q9_ddx_cfbind_only_g045 at 2026-12-25T13:26:27.193274+00:00 with registered training source 6e9c87a894f8f9031ec15badc5e4a9ceac8e9aaf. The launch revision is 6e9c87a894f8f9031ec15badc5e4a9ceac8e9aaf. Three rollout engines serving four logical queues and four ZeRO-2 policy ranks share the frozen order, SFT adapter, 600 updates and seed 2027. The registered settings use process coefficient 0.0, flip coefficient 0.0 and a binding coefficient of zero through 200, then 0.045 from 201 through 600. The intact NLL weight inside binding is 0.50. Reader support. The paired intervention flag is True. The training recipe is 4dc230f68120bb1054cadb49c827ee2077ba530e6aa050474ca528dd32638c0f. [Details](TASK-029_details.md).
