@@ -122,3 +122,22 @@ The effective coefficient at update 103 was 0.000. The first 103 updates had zer
 | Derm7pt | 0 |
 | SkinCon | 0 |
 | IU-Xray | 0 |
+
+## mg4_ddx_cfbind_only_g025 step=150 elapsed=0.771h · 2026-12-25T10:49:31Z
+
+Verified 150 optimizer updates and 38,400 sampled responses. Mean training accuracy was 76.22%, with 1 invalid traces and 0 at the token limit. The ranks generated 2,321,363 tokens. Mean update time was 17.04 seconds. Highest policy allocation was 32.40 GiB. Status RUNNING.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order 55e301318b4cebdcca2fbc092ec6722a75fe4f429a57c1a06744d5c14cdea9bb. Adapter 5e192dd80ae13f9baeb987c7fa9686d374403d4e9e6e2523afb98ce2ae6c7562. Snapshot 2c6aa4e449e904483f04d833f4553723e06e6008fb31966113a59c28895a437a across 17 files. Audit 1c8f5ac08c09343360fc3cd755b44f8f173501a656cb0e5c4f81f6647a28e3d4. Signed rank receipts 69184430a0c10f9453bcc71197e5d2d672fc097da3b753c1445ef3f003f4c990.
+
+The independent receipt calculation verified 64,506 directed observations, 33 repeated observations, 0 attenuated responses and 0 cited and placebo comparisons. Positive unscaled contrasts occurred on 0 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.000000, mean placebo minus cited log probability 0.000000, active fraction 0.000000, and mean squared placebo drift 0.000000. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 0 first-mention pairs, 0 diagnostic fallbacks and 0 direct binary pairs. The first-mention path keeps sampled token IDs. Direct answers use joint encoding. The peak sampled KL was 0.00689785. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 150 was 0.000. The first 150 updates had zero interventions. The active phase has 0 updates and 0 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 0 |
+| SkinCon | 0 |
+| IU-Xray | 0 |
