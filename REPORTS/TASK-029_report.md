@@ -663,3 +663,7 @@ The deterministic replay matched the statistical file byte for byte. A separate 
 ## Audit GPU utilization across the recorded windows · 2026-12-25T17:37:57Z
 
 From 2026-12-25T10:01:21.498Z through 2026-12-25T17:37:58.202Z the seven devices averaged 40.80–80.13% utilization per card. The supervisor, sampler and preemptible guard have PIDs 1216115, 1903 and 3131. Guard mode at the last poll was keepalive. No optimizer step is inferred from telemetry. [Details](TASK-029_details.md).
+
+## Verify both four-cell comparisons and the sixteen-policy signature analysis · 2026-12-25T17:38:36Z
+
+The two CausalDDx-CFBind-only policies completed 1,200 updates and 307,200 sampled training responses at seed 2027. They used 99,455 paired interventions and zero Derm1M pairs. Both runs used exact outcome and format rewards, no process advantage, no clinical shaping and no faithfulness gate. The signed route tables separate first diagnoses, direct diagnostic fallbacks and binary findings. The four-cell table reports 152 policy intervals and 266 effect intervals across both backbones with 10,000 shared cluster draws per endpoint. The MedGemma comparisons include changes in the process and unmapped weights. The Qwen interaction concerns the registered reward and binding bundles. [Details](TASK-029_details.md).

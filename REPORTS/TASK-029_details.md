@@ -4326,3 +4326,16 @@ One-second telemetry is time weighted. We use the independent ten-second series 
 | Current node | 6 | 73.837 | 74.233 | 27396.7 | 381.39 | 0 | 70.426 |
 
 Summary SHA-256 3b0a92bc1d2d579509f44049c89bda418964de31e2eea7f73c909d2f83c260cb.
+
+## Verify both four-cell comparisons and the sixteen-policy signature analysis · 2026-12-25T17:38:36Z
+
+The two CausalDDx-CFBind-only policies completed 1,200 updates and 307,200 sampled training responses at seed 2027. They used 99,455 paired interventions and zero Derm1M pairs. Both runs used exact outcome and format rewards, no process advantage, no clinical shaping and no faithfulness gate. The signed route tables separate first diagnoses, direct diagnostic fallbacks and binary findings. The four-cell table reports 152 policy intervals and 266 effect intervals across both backbones with 10,000 shared cluster draws per endpoint. The MedGemma comparisons include changes in the process and unmapped weights. The Qwen interaction concerns the registered reward and binding bundles.
+
+The clinical record covers 156,604 first answers in 112 shards, 48 new rows and six paired comparisons against three references per backbone. The reciprocal crossover includes 20 cells, 7,900 slots and 160 shards. The sealed signature analysis covers 85,952 leading questions and 64,816 risk records across sixteen policies. The independent calculation checked 5,508 estimates. All 238 combinations of prior policies and outcome panels agreed with the earlier archive. Of 768 signature files, 672 came from the sealed archive. Only the two new adapters generated additional predictions. No paid API calls were made.
+
+Each step-600 snapshot passed a second CPU check against the registered digest. The archived states retain the four FP32 optimizer partitions, BF16 adapter and four rank RNG states. All 2,304 responses in the nine saved training queues passed replay. Intervals condition on one training seed. Repeated benchmark evaluations limit claims of independent validation. We retained every registered endpoint and made no test-based selection.
+
+| Policy | Pairs | Derm1M pairs | Adapter SHA-256 | Step-600 snapshot SHA-256 |
+| --- | ---: | ---: | ---: | ---: |
+| mg4_ddx_cfbind_only_g025 | 51075 | 0 | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 09a876537772a97f38e39a7a6eddf502839c9d7415f38e93998f2bf35af08359 |
+| q9_ddx_cfbind_only_g045 | 48380 | 0 | 2648b343b4799f9215e2134a59558f3ddf659e97ffa4038f4a47cc21d037fbc4 | d766433b5d2a900f3ed106478d1bb3d6cf9db1d3f6cc78647d566a00bcba14d8 |
