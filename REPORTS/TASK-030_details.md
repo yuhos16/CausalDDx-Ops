@@ -723,3 +723,22 @@ Internal IDs `mg4_grpo_only_p125_u100` and `mg4_ddx_cfbind_only_g025`. Left revi
 | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | Fitzpatrick17k | Acc | 3000 | 3000 | 76.30 | 75.47 | +0.83 [-0.27, +2.00] |
 | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | Fitzpatrick17k | BAcc | 3000 | 3000 | 76.30 | 75.47 | +0.83 [-0.26, +1.95] |
 | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | Fitzpatrick17k | Sensitivity | 3000 | 3000 | 68.07 | 61.47 | +6.60 [+4.85, +8.39] |
+
+## q9_ddx_anchor_p250_g015 step=3 elapsed=0.061h · 2026-12-25T20:55:00Z
+
+Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 80.99%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,476 tokens. Mean update time was 21.34 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING.
+
+Reassembled 58,195,968 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 4 pending queues reconciled. Order b46e91cef40dde279b8c78be29cc39d871a829974b40672b24349d4a119ace35. Adapter 56738fd29a4056aeef380c26b4f731087f32a63a8d846d3644ce8dd06349dbec. Snapshot 1c826b9c94520ed7a2f0b061edba7b4a4e9506ed3c7f78d4dbbe08d1aee92b69 across 17 files. Audit df1c391ce15189056fec9f0367478c0bb95f77bf1f9eb61866414eca5c9cf122. Signed rank receipts 8586c224fa504662bdbcbe5bab9e1067e65b54a8e5d79a8f8d11b9032f88e050.
+
+The independent receipt calculation verified 1,273 directed observations, 0 repeated observations, 46 attenuated responses and 0 cited and placebo comparisons. Positive unscaled contrasts occurred on 0 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.000000, mean placebo minus cited log probability 0.000000, active fraction 0.000000, and mean squared placebo drift 0.000000. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 0 first-mention pairs, 0 diagnostic fallbacks and 0 direct binary pairs. The first-mention path keeps sampled token IDs. Direct answers use joint encoding. The peak sampled KL was 5.27085e-05. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 3 was 0.000. The first 3 updates had zero interventions. The active phase has 0 updates and 0 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 0 |
+| SkinCon | 0 |
+| IU-Xray | 0 |
