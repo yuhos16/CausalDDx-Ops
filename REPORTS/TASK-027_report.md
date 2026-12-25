@@ -525,3 +525,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-25T05:34:29Z
 
 Compare each of the two first-mention policies with Outcome-GRPO and CausalDDx-GRPO-only (ontology). Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. Historical CausalDDx-GRPO-only and Outcome-GRPO measurements retain their original file hashes. We retain the same 395 cases for both backbones. There is no model selection. [Details](TASK-027_details.md).
+
+## Bind six policies to the first structured diagnosis responses · 2026-12-25T05:35:24Z
+
+The new policy, CausalDDx-GRPO-only (ontology) and Outcome-GRPO share identical questions within each family. The frozen extraction covers 2,370 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-027_details.md).
