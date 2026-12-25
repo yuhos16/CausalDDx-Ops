@@ -677,3 +677,7 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 ## Link structured first answers to volunteered checklist coverage · 2026-12-25T05:54:52Z
 
 These are retrospective counts at the fixed endpoints. With the ontology CausalDDx-GRPO-only reference, Qwen CausalDDx missed 13 additional DDI malignancies and recovered none. It corrected 49 benign errors and introduced two. MedGemma CausalDDx recovered 12 malignancies and lost four. On unseen SkinCon concepts, MedGemma reduced false alarms from 1,385 to 609 and true positives from 71 to 59. Qwen increased true positives from 48 to 69 and false alarms from 115 to 203. The direction of the change depends on the endpoint and the reference. The MedGemma comparisons depend on the control version. Historical structured first answers exceed the current point estimates on DDI BAcc, Derm7pt melanoma recall and IU-Xray negative specificity. We restrict comparative claims to the named references. [Details](TASK-027_details.md).
+
+## Bind the in-domain adapters and twelve sealed reference policies · 2026-12-25T05:55:25Z
+
+The two new adapters add 10,744 leading questions and 8,102 intact risk records. Twelve prior policies contribute 576 files containing 113,076 responses. Each reused file and its original metadata must match the archived seal byte for byte. Both inference suites use the same original questions, option strings, protected input order and visual editors. Only new adapters can enter the inference pool. [Details](TASK-027_details.md).

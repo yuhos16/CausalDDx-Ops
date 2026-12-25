@@ -3921,3 +3921,28 @@ VALOR in TASK-009 used an additional DermLIP expert. Its DDI BAcc was 66.40% and
 | TASK-027 | mg4_ddx_anchor_p125_g025 | IU-Xray | Neg. Spec. / Pos. F1 | 99.64 / 84.78 | 39/51 | 554/556 | 0 | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 8038821e62bbf0f10752d59fe6fc8265ab51aefc58c4ed99ccfe2c89c7a13a50 |
 
 Historical verification 8328197b7808d1d798043e34273a483eff0bf3a15048f20d7ccb87e50fbc1927. Verification program 60e6e76586f5ba2ef9fbda96833d43e8730290f5bec814074e1903a866f5542c. Ledger 9929a26744b67af9460778f9d46dcb1b0fadc32e110cfde9b44314cd71e657ed. Audit 76b3105561724194e4960115ec8ccca26e7ee74a5ab42ef7d928aaf8506807d7.
+
+## Bind the in-domain adapters and twelve sealed reference policies · 2026-12-25T05:55:25Z
+
+The two new adapters add 10,744 leading questions and 8,102 intact risk records. Twelve prior policies contribute 576 files containing 113,076 responses. Each reused file and its original metadata must match the archived seal byte for byte. Both inference suites use the same original questions, option strings, protected input order and visual editors. Only new adapters can enter the inference pool.
+
+C1 uses 2,765 Derm7pt checklist questions, 607 IU-Xray questions and the fixed 2,000-question SkinCon sample. C2 uses 395 Derm7pt, 656 DDI and 3,000 Fitzpatrick17k questions. DDI V–VI is nested. The diagnosis labels, eligible intervention subsets, and class counts enter only after the combined seal. The historical three-absence definition differs from the manipulation criteria. Every threshold is descriptive. Training and the clinical roster are frozen.
+
+SkinCon ab6f6bdee4d2ae9f54b32ffe69b181e95cc7edab4443d0b22496af2928c3bd1b. Earlier design c443d5c1269edb4eda148af1cdc3e914398d60426a71cff67969b111d36b4d3f. Earlier seal 9aaef49d33f95d10dd77effaf4cc4d0dbd052ad0a60c3939ff037e3886a539f6. Current design 06568a213f259a5427c5758782f36bafeeb17657b20827a9318ca8cfa21621c5. Worker programs d76ea7e7989a656689f3d5a4cfcb9f4c63e20506be0e375eae620eaca76c954c. Analysis programs 17ee8a84444067c2a3371b9d70b0d875ee8642186def8ce288e1339ef3866dfd. Tested release 2ace519e3baafec10ae1b9ead65ab99f0780e970.
+
+| Policy | Checkpoint step | Adapter SHA-256 or base revision | Digest of all six archived prediction receipts |
+| --- | ---: | ---: | ---: |
+| MedGemma Zero-shot | 0 | 290cda5eeccbee130f987c4ad74a59ae6f196408 | 551cb699c6561051224bd2c362d666c27b264a7700a1f65bc29ae2c5966a48db |
+| MedGemma SFT | 2643 | 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535 | 7404bb5785f8b4ce913b04e8d10660448f1169998030c304288977bc4972f5cd |
+| MedGemma Outcome-GRPO | 600 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 6fc338dcd96d75409140dd8b3bba5655ff23b2557c24c7e373aecb3f4027b25a |
+| MedGemma Occlusion-VPMI-GRPO | 600 | f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98 | 864226b20ce3d64dbc87c593f9c8abdef474aa3dd3af210d3703b4d6eb96b2c0 |
+| MedGemma CausalDDx-GRPO-only (ontology) | 600 | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | c851f8ba45402c44342383dc2e1e28b0ccbe864a8be58272ac610bfa8729b083 |
+| MedGemma CausalDDx-v1 | 600 | fddc562acd3cc2ca12a776ec9235cfd19726c861e736109f34fc4ff31ad4a18c | c99bdf3a43b06108327cc94854ddfd32aaed7f2614e6cf57f2fd4a9afdc724ad |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 600 | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 913292fbf0cb33bd8c2f2f65fa25276af9deb10af626c042a1d3ac1933d02131 |
+| Qwen Zero-shot | 0 | c202236235762e1c871ad0ccb60c8ee5ba337b9a | f5ece9fb3e03078944f999a5175a6818186d9886328225903785ff9a98aa1f46 |
+| Qwen SFT | 2643 | 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd | 1a40ef1d9fe5715ca3fd74b25acd6662c016cd26f1f66447122af2c10a9aa7a9 |
+| Qwen Outcome-GRPO | 600 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 136d1a8f87e6fe28e707ebbde5e6d8144181031fff7c4978d7a71418d92ba3fc |
+| Qwen Occlusion-VPMI-GRPO | 600 | 37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3 | 085c0b304f3c69c82d52c986c7a011a0b6527d51472c99e1711b206f1aa03fca |
+| Qwen CausalDDx-GRPO-only (ontology) | 600 | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 6102b5905459904ea46edc40611d2d37d4a7b21c39c4109aa8c10317a544bdd0 |
+| Qwen CausalDDx-v1 | 600 | b8c662b519700bce04561979bb49468d97b9b262bd7328f9d51dd7a4b4fbfe95 | 9abe58fcf3bad5730674271ef9baceb0c38567b377e5d44a282c20207101578b |
+| Qwen CausalDDx first diagnosis (0.250, 0.045) | 600 | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 69178040769d3748afed506bc21f0ad6fe85b865b1887b1647b833424799fba6 |
