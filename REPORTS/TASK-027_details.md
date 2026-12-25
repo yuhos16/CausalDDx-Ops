@@ -466,3 +466,15 @@ The effective coefficient at update 600 was 0.025. The first 150 updates had zer
 Seven physical GPUs are processing eight logical evaluation shards for medgemma_4b at the 600-update endpoint. The seven tasks cover 39,151 questions and 78,302 first responses across the two prompt styles. Every invalid first answer remains in the primary denominator. Any extra constrained answer has a separate record and never replaces the first response. The DDI V–VI subgroup will retain its invalid predictions in both classes.
 
 The 70-hour guard is d7_clinical_mg4_ddx_anchor_p125_g025. Adapter SHA-256 is 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde.
+
+## Pin five MedGemma development adapters · 2026-12-25T01:47:45Z
+
+Five step-600 adapters are committed under 3fc77d21c198c2967456b865327cf77344ae67f0ea4ed25bdb793a0ee48ecc5a. Four supply sealed answers to the same 1,840 screened development questions, verified byte for byte. One will run new inference. The roster was fixed in advance.
+
+| Policy | Adapter SHA-256 |
+| --- | ---: |
+| MedGemma Outcome-GRPO | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 |
+| MedGemma Occlusion-VPMI-GRPO | f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98 |
+| MedGemma CausalDDx-GRPO-only (ontology) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 |
+| MedGemma CausalDDx-v1 | fddc562acd3cc2ca12a776ec9235cfd19726c861e736109f34fc4ff31ad4a18c |
+| MedGemma CausalDDx first diagnosis (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde |
