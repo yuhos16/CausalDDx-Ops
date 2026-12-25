@@ -1921,3 +1921,40 @@ The four policies share identical questions within each family. The frozen extra
 | --- | --- |
 | assignments.json | 54e70ff70e83a5b8721cbe60a529b9b718a3dedb5f3ff8f458ef408cb6a616ef |
 | design.json | d8aa8db817ccc73619b0c9935604fc0321dc3253c1865d13cc303136b56023fe |
+
+## Verify training utilization for 2 matched runs · 2026-12-25T16:50:50Z
+
+We isolated 2 training windows on seven devices. Logged wall-clock throughput ranged from 15.01 to 15.04 sampled responses per second across these runs. Clinical and signature inference, compilation before the first update, and preemptible checks outside training are excluded from these windows.
+
+The windows run from the first completed update to the indicated checkpoint. Times are from the UTC training log with one-second resolution. They include checkpoint overhead between updates. Mean step time and the wait fraction use the finer monotonic step timers. The post-update interval includes CPU handling and distributed synchronization and cannot isolate queue latency by itself. Generation and policy computations overlap. The number of sampled responses per second divides the number of updates in each window times 256 by wall-clock seconds.
+
+| Run | Updates | Mean step s | Mean post-update ms | P95 ms | Max ms | Post-update share | Responses/s | Min rollout free GiB | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_ddx_cfbind_only_g025 | 599 | 16.974 | 2698.18 | 11042.97 | 12638.54 | 15.8959% | 15.037 | 8.61 | 32.65 |
+| q9_ddx_cfbind_only_g045 | 599 | 17.034 | 4103.31 | 11556.12 | 13107.03 | 24.0896% | 15.009 | 3.37 | 42.60 |
+
+| Run | First completion | End | Wall s | Least observed s per card | Gaps over 30 s across cards | Mean GPU % |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| mg4_ddx_cfbind_only_g025 | 2026-12-25T10:06:28.000Z | 2026-12-25T12:56:26.000Z | 10198.0 | 10196.21 | 0 | 69.71 |
+| q9_ddx_cfbind_only_g045 | 2026-12-25T13:30:51.000Z | 2026-12-25T16:21:08.000Z | 10217.0 | 10216.75 | 0 | 75.84 |
+
+Utilization and memory means are time weighted. A second 10-second sampler fills only intervals above three seconds in the one-second series. Intervals still longer than thirty seconds are excluded. The independent 10-second mean is also shown. GPU 2 serves two logical queues sequentially with a single resident engine. These observations describe this seven-device execution. They cannot establish identical throughput or numerical trajectories on eight devices.
+
+| Run | GPU | Assignment | GPU % | 10 s series % | Memory % | Peak memory % | Largest gap s | Extra samples |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_ddx_cfbind_only_g025 | 0 | Rollout 0 | 33.969 | 33.692 | 80.784 | 80.7957 | 1.291 | 0 |
+| mg4_ddx_cfbind_only_g025 | 1 | Rollout 1 | 35.064 | 35.406 | 80.772 | 80.7957 | 1.208 | 0 |
+| mg4_ddx_cfbind_only_g025 | 2 | Rollout 2 and 3 | 70.586 | 71.244 | 80.656 | 80.6573 | 1.209 | 0 |
+| mg4_ddx_cfbind_only_g025 | 3 | Policy 0 | 89.536 | 89.539 | 71.891 | 72.1734 | 1.2 | 0 |
+| mg4_ddx_cfbind_only_g025 | 4 | Policy 1 | 90.507 | 90.986 | 70.434 | 71.9048 | 1.196 | 0 |
+| mg4_ddx_cfbind_only_g025 | 5 | Policy 2 | 87.553 | 87.84 | 70.907 | 71.9902 | 1.258 | 0 |
+| mg4_ddx_cfbind_only_g025 | 6 | Policy 3 | 80.751 | 80.728 | 71.52 | 71.9862 | 1.263 | 0 |
+| q9_ddx_cfbind_only_g045 | 0 | Rollout 0 | 44.365 | 44.568 | 91.704 | 91.7074 | 1.322 | 0 |
+| q9_ddx_cfbind_only_g045 | 1 | Rollout 1 | 45.507 | 44.04 | 91.657 | 91.6585 | 1.297 | 0 |
+| q9_ddx_cfbind_only_g045 | 2 | Rollout 2 and 3 | 91.12 | 91.341 | 91.609 | 91.6138 | 1.295 | 0 |
+| q9_ddx_cfbind_only_g045 | 3 | Policy 0 | 91.95 | 92.189 | 92.594 | 93.2234 | 1.291 | 0 |
+| q9_ddx_cfbind_only_g045 | 4 | Policy 1 | 92.633 | 93.776 | 91.705 | 91.7379 | 1.288 | 0 |
+| q9_ddx_cfbind_only_g045 | 5 | Policy 2 | 76.853 | 77.423 | 91.864 | 92.5926 | 1.288 | 0 |
+| q9_ddx_cfbind_only_g045 | 6 | Policy 3 | 88.446 | 89.127 | 92.259 | 92.5926 | 1.282 | 0 |
+
+Summary f31a197a4302ea171d2d0b54002506f21fe4ce83f768f872b1deb02f7bb95757. Source-window digests for the one-second and ten-second logs are fdf3eda197cdd48d66f1e1b21884c46dcfa2493787986dcc15a069ad2b42e0fd and 9eca9f664502fbaa818775f51e7c52022b7f2bcc0e67543682f0e47be6fc3d79. A second guarded computation independently reread both streams and matched the summary byte for byte.

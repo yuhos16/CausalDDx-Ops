@@ -302,3 +302,7 @@ Compare CausalDDx-CFBind-only with Outcome-GRPO, CausalDDx-GRPO-only and CausalD
 ## Bind eight policies to the first structured diagnosis responses · 2026-12-25T16:50:12Z
 
 The four policies share identical questions within each family. The frozen extraction covers 3,160 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-029_details.md).
+
+## Verify training utilization for 2 matched runs · 2026-12-25T16:50:50Z
+
+We isolated 2 training windows on seven devices. Logged wall-clock throughput ranged from 15.01 to 15.04 sampled responses per second across these runs. Clinical and signature inference, compilation before the first update, and preemptible checks outside training are excluded from these windows. [Details](TASK-029_details.md).
