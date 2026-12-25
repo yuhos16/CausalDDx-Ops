@@ -306,3 +306,7 @@ The four policies share identical questions within each family. The frozen extra
 ## Verify training utilization for 2 matched runs · 2026-12-25T16:50:50Z
 
 We isolated 2 training windows on seven devices. Logged wall-clock throughput ranged from 15.01 to 15.04 sampled responses per second across these runs. Clinical and signature inference, compilation before the first update, and preemptible checks outside training are excluded from these windows. [Details](TASK-029_details.md).
+
+## Audit seven GPU timelines through clinical inference · 2026-12-25T16:50:59Z
+
+Across seven GPUs from 2026-12-25T10:01:21.000Z through the end of clinical inference at 2026-12-25T16:47:15.723Z, the wall-time weighted utilization was 68.46%. The two completed training windows averaged 71.14%. The overall figure includes keepalive periods and time outside the identified jobs. [Details](TASK-029_details.md).
