@@ -764,7 +764,7 @@
         </div>
 
         <p class="text-base text-neutral-600">
-          <strong>指标提示：</strong>加粗下划线为每列同底座最优值；<strong>BAcc（均衡准确率）<button type="button" class="metric-q" data-metric="bacc">?</button></strong> = 各病种召回率的算术平均，点击表头任意 <span class="metric-q !ml-0 !mr-0">?</span> 可查看完整公式与出处。
+          <strong>指标提示：</strong>加粗下划线为每列同底座最优值；<strong>BAcc（均衡准确率）<button type="button" class="metric-q" data-metric="bacc">?</button></strong> = 各病种召回率的算术平均，Derm7pt Sens. 为黑色素瘤召回率，DDI V–VI Sens. 为恶性召回率；点击表头任意 <span class="metric-q !ml-0 !mr-0">?</span> 可查看完整公式与出处。
         </p>
 
         <div class="overflow-x-auto">
@@ -956,7 +956,7 @@
           <div class="text-sm font-black uppercase tracking-widest text-neutral-500">Project Dashboard · Milestone Log</div>
           <h2 class="text-3xl sm:text-4xl font-black text-black">阶段里程碑更新日志</h2>
         </div>
-        <div id="dashboard-updated" class="text-sm font-bold text-neutral-600 tabular-nums">最后更新：2026-12-25 18:00 CST</div>
+        <div id="dashboard-updated" class="text-sm font-bold text-neutral-600 tabular-nums">最后更新：2026-12-26 00:08 CST</div>
       </div>
 
       <div class="card p-6 sm:p-8">
@@ -971,29 +971,17 @@
               </tr>
             </thead>
             <tbody id="changelog-body">
-              <tr>
-                <td class="whitespace-nowrap">2026-12-25</td>
-                <td class="whitespace-nowrap">五科室独立评测完成</td>
-                <td>CausalDDx 完成皮肤科、胸片、眼科、乳腺超声与病理评测。表 4 附表按科室列出两种底座的结果。</td>
-                <td class="text-right whitespace-nowrap">已完成</td>
-              </tr>
-              <tr>
-                <td class="whitespace-nowrap">2026-12-25</td>
-                <td class="whitespace-nowrap">双底座 CausalDDx 评测完成</td>
-                <td>Qwen3.5-9B 与 MedGemma-4B 的 Derm7pt BAcc 分别为 55.70% 和 55.87%。相对 Outcome-GRPO 的 Visual ΔP 分别为 −0.98 和 +1.97 个百分点。</td>
-                <td class="text-right whitespace-nowrap">已完成</td>
-              </tr>
               <tr class="row-highlight">
                 <td class="whitespace-nowrap">2026-12-25</td>
-                <td class="whitespace-nowrap">MedGemma-4B On-Policy 诊断绑定突破</td>
-                <td>CausalDDx (0.125, 0.025) 在 DDI BAcc (64.6%)、Derm7pt 恶性召回 (57.4%)、IU-Xray 阴性特异度 (99.6%) 创同底座新高；全项目统一命名口径</td>
+                <td class="whitespace-nowrap">五科室独立评测完成</td>
+                <td>CausalDDx 完成皮肤科、胸片、眼科 RFMiD、乳腺超声 BUSI 与病理 PathVQA 独立评测；表 4 附表按科室列出双底座结果。</td>
                 <td class="text-right whitespace-nowrap">已完成</td>
               </tr>
               <tr>
                 <td class="whitespace-nowrap">2026-12-25</td>
-                <td class="whitespace-nowrap">5 临床科室独立基准矩阵封存</td>
-                <td>新增眼科 RFMiD (640 图×24 征象)、乳腺超声 BUSI (780 原始图)、病理 PathVQA (6,719 题)，连同皮肤科与胸片构成 5 科室评测体系</td>
-                <td class="text-right whitespace-nowrap">评测中</td>
+                <td class="whitespace-nowrap">双底座 On-Policy 诊断绑定评测完成</td>
+                <td>MedGemma-4B CausalDDx (0.125, 0.025) 相对本体版过程对照在 DDI BAcc (+3.4 pp)、恶性召回 (+4.7 pp) 与 Visual ΔP (+8.0 pp) 上实现提升，IU-Xray 阴性特异度达 99.6%；Qwen3.5-9B 完整版及统一命名口径同步落地。</td>
+                <td class="text-right whitespace-nowrap">已完成</td>
               </tr>
               <tr>
                 <td class="whitespace-nowrap">2026-12-24</td>
@@ -1129,11 +1117,11 @@
       mg4: [
         ["deepseek-flash (商用前沿零样本)", "37.2 / 58.4", "48.5 / 35.4", "76.6", "49.9 / 68.1", "25.3 / 76.5", "48.8 / 92.5", "<span class='best'>53.3</span>", "row-subtle"],
         ["SFT-Only (同起点监督微调)", "44.0 / 22.8", "57.9 / <span class='best'>54.2</span>", "72.4", "48.6 / 93.6", "56.6 / 92.3", "85.1 / 99.5", "44.2", ""],
-        ["Outcome-GRPO (仅结果奖励)", "55.6 / 52.5", "54.9 / 37.5", "76.8", "<span class='best'>54.3</span> / 91.2", "60.0 / 93.6", "83.3 / 99.1", "<span class='best'>44.3</span>", ""],
+        ["Outcome-GRPO (仅结果奖励)", "55.6 / 52.5", "54.9 / 37.5", "<span class='best'>76.8</span>", "<span class='best'>54.3</span> / 91.2", "60.0 / 93.6", "83.3 / 99.1", "<span class='best'>44.3</span>", ""],
         ["Occlusion-GRPO (遮图法)", "54.3 / 50.5", "<span class='best'>58.8</span> / 33.3", "72.9", "48.0 / 91.1", "57.1 / 92.9", "82.6 / 99.5", "43.9", ""],
         ["<a href='https://arxiv.org/pdf/2512.16201.pdf' target='_blank' rel='noopener noreferrer' class='underline underline-offset-4 decoration-neutral-400 hover:decoration-black font-semibold'>VALOR</a> (外部专家 DermLIP)", "58.7 / <span class='best'>61.4</span>", "<span class='best'>58.8</span> / 39.6", "74.7", "50.5 / 93.8", "59.7 / 93.3", "<span class='best'>85.4</span> / 99.3", "44.0", ""],
         ["Step-Label-GRPO (人工步骤标签)", "<span class='best'>61.7</span> / 44.6", "56.7 / 41.7", "75.8", "46.1 / <span class='best'>94.7</span>", "<span class='best'>61.1</span> / <span class='best'>94.0</span>", "84.2 / 99.3", "43.8", ""],
-        ["CausalDDx-GRPO-only", "57.1 / 50.5", "58.5 / 45.8", "<span class='best'>78.1</span>", "47.7 / 94.6", "57.4 / 92.9", "83.9 / 99.5", "44.2", "row-subtle"],
+        ["CausalDDx-GRPO-only", "58.1 / 54.5", "54.2 / 35.4", "76.7", "53.5 / 92.6", "49.8 / 89.8", "83.9 / 99.5", "<span class='best'>44.3</span>", "row-subtle"],
         ["CausalDDx (0.125, 0.025)", "55.9 / 57.4", "58.0 / 43.8", "76.1", "48.6 / 94.5", "55.9 / 92.3", "84.8 / <span class='best'>99.6</span>", "43.9", "row-highlight"],
       ]
     };
