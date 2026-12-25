@@ -11,3 +11,7 @@ Both CPU passes verified 14 policies, 43,279 prompt and style pairs per policy, 
 ## Part B1 responses progress · 2026-12-25T07:00:12Z
 
 Committed 71,623 of 552,154 new first responses in 530 atomic files. The seven devices averaged 82.19% utilization from 2026-12-25T06:31:52Z. The phase is open and no new scores have been released.
+
+## Part B1 responses progress · 2026-12-25T07:29:37Z
+
+Committed 172,288 of 552,154 new first responses in 1,278 atomic files. The seven devices averaged 83.58% utilization from 2026-12-25T06:31:52Z. The phase is open and no new scores have been released.

@@ -46,3 +46,9 @@ Qwen3.5-9B 71,623. 61 of 532 policy, panel and rank combinations are complete. P
 Training extracts the first matched answer. In-domain structured scoring requires exactly one complete pair. Multiple complete pairs count as missing in the structured diagnostics even when the training trace passes its format check. A single nonempty unrecognized label has a separate counter. Both outcomes count as primary errors. Constrained secondary answers leave the primary score unchanged. This check addresses the distinction in external audit C3. It uses synthetic traces and leaves all training, inference and scoring code unchanged.
 
 The 22 new cases passed. With the existing extraction and retry suites, 48 tests passed independently at the current revision and the queued factorial revision. The [test module](https://github.com/yuhos16/CausalDDx/blob/9a3b0cc5b7503e0f83c099fd236e7011081e3f6b/tests/test_first_response_contracts.py) is isolated on the analysis branch. Source file SHA-256 718579dd43bdde39e22bfff1e1578a2ce5f7a22803b2010075fad63d3b23c77d. CPU test receipt 318277c3b18f5607bc52d6a6e06244eb5d19874a6faa60381edb0fe95e7c9a7b.
+
+## Part B1 responses progress · 2026-12-25T07:29:37Z
+
+Committed 172,288 of 552,154 new first responses in 1,278 atomic files. The seven devices averaged 83.58% utilization from 2026-12-25T06:31:52Z. The phase is open and no new scores have been released.
+
+Qwen3.5-9B 172,288. 147 of 532 policy, panel and rank combinations are complete. Progress uses the committed filenames and signed batch sizes. The phase seal will verify every record. Guarded launch PID 967563, sampler PID 1903, preemptible guard PID 3131 in dormant mode. Hardware counters include startup. Inventory of file names and byte counts d98acf39a7db3dce8abf365b509990708a6a512588d232673dfdb39fca098b1e.
