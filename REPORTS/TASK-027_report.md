@@ -448,3 +448,7 @@ Seven physical GPUs are processing eight logical evaluation shards for qwen3_5_9
 ## Pin five Qwen development adapters · 2026-12-25T05:06:47Z
 
 Five step-600 adapters are committed under e170de43968604b90cb916e82a0bb15304b3a961891bc700738ee54f6a51fc34. Four supply sealed answers to the same 1,840 screened development questions, verified byte for byte. One will run new inference. The roster was fixed in advance. [Details](TASK-027_details.md).
+
+## Verify the first-mention and fallback counts for q9_ddx_anchor_p250_g045 at 600 · 2026-12-25T05:07:10Z
+
+Across the first 600 optimizer updates of q9_ddx_anchor_p250_g045, 11,824 eligible pairs scored a sampled first diagnosis, 0 used the diagnostic fallback and 36,442 used a direct binary answer. The sampled diagnosis mean intact NLL was 0.0143604 nats. The strict 2-nat ceiling was exceeded on 10/11824 (0.08%). Both terms exceeded their caps on 7/11824 (0.06%). Derm1M contributed 132,608 aligned claims with unit global weight and zero visual pairs. [Details](TASK-027_details.md).
