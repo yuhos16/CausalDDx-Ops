@@ -541,3 +541,7 @@ We isolated 2 training windows on seven devices. Logged wall-clock throughput ra
 ## Account for Qwen3.5-9B development log loss by paired choice · 2026-12-25T05:36:50Z
 
 This exploratory comparison uses only 181 screened Derm7pt development cases. It counts 362 paired decisions because each case has two fixed donor texts. All scores condition on the five listed options. The first choice is the first maximum in fixed option order. The two percentage columns measure correct first choices and ties at the maximum. [Details](TASK-027_details.md).
+
+## Separate clinical and concurrent work on the seven devices · 2026-12-25T05:37:03Z
+
+The seven cards averaged 61.03% utilization over the two clinical windows and 73.85% during the clinical child processes themselves. The six devices outside each final shard supplied 2.56218 GPU-hours after their initial ranks exited. Named auxiliary jobs held those devices for 1.85157 GPU-hours, or 72.27% of the available time. Those jobs are reported separately below. [Details](TASK-027_details.md).

@@ -3183,3 +3183,32 @@ Each row gives the endpoint minus control contribution to the overall difference
 | Outcome-GRPO | Direct | +0.3083 [+0.1458, +0.4727] | +0.3424 [+0.1753, +0.5131] | -0.0342 [-0.0582, -0.0108] | +0.0181 [-0.0280, +0.0619] |
 
 Intervals use 10,000 paired case resamples stratified by target. Both donor texts stay together. Intervals are pointwise and exclude variation across training runs. Subgroups depend on predictions, so these contributions describe the observed difference and do not identify causal effects. They do not establish calibration, select a policy or modify any fixed scores. The same analysis was specified after the MedGemma aggregate and before Qwen readback. Independent scalar calculations, an alternate resampling implementation and reconciliation with the sealed summaries verified 1,296 values and limits. Maximum discrepancy 1.42e-14. SHA-256 c3a37e43e50e0dd4c5d44f0e7dd72e5eb3320fcfc36654e3677b3238183abd2f.
+
+## Separate clinical and concurrent work on the seven devices · 2026-12-25T05:37:03Z
+
+The seven cards averaged 61.03% utilization over the two clinical windows and 73.85% during the clinical child processes themselves. The six devices outside each final shard supplied 2.56218 GPU-hours after their initial ranks exited. Named auxiliary jobs held those devices for 1.85157 GPU-hours, or 72.27% of the available time. Those jobs are reported separately below.
+
+| Arm | Final device | Elapsed min | Released GPU-h | Reassigned GPU-h | Assigned % | Auxiliary jobs | Maximum overrun s | Window utilization % |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| mg4_ddx_anchor_p125_g025 | 5 | 27.03 | 1.32603 | 0.84148 | 63.46 | 18 | 0.000 | 54.83 |
+| q9_ddx_anchor_p250_g045 | 4 | 25.42 | 1.23616 | 1.01009 | 81.71 | 18 | 0.000 | 67.62 |
+
+| Activity | Allocated GPU-h | Observed GPU-h | Coverage % | Utilization integral GPU-h | Utilization % | Time at zero % | Mean memory % |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Paired development contexts | 0.74211 | 0.74211 | 100.00 | 0.58994 | 79.50 | 9.68 | 26.88 |
+| Matched training labels | 0.60381 | 0.60381 | 100.00 | 0.35309 | 58.48 | 15.20 | 27.18 |
+| Development predictions | 0.50565 | 0.50565 | 100.00 | 0.16286 | 32.21 | 60.46 | 45.85 |
+| Initial clinical ranks | 3.12329 | 3.12329 | 100.00 | 2.30165 | 73.69 | 15.47 | 82.46 |
+| Last clinical rank | 0.43335 | 0.43335 | 100.00 | 0.32483 | 74.96 | 14.30 | 85.21 |
+| Released outside named work | 0.71062 | 0.71062 | 100.00 | 0.00213 | 0.30 | 99.66 | 0.13 |
+| Startup and transitions | 0.00048 | 0.00048 | 100.00 | 0.00001 | 2.46 | 96.84 | 0.00 |
+| Entire clinical windows | 6.11931 | 6.11931 | 100.00 | 3.73452 | 61.03 | 28.16 | 57.87 |
+
+Each clinical process was observed by Linux process descriptor. Process start times use kernel birth ticks and exit times use descriptor readiness. The process windows include startup and shutdown. For the six devices outside the final rank, released time begins at the exit of each initial process and ends when the clinical guard closes. The auxiliary guards identify a single device each. Their windows are clipped to the clinical guard for this accounting. A positive overrun denotes work continuing past that boundary. Intervals outside named work can include dispatch latency. Every card interval is counted once.
+
+One-second hardware counters are integrated by duration. The independent ten-second series supplements gaps longer than three seconds. After merging, gaps over thirty seconds are excluded. The time integral of observed utilization does not identify kernels, energy or useful operations. We verified each profile by byte replay. All figures concern scheduling only.
+
+| Arm | Clinical process timings | Window accounting | One-second samples | Ten-second samples |
+| --- | --- | --- | --- | --- |
+| mg4_ddx_anchor_p125_g025 | 6e07ae67c11e5b4e02717fa516e8c903e9a907a41403631a99333805cdf46c77 | a8355bb26731419727d5e817910a32689e0ba2da519ee694850bf31e5c7e4766 | 2eb119e857c1231ed6d9c217de19d7493f166a5b21fb6187a3be78700e7959b9 | a7d0188e36b7b210e5de8033c2f2a2501bb3db8246b088029ae2af10fd68aa96 |
+| q9_ddx_anchor_p250_g045 | 059c62f7eb889dc1f19bdb7a6ff509ff5e5d03ce5fdeeddd2a192954dbfdf5ff | 177c3e7a28c5efb3d5d8ea27e4d7a0a74255cceca7b85c1cf74e5e712a762480 | 66721c8c31c3f75fa3e022b5836d263a784c1164b085b244159e3fa5e0e366ad | 4fd5c48ea6e025d9f84e8f0eaf006df0effebb408e8c564cca78251465f8e80e |
