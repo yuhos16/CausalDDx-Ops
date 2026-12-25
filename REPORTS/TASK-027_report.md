@@ -240,3 +240,7 @@ During MedGemma training, the two dedicated rollout engines averaged 34.97% acro
 ## Check saturation on the first 50 active training steps · 2026-12-25T00:03:46Z
 
 In mg4_ddx_anchor_p125_g025 over updates 151–200, the label probability reached 0.999 in 8/960 active cited edits for sampled diagnoses and 2,273/3,209 for binary findings. The sampled diagnoses made up 19.89% of these two routes' eligible pairs and accounted for 60.86–64.47% of their combined absolute sensitivity to the cited view's output logits, conditional on the recorded scores. These training diagnostics are descriptive and do not measure clinical performance. [Details](TASK-027_details.md).
+
+## mg4_ddx_anchor_p125_g025 step=301 elapsed=1.471h · 2026-12-25T00:22:48Z
+
+Verified 301 optimizer updates and 77,056 sampled responses. Mean training accuracy was 77.44%, with 3 invalid traces and 1 at the token limit. The ranks generated 4,752,754 tokens. Mean update time was 16.85 seconds. Highest policy allocation was 32.65 GiB. Status RUNNING. [Details](TASK-027_details.md).
