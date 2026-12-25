@@ -301,3 +301,7 @@ In mg4_ddx_anchor_p125_g025 over updates 151–600, the label probability reache
 ## Bind six MedGemma-4B adapters to the fixed development contexts · 2026-12-25T01:49:51Z
 
 The archived prompts and both donor texts remain fixed. The six adapters agree with the previously bound training comparison. Binding 82533690e705084995d48f6badaf53e37edb52bad0912d4fd0db008dead0f1a8. [Details](TASK-027_details.md).
+
+## Check matched first and final training mentions for mg4 · 2026-12-25T02:09:47Z
+
+All six readbacks used only training data. The projection retained 141 of 141 assigned responses across 10 distinct training prompts. Each row averages the responses within a prompt, then gives all prompts equal weight. TASK-026 rows use the corresponding source arm on each draw. Each delta compares the same input and edits. ΔP is placebo minus cited probability in percentage points. NLL is in nats. The cap columns give percentage points for differences. The omit-one range shows sensitivity to individual prompts. [Details](TASK-027_details.md).

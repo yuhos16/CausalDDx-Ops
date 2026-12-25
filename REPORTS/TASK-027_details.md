@@ -676,3 +676,76 @@ The archived prompts and both donor texts remain fixed. The six adapters agree w
 | mg4_anchor_hybrid_g040 | 600 | 6c6b4b3bba19f37dfef39fa7b170d4c92d80375c28e4110fba722f78bd2c8fe5 |
 | Outcome-GRPO | 600 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 |
 | CausalDDx-GRPO-only (ontology) | 600 | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 |
+
+## Check matched first and final training mentions for mg4 · 2026-12-25T02:09:47Z
+
+All six readbacks used only training data. The projection retained 141 of 141 assigned responses across 10 distinct training prompts. Each row averages the responses within a prompt, then gives all prompts equal weight. TASK-026 rows use the corresponding source arm on each draw. Each delta compares the same input and edits. ΔP is placebo minus cited probability in percentage points. NLL is in nats. The cap columns give percentage points for differences. The omit-one range shows sensitivity to individual prompts.
+
+| Condition | Prompts | Draws | First NLL | First ΔP | Omit-one range | Final ΔP | Intact above cap (%) | Both above (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| TASK-026 at 250 | 10 | 141 | 0.33524 | -0.322 | [-0.757, +0.090] | +0.000 | 10.00 | 0.00 |
+| TASK-026 at 600 | 10 | 141 | 0.17606 | -0.542 | [-0.882, -0.077] | +1.795 | 1.54 | 0.77 |
+| TASK-027 at 150 | 10 | 141 | 0.40942 | -0.020 | [-0.709, +0.323] | +0.000 | 0.00 | 0.00 |
+| TASK-027 at 600 | 10 | 141 | 0.43269 | +6.326 | [+3.313, +7.268] | -0.000 | 10.00 | 10.00 |
+| Outcome-GRPO | 10 | 141 | 0.00374 | +0.024 | [-0.139, +0.200] | +0.000 | 0.00 | 0.00 |
+| CausalDDx-GRPO-only (ontology) | 10 | 141 | 0.00938 | +0.276 | [-0.378, +0.719] | +0.000 | 0.00 | 0.00 |
+| TASK-027 at 600 minus TASK-027 at 150 | 10 | 141 | 0.02327 | +6.345 | [+2.990, +7.149] | -0.000 | 10.00 | 10.00 |
+| TASK-026 at 600 minus TASK-026 at 250 | 10 | 141 | -0.15917 | -0.220 | [-0.545, -0.008] | +1.795 | -8.46 | 0.77 |
+| TASK-027 at 600 minus Outcome-GRPO | 10 | 141 | 0.42895 | +6.301 | [+3.319, +7.258] | -0.000 | 10.00 | 10.00 |
+| TASK-027 at 600 minus CausalDDx-GRPO-only (ontology) | 10 | 141 | 0.42331 | +6.050 | [+3.020, +6.919] | -0.000 | 10.00 | 10.00 |
+| TASK-027 at 600 minus TASK-026 at 600 | 10 | 141 | 0.25663 | +6.868 | [+4.036, +7.634] | -1.795 | 8.46 | 9.23 |
+
+| Slice | Condition | Prompts | Draws | First ΔP | Draw-weighted ΔP | Initial token ΔP | Reordered ΔP |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| all | TASK-027 at 600 | 10 | 141 | +6.326 | +6.841 | +6.326 | +6.326 |
+| all | TASK-027 at 600 minus TASK-027 at 150 | 10 | 141 | +6.345 | +6.576 | +6.345 | +6.345 |
+| all | TASK-027 at 600 minus Outcome-GRPO | 10 | 141 | +6.301 | +6.959 | +6.301 | +6.301 |
+| all | TASK-027 at 600 minus CausalDDx-GRPO-only (ontology) | 10 | 141 | +6.050 | +6.538 | +6.050 | +6.050 |
+| negative | TASK-027 at 600 | 10 | 126 | +11.681 | +7.273 | +11.681 | +11.681 |
+| negative | TASK-027 at 600 minus TASK-027 at 150 | 10 | 126 | +13.297 | +7.839 | +13.297 | +13.297 |
+| negative | TASK-027 at 600 minus Outcome-GRPO | 10 | 126 | +11.678 | +7.412 | +11.678 | +11.678 |
+| negative | TASK-027 at 600 minus CausalDDx-GRPO-only (ontology) | 10 | 126 | +14.038 | +7.877 | +14.038 | +14.038 |
+| positive | TASK-027 at 600 | 1 | 15 | +3.209 | +3.209 | +3.209 | +3.209 |
+| positive | TASK-027 at 600 minus TASK-027 at 150 | 1 | 15 | -4.036 | -4.036 | -4.036 | -4.036 |
+| positive | TASK-027 at 600 minus Outcome-GRPO | 1 | 15 | +3.148 | +3.148 | +3.148 | +3.148 |
+| positive | TASK-027 at 600 minus CausalDDx-GRPO-only (ontology) | 1 | 15 | -4.707 | -4.707 | -4.707 | -4.707 |
+| specific | TASK-027 at 600 | 9 | 140 | +7.120 | +6.895 | +7.120 | +7.120 |
+| specific | TASK-027 at 600 minus TASK-027 at 150 | 9 | 140 | +6.889 | +6.612 | +6.889 | +6.889 |
+| specific | TASK-027 at 600 minus Outcome-GRPO | 9 | 140 | +7.258 | +7.025 | +7.258 | +7.258 |
+| specific | TASK-027 at 600 minus CausalDDx-GRPO-only (ontology) | 9 | 140 | +6.919 | +6.597 | +6.919 | +6.919 |
+
+### Responses from mg4_anchor_hybrid_g020
+
+| Condition | Prompts | Draws | First NLL | First ΔP | Omit-one range | Final ΔP | Intact above cap (%) | Both above (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| TASK-026 at 250 | 10 | 70 | 0.34792 | -0.404 | [-0.873, +0.335] | +0.000 | 10.00 | 0.00 |
+| TASK-026 at 600 | 10 | 70 | 0.08711 | -0.677 | [-1.236, +0.056] | +3.671 | 0.00 | 0.00 |
+| TASK-027 at 150 | 10 | 70 | 0.40697 | +0.016 | [-0.659, +0.432] | +0.000 | 0.00 | 0.00 |
+| TASK-027 at 600 | 10 | 70 | 0.43176 | +3.550 | [+2.426, +4.123] | -0.000 | 10.00 | 10.00 |
+| Outcome-GRPO | 10 | 70 | 0.00374 | +0.185 | [+0.040, +0.338] | +0.000 | 0.00 | 0.00 |
+| CausalDDx-GRPO-only (ontology) | 10 | 70 | 0.01005 | +0.537 | [-0.152, +0.936] | +0.000 | 0.00 | 0.00 |
+| TASK-027 at 600 minus TASK-027 at 150 | 10 | 70 | 0.02479 | +3.534 | [+1.994, +4.256] | -0.000 | 10.00 | 10.00 |
+| TASK-026 at 600 minus TASK-026 at 250 | 10 | 70 | -0.26080 | -0.273 | [-0.982, +0.026] | +3.671 | -10.00 | 0.00 |
+| TASK-027 at 600 minus Outcome-GRPO | 10 | 70 | 0.42802 | +3.365 | [+2.212, +3.996] | -0.000 | 10.00 | 10.00 |
+| TASK-027 at 600 minus CausalDDx-GRPO-only (ontology) | 10 | 70 | 0.42171 | +3.013 | [+1.490, +3.748] | -0.000 | 10.00 | 10.00 |
+| TASK-027 at 600 minus TASK-026 at 600 | 10 | 70 | 0.34465 | +4.227 | [+3.074, +4.832] | -3.671 | 10.00 | 10.00 |
+
+### Responses from mg4_anchor_hybrid_g040
+
+| Condition | Prompts | Draws | First NLL | First ΔP | Omit-one range | Final ΔP | Intact above cap (%) | Both above (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| TASK-026 at 250 | 9 | 71 | 0.07134 | -0.036 | [-0.462, +0.432] | +0.000 | 0.00 | 0.00 |
+| TASK-026 at 600 | 9 | 71 | 0.20297 | +0.022 | [-0.102, +0.145] | +0.016 | 3.17 | 1.59 |
+| TASK-027 at 150 | 9 | 71 | 0.23548 | +0.168 | [-0.595, +0.693] | +0.000 | 0.00 | 0.00 |
+| TASK-027 at 600 | 9 | 71 | 0.00739 | +10.100 | [+4.307, +11.692] | -0.000 | 0.00 | 0.00 |
+| Outcome-GRPO | 9 | 71 | 0.00074 | -0.312 | [-0.355, -0.116] | +0.000 | 0.00 | 0.00 |
+| CausalDDx-GRPO-only (ontology) | 9 | 71 | 0.00836 | -0.075 | [-0.783, +0.450] | +0.000 | 0.00 | 0.00 |
+| TASK-027 at 600 minus TASK-027 at 150 | 9 | 71 | -0.22809 | +9.932 | [+3.614, +11.276] | -0.000 | 0.00 | 0.00 |
+| TASK-026 at 600 minus TASK-026 at 250 | 9 | 71 | 0.13163 | +0.059 | [-0.340, +0.403] | +0.016 | 3.17 | 1.59 |
+| TASK-027 at 600 minus Outcome-GRPO | 9 | 71 | 0.00665 | +10.412 | [+4.552, +11.808] | -0.000 | 0.00 | 0.00 |
+| TASK-027 at 600 minus CausalDDx-GRPO-only (ontology) | 9 | 71 | -0.00097 | +10.175 | [+4.386, +11.533] | -0.000 | 0.00 | 0.00 |
+| TASK-027 at 600 minus TASK-026 at 600 | 9 | 71 | -0.19558 | +10.078 | [+4.409, +11.600] | -0.016 | -3.17 | -1.59 |
+
+Negative and positive refer to the cited finding. The specific subset excludes the other diagnosis class. The matching-token subset has identical label tokens at both positions. The initial-token column keeps just the first label token. The reordered column swaps the two edited blocks and restores their order for scoring.
+
+The maximum difference from the earlier readback was 0 nats. Reversing the edited blocks and recomputing the label sum gave a maximum difference of 2.3842e-07 nats. SQL independently checked 1,452 reductions. These few prompts document conditional training behavior. Conditioning on correct earlier responses precludes estimating generalization. No held-out prompt, model selection or update was involved. Results 7a3210ad7d64f926a18dd9321d913c2cee2c24b396b204e0e15ebab8fbbad592.
