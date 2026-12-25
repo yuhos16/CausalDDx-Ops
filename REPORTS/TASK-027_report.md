@@ -436,3 +436,7 @@ FEEDBACK-038 fixes the public method names. Each backbone has one current Causal
 ## q9_ddx_anchor_p250_g045 step=505 elapsed=2.395h · 2026-12-25T04:40:20Z
 
 Verified 505 optimizer updates and 129,280 sampled responses. Mean training accuracy was 82.63%, with 6 invalid traces and 0 at the token limit. The ranks generated 7,729,518 tokens. Mean update time was 16.62 seconds. Highest policy allocation was 42.59 GiB. Status RUNNING. [Details](TASK-027_details.md).
+
+## q9_ddx_anchor_p250_g045 step=600 elapsed=2.824h · 2026-12-25T05:05:34Z
+
+Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 82.97%, with 7 invalid traces and 0 at the token limit. The ranks generated 9,180,810 tokens. Mean update time was 16.56 seconds. Highest policy allocation was 42.60 GiB. Status COMPLETED. [Details](TASK-027_details.md).
