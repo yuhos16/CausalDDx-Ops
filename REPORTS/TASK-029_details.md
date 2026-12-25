@@ -2998,3 +2998,9 @@ These counts address [the December 25 audit](../AUDITS/EXTERNAL_AUDIT_REPORT_122
 Analysis commit 8de66211cb8ef12b6711cf897afe2d4fa0e4ffcc. Protocol commit 6e9c87a894f8f9031ec15badc5e4a9ceac8e9aaf. Run scripts/verify_structured_counts.py from the analysis commit with Python -P, the protocol checkout as the working directory and its scripts directory and root on PYTHONPATH. Set CAUSALDDX_COHORT=derm7pt_acl_v1 and CAUSALDDX_STUDY=029. Supply --ops and a fresh aggregate path with --out. Add --join-coverage after the intervention report is sealed. Repeat with --verify to compare bytes. Both modes reproduced exactly.
 
 Clinical digest e1ed88de40318507cd000c23007c49d1fabb93bac158762e3a0e91fda77ce7d4. Joined digest 2fdbe4188fd6d63304eeeba48cca1c8cc2f117bb0142375775e71580d77f5ec7. Forensic inputs 0e592fc6b3c24e2f060893a21272070f276b6cf983a7820497b3e689d9fab85d. MedGemma comparison inputs 5cce0218a4ba7d845d7dfcb0bc724f16a4a716485412bc6a68a6ef49ae48e2c7. Qwen comparison inputs f7a8719b23469c4a88c1b5fd303610d5d62964aba9a9a0873ade08930ef780c9.
+
+## Seal both signature suites before reference joins · 2026-12-25T17:33:59Z
+
+All 768 logical files and their metadata passed independent source and prompt reconstruction. The 96 new files and 672 sealed references contain 85,952 first responses and 64,816 risk records. The worker measured 3,168 candidate intervention pairs before any correctness filter. 0 edited tensors equaled their originals. Counts after clinical eligibility may be much smaller.
+
+The 48 single-case no-cache teacher-forced checks have maximum absolute log probability discrepancy 2 and maximum option probability discrepancy 0.0865064. Both paths evaluate the same strings. Differences are retained as numerical diagnostics. No response or score was replaced. The joint seal is 6706dbafe51515f299abd35782e3f03ebcea1c7db00885f3234a9c6c7aee4765. Only now may the statistical program read references.

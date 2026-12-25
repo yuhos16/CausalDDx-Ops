@@ -566,3 +566,7 @@ The two new adapters add 10,744 leading questions and 8,102 intact risk records.
 ## Link structured first answers to volunteered checklist coverage · 2026-12-25T17:14:22Z
 
 These retrospective counts compare each binding-only endpoint with the three registered policies. Gains and losses count the same fixed cases and preserve the original first answer. The MedGemma policy contrasts include changes in process and unmapped weights. [Details](TASK-029_details.md).
+
+## Seal both signature suites before reference joins · 2026-12-25T17:33:59Z
+
+All 768 logical files and their metadata passed independent source and prompt reconstruction. The 96 new files and 672 sealed references contain 85,952 first responses and 64,816 risk records. The worker measured 3,168 candidate intervention pairs before any correctness filter. 0 edited tensors equaled their originals. Counts after clinical eligibility may be much smaller. [Details](TASK-029_details.md).
