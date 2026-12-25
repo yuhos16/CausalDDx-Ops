@@ -348,3 +348,31 @@ For training we replay exactly 141 MedGemma-4B traces from 10 prompts and 176 Qw
 For validation we score all answer options on the 573 screened cases with intact images. On all 181 Derm7pt cases we also hold the text before the first diagnosis fixed using the two archived donors, Outcome-GRPO and CausalDDx-GRPO-only. We report the equal-weight average of donor-specific scores. The text is re-encoded from the archived generation. A score at that fixed prefix does not measure the frequency of producing the prefix. We use the same 10,000 stratified paired draws, seed 2027. No label is joined to new validation responses before the seal.
 
 These read-only comparisons may run after the view checks on six released cards, with a deadline ahead of clinical completion. The archive reader uses the TASK-027 schema while the active endpoint guard checks TASK-029. The production branch remains unchanged. Revision 5b80a48e3e489275508684b19318d4b814c22f9b. Plan d34c49e16d9d5dbc51bf0978b97e5187b3013d5bc41db880c8f2bd329c23d39d.
+
+## mg4_ddx_cfbind_only_g025 step=600 elapsed=2.898h · 2026-12-25T12:57:14Z
+
+Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 78.93%, with 9 invalid traces and 0 at the token limit. The ranks generated 9,189,735 tokens. Mean update time was 16.99 seconds. Highest policy allocation was 32.65 GiB. Status COMPLETED.
+
+Reassembled 59,604,992 FP32 master entries across four partitions and verified the BF16 adapter bitwise. The four AdamW states, steps, four RNG records and 0 pending queues reconciled. Order 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Adapter caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4. Snapshot 09a876537772a97f38e39a7a6eddf502839c9d7415f38e93998f2bf35af08359 across 13 files. Audit 3266ed3808d82c4c32a84e5f0e979bc619bdc82241f7409acef52131a5114282. Signed rank receipts 2d0d136678752346ab2c15f77532f081ca40e8c1adf3a5db0127b515876f13ef.
+
+The independent receipt calculation verified 253,144 directed observations, 128 repeated observations, 0 attenuated responses and 51,075 cited and placebo comparisons. Positive unscaled contrasts occurred on 35,207 responses. Training accessed no validation loader.
+
+Across all updates, the mean binding loss was 0.183364, mean placebo minus cited log probability 1.951724, active fraction 0.537677, and mean squared placebo drift 0.279075. These are unweighted step means with zero for empty steps. The CPU replay reproduced the contrast, raw intact NLL, capped keep term and combined objective at every step. We verified 11,485 first-mention pairs, 0 diagnostic fallbacks and 39,590 direct binary pairs. The first-mention path keeps sampled token IDs. Direct answers use joint encoding. The peak sampled KL was 0.0160148. Only the Smooth-L1 target is detached. The additional intact NLL uses the live unedited view. The loss scores only gold answer tokens.
+
+The effective coefficient at update 600 was 0.025. The first 150 updates had zero interventions. The active phase has 450 updates and 8 invalid traces. Structural zeros from warmup are excluded from the active means below.
+
+| Active phase | Steps | Effective λ | Intact NLL | Capped NLL | Contrast | Binding loss | Placebo MSE | Over NLL cap % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_ddx_cfbind_only_g025 | 450 | 0.025 | 0.030836 | 0.028024 | 0.230473 | 0.244485 | 0.372100 | 0.236 |
+
+| Update | Effective λ | Pairs | Intact NLL | Binding loss | Placebo MSE | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 150 | 0.0 | 0 | 0.00000 | 0.00000 | 0.00000 | 32.40053 |
+| 151 | 0.025 | 123 | 0.01211 | 0.23882 | 0.00759 | 32.40053 |
+
+| Training domain | Eligible cited and placebo pairs |
+| --- | ---: |
+| Derm1M | 0 |
+| Derm7pt | 23443 |
+| SkinCon | 20564 |
+| IU-Xray | 7068 |

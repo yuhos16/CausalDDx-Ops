@@ -154,3 +154,7 @@ The supplementary development comparison fixes both CausalDDx-CFBind-only adapte
 ## Fix the training intervention pairs and development text contexts · 2026-12-25T12:48:26Z
 
 The supplementary diagnostic asks whether the four endpoints differ when the input text is identical. It reuses three archived policies. The only new inference is on the two step-600 CausalDDx-CFBind-only adapters. The contexts belong to the earlier study. We fixed the comparisons before reading either new endpoint's clinical predictions. No configuration or checkpoint depends on these results. [Details](TASK-029_details.md).
+
+## mg4_ddx_cfbind_only_g025 step=600 elapsed=2.898h · 2026-12-25T12:57:14Z
+
+Verified 600 optimizer updates and 153,600 sampled responses. Mean training accuracy was 78.93%, with 9 invalid traces and 0 at the token limit. The ranks generated 9,189,735 tokens. Mean update time was 16.99 seconds. Highest policy allocation was 32.65 GiB. Status COMPLETED. [Details](TASK-029_details.md).
