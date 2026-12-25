@@ -1597,3 +1597,58 @@ The pre-binding updates contain no pairs. The two CPU passes verified rank diges
 | q9_sonly_ont_v2 | 600 | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 |
 
 The readback first reproduces each previous worker with its own frozen weights. Only the in-memory adapter changes between conditions. The controls are Outcome-GRPO and CausalDDx-GRPO-only (ontology). All 12 adapter digests and their source receipts were checked twice. Binding a7f453ba7e840ec423b164f796d9c7cbc0126eb8d26005282a92ed71dd64ef96.
+
+## Replay both process weights on the same training mentions (q9) · 2026-12-25T05:08:11Z
+
+A negative local credit can coexist with a positive combined advantage. The check below isolates the arithmetic of the two registered process weights on fixed training responses. It keeps the original terminal gate and uses no evaluation scores. It cannot predict how sampling, gradients or accuracy will change under retraining.
+
+q9_ddx_anchor_p250_g045 (training weight 0.250) had 51 repeated mentions. With the same outcomes and claims, 4 had positive combined advantage at 0.250 and 4 at 0.125. Among 9,254 contradicted first mentions, 27 gained a positive sign and 18 lost it on halving the weight. On SkinCon the corresponding changes were 0 and 0 of 1,010.
+
+Each of the 19,200 groups per policy contains eight responses. We reconstructed the gated, standardized terminal reward and added the local score times the process weight divided by the group population standard deviation of all process scores plus 0.25. At each mention we used one isolated position and checked one position outside the spans. Repeated concepts incur a local penalty of −0.5 irrespective of polarity. The terminal gate depends on unweighted scores. Halving the process term reduces both positive and negative local contributions while leaving that gate fixed.
+
+Labels come only from explicit training annotations. First true and first false refer to agreement and contradiction respectively. Missing labels stay separate, including all Derm1M observations. Repeats form a separate category even when a binary annotation exists. Counts use mentions as the unit without token-length weighting. Positive local counts use strict positivity. Combined and terminal values within 1e−8 of zero count as neutral. Gain and loss track changes in positivity from 0.250 to 0.125 on the identical mention. The two penalty columns count positive combined values with a strictly negative process term. A positive sign alone does not imply a positive parameter update. These observations cannot establish a result on unseen SkinCon findings.
+
+| Run | Scope | Mention | Count | Positive local | Positive gated outcome | Positive at 0.250 | Positive at 0.125 | Gain | Loss | Positive despite penalty at 0.250 | Positive despite penalty at 0.125 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| q9_ddx_anchor_p250_g045 | All | first true | 105742 | 89867 | 5827 | 90339 | 90498 | 211 | 52 | 1667 | 1878 |
+| q9_ddx_anchor_p250_g045 | All | first false | 9254 | 2090 | 476 | 2333 | 2342 | 27 | 18 | 352 | 379 |
+| q9_ddx_anchor_p250_g045 | All | repeated | 51 | 0 | 4 | 4 | 4 | 0 | 0 | 4 | 4 |
+| q9_ddx_anchor_p250_g045 | All | missing | 132754 | 103467 | 16810 | 94948 | 94178 | 497 | 1267 | 2310 | 2807 |
+
+| Run | Training domain | Mention | Count | Positive local | Positive gated outcome | Positive at 0.250 | Positive at 0.125 | Gain | Loss | Positive despite penalty at 0.250 | Positive despite penalty at 0.125 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| q9_ddx_anchor_p250_g045 | SkinCon | first true present | 9200 | 7847 | 512 | 7902 | 8033 | 131 | 0 | 29 | 160 |
+| q9_ddx_anchor_p250_g045 | SkinCon | first true absent | 18590 | 17700 | 502 | 18063 | 18070 | 7 | 0 | 342 | 349 |
+| q9_ddx_anchor_p250_g045 | SkinCon | first false present | 714 | 190 | 0 | 176 | 176 | 0 | 0 | 0 | 0 |
+| q9_ddx_anchor_p250_g045 | SkinCon | first false absent | 296 | 59 | 0 | 48 | 48 | 0 | 0 | 0 | 0 |
+| q9_ddx_anchor_p250_g045 | Derm7pt | first true present | 12611 | 9448 | 1357 | 9417 | 9391 | 26 | 52 | 39 | 65 |
+| q9_ddx_anchor_p250_g045 | Derm7pt | first true absent | 55821 | 45712 | 3416 | 45791 | 45822 | 31 | 0 | 1251 | 1282 |
+| q9_ddx_anchor_p250_g045 | Derm7pt | first false present | 1663 | 507 | 97 | 503 | 504 | 19 | 18 | 19 | 38 |
+| q9_ddx_anchor_p250_g045 | Derm7pt | first false absent | 6501 | 1334 | 379 | 1606 | 1614 | 8 | 0 | 333 | 341 |
+| q9_ddx_anchor_p250_g045 | IU-Xray | first true present | 1295 | 1128 | 15 | 1134 | 1143 | 9 | 0 | 6 | 15 |
+| q9_ddx_anchor_p250_g045 | IU-Xray | first true absent | 8225 | 8032 | 25 | 8032 | 8039 | 7 | 0 | 0 | 7 |
+| q9_ddx_anchor_p250_g045 | IU-Xray | first false present | 39 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| q9_ddx_anchor_p250_g045 | IU-Xray | first false absent | 41 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| Run | Steps | Mention | Count | Positive local | Positive gated outcome | Positive at 0.250 | Positive at 0.125 | Gain | Loss | Positive despite penalty at 0.250 | Positive despite penalty at 0.125 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| q9_ddx_anchor_p250_g045 | 1–150 | first false present | 757 | 154 | 79 | 144 | 151 | 18 | 11 | 15 | 33 |
+| q9_ddx_anchor_p250_g045 | 1–150 | first false absent | 1963 | 333 | 242 | 506 | 514 | 8 | 0 | 218 | 226 |
+| q9_ddx_anchor_p250_g045 | 1–150 | repeated present | 8 | 0 | 1 | 1 | 1 | 0 | 0 | 1 | 1 |
+| q9_ddx_anchor_p250_g045 | 1–150 | repeated absent | 7 | 0 | 1 | 1 | 1 | 0 | 0 | 1 | 1 |
+| q9_ddx_anchor_p250_g045 | 151–250 | first false present | 335 | 87 | 12 | 80 | 74 | 1 | 7 | 2 | 3 |
+| q9_ddx_anchor_p250_g045 | 151–250 | first false absent | 1141 | 274 | 55 | 295 | 295 | 0 | 0 | 42 | 42 |
+| q9_ddx_anchor_p250_g045 | 151–250 | repeated present | 5 | 0 | 1 | 1 | 1 | 0 | 0 | 1 | 1 |
+| q9_ddx_anchor_p250_g045 | 151–250 | repeated absent | 5 | 0 | 1 | 1 | 1 | 0 | 0 | 1 | 1 |
+| q9_ddx_anchor_p250_g045 | 251–600 | first false present | 1324 | 456 | 6 | 455 | 455 | 0 | 0 | 2 | 2 |
+| q9_ddx_anchor_p250_g045 | 251–600 | first false absent | 3734 | 786 | 82 | 853 | 853 | 0 | 0 | 73 | 73 |
+| q9_ddx_anchor_p250_g045 | 251–600 | repeated present | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| q9_ddx_anchor_p250_g045 | 251–600 | repeated absent | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+The scalar reconstruction and the training implementation agreed on all signs. A first unit fixture averaged decimal outcomes with a different summation order and disagreed at a gate tie. The fixture now uses the training reduction for that marker. The independent scalar comparison retains its own arithmetic. All seven tests passed. Both passes verified all 2,400 rank receipts per policy against the signed training archive. The errors below are maximum absolute discrepancies over the two weights.
+
+| Run | Training weight | Aligned mentions | Max error | Input SHA-256 | Summary SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| q9_ddx_anchor_p250_g045 | 0.25 | 247801 | 1.78e-15 | 86469b18e847288fe3b3de4de1c9e5dce37b641f8cb30f5926408321f0262d33 | 6ed67cca0a439bf3394d01f21e71945a731b4e515d185191f5ba2f7ea78515a7 |
+
+Code at analysis/task027-process-credit 2f984ebbcf3fa420d02b27e4084ac69dadb48ab8. Design c98df4aacdf2c61029460e37971250cf97ca4f28ba817a95e88a5b60c9b4a606. No changes to training, preset stops, policy selection or clinical records.
