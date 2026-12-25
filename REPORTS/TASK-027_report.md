@@ -477,3 +477,7 @@ A negative local credit can coexist with a positive combined advantage. The chec
 ## Verify score sensitivity by route and polarity for q9_ddx_anchor_p250_g045 · 2026-12-25T05:08:29Z
 
 In q9_ddx_anchor_p250_g045 over updates 201–600, the label probability reached 0.999 in 4,015/8,244 active cited edits for sampled diagnoses and 2,541/5,342 for binary findings. The sampled diagnoses made up 24.50% of these two routes' eligible pairs and accounted for 43.32–44.90% of their combined absolute sensitivity to the cited view's output logits, conditional on the recorded scores. These training diagnostics are descriptive and do not measure clinical performance. [Details](TASK-027_details.md).
+
+## Bind six Qwen3.5-9B adapters to the fixed development contexts · 2026-12-25T05:08:54Z
+
+The archived prompts and both donor texts remain fixed. The six adapters agree with the previously bound training comparison. Binding e3c2a9f7717577978ae12aab6075c57a036ebb9e71420d3fbf0090ede22c1650. [Details](TASK-027_details.md).

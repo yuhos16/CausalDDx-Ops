@@ -1732,3 +1732,16 @@ The ranges below are in units of 0.001 per update. They treat logged scores as e
 | Diagnosis fallback | — | 0 | 0 | 0 | — | — | — |
 
 Sixteen tests included 960 view-level checks with synthetic logits and the original loss. An independent NumPy reduction verified 1,881 fields across these tables. Source revision bdb0fc51e0fc1d05d208412b207a39487a814e63 under scripts/score_sensitivity. Source digest a1aedeb1497abb80d8251f31a1cb3afc979b0f5ee8151f4b55e12f4d62a8c785. Rank receipts 86469b18e847288fe3b3de4de1c9e5dce37b641f8cb30f5926408321f0262d33. Training audit caf862ff0f6c531778d03ae20df700485877226aec1ad4decbcd302b8d80d03f. Aggregate 465a51a8c7f124124fc0f74782ff988be7d5dc31c09929e6f7e27fdb1e3c716d.
+
+## Bind six Qwen3.5-9B adapters to the fixed development contexts · 2026-12-25T05:08:54Z
+
+The archived prompts and both donor texts remain fixed. The six adapters agree with the previously bound training comparison. Binding e3c2a9f7717577978ae12aab6075c57a036ebb9e71420d3fbf0090ede22c1650.
+
+| Condition | Step | Adapter SHA-256 |
+| --- | ---: | ---: |
+| Warmup | 200 | def8fd02ee796e8eda9e8dcdedc2129e71d302c4eed98d635cb5bc81e75f3b14 |
+| TASK-027 endpoint | 600 | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 |
+| q9_anchor_direct_g045 | 600 | 279abcfe4821d08b5616c2c1730b2065a471b11ea203602c530920adb222ca63 |
+| q9_anchor_hybrid_g045 | 600 | e85718a41c425ffe535874444a59f0a282e9dfae39cb73385ce54ce953ba8be5 |
+| Outcome-GRPO | 600 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e |
+| CausalDDx-GRPO-only (ontology) | 600 | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 |
