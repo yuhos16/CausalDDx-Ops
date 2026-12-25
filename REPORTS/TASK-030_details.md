@@ -985,3 +985,7 @@ Rows weight each selected response equally, including repeated draws of the same
 | Binary direct · present | 1153 | 8976 | 0.0372243 | 12/8976 (0.13%) | 259/8976 (2.89%) | 6/8976 (0.07%) | 6/8976 (0.07%) | 1644/8976 (18.32%) | 635/8976 (7.07%) | 5.818 | 0.394527 |
 
 The pre-binding updates contain no pairs. The two CPU passes verified rank digests, route totals and the original update statistics. The diagnostic is conditional on sampled correct responses with an assigned placebo. No aggregate estimates performance on unselected responses. Training snapshot audit fff5d06c3ddc0139bc4d2e5eb082ebbaf97e2a83b7bc778faf7ba288b090656b. Rank receipts 6cb6976dbe9cd2c809a6f15c367ba87e4105242f0567c504c88369f41cfff2bb. Diagnostic 93e03cffd72dbdbdd88ed48c1034273b59e093f12871d8005541bdf6c8df1da1. Program bd80782dde1a18796de2a135ef4cdddda64c3e81f3921f18013822e519867882.
+
+## Pin the Qwen training replay at binding weight 0.015 · 2026-12-25T23:40:59Z
+
+We bound Qwen CausalDDx (0.250, 0.015) to its registered step-600 adapter 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b. The independent read of its weights, training source, model version, state, editor and fixed intervention settings agreed. Input registration 110a551f5f2b97d23e63d88ed627f73b043da413f5f0f03473f6ea66f99ce037.
