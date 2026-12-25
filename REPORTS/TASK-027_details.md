@@ -478,3 +478,34 @@ Five step-600 adapters are committed under 3fc77d21c198c2967456b865327cf77344ae6
 | MedGemma CausalDDx-GRPO-only (ontology) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 |
 | MedGemma CausalDDx-v1 | fddc562acd3cc2ca12a776ec9235cfd19726c861e736109f34fc4ff31ad4a18c |
 | MedGemma CausalDDx first diagnosis (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde |
+
+## Verify the first-mention and fallback counts for mg4_ddx_anchor_p125_g025 at 600 · 2026-12-25T01:48:11Z
+
+Across the first 600 optimizer updates of mg4_ddx_anchor_p125_g025, 11,374 eligible pairs scored a sampled first diagnosis, 0 used the diagnostic fallback and 39,628 used a direct binary answer. The sampled diagnosis mean intact NLL was 0.0388431 nats. The strict 2-nat ceiling was exceeded on 14/11374 (0.12%). Both terms exceeded their caps on 8/11374 (0.07%). Derm1M contributed 145,678 aligned claims with unit global weight and zero visual pairs.
+
+Rows weight each selected response equally, including repeated draws of the same question. The second column counts distinct training question IDs. The effective hinge counts positive hinge terms with a contrast objective at or below its cap. The zero column counts triples whose three score partials are all zero, including cases with a closed hinge and equal placebo and intact scores when the intact term is clipped. It does not measure the model parameter gradient. Saturation means all three label probabilities are at least 0.999. The margin is placebo minus cited log probability. The last column is mean squared placebo minus intact log probability. Early and late refer to active updates through 400 and after 400. Direction rows describe the chosen citation relative to the editor vocabulary.
+
+| Training group | Questions | Pairs | NLL | Intact > 2 | Contrast > 1 | Both | Zero | Effective hinge | Saturated | Margin | MSE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All eligible pairs | 5120 | 51002 | 0.0253953 | 114/51002 (0.22%) | 846/51002 (1.66%) | 63/51002 (0.12%) | 63/51002 (0.12%) | 36284/51002 (71.14%) | 25056/51002 (49.13%) | 3.20867 | 0.599883 |
+| First diagnosis | 304 | 11374 | 0.0388431 | 14/11374 (0.12%) | 209/11374 (1.84%) | 8/11374 (0.07%) | 8/11374 (0.07%) | 10110/11374 (88.89%) | 4889/11374 (42.98%) | 0.299491 | 0.0855795 |
+| Diagnosis fallback | 0 | 0 | — | — | — | — | — | — | — | — | — |
+| Binary direct | 4816 | 39628 | 0.0215355 | 100/39628 (0.25%) | 637/39628 (1.61%) | 55/39628 (0.14%) | 55/39628 (0.14%) | 26174/39628 (66.05%) | 20167/39628 (50.89%) | 4.04366 | 0.747498 |
+| Derm7pt · disease | 304 | 11374 | 0.0388431 | 14/11374 (0.12%) | 209/11374 (1.84%) | 8/11374 (0.07%) | 8/11374 (0.07%) | 10110/11374 (88.89%) | 4889/11374 (42.98%) | 0.299491 | 0.0855795 |
+| Derm7pt · finding | 1546 | 11988 | 0.0477805 | 76/11988 (0.63%) | 184/11988 (1.53%) | 39/11988 (0.33%) | 39/11988 (0.33%) | 10153/11988 (84.69%) | 7754/11988 (64.68%) | 1.13407 | 0.132824 |
+| IU-Xray · finding | 659 | 7074 | 0.00444589 | 5/7074 (0.07%) | 64/7074 (0.90%) | 3/7074 (0.04%) | 3/7074 (0.04%) | 895/7074 (12.65%) | 706/7074 (9.98%) | 15.8677 | 1.6778 |
+| SkinCon · finding | 2611 | 20566 | 0.0121154 | 19/20566 (0.09%) | 389/20566 (1.89%) | 13/20566 (0.06%) | 13/20566 (0.06%) | 15126/20566 (73.55%) | 11707/20566 (56.92%) | 1.67261 | 0.785801 |
+| First diagnosis · absent | 277 | 9127 | 0.0400798 | 12/9127 (0.13%) | 170/9127 (1.86%) | 7/9127 (0.08%) | 7/9127 (0.08%) | 8013/9127 (87.79%) | 3784/9127 (41.46%) | 0.350752 | 0.0954456 |
+| First diagnosis · early | 300 | 6159 | 0.0607372 | 11/6159 (0.18%) | 137/6159 (2.22%) | 5/6159 (0.08%) | 5/6159 (0.08%) | 5486/6159 (89.07%) | 1827/6159 (29.66%) | 0.183003 | 0.048325 |
+| First diagnosis · late | 291 | 5215 | 0.0129858 | 3/5215 (0.06%) | 72/5215 (1.38%) | 3/5215 (0.06%) | 3/5215 (0.06%) | 4624/5215 (88.67%) | 3062/5215 (58.72%) | 0.437065 | 0.129578 |
+| First diagnosis · present | 101 | 2247 | 0.0338198 | 2/2247 (0.09%) | 39/2247 (1.74%) | 1/2247 (0.04%) | 1/2247 (0.04%) | 2097/2247 (93.32%) | 1105/2247 (49.18%) | 0.091273 | 0.0455046 |
+| direction · local | 5064 | 50301 | 0.0255266 | 112/50301 (0.22%) | 843/50301 (1.68%) | 63/50301 (0.13%) | 63/50301 (0.13%) | 35608/50301 (70.79%) | 24467/50301 (48.64%) | 3.25194 | 0.607826 |
+| direction · other_projected | 99 | 144 | 0.0516719 | 1/144 (0.69%) | 2/144 (1.39%) | 0/144 (0.00%) | 0/144 (0.00%) | 124/144 (86.11%) | 53/144 (36.81%) | 0.503515 | 0.0264683 |
+| direction · other_trained | 18 | 22 | 0.170581 | 1/22 (4.55%) | 0/22 (0.00%) | 0/22 (0.00%) | 0/22 (0.00%) | 18/22 (81.82%) | 6/22 (27.27%) | 0.180038 | 0.0452833 |
+| direction · prevalence_only | 54 | 535 | 1.30457e-06 | 0/535 (0.00%) | 1/535 (0.19%) | 0/535 (0.00%) | 0/535 (0.00%) | 534/535 (99.81%) | 530/535 (99.07%) | -0.00768327 | 0.0301903 |
+| Binary direct · absent | 3591 | 30074 | 0.0179423 | 75/30074 (0.25%) | 429/30074 (1.43%) | 44/30074 (0.15%) | 44/30074 (0.15%) | 18129/30074 (60.28%) | 14112/30074 (46.92%) | 4.97595 | 0.611215 |
+| Binary direct · early | 2844 | 22118 | 0.0254281 | 64/22118 (0.29%) | 366/22118 (1.65%) | 34/22118 (0.15%) | 34/22118 (0.15%) | 15069/22118 (68.13%) | 11322/22118 (51.19%) | 4.00114 | 0.680603 |
+| Binary direct · late | 2207 | 17510 | 0.0166184 | 36/17510 (0.21%) | 271/17510 (1.55%) | 21/17510 (0.12%) | 21/17510 (0.12%) | 11105/17510 (63.42%) | 8845/17510 (50.51%) | 4.09736 | 0.831997 |
+| Binary direct · present | 1225 | 9554 | 0.0328461 | 25/9554 (0.26%) | 208/9554 (2.18%) | 11/9554 (0.12%) | 11/9554 (0.12%) | 8045/9554 (84.21%) | 6055/9554 (63.38%) | 1.109 | 1.17649 |
+
+The pre-binding updates contain no pairs. The two CPU passes verified rank digests, route totals and the original update statistics. The diagnostic is conditional on sampled correct responses with an assigned placebo. No aggregate estimates performance on unselected responses. Training snapshot audit 7b2bbaf226feb0a386cb2261cf7ccf7acd863a9372d1b0e6f8086ab6d6407dba. Rank receipts ce715047ef743e9f56c92e2b722b049415b6708a990ce6fbb4d193596b124a3c. Diagnostic d9437360052ae2eea26a5d0c1235e0acca5d4d6710a83353ee8e617011176566. Program 511046fe49c8f7bc0887daa9d5ab00f63c30ebb5389a0d9784d33a5a9a5af6f5.

@@ -268,3 +268,7 @@ Seven physical GPUs are processing eight logical evaluation shards for medgemma_
 ## Pin five MedGemma development adapters · 2026-12-25T01:47:45Z
 
 Five step-600 adapters are committed under 3fc77d21c198c2967456b865327cf77344ae67f0ea4ed25bdb793a0ee48ecc5a. Four supply sealed answers to the same 1,840 screened development questions, verified byte for byte. One will run new inference. The roster was fixed in advance. [Details](TASK-027_details.md).
+
+## Verify the first-mention and fallback counts for mg4_ddx_anchor_p125_g025 at 600 · 2026-12-25T01:48:11Z
+
+Across the first 600 optimizer updates of mg4_ddx_anchor_p125_g025, 11,374 eligible pairs scored a sampled first diagnosis, 0 used the diagnostic fallback and 39,628 used a direct binary answer. The sampled diagnosis mean intact NLL was 0.0388431 nats. The strict 2-nat ceiling was exceeded on 14/11374 (0.12%). Both terms exceeded their caps on 8/11374 (0.07%). Derm1M contributed 145,678 aligned claims with unit global weight and zero visual pairs. [Details](TASK-027_details.md).
