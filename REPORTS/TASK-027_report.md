@@ -337,3 +337,7 @@ This exploratory comparison uses only 181 screened Derm7pt development cases. It
 ## q9_ddx_anchor_p250_g045 step=102 elapsed=0.551h · 2026-12-25T02:49:09Z
 
 Verified 102 optimizer updates and 26,112 sampled responses. Mean training accuracy was 79.81%, with 0 invalid traces and 0 at the token limit. The ranks generated 1,550,945 tokens. Mean update time was 17.33 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-027_details.md).
+
+## q9_ddx_anchor_p250_g045 step=200 elapsed=1.003h · 2026-12-25T03:16:18Z
+
+Verified 200 optimizer updates and 51,200 sampled responses. Mean training accuracy was 81.25%, with 1 invalid traces and 0 at the token limit. The ranks generated 3,046,388 tokens. Mean update time was 16.97 seconds. Highest policy allocation was 42.23 GiB. Status RUNNING. [Details](TASK-027_details.md).
