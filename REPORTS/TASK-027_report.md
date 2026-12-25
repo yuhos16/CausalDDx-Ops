@@ -473,3 +473,7 @@ Across the first 600 optimizer updates of q9_ddx_anchor_p250_g045, 11,824 eligib
 ## Replay both process weights on the same training mentions (q9) · 2026-12-25T05:08:11Z
 
 A negative local credit can coexist with a positive combined advantage. The check below isolates the arithmetic of the two registered process weights on fixed training responses. It keeps the original terminal gate and uses no evaluation scores. It cannot predict how sampling, gradients or accuracy will change under retraining. [Details](TASK-027_details.md).
+
+## Verify score sensitivity by route and polarity for q9_ddx_anchor_p250_g045 · 2026-12-25T05:08:29Z
+
+In q9_ddx_anchor_p250_g045 over updates 201–600, the label probability reached 0.999 in 4,015/8,244 active cited edits for sampled diagnoses and 2,541/5,342 for binary findings. The sampled diagnoses made up 24.50% of these two routes' eligible pairs and accounted for 43.32–44.90% of their combined absolute sensitivity to the cited view's output logits, conditional on the recorded scores. These training diagnostics are descriptive and do not measure clinical performance. [Details](TASK-027_details.md).

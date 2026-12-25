@@ -1652,3 +1652,83 @@ The scalar reconstruction and the training implementation agreed on all signs. A
 | q9_ddx_anchor_p250_g045 | 0.25 | 247801 | 1.78e-15 | 86469b18e847288fe3b3de4de1c9e5dce37b641f8cb30f5926408321f0262d33 | 6ed67cca0a439bf3394d01f21e71945a731b4e515d185191f5ba2f7ea78515a7 |
 
 Code at analysis/task027-process-credit 2f984ebbcf3fa420d02b27e4084ac69dadb48ab8. Design c98df4aacdf2c61029460e37971250cf97ca4f28ba817a95e88a5b60c9b4a606. No changes to training, preset stops, policy selection or clinical records.
+
+## Verify score sensitivity by route and polarity for q9_ddx_anchor_p250_g045 · 2026-12-25T05:08:29Z
+
+In q9_ddx_anchor_p250_g045 over updates 201–600, the label probability reached 0.999 in 4,015/8,244 active cited edits for sampled diagnoses and 2,541/5,342 for binary findings. The sampled diagnoses made up 24.50% of these two routes' eligible pairs and accounted for 43.32–44.90% of their combined absolute sensitivity to the cited view's output logits, conditional on the recorded scores. These training diagnostics are descriptive and do not measure clinical performance.
+
+The primary description covers all active training updates. The overlapping common and late windows follow the registered pilot plan. The common window aligns scheduled prompt updates across backbones. Sampled responses, eligible comparisons and weights can differ.
+
+An active view has a nonzero derivative of the original loss with respect to its summed label log probability. A high score means the entire label has probability at least 0.999 on that view. The high count is a subset of the active count. A logged zero can reflect finite precision. Cases with zero pairs contribute zero to totals and have undefined shares. Rows overlap because the three domain rows subdivide binary findings. Presence and absence describe the cited observation's polarity, independently of the answer class. 99.09% of summed squared placebo drift came from contrast terms above the loss cap. The separate intact term can still contribute on those pairs.
+
+For a span of k tokens with recorded log probability s, take pᵢ as the teacher-forced probability of each gold token. At temperature one the L1 norm of the score derivative over separate token logits is 2 Σ(1 − pᵢ). The product of the pᵢ is exp(s). The union bound gives a lower limit 2(1 − exp(s)) and the arithmetic–geometric mean inequality gives an upper limit 2k(1 − exp(s/k)). They coincide for a single token. Multiply both by the absolute derivative of the training loss with respect to that view's score. Autograd on the original detached-teacher loss checked each derivative. Multiply each pair by the active coefficient divided by that update's global pair count, sum and average over all scheduled updates in the window.
+
+The ranges below are in units of 0.001 per update. They treat logged scores as exact and each position and response as a separate input. The ranges describe uncertainty in how surprisal is distributed across tokens. They are neither sampling intervals nor bounds on gradients after shared parameters or optimizer clipping. A share uses the lower limit for its numerator group and the upper limit for the complementary group at one end, and the reverse at the other. No held-out results, validation labels or model selection enter these calculations.
+
+### Updates 201–600
+
+| Training group | Pairs | Questions | One token | Contrast capped | Squared drift in capped pairs (%) | Intact high/active | Cited high/active | Placebo high/active | Cited log score 0 among active |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | 48266 | 4755 | 10705 | 1316 | 99.09 | 37,014/48,235 | 6,556/13,586 | 33,120/46,759 | 0 |
+| First diagnosis | 11824 | 326 | 1656 | 762 | 99.63 | 7,238/11,814 | 4,015/8,244 | 5,878/11,053 | 0 |
+| Binary findings | 36442 | 4429 | 9049 | 554 | 98.43 | 29,776/36,421 | 2,541/5,342 | 27,242/35,706 | 0 |
+| Derm7pt finding | 11488 | 1466 | 1971 | 165 | 88.01 | 7,746/11,475 | 70/1,285 | 6,578/11,290 | 0 |
+| SkinCon | 18602 | 2355 | 6222 | 306 | 97.79 | 15,878/18,594 | 1,809/3,222 | 14,857/18,179 | 0 |
+| IU-Xray | 6352 | 608 | 856 | 83 | 99.96 | 6,152/6,352 | 662/835 | 5,807/6,237 | 0 |
+| Diagnosis fallback | 0 | 0 | 0 | 0 | — | — | — | — | 0 |
+
+| Training group | Pairs citing presence (%) | Intact range | Cited range | Placebo range | Presence share of intact (%) | Presence share of cited (%) | Presence share of placebo (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | 25.95 | 0.51991–0.551 | 0.65079–0.67138 | 1.3092–1.4143 | 42.45–45.07 | 38.68–40.11 | 42.68–46.24 |
+| First diagnosis | 29.41 | 0.11112–0.11899 | 0.28581–0.2974 | 0.45533–0.49488 | 35.56–38.87 | 39.37–41.38 | 33.95–37.89 |
+| Binary findings | 24.83 | 0.40878–0.43201 | 0.36499–0.37398 | 0.85387–0.91942 | 44.29–46.80 | 38.15–39.09 | 47.22–50.85 |
+| Derm7pt finding | 17.16 | 0.25173–0.26573 | 0.21553–0.22134 | 0.50418–0.54244 | 42.67–45.05 | 38.80–39.84 | 46.65–50.19 |
+| SkinCon | 33.45 | 0.15211–0.1613 | 0.12951–0.13222 | 0.32424–0.3512 | 46.20–48.99 | 36.49–37.26 | 45.45–49.23 |
+| IU-Xray | 13.48 | 0.0049521–0.0049759 | 0.019952–0.020414 | 0.025456–0.025785 | 68.54–68.87 | 41.91–42.88 | 83.36–84.44 |
+| Diagnosis fallback | — | 0 | 0 | 0 | — | — | — |
+
+### Updates 251–600
+
+| Training group | Pairs | Questions | One token | Contrast capped | Squared drift in capped pairs (%) | Intact high/active | Cited high/active | Placebo high/active | Cited log score 0 among active |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | 42286 | 4218 | 9272 | 1165 | 99.20 | 33,332/42,261 | 5,965/11,083 | 29,886/40,933 | 0 |
+| First diagnosis | 10381 | 326 | 1444 | 652 | 99.75 | 6,710/10,373 | 3,760/7,191 | 5,450/9,720 | 0 |
+| Binary findings | 31905 | 3892 | 7828 | 513 | 98.51 | 26,622/31,888 | 2,205/3,892 | 24,436/31,213 | 0 |
+| Derm7pt finding | 10074 | 1282 | 1749 | 160 | 88.94 | 7,096/10,065 | 54/793 | 6,059/9,883 | 0 |
+| SkinCon | 16279 | 2063 | 5367 | 282 | 97.96 | 14,126/16,271 | 1,585/2,429 | 13,244/15,881 | 0 |
+| IU-Xray | 5552 | 547 | 712 | 71 | 99.97 | 5,400/5,552 | 566/670 | 5,133/5,449 | 0 |
+| Diagnosis fallback | 0 | 0 | 0 | 0 | — | — | — | — | 0 |
+
+| Training group | Pairs citing presence (%) | Intact range | Cited range | Placebo range | Presence share of intact (%) | Presence share of cited (%) | Presence share of placebo (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | 25.81 | 0.47137–0.50122 | 0.48773–0.5031 | 1.1527–1.2462 | 42.21–44.97 | 38.67–40.08 | 43.53–47.18 |
+| First diagnosis | 29.72 | 0.08863–0.094611 | 0.23691–0.24536 | 0.34474–0.37307 | 41.47–44.79 | 43.76–45.52 | 38.79–42.69 |
+| Binary findings | 24.54 | 0.38274–0.40661 | 0.25082–0.25773 | 0.80792–0.87317 | 42.38–45.02 | 33.91–34.84 | 45.49–49.16 |
+| Derm7pt finding | 17.36 | 0.23586–0.24943 | 0.14673–0.15122 | 0.48087–0.51814 | 42.74–45.20 | 35.30–36.38 | 45.54–49.07 |
+| SkinCon | 32.97 | 0.14308–0.15337 | 0.092586–0.094727 | 0.30984–0.33746 | 40.81–43.75 | 30.95–31.67 | 43.91–47.82 |
+| IU-Xray | 12.82 | 0.0038055–0.0038072 | 0.011507–0.011788 | 0.017206–0.017576 | 81.70–81.73 | 39.89–40.87 | 74.45–76.05 |
+| Diagnosis fallback | — | 0 | 0 | 0 | — | — | — |
+
+### Updates 401–600
+
+| Training group | Pairs | Questions | One token | Contrast capped | Squared drift in capped pairs (%) | Intact high/active | Cited high/active | Placebo high/active | Cited log score 0 among active |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | 24281 | 2619 | 5319 | 718 | 99.47 | 20,005/24,272 | 3,427/5,844 | 18,133/23,395 | 0 |
+| First diagnosis | 5954 | 320 | 830 | 413 | 99.83 | 4,165/5,949 | 2,249/3,975 | 3,373/5,538 | 0 |
+| Binary findings | 18327 | 2299 | 4489 | 305 | 99.01 | 15,840/18,323 | 1,178/1,869 | 14,760/17,857 | 0 |
+| Derm7pt finding | 5800 | 733 | 1026 | 88 | 89.56 | 4,408/5,798 | 30/374 | 3,950/5,682 | 0 |
+| SkinCon | 9367 | 1185 | 3095 | 168 | 98.62 | 8,320/9,365 | 845/1,160 | 7,843/9,094 | 0 |
+| IU-Xray | 3160 | 381 | 368 | 49 | 99.98 | 3,112/3,160 | 303/335 | 2,967/3,081 | 0 |
+| Diagnosis fallback | 0 | 0 | 0 | 0 | — | — | — | — | 0 |
+
+| Training group | Pairs citing presence (%) | Intact range | Cited range | Placebo range | Presence share of intact (%) | Presence share of cited (%) | Presence share of placebo (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | 25.71 | 0.39778–0.42841 | 0.381–0.39455 | 0.91339–0.9951 | 39.43–42.64 | 34.08–35.58 | 41.89–45.79 |
+| First diagnosis | 29.44 | 0.063956–0.06993 | 0.20818–0.21589 | 0.28843–0.31545 | 45.74–50.25 | 40.25–42.04 | 37.13–41.45 |
+| Binary findings | 24.49 | 0.33382–0.35848 | 0.17282–0.17865 | 0.62496–0.67965 | 38.27–41.09 | 26.76–27.66 | 44.02–47.87 |
+| Derm7pt finding | 17.69 | 0.19054–0.20481 | 0.10075–0.10388 | 0.3613–0.39156 | 36.48–39.21 | 32.57–33.58 | 45.15–48.93 |
+| SkinCon | 33.04 | 0.1402–0.15058 | 0.070157–0.072863 | 0.2523–0.27622 | 39.90–42.85 | 16.63–17.27 | 41.98–45.96 |
+| IU-Xray | 11.65 | 0.0030853–0.0030881 | 0.0019111–0.0019111 | 0.011361–0.011873 | 77.43–77.50 | 96.92–96.92 | 54.07–56.50 |
+| Diagnosis fallback | — | 0 | 0 | 0 | — | — | — |
+
+Sixteen tests included 960 view-level checks with synthetic logits and the original loss. An independent NumPy reduction verified 1,881 fields across these tables. Source revision bdb0fc51e0fc1d05d208412b207a39487a814e63 under scripts/score_sensitivity. Source digest a1aedeb1497abb80d8251f31a1cb3afc979b0f5ee8151f4b55e12f4d62a8c785. Rank receipts 86469b18e847288fe3b3de4de1c9e5dce37b641f8cb30f5926408321f0262d33. Training audit caf862ff0f6c531778d03ae20df700485877226aec1ad4decbcd302b8d80d03f. Aggregate 465a51a8c7f124124fc0f74782ff988be7d5dc31c09929e6f7e27fdb1e3c716d.
