@@ -549,3 +549,7 @@ One-second telemetry is time weighted. We use the independent ten-second series 
 ## Lock the held-out position and autonomous regeneration protocols · 2026-12-26T04:28:14Z
 
 The registration covers 395 Derm7pt test lesions, 15 core policies and 41 distinct decoder–donor combinations. The two fixed text donors are Outcome-GRPO and the ontology version of CausalDDx-GRPO-only within each backbone. Both historical CausalDDx-v1 policies remain identifiable. Direct checklist and explanation counts add five references, including the original MedGemma process policy. [Details](TASK-030_details.md).
+
+## Seal the held-out paired position scores · 2026-12-26T04:55:16Z
+
+The position workers reconstructed all 5,925 original policy responses on 395 independent lesions. Of these policy–lesion pairs, 5,898 had a visual intervention and 5,898 also had an answer prefix. The two verification passes agreed on all 511 files. Checkpoint guards and immutable file digests cover every model family and device. [Details](TASK-030_details.md).
