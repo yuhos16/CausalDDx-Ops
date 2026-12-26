@@ -168,3 +168,12 @@ The training label file has SHA-256 03f3d0afcbe6829eef111ceb73ee6fe1e1c1b18531f6
 An offline replay from the original pixels yielded the same clearance SHA-256. The pHash implementation matches the earlier cross-dataset audit. Close hashes can reflect common image geometry. The quarantine records a conservative screen and does not establish that 1,432 images were copies. The original training labels determine membership of the 14-finding vocabulary. Their frequencies change sharply after exclusion.
 
 [Training support counts](../METRICS/TASK-032_retinal_support.json) include all partitions and use no test labels. Among the 415 fitting images, 361 were annotated abnormal. The fit split contains 2 CSR-positive and 9 LS-positive images. CSR has no development positives. Balancing positive and negative samples cannot increase the number of distinct images. These limits apply to both editors and to subsequent ophthalmology policy training.
+
+### Editor training integrity
+
+The seven ZeRO-2 partitions at updates 200, 400, 600 and 800 matched each exported editor after conversion to the training precision. Adam moments, clocks, RNG state, the train-only support tensors and the frozen backbone constraints passed independent CPU checks. No updates were skipped. The fixed final weights enter evaluation.
+
+- MedGemma-4B had 11,031,042 trainable editor parameters. Final operator SHA-256 d94611a22d19fbd7839925213998f25617d16f0a022cec2d4bb5031e7e4d6148. The frozen PEFT wrapper has SHA-256 906d9ebf190efaf71a15ea01762d34ce91178a82f36ee4ee650fa2d8d1492e85. Its B factors were all zero.
+- Qwen3.5-9B had 15,757,314 trainable editor parameters. Final operator SHA-256 deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696. The frozen PEFT wrapper has SHA-256 76db27f1f8d6140e289fc24901b5376135ac3bc9470cc87847330f71bcdfb656. Its B factors were all zero.
+
+[Signed training summary](../METRICS/TASK-032_editors.json) has SHA-256 41fa221a0e6ba5c18f881f246f3e930010dd11f3f393468365c22d14f84a5ab7.

@@ -64,3 +64,15 @@ The pinned 1,920 training files and 640 held-out images gave 1,228,800 cross-spl
   - q9 FiLM through update 200 verified independently. All seven optimizer partitions agree with the exported weights, the frozen wrapper contributes zero and the RNG checks passed. Receipt SHA-256 8a993cd2291391d82bc8446b0797fe2159332465c775fe353a0a1419eedf8695.
   - mg4_film_rfmid_32 step 800/800, saved at 800, operator.safetensors SHA-256 d94611a22d19fbd7839925213998f25617d16f0a022cec2d4bb5031e7e4d6148.
   - q9_film_rfmid_32 step 320/800, saved at 200, operator.safetensors SHA-256 199c758a8b7b039631859442c5a990fb5be8b206afa106cca3d662024c732046.
+
+## Frozen retinal editors
+
+Both 800-step editors passed all four [checkpoint audits](../METRICS/TASK-032_editors.json). The only fitting split was the 415-image training partition.
+- 2026-12-26T09:06:14Z Part 3 frozen retinal editors. RFMiD prepare. GPU guard mode dormant.
+  - 1 s telemetry through 2026/12/26 09:06:13.575 UTC, last 300 samples per GPU. Mean utilization 86.2%, memory activity 39.6%, allocated 2–38496 MiB. Per-device utilization (%) 86.2, 85.8, 86.6, 86.6, 86.4, 86.1, 85.8.
+  - 10 s telemetry through 2026/12/26 09:06:14.027 UTC, last 30 samples per GPU. Mean utilization 83.3%, memory activity 37.9%, allocated 2–38496 MiB. Per-device utilization (%) 84.1, 79.7, 83.8, 83.8, 83.6, 83.8, 84.2.
+  - Overlap check SHA-256 e16617f635cf516fd6aca2e35b0bb180ce1412cfb3f6589713d6755508f3801d. Fit 415, development 73, quarantine 1432, residual train/test matches 0.
+  - mg4 FiLM through update 800 verified independently. All seven optimizer partitions agree with the exported weights, the frozen wrapper contributes zero and the RNG checks passed. Receipt SHA-256 8d29eae78941b6f2828905c05c8389396433c959910230f25c5c2dd911532ed1.
+  - q9 FiLM through update 800 verified independently. All seven optimizer partitions agree with the exported weights, the frozen wrapper contributes zero and the RNG checks passed. Receipt SHA-256 c77af4e116df0c8dc8e8fac34b07b6b7fde06c763edb7718d51a37c505d395a3.
+  - mg4_film_rfmid_32 step 800/800, saved at 800, operator.safetensors SHA-256 d94611a22d19fbd7839925213998f25617d16f0a022cec2d4bb5031e7e4d6148.
+  - q9_film_rfmid_32 step 800/800, saved at 800, operator.safetensors SHA-256 deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696.
