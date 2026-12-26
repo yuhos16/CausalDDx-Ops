@@ -315,3 +315,7 @@ The three new policies returned 1,185 entries including ineligible traces. Each 
 ## Reconcile all clinical endpoints and the historical mechanism controls · 2026-12-26T03:42:44Z
 
 The primary scorecard now includes the three historical comparator rows that were missing from its mechanism panels. Their 27 values match the earlier display in [TASK-029](TASK-029_report.md). All 152 clinical values kept their previous display. This check used only archived first responses and the original evaluation rules. [Details](TASK-030_details.md).
+
+## Seal the full visual crossover before scoring · 2026-12-26T03:54:46Z
+
+The eight logical ranks cover all 216 shards. Of 10,665 assigned slots, 10,665 admit interventions. The same edited tensor hashes were verified before and after each decoder change. We reproduced the control self-cell files byte for byte after restoring the old design pointer, including the original tensor hashes. The unit of inference is the lesion. Multiple decoder responses to the same case do not count as independent samples. [Details](TASK-030_details.md).

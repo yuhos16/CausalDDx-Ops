@@ -2743,3 +2743,11 @@ The historical values use the same paired populations and polarity definitions a
 | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | f9d743a637a6148207794ab9c02128c9cba1b38f3ae829a3f952013f1d65912d | 67232fd058dd1d6a84517ef5a3ddbdac16055b87f5e2137246742edc6d356f2a |
 
 Ordered file digest dc8f46708748fa2a29682206c80b2ef6650d5d696a0a5c4127d7f7b1a29e9970. Endpoint digest 6fe82652a13e37b7048b13394bba2bd47c1bc9ccffd68e611d93a87eea2a53b4. Verification receipt 56db0472ffca557bc5fc9ce6c933dac8e2d17dc7c6be9598b4be33d33a7a822f. The autonomous regeneration suite is separate.
+
+## Seal the full visual crossover before scoring · 2026-12-26T03:54:46Z
+
+The eight logical ranks cover all 216 shards. Of 10,665 assigned slots, 10,665 admit interventions. The same edited tensor hashes were verified before and after each decoder change. We reproduced the control self-cell files byte for byte after restoring the old design pointer, including the original tensor hashes. The unit of inference is the lesion. Multiple decoder responses to the same case do not count as independent samples.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| seal.json | b71430456ed9455fad60106d067a16c95f6bb51f992d246a1999a44372420fe2 |
