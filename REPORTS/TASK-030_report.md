@@ -187,3 +187,7 @@ Across the first 600 optimizer updates of q9_ddx_anchor_p250_g015, 11,808 eligib
 ## Pin the Qwen training replay at binding weight 0.015 · 2026-12-25T23:40:59Z
 
 We bound Qwen CausalDDx (0.250, 0.015) to its registered step-600 adapter 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b. The independent read of its weights, training source, model version, state, editor and fixed intervention settings agreed. Input registration 110a551f5f2b97d23e63d88ed627f73b043da413f5f0f03473f6ea66f99ce037. [Details](TASK-030_details.md).
+
+## Verify first answers for Qwen3.5-9B CausalDDx · 2026-12-26T00:05:44Z
+
+Qwen3.5-9B with CausalDDx produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,056 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-030_details.md).
