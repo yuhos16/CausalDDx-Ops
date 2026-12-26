@@ -527,3 +527,7 @@ All 816 logical files and their metadata passed independent source and prompt re
 ## Audit seven GPU timelines through analysis · 2026-12-26T04:22:35Z
 
 Across seven GPUs from 2026-12-25T17:40:32.000Z through the end of analysis at 2026-12-26T04:17:09.790Z, the wall-time weighted utilization was 64.90%. The three completed training windows averaged 70.31%. The overall figure includes keepalive periods and time outside the identified jobs. [Details](TASK-030_details.md).
+
+## Verify the leading-suggestion and retrospective risk estimates · 2026-12-26T04:24:27Z
+
+The deterministic replay matched the statistical file byte for byte. A separate calculation checked 6,552 point estimates with 6,552 available intervals. Maximum absolute difference was 6.106e-15. The 241 lesions without the three major checklist criteria include 229 non-melanomas and 12 melanomas. Under the named risk categories there are 182 named benign, 25 named malignant and 34 other diagnoses. The scorecard summarizes these estimates. The tables below include all registered comparisons. [Details](TASK-030_details.md).
