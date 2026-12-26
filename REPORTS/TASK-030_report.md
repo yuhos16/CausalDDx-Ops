@@ -2,7 +2,7 @@
 
 ## Unified Canonical Scorecard
 
-The registered comparison uses 600 updates at seed 2027. Policy labels show (λ_proc, λ_cf). Each row identifies the adapter by its complete SHA-256. Structured first responses are primary. Invalid outputs count as errors. Estimates enter the tables only after paired verification. A dash marks a pending or inapplicable value.
+The registered comparison uses 600 updates at seed 2027. Policy labels show (λ_proc, λ_cf). Each row identifies the adapter by its complete SHA-256. Structured first responses are primary. Invalid outputs count as errors. Estimates enter the tables only after paired verification. A dash marks a pending or inapplicable value, including Outcome-GRPO against itself.
 
 The MedGemma comparison holds the process weight and unmapped floor fixed between the two process-enabled policies. The process factor includes clinical risk shaping, repeat penalties and gating. The Qwen series fixes process weight 0.25 and varies the binding dose. All four doses remain in the analysis. Procedures were registered after earlier benchmark results were available. Intervals condition on one fitted seed and omit multiplicity correction.
 
@@ -30,14 +30,14 @@ Registered order is Outcome-GRPO (0.000, 0.000) → MedGemma CausalDDx-GRPO-only
 
 #### Mapped claims, CoT Flip Rate and reciprocal Visual ΔP
 
-Visual ΔP uses common-correct Derm7pt lesions against Outcome-GRPO. The fixed-text position and autonomous generation experiments are separate endpoints. Each triple gives all, absent injection and present erasure, in that order.
+Each triple gives overall, absent and present values. FActScore groups mapped claims by their stated polarity. CoT Flip Rate groups text inversions by the selected finding. Visual ΔP compares decoders against Outcome-GRPO on common-correct Derm7pt lesions, overall and by absent injection or present erasure. Position sensitivity and autonomous regeneration are separate endpoints. Historical comparators use the same signed estimates as [TASK-029](TASK-029_report.md).
 
 | Policy | Adapter SHA-256 | FActScore (%) | CoT Flip Rate (%) | Visual ΔP (pp) |
 | --- | --- | --- | --- | --- |
 | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 79.83 / 85.17 / 56.56 | 47.59 / 55.79 / 7.46 | — / — / — |
 | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | — / — / — | — / — / — | — / — / — |
 | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 80.00 / 82.28 / 60.48 | 53.42 / 55.41 / 6.25 | 3.15 / 3.93 / 0.32 |
-| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | — / — / — | — / — / — | — / — / — |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 83.97 / 87.19 / 63.58 | 35.19 / 35.38 / 20.00 | 1.97 / 2.17 / -0.27 |
 
 ### Qwen3.5-9B
 
@@ -63,14 +63,14 @@ Registered order is CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) → 
 
 #### Mapped claims, CoT Flip Rate and reciprocal Visual ΔP
 
-Visual ΔP uses common-correct Derm7pt lesions against Outcome-GRPO. The fixed-text position and autonomous generation experiments are separate endpoints. Each triple gives all, absent injection and present erasure, in that order.
+Each triple gives overall, absent and present values. FActScore groups mapped claims by their stated polarity. CoT Flip Rate groups text inversions by the selected finding. Visual ΔP compares decoders against Outcome-GRPO on common-correct Derm7pt lesions, overall and by absent injection or present erasure. Position sensitivity and autonomous regeneration are separate endpoints. Historical comparators use the same signed estimates as [TASK-029](TASK-029_report.md).
 
 | Policy | Adapter SHA-256 | FActScore (%) | CoT Flip Rate (%) | Visual ΔP (pp) |
 | --- | --- | --- | --- | --- |
-| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | — / — / — | — / — / — | — / — / — |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 80.47 / 81.45 / 76.42 | 49.87 / 63.64 / 13.76 | -1.28 / -1.56 / -0.73 |
 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | — / — / — | — / — / — | — / — / — |
 | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | — / — / — | — / — / — | — / — / — |
-| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | — / — / — | — / — / — | — / — / — |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 79.24 / 81.13 / 73.12 | 29.87 / 40.08 / 10.87 | -0.98 / 2.90 / -6.55 |
 
 DDI V–VI is a subset of DDI. Derm7pt Melanoma Recall uses melanoma as the positive diagnosis. DDI and Fitzpatrick17k use malignant sensitivity. All intervals use 10,000 paired cluster draws at seed 2027. Earlier policies remain versioned in the appendix. No paid queries or test-based model selection are permitted.
 
@@ -311,3 +311,7 @@ The three new policies returned 1,185 entries including ineligible traces. Each 
 ## Seal the own visual intervention measurements · 2026-12-26T03:35:41Z
 
 The three new policies returned 1,185 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-030_details.md).
+
+## Reconcile all clinical endpoints and the historical mechanism controls · 2026-12-26T03:42:44Z
+
+The primary scorecard now includes the three historical comparator rows that were missing from its mechanism panels. Their 27 values match the earlier display in [TASK-029](TASK-029_report.md). All 152 clinical values kept their previous display. This check used only archived first responses and the original evaluation rules. [Details](TASK-030_details.md).

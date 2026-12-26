@@ -2727,3 +2727,19 @@ The three new policies returned 1,185 entries including ineligible traces. Each 
 | --- | --- |
 | grid.json | 2640b24e03a1598b147954e9d3869e91c915d60d4c143cbe04265083fcc43d1d |
 | visual.json | a5ee31ef59aa2ed5ac268a14671c2b500f499d912b2086b76c2f6e6dcb6b3799 |
+
+## Reconcile all clinical endpoints and the historical mechanism controls · 2026-12-26T03:42:44Z
+
+The primary scorecard now includes the three historical comparator rows that were missing from its mechanism panels. Their 27 values match the earlier display in [TASK-029](TASK-029_report.md). All 152 clinical values kept their previous display. This check used only archived first responses and the original evaluation rules.
+
+A fresh pass parsed 313,208 structured first responses from 448 clinical files. We used the original answer extractor and recomputed the 19 endpoints for each of eight policies from the case counts, preserving invalid responses and nested denominators. The largest absolute discrepancy against the signed unrounded proportions was 1.11e-16. All 152 displayed values matched after rounding. A second pass reproduced the aggregate receipt byte for byte. In the new clinical ledger, we also checked all 72 adapter keys and all 45 directly comparable structured values. The twelve remaining new entries in the summary concern seen and unseen SkinCon findings, which share a single overall ledger row per policy.
+
+The historical values use the same paired populations and polarity definitions as the archived estimates. All three rows passed the checks on model identity, outcome control, clinical agreement and sealed inputs. Five deliberate substitutions in memory failed validation. These checks do not constitute independent training replications.
+
+| Historical comparison policy | Adapter SHA-256 | Results SHA-256 | Polarity SHA-256 |
+| --- | --- | --- | --- |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | f9d743a637a6148207794ab9c02128c9cba1b38f3ae829a3f952013f1d65912d | 67232fd058dd1d6a84517ef5a3ddbdac16055b87f5e2137246742edc6d356f2a |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | f549dbfd2cc4c3473bae4d5551ceccc5f1331ab20eeb4a3458caf8d1f456daaf | 8d88387dec5333b41d344aadddc832d708834b290d0f8dbf72d290f577dad365 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | f9d743a637a6148207794ab9c02128c9cba1b38f3ae829a3f952013f1d65912d | 67232fd058dd1d6a84517ef5a3ddbdac16055b87f5e2137246742edc6d356f2a |
+
+Ordered file digest dc8f46708748fa2a29682206c80b2ef6650d5d696a0a5c4127d7f7b1a29e9970. Endpoint digest 6fe82652a13e37b7048b13394bba2bd47c1bc9ccffd68e611d93a87eea2a53b4. Verification receipt 56db0472ffca557bc5fc9ce6c933dac8e2d17dc7c6be9598b4be33d33a7a822f. The autonomous regeneration suite is separate.
