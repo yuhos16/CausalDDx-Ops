@@ -179,3 +179,20 @@ Both 800-step editors passed all four [checkpoint audits](../METRICS/TASK-032_ed
   - q9_film_rfmid_32 step 800/800, saved at 800, operator.safetensors SHA-256 deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696.
   - 294,600/384,000 sealed retinal responses including both directions and paired controls.
   - Sealed responses by policy with length-limit counts in parentheses. MO 48,000 (0), MX 48,000 (1,882), MP 48,000 (0), MG 48,000 (0), QO 48,000 (0), QX 48,000 (0), QP 6,600 (0). Length limits do not trigger replacement attempts.
+
+## Part 3 · Retinal findings and screening · 2026-12-26T11:48:33Z
+
+Both spatially gated FiLM editors used the same training-only split. The frozen base model was paired with an editor for 800 updates at global batch size 42, sampled in positive/negative pairs. We kept update 800 on both backbones. Retinal development data were held apart. The screening axis used the training Disease_Risk field directly. It does not contribute to the 14-finding breakdown.
+
+The primary analysis covers 384,000 one-shot structured generations from eight policies, including intact and both directions of each intervention. See [audit, provenance and all endpoints](TASK-032_details.md).
+
+- MedGemma-4B absent AUROC was 0.663 [0.641, 0.684] under occlusion and 0.660 [0.638, 0.682] under FiLM.
+- Qwen3.5-9B absent AUROC was 0.847 [0.830, 0.863] under occlusion and 0.687 [0.663, 0.710] under FiLM.
+
+- MedGemma-4B on findings, CausalDDx minus Outcome-GRPO. Visual ΔP difference 8.90 [8.41, 9.39] pp. Selective flip difference 12.71 [11.96, 13.50] pp.
+- Qwen3.5-9B on findings, CausalDDx minus Outcome-GRPO. Visual ΔP difference 1.85 [1.46, 2.25] pp. Selective flip difference 3.27 [2.70, 3.87] pp.
+- MedGemma-4B on screen, CausalDDx minus Outcome-GRPO. Visual ΔP difference 1.33 [0.51, 2.17] pp. Selective flip difference 2.81 [-2.03, 7.81] pp.
+- Qwen3.5-9B on screen, CausalDDx minus Outcome-GRPO. Visual ΔP difference 1.80 [1.39, 2.24] pp. Selective flip difference -4.22 [-7.81, -0.62] pp.
+
+Independent checks of counts and confidence intervals passed for 1,512 retinal intervention rows and 2,880 chest radiograph rows. The check used the original single attempts and did not issue new generations.
+The same resampling checks also passed for all 812 previously reported extension endpoints using the sealed predictions.

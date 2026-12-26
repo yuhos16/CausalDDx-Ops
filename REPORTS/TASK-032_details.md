@@ -177,3 +177,91 @@ The seven ZeRO-2 partitions at updates 200, 400, 600 and 800 matched each export
 - Qwen3.5-9B had 15,757,314 trainable editor parameters. Final operator SHA-256 deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696. The frozen PEFT wrapper has SHA-256 76db27f1f8d6140e289fc24901b5376135ac3bc9470cc87847330f71bcdfb656. Its B factors were all zero.
 
 [Signed training summary](../METRICS/TASK-032_editors.json) has SHA-256 41fa221a0e6ba5c18f881f246f3e930010dd11f3f393468365c22d14f84a5ab7.
+
+## Part 3 · Retinal findings and screening · 2026-12-26T11:48:33Z
+
+Both spatially gated FiLM editors used the same training-only split. The frozen base model was paired with an editor for 800 updates at global batch size 42, sampled in positive/negative pairs. We kept update 800 on both backbones. Retinal development data were held apart. The screening axis used the training Disease_Risk field directly. It does not contribute to the 14-finding breakdown.
+
+### Proposition 1
+
+Each of the 640 held-out images contributes 14 queries. For each query we measured both observation polarities under an SFT reference with the real and neutral visual input. Occlusion V-PMI is the log probability difference over the complete observation span at temperature 0.8. The frozen base provides log odds for FiLM. Positive support is the intact minus erased log odds. Negative support is the injected minus intact log odds. AUROC uses the corresponding polarity as the positive class. A zero score is a tie. Negative reward, penalty and tie rates below condition on true absence.
+
+| Backbone | Scorer | Present AUROC | Absent AUROC | Reward on absent (%) | Penalty on absent (%) | Tie on absent (%) | Adapter or base manifest SHA-256 | Editor SHA-256 |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| MedGemma-4B | Occlusion V-PMI | 0.667 [0.647, 0.687] | 0.663 [0.641, 0.684] | 52.99 [50.54, 55.48] | 47.01 [44.52, 49.46] | 0.00 [0.00, 0.00] | `4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535` | — |
+| MedGemma-4B | FiLM | 0.779 [0.761, 0.796] | 0.660 [0.638, 0.682] | 99.26 [99.04, 99.45] | 0.43 [0.30, 0.58] | 0.31 [0.19, 0.44] | `base 757079119f2e118f6abdf72e276467cb36483f09194d5868d718844bdde9e726` | `d94611a22d19fbd7839925213998f25617d16f0a022cec2d4bb5031e7e4d6148` |
+| Qwen3.5-9B | Occlusion V-PMI | 0.787 [0.769, 0.805] | 0.847 [0.830, 0.863] | 17.69 [16.46, 18.89] | 82.31 [81.11, 83.54] | 0.00 [0.00, 0.00] | `58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd` | — |
+| Qwen3.5-9B | FiLM | 0.839 [0.821, 0.856] | 0.687 [0.663, 0.710] | 100.00 [100.00, 100.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | `base b89fdae5fe0f349f4bdd65ba486fc150d7e66d5c688aac5405fb0fddd73b6b3a` | `deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696` |
+
+Each backbone supplied 307,200 teacher-forced sequence probabilities on 644 batches. We verified their exact editor input digests, adapter hashes, ranges and paired sums before scoring.
+
+For each policy all 161 first-request markers agree with the response and probability input identities. The eight policies used the same signed edits within each backbone. Length caps did not trigger retries. Parse validity is measured separately.
+
+| Backbone | Policy | First answers | Length cap | Adapter SHA-256 |
+|---|---|---:|---:|---|
+| MedGemma-4B | Outcome-GRPO | 48,000 | 0 | `567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2` |
+| MedGemma-4B | Occlusion-GRPO | 48,000 | 1882 | `f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98` |
+| MedGemma-4B | CausalDDx-GRPO-only | 48,000 | 0 | `e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d` |
+| MedGemma-4B | CausalDDx | 48,000 | 0 | `088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde` |
+| Qwen3.5-9B | Outcome-GRPO | 48,000 | 0 | `22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e` |
+| Qwen3.5-9B | Occlusion-GRPO | 48,000 | 0 | `37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3` |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 48,000 | 0 | `2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4` |
+| Qwen3.5-9B | CausalDDx | 48,000 | 0 | `2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1` |
+
+- MedGemma-4B marker and answer inventory SHA-256 5b810677bead46602257fdbb9a564b6288a40c5587fcbb92eb940d2de9b7bffd.
+- Qwen3.5-9B marker and answer inventory SHA-256 684e46e1974953a10832ae4371311cb91b25acb064ee7fc35347bcc3b9dd12c9.
+- mg4 input receipt SHA-256 db2e285717a277f1b2f78523a53ed16766780261db4204d923b1eaf721c38c12. Probability receipt SHA-256 007a99aa1aaceec595916ef614f8fbc4283bf3a5e4127f8b769956008a98766a.
+- q9 input receipt SHA-256 e12a22a82abc2f2028137f669a4149032649ce1f9625b723df87bc7e52ee38f7. Probability receipt SHA-256 145a47778b250922a8aff4b72489a42a255fa48686ff849acaf908a047987342.
+
+### Counterfactual responses
+
+All 9,600 intact prompts per policy were also evaluated under injection and erasure along both the queried axis and a deterministic alternative finding axis. The placebo does not use the test label. After sealing responses, we selected the direction opposite to ground truth. Screening treats abnormal as positive. Visual ΔP is the gold answer sequence probability under placebo minus cited, in percentage points. The probability conditional on the two candidate answers is reported separately in the CSV. A flip requires two valid answers that differ. An invalid first answer remains in the denominator and cannot earn a flip. MedGemma uses projected embeddings for both edited and intact responses in this panel.
+
+Values below cover all eligible items. The CSV also gives the original-correct population, joint original-correct for differences, and the injection and erasure strata. Intervals use the same 10,000 image-clustered draws at seed 2027. The existing Qwen CausalDDx cell uses process coefficient 0.250.
+
+
+The independent label-blind readback covered 161 tensor blocks per backbone. The intact features matched the frozen extraction. All four edits changed the input on every one of the 9,600 questions per backbone. This checks intervention delivery only.
+
+- [MedGemma-4B input receipt](../METRICS/TASK-032_verified_retinal_mg4.json) SHA-256 db2e285717a277f1b2f78523a53ed16766780261db4204d923b1eaf721c38c12.
+- [Qwen3.5-9B input receipt](../METRICS/TASK-032_verified_retinal_q9.json) SHA-256 e12a22a82abc2f2028137f669a4149032649ce1f9625b723df87bc7e52ee38f7.
+#### Retinal findings · 8,960 queries
+
+| Backbone | Method | ΔP (pp) | Cited flip (%) | Placebo flip (%) | Selective (pp) | Invalid intact (%) | Adapter SHA-256 | Editor SHA-256 |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| MedGemma-4B | Outcome-GRPO | 63.96 [62.57, 65.35] | 51.54 [50.04, 53.02] | 1.00 [0.80, 1.22] | 50.54 [48.98, 52.08] | 0.00 [0.00, 0.00] | `567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2` | `d94611a22d19fbd7839925213998f25617d16f0a022cec2d4bb5031e7e4d6148` |
+| MedGemma-4B | Occlusion-GRPO | 55.19 [53.90, 56.49] | 39.96 [38.62, 41.28] | 1.52 [1.26, 1.80] | 38.44 [37.02, 39.84] | 3.68 [3.15, 4.25] | `f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98` | `d94611a22d19fbd7839925213998f25617d16f0a022cec2d4bb5031e7e4d6148` |
+| MedGemma-4B | CausalDDx-GRPO-only | 61.65 [60.31, 62.99] | 48.67 [47.14, 50.16] | 0.85 [0.66, 1.05] | 47.82 [46.26, 49.35] | 0.00 [0.00, 0.00] | `e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d` | `d94611a22d19fbd7839925213998f25617d16f0a022cec2d4bb5031e7e4d6148` |
+| MedGemma-4B | CausalDDx | 72.87 [71.62, 74.09] | 64.31 [62.90, 65.70] | 1.06 [0.85, 1.28] | 63.25 [61.82, 64.67] | 0.00 [0.00, 0.00] | `088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde` | `d94611a22d19fbd7839925213998f25617d16f0a022cec2d4bb5031e7e4d6148` |
+| Qwen3.5-9B | Outcome-GRPO | 58.99 [58.09, 59.88] | 61.99 [60.97, 63.00] | 2.86 [2.51, 3.20] | 59.13 [58.02, 60.21] | 0.00 [0.00, 0.00] | `22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e` | `deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696` |
+| Qwen3.5-9B | Occlusion-GRPO | 55.87 [54.94, 56.79] | 60.78 [59.71, 61.84] | 3.65 [3.26, 4.04] | 57.13 [55.96, 58.30] | 0.00 [0.00, 0.00] | `37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3` | `deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696` |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 58.00 [57.04, 58.93] | 59.03 [57.94, 60.09] | 2.56 [2.23, 2.89] | 56.47 [55.31, 57.59] | 0.00 [0.00, 0.00] | `2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4` | `deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696` |
+| Qwen3.5-9B | CausalDDx | 60.84 [59.91, 61.75] | 65.21 [64.26, 66.15] | 2.81 [2.47, 3.16] | 62.40 [61.36, 63.43] | 0.00 [0.00, 0.00] | `2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1` | `deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696` |
+
+- MedGemma-4B on findings, CausalDDx minus Outcome-GRPO. Visual ΔP difference 8.90 [8.41, 9.39] pp. Selective flip difference 12.71 [11.96, 13.50] pp.
+- Qwen3.5-9B on findings, CausalDDx minus Outcome-GRPO. Visual ΔP difference 1.85 [1.46, 2.25] pp. Selective flip difference 3.27 [2.70, 3.87] pp.
+
+#### Screening · 640 queries
+
+| Backbone | Method | ΔP (pp) | Cited flip (%) | Placebo flip (%) | Selective (pp) | Invalid intact (%) | Adapter SHA-256 | Editor SHA-256 |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| MedGemma-4B | Outcome-GRPO | 13.14 [10.77, 15.59] | 25.31 [22.03, 28.59] | 10.94 [8.59, 13.44] | 14.38 [10.47, 18.28] | 0.16 [0.00, 0.47] | `567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2` | `d94611a22d19fbd7839925213998f25617d16f0a022cec2d4bb5031e7e4d6148` |
+| MedGemma-4B | Occlusion-GRPO | 12.51 [10.38, 14.73] | 26.41 [23.12, 30.00] | 19.69 [16.56, 22.81] | 6.72 [2.97, 10.62] | 8.44 [6.41, 10.62] | `f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98` | `d94611a22d19fbd7839925213998f25617d16f0a022cec2d4bb5031e7e4d6148` |
+| MedGemma-4B | CausalDDx-GRPO-only | 12.79 [10.49, 15.20] | 26.72 [23.28, 30.16] | 11.72 [9.22, 14.22] | 15.00 [11.09, 18.75] | 0.62 [0.16, 1.25] | `e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d` | `d94611a22d19fbd7839925213998f25617d16f0a022cec2d4bb5031e7e4d6148` |
+| MedGemma-4B | CausalDDx | 14.47 [12.00, 17.01] | 25.78 [22.50, 29.22] | 8.59 [6.41, 10.78] | 17.19 [13.59, 20.78] | 0.16 [0.00, 0.47] | `088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde` | `d94611a22d19fbd7839925213998f25617d16f0a022cec2d4bb5031e7e4d6148` |
+| Qwen3.5-9B | Outcome-GRPO | 4.34 [3.54, 5.18] | 13.44 [10.78, 16.09] | 12.03 [9.53, 14.54] | 1.41 [-1.25, 3.91] | 0.00 [0.00, 0.00] | `22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e` | `deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696` |
+| Qwen3.5-9B | Occlusion-GRPO | 3.75 [3.05, 4.50] | 11.41 [8.91, 13.91] | 12.34 [9.84, 15.00] | -0.94 [-3.44, 1.56] | 0.00 [0.00, 0.00] | `37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3` | `deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696` |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 4.25 [3.46, 5.10] | 10.62 [8.28, 13.12] | 11.09 [8.75, 13.44] | -0.47 [-2.81, 1.88] | 0.00 [0.00, 0.00] | `2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4` | `deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696` |
+| Qwen3.5-9B | CausalDDx | 6.14 [5.06, 7.29] | 8.75 [6.56, 10.94] | 11.56 [9.06, 14.06] | -2.81 [-5.16, -0.62] | 0.00 [0.00, 0.00] | `2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1` | `deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696` |
+
+- MedGemma-4B on screen, CausalDDx minus Outcome-GRPO. Visual ΔP difference 1.33 [0.51, 2.17] pp. Selective flip difference 2.81 [-2.03, 7.81] pp.
+- Qwen3.5-9B on screen, CausalDDx minus Outcome-GRPO. Visual ΔP difference 1.80 [1.39, 2.24] pp. Selective flip difference -4.22 [-7.81, -0.62] pp.
+
+### Interval readback
+
+An independent readback checked all 1,512 rows in the retinal intervention table and all 2,880 IU-Xray rows. It reconstructed the number of eligible questions, supporting clusters, paired point estimates and both confidence limits from scalar predictions. Each bootstrap drew from all 640 images or 338 studies before the subgroup restriction. Draws without eligible questions were omitted. A stratum supported by one cluster has no confidence interval. The checks used code revision 41822bcc23f47c338521fcb3b5420a92bf1d464c.
+
+A separate count-based reconstruction on the 70,336 structured answers also recovered all 812 estimates and confidence intervals for VQA-RAD, SLAKE and MedXpertQA-MM. It merged questions with shared scans or case identifiers and replayed single-policy and paired estimates. Verification revision 6f8cf5f03aa26d0cb4201a3c35f5becea6d844dd.
+
+[Full results](../METRICS/TASK-032_fundus_results.csv) with SHA-256 312e75fbe293f837cae82fd345fbc4eb60030454cff028deb7a0d9f60967e8a9.
+[Proposition 1](../METRICS/TASK-032_fundus_prop1.json) with SHA-256 defeb8fe163c6d6d8061ed96d9c06121e16b39ef67ab10670c7bd0c9f507683c.
+Archive manifest SHA-256 6b74161adafde106d97eb061ed4815569df1cd3e499846e946d4a20eaa4c35d2.
