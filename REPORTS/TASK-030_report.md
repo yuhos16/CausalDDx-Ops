@@ -557,3 +557,7 @@ The position workers reconstructed all 5,925 original policy responses on 395 in
 ## Seal both autonomous regeneration protocols · 2026-12-26T05:08:59Z
 
 All 23,592 greedy responses are sealed. Every eligible policy–lesion pair has four responses across two edit arms and two protocols. Both verification passes matched all 105 start records and 105 output files. Each generation was attempted once. The paired lesions and cited and placebo conditions were fixed before inspecting their diagnoses. [Details](TASK-030_details.md).
+
+## Verify the held-out position, autonomous flip and coverage estimates · 2026-12-26T05:14:55Z
+
+All 395 independent Derm7pt lesions were reviewed for each of 15 policies. The held-out comparison preserves both within-policy text and two common text sources. We report 6,633 marginal 95% intervals. An independent summation of the same stratified lesion draws checked the numeric results. The explanation analysis covers 20 policies. [Details](TASK-030_details.md).
