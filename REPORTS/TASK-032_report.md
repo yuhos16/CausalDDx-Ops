@@ -162,3 +162,20 @@ Both 800-step editors passed all four [checkpoint audits](../METRICS/TASK-032_ed
   - q9_film_rfmid_32 step 800/800, saved at 800, operator.safetensors SHA-256 deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696.
   - 192,000/384,000 sealed retinal responses including both directions and paired controls.
   - Sealed responses by policy with length-limit counts in parentheses. MO 48,000 (0), MX 48,000 (1,882), MP 48,000 (0), MG 48,000 (0). Length limits do not trigger replacement attempts.
+- 2026-12-26T11:27:30Z Part 3 frozen retinal editors. RFMiD generate. GPU guard mode dormant.
+  - Standby took over the guard and polling at 2026-12-26T11:17:38Z. The next fetch succeeded at 2026-12-26T11:17:39Z. The seven ongoing inference lanes were independent. In the two-minute handoff window the largest telemetry spacings were 1.037 s and 10.002 s across all GPUs. STATE includes the window digests.
+  - 1 s telemetry through 2026/12/26 11:27:29.514 UTC, last 300 samples per GPU. Mean utilization 68.7%, memory activity 44.7%, allocated 44818–44820 MiB. Per-device utilization (%) 68.7, 68.9, 68.2, 69.2, 70.2, 68.2, 67.2.
+  - 10 s telemetry through 2026/12/26 11:27:25.483 UTC, last 30 samples per GPU. Mean utilization 67.8%, memory activity 45.6%, allocated 44818–44820 MiB. Per-device utilization (%) 68.4, 70.9, 64.9, 66.4, 70.2, 67.0, 66.7.
+  - Overlap check SHA-256 e16617f635cf516fd6aca2e35b0bb180ce1412cfb3f6589713d6755508f3801d. Fit 415, development 73, quarantine 1432, residual train/test matches 0.
+  - mg4 FiLM through update 800 verified independently. All seven optimizer partitions agree with the exported weights, the frozen wrapper contributes zero and the RNG checks passed. Receipt SHA-256 8d29eae78941b6f2828905c05c8389396433c959910230f25c5c2dd911532ed1.
+  - q9 FiLM through update 800 verified independently. All seven optimizer partitions agree with the exported weights, the frozen wrapper contributes zero and the RNG checks passed. Receipt SHA-256 c77af4e116df0c8dc8e8fac34b07b6b7fde06c763edb7718d51a37c505d395a3.
+  - mg4 retinal intervention inputs 161/161 blocks, policy likelihoods 644/644 blocks.
+  - mg4 all 9,600 intact, control and signed intervention inputs checked. Receipt SHA-256 db2e285717a277f1b2f78523a53ed16766780261db4204d923b1eaf721c38c12.
+  - mg4 independent readback passed for 307,200 sequence probabilities. Receipt SHA-256 007a99aa1aaceec595916ef614f8fbc4283bf3a5e4127f8b769956008a98766a.
+  - q9 retinal intervention inputs 161/161 blocks, policy likelihoods 644/644 blocks.
+  - q9 all 9,600 intact, control and signed intervention inputs checked. Receipt SHA-256 e12a22a82abc2f2028137f669a4149032649ce1f9625b723df87bc7e52ee38f7.
+  - q9 independent readback passed for 307,200 sequence probabilities. Receipt SHA-256 145a47778b250922a8aff4b72489a42a255fa48686ff849acaf908a047987342.
+  - mg4_film_rfmid_32 step 800/800, saved at 800, operator.safetensors SHA-256 d94611a22d19fbd7839925213998f25617d16f0a022cec2d4bb5031e7e4d6148.
+  - q9_film_rfmid_32 step 800/800, saved at 800, operator.safetensors SHA-256 deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696.
+  - 294,600/384,000 sealed retinal responses including both directions and paired controls.
+  - Sealed responses by policy with length-limit counts in parentheses. MO 48,000 (0), MX 48,000 (1,882), MP 48,000 (0), MG 48,000 (0), QO 48,000 (0), QX 48,000 (0), QP 6,600 (0). Length limits do not trigger replacement attempts.
