@@ -7550,3 +7550,39 @@ All 129,837 first answers passed the prompt, image span, adapter, question order
 ## Verify and seal the specialty risk estimates · 2026-12-26T06:00:03Z
 
 The 4,260 risk estimates in 1,071 batches matched their exact structured observations and tokenized continuation paths. Both checks verified the complete seal 1245f87fc0701e9adb1386f2a64c30407bdc664c2563a429f4d449b838e0c832. The independent reference join can now proceed. No question or answer was removed on the basis of its prediction.
+
+## Reconcile GPU time through the final specialty inference · 2026-12-26T06:00:45Z
+
+From 2026-12-25T17:40:32.000Z to 2026-12-26T05:58:55.488Z, the end of specialty GPU inference, we observed 12.3065 wall hours on seven devices. The overall mean utilization was 64.04%. Training windows averaged 70.31%. Named training and evaluation windows, including the matched training replay and excluding the auxiliary numerical checks, averaged 65.64%.
+
+All 88 guarded intervals were reconciled with the per-device traces. The six released cards during the final clinical shard were separately attributed to numerical checks or training replay during those jobs. Each GPU second enters exactly one row before the total. A GPU-hour is one hour on one device. The last column integrates hardware utilization over observed time. It includes startup within each window and does not estimate useful FLOPs.
+
+| Window | Assigned GPU-hours | Observed % | Utilization % | Zero % of observed time | Utilization integral in GPU-hours |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Training | 58.1931 | 100.0000 | 70.312 | 23.84 | 40.9165 |
+| Clinical | 7.7727 | 100.0000 | 52.194 | 42.01 | 4.0569 |
+| Training replay | 0.2818 | 100.0000 | 22.440 | 31.27 | 0.0632 |
+| Numerical checks | 1.0301 | 100.0000 | 18.908 | 58.04 | 0.1948 |
+| Interventions | 3.0800 | 100.0000 | 39.616 | 47.52 | 1.2202 |
+| Signatures | 2.0165 | 100.0000 | 51.953 | 36.08 | 1.0477 |
+| Held-out positions | 2.0247 | 100.0000 | 59.180 | 19.71 | 1.1982 |
+| Autonomous generation | 1.3872 | 100.0000 | 50.243 | 25.71 | 0.6970 |
+| Specialty answers | 4.1955 | 100.0000 | 65.960 | 29.87 | 2.7674 |
+| Specialty ranking | 0.4831 | 100.0000 | 35.467 | 42.02 | 0.1714 |
+| Keepalive | 4.5375 | 100.0000 | 62.205 | 3.96 | 2.8225 |
+| Other | 1.1435 | 100.0000 | 0.838 | 98.62 | 0.0096 |
+| All | 86.1457 | 100.0000 | 64.037 | 27.32 | 55.1652 |
+
+| Device | Observed hours | Utilization % | Memory use % | Zero % of observed time | Backup samples | Maximum gap s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 12.3065 | 43.05 | 72.17 | 47.84 | 1 | 14.075 |
+| 1 | 12.3065 | 44.15 | 72.25 | 46.92 | 0 | 20.433 |
+| 2 | 12.3065 | 72.55 | 72.32 | 14.78 | 0 | 20.434 |
+| 3 | 12.3065 | 75.48 | 70.55 | 16.74 | 0 | 20.434 |
+| 4 | 12.3065 | 75.84 | 70.47 | 16.77 | 0 | 20.434 |
+| 5 | 12.3065 | 66.33 | 74.58 | 26.12 | 0 | 20.435 |
+| 6 | 12.3065 | 70.86 | 70.60 | 22.08 | 0 | 20.435 |
+
+The one-second series was supplemented by the separate ten-second source for gaps above three seconds. Intervals above thirty seconds were excluded. For each retained interval we integrated the preceding reading until the next sample. We also excluded every interval longer than three seconds after supplementing the series. This dropped 8 device intervals comprising 143.04 GPU seconds. Mean utilization under that rule was 64.030% over 99.9539% of device time, a change of -0.0069 percentage points. There were 0 out-of-range readings. Both recomputations matched. Preemptible keepalive intervals are separated from all experiment windows. Other includes preparation and handoffs.
+
+Receipt 85a5eb0c6073de37e08247fbb5b26b43d4dcd0ca1923b768c1e3ab1d242d2f91. One-second source 113911dcb7e1f2b8e86d292e6fb9fe9bf8d46776d2a28d1733defbafc83666c9. Ten-second source 89a498dccaf657d37a0bcc3476bf79ee3d711f9fc4453c4ca46af34e57a2dda0. Keepalive log 94c5a31e9d93482f06f73c3a07e0f8e373d13ec319a33fcbeb9378afa3cfc5aa.

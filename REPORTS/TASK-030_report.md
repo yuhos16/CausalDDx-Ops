@@ -589,3 +589,7 @@ All 129,837 first answers passed the prompt, image span, adapter, question order
 ## Verify and seal the specialty risk estimates · 2026-12-26T06:00:03Z
 
 The 4,260 risk estimates in 1,071 batches matched their exact structured observations and tokenized continuation paths. Both checks verified the complete seal 1245f87fc0701e9adb1386f2a64c30407bdc664c2563a429f4d449b838e0c832. The independent reference join can now proceed. No question or answer was removed on the basis of its prediction. [Details](TASK-030_details.md).
+
+## Reconcile GPU time through the final specialty inference · 2026-12-26T06:00:45Z
+
+From 2026-12-25T17:40:32.000Z to 2026-12-26T05:58:55.488Z, the end of specialty GPU inference, we observed 12.3065 wall hours on seven devices. The overall mean utilization was 64.04%. Training windows averaged 70.31%. Named training and evaluation windows, including the matched training replay and excluding the auxiliary numerical checks, averaged 65.64%. [Details](TASK-030_details.md).
