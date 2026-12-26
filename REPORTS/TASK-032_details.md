@@ -162,3 +162,9 @@ The pinned 1,920 training files and 640 held-out images gave 1,228,800 cross-spl
 The 64-bit hash thresholds the leading 8 × 8 orthonormal DCT coefficients of the 32 × 32 LANCZOS grayscale image at the non-DC median. Both RGB and file comparisons used SHA-256. Internal near-duplicate connected components remained together, giving 415 fit images and 73 development images under seed 2027. The minimum fit/development distance was 10 bits. The 14 axes selected from training prevalence were DR, MH, ODC, TSLN, DN, MYA, ARMD, BRVO, ODP, ODE, LS, RS, CSR, CRS. Disease_Risk uses its own direct screening label. These checks establish disjointness under the three specified tests. They cannot establish identity of patients across independent acquisitions.
 
 The training label file has SHA-256 03f3d0afcbe6829eef111ceb73ee6fe1e1c1b18531f6a789502279bfda371878. The pre-fit image and split manifest has SHA-256 e16617f635cf516fd6aca2e35b0bb180ce1412cfb3f6589713d6755508f3801d.
+
+### Training support after conservative exclusion
+
+An offline replay from the original pixels yielded the same clearance SHA-256. The pHash implementation matches the earlier cross-dataset audit. Close hashes can reflect common image geometry. The quarantine records a conservative screen and does not establish that 1,432 images were copies. The original training labels determine membership of the 14-finding vocabulary. Their frequencies change sharply after exclusion.
+
+[Training support counts](../METRICS/TASK-032_retinal_support.json) include all partitions and use no test labels. Among the 415 fitting images, 361 were annotated abnormal. The fit split contains 2 CSR-positive and 9 LS-positive images. CSR has no development positives. Balancing positive and negative samples cannot increase the number of distinct images. These limits apply to both editors and to subsequent ophthalmology policy training.

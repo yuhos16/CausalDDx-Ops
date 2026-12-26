@@ -46,3 +46,7 @@ All 70,336 structured first answers passed archive and independent point-estimat
 ## RFMiD train/test disjointness verified at 2026-12-26T08:30:37Z
 
 The pinned 1,920 training files and 640 held-out images gave 1,228,800 cross-split pairs. Before exclusions there were 0 byte matches, 0 decoded RGB matches and 15583 perceptual matches within 8 bits. These counts can overlap. Quarantine excluded 1432 training images. All 312,320 retained pairs passed all three checks. The closest retained/test distance was 10 bits. No test label was used. [Aggregate receipt](../METRICS/TASK-032_clearance.json) records the independent XOR replay, source and full clearance digest.
+- 2026-12-26T08:31:58Z Part 3 RFMiD verified. Projected feature cache for two frozen backbones. GPU guard mode dormant.
+  - 1 s telemetry through 2026/12/26 08:31:57.962 UTC, last 300 samples per GPU. Mean utilization 47.4%, memory activity 11.7%, allocated 2–1862 MiB. Per-device utilization (%) 45.5, 48.6, 47.7, 47.2, 47.5, 47.3, 47.7.
+  - 10 s telemetry through 2026/12/26 08:31:53.482 UTC, last 30 samples per GPU. Mean utilization 49.1%, memory activity 12.1%, allocated 2–1862 MiB. Per-device utilization (%) 45.2, 48.1, 56.1, 46.2, 46.9, 50.9, 50.2.
+  - Overlap check SHA-256 e16617f635cf516fd6aca2e35b0bb180ce1412cfb3f6589713d6755508f3801d. Fit 415, development 73, quarantine 1432, residual train/test matches 0.

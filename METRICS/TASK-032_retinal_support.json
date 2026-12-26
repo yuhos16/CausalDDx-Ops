@@ -1,0 +1,102 @@
+{
+  "clearance_sha256": "e16617f635cf516fd6aca2e35b0bb180ce1412cfb3f6589713d6755508f3801d",
+  "positive_counts": {
+    "ARMD": {
+      "development": 3,
+      "fit": 40,
+      "original": 100,
+      "quarantine": 57
+    },
+    "BRVO": {
+      "development": 1,
+      "fit": 16,
+      "original": 73,
+      "quarantine": 56
+    },
+    "CRS": {
+      "development": 1,
+      "fit": 11,
+      "original": 32,
+      "quarantine": 20
+    },
+    "CSR": {
+      "development": 0,
+      "fit": 2,
+      "original": 37,
+      "quarantine": 35
+    },
+    "DN": {
+      "development": 1,
+      "fit": 20,
+      "original": 138,
+      "quarantine": 117
+    },
+    "DR": {
+      "development": 19,
+      "fit": 45,
+      "original": 376,
+      "quarantine": 312
+    },
+    "Disease_Risk": {
+      "development": 61,
+      "fit": 361,
+      "original": 1519,
+      "quarantine": 1097
+    },
+    "LS": {
+      "development": 2,
+      "fit": 9,
+      "original": 47,
+      "quarantine": 36
+    },
+    "MH": {
+      "development": 19,
+      "fit": 100,
+      "original": 317,
+      "quarantine": 198
+    },
+    "MYA": {
+      "development": 5,
+      "fit": 41,
+      "original": 101,
+      "quarantine": 55
+    },
+    "ODC": {
+      "development": 10,
+      "fit": 55,
+      "original": 282,
+      "quarantine": 217
+    },
+    "ODE": {
+      "development": 3,
+      "fit": 19,
+      "original": 58,
+      "quarantine": 36
+    },
+    "ODP": {
+      "development": 3,
+      "fit": 13,
+      "original": 65,
+      "quarantine": 49
+    },
+    "RS": {
+      "development": 3,
+      "fit": 21,
+      "original": 43,
+      "quarantine": 19
+    },
+    "TSLN": {
+      "development": 9,
+      "fit": 51,
+      "original": 186,
+      "quarantine": 126
+    }
+  },
+  "sizes": {
+    "development": 73,
+    "fit": 415,
+    "original": 1920,
+    "quarantine": 1432
+  },
+  "training_sha256": "03f3d0afcbe6829eef111ceb73ee6fe1e1c1b18531f6a789502279bfda371878"
+}
