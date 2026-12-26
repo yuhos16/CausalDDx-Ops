@@ -571,3 +571,7 @@ One-second telemetry is time weighted. We use the independent ten-second series 
 ## Lock the specialty append against the original cohorts and controls · 2026-12-26T05:16:28Z
 
 The specialty append commits three step-600 adapters and preserves all 17 archived policies, including 12 controls. All 20 policies share the original questions and image groups. The expanded comparison includes 29 new paired contrasts and preserves all 17 historical contrasts. No result will select a policy. [Details](TASK-030_details.md).
+
+## Queue the CPU paper export after the specialty check · 2026-12-26T05:16:41Z
+
+The controller requested a combined paper and dashboard milestone after both studies close. The presentation will show λ_cf 0.025 on both backbones and all four registered Qwen doses. This reporting choice followed the earlier benchmark readout. It does not establish prospective validation of a selected dose. We retain the frozen inputs, every clinical endpoint and the existing training registry. The current specialty check continues without any new training or paid requests.
