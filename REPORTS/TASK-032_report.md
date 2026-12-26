@@ -196,3 +196,18 @@ The primary analysis covers 384,000 one-shot structured generations from eight p
 
 Independent checks of counts and confidence intervals passed for 1,512 retinal intervention rows and 2,880 chest radiograph rows. The check used the original single attempts and did not issue new generations.
 The same resampling checks also passed for all 812 previously reported extension endpoints using the sealed predictions.
+
+### Retinal polarity audit · 2026-12-26T11:53:28Z
+
+Independent cumulative-rank replay verified all 96 point estimates and confidence intervals. Differences below are FiLM minus occlusion V-PMI. The [paired results and source hashes](TASK-032_details.md) separate sign rates from discrimination.
+
+- MedGemma-4B had a change of +46.27 [+43.83, +48.67] pp in positive scores for true absences. Present AUROC changed by +0.112 [+0.088, +0.135] and absent AUROC by -0.003 [-0.029, +0.023].
+- Qwen3.5-9B had a change of +82.31 [+81.11, +83.54] pp in positive scores for true absences. Present AUROC changed by +0.051 [+0.029, +0.073] and absent AUROC by -0.160 [-0.182, -0.138].
+
+A positive score on a true absence was more frequent for both models. The absent AUROC comparison does not show a benefit. Screening also differs from finding-level selective flip. The former was lower for the archived Qwen CausalDDx policy relative to Outcome-GRPO. The prespecified matched Qwen experiment retains its original design.
+- 2026-12-26T11:53:28Z Part 4 matched 600-step training q9_grpo_only_p125_u100. GPU guard mode dormant.
+  - 1 s telemetry through 2026/12/26 11:53:28.427 UTC, last 300 samples per GPU. Mean utilization 16.9%, memory activity 7.5%, allocated 2–45013 MiB. Per-device utilization (%) 17.3, 18.8, 22.1, 17.8, 13.9, 13.6, 14.6.
+  - 10 s telemetry through 2026/12/26 11:53:25.695 UTC, last 30 samples per GPU. Mean utilization 18.7%, memory activity 9.9%, allocated 2–45013 MiB. Per-device utilization (%) 21.8, 22.6, 23.2, 20.6, 14.8, 11.4, 16.8.
+  - Before training, the Qwen 600-step design was frozen in code commit 3d2e67b11650c6a2abe4b95199584d9a7446807c. Design SHA-256 7eccacc78f627a21a9e03204a06cbc1f3c97987dd686d30c20cda9977b5cf725. Prompt order SHA-256 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Sampling SHA-256 26a8bce3f54b093836d48e7de2182f50212ab8b7013039bc0d9ae0dac89af634. Outcome-GRPO adapter SHA-256 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e.
+  - q9_grpo_only_p125_u100 step 1, awaiting first save.
+  - Last logged training step 1, median wall time 35.34 s over 1 steps, KL 4.2865e-05, valid 100.00%, active binding weight 0.000, cumulative malformed outputs 0.

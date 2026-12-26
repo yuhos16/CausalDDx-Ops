@@ -265,3 +265,26 @@ A separate count-based reconstruction on the 70,336 structured answers also reco
 [Full results](../METRICS/TASK-032_fundus_results.csv) with SHA-256 312e75fbe293f837cae82fd345fbc4eb60030454cff028deb7a0d9f60967e8a9.
 [Proposition 1](../METRICS/TASK-032_fundus_prop1.json) with SHA-256 defeb8fe163c6d6d8061ed96d9c06121e16b39ef67ab10670c7bd0c9f507683c.
 Archive manifest SHA-256 6b74161adafde106d97eb061ed4815569df1cd3e499846e946d4a20eaa4c35d2.
+
+### Interpreting the retinal polarity scores · 2026-12-26T11:53:28Z
+
+Each of the 640 photographs contributes 14 finding queries, with 598 present and 8,362 absent labels in total. In this table each contrast is FiLM minus occlusion V-PMI. AUROC differences use the 0–1 scale. The last three differences are percentage points conditional on a true absence. Intervals use 10,000 common image-cluster bootstrap draws with seed 2027 and half credit for tied ranks.
+
+| Backbone | Present AUROC | Absent AUROC | Pooled signed AUROC | Positive score (pp) | Penalty (pp) | Tie (pp) | SFT adapter SHA-256 | Base manifest SHA-256 | Editor SHA-256 |
+|---|---|---|---|---|---|---|---|---|---|
+| MedGemma-4B | +0.112 [+0.088, +0.135] | -0.003 [-0.029, +0.023] | +0.383 [+0.362, +0.403] | +46.27 [+43.83, +48.67] | -46.58 [-49.01, -44.12] | +0.31 [+0.19, +0.44] | `4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535` | `757079119f2e118f6abdf72e276467cb36483f09194d5868d718844bdde9e726` | `d94611a22d19fbd7839925213998f25617d16f0a022cec2d4bb5031e7e4d6148` |
+| Qwen3.5-9B | +0.051 [+0.029, +0.073] | -0.160 [-0.182, -0.138] | +0.617 [+0.606, +0.629] | +82.31 [+81.11, +83.54] | -82.31 [-83.54, -81.11] | +0.00 [+0.00, +0.00] | `58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd` | `b89fdae5fe0f349f4bdd65ba486fc150d7e66d5c688aac5405fb0fddd73b6b3a` | `deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696` |
+
+The two scores answer different questions. The sign rate asks how often the score for a true absence is positive. Within-polarity AUROC asks whether an absent assertion ranks higher on photographs where it is true than on photographs where it is false. A high sign rate can coexist with a lower AUROC. The pooled AUROC also compares across polarities and can move in the opposite direction. The V-PMI scorer uses supervised sequence log probabilities. FiLM uses changes in the frozen base model’s log odds. Raw magnitudes use different scales.
+
+On Qwen, the FiLM score was positive on all 8,362 true absences while its absent AUROC was lower than that of occlusion. On MedGemma the interval for the absent AUROC difference includes zero. Thus these results support an improvement in reward sign for true absences. They do not support a general improvement in absent-finding discrimination or a claim that occlusion always has near-chance AUROC.
+
+The intervention results also depend on the endpoint. Against Outcome-GRPO both archived CausalDDx policies showed a positive difference on finding-level selective flip. On screening the MedGemma interval crosses zero and the Qwen interval lies below zero. The Qwen policy here has process weight 0.250 and binding weight 0.025. The matched 0.125 policy will be reported separately.
+
+An independent implementation reconstructed all 96 scalar estimates and interval pairs from the sealed input score records by computing the cumulative weight below each positive threshold. Its maximum absolute disagreement with the original calculation was 1.11e-16. Code revision `029068e4a98300a440a2454ea8fd852b1ef9fd5e`. No generation was repeated.
+
+### Evidence files
+
+The links below point to machine-readable receipts. Hashes refer to file bytes.
+
+- [TASK-032_retinal_polarity_verification.json](../METRICS/TASK-032_retinal_polarity_verification.json) SHA-256 `c3af29684725c1d76f55263dc5f95c3b206893fc71e6d54aefd62e800ea9145e`.
