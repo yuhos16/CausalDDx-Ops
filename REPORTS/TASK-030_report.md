@@ -593,3 +593,9 @@ The 4,260 risk estimates in 1,071 batches matched their exact structured observa
 ## Reconcile GPU time through the final specialty inference · 2026-12-26T06:00:45Z
 
 From 2026-12-25T17:40:32.000Z to 2026-12-26T05:58:55.488Z, the end of specialty GPU inference, we observed 12.3065 wall hours on seven devices. The overall mean utilization was 64.04%. Training windows averaged 70.31%. Named training and evaluation windows, including the matched training replay and excluding the auxiliary numerical checks, averaged 65.64%. [Details](TASK-030_details.md).
+
+## Verify the detached evaluation supervisor and seven device streams · 2026-12-26T06:02:08Z
+
+From 2026-12-26T05:02:11.385Z through 2026-12-26T06:02:09.741Z the seven devices averaged 57.35–59.23% utilization per card. The supervisor, sampler and preemptible guard have PIDs 1433703, 1903 and 3131. Guard mode at the last poll was keepalive. No optimizer step is inferred from telemetry.
+
+One-second telemetry is time weighted. We use the independent ten-second series only inside gaps above three seconds and omit intervals above thirty seconds. Hardware counters include startup, transitions, separate training-input parity checks and any idle numerical checks. They do not measure training throughput.
