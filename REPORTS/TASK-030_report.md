@@ -561,3 +561,9 @@ All 23,592 greedy responses are sealed. Every eligible policy–lesion pair has 
 ## Verify the held-out position, autonomous flip and coverage estimates · 2026-12-26T05:14:55Z
 
 All 395 independent Derm7pt lesions were reviewed for each of 15 policies. The held-out comparison preserves both within-policy text and two common text sources. We report 6,633 marginal 95% intervals. An independent summation of the same stratified lesion draws checked the numeric results. The explanation analysis covers 20 policies. [Details](TASK-030_details.md).
+
+## Verify the detached evaluation supervisor and seven device streams · 2026-12-26T05:15:31Z
+
+From 2026-12-26T04:15:33.778Z through 2026-12-26T05:15:32.659Z the seven devices averaged 53.98–56.64% utilization per card. The supervisor, sampler and preemptible guard have PIDs 1405888, 1903 and 3131. Guard mode at the last poll was keepalive. No optimizer step is inferred from telemetry.
+
+One-second telemetry is time weighted. We use the independent ten-second series only inside gaps above three seconds and omit intervals above thirty seconds. Hardware counters include startup, transitions, separate training-input parity checks and any idle numerical checks. They do not measure training throughput.
