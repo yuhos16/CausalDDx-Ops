@@ -2555,3 +2555,15 @@ Within each endpoint, the four policies use the same 10,000 paired cluster draws
 | SkinCon | 31008 | 644 | ff76ebe2a86ecb9e4009a0523a2c47367f6b8cc1d4dd92d066e674b426701ccd |
 | SkinCon_seen | 24548 | 644 | ff76ebe2a86ecb9e4009a0523a2c47367f6b8cc1d4dd92d066e674b426701ccd |
 | SkinCon_unseen | 6460 | 644 | ff76ebe2a86ecb9e4009a0523a2c47367f6b8cc1d4dd92d066e674b426701ccd |
+
+## Replay the saved first-mention training queues · 2026-12-26T03:27:39Z
+
+The queues after MedGemma updates 3, 150, 151, 200 and 400 and Qwen updates 3, 200, 201 and 400 provided the following updates. All 96 prompt occurrences in the three common snapshots matched the signed historical digest. The replay checked the sampled diagnosis against a decode-only tokenizer and independently located its token boundaries by exact prefix equality. It verified the prefix digest, length, assigned citation and signed claim records on the selected responses. Findings and diagnosis fallbacks use jointly encoded direct answers. Each Derm1M claim retained unit information weight and no Derm1M response supplied a counterfactual pair.
+
+| Policy | Adapter SHA-256 | Responses | Eligible | First diagnosis | Fallback | Binary direct | Derm1M claims |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_grpo_only_p125_u100 | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 1280 | 0 | 0 | 0 | 0 | 1217 |
+| q9_ddx_anchor_p250_g015 | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 1024 | 356 | 85 | 0 | 271 | 877 |
+| q9_ddx_anchor_p250_g025 | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 1024 | 357 | 86 | 0 | 271 | 874 |
+
+The diagnostic counts repeated training draws and does not select a policy. Queue verifier SHA-256 97b3ec6f0e049d088988372871466fa052d1647d7db0e6ea580e193bb41899f1.
