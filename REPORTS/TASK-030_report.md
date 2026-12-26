@@ -585,3 +585,7 @@ One-second telemetry is time weighted. We use the independent ten-second series 
 ## Seal all additional specialty answers · 2026-12-26T05:54:28Z
 
 All 129,837 first answers passed the prompt, image span, adapter, question order and batch integrity checks. The seven ranks finished both model families and produced 1,113 immutable batches. Both checks returned cb6c67085f21337eea0edb72566d81e5be49bb6fe472ce72e59ab942c9987fdd. Risk estimation will reuse these structured observation prefixes. The reference join remains closed. [Details](TASK-030_details.md).
+
+## Verify and seal the specialty risk estimates · 2026-12-26T06:00:03Z
+
+The 4,260 risk estimates in 1,071 batches matched their exact structured observations and tokenized continuation paths. Both checks verified the complete seal 1245f87fc0701e9adb1386f2a64c30407bdc664c2563a429f4d449b838e0c832. The independent reference join can now proceed. No question or answer was removed on the basis of its prediction. [Details](TASK-030_details.md).
