@@ -299,3 +299,7 @@ The MedGemma comparison matches both process-enabled arms at λ_proc 0.125 and u
 ## Replay the saved first-mention training queues · 2026-12-26T03:27:39Z
 
 The queues after MedGemma updates 3, 150, 151, 200 and 400 and Qwen updates 3, 200, 201 and 400 provided the following updates. All 96 prompt occurrences in the three common snapshots matched the signed historical digest. The replay checked the sampled diagnosis against a decode-only tokenizer and independently located its token boundaries by exact prefix equality. It verified the prefix digest, length, assigned citation and signed claim records on the selected responses. Findings and diagnosis fallbacks use jointly encoded direct answers. Each Derm1M claim retained unit information weight and no Derm1M response supplied a counterfactual pair. [Details](TASK-030_details.md).
+
+## Qwen dose response on matched training prompts and fixed clinical endpoints · 2026-12-26T03:28:54Z
+
+All four registered endpoints are shown. The two displayed axes are mean first-mention training response and structured first-answer Derm7pt balanced accuracy. The frontier marks undominated point estimates on these two axes. It conveys neither statistical superiority nor a choice of dose. Melanoma recall is shown separately. We made no changes based on held-out outcomes. [Details](TASK-030_details.md).

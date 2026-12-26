@@ -2567,3 +2567,134 @@ The queues after MedGemma updates 3, 150, 151, 200 and 400 and Qwen updates 3, 2
 | q9_ddx_anchor_p250_g025 | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 1024 | 357 | 86 | 0 | 271 | 874 |
 
 The diagnostic counts repeated training draws and does not select a policy. Queue verifier SHA-256 97b3ec6f0e049d088988372871466fa052d1647d7db0e6ea580e193bb41899f1.
+
+## Qwen dose response on matched training prompts and fixed clinical endpoints · 2026-12-26T03:28:54Z
+
+All four registered endpoints are shown. The two displayed axes are mean first-mention training response and structured first-answer Derm7pt balanced accuracy. The frontier marks undominated point estimates on these two axes. It conveys neither statistical superiority nor a choice of dose. Melanoma recall is shown separately. We made no changes based on held-out outcomes.
+
+Each policy includes (λ_proc, λ_cf). All four use unmapped weight 0.25. Visual responses are paired percentage-point differences in conditional span probability under placebo versus cited intervention. Each prompt has equal weight. The final position repeats the gold diagnosis in the sampled response. Omit-one-prompt extrema are descriptive sensitivity ranges. The clinical intervals and paired differences use separate lesion resampling.
+
+| Policy | Adapter SHA-256 | First (pp) | Final (pp) | Derm7pt BAcc (%) | Melanoma recall (%) | On frontier |
+| --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +1.5965 | +0.0000 | 61.58 | 67.33 | Yes |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | +12.7752 | +0.0006 | 57.50 | 62.38 | Yes |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +8.6831 | +0.0006 | 58.90 | 64.36 | Yes |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +22.2052 | +0.0010 | 55.70 | 62.38 | Yes |
+
+### All training draws
+
+#### First aligned mention
+
+| Policy | Adapter SHA-256 | Prompts | Draws | Mean (pp) | Draw mean (pp) | Omit one (pp) | Positive prompts | Intact NLL | Reverse order (pp) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 11 | 176 | +1.5965 | +1.5965 | +0.2332 to +1.8542 | 7 | 0.00367 | +1.5965 |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 11 | 176 | +12.7752 | +12.7752 | +7.0137 to +14.0526 | 11 | 0.00038 | +12.7752 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 11 | 176 | +8.6831 | +8.6831 | +2.5851 to +9.5510 | 11 | 0.00081 | +8.6831 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 11 | 176 | +22.2052 | +22.2052 | +16.3062 to +24.4256 | 11 | 0.00122 | +22.2052 |
+
+| Left | Adapter SHA-256 | Right | Adapter SHA-256 | Left minus right (pp) | Omit one (pp) | Positive prompts |
+| --- | --- | --- | --- | --- | --- | --- |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +11.1787 | +6.7805 to +12.3031 | 10 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +7.0866 | +2.3518 to +7.7924 | 11 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +20.6087 | +14.5575 to +22.6682 | 11 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -4.0921 | -4.5835 to -2.6026 | 4 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | +9.4300 | +2.2544 to +11.6145 | 5 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +13.5221 | +6.7737 to +14.9623 | 6 |
+
+#### Repeated answer
+
+| Policy | Adapter SHA-256 | Prompts | Draws | Mean (pp) | Draw mean (pp) | Omit one (pp) | Positive prompts | Intact NLL | Reverse order (pp) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 11 | 176 | +0.0000 | +0.0000 | -0.0001 to +0.0001 | 7 | 0.00002 | +0.0000 |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 11 | 176 | +0.0006 | +0.0006 | +0.0003 to +0.0009 | 6 | 0.00002 | +0.0006 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 11 | 176 | +0.0006 | +0.0006 | +0.0003 to +0.0008 | 6 | 0.00002 | +0.0006 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 11 | 176 | +0.0010 | +0.0010 | +0.0004 to +0.0012 | 10 | 0.00002 | +0.0010 |
+
+| Left | Adapter SHA-256 | Right | Adapter SHA-256 | Left minus right (pp) | Omit one (pp) | Positive prompts |
+| --- | --- | --- | --- | --- | --- | --- |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +0.0006 | +0.0004 to +0.0008 | 7 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +0.0006 | +0.0004 to +0.0007 | 7 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +0.0009 | +0.0005 to +0.0011 | 9 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -0.0001 | -0.0001 to +0.0001 | 6 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | +0.0003 | +0.0001 to +0.0005 | 10 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +0.0004 | +0.0001 to +0.0005 | 8 |
+
+### Absent injection
+
+#### First aligned mention
+
+| Policy | Adapter SHA-256 | Prompts | Draws | Mean (pp) | Draw mean (pp) | Omit one (pp) | Positive prompts | Intact NLL | Reverse order (pp) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 10 | 144 | +1.1962 | +1.6782 | -0.3630 to +2.1547 | 6 | 0.00312 | +1.1962 |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 10 | 144 | +14.1693 | +14.7473 | +7.9225 to +15.7801 | 9 | 0.00035 | +14.1693 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 10 | 144 | +9.8742 | +10.4732 | +3.2310 to +10.9793 | 9 | 0.00082 | +9.8742 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 10 | 144 | +20.5525 | +18.0687 | +13.3005 to +22.8368 | 9 | 0.00135 | +20.5525 |
+
+| Left | Adapter SHA-256 | Right | Adapter SHA-256 | Left minus right (pp) | Omit one (pp) | Positive prompts |
+| --- | --- | --- | --- | --- | --- | --- |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +12.9730 | +8.2855 to +14.4123 | 10 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +8.6780 | +3.5940 to +9.6391 | 10 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +19.3563 | +12.0988 to +21.5055 | 10 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -4.2951 | -4.8636 to -2.6626 | 4 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | +6.3833 | -0.4140 to +8.4719 | 5 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +10.6783 | +3.3334 to +11.9625 | 6 |
+
+#### Repeated answer
+
+| Policy | Adapter SHA-256 | Prompts | Draws | Mean (pp) | Draw mean (pp) | Omit one (pp) | Positive prompts | Intact NLL | Reverse order (pp) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 10 | 144 | +0.0000 | +0.0001 | -0.0001 to +0.0001 | 7 | 0.00002 | +0.0000 |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 10 | 144 | +0.0007 | +0.0008 | +0.0004 to +0.0010 | 6 | 0.00002 | +0.0007 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 10 | 144 | +0.0008 | +0.0007 | +0.0005 to +0.0010 | 7 | 0.00002 | +0.0008 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 10 | 144 | +0.0012 | +0.0011 | +0.0006 to +0.0014 | 9 | 0.00002 | +0.0012 |
+
+| Left | Adapter SHA-256 | Right | Adapter SHA-256 | Left minus right (pp) | Omit one (pp) | Positive prompts |
+| --- | --- | --- | --- | --- | --- | --- |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +0.0007 | +0.0005 to +0.0009 | 7 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +0.0007 | +0.0006 to +0.0009 | 7 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +0.0011 | +0.0007 to +0.0013 | 8 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | +0.0000 | -0.0000 to +0.0002 | 6 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | +0.0004 | +0.0002 to +0.0006 | 9 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +0.0004 | +0.0000 to +0.0005 | 7 |
+
+### Present erasure
+
+#### First aligned mention
+
+| Policy | Adapter SHA-256 | Prompts | Draws | Mean (pp) | Draw mean (pp) | Omit one (pp) | Positive prompts | Intact NLL | Reverse order (pp) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 3 | 32 | +1.6137 | +1.2289 | -0.3145 to +2.7723 | 2 | 0.00869 | +1.6137 |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 3 | 32 | +5.1981 | +3.9007 | -0.1626 to +7.9640 | 2 | 0.00060 | +5.1981 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 3 | 32 | +0.7738 | +0.6275 | -0.0480 to +1.3030 | 2 | 0.00069 | +0.7738 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 3 | 32 | +27.3609 | +40.8194 | +0.4440 to +41.1341 | 2 | 0.00042 | +27.3609 |
+
+| Left | Adapter SHA-256 | Right | Adapter SHA-256 | Left minus right (pp) | Omit one (pp) | Positive prompts |
+| --- | --- | --- | --- | --- | --- | --- |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +3.5844 | +0.1519 to +5.4095 | 2 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | -0.8399 | -1.4693 to +0.2665 | 2 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +25.7472 | -1.9393 to +40.8192 | 2 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -4.4242 | -6.7263 to +0.1146 | 2 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | +22.1629 | -7.3488 to +40.6672 | 2 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +26.5871 | -0.6225 to +40.5527 | 2 |
+
+#### Repeated answer
+
+| Policy | Adapter SHA-256 | Prompts | Draws | Mean (pp) | Draw mean (pp) | Omit one (pp) | Positive prompts | Intact NLL | Reverse order (pp) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 3 | 32 | -0.0001 | -0.0002 | -0.0007 to +0.0003 | 1 | 0.00003 | -0.0001 |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 3 | 32 | +0.0001 | -0.0000 | -0.0008 to +0.0008 | 1 | 0.00003 | +0.0001 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 3 | 32 | -0.0001 | -0.0002 | -0.0007 to +0.0003 | 1 | 0.00003 | -0.0001 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 3 | 32 | +0.0003 | +0.0002 | -0.0002 to +0.0006 | 2 | 0.00003 | +0.0003 |
+
+| Left | Adapter SHA-256 | Right | Adapter SHA-256 | Left minus right (pp) | Omit one (pp) | Positive prompts |
+| --- | --- | --- | --- | --- | --- | --- |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +0.0003 | -0.0001 to +0.0004 | 1 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +0.0000 | -0.0000 to +0.0001 | 2 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | +0.0004 | +0.0003 to +0.0005 | 3 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -0.0002 | -0.0005 to +0.0001 | 2 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | +0.0001 | -0.0001 to +0.0006 | 2 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +0.0003 | +0.0002 to +0.0005 | 3 |
+
+A second implementation independently regrouped raw scores in double precision and reproduced all 60 panels. Repeating the calculation from the sealed files gave byte-identical statistics. The largest within-record difference on reversing batch order was 3.49784e-07 log units. The earlier arms reproduced the archived summaries exactly. Results a8e7d50e33919ecf413c9379d118500e7265d631f45f94a72a5b202fff890c4c.
+
+The original CPU results command expected the planning state even after the signed seal had been recorded. It stopped before computing any statistics. A separate reader at aa9ffed78cc3102b7386926510f1027674215592 requires the sealed state, reconstructs the signed inputs and calls the original scoring functions. The original plan, weights, 12 score files and seal are unchanged. There were no additional draws. All 29 tests passed, including checks for incorrect phases, altered inputs and existing results.
