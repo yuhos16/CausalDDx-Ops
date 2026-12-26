@@ -31,3 +31,14 @@ IU protocol 601a0aa. Input review SHA-256 734b482d3ca36378d1e2ab2af3e876a7e60d15
   - 1 s telemetry through 2026/12/26 08:16:29.647 UTC, last 300 samples per GPU. Mean utilization 56.9%, memory activity 38.4%, allocated 2–45044 MiB. Per-device utilization (%) 58.6, 53.1, 59.4, 54.9, 56.8, 58.6, 56.9.
   - 10 s telemetry through 2026/12/26 08:16:23.304 UTC, last 30 samples per GPU. Mean utilization 58.5%, memory activity 37.6%, allocated 2–45044 MiB. Per-device utilization (%) 59.3, 56.1, 63.2, 59.8, 58.3, 55.4, 57.7.
   - 62,885/70,336 sealed extension responses across 14 frozen policies. HT 2,597, MG 5,024, MO 5,024, MP 5,024, MS 5,024, MX 5,024, MZ 5,024, QG 5,024, QO 5,024, QP 5,024, QS 5,024, QX 5,024, QZ 5,024.
+
+## Part 2 verified at 2026-12-26T08:23:56Z
+
+All 70,336 structured first answers passed archive and independent point-estimate checks. [Full results](TASK-032_details.md) include the original Qwen coefficient, external baselines, response validity and clustered intervals.
+
+- MedGemma-4B CausalDDx minus Outcome-GRPO on VQA-RAD has yes/no BAcc difference 2.49 [-2.75, 7.56] pp and leading specificity difference -6.77 [-14.17, 0.00] pp.
+- Qwen3.5-9B CausalDDx minus Outcome-GRPO on VQA-RAD has yes/no BAcc difference 0.61 [-3.84, 4.87] pp and leading specificity difference 0.00 [-6.56, 6.12] pp.
+- MedGemma-4B CausalDDx minus Outcome-GRPO on SLAKE has yes/no BAcc difference 0.83 [-2.42, 3.91] pp and leading specificity difference -7.78 [-12.50, -3.19] pp.
+- Qwen3.5-9B CausalDDx minus Outcome-GRPO on SLAKE has yes/no BAcc difference 0.29 [-1.35, 1.97] pp and leading specificity difference -1.11 [-3.83, 1.60] pp.
+- MedGemma-4B CausalDDx minus Outcome-GRPO on MedXpertQA-MM has board BAcc difference 0.74 [-0.34, 1.82] pp.
+- Qwen3.5-9B CausalDDx minus Outcome-GRPO on MedXpertQA-MM has board BAcc difference -0.09 [-1.15, 0.96] pp.

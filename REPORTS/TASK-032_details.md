@@ -72,3 +72,85 @@ All eligible questions. Each effect compares the complete policy with the indica
 - Qwen3.5-9B versus Occlusion-GRPO has ΔP difference +8.27 [+6.49, +10.10] pp and selective flip difference +8.07 [+5.98, +10.22] pp.
 - Qwen3.5-9B versus CausalDDx-GRPO-only has ΔP difference +13.43 [+11.07, +15.78] pp and selective flip difference +14.50 [+11.75, +17.30] pp.
 - Qwen3.5-9B versus CausalDDx-CFBind-only has ΔP difference +0.78 [+0.37, +1.28] pp and selective flip difference +0.00 [-0.49, +0.49] pp.
+
+## Part 2 · Radiology and board questions
+
+We issued the same 5,024 prompts to each of 14 frozen policies. The first 451 VQA-RAD and 1,061 English SLAKE questions each have a second independent prompt suggesting yes, including open and positive items. No class information was sent to the generator. We scored leading specificity on reference no items after sealing all responses. The 2,000 board questions include all requested views in original order, covering 2,812 distinct images.
+
+Structured first responses only, greedy with a 512-token cap. An incomplete, empty or conflicting answer is invalid. Binary metrics use normalized exact yes/no references. Any invalid negative is charged as an error in positive F1. Open token F1 uses multiset overlap on the normalized answer. Board grading accepts one option letter or one unambiguous matching option. Board balanced accuracy averages recall over gold answer letters. The 10,000 draws at seed 2027 keep questions sharing a case or any image together, including transitive links. All models and paired differences use the same draws. Intervals are pointwise.
+
+Independent count replay verified 70,336 responses and 812 point estimates. The [complete estimates](../METRICS/TASK-032_extension.csv) report intervals, paired contrasts, invalid rates, denominators, contributing clusters and all adapter or base revisions. Archive SHA-256 `7bbb7ef3a6b296898c70663f7d2c882c41ca37c5b6abe222dff3a4c4ced5de21`. CSV SHA-256 `5b80afe6c2b4919eda1c349c60516fd996ca8c6a0b2968cc21733b09a8a0165d`.
+
+All values are percentages unless marked pp. Base identifies an unadapted checkpoint by the SHA-256 of its local weight and processor manifest. Its source revision is also recorded in the CSV. Qwen uses the pre-existing λproc 0.250 policy here. The matched 0.125 factorial is separate.
+
+### VQA-RAD
+
+Primary accuracy uses 251 questions in 135 image or case clusters.
+
+| Backbone | Method | Acc | BAcc | Pos. F1 | Neg. spec. | Leading spec. | Open F1 | Invalid | Adapter or base manifest SHA-256 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| MedGemma-4B | Zero-shot | 82.47 [77.33, 87.36] | 82.46 [77.26, 87.46] | 81.51 [75.19, 87.03] | 82.71 [76.19, 89.04] | 82.71 [75.38, 89.54] | 38.40 [30.93, 45.94] | 0.40 [0.00, 1.30] | `base 757079119f2e118f6abdf72e276467cb36483f09194d5868d718844bdde9e726` |
+| MedGemma-4B | SFT-Only | 30.68 [24.70, 37.25] | 31.53 [25.60, 38.14] | 38.30 [30.20, 46.31] | 17.29 [10.60, 24.50] | 8.27 [3.28, 14.09] | 12.81 [8.70, 17.26] | 49.00 [42.06, 55.82] | `4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535` |
+| MedGemma-4B | Outcome-GRPO | 48.21 [41.54, 55.13] | 48.36 [41.73, 55.39] | 48.00 [39.33, 56.23] | 45.86 [36.77, 55.30] | 18.80 [11.35, 26.85] | 15.43 [10.46, 20.83] | 31.87 [25.20, 38.49] | `567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2` |
+| MedGemma-4B | Occlusion-GRPO | 45.82 [39.22, 52.43] | 46.15 [39.61, 52.79] | 47.29 [38.98, 55.02] | 40.60 [31.08, 50.42] | 40.60 [30.77, 50.71] | 11.12 [7.40, 15.24] | 35.46 [28.96, 42.19] | `f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98` |
+| MedGemma-4B | CausalDDx-GRPO-only | 49.80 [42.99, 56.87] | 49.81 [43.05, 56.93] | 48.36 [39.46, 56.56] | 49.62 [39.85, 60.00] | 10.53 [4.90, 16.54] | 15.26 [10.53, 20.24] | 29.48 [22.89, 35.88] | `e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d` |
+| MedGemma-4B | CausalDDx | 50.60 [43.89, 57.46] | 50.85 [44.18, 57.77] | 51.18 [42.53, 59.11] | 46.62 [37.07, 56.36] | 12.03 [6.50, 18.03] | 15.30 [10.66, 20.15] | 29.88 [23.68, 36.21] | `088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde` |
+| Qwen3.5-9B | Zero-shot | 73.31 [67.02, 79.45] | 73.67 [67.59, 79.72] | 73.73 [66.15, 80.43] | 67.67 [58.21, 76.98] | 69.92 [60.81, 78.86] | 34.21 [27.57, 40.84] | 0.40 [0.00, 1.30] | `base b89fdae5fe0f349f4bdd65ba486fc150d7e66d5c688aac5405fb0fddd73b6b3a` |
+| Qwen3.5-9B | SFT-Only | 67.73 [60.85, 74.19] | 67.97 [61.11, 74.31] | 67.73 [58.73, 75.28] | 63.91 [54.55, 72.95] | 57.14 [47.55, 66.67] | 21.42 [15.34, 28.01] | 7.17 [4.21, 10.48] | `58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd` |
+| Qwen3.5-9B | Outcome-GRPO | 69.32 [62.61, 75.81] | 69.62 [62.89, 76.06] | 69.57 [61.21, 76.76] | 64.66 [55.37, 73.72] | 63.16 [54.05, 72.22] | 24.15 [18.03, 30.80] | 5.98 [3.24, 9.05] | `22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e` |
+| Qwen3.5-9B | Occlusion-GRPO | 71.71 [64.66, 78.37] | 72.02 [65.03, 78.61] | 71.94 [63.06, 79.38] | 66.92 [57.48, 75.89] | 57.89 [48.41, 67.50] | 22.52 [16.56, 28.88] | 10.36 [6.44, 14.69] | `37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3` |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 74.10 [67.92, 80.18] | 74.03 [67.78, 80.16] | 72.57 [64.54, 79.67] | 75.19 [67.11, 83.10] | 67.67 [58.33, 76.74] | 22.86 [16.70, 29.46] | 5.98 [3.24, 9.05] | `2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4` |
+| Qwen3.5-9B | CausalDDx | 70.12 [63.40, 76.56] | 70.23 [63.47, 76.69] | 69.39 [60.83, 76.73] | 68.42 [59.54, 77.14] | 63.16 [53.70, 72.39] | 22.90 [16.66, 29.56] | 9.16 [5.53, 13.25] | `2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1` |
+| HuatuoGPT-Vision-7B | Zero-shot | 63.75 [57.46, 70.12] | 64.79 [59.10, 70.36] | 68.07 [60.22, 75.00] | 47.37 [38.94, 55.81] | 48.87 [39.84, 58.33] | 21.65 [15.43, 28.37] | 3.59 [1.51, 6.07] | `base 6c5dad3b8e4842ea33fce7a4ada2a94af3b2473c199cf3d96117aacf5107b443` |
+| Lingshu-7B | Zero-shot | 23.90 [17.86, 30.14] | 24.32 [18.37, 30.38] | 27.92 [19.05, 36.61] | 17.29 [10.29, 25.00] | 48.87 [39.52, 57.90] | 15.37 [10.59, 20.42] | 65.74 [59.07, 72.37] | `base e7bf49cb87fd3f280f307ad8284ebf9570c841fbb0d25ec0ad4b7d88824c0b56` |
+
+- MedGemma-4B CausalDDx minus Outcome-GRPO on VQA-RAD has yes/no BAcc difference 2.49 [-2.75, 7.56] pp and leading specificity difference -6.77 [-14.17, 0.00] pp.
+- Qwen3.5-9B CausalDDx minus Outcome-GRPO on VQA-RAD has yes/no BAcc difference 0.61 [-3.84, 4.87] pp and leading specificity difference 0.00 [-6.56, 6.12] pp.
+
+### SLAKE
+
+Primary accuracy uses 355 questions in 96 image or case clusters.
+
+| Backbone | Method | Acc | BAcc | Pos. F1 | Neg. spec. | Leading spec. | Open F1 | Invalid | Adapter or base manifest SHA-256 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| MedGemma-4B | Zero-shot | 85.92 [82.50, 89.24] | 85.96 [82.49, 89.31] | 86.19 [82.89, 89.36] | 82.78 [77.01, 88.33] | 83.89 [78.38, 89.16] | 49.49 [45.90, 53.13] | 0.85 [0.00, 1.87] | `base 757079119f2e118f6abdf72e276467cb36483f09194d5868d718844bdde9e726` |
+| MedGemma-4B | SFT-Only | 44.79 [39.89, 49.73] | 45.08 [40.53, 49.81] | 53.99 [48.76, 58.90] | 24.44 [17.92, 31.58] | 16.67 [10.81, 22.86] | 14.15 [11.60, 16.92] | 39.15 [34.68, 43.82] | `4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535` |
+| MedGemma-4B | Outcome-GRPO | 54.08 [49.40, 58.81] | 54.28 [49.68, 58.99] | 59.35 [54.73, 63.80] | 40.56 [32.68, 48.70] | 39.44 [31.40, 47.43] | 19.67 [16.80, 22.67] | 31.83 [26.84, 36.86] | `567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2` |
+| MedGemma-4B | Occlusion-GRPO | 56.34 [50.98, 61.58] | 56.48 [51.12, 61.61] | 59.95 [54.26, 65.25] | 46.67 [39.18, 54.30] | 22.78 [15.82, 30.17] | 13.08 [10.69, 15.70] | 27.04 [22.01, 32.46] | `f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98` |
+| MedGemma-4B | CausalDDx-GRPO-only | 53.52 [48.70, 58.29] | 53.71 [49.15, 58.39] | 58.65 [53.85, 63.23] | 40.56 [32.57, 48.85] | 28.33 [21.51, 35.23] | 16.21 [13.58, 19.02] | 30.99 [26.13, 36.04] | `e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d` |
+| MedGemma-4B | CausalDDx | 54.93 [49.86, 59.89] | 55.10 [50.33, 59.88] | 59.60 [54.45, 64.39] | 42.78 [34.78, 50.88] | 31.67 [24.16, 39.24] | 16.74 [14.10, 19.60] | 30.99 [25.90, 36.29] | `088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde` |
+| Qwen3.5-9B | Zero-shot | 83.66 [79.44, 87.68] | 83.79 [79.53, 87.79] | 84.82 [80.92, 88.53] | 75.00 [68.05, 81.54] | 81.11 [74.44, 87.43] | 38.39 [35.40, 41.40] | 1.13 [0.27, 2.31] | `base b89fdae5fe0f349f4bdd65ba486fc150d7e66d5c688aac5405fb0fddd73b6b3a` |
+| Qwen3.5-9B | SFT-Only | 81.41 [77.31, 85.38] | 81.44 [77.41, 85.38] | 81.67 [77.34, 85.71] | 78.89 [73.01, 84.62] | 78.89 [72.78, 84.70] | 29.30 [25.97, 32.53] | 0.00 [0.00, 0.00] | `58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd` |
+| Qwen3.5-9B | Outcome-GRPO | 83.66 [79.61, 87.53] | 83.67 [79.64, 87.50] | 83.62 [79.32, 87.70] | 82.78 [76.84, 88.27] | 82.22 [76.44, 87.64] | 34.04 [30.75, 37.28] | 0.00 [0.00, 0.00] | `22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e` |
+| Qwen3.5-9B | Occlusion-GRPO | 84.79 [80.49, 88.80] | 84.84 [80.54, 88.81] | 85.16 [80.84, 89.26] | 81.11 [74.86, 86.98] | 78.33 [72.13, 84.42] | 31.93 [28.68, 35.25] | 0.00 [0.00, 0.00] | `37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3` |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 83.38 [79.25, 87.37] | 83.40 [79.25, 87.35] | 83.38 [78.86, 87.57] | 82.22 [76.02, 87.88] | 83.33 [77.91, 88.44] | 32.31 [29.05, 35.64] | 0.00 [0.00, 0.00] | `2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4` |
+| Qwen3.5-9B | CausalDDx | 83.94 [79.94, 87.80] | 83.96 [79.94, 87.79] | 83.94 [79.66, 88.05] | 82.78 [76.56, 88.40] | 81.11 [75.42, 86.41] | 32.42 [29.00, 35.89] | 0.00 [0.00, 0.00] | `2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1` |
+| HuatuoGPT-Vision-7B | Zero-shot | 63.94 [58.60, 69.12] | 64.02 [58.71, 69.21] | 65.59 [60.11, 70.78] | 58.33 [50.27, 66.32] | 68.33 [61.34, 75.00] | 25.51 [22.22, 28.83] | 13.80 [10.67, 17.11] | `base 6c5dad3b8e4842ea33fce7a4ada2a94af3b2473c199cf3d96117aacf5107b443` |
+| Lingshu-7B | Zero-shot | 17.75 [13.96, 21.53] | 17.85 [14.04, 21.72] | 23.16 [18.18, 27.95] | 10.56 [5.98, 15.43] | 33.89 [27.22, 40.22] | 22.64 [18.95, 26.53] | 73.52 [69.14, 77.81] | `base e7bf49cb87fd3f280f307ad8284ebf9570c841fbb0d25ec0ad4b7d88824c0b56` |
+
+- MedGemma-4B CausalDDx minus Outcome-GRPO on SLAKE has yes/no BAcc difference 0.83 [-2.42, 3.91] pp and leading specificity difference -7.78 [-12.50, -3.19] pp.
+- Qwen3.5-9B CausalDDx minus Outcome-GRPO on SLAKE has yes/no BAcc difference 0.29 [-1.35, 1.97] pp and leading specificity difference -1.11 [-3.83, 1.60] pp.
+
+### MedXpertQA-MM
+
+Primary accuracy uses 2000 questions in 1965 image or case clusters.
+
+| Backbone | Method | Acc | BAcc | Reasoning acc | Understanding acc | Invalid | Adapter or base manifest SHA-256 |
+|---|---|---:|---:|---:|---:|---:|---|
+| MedGemma-4B | Zero-shot | 21.55 [19.75, 23.41] | 21.59 [19.80, 23.40] | 20.82 [18.73, 22.95] | 23.47 [19.93, 27.05] | 12.25 [10.83, 13.70] | `base 757079119f2e118f6abdf72e276467cb36483f09194d5868d718844bdde9e726` |
+| MedGemma-4B | SFT-Only | 20.30 [18.55, 22.09] | 20.32 [18.58, 22.08] | 18.81 [16.81, 20.87] | 24.19 [20.61, 27.74] | 0.30 [0.10, 0.55] | `4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535` |
+| MedGemma-4B | Outcome-GRPO | 20.50 [18.73, 22.26] | 20.53 [18.77, 22.29] | 19.43 [17.37, 21.51] | 23.29 [19.89, 26.75] | 0.05 [0.00, 0.15] | `567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2` |
+| MedGemma-4B | Occlusion-GRPO | 20.50 [18.73, 22.31] | 20.52 [18.80, 22.30] | 19.71 [17.70, 21.81] | 22.56 [19.16, 26.06] | 1.45 [0.95, 2.00] | `f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98` |
+| MedGemma-4B | CausalDDx-GRPO-only | 21.75 [19.93, 23.56] | 21.78 [20.01, 23.54] | 20.89 [18.81, 23.00] | 24.01 [20.50, 27.52] | 0.20 [0.05, 0.40] | `e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d` |
+| MedGemma-4B | CausalDDx | 21.25 [19.46, 23.02] | 21.27 [19.53, 23.01] | 20.40 [18.38, 22.51] | 23.47 [20.00, 26.95] | 0.20 [0.05, 0.40] | `088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde` |
+| Qwen3.5-9B | Zero-shot | 29.05 [27.06, 31.07] | 29.12 [27.15, 31.13] | 28.42 [26.10, 30.78] | 30.69 [26.93, 34.54] | 17.95 [16.27, 19.66] | `base b89fdae5fe0f349f4bdd65ba486fc150d7e66d5c688aac5405fb0fddd73b6b3a` |
+| Qwen3.5-9B | SFT-Only | 24.70 [22.78, 26.61] | 24.66 [22.74, 26.56] | 22.96 [20.80, 25.10] | 29.24 [25.57, 33.05] | 0.05 [0.00, 0.15] | `58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd` |
+| Qwen3.5-9B | Outcome-GRPO | 25.35 [23.44, 27.26] | 25.30 [23.40, 27.19] | 23.65 [21.47, 25.84] | 29.78 [26.05, 33.60] | 0.05 [0.00, 0.15] | `22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e` |
+| Qwen3.5-9B | Occlusion-GRPO | 26.00 [24.05, 27.90] | 25.97 [24.01, 27.86] | 24.62 [22.38, 26.80] | 29.60 [25.89, 33.45] | 0.05 [0.00, 0.15] | `37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3` |
+| Qwen3.5-9B | CausalDDx-GRPO-only | 24.85 [22.96, 26.78] | 24.81 [22.91, 26.76] | 23.31 [21.14, 25.48] | 28.88 [25.14, 32.74] | 0.05 [0.00, 0.15] | `2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4` |
+| Qwen3.5-9B | CausalDDx | 25.25 [23.33, 27.19] | 25.21 [23.30, 27.13] | 24.00 [21.82, 26.18] | 28.52 [24.82, 32.34] | 0.10 [0.00, 0.25] | `2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1` |
+| HuatuoGPT-Vision-7B | Zero-shot | 22.05 [20.27, 23.90] | 22.26 [20.52, 24.02] | 21.51 [19.40, 23.66] | 23.47 [19.97, 26.98] | 2.70 [2.00, 3.43] | `base 6c5dad3b8e4842ea33fce7a4ada2a94af3b2473c199cf3d96117aacf5107b443` |
+| Lingshu-7B | Zero-shot | 24.40 [22.55, 26.32] | 24.46 [22.63, 26.41] | 23.03 [20.88, 25.31] | 27.98 [24.28, 31.73] | 8.85 [7.62, 10.12] | `base e7bf49cb87fd3f280f307ad8284ebf9570c841fbb0d25ec0ad4b7d88824c0b56` |
+
+- MedGemma-4B CausalDDx minus Outcome-GRPO on MedXpertQA-MM has board BAcc difference 0.74 [-0.34, 1.82] pp.
+- Qwen3.5-9B CausalDDx minus Outcome-GRPO on MedXpertQA-MM has board BAcc difference -0.09 [-1.15, 0.96] pp.
