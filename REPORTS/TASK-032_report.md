@@ -50,3 +50,9 @@ The pinned 1,920 training files and 640 held-out images gave 1,228,800 cross-spl
   - 1 s telemetry through 2026/12/26 08:31:57.962 UTC, last 300 samples per GPU. Mean utilization 47.4%, memory activity 11.7%, allocated 2–1862 MiB. Per-device utilization (%) 45.5, 48.6, 47.7, 47.2, 47.5, 47.3, 47.7.
   - 10 s telemetry through 2026/12/26 08:31:53.482 UTC, last 30 samples per GPU. Mean utilization 49.1%, memory activity 12.1%, allocated 2–1862 MiB. Per-device utilization (%) 45.2, 48.1, 56.1, 46.2, 46.9, 50.9, 50.2.
   - Overlap check SHA-256 e16617f635cf516fd6aca2e35b0bb180ce1412cfb3f6589713d6755508f3801d. Fit 415, development 73, quarantine 1432, residual train/test matches 0.
+- 2026-12-26T08:46:00Z Part 3 RFMiD cleared and features verified. Frozen-base FiLM fitting mg4. GPU guard mode dormant.
+  - 1 s telemetry through 2026/12/26 08:46:00.219 UTC, last 300 samples per GPU. Mean utilization 85.8%, memory activity 40.7%, allocated 25926–25932 MiB. Per-device utilization (%) 85.7, 84.1, 87.2, 85.3, 85.8, 86.2, 86.4.
+  - 10 s telemetry through 2026/12/26 08:45:53.653 UTC, last 30 samples per GPU. Mean utilization 86.8%, memory activity 41.7%, allocated 25926–25932 MiB. Per-device utilization (%) 87.0, 81.8, 94.7, 84.8, 84.6, 92.5, 82.0.
+  - Overlap check SHA-256 e16617f635cf516fd6aca2e35b0bb180ce1412cfb3f6589713d6755508f3801d. Fit 415, development 73, quarantine 1432, residual train/test matches 0.
+  - mg4 FiLM through update 600 verified independently. All seven optimizer partitions agree with the exported weights, the frozen wrapper contributes zero and the RNG checks passed. Receipt SHA-256 3236e33de62f7bf3fff9c4f039f4f8ea4fe5b22f32531d27046eb5694abb8161.
+  - mg4_film_rfmid_32 step 800/800, saved at 600, operator.safetensors SHA-256 7456024edff11752effdbe56c250d5fd9dde18bab7d2d4624630fe14da04e592.
