@@ -523,3 +523,7 @@ The three new adapters add 16,116 leading questions and 12,153 intact risk recor
 ## Seal both signature suites before reference joins · 2026-12-26T04:21:52Z
 
 All 816 logical files and their metadata passed independent source and prompt reconstruction. The 144 new files and 672 sealed references contain 91,324 first responses and 68,867 risk records. The worker measured 3,876 candidate intervention pairs before any correctness filter. 0 edited tensors equaled their originals. Counts after clinical eligibility may be much smaller. [Details](TASK-030_details.md).
+
+## Audit seven GPU timelines through analysis · 2026-12-26T04:22:35Z
+
+Across seven GPUs from 2026-12-25T17:40:32.000Z through the end of analysis at 2026-12-26T04:17:09.790Z, the wall-time weighted utilization was 64.90%. The three completed training windows averaged 70.31%. The overall figure includes keepalive periods and time outside the identified jobs. [Details](TASK-030_details.md).
