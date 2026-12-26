@@ -1983,3 +1983,49 @@ All policies share identical questions within each family. The frozen extraction
 | --- | --- |
 | assignments.json | 5abb5733b7e1f64c7a86b2ac7ed19ff13f1fb0e64f11045ec19342c806fd0b75 |
 | design.json | f18b912d4da3b99378129e1c5e0364c4d4e9b60b8a4a50e31c304905fd33df03 |
+
+## Verify training utilization for 3 matched runs · 2026-12-26T03:26:31Z
+
+We isolated 3 training windows on seven devices. Logged wall-clock throughput ranged from 15.45 to 16.23 sampled responses per second across these runs. Clinical and signature inference, compilation before the first update, and preemptible checks outside training are excluded from these windows.
+
+The windows run from the first completed update to the indicated checkpoint. Times are from the UTC training log with one-second resolution. They include checkpoint overhead between updates. Mean step time and the wait fraction use the finer monotonic step timers. The post-update interval includes CPU handling and distributed synchronization and cannot isolate queue latency by itself. Generation and policy computations overlap. The number of sampled responses per second divides the number of updates in each window times 256 by wall-clock seconds.
+
+| Run | Updates | Mean step s | Mean post-update ms | P95 ms | Max ms | Post-update share | Responses/s | Min rollout free GiB | Peak policy GiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_grpo_only_p125_u100 | 599 | 15.724 | 9434.46 | 10612.07 | 27230.89 | 60.0015% | 16.227 | 8.61 | 32.65 |
+| q9_ddx_anchor_p250_g015 | 599 | 16.497 | 3776.16 | 11234.83 | 12593.69 | 22.8894% | 15.497 | 3.37 | 42.59 |
+| q9_ddx_anchor_p250_g025 | 599 | 16.542 | 3787.82 | 11183.88 | 12831.96 | 22.8988% | 15.455 | 3.37 | 42.59 |
+
+| Run | First completion | End | Wall s | Least observed s per card | Gaps over 30 s across cards | Mean GPU % |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| mg4_grpo_only_p125_u100 | 2026-12-25T17:44:24.000Z | 2026-12-25T20:21:54.000Z | 9450.0 | 9448.98 | 0 | 63.25 |
+| q9_ddx_anchor_p250_g015 | 2026-12-25T20:53:59.000Z | 2026-12-25T23:38:54.000Z | 9895.0 | 9893.63 | 0 | 75.71 |
+| q9_ddx_anchor_p250_g025 | 2026-12-26T00:10:22.000Z | 2026-12-26T02:55:44.000Z | 9922.0 | 9920.84 | 0 | 75.52 |
+
+Utilization and memory means are time weighted. A second 10-second sampler fills only intervals above three seconds in the one-second series. Intervals still longer than thirty seconds are excluded. The independent 10-second mean is also shown. GPU 2 serves two logical queues sequentially with a single resident engine. These observations describe this seven-device execution. They cannot establish identical throughput or numerical trajectories on eight devices.
+
+| Run | GPU | Assignment | GPU % | 10 s series % | Memory % | Peak memory % | Largest gap s | Extra samples |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| mg4_grpo_only_p125_u100 | 0 | Rollout 0 | 35.827 | 34.124 | 80.784 | 80.7957 | 14.075 | 1 |
+| mg4_grpo_only_p125_u100 | 1 | Rollout 1 | 37.278 | 35.646 | 80.771 | 80.7957 | 20.433 | 0 |
+| mg4_grpo_only_p125_u100 | 2 | Rollout 2 and 3 | 74.834 | 74.304 | 80.657 | 80.6573 | 20.434 | 0 |
+| mg4_grpo_only_p125_u100 | 3 | Policy 0 | 85.933 | 87.059 | 71.246 | 72.6984 | 20.434 | 0 |
+| mg4_grpo_only_p125_u100 | 4 | Policy 1 | 85.93 | 86.295 | 71.111 | 71.9048 | 20.434 | 0 |
+| mg4_grpo_only_p125_u100 | 5 | Policy 2 | 48.912 | 50.223 | 71.075 | 71.9862 | 20.435 | 0 |
+| mg4_grpo_only_p125_u100 | 6 | Policy 3 | 74.069 | 74.665 | 71.585 | 71.9862 | 20.435 | 0 |
+| q9_ddx_anchor_p250_g015 | 0 | Rollout 0 | 43.723 | 44.031 | 91.704 | 91.7074 | 1.314 | 0 |
+| q9_ddx_anchor_p250_g015 | 1 | Rollout 1 | 44.826 | 46.024 | 91.658 | 91.6585 | 1.3 | 0 |
+| q9_ddx_anchor_p250_g015 | 2 | Rollout 2 and 3 | 90.654 | 90.792 | 91.609 | 91.6138 | 1.3 | 0 |
+| q9_ddx_anchor_p250_g015 | 3 | Policy 0 | 92.134 | 92.382 | 92.438 | 92.5315 | 1.203 | 0 |
+| q9_ddx_anchor_p250_g015 | 4 | Policy 1 | 92.511 | 92.249 | 91.971 | 92.4705 | 1.203 | 0 |
+| q9_ddx_anchor_p250_g015 | 5 | Policy 2 | 79.78 | 79.505 | 91.759 | 91.86 | 1.287 | 0 |
+| q9_ddx_anchor_p250_g015 | 6 | Policy 3 | 86.345 | 86.817 | 91.751 | 91.8193 | 1.288 | 0 |
+| q9_ddx_anchor_p250_g025 | 0 | Rollout 0 | 43.768 | 43.273 | 91.704 | 91.7074 | 1.344 | 0 |
+| q9_ddx_anchor_p250_g025 | 1 | Rollout 1 | 44.956 | 44.548 | 91.658 | 91.6748 | 1.301 | 0 |
+| q9_ddx_anchor_p250_g025 | 2 | Rollout 2 and 3 | 90.315 | 89.819 | 91.65 | 91.6545 | 1.3 | 0 |
+| q9_ddx_anchor_p250_g025 | 3 | Policy 0 | 91.631 | 91.598 | 92.45 | 92.5315 | 1.204 | 0 |
+| q9_ddx_anchor_p250_g025 | 4 | Policy 1 | 92.263 | 92.535 | 91.972 | 92.4705 | 1.2 | 0 |
+| q9_ddx_anchor_p250_g025 | 5 | Policy 2 | 78.309 | 78.69 | 91.758 | 91.86 | 1.277 | 0 |
+| q9_ddx_anchor_p250_g025 | 6 | Policy 3 | 87.369 | 87.891 | 91.75 | 91.8193 | 1.278 | 0 |
+
+Summary 5e3726d109030286761cf991cc76e7659962f28b15569c03c59283ad52a1b24f. Source-window digests for the one-second and ten-second logs are 0dd3b33970b29cb07a3316c19a2cd36b13c819fb33065eec4a36738ea5e7e672 and bd17aae7dec591ac55b87115cd36d84814b36b205a78793afa3ea596485fd365. A second guarded computation independently reread both streams and matched the summary byte for byte.

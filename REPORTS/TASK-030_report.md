@@ -283,3 +283,7 @@ All 12 guarded jobs returned complete records for the fixed 176 draws per new ar
 ## Bind nine policies to the first structured diagnosis responses · 2026-12-26T03:25:48Z
 
 All policies share identical questions within each family. The frozen extraction covers 3,555 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-030_details.md).
+
+## Verify training utilization for 3 matched runs · 2026-12-26T03:26:31Z
+
+We isolated 3 training windows on seven devices. Logged wall-clock throughput ranged from 15.45 to 16.23 sampled responses per second across these runs. Clinical and signature inference, compilation before the first update, and preemptible checks outside training are excluded from these windows. [Details](TASK-030_details.md).
