@@ -4891,3 +4891,21 @@ Each row uses the intersection of eligible cases with identical selected criteri
 | Qwen CausalDDx (0.250, 0.015) · 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | Qwen CausalDDx (0.250, 0.045) · 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 100 | -0.62 [-2.57, +1.13] | -0.77 [-2.72, +1.00] | 96 | +2.08 [-3.12, +7.29] |
 | Qwen CausalDDx (0.250, 0.025) · 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | Qwen CausalDDx (0.250, 0.045) · 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 125 | +1.06 [-0.19, +2.44] | +0.97 [-0.29, +2.38] | 121 | +0.00 [-3.31, +3.31] |
 | Qwen CausalDDx (0.250, 0.025) · 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | Qwen CausalDDx (0.250, 0.015) · 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 102 | +2.32 [+0.90, +4.07] | +2.37 [+0.95, +4.12] | 96 | -1.04 [-4.17, +2.08] |
+
+## Audit GPU utilization across the recorded windows · 2026-12-26T04:24:49Z
+
+From 2026-12-25T17:40:32.306Z through 2026-12-26T04:24:50.339Z the seven devices averaged 40.90–78.46% utilization per card. The supervisor, sampler and preemptible guard have PIDs 1220454, 1903 and 3131. Guard mode at the last poll was keepalive. No optimizer step is inferred from telemetry.
+
+One-second telemetry is time weighted. We use the independent ten-second series only inside gaps above three seconds and omit intervals above thirty seconds. Hardware counters include startup, transitions, separate training-input parity checks and any idle numerical checks. They do not measure training throughput.
+
+| Window | GPU | Mean % | 10 s stream % | Observed s | Longest below 70% in s | Gaps over 30 s | Memory % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Current node | 0 | 40.897 | 40.604 | 38658.03 | 595.77 | 0 | 75.313 |
+| Current node | 1 | 41.916 | 41.646 | 38658.03 | 590.74 | 0 | 75.327 |
+| Current node | 2 | 74.464 | 74.293 | 38658.03 | 592.77 | 0 | 75.371 |
+| Current node | 3 | 77.934 | 78.334 | 38658.03 | 599.78 | 0 | 73.494 |
+| Current node | 4 | 78.457 | 78.471 | 38658.03 | 603.78 | 0 | 73.367 |
+| Current node | 5 | 67.544 | 67.86 | 38658.03 | 189.21 | 0 | 78.121 |
+| Current node | 6 | 72.588 | 73.049 | 38658.03 | 590.74 | 0 | 73.404 |
+
+Summary SHA-256 ad7fae2a22dc13ba867098b153d8786be2f676ba818a29c92c84bcc68f433837.
