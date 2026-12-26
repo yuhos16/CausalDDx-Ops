@@ -539,3 +539,9 @@ From 2026-12-25T17:40:32.306Z through 2026-12-26T04:24:50.339Z the seven devices
 ## Verify all three training endpoints and the standard clinical and mechanism panels · 2026-12-26T04:25:19Z
 
 The matched MedGemma process policy and the two Qwen policies completed 1,800 updates and 460,800 training draws. The matched MedGemma control used zero paired edits. The two Qwen schedules used 96,455 paired edits, excluding Derm1M. All three terminal checkpoints passed device-independent checks of the saved master weights, adapters, four optimizer shards and four random states. [Details](TASK-030_details.md).
+
+## Verify the detached evaluation supervisor and seven device streams · 2026-12-26T04:26:01Z
+
+From 2026-12-26T03:26:03.511Z through 2026-12-26T04:26:03.384Z the seven devices averaged 43.24–58.07% utilization per card. The supervisor, sampler and preemptible guard have PIDs 1390297, 1903 and 3131. Guard mode at the last poll was keepalive. No optimizer step is inferred from telemetry.
+
+One-second telemetry is time weighted. We use the independent ten-second series only inside gaps above three seconds and omit intervals above thirty seconds. Hardware counters include startup, transitions, separate training-input parity checks and any idle numerical checks. They do not measure training throughput.
