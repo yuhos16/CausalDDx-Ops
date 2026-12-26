@@ -27,3 +27,7 @@ IU protocol 601a0aa. Input review SHA-256 734b482d3ca36378d1e2ab2af3e876a7e60d15
 - 2026-12-26T08:10:06Z Part 1 IU results sealed. Part 2 structured clinical and adversarial leading prompts on three panels. GPU guard mode dormant. Completed IU shards 77.
   - Likelihood shards 77/77. Extension batches 1166. 1s at 2026/12/26 08:10:05.991 UTC mean GPU 98.6% and VRAM range 44806–45044 MiB. 10s at 2026/12/26 08:10:03.135 UTC mean GPU 69.7% and VRAM range 44806–45044 MiB.
   - Extension first answers by v3 policy key MG 5024/5024, MO 5024/5024, MP 5024/5024, MS 5024/5024, MX 5024/5024, MZ 5024/5024, QO 5024/5024, QP 2102/5024, QS 5024/5024, QX 5024/5024, QZ 5024/5024. Includes blinded leading prompts for both radiology panels.
+- 2026-12-26T08:16:30Z Part 1 IU results sealed. Part 2 structured clinical and adversarial leading prompts on three panels. GPU guard mode dormant.
+  - 1 s telemetry through 2026/12/26 08:16:29.647 UTC, last 300 samples per GPU. Mean utilization 56.9%, memory activity 38.4%, allocated 2–45044 MiB. Per-device utilization (%) 58.6, 53.1, 59.4, 54.9, 56.8, 58.6, 56.9.
+  - 10 s telemetry through 2026/12/26 08:16:23.304 UTC, last 30 samples per GPU. Mean utilization 58.5%, memory activity 37.6%, allocated 2–45044 MiB. Per-device utilization (%) 59.3, 56.1, 63.2, 59.8, 58.3, 55.4, 57.7.
+  - 62,885/70,336 sealed extension responses across 14 frozen policies. HT 2,597, MG 5,024, MO 5,024, MP 5,024, MS 5,024, MX 5,024, MZ 5,024, QG 5,024, QO 5,024, QP 5,024, QS 5,024, QX 5,024, QZ 5,024.
