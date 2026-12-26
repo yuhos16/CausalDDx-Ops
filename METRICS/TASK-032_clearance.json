@@ -1,0 +1,40 @@
+{
+  "audit": {
+    "minimum_fit_dev_hamming": 10,
+    "minimum_retained_test_hamming": 10,
+    "quarantined_images": 1432,
+    "raw_matches": {
+      "byte": 0,
+      "phash": 15583,
+      "rgb": 0
+    },
+    "raw_pairs": 1228800,
+    "remaining_byte": 0,
+    "remaining_phash": 0,
+    "remaining_rgb": 0,
+    "retained_pairs": 312320
+  },
+  "clearance_sha256": "e16617f635cf516fd6aca2e35b0bb180ce1412cfb3f6589713d6755508f3801d",
+  "dev": 73,
+  "fit": 415,
+  "hamming_exclusion_threshold": 8,
+  "names": [
+    "DR",
+    "MH",
+    "ODC",
+    "TSLN",
+    "DN",
+    "MYA",
+    "ARMD",
+    "BRVO",
+    "ODP",
+    "ODE",
+    "LS",
+    "RS",
+    "CSR",
+    "CRS"
+  ],
+  "revision": "16ee0cf528e9cb6ec38a6d7b1f3e4580172bc1da",
+  "source": "ctmedtech/RFMID",
+  "training_labels_sha256": "03f3d0afcbe6829eef111ceb73ee6fe1e1c1b18531f6a789502279bfda371878"
+}

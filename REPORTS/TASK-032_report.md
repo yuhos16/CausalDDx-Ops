@@ -42,3 +42,7 @@ All 70,336 structured first answers passed archive and independent point-estimat
 - Qwen3.5-9B CausalDDx minus Outcome-GRPO on SLAKE has yes/no BAcc difference 0.29 [-1.35, 1.97] pp and leading specificity difference -1.11 [-3.83, 1.60] pp.
 - MedGemma-4B CausalDDx minus Outcome-GRPO on MedXpertQA-MM has board BAcc difference 0.74 [-0.34, 1.82] pp.
 - Qwen3.5-9B CausalDDx minus Outcome-GRPO on MedXpertQA-MM has board BAcc difference -0.09 [-1.15, 0.96] pp.
+
+## RFMiD train/test disjointness verified at 2026-12-26T08:30:37Z
+
+The pinned 1,920 training files and 640 held-out images gave 1,228,800 cross-split pairs. Before exclusions there were 0 byte matches, 0 decoded RGB matches and 15583 perceptual matches within 8 bits. These counts can overlap. Quarantine excluded 1432 training images. All 312,320 retained pairs passed all three checks. The closest retained/test distance was 10 bits. No test label was used. [Aggregate receipt](../METRICS/TASK-032_clearance.json) records the independent XOR replay, source and full clearance digest.
