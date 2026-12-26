@@ -2698,3 +2698,17 @@ Each policy includes (λ_proc, λ_cf). All four use unmapped weight 0.25. Visual
 A second implementation independently regrouped raw scores in double precision and reproduced all 60 panels. Repeating the calculation from the sealed files gave byte-identical statistics. The largest within-record difference on reversing batch order was 3.49784e-07 log units. The earlier arms reproduced the archived summaries exactly. Results a8e7d50e33919ecf413c9379d118500e7265d631f45f94a72a5b202fff890c4c.
 
 The original CPU results command expected the planning state even after the signed seal had been recorded. It stopped before computing any statistics. A separate reader at aa9ffed78cc3102b7386926510f1027674215592 requires the sealed state, reconstructs the signed inputs and calls the original scoring functions. The original plan, weights, 12 score files and seal are unchanged. There were no additional draws. All 29 tests passed, including checks for incorrect phases, altered inputs and existing results.
+
+## Seal the pure text inversion measurements · 2026-12-26T03:31:01Z
+
+The three new policies returned 1,185 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers.
+
+| Policy | Eligible | Ineligible |
+| --- | ---: | ---: |
+| mg4_grpo_only_p125_u100 | 395 | 0 |
+| q9_ddx_anchor_p250_g015 | 395 | 0 |
+| q9_ddx_anchor_p250_g025 | 395 | 0 |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| text.json | c90acd6d73afcc44318365a3c4613935424599d6582e7199763c4ad4838bbb1a |

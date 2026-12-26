@@ -303,3 +303,7 @@ The queues after MedGemma updates 3, 150, 151, 200 and 400 and Qwen updates 3, 2
 ## Qwen dose response on matched training prompts and fixed clinical endpoints · 2026-12-26T03:28:54Z
 
 All four registered endpoints are shown. The two displayed axes are mean first-mention training response and structured first-answer Derm7pt balanced accuracy. The frontier marks undominated point estimates on these two axes. It conveys neither statistical superiority nor a choice of dose. Melanoma recall is shown separately. We made no changes based on held-out outcomes. [Details](TASK-030_details.md).
+
+## Seal the pure text inversion measurements · 2026-12-26T03:31:01Z
+
+The three new policies returned 1,185 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-030_details.md).
