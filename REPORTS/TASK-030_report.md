@@ -599,3 +599,7 @@ From 2026-12-25T17:40:32.000Z to 2026-12-26T05:58:55.488Z, the end of specialty 
 From 2026-12-26T05:02:11.385Z through 2026-12-26T06:02:09.741Z the seven devices averaged 57.35–59.23% utilization per card. The supervisor, sampler and preemptible guard have PIDs 1433703, 1903 and 3131. Guard mode at the last poll was keepalive. No optimizer step is inferred from telemetry.
 
 One-second telemetry is time weighted. We use the independent ten-second series only inside gaps above three seconds and omit intervals above thirty seconds. Hardware counters include startup, transitions, separate training-input parity checks and any idle numerical checks. They do not measure training throughput.
+
+## Verify the complete five-specialty comparison · 2026-12-26T06:07:01Z
+
+The three additional policies were evaluated on the frozen RFMiD, BUSI and PathVQA cohorts. We retained the 12 controls and five other previously evaluated policies. All 7,378 estimates and contrasts from the earlier 17-policy analysis reproduced exactly. A second implementation verified all 14,322 policy estimates and paired differences across 29 panels. [Details](TASK-030_details.md).
