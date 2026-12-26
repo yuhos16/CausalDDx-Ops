@@ -206,3 +206,9 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## q9_ddx_anchor_p250_g025 step=3 elapsed=0.076h · 2026-12-26T00:11:26Z
 
 Verified 3 optimizer updates and 768 sampled responses. Mean training accuracy was 80.99%, with 0 invalid traces and 0 at the token limit. The ranks generated 46,477 tokens. Mean update time was 20.49 seconds. Highest policy allocation was 41.84 GiB. Status RUNNING. [Details](TASK-030_details.md).
+
+## Seven-card runtime and progress · 2026-12-26T00:19:15Z
+
+From 2026-12-25T23:19:18.188Z through 2026-12-26T00:19:17.222Z the seven devices averaged 40.28–75.08% utilization per card. The supervisor, sampler and preemptible guard have PIDs 1220454, 1903 and 3131. Guard mode at the last poll was dormant. The training stream has reached update 31. STATE retains only verified restore points.
+
+One-second telemetry is time weighted. We use the independent ten-second series only inside gaps above three seconds and omit intervals above thirty seconds. Hardware counters include startup, transitions, separate training-input parity checks and any idle numerical checks. They do not measure training throughput.
