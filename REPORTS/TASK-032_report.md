@@ -21,3 +21,6 @@ IU protocol 601a0aa. Input review SHA-256 734b482d3ca36378d1e2ab2af3e876a7e60d15
 - 2026-12-26T07:50:18Z Part 1 IU results sealed. Part 2 structured clinical and adversarial leading prompts on three panels. GPU guard mode dormant. Completed IU shards 77.
   - Likelihood shards 77/77. Extension batches 188. 1s at 2026/12/26 07:50:18.616 UTC mean GPU 70.4% and VRAM range 44262–47522 MiB. 10s at 2026/12/26 07:50:12.805 UTC mean GPU 83.7% and VRAM range 44262–47522 MiB.
   - Extension first answers by v3 policy key MS 3312/5024, MZ 5024/5024. Includes blinded leading prompts for both radiology panels.
+- 2026-12-26T08:00:12Z Part 1 IU results sealed. Part 2 structured clinical and adversarial leading prompts on three panels. GPU guard mode dormant. Completed IU shards 77.
+  - Likelihood shards 77/77. Extension batches 672. 1s at 2026/12/26 08:00:12.286 UTC mean GPU 98.6% and VRAM range 44412–44960 MiB. 10s at 2026/12/26 08:00:03.043 UTC mean GPU 86.0% and VRAM range 44268–44470 MiB.
+  - Extension first answers by v3 policy key MG 5024/5024, MO 5024/5024, MP 5024/5024, MS 5024/5024, MX 5024/5024, MZ 5024/5024. Includes blinded leading prompts for both radiology panels.
