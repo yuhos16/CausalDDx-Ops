@@ -260,3 +260,7 @@ We bound Qwen CausalDDx (0.250, 0.025) to its registered step-600 adapter 2ce634
 ## Verify matched settings and quantify training variation before binding · 2026-12-26T02:58:13Z
 
 The process-control comparison holds the training settings and ordered inputs fixed. Sampled training trajectories can differ before any binding update. We compared post-update training records directly to document this source of variation. The checks were added after observing a difference in generated lengths. They use no clinical predictions or labels and make no model selection. [Details](TASK-030_details.md).
+
+## Verify first answers for Qwen3.5-9B CausalDDx · 2026-12-26T03:23:00Z
+
+Qwen3.5-9B with CausalDDx produced 78,302 responses to 39,151 questions in 56 rank files. The raw prompt yielded 1,094 invalid responses and the structured prompt yielded 0. Every structured first-answer invalid rate was below 1%. Both first-answer columns charge invalid generations as errors. The separate retry diagnostic permits one constrained label only for an invalid structured response. A valid retry does not imply a valid explanation. [Details](TASK-030_details.md).
