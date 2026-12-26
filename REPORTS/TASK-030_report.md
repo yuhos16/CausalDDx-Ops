@@ -291,3 +291,7 @@ We isolated 3 training windows on seven devices. Logged wall-clock throughput ra
 ## Audit seven GPU timelines through clinical inference · 2026-12-26T03:26:39Z
 
 Across seven GPUs from 2026-12-25T17:40:32.000Z through the end of clinical inference at 2026-12-26T03:22:31.262Z, the wall-time weighted utilization was 66.72%. The three completed training windows averaged 70.31%. The overall figure includes keepalive periods and time outside the identified jobs. [Details](TASK-030_details.md).
+
+## Verify the matched MedGemma factorial and all six Qwen dose contrasts · 2026-12-26T03:26:47Z
+
+The MedGemma comparison matches both process-enabled arms at λ_proc 0.125 and unmapped floor 1.0. The difference of differences is (CausalDDx − CausalDDx-CFBind-only) − (matched CausalDDx-GRPO-only − Outcome-GRPO). The process factor includes the clinical shaping, repetition and gate settings. The Qwen curves hold λ_proc at 0.25 and the unmapped floor at 0.25. Each three-digit dose denotes thousandths. Every contrast subtracts the second policy from the first. [Details](TASK-030_details.md).

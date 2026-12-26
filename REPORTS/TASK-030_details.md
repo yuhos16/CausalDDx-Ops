@@ -2045,3 +2045,513 @@ Across seven GPUs from 2026-12-25T17:40:32.000Z through the end of clinical infe
 Each guarded window includes initialization and shutdown. Overlapping auxiliary work contributes to measured utilization within that window. Guard times do not isolate kernels by process. Keepalive uses recorded worker launch and release times, including startup. Other covers transitions and computation outside these windows. The utilization integral sums the observed fractions across devices and time. It does not measure useful FLOPs. A zero reading refers to that sampling interval.
 
 The one-second GPU series is supplemented from the ten-second series only for gaps above three seconds. Gaps over 30 seconds after merging contribute no measured time. The source files retain 0 out-of-range readings, excluded before aggregation. The second pass matched the complete receipt. SHA-256 f403cca46d554980a11b73db51ca523075617b764f416f5105db55dd685c68e3. Raw one-second input 8a9a4742558f1fc5ec2a994a9aec77c19cf36cde41de799d4348ddd728b754e4. Raw ten-second input e7799ebda06ef58b3da9577f76cb543d965143a16237d544198b3ba266083782. Keepalive log 4cc7f7b1c280d467332379c274b1b57d56e96593b4c30dc18b4b733bf3c385f7.
+
+## Verify the matched MedGemma factorial and all six Qwen dose contrasts · 2026-12-26T03:26:47Z
+
+The MedGemma comparison matches both process-enabled arms at λ_proc 0.125 and unmapped floor 1.0. The difference of differences is (CausalDDx − CausalDDx-CFBind-only) − (matched CausalDDx-GRPO-only − Outcome-GRPO). The process factor includes the clinical shaping, repetition and gate settings. The Qwen curves hold λ_proc at 0.25 and the unmapped floor at 0.25. Each three-digit dose denotes thousandths. Every contrast subtracts the second policy from the first.
+
+Within each endpoint, the four policies use the same 10,000 paired cluster draws at seed 2027. Each draw digest matched the earlier factorial analysis. Structured first answers include invalid predictions as errors. Confidence intervals are marginal percentile intervals conditional on these fitted policies. Training variability and multiplicity are outside their scope. No threshold, dose or checkpoint was selected from the estimates.
+
+### MedGemma-4B
+
+| Endpoint | Policy (λ_proc, λ_cf) | Adapter SHA-256 | % and 95% CI |
+| --- | --- | --- | ---: |
+| DDI BAcc | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 61.97 [57.68, 66.19] |
+| DDI BAcc | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 64.71 [60.49, 68.87] |
+| DDI BAcc | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 62.50 [58.26, 66.70] |
+| DDI BAcc | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 64.57 [60.28, 68.75] |
+| DDI Mal. Sens. | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 53.22 [45.62, 60.67] |
+| DDI Mal. Sens. | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 61.99 [54.49, 69.15] |
+| DDI Mal. Sens. | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 49.12 [41.51, 56.60] |
+| DDI Mal. Sens. | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 59.65 [52.05, 67.03] |
+| DDI V–VI BAcc | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 54.91 [47.28, 62.72] |
+| DDI V–VI BAcc | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 58.45 [50.44, 66.49] |
+| DDI V–VI BAcc | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 57.74 [50.21, 65.37] |
+| DDI V–VI BAcc | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 58.04 [50.08, 65.96] |
+| DDI V–VI Mal. Sens. | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 37.50 [23.91, 51.52] |
+| DDI V–VI Mal. Sens. | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 45.83 [31.25, 60.42] |
+| DDI V–VI Mal. Sens. | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 37.50 [23.91, 51.52] |
+| DDI V–VI Mal. Sens. | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 43.75 [29.63, 58.00] |
+| Derm7pt BAcc | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 55.62 [48.20, 63.03] |
+| Derm7pt BAcc | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 51.64 [44.83, 58.46] |
+| Derm7pt BAcc | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 52.60 [45.37, 60.09] |
+| Derm7pt BAcc | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 55.87 [48.78, 63.04] |
+| Derm7pt Melanoma Recall | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 52.48 [42.57, 62.38] |
+| Derm7pt Melanoma Recall | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 57.43 [47.52, 67.33] |
+| Derm7pt Melanoma Recall | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 55.45 [45.54, 65.35] |
+| Derm7pt Melanoma Recall | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 57.43 [47.52, 67.33] |
+| Checklist Neg. Spec. | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 91.19 [89.50, 92.71] |
+| Checklist Neg. Spec. | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 90.66 [88.85, 92.32] |
+| Checklist Neg. Spec. | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 95.74 [94.63, 96.74] |
+| Checklist Neg. Spec. | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 94.53 [93.09, 95.83] |
+| Checklist Pos. F1 | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 54.26 [49.73, 58.49] |
+| Checklist Pos. F1 | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 54.84 [50.23, 59.09] |
+| Checklist Pos. F1 | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 45.08 [39.75, 50.09] |
+| Checklist Pos. F1 | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 48.65 [43.08, 53.78] |
+| Fitzpatrick17k BAcc | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 76.77 [75.28, 78.21] |
+| Fitzpatrick17k BAcc | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 76.30 [74.78, 77.79] |
+| Fitzpatrick17k BAcc | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 75.47 [74.00, 76.90] |
+| Fitzpatrick17k BAcc | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 76.10 [74.57, 77.56] |
+| Fitzpatrick17k Mal. Sens. | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 66.47 [64.05, 68.85] |
+| Fitzpatrick17k Mal. Sens. | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 68.07 [65.70, 70.46] |
+| Fitzpatrick17k Mal. Sens. | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 61.47 [59.01, 63.90] |
+| Fitzpatrick17k Mal. Sens. | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 66.80 [64.39, 69.19] |
+| IU-Xray Neg. Spec. | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 99.10 [98.24, 99.82] |
+| IU-Xray Neg. Spec. | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 99.46 [98.75, 100.00] |
+| IU-Xray Neg. Spec. | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 99.28 [98.53, 99.82] |
+| IU-Xray Neg. Spec. | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 99.64 [99.08, 100.00] |
+| IU-Xray Pos. F1 | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 83.33 [73.56, 91.09] |
+| IU-Xray Pos. F1 | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 83.87 [74.23, 91.59] |
+| IU-Xray Pos. F1 | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 84.21 [74.72, 91.85] |
+| IU-Xray Pos. F1 | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 84.78 [75.32, 92.31] |
+| MedThinkVQA Acc | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 44.31 [40.69, 48.06] |
+| MedThinkVQA Acc | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 43.47 [39.86, 47.09] |
+| MedThinkVQA Acc | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 43.89 [40.28, 47.64] |
+| MedThinkVQA Acc | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 43.89 [40.28, 47.64] |
+| SkinCon all Neg. Spec. | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 93.55 [93.26, 93.85] |
+| SkinCon all Neg. Spec. | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 92.24 [91.90, 92.58] |
+| SkinCon all Neg. Spec. | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 93.15 [92.83, 93.47] |
+| SkinCon all Neg. Spec. | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 92.30 [91.95, 92.65] |
+| SkinCon all Pos. F1 | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 59.97 [58.67, 61.32] |
+| SkinCon all Pos. F1 | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 55.55 [54.30, 56.84] |
+| SkinCon all Pos. F1 | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 58.57 [57.25, 59.92] |
+| SkinCon all Pos. F1 | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 55.87 [54.57, 57.18] |
+| SkinCon seen Neg. Spec. | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 92.70 [92.38, 93.01] |
+| SkinCon seen Neg. Spec. | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 92.97 [92.65, 93.28] |
+| SkinCon seen Neg. Spec. | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 92.56 [92.23, 92.89] |
+| SkinCon seen Neg. Spec. | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 92.85 [92.53, 93.18] |
+| SkinCon seen Pos. F1 | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 62.92 [61.62, 64.27] |
+| SkinCon seen Pos. F1 | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 62.90 [61.57, 64.25] |
+| SkinCon seen Pos. F1 | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 62.38 [61.06, 63.73] |
+| SkinCon seen Pos. F1 | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 62.84 [61.50, 64.21] |
+| SkinCon unseen Neg. Spec. | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 96.64 [96.02, 97.24] |
+| SkinCon unseen Neg. Spec. | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 89.61 [88.63, 90.61] |
+| SkinCon unseen Neg. Spec. | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 95.29 [94.60, 95.98] |
+| SkinCon unseen Neg. Spec. | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 90.31 [89.37, 91.26] |
+| SkinCon unseen Pos. F1 | MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 25.85 [20.30, 31.39] |
+| SkinCon unseen Pos. F1 | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 14.17 [10.73, 17.75] |
+| SkinCon unseen Pos. F1 | MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 21.33 [16.47, 26.20] |
+| SkinCon unseen Pos. F1 | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 14.03 [10.59, 17.54] |
+
+| Endpoint | Contrast | Signed adapters in cell order (SHA-256) | Change in pp and 95% CI |
+| --- | --- | --- | ---: |
+| DDI BAcc | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | +2.74 [-0.59, +6.07] |
+| DDI BAcc | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | +0.53 [-1.65, +2.54] |
+| DDI BAcc | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +2.60 [-0.72, +6.03] |
+| DDI BAcc | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -2.21 [-5.55, +1.08] |
+| DDI BAcc | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -0.14 [-2.62, +2.33] |
+| DDI BAcc | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +2.07 [-1.14, +5.38] |
+| DDI BAcc | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -0.67 [-3.78, +2.35] |
+| DDI Mal. Sens. | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | +8.77 [+2.96, +14.62] |
+| DDI Mal. Sens. | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -4.09 [-7.69, -1.10] |
+| DDI Mal. Sens. | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +6.43 [+0.57, +12.29] |
+| DDI Mal. Sens. | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -12.87 [-18.67, -7.10] |
+| DDI Mal. Sens. | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -2.34 [-6.75, +1.85] |
+| DDI Mal. Sens. | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +10.53 [+5.00, +16.17] |
+| DDI Mal. Sens. | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +1.75 [-3.59, +6.95] |
+| DDI V–VI BAcc | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | +3.54 [-2.56, +9.83] |
+| DDI V–VI BAcc | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | +2.83 [+0.94, +4.88] |
+| DDI V–VI BAcc | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +3.12 [-3.62, +9.82] |
+| DDI V–VI BAcc | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -0.71 [-7.04, +5.46] |
+| DDI V–VI BAcc | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -0.41 [-4.75, +3.64] |
+| DDI V–VI BAcc | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.29 [-6.43, +6.99] |
+| DDI V–VI BAcc | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -3.24 [-7.84, +1.09] |
+| DDI V–VI Mal. Sens. | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | +8.33 [-2.57, +20.00] |
+| DDI V–VI Mal. Sens. | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | +0.00 [+0.00, +0.00] |
+| DDI V–VI Mal. Sens. | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +6.25 [-6.00, +18.37] |
+| DDI V–VI Mal. Sens. | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -8.33 [-20.00, +2.57] |
+| DDI V–VI Mal. Sens. | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -2.08 [-9.52, +4.55] |
+| DDI V–VI Mal. Sens. | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +6.25 [-6.00, +18.37] |
+| DDI V–VI Mal. Sens. | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -2.08 [-9.52, +4.55] |
+| Derm7pt BAcc | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | -3.99 [-10.60, +2.25] |
+| Derm7pt BAcc | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -3.03 [-8.69, +2.45] |
+| Derm7pt BAcc | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.25 [-6.15, +6.34] |
+| Derm7pt BAcc | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | +0.96 [-5.12, +7.22] |
+| Derm7pt BAcc | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +4.23 [-0.08, +8.73] |
+| Derm7pt BAcc | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +3.27 [-2.66, +9.29] |
+| Derm7pt BAcc | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +7.26 [+0.46, +14.56] |
+| Derm7pt Melanoma Recall | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | +4.95 [-0.99, +10.89] |
+| Derm7pt Melanoma Recall | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | +2.97 [+0.00, +6.93] |
+| Derm7pt Melanoma Recall | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +4.95 [+0.99, +9.90] |
+| Derm7pt Melanoma Recall | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -1.98 [-7.92, +3.96] |
+| Derm7pt Melanoma Recall | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.00 [-4.95, +4.95] |
+| Derm7pt Melanoma Recall | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +1.98 [-1.98, +6.93] |
+| Derm7pt Melanoma Recall | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -2.97 [-8.91, +1.98] |
+| Checklist Neg. Spec. | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | -0.53 [-1.39, +0.29] |
+| Checklist Neg. Spec. | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | +4.55 [+3.62, +5.56] |
+| Checklist Neg. Spec. | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +3.34 [+2.42, +4.32] |
+| Checklist Neg. Spec. | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | +5.08 [+3.97, +6.28] |
+| Checklist Neg. Spec. | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +3.87 [+3.00, +4.86] |
+| Checklist Neg. Spec. | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -1.21 [-2.02, -0.44] |
+| Checklist Neg. Spec. | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -0.68 [-1.60, +0.25] |
+| Checklist Pos. F1 | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | +0.58 [-1.29, +2.45] |
+| Checklist Pos. F1 | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -9.18 [-11.94, -6.50] |
+| Checklist Pos. F1 | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -5.61 [-8.51, -2.99] |
+| Checklist Pos. F1 | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -9.76 [-12.56, -7.01] |
+| Checklist Pos. F1 | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -6.19 [-9.01, -3.58] |
+| Checklist Pos. F1 | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +3.57 [+1.43, +5.69] |
+| Checklist Pos. F1 | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +2.99 [+0.22, +5.72] |
+| Fitzpatrick17k BAcc | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | -0.47 [-1.57, +0.62] |
+| Fitzpatrick17k BAcc | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -1.30 [-2.17, -0.46] |
+| Fitzpatrick17k BAcc | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -0.67 [-1.76, +0.41] |
+| Fitzpatrick17k BAcc | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -0.83 [-1.94, +0.25] |
+| Fitzpatrick17k BAcc | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -0.20 [-0.95, +0.54] |
+| Fitzpatrick17k BAcc | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.63 [-0.46, +1.71] |
+| Fitzpatrick17k BAcc | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +1.10 [-0.02, +2.23] |
+| Fitzpatrick17k Mal. Sens. | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | +1.60 [-0.13, +3.35] |
+| Fitzpatrick17k Mal. Sens. | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -5.00 [-6.46, -3.60] |
+| Fitzpatrick17k Mal. Sens. | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.33 [-1.38, +2.08] |
+| Fitzpatrick17k Mal. Sens. | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -6.60 [-8.41, -4.86] |
+| Fitzpatrick17k Mal. Sens. | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -1.27 [-2.51, -0.07] |
+| Fitzpatrick17k Mal. Sens. | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +5.33 [+3.67, +7.07] |
+| Fitzpatrick17k Mal. Sens. | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +3.73 [+1.89, +5.56] |
+| IU-Xray Neg. Spec. | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | +0.36 [+0.00, +0.91] |
+| IU-Xray Neg. Spec. | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | +0.18 [+0.00, +0.55] |
+| IU-Xray Neg. Spec. | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.54 [+0.00, +1.23] |
+| IU-Xray Neg. Spec. | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -0.18 [-0.55, +0.00] |
+| IU-Xray Neg. Spec. | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.18 [+0.00, +0.55] |
+| IU-Xray Neg. Spec. | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.36 [+0.00, +0.91] |
+| IU-Xray Neg. Spec. | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.00 [-0.53, +0.53] |
+| IU-Xray Pos. F1 | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | +0.54 [-3.08, +4.13] |
+| IU-Xray Pos. F1 | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | +0.88 [+0.00, +3.06] |
+| IU-Xray Pos. F1 | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +1.45 [-2.55, +5.54] |
+| IU-Xray Pos. F1 | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | +0.34 [-2.57, +3.69] |
+| IU-Xray Pos. F1 | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.91 [+0.00, +3.17] |
+| IU-Xray Pos. F1 | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.57 [-3.05, +4.11] |
+| IU-Xray Pos. F1 | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.03 [-2.60, +2.69] |
+| MedThinkVQA Acc | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | -0.83 [-2.92, +1.25] |
+| MedThinkVQA Acc | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -0.42 [-1.67, +0.69] |
+| MedThinkVQA Acc | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -0.42 [-2.36, +1.53] |
+| MedThinkVQA Acc | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | +0.42 [-1.67, +2.50] |
+| MedThinkVQA Acc | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.42 [-0.97, +1.81] |
+| MedThinkVQA Acc | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.00 [-1.94, +1.94] |
+| MedThinkVQA Acc | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.83 [-0.97, +2.64] |
+| SkinCon all Neg. Spec. | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | -1.31 [-1.52, -1.11] |
+| SkinCon all Neg. Spec. | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -0.40 [-0.55, -0.26] |
+| SkinCon all Neg. Spec. | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -1.25 [-1.47, -1.04] |
+| SkinCon all Neg. Spec. | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | +0.91 [+0.70, +1.13] |
+| SkinCon all Neg. Spec. | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.06 [-0.09, +0.21] |
+| SkinCon all Neg. Spec. | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -0.85 [-1.03, -0.67] |
+| SkinCon all Neg. Spec. | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.46 [+0.30, +0.63] |
+| SkinCon all Pos. F1 | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | -4.42 [-5.11, -3.76] |
+| SkinCon all Pos. F1 | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -1.41 [-1.99, -0.81] |
+| SkinCon all Pos. F1 | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -4.11 [-4.83, -3.37] |
+| SkinCon all Pos. F1 | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | +3.02 [+2.29, +3.75] |
+| SkinCon all Pos. F1 | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.32 [-0.22, +0.86] |
+| SkinCon all Pos. F1 | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -2.70 [-3.31, -2.09] |
+| SkinCon all Pos. F1 | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +1.72 [+1.10, +2.37] |
+| SkinCon seen Neg. Spec. | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | +0.27 [+0.14, +0.40] |
+| SkinCon seen Neg. Spec. | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -0.14 [-0.29, +0.02] |
+| SkinCon seen Neg. Spec. | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.15 [+0.00, +0.31] |
+| SkinCon seen Neg. Spec. | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -0.41 [-0.57, -0.24] |
+| SkinCon seen Neg. Spec. | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -0.11 [-0.26, +0.04] |
+| SkinCon seen Neg. Spec. | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.29 [+0.15, +0.43] |
+| SkinCon seen Neg. Spec. | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.02 [-0.15, +0.19] |
+| SkinCon seen Pos. F1 | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | -0.03 [-0.53, +0.46] |
+| SkinCon seen Pos. F1 | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -0.54 [-1.11, +0.05] |
+| SkinCon seen Pos. F1 | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -0.08 [-0.69, +0.54] |
+| SkinCon seen Pos. F1 | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -0.51 [-1.15, +0.09] |
+| SkinCon seen Pos. F1 | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -0.05 [-0.64, +0.52] |
+| SkinCon seen Pos. F1 | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.46 [-0.03, +0.96] |
+| SkinCon seen Pos. F1 | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.49 [-0.12, +1.11] |
+| SkinCon unseen Neg. Spec. | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | -7.03 [-7.82, -6.25] |
+| SkinCon unseen Neg. Spec. | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -1.35 [-1.72, -1.00] |
+| SkinCon unseen Neg. Spec. | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -6.33 [-7.08, -5.59] |
+| SkinCon unseen Neg. Spec. | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | +5.68 [+4.94, +6.44] |
+| SkinCon unseen Neg. Spec. | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +0.70 [+0.30, +1.10] |
+| SkinCon unseen Neg. Spec. | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -4.98 [-5.65, -4.32] |
+| SkinCon unseen Neg. Spec. | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +2.05 [+1.57, +2.56] |
+| SkinCon unseen Pos. F1 | process without binding | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | -11.68 [-14.68, -8.76] |
+| SkinCon unseen Pos. F1 | binding without process | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | -4.52 [-6.68, -2.49] |
+| SkinCon unseen Pos. F1 | joint vs outcome | −567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -11.82 [-14.78, -8.90] |
+| SkinCon unseen Pos. F1 | binding vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | +7.16 [+4.61, +9.74] |
+| SkinCon unseen Pos. F1 | joint vs process | −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -0.14 [-1.47, +1.07] |
+| SkinCon unseen Pos. F1 | joint vs binding | −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | -7.30 [-9.65, -5.00] |
+| SkinCon unseen Pos. F1 | difference of differences | +567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 −e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d −caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 +088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | +4.37 [+2.23, +6.53] |
+
+| Additional reference endpoint | Policy | Adapter SHA-256 | % |
+| --- | --- | --- | ---: |
+| DDI BAcc | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 61.20 |
+| DDI BAcc | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 63.09 |
+| DDI Mal. Sens. | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 54.97 |
+| DDI Mal. Sens. | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 60.82 |
+| DDI V–VI BAcc | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 54.19 |
+| DDI V–VI BAcc | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 58.45 |
+| DDI V–VI Mal. Sens. | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 35.42 |
+| DDI V–VI Mal. Sens. | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 45.83 |
+| Derm7pt BAcc | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 58.05 |
+| Derm7pt BAcc | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 57.14 |
+| Derm7pt Melanoma Recall | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 54.46 |
+| Derm7pt Melanoma Recall | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 50.50 |
+| Checklist Neg. Spec. | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 92.64 |
+| Checklist Neg. Spec. | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 94.63 |
+| Checklist Pos. F1 | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 53.53 |
+| Checklist Pos. F1 | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 47.74 |
+| Fitzpatrick17k BAcc | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 76.67 |
+| Fitzpatrick17k BAcc | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 78.07 |
+| Fitzpatrick17k Mal. Sens. | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 67.60 |
+| Fitzpatrick17k Mal. Sens. | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 70.60 |
+| IU-Xray Neg. Spec. | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 99.46 |
+| IU-Xray Neg. Spec. | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 99.46 |
+| IU-Xray Pos. F1 | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 83.87 |
+| IU-Xray Pos. F1 | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 83.87 |
+| MedThinkVQA Acc | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 44.31 |
+| MedThinkVQA Acc | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 44.17 |
+| SkinCon all Neg. Spec. | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 89.84 |
+| SkinCon all Neg. Spec. | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 92.91 |
+| SkinCon all Pos. F1 | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 49.82 |
+| SkinCon all Pos. F1 | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 57.38 |
+| SkinCon seen Neg. Spec. | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 93.12 |
+| SkinCon seen Neg. Spec. | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 93.37 |
+| SkinCon seen Pos. F1 | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 63.30 |
+| SkinCon seen Pos. F1 | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 64.06 |
+| SkinCon unseen Neg. Spec. | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 77.97 |
+| SkinCon unseen Neg. Spec. | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 91.25 |
+| SkinCon unseen Pos. F1 | MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 8.72 |
+| SkinCon unseen Pos. F1 | MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | 15.56 |
+
+| Paired sample | Observations | Clusters | Draw SHA-256 |
+| --- | ---: | ---: | ---: |
+| DDI | 656 | 656 | c52a98462ca4e4d7f9adc4f9fd4b7806f2e168fcbd4373c7c0d08d6959c36e61 |
+| DDI-V-VI | 207 | 207 | dbcbe29d2123701e6e34f3a015cf33abfea9ff8bcf2525b6e3a7572446ba48f5 |
+| Derm7pt | 395 | 395 | 0b919f7c569336bf21ed4d2c4d9f01ee5f8bede6a2daccff7d365a64489f56ff |
+| Derm7pt_findings | 2765 | 395 | 5b04607b4f8c8d6bf136c3753950b57fb00fc66639d1c4f8ee0cfce551995be7 |
+| Fitzpatrick17k | 3000 | 3000 | 1f1e632e53c7cad75c8af82bc46c70da110e06a708999f6582524b0d735fb8ea |
+| IU-Xray | 607 | 338 | 83289c47469b040dfffe3ce3e4d7fa3a7a728e5fddd3430f7679692770e0855e |
+| MedThinkVQA | 720 | 720 | b95296a95ae98a02ef6d33453753a9bc07b5bb5dc4718a59c5fd400611bc770b |
+| SkinCon | 31008 | 644 | ff76ebe2a86ecb9e4009a0523a2c47367f6b8cc1d4dd92d066e674b426701ccd |
+| SkinCon_seen | 24548 | 644 | ff76ebe2a86ecb9e4009a0523a2c47367f6b8cc1d4dd92d066e674b426701ccd |
+| SkinCon_unseen | 6460 | 644 | ff76ebe2a86ecb9e4009a0523a2c47367f6b8cc1d4dd92d066e674b426701ccd |
+
+### Qwen3.5-9B
+
+| Endpoint | Policy (λ_proc, λ_cf) | Adapter SHA-256 | % and 95% CI |
+| --- | --- | --- | ---: |
+| DDI BAcc | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 64.13 [60.11, 67.98] |
+| DDI BAcc | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 64.37 [60.31, 68.33] |
+| DDI BAcc | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 64.11 [59.88, 68.17] |
+| DDI BAcc | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 65.17 [61.03, 69.30] |
+| DDI Mal. Sens. | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 74.85 [68.06, 81.22] |
+| DDI Mal. Sens. | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 70.18 [63.19, 76.74] |
+| DDI Mal. Sens. | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 68.42 [61.29, 75.29] |
+| DDI Mal. Sens. | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 67.25 [60.22, 74.25] |
+| DDI V–VI BAcc | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 61.01 [52.99, 68.63] |
+| DDI V–VI BAcc | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 57.06 [49.03, 65.00] |
+| DDI V–VI BAcc | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 56.23 [48.20, 64.23] |
+| DDI V–VI BAcc | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 60.83 [52.78, 68.75] |
+| DDI V–VI Mal. Sens. | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 66.67 [52.73, 80.00] |
+| DDI V–VI Mal. Sens. | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 56.25 [41.86, 70.37] |
+| DDI V–VI Mal. Sens. | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 52.08 [37.78, 66.00] |
+| DDI V–VI Mal. Sens. | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 56.25 [41.86, 70.37] |
+| Derm7pt BAcc | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 61.58 [55.24, 67.77] |
+| Derm7pt BAcc | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 57.50 [50.99, 63.82] |
+| Derm7pt BAcc | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 58.90 [52.43, 65.24] |
+| Derm7pt BAcc | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 55.70 [48.80, 63.08] |
+| Derm7pt Melanoma Recall | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 67.33 [58.42, 76.24] |
+| Derm7pt Melanoma Recall | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 62.38 [53.47, 71.29] |
+| Derm7pt Melanoma Recall | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 64.36 [55.45, 73.27] |
+| Derm7pt Melanoma Recall | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 62.38 [52.48, 71.29] |
+| Checklist Neg. Spec. | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 93.90 [92.64, 95.09] |
+| Checklist Neg. Spec. | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 93.37 [92.07, 94.59] |
+| Checklist Neg. Spec. | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 92.93 [91.60, 94.18] |
+| Checklist Neg. Spec. | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 91.00 [89.47, 92.45] |
+| Checklist Pos. F1 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 58.00 [53.43, 62.17] |
+| Checklist Pos. F1 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 56.11 [51.39, 60.44] |
+| Checklist Pos. F1 | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 57.74 [53.16, 61.97] |
+| Checklist Pos. F1 | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 59.97 [55.82, 63.74] |
+| Fitzpatrick17k BAcc | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 78.87 [77.41, 80.32] |
+| Fitzpatrick17k BAcc | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 78.07 [76.58, 79.50] |
+| Fitzpatrick17k BAcc | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 78.07 [76.59, 79.53] |
+| Fitzpatrick17k BAcc | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 77.50 [76.03, 78.97] |
+| Fitzpatrick17k Mal. Sens. | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 74.53 [72.30, 76.72] |
+| Fitzpatrick17k Mal. Sens. | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 71.20 [68.91, 73.46] |
+| Fitzpatrick17k Mal. Sens. | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 70.87 [68.57, 73.19] |
+| Fitzpatrick17k Mal. Sens. | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 68.93 [66.58, 71.28] |
+| IU-Xray Neg. Spec. | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 99.64 [99.09, 100.00] |
+| IU-Xray Neg. Spec. | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 99.64 [99.09, 100.00] |
+| IU-Xray Neg. Spec. | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 99.64 [99.09, 100.00] |
+| IU-Xray Neg. Spec. | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 99.64 [99.09, 100.00] |
+| IU-Xray Pos. F1 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 86.02 [77.08, 93.33] |
+| IU-Xray Pos. F1 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 88.42 [80.00, 95.00] |
+| IU-Xray Pos. F1 | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 87.23 [78.48, 94.22] |
+| IU-Xray Pos. F1 | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 88.42 [80.00, 95.00] |
+| MedThinkVQA Acc | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 43.19 [39.58, 46.81] |
+| MedThinkVQA Acc | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 42.78 [39.17, 46.39] |
+| MedThinkVQA Acc | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 43.61 [40.00, 47.22] |
+| MedThinkVQA Acc | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 43.61 [40.00, 47.22] |
+| SkinCon all Neg. Spec. | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 95.30 [95.06, 95.53] |
+| SkinCon all Neg. Spec. | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 94.44 [94.18, 94.70] |
+| SkinCon all Neg. Spec. | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 94.17 [93.90, 94.44] |
+| SkinCon all Neg. Spec. | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 94.02 [93.75, 94.30] |
+| SkinCon all Pos. F1 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 64.52 [63.15, 65.89] |
+| SkinCon all Pos. F1 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 63.18 [61.87, 64.48] |
+| SkinCon all Pos. F1 | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 62.44 [61.15, 63.73] |
+| SkinCon all Pos. F1 | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 62.33 [61.04, 63.63] |
+| SkinCon seen Neg. Spec. | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 94.50 [94.22, 94.77] |
+| SkinCon seen Neg. Spec. | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 93.70 [93.40, 93.99] |
+| SkinCon seen Neg. Spec. | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 93.41 [93.11, 93.70] |
+| SkinCon seen Neg. Spec. | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 93.26 [92.96, 93.57] |
+| SkinCon seen Pos. F1 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 67.13 [65.74, 68.49] |
+| SkinCon seen Pos. F1 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 65.97 [64.66, 67.29] |
+| SkinCon seen Pos. F1 | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 65.21 [63.91, 66.51] |
+| SkinCon seen Pos. F1 | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 65.13 [63.84, 66.43] |
+| SkinCon unseen Neg. Spec. | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 98.17 [97.79, 98.52] |
+| SkinCon unseen Neg. Spec. | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 97.12 [96.67, 97.57] |
+| SkinCon unseen Neg. Spec. | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 96.91 [96.44, 97.38] |
+| SkinCon unseen Neg. Spec. | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 96.77 [96.28, 97.25] |
+| SkinCon unseen Pos. F1 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 28.57 [22.38, 34.60] |
+| SkinCon unseen Pos. F1 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 30.62 [24.87, 36.04] |
+| SkinCon unseen Pos. F1 | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 30.88 [25.06, 36.28] |
+| SkinCon unseen Pos. F1 | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 31.01 [25.40, 36.29] |
+
+| Endpoint | Contrast | Signed adapters in cell order (SHA-256) | Change in pp and 95% CI |
+| --- | --- | --- | ---: |
+| DDI BAcc | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | +0.24 [-1.75, +2.05] |
+| DDI BAcc | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -0.02 [-2.58, +2.37] |
+| DDI BAcc | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +1.04 [-1.41, +3.38] |
+| DDI BAcc | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -0.26 [-2.15, +1.53] |
+| DDI BAcc | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +0.81 [-0.94, +2.45] |
+| DDI BAcc | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +1.06 [-0.65, +2.75] |
+| DDI Mal. Sens. | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -4.68 [-8.12, -1.76] |
+| DDI Mal. Sens. | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -6.43 [-10.97, -2.31] |
+| DDI Mal. Sens. | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -7.60 [-11.80, -3.91] |
+| DDI Mal. Sens. | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -1.75 [-4.92, +1.16] |
+| DDI Mal. Sens. | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -2.92 [-5.67, -0.61] |
+| DDI Mal. Sens. | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -1.17 [-4.00, +1.69] |
+| DDI V–VI BAcc | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -3.95 [-8.87, +0.34] |
+| DDI V–VI BAcc | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -4.78 [-10.28, +0.28] |
+| DDI V–VI BAcc | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -0.18 [-5.40, +4.52] |
+| DDI V–VI BAcc | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -0.83 [-4.64, +2.47] |
+| DDI V–VI BAcc | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +3.77 [+1.53, +6.33] |
+| DDI V–VI BAcc | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +4.60 [+1.69, +8.23] |
+| DDI V–VI Mal. Sens. | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -10.42 [-19.61, -2.27] |
+| DDI V–VI Mal. Sens. | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -14.58 [-25.00, -5.17] |
+| DDI V–VI Mal. Sens. | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -10.42 [-19.61, -2.27] |
+| DDI V–VI Mal. Sens. | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -4.17 [-10.81, +0.00] |
+| DDI V–VI Mal. Sens. | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +0.00 [+0.00, +0.00] |
+| DDI V–VI Mal. Sens. | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +4.17 [+0.00, +10.81] |
+| Derm7pt BAcc | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -4.08 [-6.94, -1.54] |
+| Derm7pt BAcc | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -2.68 [-5.58, -0.01] |
+| Derm7pt BAcc | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -5.88 [-12.07, -0.07] |
+| Derm7pt BAcc | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +1.40 [-0.51, +3.52] |
+| Derm7pt BAcc | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -1.80 [-7.42, +3.54] |
+| Derm7pt BAcc | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -3.20 [-8.79, +2.14] |
+| Derm7pt Melanoma Recall | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -4.95 [-9.90, -0.99] |
+| Derm7pt Melanoma Recall | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -2.97 [-6.93, +0.00] |
+| Derm7pt Melanoma Recall | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -4.95 [-10.89, +0.00] |
+| Derm7pt Melanoma Recall | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +1.98 [+0.00, +4.95] |
+| Derm7pt Melanoma Recall | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +0.00 [-4.95, +4.95] |
+| Derm7pt Melanoma Recall | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -1.98 [-5.94, +1.98] |
+| Checklist Neg. Spec. | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -0.53 [-1.15, +0.05] |
+| Checklist Neg. Spec. | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -0.97 [-1.63, -0.34] |
+| Checklist Neg. Spec. | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -2.90 [-3.69, -2.18] |
+| Checklist Neg. Spec. | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -0.44 [-0.84, -0.05] |
+| Checklist Neg. Spec. | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -2.37 [-3.07, -1.73] |
+| Checklist Neg. Spec. | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -1.94 [-2.58, -1.35] |
+| Checklist Pos. F1 | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -1.89 [-3.58, -0.30] |
+| Checklist Pos. F1 | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -0.26 [-1.82, +1.30] |
+| Checklist Pos. F1 | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +1.96 [+0.15, +3.86] |
+| Checklist Pos. F1 | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +1.63 [+0.56, +2.84] |
+| Checklist Pos. F1 | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +3.86 [+1.98, +5.83] |
+| Checklist Pos. F1 | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +2.22 [+0.70, +3.89] |
+| Fitzpatrick17k BAcc | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -0.80 [-1.49, -0.14] |
+| Fitzpatrick17k BAcc | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -0.80 [-1.51, -0.10] |
+| Fitzpatrick17k BAcc | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -1.37 [-2.18, -0.55] |
+| Fitzpatrick17k BAcc | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +0.00 [-0.61, +0.61] |
+| Fitzpatrick17k BAcc | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -0.57 [-1.26, +0.14] |
+| Fitzpatrick17k BAcc | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -0.57 [-1.19, +0.03] |
+| Fitzpatrick17k Mal. Sens. | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -3.33 [-4.40, -2.28] |
+| Fitzpatrick17k Mal. Sens. | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -3.67 [-4.83, -2.56] |
+| Fitzpatrick17k Mal. Sens. | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -5.60 [-6.90, -4.32] |
+| Fitzpatrick17k Mal. Sens. | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -0.33 [-1.31, +0.62] |
+| Fitzpatrick17k Mal. Sens. | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -2.27 [-3.42, -1.12] |
+| Fitzpatrick17k Mal. Sens. | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -1.93 [-2.92, -0.96] |
+| IU-Xray Neg. Spec. | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | +0.00 [+0.00, +0.00] |
+| IU-Xray Neg. Spec. | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +0.00 [+0.00, +0.00] |
+| IU-Xray Neg. Spec. | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +0.00 [+0.00, +0.00] |
+| IU-Xray Neg. Spec. | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +0.00 [+0.00, +0.00] |
+| IU-Xray Neg. Spec. | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +0.00 [+0.00, +0.00] |
+| IU-Xray Neg. Spec. | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +0.00 [+0.00, +0.00] |
+| IU-Xray Pos. F1 | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | +2.40 [+0.00, +6.41] |
+| IU-Xray Pos. F1 | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +1.21 [+0.00, +4.17] |
+| IU-Xray Pos. F1 | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +2.40 [+0.00, +6.41] |
+| IU-Xray Pos. F1 | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -1.19 [-4.06, +0.00] |
+| IU-Xray Pos. F1 | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +0.00 [+0.00, +0.00] |
+| IU-Xray Pos. F1 | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +1.19 [+0.00, +4.06] |
+| MedThinkVQA Acc | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -0.42 [-1.11, +0.28] |
+| MedThinkVQA Acc | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +0.42 [-0.42, +1.39] |
+| MedThinkVQA Acc | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +0.42 [-0.42, +1.25] |
+| MedThinkVQA Acc | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +0.83 [+0.00, +1.67] |
+| MedThinkVQA Acc | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +0.83 [+0.00, +1.67] |
+| MedThinkVQA Acc | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +0.00 [-0.83, +0.69] |
+| SkinCon all Neg. Spec. | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -0.86 [-0.97, -0.75] |
+| SkinCon all Neg. Spec. | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -1.13 [-1.25, -1.00] |
+| SkinCon all Neg. Spec. | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -1.27 [-1.41, -1.13] |
+| SkinCon all Neg. Spec. | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -0.27 [-0.35, -0.20] |
+| SkinCon all Neg. Spec. | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -0.41 [-0.50, -0.33] |
+| SkinCon all Neg. Spec. | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -0.14 [-0.22, -0.08] |
+| SkinCon all Pos. F1 | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -1.35 [-1.94, -0.73] |
+| SkinCon all Pos. F1 | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -2.09 [-2.76, -1.41] |
+| SkinCon all Pos. F1 | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -2.19 [-2.91, -1.46] |
+| SkinCon all Pos. F1 | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -0.74 [-1.09, -0.39] |
+| SkinCon all Pos. F1 | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -0.84 [-1.23, -0.44] |
+| SkinCon all Pos. F1 | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -0.10 [-0.44, +0.25] |
+| SkinCon seen Neg. Spec. | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -0.81 [-0.93, -0.69] |
+| SkinCon seen Neg. Spec. | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -1.09 [-1.23, -0.96] |
+| SkinCon seen Neg. Spec. | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -1.24 [-1.39, -1.09] |
+| SkinCon seen Neg. Spec. | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -0.29 [-0.37, -0.20] |
+| SkinCon seen Neg. Spec. | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -0.43 [-0.53, -0.34] |
+| SkinCon seen Neg. Spec. | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -0.15 [-0.23, -0.07] |
+| SkinCon seen Pos. F1 | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -1.16 [-1.72, -0.59] |
+| SkinCon seen Pos. F1 | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -1.92 [-2.55, -1.29] |
+| SkinCon seen Pos. F1 | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -2.00 [-2.68, -1.30] |
+| SkinCon seen Pos. F1 | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -0.76 [-1.11, -0.42] |
+| SkinCon seen Pos. F1 | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -0.84 [-1.23, -0.44] |
+| SkinCon seen Pos. F1 | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -0.08 [-0.43, +0.29] |
+| SkinCon unseen Neg. Spec. | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | -1.05 [-1.31, -0.80] |
+| SkinCon unseen Neg. Spec. | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -1.26 [-1.54, -0.98] |
+| SkinCon unseen Neg. Spec. | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -1.40 [-1.71, -1.10] |
+| SkinCon unseen Neg. Spec. | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | -0.21 [-0.33, -0.08] |
+| SkinCon unseen Neg. Spec. | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -0.35 [-0.51, -0.21] |
+| SkinCon unseen Neg. Spec. | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | -0.14 [-0.27, -0.02] |
+| SkinCon unseen Pos. F1 | 015 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | +2.05 [-1.63, +6.00] |
+| SkinCon unseen Pos. F1 | 025 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +2.30 [-1.73, +6.61] |
+| SkinCon unseen Pos. F1 | 045 minus 000 | −2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +2.44 [-1.70, +6.84] |
+| SkinCon unseen Pos. F1 | 025 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | +0.25 [-1.07, +1.81] |
+| SkinCon unseen Pos. F1 | 045 minus 015 | −56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +0.39 [-1.25, +2.30] |
+| SkinCon unseen Pos. F1 | 045 minus 025 | −2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 +2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | +0.14 [-0.94, +1.49] |
+
+| Additional reference endpoint | Policy | Adapter SHA-256 | % |
+| --- | --- | --- | ---: |
+| DDI BAcc | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 64.85 |
+| DDI Mal. Sens. | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 71.35 |
+| DDI V–VI BAcc | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 59.04 |
+| DDI V–VI Mal. Sens. | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 58.33 |
+| Derm7pt BAcc | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 57.20 |
+| Derm7pt Melanoma Recall | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 60.40 |
+| Checklist Neg. Spec. | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 89.21 |
+| Checklist Pos. F1 | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 61.98 |
+| Fitzpatrick17k BAcc | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 77.67 |
+| Fitzpatrick17k Mal. Sens. | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 70.20 |
+| IU-Xray Neg. Spec. | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 99.64 |
+| IU-Xray Pos. F1 | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 86.02 |
+| MedThinkVQA Acc | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 43.33 |
+| SkinCon all Neg. Spec. | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 94.42 |
+| SkinCon all Pos. F1 | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 62.85 |
+| SkinCon seen Neg. Spec. | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 93.58 |
+| SkinCon seen Pos. F1 | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 65.59 |
+| SkinCon unseen Neg. Spec. | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 97.44 |
+| SkinCon unseen Pos. F1 | Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 28.28 |
+
+| Paired sample | Observations | Clusters | Draw SHA-256 |
+| --- | ---: | ---: | ---: |
+| DDI | 656 | 656 | c52a98462ca4e4d7f9adc4f9fd4b7806f2e168fcbd4373c7c0d08d6959c36e61 |
+| DDI-V-VI | 207 | 207 | dbcbe29d2123701e6e34f3a015cf33abfea9ff8bcf2525b6e3a7572446ba48f5 |
+| Derm7pt | 395 | 395 | 0b919f7c569336bf21ed4d2c4d9f01ee5f8bede6a2daccff7d365a64489f56ff |
+| Derm7pt_findings | 2765 | 395 | 5b04607b4f8c8d6bf136c3753950b57fb00fc66639d1c4f8ee0cfce551995be7 |
+| Fitzpatrick17k | 3000 | 3000 | 1f1e632e53c7cad75c8af82bc46c70da110e06a708999f6582524b0d735fb8ea |
+| IU-Xray | 607 | 338 | 83289c47469b040dfffe3ce3e4d7fa3a7a728e5fddd3430f7679692770e0855e |
+| MedThinkVQA | 720 | 720 | b95296a95ae98a02ef6d33453753a9bc07b5bb5dc4718a59c5fd400611bc770b |
+| SkinCon | 31008 | 644 | ff76ebe2a86ecb9e4009a0523a2c47367f6b8cc1d4dd92d066e674b426701ccd |
+| SkinCon_seen | 24548 | 644 | ff76ebe2a86ecb9e4009a0523a2c47367f6b8cc1d4dd92d066e674b426701ccd |
+| SkinCon_unseen | 6460 | 644 | ff76ebe2a86ecb9e4009a0523a2c47367f6b8cc1d4dd92d066e674b426701ccd |
