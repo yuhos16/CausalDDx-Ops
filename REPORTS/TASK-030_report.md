@@ -553,3 +553,7 @@ The registration covers 395 Derm7pt test lesions, 15 core policies and 41 distin
 ## Seal the held-out paired position scores · 2026-12-26T04:55:16Z
 
 The position workers reconstructed all 5,925 original policy responses on 395 independent lesions. Of these policy–lesion pairs, 5,898 had a visual intervention and 5,898 also had an answer prefix. The two verification passes agreed on all 511 files. Checkpoint guards and immutable file digests cover every model family and device. [Details](TASK-030_details.md).
+
+## Seal both autonomous regeneration protocols · 2026-12-26T05:08:59Z
+
+All 23,592 greedy responses are sealed. Every eligible policy–lesion pair has four responses across two edit arms and two protocols. Both verification passes matched all 105 start records and 105 output files. Each generation was attempted once. The paired lesions and cited and placebo conditions were fixed before inspecting their diagnoses. [Details](TASK-030_details.md).

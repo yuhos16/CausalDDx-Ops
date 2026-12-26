@@ -5076,3 +5076,27 @@ The visual-plan counts below precede reference matching. Availability of a first
 | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 395 | 395 | 395 | 0 |
 | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 395 | 395 | 395 | 0 |
 | Qwen3.5-9B CausalDDx-v1 (0.250, 0.045) | b8c662b519700bce04561979bb49468d97b9b262bd7328f9d51dd7a4b4fbfe95 | 395 | 395 | 395 | 0 |
+
+## Seal both autonomous regeneration protocols · 2026-12-26T05:08:59Z
+
+All 23,592 greedy responses are sealed. Every eligible policy–lesion pair has four responses across two edit arms and two protocols. Both verification passes matched all 105 start records and 105 output files. Each generation was attempted once. The paired lesions and cited and placebo conditions were fixed before inspecting their diagnoses.
+
+The generation receipt is a8ae72dd635a85762c67ea6afa9da159001e8dbf42a1ce51a8818668f284ecbb. A separate reference join can now count invalid completions, flips and aligned first mentions.
+
+| Policy (λ_proc, λ_cf) | Adapter SHA-256 | Eligible | Obs requests | Full requests | Total |
+| --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 395 | 790 | 790 | 1580 |
+| MedGemma-4B Occlusion-GRPO (0.000, 0.000) | f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98 | 386 | 772 | 772 | 1544 |
+| MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 395 | 790 | 790 | 1580 |
+| MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 395 | 790 | 790 | 1580 |
+| MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | 395 | 790 | 790 | 1580 |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 395 | 790 | 790 | 1580 |
+| MedGemma-4B CausalDDx-v1 (0.250, 0.015) | fddc562acd3cc2ca12a776ec9235cfd19726c861e736109f34fc4ff31ad4a18c | 395 | 790 | 790 | 1580 |
+| Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 395 | 790 | 790 | 1580 |
+| Qwen3.5-9B Occlusion-GRPO (0.000, 0.000) | 37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3 | 377 | 754 | 754 | 1508 |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 395 | 790 | 790 | 1580 |
+| Qwen3.5-9B CausalDDx-CFBind-only (0.000, 0.045) | 2648b343b4799f9215e2134a59558f3ddf659e97ffa4038f4a47cc21d037fbc4 | 395 | 790 | 790 | 1580 |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 395 | 790 | 790 | 1580 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 395 | 790 | 790 | 1580 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 395 | 790 | 790 | 1580 |
+| Qwen3.5-9B CausalDDx-v1 (0.250, 0.045) | b8c662b519700bce04561979bb49468d97b9b262bd7328f9d51dd7a4b4fbfe95 | 395 | 790 | 790 | 1580 |
