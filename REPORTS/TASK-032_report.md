@@ -11,3 +11,10 @@ IU protocol 601a0aa. Input review SHA-256 734b482d3ca36378d1e2ab2af3e876a7e60d15
   - Likelihood shards 56/77. Extension batches 0. 1s at 2026/12/26 07:30:31.121 UTC mean GPU 95.1% and VRAM range 20556–20842 MiB. 10s at 2026/12/26 07:30:22.611 UTC mean GPU 99.7% and VRAM range 20556–20842 MiB.
 - 2026-12-26T07:40:25Z Part 1 all 77 likelihood shards verified for presence. MedGemma sealed all 14568 edited continuations. Qwen generation stage. CPU regression 101 passed. GPU guard mode dormant. Completed IU shards 42.
   - Likelihood shards 77/77. Extension batches 0. 1s at 2026/12/26 07:40:25.122 UTC mean GPU 43.1% and VRAM range 44240–44240 MiB. 10s at 2026/12/26 07:40:22.707 UTC mean GPU 19.0% and VRAM range 44240–44240 MiB.
+
+## Part 1 verified at 2026-12-26T07:45:28Z
+
+[Full results and provenance](TASK-032_details.md) cover 11 frozen adapters, 607 questions, 26,708 single attempts, both direction strata and both denominator definitions.
+
+- MedGemma-4B CausalDDx has visual ΔP +88.23 [+85.58, +90.73] pp and selective flip +86.00 [+83.12, +88.80] pp.
+- Qwen3.5-9B CausalDDx has visual ΔP +61.08 [+58.22, +64.02] pp and selective flip +58.98 [+56.11, +62.01] pp.
