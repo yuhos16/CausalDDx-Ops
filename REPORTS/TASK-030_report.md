@@ -307,3 +307,7 @@ All four registered endpoints are shown. The two displayed axes are mean first-m
 ## Seal the pure text inversion measurements · 2026-12-26T03:31:01Z
 
 The three new policies returned 1,185 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-030_details.md).
+
+## Seal the own visual intervention measurements · 2026-12-26T03:35:41Z
+
+The three new policies returned 1,185 entries including ineligible traces. Each eligibility decision reproduces from the first structured diagnosis. Clinical targets remain outside these intervention workers. [Details](TASK-030_details.md).
