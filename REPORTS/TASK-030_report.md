@@ -545,3 +545,7 @@ The matched MedGemma process policy and the two Qwen policies completed 1,800 up
 From 2026-12-26T03:26:03.511Z through 2026-12-26T04:26:03.384Z the seven devices averaged 43.24–58.07% utilization per card. The supervisor, sampler and preemptible guard have PIDs 1390297, 1903 and 3131. Guard mode at the last poll was keepalive. No optimizer step is inferred from telemetry.
 
 One-second telemetry is time weighted. We use the independent ten-second series only inside gaps above three seconds and omit intervals above thirty seconds. Hardware counters include startup, transitions, separate training-input parity checks and any idle numerical checks. They do not measure training throughput.
+
+## Lock the held-out position and autonomous regeneration protocols · 2026-12-26T04:28:14Z
+
+The registration covers 395 Derm7pt test lesions, 15 core policies and 41 distinct decoder–donor combinations. The two fixed text donors are Outcome-GRPO and the ontology version of CausalDDx-GRPO-only within each backbone. Both historical CausalDDx-v1 policies remain identifiable. Direct checklist and explanation counts add five references, including the original MedGemma process policy. [Details](TASK-030_details.md).

@@ -4921,3 +4921,134 @@ All 168 clinical shards passed review. The ledger includes 72 structured, raw an
 | MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | 0 | 0 | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 234f461cbe0ea290a7657796cf8ae7cd1b9c90f8f33ab7347a2051db47679388 |
 | Qwen CausalDDx (0.250, 0.015) | 48240 | 0 | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 001d0df04675f28b849d55966ad223e7d8abfd8111683c66bd2ccd438253a7e1 |
 | Qwen CausalDDx (0.250, 0.025) | 48215 | 0 | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 2c5504280b81c753418a27ebcb402e66dcf7969ce3af5747ac793d5c34a21657 |
+
+## Lock the held-out position and autonomous regeneration protocols · 2026-12-26T04:28:14Z
+
+The registration covers 395 Derm7pt test lesions, 15 core policies and 41 distinct decoder–donor combinations. The two fixed text donors are Outcome-GRPO and the ontology version of CausalDDx-GRPO-only within each backbone. Both historical CausalDDx-v1 policies remain identifiable. Direct checklist and explanation counts add five references, including the original MedGemma process policy.
+
+Only the frozen language-layer adapters vary within a backbone. The two layouts have identical vision and input embedding parameters across policies in their own family. The original responses, operator weights, signed adapters, inputs and generation rules are pinned in 909ac34b6349293f96a145f4a94fa498531055e47c1678417db8faab025c7166. The method receipt 8da4ebc528a537fe11eb4ce4c427c572b36e8f3605fc7ac2cf13b58fdeea02da predates the new evaluations. Revision ec8b1814093bbb38e4715535562c87e40ccdeedf. Inference uses no reference diagnosis. No retraining, model selection or paid calls are authorized.
+
+| Policy (λ_proc, λ_cf) | Adapter SHA-256 or base revision | Run | Panels |
+| --- | --- | --- | --- |
+| MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | mg4_outcome_acl_v2 | C-1, C-2, C-3 |
+| MedGemma-4B Occlusion-GRPO (0.000, 0.000) | f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98 | mg4_occlusion_acl_v2 | C-1, C-2, C-3 |
+| MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | mg4_sonly_ont_v2 | C-1, C-2, C-3 |
+| MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | mg4_grpo_only_p125_u100 | C-1, C-2, C-3 |
+| MedGemma-4B CausalDDx-CFBind-only (0.000, 0.025) | caf92c746606146157fbc6f875e97c98ea34002420e6394215ac057867afdcc4 | mg4_ddx_cfbind_only_g025 | C-1, C-2, C-3 |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | mg4_ddx_anchor_p125_g025 | C-1, C-2, C-3 |
+| MedGemma-4B CausalDDx-v1 (0.250, 0.015) | fddc562acd3cc2ca12a776ec9235cfd19726c861e736109f34fc4ff31ad4a18c | mg4_cfbind_obs_g015_v3 | C-1, C-2, C-3 |
+| Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | q9_outcome_acl_v2 | C-1, C-2, C-3 |
+| Qwen3.5-9B Occlusion-GRPO (0.000, 0.000) | 37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3 | q9_occlusion_acl_v2 | C-1, C-2, C-3 |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | q9_sonly_ont_v2 | C-1, C-2, C-3 |
+| Qwen3.5-9B CausalDDx-CFBind-only (0.000, 0.045) | 2648b343b4799f9215e2134a59558f3ddf659e97ffa4038f4a47cc21d037fbc4 | q9_ddx_cfbind_only_g045 | C-1, C-2, C-3 |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | q9_ddx_anchor_p250_g015 | C-1, C-2, C-3 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | q9_ddx_anchor_p250_g025 | C-1, C-2, C-3 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | q9_ddx_anchor_p250_g045 | C-1, C-2, C-3 |
+| Qwen3.5-9B CausalDDx-v1 (0.250, 0.045) | b8c662b519700bce04561979bb49468d97b9b262bd7328f9d51dd7a4b4fbfe95 | q9_cfbind_g045_v2 | C-1, C-2, C-3 |
+| MedGemma Zero-shot | 290cda5eeccbee130f987c4ad74a59ae6f196408 | mg4_zero | C-3 |
+| Qwen Zero-shot | c202236235762e1c871ad0ccb60c8ee5ba337b9a | q9_zero | C-3 |
+| MedGemma SFT-Only | 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535 | mg4_sft_acl_v2 | C-3 |
+| Qwen SFT-Only | 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd | q9_sft_acl_v1 | C-3 |
+| MedGemma-4B CausalDDx-GRPO-only (original v1, 0.250, 0.000) | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b | mg4_sonly_v1 | C-3 |
+
+### Numerical checks before held-out inference
+
+The synthetic training fixture matched the text and image tensors supplied to each decoder. Switching among three historical adapters on each of six devices exercised the complete greedy generation and stop rules. The final column counts distinct digests for the three-adapter sequence within each backbone. No held-out case was used.
+
+| Policy (λ_proc, λ_cf) | Adapter SHA-256 | Tensor receipt SHA-256 | Distinct output digests |
+| --- | --- | ---: | ---: |
+| MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | e34c02005e1779b577b2a884bb89809f4fa21589184619fd6eaa74a27fc33bea | 2 |
+| Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 9ab471a80e70c0d76e9b46ebf25abd57bac13af4e6cf41d6e10c904664db0193 | 3 |
+
+For each of seven adapters we compared cached and uncached contrasts on two edited views, four synthetic contexts and five continuations. Error units are probability percentage points.
+
+| Policy (λ_proc, λ_cf) | Adapter SHA-256 | Position | Checks | Mean absolute error | Maximum absolute error |
+| --- | --- | --- | ---: | ---: | ---: |
+| MedGemma-4B Occlusion-GRPO (0.000, 0.000) | f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98 | first | 20 | 2.1840014e-11 | 1.0809019e-10 |
+| MedGemma-4B Occlusion-GRPO (0.000, 0.000) | f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98 | final | 20 | 1.3949909e-21 | 2.1437833e-20 |
+| MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | first | 20 | 1.0747802e-15 | 5.373901e-15 |
+| MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | final | 20 | 3.9967941e-36 | 7.6340043e-35 |
+| MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | first | 20 | 1.1754455e-15 | 5.8772277e-15 |
+| MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | final | 20 | 1.8366919e-38 | 3.6699244e-37 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | first | 20 | 1.0478294e-10 | 3.5013272e-10 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | final | 20 | 1.1586597e-07 | 5.3964978e-07 |
+| Qwen3.5-9B Occlusion-GRPO (0.000, 0.000) | 37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3 | first | 20 | 4.2522165e-09 | 1.2579697e-08 |
+| Qwen3.5-9B Occlusion-GRPO (0.000, 0.000) | 37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3 | final | 20 | 4.5572241e-07 | 3.6735118e-06 |
+| Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | first | 20 | 2.2308694e-09 | 8.2273052e-09 |
+| Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | final | 20 | 3.1772759e-07 | 1.0270744e-06 |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | first | 20 | 4.3989821e-09 | 1.3440802e-08 |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | final | 20 | 9.863464e-08 | 9.1207413e-07 |
+
+A separate training-only audit used all 141 historical MedGemma draws and 176 historical Qwen draws. Re-encoding one MedGemma text shifted the token indices while preserving the same decoded diagnosis boundaries. Every diagnosis aligned. We checked the cached and padded implementation against full uncached passes using the identical batch or one pair at a time. Bias is cached minus uncached. For contrast bias we reversed the stored cited-minus-placebo error to use placebo minus cited, consistent with Visual ΔP. Absolute errors and study estimates are unchanged. The two-arm probability comparison counts individual edits. The contrast comparison counts pairs. Mixed-precision numerical variation can affect small effects.
+
+| Policy (λ_proc, λ_cf) | Adapter SHA-256 | Reference and endpoint | Checks | Mean absolute error pp | Bias pp | Maximum absolute error pp |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | full batch final contrast pp | 141 | 5.2923175e-05 | -3.3814373e-06 | 0.0009297727 |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | full batch final probability pp | 282 | 3.9396431e-05 | -1.394918e-05 | 0.00079863187 |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | full batch first contrast pp | 141 | 0.35366764 | 0.26049593 | 6.3222045 |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | full batch first probability pp | 282 | 0.19335143 | -0.1134021 | 6.3222597 |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | single pair final contrast pp | 141 | 9.2234871e-05 | 1.4456683e-05 | 0.0026820119 |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | single pair final probability pp | 282 | 6.9451125e-05 | 2.3375105e-05 | 0.0020979264 |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | single pair first contrast pp | 141 | 0.43219625 | 0.091310175 | 7.465301 |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | single pair first probability pp | 282 | 0.25358465 | -0.077725366 | 7.465301 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | full batch final contrast pp | 176 | 3.2982941e-05 | 6.7041599e-06 | 0.0016806001 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | full batch final probability pp | 352 | 2.0013361e-05 | -1.1178665e-06 | 0.00096543267 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | full batch first contrast pp | 176 | 0.057626961 | 0.026403117 | 2.8525823 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | full batch first probability pp | 352 | 0.033365086 | -0.0042491651 | 2.153483 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | single pair final contrast pp | 176 | 0.00051204981 | -0.00017748526 | 0.0031227062 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | single pair final probability pp | 352 | 0.00032111042 | 9.8835668e-05 | 0.0031465472 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | single pair first contrast pp | 176 | 0.17847123 | -0.061904629 | 3.03284 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | single pair first probability pp | 352 | 0.090267177 | 0.025326228 | 3.0137415 |
+
+### Additional training-only checks
+
+The first fixture came from a Derm7pt finding prompt. It exercised the image and text path, adapter switches and stop rule. The diagnostic parser expects a disease, so a binary finding answer cannot validate it. We saw distinct greedy text digests across devices and added two checks before the held-out protocol was sealed. No clinical sample entered these checks.
+
+#### Same finding prompt across devices
+
+| Policy (λ_proc, λ_cf) | Adapter SHA-256 | Devices | Parsed diagnoses / attempts | Conditions with different token sequences / 4 | Conditions with different parsed results / 4 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma-4B Occlusion-GRPO (0.000, 0.000) | f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98 | 2 | 0 / 8 | 1 | 0 |
+| MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 2 | 0 / 8 | 0 | 0 |
+| MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 2 | 0 / 8 | 0 | 0 |
+| Qwen3.5-9B Occlusion-GRPO (0.000, 0.000) | 37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3 | 4 | 0 / 16 | 1 | 0 |
+| Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 4 | 0 / 16 | 0 | 0 |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 4 | 0 / 16 | 0 | 0 |
+
+#### Same diagnosis prompt across devices
+
+We took the first eligible two-image disease prompt in original training order. Each adapter was run under four combinations of prefix and visual edit. A condition counts as different if any devices disagree. The counts cover repeated measurements of a single input and do not estimate the clinical invalid rate. Both invalid and valid parsed outputs enter the comparison. Greedy decoding uses temperature zero. It does not guarantee bitwise agreement across GPU executions. The registered held-out job uses a fixed assignment and exactly one invocation per condition.
+
+| Policy (λ_proc, λ_cf) | Adapter SHA-256 | Devices | Parsed diagnoses / attempts | Conditions with different token sequences / 4 | Conditions with different parsed results / 4 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma-4B Occlusion-GRPO (0.000, 0.000) | f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98 | 2 | 8 / 8 | 4 | 0 |
+| MedGemma-4B Outcome-GRPO (0.000, 0.000) | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 2 | 8 / 8 | 1 | 0 |
+| MedGemma-4B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 2 | 8 / 8 | 0 | 0 |
+| Qwen3.5-9B Occlusion-GRPO (0.000, 0.000) | 37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3 | 4 | 16 / 16 | 0 | 0 |
+| Qwen3.5-9B Outcome-GRPO (0.000, 0.000) | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | 4 | 16 / 16 | 0 | 0 |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 4 | 16 / 16 | 0 | 0 |
+
+#### First-mention numerical sensitivity
+
+We decomposed the discrepancy on the same 317 training draws. At each comparison we changed one part of the computation, moving from uncached teacher forcing with the answer appended to cached prefill on the original prefix. Switching the cache alone made no measurable change at identical token shapes. Appending the final answer changes sequence length and potentially padding. This change accounted for nearly all observed differences. The signed column is the change in placebo minus cited probability. It is expressed in percentage points. These diagnostics describe these model and hardware combinations only.
+
+| Policy (λ_proc, λ_cf) | Adapter SHA-256 | Source of difference | Draws | Mean absolute error pp | Bias pp | Maximum absolute error pp |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | Caching at fixed prefix | 141 | 0 | 0 | 0 |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | Head batch size | 141 | 2.36194043e-12 | 2.23422541e-12 | 9.17488308e-11 |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | Appended suffix and padding | 141 | 0.35366764 | 0.260495926 | 6.32220447 |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | All differences together | 141 | 0.35366764 | 0.260495926 | 6.32220447 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Caching at fixed prefix | 176 | 0 | 0 | 0 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Head batch size | 176 | 4.38946396e-07 | 3.99614371e-07 | 2.09815306e-05 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | Appended suffix and padding | 176 | 0.0576265218 | 0.0264027178 | 2.85258234 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | All differences together | 176 | 0.0576269607 | 0.0264031174 | 2.85258234 |
+
+#### Decoder check at the maximum request count
+
+After the cross-device check, we exercised each new adapter on two released devices. Each device received 228 requests in one call, matching the largest possible lane of 57 lesions with four edit and prefix conditions each. We repeated the same training input to check response consistency and order. The inputs did not reproduce the full range of lengths in the clinical data. Each condition has 114 repeats. The last two columns compare devices at the same request index. Invalid answers are retained. The exercise used no clinical input or labels and did not change the locked protocol.
+
+| Policy (λ_proc, λ_cf) | Adapter SHA-256 | Parsed / 456 | At 512 tokens / 456 | Variable sequences / 4 | Variable answers / 4 | Different sequences / 228 | Different answers / 228 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 456 | 0 | 2 | 0 | 65 | 0 |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 456 | 0 | 3 | 2 | 44 | 29 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 456 | 0 | 2 | 0 | 35 | 0 |
