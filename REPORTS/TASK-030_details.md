@@ -4909,3 +4909,15 @@ One-second telemetry is time weighted. We use the independent ten-second series 
 | Current node | 6 | 72.588 | 73.049 | 38658.03 | 590.74 | 0 | 73.404 |
 
 Summary SHA-256 ad7fae2a22dc13ba867098b153d8786be2f676ba818a29c92c84bcc68f433837.
+
+## Verify all three training endpoints and the standard clinical and mechanism panels · 2026-12-26T04:25:19Z
+
+The matched MedGemma process policy and the two Qwen policies completed 1,800 updates and 460,800 training draws. The matched MedGemma control used zero paired edits. The two Qwen schedules used 96,455 paired edits, excluding Derm1M. All three terminal checkpoints passed device-independent checks of the saved master weights, adapters, four optimizer shards and four random states.
+
+All 168 clinical shards passed review. The ledger includes 72 structured, raw and sensitivity rows. The four-policy analyses share 10,000 paired cluster draws within each panel and contain 152 policy intervals and 247 contrast intervals. The standard signature analysis covers 17 policies and 816 files. The separate fixed-text and autonomous evaluations require both new prediction seals before any label join. No result selects a policy, a checkpoint or a dose.
+
+| Policy (λ_proc, λ_cf) | Paired edits | Derm1M | Adapter SHA-256 | Snapshot SHA-256 |
+| --- | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | 0 | 0 | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 234f461cbe0ea290a7657796cf8ae7cd1b9c90f8f33ab7347a2051db47679388 |
+| Qwen CausalDDx (0.250, 0.015) | 48240 | 0 | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 001d0df04675f28b849d55966ad223e7d8abfd8111683c66bd2ccd438253a7e1 |
+| Qwen CausalDDx (0.250, 0.025) | 48215 | 0 | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 2c5504280b81c753418a27ebcb402e66dcf7969ce3af5747ac793d5c34a21657 |

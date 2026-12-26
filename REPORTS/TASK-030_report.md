@@ -535,3 +535,7 @@ The deterministic replay matched the statistical file byte for byte. A separate 
 ## Audit GPU utilization across the recorded windows · 2026-12-26T04:24:49Z
 
 From 2026-12-25T17:40:32.306Z through 2026-12-26T04:24:50.339Z the seven devices averaged 40.90–78.46% utilization per card. The supervisor, sampler and preemptible guard have PIDs 1220454, 1903 and 3131. Guard mode at the last poll was keepalive. No optimizer step is inferred from telemetry. [Details](TASK-030_details.md).
+
+## Verify all three training endpoints and the standard clinical and mechanism panels · 2026-12-26T04:25:19Z
+
+The matched MedGemma process policy and the two Qwen policies completed 1,800 updates and 460,800 training draws. The matched MedGemma control used zero paired edits. The two Qwen schedules used 96,455 paired edits, excluding Derm1M. All three terminal checkpoints passed device-independent checks of the saved master weights, adapters, four optimizer shards and four random states. [Details](TASK-030_details.md).
