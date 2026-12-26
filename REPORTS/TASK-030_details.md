@@ -1962,3 +1962,24 @@ Release dfdaacdd19b53fc59d9dced512bc31db5565a539. ACL tests 2,216. Protocol 1ffd
 ## Seal both Qwen training replay arms · 2026-12-26T03:25:10Z
 
 All 12 guarded jobs returned complete records for the fixed 176 draws per new arm. The same 144 absent and 32 present assignments occur in each. We checked all draw identifiers, token lengths, source signatures and model bindings before computing contrasts. Receipt 23948a16042c934ebfaee3c8269ea3e729ae4d2662bb7379fef3f19a5c3f1b28.
+
+## Bind nine policies to the first structured diagnosis responses · 2026-12-26T03:25:48Z
+
+All policies share identical questions within each family. The frozen extraction covers 3,555 case traces. Each reference mapping agrees with the historical assignment.
+
+| Run | Adapter SHA-256 | Responses SHA-256 | Inputs SHA-256 |
+| --- | --- | --- | --- |
+| mg4_ddx_anchor_p125_g025 | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | eaab8a983fa21ac4eb7aafbf8ab7b4914788cc24f91bb1ce9a55f111ba975a05 | efab748d5fb7eaf907afb35667adfd1cf7fa5145ef42991214e611d13e9d6611 |
+| mg4_grpo_only_p125_u100 | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | a1b4ebd7b5d4a7b493b2e74b9f1715837c23c13f32b686455c5d5e6e4d9a2ae7 | efab748d5fb7eaf907afb35667adfd1cf7fa5145ef42991214e611d13e9d6611 |
+| mg4_outcome_acl_v2 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 | 50cedd319f1f58f3ce9386e9f275b083346d0e12a6334ca4b72feaeb73451d25 | efab748d5fb7eaf907afb35667adfd1cf7fa5145ef42991214e611d13e9d6611 |
+| mg4_sonly_ont_v2 | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 | 276bdda40c2d3b6649dd8dde433504f5f73213eb4974a4efd2c8130a0587dc3a | efab748d5fb7eaf907afb35667adfd1cf7fa5145ef42991214e611d13e9d6611 |
+| q9_ddx_anchor_p250_g015 | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 5829e7f56ebf25d5b45828d4632f139c8bcedfb6cf69e9c25fa1673140449e64 | cbfcf83e00dd4c4c2ff8288b651b761f694507a4a8f73b6958b485356852a21d |
+| q9_ddx_anchor_p250_g025 | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | edfdec0eb6a5f951e5ab254ae9a631f768132afb68d53604b7f99643936bd4b8 | cbfcf83e00dd4c4c2ff8288b651b761f694507a4a8f73b6958b485356852a21d |
+| q9_ddx_anchor_p250_g045 | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 0b8df9e1836637c26f15326ec9287aaa57a0a83fe610e87ffa8fbb51ce5260d6 | cbfcf83e00dd4c4c2ff8288b651b761f694507a4a8f73b6958b485356852a21d |
+| q9_outcome_acl_v2 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e | bd93e07dc2adc2a5530324f03d6b748707a4152ae7de52713752a8410556a017 | cbfcf83e00dd4c4c2ff8288b651b761f694507a4a8f73b6958b485356852a21d |
+| q9_sonly_ont_v2 | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 3b9cb6001c352cc402c3e2532decc00f86d4ea143d82de7738ab4187e182613a | cbfcf83e00dd4c4c2ff8288b651b761f694507a4a8f73b6958b485356852a21d |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| assignments.json | 5abb5733b7e1f64c7a86b2ac7ed19ff13f1fb0e64f11045ec19342c806fd0b75 |
+| design.json | f18b912d4da3b99378129e1c5e0364c4d4e9b60b8a4a50e31c304905fd33df03 |

@@ -279,3 +279,7 @@ Compare the matched process policy and the two fixed Qwen doses with Outcome-GRP
 ## Seal both Qwen training replay arms · 2026-12-26T03:25:10Z
 
 All 12 guarded jobs returned complete records for the fixed 176 draws per new arm. The same 144 absent and 32 present assignments occur in each. We checked all draw identifiers, token lengths, source signatures and model bindings before computing contrasts. Receipt 23948a16042c934ebfaee3c8269ea3e729ae4d2662bb7379fef3f19a5c3f1b28. [Details](TASK-030_details.md).
+
+## Bind nine policies to the first structured diagnosis responses · 2026-12-26T03:25:48Z
+
+All policies share identical questions within each family. The frozen extraction covers 3,555 case traces. Each reference mapping agrees with the historical assignment. [Details](TASK-030_details.md).
