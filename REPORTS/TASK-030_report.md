@@ -515,3 +515,7 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) · 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | correct_text | Absent | 218 | 63.30 [57.34, 68.81] |
 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) · 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | correct_text | Present | 82 | 12.20 [6.10, 18.29] |
 | Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) · 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | correct_text | Unassigned | 0 | — |
+
+## Bind the in-domain adapters and fourteen sealed reference policies · 2026-12-26T03:59:21Z
+
+The three new adapters add 16,116 leading questions and 12,153 intact risk records. Fourteen prior policies contribute 672 files containing 131,922 responses. Each reused file and its original metadata must match the archived seal byte for byte. Both inference suites use the same original questions, option strings, protected input order and visual editors. Only new adapters can enter the inference pool. [Details](TASK-030_details.md).
