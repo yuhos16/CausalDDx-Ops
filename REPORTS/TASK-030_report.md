@@ -275,3 +275,7 @@ These estimates compare the same prompts on the same clinical cases. The effect 
 ## Lock the reciprocal visual comparisons, text interventions and claim counts · 2026-12-26T03:24:37Z
 
 Compare the matched process policy and the two fixed Qwen doses with Outcome-GRPO, CausalDDx-GRPO-only and the corresponding TASK-027 CausalDDx policy within each backbone. Every contrast uses 395 original structured diagnosis responses for each policy. Keep an invalid first diagnosis as invalid. The three reference measurements per backbone retain their original file hashes. We retain the same 395 cases for both backbones. There is no model selection. [Details](TASK-030_details.md).
+
+## Seal both Qwen training replay arms · 2026-12-26T03:25:10Z
+
+All 12 guarded jobs returned complete records for the fixed 176 draws per new arm. The same 144 absent and 32 present assignments occur in each. We checked all draw identifiers, token lengths, source signatures and model bindings before computing contrasts. Receipt 23948a16042c934ebfaee3c8269ea3e729ae4d2662bb7379fef3f19a5c3f1b28. [Details](TASK-030_details.md).
