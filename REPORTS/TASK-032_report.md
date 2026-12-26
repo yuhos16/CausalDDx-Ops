@@ -18,3 +18,6 @@ IU protocol 601a0aa. Input review SHA-256 734b482d3ca36378d1e2ab2af3e876a7e60d15
 
 - MedGemma-4B CausalDDx has visual ΔP +88.23 [+85.58, +90.73] pp and selective flip +86.00 [+83.12, +88.80] pp.
 - Qwen3.5-9B CausalDDx has visual ΔP +61.08 [+58.22, +64.02] pp and selective flip +58.98 [+56.11, +62.01] pp.
+- 2026-12-26T07:50:18Z Part 1 IU results sealed. Part 2 structured clinical and adversarial leading prompts on three panels. GPU guard mode dormant. Completed IU shards 77.
+  - Likelihood shards 77/77. Extension batches 188. 1s at 2026/12/26 07:50:18.616 UTC mean GPU 70.4% and VRAM range 44262–47522 MiB. 10s at 2026/12/26 07:50:12.805 UTC mean GPU 83.7% and VRAM range 44262–47522 MiB.
+  - Extension first answers by v3 policy key MS 3312/5024, MZ 5024/5024. Includes blinded leading prompts for both radiology panels.
