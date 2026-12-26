@@ -575,3 +575,9 @@ The specialty append commits three step-600 adapters and preserves all 17 archiv
 ## Queue the CPU paper export after the specialty check · 2026-12-26T05:16:41Z
 
 The controller requested a combined paper and dashboard milestone after both studies close. The presentation will show λ_cf 0.025 on both backbones and all four registered Qwen doses. This reporting choice followed the earlier benchmark readout. It does not establish prospective validation of a selected dose. We retain the frozen inputs, every clinical endpoint and the existing training registry. The current specialty check continues without any new training or paid requests.
+
+## Verify the detached evaluation supervisor and seven device streams · 2026-12-26T05:43:45Z
+
+From 2026-12-26T04:43:47.651Z through 2026-12-26T05:43:47.421Z the seven devices averaged 62.49–63.88% utilization per card. The supervisor, sampler and preemptible guard have PIDs 1405888, 1903 and 3131. Guard mode at the last poll was dormant. No optimizer step is inferred from telemetry.
+
+One-second telemetry is time weighted. We use the independent ten-second series only inside gaps above three seconds and omit intervals above thirty seconds. Hardware counters include startup, transitions, separate training-input parity checks and any idle numerical checks. They do not measure training throughput.
