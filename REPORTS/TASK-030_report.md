@@ -567,3 +567,7 @@ All 395 independent Derm7pt lesions were reviewed for each of 15 policies. The h
 From 2026-12-26T04:15:33.778Z through 2026-12-26T05:15:32.659Z the seven devices averaged 53.98–56.64% utilization per card. The supervisor, sampler and preemptible guard have PIDs 1405888, 1903 and 3131. Guard mode at the last poll was keepalive. No optimizer step is inferred from telemetry.
 
 One-second telemetry is time weighted. We use the independent ten-second series only inside gaps above three seconds and omit intervals above thirty seconds. Hardware counters include startup, transitions, separate training-input parity checks and any idle numerical checks. They do not measure training throughput.
+
+## Lock the specialty append against the original cohorts and controls · 2026-12-26T05:16:28Z
+
+The specialty append commits three step-600 adapters and preserves all 17 archived policies, including 12 controls. All 20 policies share the original questions and image groups. The expanded comparison includes 29 new paired contrasts and preserves all 17 historical contrasts. No result will select a policy. [Details](TASK-030_details.md).

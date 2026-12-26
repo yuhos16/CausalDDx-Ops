@@ -7513,3 +7513,32 @@ The initial report check stopped after both independent statistical checks succe
 For MedGemma the shared counts are 225 with own text and 228 with each fixed source. For Qwen the corresponding counts are 240 and 250. We checked all 135 source, policy and polarity combinations from the frozen response and score files. Case digests, stratum sizes and all 945 means matched, with a maximum absolute discrepancy of 1.56e-13. Both passes reproduced the same record. The revised table check rejected all 16 simulated changes to paired fields. The original registry, draws, estimates and both independent numerical comparisons are untouched. There was no repeated generation.
 
 Original renderer f75ea793cdcd28e2db1b763a460c9902713a6d9e446985006468e1b9c610608d. Revised renderer 7038a012e649808d315e370c439f57e9f02e9dfa26fbd190f549e52bee32c6e2. Initial supervisor record f91151ba37dea918d6b6605e0df155b58bd3327ec895dc7e085023bc227114b9. Membership receipt c99293e15e44c25daae9c988e514ef8fe4a001b49fe42432af52511e661a2f30.
+
+## Lock the specialty append against the original cohorts and controls · 2026-12-26T05:16:28Z
+
+The specialty append commits three step-600 adapters and preserves all 17 archived policies, including 12 controls. All 20 policies share the original questions and image groups. The expanded comparison includes 29 new paired contrasts and preserves all 17 historical contrasts. No result will select a policy.
+
+The original input manifest is 1fcfca4665442964220c8097a6c9cad153d71548cc0aa3dc33d2d4cacfbd83b8. The original source replay verified both archived protocols. The new protocol is dc8cdfc955d810f2dea301f771455bed1d10ec1c00f98658ca53169ad15fd2ac. Source revision c1c1499cc1bfa412415a7dc2e03f65f56df7a968. A separate RAM rehearsal checked 2,184 disposable batches and the two tokenizers. Two implementations agreed on 14,322 synthetic statistics under 10,000 paired draws. Those exercises produced no benchmark scores.
+
+| Backbone | Policy (λ_proc, λ_cf) | Run | Adapter SHA-256 or base revision |
+| --- | --- | --- | --- |
+| Qwen3.5-9B | Zero-shot | q9_zero | c202236235762e1c871ad0ccb60c8ee5ba337b9a |
+| Qwen3.5-9B | SFT-Only | q9_sft_acl_v1 | 58967920ce1abdfafe8318447d5cc015dbdf78bcc113fad0d0e53f4f0b4d29dd |
+| Qwen3.5-9B | Outcome-GRPO (0.000, 0.000) | q9_outcome_acl_v2 | 22178115a45de5630c55d186e4e6651e8d546cb770c9a915f4ab31f0c2f38e8e |
+| Qwen3.5-9B | Occlusion-GRPO (0.000, 0.000) | q9_occlusion_acl_v2 | 37c1d5fe7466299608943ecc78ca2c37d5e9aaa5302952d8f2ae5a8de54704d3 |
+| Qwen3.5-9B | CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | q9_sonly_ont_v2 | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 |
+| Qwen3.5-9B | CausalDDx (0.250, 0.045) | q9_ddx_anchor_p250_g045 | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 |
+| MedGemma-4B | Zero-shot | mg4_zero | 290cda5eeccbee130f987c4ad74a59ae6f196408 |
+| MedGemma-4B | SFT-Only | mg4_sft_acl_v2 | 4a82e00de8f9aef2c36d81f26586ed90a1b30e5342db81f85dba599c30389535 |
+| MedGemma-4B | Outcome-GRPO (0.000, 0.000) | mg4_outcome_acl_v2 | 567c4e6d165b6afc208868d967a5811e9a354f951f735807ac3980cce565d1e2 |
+| MedGemma-4B | Occlusion-GRPO (0.000, 0.000) | mg4_occlusion_acl_v2 | f5553db2e0dab13bcdd82d9350b9146d39955ce2c9a836e508809e4538b17d98 |
+| MedGemma-4B | CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | mg4_sonly_ont_v2 | 0ba0c9b09c4dc53704d714cdb8a65cd164e1da1fbe08ecc93b2da1c62c05ed50 |
+| MedGemma-4B | CausalDDx (0.125, 0.025) | mg4_ddx_anchor_p125_g025 | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde |
+| HuatuoGPT-Vision-7B | External reference | huatuo_external | 451ac32400e36cfd07b41b62cbe63e6894895b38 |
+| Lingshu-7B | External reference | lingshu_external | e7bf49cb87fd3f280f307ad8284ebf9570c841fbb0d25ec0ad4b7d88824c0b56 |
+| Qwen3.5-9B | CausalDDx-v1 (0.250, 0.045) | q9_cfbind_g045_v2 | b8c662b519700bce04561979bb49468d97b9b262bd7328f9d51dd7a4b4fbfe95 |
+| MedGemma-4B | CausalDDx-v1 (0.250, 0.015) | mg4_cfbind_obs_g015_v3 | fddc562acd3cc2ca12a776ec9235cfd19726c861e736109f34fc4ff31ad4a18c |
+| MedGemma-4B | CausalDDx-GRPO-only (original v1, 0.250, 0.000) | mg4_sonly_v1 | 19a8735078a29d321f1b900960ac911ff6a9c4a77373179c2c73cbc34659cd0b |
+| Qwen3.5-9B | CausalDDx (0.250, 0.015) | q9_ddx_anchor_p250_g015 | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b |
+| Qwen3.5-9B | CausalDDx (0.250, 0.025) | q9_ddx_anchor_p250_g025 | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 |
+| MedGemma-4B | CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | mg4_grpo_only_p125_u100 | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d |
