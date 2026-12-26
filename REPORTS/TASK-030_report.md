@@ -256,3 +256,7 @@ Across the first 600 optimizer updates of q9_ddx_anchor_p250_g025, 11,792 eligib
 ## Pin the Qwen training replay at binding weight 0.025 · 2026-12-26T02:58:04Z
 
 We bound Qwen CausalDDx (0.250, 0.025) to its registered step-600 adapter 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1. The independent read of its weights, training source, model version, state, editor and fixed intervention settings agreed. Input registration e2ae34234ff22f0a9f32a0a540d5ad579cb4c925a721175989ffcfae2a22a646. [Details](TASK-030_details.md).
+
+## Verify matched settings and quantify training variation before binding · 2026-12-26T02:58:13Z
+
+The process-control comparison holds the training settings and ordered inputs fixed. Sampled training trajectories can differ before any binding update. We compared post-update training records directly to document this source of variation. The checks were added after observing a difference in generated lengths. They use no clinical predictions or labels and make no model selection. [Details](TASK-030_details.md).

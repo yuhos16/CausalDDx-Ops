@@ -1581,3 +1581,34 @@ The pre-binding updates contain no pairs. The two CPU passes verified rank diges
 ## Pin the Qwen training replay at binding weight 0.025 · 2026-12-26T02:58:04Z
 
 We bound Qwen CausalDDx (0.250, 0.025) to its registered step-600 adapter 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1. The independent read of its weights, training source, model version, state, editor and fixed intervention settings agreed. Input registration e2ae34234ff22f0a9f32a0a540d5ad579cb4c925a721175989ffcfae2a22a646.
+
+## Verify matched settings and quantify training variation before binding · 2026-12-26T02:58:13Z
+
+The process-control comparison holds the training settings and ordered inputs fixed. Sampled training trajectories can differ before any binding update. We compared post-update training records directly to document this source of variation. The checks were added after observing a difference in generated lengths. They use no clinical predictions or labels and make no model selection.
+
+The 19,200 prompts per policy appeared in the same order throughout training. We verified the seed formula in the archived rollout code. During updates 1–150 for MedGemma and 1–200 for Qwen, both sides of each comparison had zero paired edits. We matched records by step, rank, ordered prompt and draw index. The first table identifies both the final and warmup adapters. Its token count and correct response count refer only to update 1.
+
+| Policy (λ_proc, λ_cf) | Final adapter SHA-256 | Warmup end | Warmup adapter SHA-256 | Generated tokens | Correct / 256 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 150 | 84fa08bb4027987bf9e2c953d2accd98f9de2daa10cc5f965134dfd1758e121b | 15168 | 221 |
+| MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | 150 | e49168f6a195f3792cc202cc75ba7043bf4361fd4113baf5147564581702a2b3 | 15170 | 221 |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 200 | 09bda6371f6505a820b7f6a59b1f5dd03c5b8974ff40ea0aa8cf1df55052f8b7 | 14963 | 232 |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 200 | f4aa74f1b70c5176f6442df1de167030f45d4ae0ec89620353a6a4bb75ed45cc | 15002 | 232 |
+| Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 200 | def8fd02ee796e8eda9e8dcdedc2129e71d302c4eed98d635cb5bc81e75f3b14 | 14963 | 232 |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | 200 | 9efe2ca94c3d57da40c5e0663b05349adf6aa88fb5f8be4a093eb24b1e3d2bfb | 14979 | 230 |
+
+Among the current-format policies on each backbone, 68 of the 70 logged configuration fields were identical. Only the run identifier and planned binding weight differed. The archived Qwen zero-dose ontology control uses the earlier support-only format. It shares 49 configuration fields with each active dose. Its remaining nine common fields encode the identifier, training mode, reader recipe identifier, editor settings, flip diagnostic, contrastive flag, binding dose and binding microbatch size. The later records have 12 additional fields. The underlying support-reader recipes agree on every entry except the mode and editor. The zero-dose run had no binding editor.
+
+Each count gives agreement at corresponding training draw positions. Correctness is a binary indicator, so two incorrect predictions also agree on this measure. Signed observations compare the ordered concept and polarity lists, including empty lists. Full receipt includes the saved scores and training credits. The receipts do not contain prose, so equality cannot establish identical text. These descriptive percentages have no independent-sample interpretation and do not identify the cause of divergence.
+
+| First policy (λ_proc, λ_cf) | Final adapter SHA-256 | Second policy (λ_proc, λ_cf) | Final adapter SHA-256 | Draws | Correctness | Gate | Signed observations | Full receipt |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| MedGemma CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d | MedGemma CausalDDx (0.125, 0.025) | 088ecac5e6057728e6f10fde6e3ce44dace0d6bd390e52650f57185e949a0cde | 38400 | 37,931 (98.78%) | 37,889 (98.67%) | 36,419 (94.84%) | 33,783 (87.98%) |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | 51200 | 50,680 (98.98%) | 50,902 (99.42%) | 48,310 (94.36%) | 44,897 (87.69%) |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 51200 | 50,618 (98.86%) | 50,866 (99.35%) | 48,342 (94.42%) | 44,564 (87.04%) |
+| Qwen3.5-9B CausalDDx-GRPO-only (ontology v2, 0.250, 0.000, u=0.25) | 2456f4d5911ac483e3246cc64f4fc31b750d69f9f7c98f48bbbb59bb1fdc7fe4 | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 51200 | 50,684 (98.99%) | 50,918 (99.45%) | 48,332 (94.40%) | 44,881 (87.66%) |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | 51200 | 50,712 (99.05%) | 50,900 (99.41%) | 48,742 (95.20%) | 44,872 (87.64%) |
+| Qwen CausalDDx (0.250, 0.015) | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 51200 | 50,724 (99.07%) | 50,916 (99.45%) | 48,845 (95.40%) | 45,412 (88.70%) |
+| Qwen CausalDDx (0.250, 0.025) | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 | Qwen CausalDDx (0.250, 0.045) | 2e365176672ed4f71c9b3fdec65590d1ebd904358d8f6547f36fc0d6136da7a7 | 51200 | 50,722 (99.07%) | 50,890 (99.39%) | 48,954 (95.61%) | 45,524 (88.91%) |
+
+Ordered stream 610727f0562c592cd33a7d5894beb4aff0904371b7d62907f2e68b6b60bc94f5. Training-only audit 765bfb4a14dfe77ab0986576b67217c433bee3f281c4227086af4bdb861d457d. Source revision c73a831b6d413f2a89acc4e56c5876a43bec7bd2 on analysis/task030-matched-warmup. Two complete reads of the saved evidence agreed.
