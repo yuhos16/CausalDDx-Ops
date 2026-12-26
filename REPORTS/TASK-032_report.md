@@ -76,3 +76,14 @@ Both 800-step editors passed all four [checkpoint audits](../METRICS/TASK-032_ed
   - q9 FiLM through update 800 verified independently. All seven optimizer partitions agree with the exported weights, the frozen wrapper contributes zero and the RNG checks passed. Receipt SHA-256 c77af4e116df0c8dc8e8fac34b07b6b7fde06c763edb7718d51a37c505d395a3.
   - mg4_film_rfmid_32 step 800/800, saved at 800, operator.safetensors SHA-256 d94611a22d19fbd7839925213998f25617d16f0a022cec2d4bb5031e7e4d6148.
   - q9_film_rfmid_32 step 800/800, saved at 800, operator.safetensors SHA-256 deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696.
+- 2026-12-26T09:25:20Z Part 3 frozen retinal editors. RFMiD measure. GPU guard mode dormant.
+  - 1 s telemetry through 2026/12/26 09:25:19.981 UTC, last 300 samples per GPU. Mean utilization 86.5%, memory activity 50.9%, allocated 9494–9608 MiB. Per-device utilization (%) 86.5, 85.4, 87.4, 84.8, 87.0, 87.5, 86.9.
+  - 10 s telemetry through 2026/12/26 09:25:14.287 UTC, last 30 samples per GPU. Mean utilization 87.5%, memory activity 51.5%, allocated 9494–9608 MiB. Per-device utilization (%) 86.7, 94.2, 81.4, 82.8, 92.2, 83.1, 92.3.
+  - Overlap check SHA-256 e16617f635cf516fd6aca2e35b0bb180ce1412cfb3f6589713d6755508f3801d. Fit 415, development 73, quarantine 1432, residual train/test matches 0.
+  - mg4 FiLM through update 800 verified independently. All seven optimizer partitions agree with the exported weights, the frozen wrapper contributes zero and the RNG checks passed. Receipt SHA-256 8d29eae78941b6f2828905c05c8389396433c959910230f25c5c2dd911532ed1.
+  - q9 FiLM through update 800 verified independently. All seven optimizer partitions agree with the exported weights, the frozen wrapper contributes zero and the RNG checks passed. Receipt SHA-256 c77af4e116df0c8dc8e8fac34b07b6b7fde06c763edb7718d51a37c505d395a3.
+  - mg4 retinal intervention inputs 161/161 blocks, policy likelihoods 185/644 blocks.
+  - mg4 all 9,600 intact, control and signed intervention inputs checked. Receipt SHA-256 db2e285717a277f1b2f78523a53ed16766780261db4204d923b1eaf721c38c12.
+  - q9 retinal intervention inputs 161/161 blocks, policy likelihoods 0/644 blocks.
+  - mg4_film_rfmid_32 step 800/800, saved at 800, operator.safetensors SHA-256 d94611a22d19fbd7839925213998f25617d16f0a022cec2d4bb5031e7e4d6148.
+  - q9_film_rfmid_32 step 800/800, saved at 800, operator.safetensors SHA-256 deafd4618ab61090f0750e7e57b0c3618ff5d74e3f5d217a82767748a21ad696.
