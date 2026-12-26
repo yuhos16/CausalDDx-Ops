@@ -2029,3 +2029,19 @@ Utilization and memory means are time weighted. A second 10-second sampler fills
 | q9_ddx_anchor_p250_g025 | 6 | Policy 3 | 87.369 | 87.891 | 91.75 | 91.8193 | 1.278 | 0 |
 
 Summary 5e3726d109030286761cf991cc76e7659962f28b15569c03c59283ad52a1b24f. Source-window digests for the one-second and ten-second logs are 0dd3b33970b29cb07a3316c19a2cd36b13c819fb33065eec4a36738ea5e7e672 and bd17aae7dec591ac55b87115cd36d84814b36b205a78793afa3ea596485fd365. A second guarded computation independently reread both streams and matched the summary byte for byte.
+
+## Audit seven GPU timelines through clinical inference · 2026-12-26T03:26:39Z
+
+Across seven GPUs from 2026-12-25T17:40:32.000Z through the end of clinical inference at 2026-12-26T03:22:31.262Z, the wall-time weighted utilization was 66.72%. The three completed training windows averaged 70.31%. The overall figure includes keepalive periods and time outside the identified jobs.
+
+| Window | Wall hours | Mean utilization % | Observed % | Zero readings by time % | Utilization integral in GPU-hours |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Training | 8.3133 | 70.312 | 100.000 | 23.844 | 40.9165 |
+| Clinical | 1.2978 | 47.497 | 100.000 | 43.494 | 4.3149 |
+| Keepalive | 0.0220 | 44.953 | 100.000 | 29.129 | 0.0691 |
+| Other | 0.0667 | 0.585 | 100.000 | 98.983 | 0.0027 |
+| All | 9.6998 | 66.722 | 100.000 | 27.002 | 45.3031 |
+
+Each guarded window includes initialization and shutdown. Overlapping auxiliary work contributes to measured utilization within that window. Guard times do not isolate kernels by process. Keepalive uses recorded worker launch and release times, including startup. Other covers transitions and computation outside these windows. The utilization integral sums the observed fractions across devices and time. It does not measure useful FLOPs. A zero reading refers to that sampling interval.
+
+The one-second GPU series is supplemented from the ten-second series only for gaps above three seconds. Gaps over 30 seconds after merging contribute no measured time. The source files retain 0 out-of-range readings, excluded before aggregation. The second pass matched the complete receipt. SHA-256 f403cca46d554980a11b73db51ca523075617b764f416f5105db55dd685c68e3. Raw one-second input 8a9a4742558f1fc5ec2a994a9aec77c19cf36cde41de799d4348ddd728b754e4. Raw ten-second input e7799ebda06ef58b3da9577f76cb543d965143a16237d544198b3ba266083782. Keepalive log 4cc7f7b1c280d467332379c274b1b57d56e96593b4c30dc18b4b733bf3c385f7.
