@@ -519,3 +519,7 @@ Text inversion reverses all closed claims. The strata use the original sign of t
 ## Bind the in-domain adapters and fourteen sealed reference policies · 2026-12-26T03:59:21Z
 
 The three new adapters add 16,116 leading questions and 12,153 intact risk records. Fourteen prior policies contribute 672 files containing 131,922 responses. Each reused file and its original metadata must match the archived seal byte for byte. Both inference suites use the same original questions, option strings, protected input order and visual editors. Only new adapters can enter the inference pool. [Details](TASK-030_details.md).
+
+## Seal both signature suites before reference joins · 2026-12-26T04:21:52Z
+
+All 816 logical files and their metadata passed independent source and prompt reconstruction. The 144 new files and 672 sealed references contain 91,324 first responses and 68,867 risk records. The worker measured 3,876 candidate intervention pairs before any correctness filter. 0 edited tensors equaled their originals. Counts after clinical eligibility may be much smaller. [Details](TASK-030_details.md).
