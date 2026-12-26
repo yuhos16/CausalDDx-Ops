@@ -581,3 +581,7 @@ The controller requested a combined paper and dashboard milestone after both stu
 From 2026-12-26T04:43:47.651Z through 2026-12-26T05:43:47.421Z the seven devices averaged 62.49–63.88% utilization per card. The supervisor, sampler and preemptible guard have PIDs 1405888, 1903 and 3131. Guard mode at the last poll was dormant. No optimizer step is inferred from telemetry.
 
 One-second telemetry is time weighted. We use the independent ten-second series only inside gaps above three seconds and omit intervals above thirty seconds. Hardware counters include startup, transitions, separate training-input parity checks and any idle numerical checks. They do not measure training throughput.
+
+## Seal all additional specialty answers · 2026-12-26T05:54:28Z
+
+All 129,837 first answers passed the prompt, image span, adapter, question order and batch integrity checks. The seven ranks finished both model families and produced 1,113 immutable batches. Both checks returned cb6c67085f21337eea0edb72566d81e5be49bb6fe472ce72e59ab942c9987fdd. Risk estimation will reuse these structured observation prefixes. The reference join remains closed. [Details](TASK-030_details.md).

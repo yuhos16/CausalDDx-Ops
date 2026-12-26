@@ -7542,3 +7542,7 @@ The original input manifest is 1fcfca4665442964220c8097a6c9cad153d71548cc0aa3dc3
 | Qwen3.5-9B | CausalDDx (0.250, 0.015) | q9_ddx_anchor_p250_g015 | 56b367b16d92d10b8fe8c65c0739198c73488a3d3b24cc4f59d69e1d60605c5b |
 | Qwen3.5-9B | CausalDDx (0.250, 0.025) | q9_ddx_anchor_p250_g025 | 2ce63495495a3d57fe9ce0b762961f57cd67f056ecc9c7218a98158d4e4a95f1 |
 | MedGemma-4B | CausalDDx-GRPO-only (0.125, 0.000, u=1.0) | mg4_grpo_only_p125_u100 | e9c9262109e232d05374ddd2ea8f7212afb1724e097749a4751a2cacb1f8ac8d |
+
+## Seal all additional specialty answers · 2026-12-26T05:54:28Z
+
+All 129,837 first answers passed the prompt, image span, adapter, question order and batch integrity checks. The seven ranks finished both model families and produced 1,113 immutable batches. Both checks returned cb6c67085f21337eea0edb72566d81e5be49bb6fe472ce72e59ab942c9987fdd. Risk estimation will reuse these structured observation prefixes. The reference join remains closed.
